@@ -1955,6 +1955,16 @@ REC_ROLE = [(r'^selection\.csv$', '판독번역표', 'data', 'text/csv'), (r'^RE
             (r'\.srt$', '자막(SRT)', 'caption', 'application/x-subrip'), (r'\.vtt$', '자막(WebVTT)', 'caption', 'text/vtt'),
             (r'-poster\.jpe?g$', '영상 포스터', 'image', 'image/jpeg')]
 REC_SKIP = ('record.json', 'checksums.sha256')
+# 편 폴더 입구(index.html 리다이렉트 한 장 · tools/series/gallery_index.py가 만듦)는 파생물로 세지 않는다 —
+# 폴더 이름만으로 언제든 다시 만들 수 있어서. mediate가 낸 진짜 index.html은 표시가 없어 그대로 기록한다.
+REC_STUB = 'content="archive-tools/gallery-index"'
+
+
+def _gallery_stub(p):
+    try:
+        with open(p, encoding='utf-8', errors='replace') as fh: return REC_STUB in fh.read(2048)
+    except OSError:
+        return False
 
 
 def _sha256(p):
@@ -1972,6 +1982,7 @@ def _rec_files(d, media=None):
         for f in fs:
             full = os.path.join(root, f); rel = os.path.relpath(full, d).replace(os.sep, '/')
             if rel in REC_SKIP or '/__pycache__/' in '/' + rel or f.startswith('.'): continue
+            if f == 'index.html' and _gallery_stub(full): continue  # 편 폴더 입구(리다이렉트)는 기록 대상 아님
             out.append((rel, full))
     rx = re.compile(r'^ep\d+-' + re.escape(os.path.basename(os.path.normpath(d))) + r'[._]')
     if media and os.path.isdir(media):
