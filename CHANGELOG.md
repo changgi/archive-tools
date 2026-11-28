@@ -1,5 +1,9 @@
 # 변경 기록
 
+## 예시 사이트 전 편 입구 (2026-11-29)
+- **편 폴더 주소 404 복구**: MCP `curation_episode`의 첫 링크이자 갤러리가 주는 `examples/<편>/`가 전 편 404였음 — 폴더에 `index.html`이 없고 전시는 `exhibit.html`이라서. `tools/series/gallery_index.py`가 편마다 0.6KB짜리 리다이렉트 한 장(meta refresh · 자바스크립트 · 링크 · noindex · canonical)을 만들고, `site_build.sh`가 사이트를 다시 만들 때 함께 갱신하며, `tools/check_links.py --all`(CI의 「예시 사이트 깨진 링크 확인」 단계)이 편 폴더에 index.html이 없거나 전시로 넘기지 않으면 빨간불. 예시 203편 소급 적용 — EP.01 · EP.17 · EP.142 모두 HTTP 200 확인
+- **`studio.py record`**: 편 폴더 입구(리다이렉트 한 장)는 기록 꾸러미 파생물로 세지 않음(`REC_STUB` 표시로 구분 — mediate가 낸 실제 index.html은 그대로 기록)
+
 ## aks-archive-harvester 1.9.4 (2026-11-28)
 - **`selftest` 빨간불 복구(11-24부터 실패)**: 쓰지 않는 import 두 곳(`tools/series/milestone_reel.py`의 `shutil`, `tools/series/iiif_build.py`의 `hashlib`)에서 pyflakes가 멈춰, 그 뒤 검사 다섯 단계(버전 일치 · dist 동일성 · 깨진 링크 · 판독 점검 · SHA-256 대조)가 11-17 이후 한 번도 돌지 못했음
 - **유형 × 세기 열지도 색대비(analysis.html)**: 금색을 카드 바탕(#1b1712)에 얹은 칸의 글자색을 비율 0.45에서 바꾸던 규칙 탓에 불투명도 0.62~0.74의 여섯 칸이 WCAG AA(4.5:1)에 못 미쳤음(0.62에서 4.32:1 · 0.71에서 4.23:1). 배경 불투명도를 두 구간으로 나눠 밝은 글자는 0.59까지 · 검은 글자는 0.78부터 쓰고, 밝은 글자도 검은 글자도 4.5:1에 못 미치는 가운데 구간(0.60~0.76)은 건너뜀 — 최소 4.70:1. 진할수록 많다는 표시는 그대로

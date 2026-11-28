@@ -36,7 +36,9 @@ bash tools/series/ep_make.sh <작업>          # 영상 빼고: bash tools/serie
 bash tools/series/site_build.sh
 ```
 
-`site_build.sh` 안의 순서(바꾸면 결과가 달라짐): gallery → readme_ex → analysis_build → about_build → share_apply → seo_apply → a11y_apply → a11y_all → en_build → readme_stats → `studio.py audit` → `record_build.py` → `check_links.py`.
+`site_build.sh` 안의 순서(바꾸면 결과가 달라짐): gallery → readme_ex → analysis_build → about_build → share_apply → seo_apply → a11y_apply → a11y_all → en_build → readme_stats → `studio.py audit` → `record_build.py` → `check_links.py` → `gallery_index.py`.
+
+`gallery_index.py`는 편마다 `index.html`(전시로 넘기는 한 장)을 둡니다 — MCP와 갤러리가 주는 편 폴더 주소 `examples/<편>/`가 GitHub Pages에서 404가 나지 않게. `--check`는 CI가 씁니다.
 
 ## 폴더 위치 바꾸기
 

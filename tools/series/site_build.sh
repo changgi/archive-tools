@@ -12,4 +12,5 @@ python3 "$CODE/record_build.py"
 echo "· iiif_build (record.json 다음)"; python3 "$CODE/iiif_build.py" | tail -1
 echo "· milestone_build"; python3 "$CODE/milestone_build.py" | tail -1
 echo "· museum_build"; python3 "$CODE/museum_build.py" | tail -1
+echo "· gallery_index (편 폴더 입구 — …/examples/<편>/ → exhibit.html)"; python3 "$CODE/gallery_index.py" | tail -1
 python3 "$REPO/tools/check_links.py" --all | tail -1
