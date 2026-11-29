@@ -314,7 +314,7 @@ health(probe=true)                            832B · 자료관 접속 정상   
 - 생성·검증: `mcp/scripts/build_dataset.py` · `ci-verify.mjs`(정적 21건) · `verify_endpoint.py`(엔드포인트 실측)
 - 결과물: `examples/`(203편 · `record.json` · `checksums.sha256`) · `examples/analysis-data.json`(통합 분석 수치)
 - 워크플로: `.github/workflows/mcp-verify.yml` · `deploy-prebuilt.yml` · `selftest.yml`
-- 별첨: `downloads/be_my_agent_2026/proposal_draft.md`(참고작 korea-archive-mcp 기획서) · `readiness_checklist.md` · `demo_5min_script.md`
+- 별첨: 5분 시연 대본(`demo_5min_script.md`)
 
 ## 부록 B. 실측 원문(발췌)
 
