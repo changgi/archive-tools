@@ -25,6 +25,7 @@ body{
     var(--ink);
   color:var(--paper); font-family:var(--sans); line-height:1.7;
   -webkit-font-smoothing:antialiased;
+  word-break:keep-all; overflow-wrap:break-word;
 }
 a{color:var(--gold-soft); text-decoration:none}
 a:hover{color:#f0d6a0}
@@ -75,7 +76,8 @@ h2.sec{font-family:var(--serif); font-size:clamp(17px,2.6vw,20px); margin:clamp(
 .card p{margin:0 0 14px; font-size:14px; color:var(--paper-dim)}
 .card .meta{margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12.5px; color:var(--muted)}
 .card .meta .dl{color:var(--gold-soft); font-weight:600}
-.card .meta .dl::after{content:' ↓'}
+.card .meta .dl::after{content:' →'}
+.card[download] .meta .dl::after{content:' ↓'}
 .card:hover .meta .dl{color:#f0d6a0}
 
 .note{
@@ -121,7 +123,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.92em; c
       <span class="tag">먼저 이걸</span>
       <h2>3D 인터랙티브 발표</h2>
       <p>
-        관측소 → 프리즘 → 궤도 → 교차 → 방패 → 산출 → 지구, 일곱 장면으로 서버의 구조와 성과를 보여 줍니다.
+        한 장의 종이에서 시작해 두 개의 벽 · 세 겹(툭독·원문·번역·해독) · 연표 · 도구 · 시나리오 · 소장처까지,
+        일곱 장면으로 서버의 구조와 성과를 보여 줍니다.
         브라우저에서 바로 열리며 외부 요청 없이 동작합니다(1.1&nbsp;MB, 파일 하나).
       </p>
       <div class="keys">
@@ -134,13 +137,13 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.92em; c
     </a>
 
     <h2 class="sec">발표 · 제출 서류</h2>
-    <p class="sec-note">웹으로 보는 판과 내려받는 판이 같은 내용입니다. 발표장 네트워크가 불안하면 내려받은 파일로 진행하세요.</p>
+    <p class="sec-note">웹으로 보는 판과 내려받는 판이 같은 내용입니다. 발표장 네트워크가 불안하거나 행사장 PC를 쓰신다면 아래 PPTX·PDF를 미리 내려받아 두세요.</p>
 
     <section class="grid">
       <a class="card" href="deck.html">
         <span class="kind">웹 덱 · 14장</span>
         <h3>PPT 웹 덱</h3>
-        <p>발표 순서대로 넘기는 브라우저용 덱. 설치 없이 전체 화면으로 띄울 수 있습니다.</p>
+        <p>발표 순서대로 넘기는 브라우저용 덱. 설치 없이 띄우고, <kbd>F</kbd>로 전체 화면, <kbd>N</kbd>으로 발표자 노트를 켬니다.</p>
         <span class="meta"><span>1.2 MB · HTML</span><span class="dl">열기</span></span>
       </a>
 
@@ -158,25 +161,25 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.92em; c
         <span class="meta"><span>147 KB · PDF</span><span class="dl">내려받기</span></span>
       </a>
 
-      <a class="card" href="files/archive_tools_mcp_proposal.md">
+      <a class="card" href="files/archive_tools_mcp_proposal.md" download>
         <span class="kind">기획서 · 원문</span>
         <h3>기획서 Markdown</h3>
-        <p>공식 서식에 옮겨 적을 때 쓰는 원문. 브라우저에서 열어 필요한 절만 복사할 수 있습니다.</p>
-        <span class="meta"><span>28 KB · MD</span><span class="dl">열기</span></span>
+        <p>공식 서식에 옮겨 적을 때 쓰는 원문. 텍스트 편집기에서 열어 필요한 절만 복사하세요.</p>
+        <span class="meta"><span>28 KB · MD</span><span class="dl">내려받기</span></span>
       </a>
 
-      <a class="card" href="files/archive_tools_demo_5min_script.md">
+      <a class="card" href="files/archive_tools_demo_5min_script.md" download>
         <span class="kind">시연 · 대본</span>
         <h3>5분 시연 대본</h3>
         <p>4분 40초 분량, 실측 수치로 채운 대본. 영상 녹화와 현장 시연에 같은 대본을 씁니다.</p>
-        <span class="meta"><span>25 KB · MD</span><span class="dl">열기</span></span>
+        <span class="meta"><span>25 KB · MD</span><span class="dl">내려받기</span></span>
       </a>
 
-      <a class="card" href="files/archive_tools_readiness_checklist.md">
+      <a class="card" href="files/archive_tools_readiness_checklist.md" download>
         <span class="kind">제출 · 점검표</span>
         <h3>D-Day 체크리스트</h3>
         <p>신청·등록·영상·동결까지 남은 일과 근거, 재확인 명령을 항목별로 정리한 표.</p>
-        <span class="meta"><span>15 KB · MD</span><span class="dl">열기</span></span>
+        <span class="meta"><span>15 KB · MD</span><span class="dl">내려받기</span></span>
       </a>
     </section>
 

@@ -5,7 +5,7 @@
 | 파일 | 내용 |
 |---|---|
 | [`index.html`](index.html) | 발표 허브 — 모든 자료로 가는 입구 |
-| [`3d.html`](3d.html) | 3D 인터랙티브 발표 (관측소 → 프리즘 → 궤도 → 교차 → 방패 → 산출 → 지구, 7장면) |
+| [`3d.html`](3d.html) | 3D 인터랙티브 발표 (한 장의 종이 → 두 개의 벽 → 세 겹 → 597년을 한 줄에 → 같은 질의 같은 바이트 → 세 사람의 한 문장 → 한 장에서 전국으로, 7장면) |
 | [`deck.html`](deck.html) | PPT 웹 덱 14장 |
 | [`files/archive_tools_presentation.pptx`](files/archive_tools_presentation.pptx) | 발표 원본 PPTX |
 | [`files/archive_tools_mcp_proposal.pdf`](files/archive_tools_mcp_proposal.pdf) | 기획(제안)서 PDF |
