@@ -63,6 +63,10 @@ kbd{
 .hero:hover .go{color:#f0d6a0}
 
 h2.sec{font-family:var(--serif); font-size:clamp(17px,2.6vw,20px); margin:clamp(38px,7vw,58px) 0 6px; color:var(--paper)}
+.chapters{list-style:none; display:flex; flex-wrap:wrap; gap:6px 7px; padding:0; margin:18px 0 2px; font-size:12.5px; color:var(--paper-dim)}
+.chapters li{display:inline-flex; align-items:center; gap:7px; padding:5px 10px; border:1px solid rgba(196,150,74,.2); border-radius:8px; background:rgba(0,0,0,.22)}
+.chapters li span{color:var(--gold); font-size:11px; letter-spacing:.04em; font-variant-numeric:tabular-nums}
+.hero:hover .chapters li{border-color:rgba(224,189,125,.4)}
 .sec-note{color:var(--muted); font-size:14px; margin:0 0 18px}
 
 .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(258px,1fr)); gap:14px; margin-top:18px}
@@ -123,10 +127,18 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.92em; c
       <span class="tag">먼저 이걸</span>
       <h2>3D 인터랙티브 발표</h2>
       <p>
-        한 장의 종이에서 시작해 두 개의 벽 · 세 겹(툭독·원문·번역·해독) · 연표 · 도구 · 시나리오 · 소장처까지,
         일곱 장면으로 서버의 구조와 성과를 보여 줍니다.
         브라우저에서 바로 열리며 외부 요청 없이 동작합니다(1.1&nbsp;MB, 파일 하나).
       </p>
+      <ol class="chapters">
+        <li><span>01</span>한 장의 종이</li>
+        <li><span>02</span>두 개의 벽</li>
+        <li><span>03</span>판독 · 원문 · 번역</li>
+        <li><span>04</span>597년을 한 줄에</li>
+        <li><span>05</span>같은 질의, 같은 바이트</li>
+        <li><span>06</span>세 사람의 한 문장</li>
+        <li><span>07</span>한 장에서 전국으로</li>
+      </ol>
       <div class="keys">
         <kbd>←</kbd><kbd>→</kbd> 이동 <span class="sep">·</span>
         <kbd>G</kbd> 전체 보기 <span class="sep">·</span>
@@ -143,7 +155,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.92em; c
       <a class="card" href="deck.html">
         <span class="kind">웹 덱 · 14장</span>
         <h3>PPT 웹 덱</h3>
-        <p>발표 순서대로 넘기는 브라우저용 덱. 설치 없이 띄우고, <kbd>F</kbd>로 전체 화면, <kbd>N</kbd>으로 발표자 노트를 켬니다.</p>
+        <p>발표 순서대로 넘기는 브라우저용 덱. 설치 없이 띄우고 <kbd>F</kbd>로 전체 화면, <kbd>N</kbd>으로 발표자 노트를 켭니다.</p>
         <span class="meta"><span>1.2 MB · HTML</span><span class="dl">열기</span></span>
       </a>
 
