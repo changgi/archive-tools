@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>「고문서 한 장」 archive-tools MCP — 발표자료</title>
+<meta name="description" content="2026 비 마이 에이전트 출품작 「고문서 한 장」 archive-tools 원격 MCP 서버 — 3D 인터랙티브 발표 · PPT 웹 덱 · 기획서 · 5분 시연 대본 · D-Day 점검표">
+<meta name="theme-color" content="#16130f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="「고문서 한 장」 archive-tools MCP — 발표자료">
+<meta property="og:description" content="판독·번역·해제가 붙은 조선시대 고문서 726건 — 3D 발표 · 웹 덱 · 기획서 · 시연 대본">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316130f'/%3E%3Crect x='14' y='10' width='36' height='44' rx='3' fill='%23efe3c8'/%3E%3Cpath d='M21 20h22M21 28h22M21 36h16' stroke='%23c4964a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#16130f; --paper:#efe6d4; --paper-dim:#d9cfbb; --muted:#9d917c;
+  --gold:#c4964a; --gold-soft:#e0bd7d; --line:rgba(196,150,74,.28); --card:#1e1a14;
+  --serif:'Noto Serif KR','Nanum Myeongjo','Apple SD Gothic Neo','Malgun Gothic',serif;
+  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:
+    radial-gradient(120% 80% at 50% -10%, #241f17 0%, var(--ink) 55%) fixed,
+    var(--ink);
+  color:var(--paper); font-family:var(--sans); line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--gold-soft); text-decoration:none}
+a:hover{color:#f0d6a0}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:4px}
+.wrap{max-width:1040px; margin:0 auto; padding:clamp(28px,6vw,72px) clamp(18px,5vw,40px) 64px}
+.lang{display:flex; justify-content:flex-end; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-bottom:clamp(18px,4vw,34px)}
+.kicker{color:var(--gold); letter-spacing:.2em; font-size:12px; text-transform:uppercase; margin:0 0 14px; font-weight:600}
+h1{font-family:var(--serif); font-weight:700; font-size:clamp(34px,7vw,62px); line-height:1.18; margin:0 0 18px; letter-spacing:-.01em}
+h1 small{display:block; font-family:var(--sans); font-weight:400; font-size:clamp(14px,2.4vw,18px); letter-spacing:.02em; color:var(--paper-dim); margin-top:14px}
+.lede{max-width:64ch; color:var(--paper-dim); font-size:clamp(15px,2.1vw,17px); margin:0 0 26px}
+.lede strong{color:var(--paper); font-weight:600}
+.facts{list-style:none; display:flex; flex-wrap:wrap; gap:8px 10px; padding:0; margin:0 0 clamp(30px,6vw,52px)}
+.facts li{border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:13px; color:var(--paper-dim); background:rgba(196,150,74,.05)}
+.facts b{color:var(--gold-soft); font-weight:600}
+
+.hero{
+  display:block; position:relative; overflow:hidden;
+  border:1px solid var(--line); border-radius:16px; padding:clamp(22px,4.4vw,38px);
+  background:linear-gradient(135deg,rgba(196,150,74,.16),rgba(196,150,74,.03) 45%,rgba(0,0,0,0));
+  transition:border-color .18s ease, transform .18s ease;
+}
+.hero:hover{border-color:rgba(224,189,125,.6); transform:translateY(-2px)}
+.hero .tag{
+  display:inline-block; font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--ink); background:var(--gold); border-radius:999px; padding:3px 11px; font-weight:700; margin-bottom:16px;
+}
+.hero h2{font-family:var(--serif); font-size:clamp(24px,4.2vw,34px); margin:0 0 10px; color:var(--paper)}
+.hero p{margin:0; color:var(--paper-dim); max-width:60ch; font-size:15px}
+.keys{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:16px 0 0; font-size:13px; color:var(--muted)}
+kbd{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; line-height:1;
+  border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:4px 6px; color:var(--paper); background:#211c15;
+}
+.go{display:inline-flex; align-items:center; gap:8px; margin-top:22px; color:var(--gold); font-weight:600; font-size:15px}
+.hero:hover .go{color:#f0d6a0}
+
+h2.sec{font-family:var(--serif); font-size:clamp(17px,2.6vw,20px); margin:clamp(38px,7vw,58px) 0 6px; color:var(--paper)}
+.sec-note{color:var(--muted); font-size:14px; margin:0 0 18px}
+
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(258px,1fr)); gap:14px; margin-top:18px}
+.card{
+  display:flex; flex-direction:column; border:1px solid rgba(196,150,74,.18); border-radius:13px;
+  padding:20px 20px 18px; background:var(--card); transition:border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.card:hover{border-color:rgba(224,189,125,.5); background:#231d16; transform:translateY(-2px)}
+.card .kind{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:9px; font-weight:600}
+.card h3{font-family:var(--serif); font-size:19px; margin:0 0 8px; color:var(--paper); font-weight:700}
+.card p{margin:0 0 14px; font-size:14px; color:var(--paper-dim)}
+.card .meta{margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12.5px; color:var(--muted)}
+.card .meta .dl{color:var(--gold-soft); font-weight:600}
+.card .meta .dl::after{content:' ↓'}
+.card:hover .meta .dl{color:#f0d6a0}
+
+.note{
+  margin-top:clamp(34px,6vw,52px); border-left:2px solid var(--line); padding:2px 0 2px 16px;
+  color:var(--muted); font-size:13.5px;
+}
+.note b{color:var(--paper-dim); font-weight:600}
+footer{
+  margin-top:clamp(40px,7vw,64px); border-top:1px solid rgba(196,150,74,.18); padding-top:22px;
+  font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; gap:8px 22px; align-items:baseline;
+}
+footer a{color:var(--paper-dim)}
+footer a:hover{color:var(--gold-soft)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.92em; color:var(--paper); background:rgba(196,150,74,.1); border-radius:4px; padding:1px 5px}
+.sep{color:rgba(196,150,74,.35)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="kicker">2026 비 마이 에이전트 · 출품 자료</p>
+    <h1>「고문서 한 장」
+      <small>archive-tools 원격 MCP 서버 — 발표자료 모음</small>
+    </h1>
+    <p class="lede">
+      판독·번역·해제가 붙은 조선시대 고문서 726건(131곳 소장)과 자료관 전체 173곳의 문서 목록을
+      AI 비서에서 바로 검색·인용하게 하는 <strong>원격 MCP 서버</strong>입니다.
+      아래에서 발표에 쓰는 자료를 그대로 열거나 내려받으실 수 있습니다.
+    </p>
+    <ul class="facts">
+      <li><b>726</b>건 판독·번역·해제</li>
+      <li><b>131</b>곳 소장 문서</li>
+      <li><b>173</b>곳 자료관 전체</li>
+      <li>도구 <b>12</b>종 · 읽기 전용</li>
+      <li>MCP <b>2025-06-18</b></li>
+    </ul>
+  </header>
+
+  <main>
+    <a class="hero" href="3d.html">
+      <span class="tag">먼저 이걸</span>
+      <h2>3D 인터랙티브 발표</h2>
+      <p>
+        관측소 → 프리즘 → 궤도 → 교차 → 방패 → 산출 → 지구, 일곱 장면으로 서버의 구조와 성과를 보여 줍니다.
+        브라우저에서 바로 열리며 외부 요청 없이 동작합니다(1.1&nbsp;MB, 파일 하나).
+      </p>
+      <div class="keys">
+        <kbd>←</kbd><kbd>→</kbd> 이동 <span class="sep">·</span>
+        <kbd>G</kbd> 전체 보기 <span class="sep">·</span>
+        <kbd>A</kbd> 자동 재생 <span class="sep">·</span>
+        <kbd>Space</kbd> 다음
+      </div>
+      <span class="go">발표 열기 →</span>
+    </a>
+
+    <h2 class="sec">발표 · 제출 서류</h2>
+    <p class="sec-note">웹으로 보는 판과 내려받는 판이 같은 내용입니다. 발표장 네트워크가 불안하면 내려받은 파일로 진행하세요.</p>
+
+    <section class="grid">
+      <a class="card" href="deck.html">
+        <span class="kind">웹 덱 · 14장</span>
+        <h3>PPT 웹 덱</h3>
+        <p>발표 순서대로 넘기는 브라우저용 덱. 설치 없이 전체 화면으로 띄울 수 있습니다.</p>
+        <span class="meta"><span>1.2 MB · HTML</span><span class="dl">열기</span></span>
+      </a>
+
+      <a class="card" href="files/archive_tools_presentation.pptx" download>
+        <span class="kind">원본 · PowerPoint</span>
+        <h3>발표 PPTX</h3>
+        <p>행사장 PC에서 파워포인트로 직접 띄울 때 쓰는 원본 파일입니다.</p>
+        <span class="meta"><span>95 KB · PPTX</span><span class="dl">내려받기</span></span>
+      </a>
+
+      <a class="card" href="files/archive_tools_mcp_proposal.pdf" download>
+        <span class="kind">기획서 · PDF</span>
+        <h3>기획(제안)서</h3>
+        <p>문제 정의부터 데이터·도구 설계, 운영 성능 실측, 확장 계획까지 담은 제출용 문서.</p>
+        <span class="meta"><span>147 KB · PDF</span><span class="dl">내려받기</span></span>
+      </a>
+
+      <a class="card" href="files/archive_tools_mcp_proposal.md">
+        <span class="kind">기획서 · 원문</span>
+        <h3>기획서 Markdown</h3>
+        <p>공식 서식에 옮겨 적을 때 쓰는 원문. 브라우저에서 열어 필요한 절만 복사할 수 있습니다.</p>
+        <span class="meta"><span>28 KB · MD</span><span class="dl">열기</span></span>
+      </a>
+
+      <a class="card" href="files/archive_tools_demo_5min_script.md">
+        <span class="kind">시연 · 대본</span>
+        <h3>5분 시연 대본</h3>
+        <p>4분 40초 분량, 실측 수치로 채운 대본. 영상 녹화와 현장 시연에 같은 대본을 씁니다.</p>
+        <span class="meta"><span>25 KB · MD</span><span class="dl">열기</span></span>
+      </a>
+
+      <a class="card" href="files/archive_tools_readiness_checklist.md">
+        <span class="kind">제출 · 점검표</span>
+        <h3>D-Day 체크리스트</h3>
+        <p>신청·등록·영상·동결까지 남은 일과 근거, 재확인 명령을 항목별로 정리한 표.</p>
+        <span class="meta"><span>15 KB · MD</span><span class="dl">열기</span></span>
+      </a>
+    </section>
+
+    <p class="note">
+      <b>자료 기준일</b> 2026-11-29 · 운영 주소 <code>https://archive-tools-mcp.vercel.app/api/mcp</code>(서울 icn1) ·
+      수치(도구 12종 · 726건)는 같은 날 실호출로 확인한 값입니다.
+      기존 전시 갤러리(<a href="https://changgi.github.io/archive-tools/examples/">결과물 203편</a>)는 이 페이지와 별개로 그대로 운영됩니다.
+    </p>
+  </main>
+
+  <footer>
+    <a href="https://github.com/changgi/archive-tools">github.com/changgi/archive-tools</a>
+    <span class="sep">·</span>
+    <a href="https://changgi.github.io/archive-tools/examples/">결과물 갤러리</a>
+    <span class="sep">·</span>
+    <a href="files/archive_tools_mcp_proposal.pdf">기획서 PDF</a>
+    <span class="sep">·</span>
+    <span>MIT License · 참가 송창기</span>
+    <span class="sep">·</span>
+    <span>문의 chgsong@naver.com</span>
+  </footer>
+</div>
+</body>
+</html>
