@@ -1685,10 +1685,10 @@ if (IS_TOUCH) document.body.classList.add('touch');
 const WALL_H = 4.4;
 const ART_W = 1.32, ART_H = 1.65;
 const HALLS = {
-  seowon:  { x0: -25, x1: 25, z0: -30, z1: -22, door: 'south' },
-  gwan:    { x0: -30, x1: -22, z0: -25, z1: 25, door: 'east' },
-  modern:  { x0: 22, x1: 30, z0: -25, z1: 25, door: 'west' },
-  holders: { x0: -25, x1: 25, z0: 22, z1: 30, door: 'north' }
+  seowon:  { x0: -22, x1: 22, z0: -30, z1: -22, door: 'south' },
+  gwan:    { x0: -30, x1: -22, z0: -22, z1: 22, door: 'east' },
+  modern:  { x0: 22, x1: 30, z0: -22, z1: 22, door: 'west' },
+  holders: { x0: -22, x1: 22, z0: 22, z1: 30, door: 'north' }
 };
 const HALL_INDEX = { seowon: 0, gwan: 1, modern: 2, holders: 3 };
 
@@ -3078,6 +3078,13 @@ window.__g = {
     setTimeout(() => { clearInterval(iv); res(cand.filter((i) => i.realTex).length); }, 20000);
   }),
   loaded: () => ITEMS.filter((i) => i.realTex).length,
+  probe: (cx, cy) => {
+    ndc.x = (cx / innerWidth) * 2 - 1; ndc.y = -(cy / innerHeight) * 2 + 1;
+    ray.setFromCamera(ndc, camera);
+    const a = ray.intersectObjects(artMeshes, false).slice(0, 3).map((h) => [+h.distance.toFixed(2), FRAMES[h.object.userData.idx].item.ep]);
+    const w = ray.intersectObjects(wallPick, false).slice(0, 3).map((h) => [+h.distance.toFixed(2), +h.object.position.x.toFixed(2), +h.object.position.z.toFixed(2), +h.object.rotation.y.toFixed(2)]);
+    return { a: a, w: w, cam: [camera.position.x.toFixed(2), camera.position.z.toFixed(2)], yaw: +P.yaw.toFixed(3) };
+  },
   map: () => openBig(),
   mapClose: () => closeBig(),
   bigOpen: () => bigOn,
