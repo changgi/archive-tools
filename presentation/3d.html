@@ -3897,6 +3897,7 @@ function setMode(m) {
 
   if (ex) {
     closeIdx();
+    if (S.i === 0) setScene(1);
     S.playing = false; S.t = 0;
     if (stillEl) { stillEl.classList.add('off'); stillEl.style.display = 'none'; }
     if (S.hud3d) S.hud3d.visible = false;
