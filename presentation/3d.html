@@ -1875,6 +1875,10 @@ const SCENES = [
   }
 ];
 const N = SCENES.length;
+/* 실사 CG 클립 장면 배정 — 1677 노을 · 1895 관청 · 피날레 */
+if (SCENES[2]) SCENES[2].vid = { k: 'v2', f: 0.15, t: 4.20, c: [0, 1, 0, 1] };
+if (SCENES[3]) SCENES[3].vid = { k: 'v3', f: 0.15, t: 4.02, c: [0, 1, 0.015, 0.985] };
+if (SCENES[6]) SCENES[6].vid = { k: 'v1', f: 0.15, t: 4.20, c: [0, 1, 0, 1] };
 
 /* ── 상태 ─────────────────────────────────────────────────────────── */
 const S = {
@@ -2379,7 +2383,7 @@ function buildFacade() {
     uMix: { value: 0 }, uDisp: { value: FR.DISP }, uIntro: { value: 0.0 },
     uCA: { value: new THREE.Vector4(0, 1, 0, 1) }, uCB: { value: new THREE.Vector4(0, 1, 0, 1) },
     uTime: { value: 0 }, uOpacity: { value: 1 }, uSweep: { value: -3 },
-    uSweepAmt: { value: 0 }, uGlow: { value: 1.12 },
+    uSweepAmt: { value: 0 }, uVid: { value: 0 }, uGlow: { value: 1.12 },
     uSweep2: { value: -3 }, uSweepAmt2: { value: 0 }
   };
   screenMat = new THREE.ShaderMaterial({
@@ -2417,6 +2421,14 @@ function buildFacade() {
         vec3 a = texture2D(uArtA, uvA).rgb;
         vec3 b = texture2D(uArtB, uvB).rgb;
         vec3 base = mix(a, b, uMix);
+        if (uVid > 0.5) {
+          vec3 vlin = pow(max(base, vec3(0.0)), vec3(2.2)) * 1.22;
+          float ev = smoothstep(0.0, 0.010, uv.x) * smoothstep(1.0, 0.990, uv.x)
+                   * smoothstep(0.0, 0.016, uv.y) * smoothstep(1.0, 0.984, uv.y);
+          float scan2 = 0.975 + 0.025 * sin(uv.y * 700.0 - uTime * 2.2);
+          gl_FragColor = vec4(vlin, ev * uOpacity * scan2);
+          return;
+        }
         vec2 uvc = mix(uvA, uvB, uMix);
 
         vec2 e = vec2(1.0/340.0, 1.0/190.0);
@@ -4274,7 +4286,11 @@ function livExplore(on) {
 /* =========================================================================
    Veo 영상 — 곡면 LED 위 재생 (file:// · 미존재 시 실사 텍스처 폴백)
    ========================================================================= */
-const VEO = {};
+const VEO = {
+  v1: { src: 'cg_clips/cg_05_vault_seedance.mp4' },
+  v2: { src: 'cg_clips/cg_01_seowon_1080.mp4' },
+  v3: { src: 'cg_clips/cg_02_busan1895_1080.mp4' }
+};
 const VIDOK = (location.protocol === 'http:' || location.protocol === 'https:');
 
 function makeVidHeight() {
@@ -4542,6 +4558,7 @@ function setScene(i, instant) {
   S.hasVid = usedVideo;
   S.sceneGain = sc.vid ? (sc.vidGain || 0.62) : (sc.glow == null ? 1.12 : sc.glow);
   screenU.uGlow.value = S.sceneGain;
+      screenU.uVid.value = S.vidActive ? 1 : 0;
   /* 장면별 부조·광량 (Living Archive 장면은 판이 주인공이므로 벽을 낮춘다) */
   if (window.ATM) {
     if (sc.disp != null) window.ATM.ola.disp.set({ v: sc.disp }, instant ? 0 : 900);
@@ -5208,7 +5225,7 @@ function frame() {
 
   /* 화면 전환 */
   if (S.mixing) {
-    S.mix = Math.min(1, S.mix + dt / 1.25);
+    S.mix = Math.min(1, S.mix + Math.max(dt, 1 / 40) / 1.25);
     screenU.uMix.value = smooth(S.mix);
     screenU.uSweep.value = lerp(-0.35, 1.35, S.mix);
     screenU.uSweepAmt.value = Math.sin(S.mix * Math.PI) * 0.9;
@@ -5227,6 +5244,7 @@ function frame() {
   if (window.ATM) {
     screenU.uDisp.value = window.ATM.dispValue();
     if (!S.vidActive) screenU.uGlow.value = window.ATM.glowValue();
+  if (screenU) screenU.uVid.value = S.vidActive ? 1 : 0;
   }
 
   /* 카메라 — 자유 탐험: 직접 조종 / 극장: Ola 보간으로 앵글 전환 */
@@ -5329,8 +5347,9 @@ function frame() {
   }
 
   /* 전면 할로 */
-  if (S.frontHalo) S.frontHalo.material.opacity = 0.26 + 0.10 * Math.sin(t * 0.9);
-  if (S.backGlow) S.backGlow.material.opacity = 0.42 + 0.08 * breath;
+  const vidOnX = !!S.vidActive;
+  if (S.frontHalo) S.frontHalo.material.opacity = vidOnX ? 0.05 : (0.26 + 0.10 * Math.sin(t * 0.9));
+  if (S.backGlow) S.backGlow.material.opacity = vidOnX ? 0.20 : (0.42 + 0.08 * breath);
 
   /* HUD 라벨 페이드 */
   hudLabels.forEach((l, i) => {
