@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""archive-tools MCP 엣지케이스 · 응답속도 스트레스 점검.
+
+까다로운 입력을 실제 엔드포인트에 던져 (1) 어떤 안내가 돌아오는지, (2) 도구별 응답 시간
+(min/median/p95)을 잰다. 계약(19/19 · 골든 10/10)은 건드리지 않고, 안내 문구만 봐서
+불친절한 곳을 찾는 것이 목적이다.
+
+  python3 mcp/scripts/stress_edge.py --url https://archive-tools-mcp.vercel.app/api/mcp
+  python3 mcp/scripts/stress_edge.py --repeat 15 --json-out mcp/scripts/stress_result.json
+  python3 mcp/scripts/stress_edge.py --skip-live     # aks_manifest 실시간 호출 빼기
+
+종료 코드: 엣지케이스 중 '안내 없음/모호'가 하나라도 있으면 1, 전부 친절하면 0.
+(응답 시간은 참고값으로만 찍고 실패로 세지 않는다 — 네트워크에 따라 달라진다.)
+"""
+import argparse
+import json
+import statistics
+import sys
+import time
+import urllib.error
+import urllib.request
+
+LIMIT = 23800
+
+
+def post(url, payload, timeout=120):
+    data = json.dumps(payload).encode()
+    req = urllib.request.Request(url, data=data, method='POST', headers={
+        'Content-Type': 'application/json',
+        'Accept': 'application/json, text/event-stream',
+        'MCP-Protocol-Version': '2025-06-18',
+    })
+    t0 = time.time()
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, r.read().decode('utf-8', 'replace'), time.time() - t0
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode('utf-8', 'replace'), time.time() - t0
+
+
+def parse(body):
+    s = body.strip()
+    if s.startswith('{'):
+        return json.loads(s)
+    out = []
+    for blk in s.split('\n\n'):
+        for line in blk.splitlines():
+            if line.startswith('data:'):
+                out.append(json.loads(line[5:].strip()))
+    return out[-1] if out else {}
+
+
+class Client:
+    def __init__(self, url):
+        self.url = url
+        self.ident = 0
+        self.init()
+
+    def rpc(self, method, params):
+        self.ident += 1
+        st, body, dt = post(self.url, {'jsonrpc': '2.0', 'id': self.ident, 'method': method, 'params': params})
+        msg = parse(body) if body else {}
+        return st, msg, dt
+
+    def init(self):
+        st, msg, _ = self.rpc('initialize', {'protocolVersion': '2025-06-18', 'capabilities': {},
+                                             'clientInfo': {'name': 'stress', 'version': '1.0'}})
+        if 'error' in msg:
+            raise SystemExit(f'initialize 실패: HTTP {st} {msg["error"]}')
+        self.server = (msg.get('result') or {}).get('serverInfo') or {}
+
+    def call(self, tool, args):
+        st, msg, dt = self.rpc('tools/call', {'name': tool, 'arguments': args})
+        rec = {'tool': tool, 'args': args, 'http': st, 'ms': round(dt * 1000), 'bytes': 0,
+               'isError': False, 'text': '', 'error': '', 'status': ''}
+        if 'error' in msg:
+            err = msg['error']
+            rec['error'] = f'{err.get("code")}: {err.get("message")}'
+            rec['status'] = 'rpc-error'
+            return rec
+        res = msg.get('result') or {}
+        txt = '\n'.join(c.get('text', '') for c in res.get('content', []) if c.get('type') == 'text')
+        rec['text'] = txt
+        rec['bytes'] = len(txt.encode())
+        rec['isError'] = bool(res.get('isError'))
+        rec['status'] = 'isError' if rec['isError'] else 'ok'
+        return rec
+
+
+def show(rec, n=170):
+    body = rec['error'] or rec['text']
+    return ' '.join(body.split())[:n]
+
+
+# (이름, 도구, 인자, 기대 — 돌아온 본문/오류에서 확인할 조각들, 'any')
+CASES = [
+    # ── 없는 편 · 없는 문서 ───────────────────────────────────────────
+    ('없는 편 EP.999 (검색)', 'curation_search', {'episode': 'EP.999'},
+     ['찾지 못했습니다', '1~200'], 'all'),
+    ('없는 편 EP.999 (편 상세)', 'curation_episode', {'episode': 'EP.999'},
+     ['찾지 못했습니다', '1~200'], 'all'),
+    ('편 번호 0', 'curation_episode', {'episode': '0'}, ['찾지 못했습니다'], 'all'),
+    ('편 번호 음수', 'curation_episode', {'episode': '-3'}, ['찾지 못했습니다'], 'all'),
+    ('없는 문서 EP.999#1', 'curation_item', {'id': 'EP.999#1'}, ['찾지 못했습니다', 'curation_search'], 'all'),
+    ('문서 id 빈 문자열', 'curation_item', {'id': ''}, ['찾지 못했습니다', '형식'], 'all'),
+    ('문서 id 공백', 'curation_item', {'id': '   '}, ['찾지 못했습니다'], 'all'),
+    ('문서 id 이상한 값', 'curation_item', {'id': 'G002+AKS+NOPE'}, ['찾지 못했습니다'], 'all'),
+    ('문서 id 소문자 ep.1#1', 'curation_item', {'id': 'ep.1#1'}, ['EP.01#1'], 'all'),
+    ('편 안의 없는 순서 EP.01#99', 'curation_item', {'id': 'EP.01#99'}, ['찾지 못했습니다'], 'all'),
+    # ── 빈 · 공백 · 특수문자 질의 ─────────────────────────────────────
+    ('빈 질의 (필터만)', 'curation_search', {'query': ''}, ['큐레이션 검색'], 'all'),
+    ('공백만 질의', 'curation_search', {'query': '   '}, ['큐레이션 검색'], 'all'),
+    ('탭·줄바꿈 질의', 'curation_search', {'query': '\t\n  \n'}, ['큐레이션 검색'], 'all'),
+    ('특수문자 질의', 'curation_search', {'query': '!!!@@@###$$$'}, ['없습니다'], 'all'),
+    ('정규식 메타문자 질의', 'curation_search', {'query': '.*+?[](){}|\\'}, ['없습니다'], 'all'),
+    ('SQL 비슷한 질의', 'curation_search', {'query': "' OR 1=1--"}, ['하나라도 든 문서'], 'all'),
+    ('이모지 질의', 'curation_search', {'query': '😀📜'}, ['없습니다'], 'all'),
+    ('아주 긴 질의(400자)', 'curation_search', {'query': '가' * 400}, ['질의가 깁니다'], 'all'),
+    ('없는 유형', 'curation_search', {'type': '없는유형'}, ['없습니다'], 'all'),
+    ('연도 뒤집힘 2000→1500', 'curation_search', {'year_from': 2000, 'year_to': 1500}, ['거꾸로'], 'all'),
+    ('연도 범위 밖 3000', 'curation_search', {'year_from': 3000}, ['범위를 벗어나', '2100'], 'all'),
+    ('연도 소수 1500.5', 'curation_search', {'year_from': 1500.5}, ['정수로 주세요'], 'all'),
+    ('limit 0', 'curation_search', {'query': '고신', 'limit': 0}, ['범위를 벗어나', '1'], 'all'),
+    # ── 한자 · 한글 혼용 ─────────────────────────────────────────────
+    ('한자 질의 婚書', 'curation_search', {'query': '婚書'}, ['婚書'], 'all'),
+    ('한글 질의 혼서', 'curation_search', {'query': '혼서'}, ['혼서'], 'all'),
+    ('한자·한글 혼용 "婚書 혼서"', 'curation_search', {'query': '婚書 혼서'}, ['혼서'], 'all'),
+    ('한자 낱자 婚', 'curation_search', {'query': '婚'}, ['婚'], 'all'),
+    ('인물 한자 질의 李彦迪', 'curation_people', {'query': '李彦迪'}, ['이언적', '찾지'], 'any'),
+    # ── 24KB 한도 · part 나눠 받기 ────────────────────────────────────
+    ('part=99 (허용 밖)', 'curation_item', {'id': 'EP.01#1', 'part': '99'}, ['part는', 'reading'], 'all'),
+    ('part 대문자 ALL', 'curation_item', {'id': 'EP.01#1', 'part': 'ALL'}, ['■ 판독', '■ 이야기'], 'all'),
+    ('part=" story " (공백·소문자)', 'curation_item', {'id': 'EP.01#1', 'part': ' story '}, ['■ 이야기'], 'all'),
+    ('part=reading', 'curation_item', {'id': 'EP.01#1', 'part': 'reading'}, ['■ 원문'], 'all'),
+    ('max_chars 10000 (상한 밖)', 'curation_item', {'id': 'EP.01#1', 'max_chars': 10000},
+     ['범위를 벗어나', '6000'], 'all'),
+    ('max_chars 400 (하한)', 'curation_item', {'id': 'EP.01#1', 'max_chars': 400}, ['■ 판독'], 'all'),
+    ('가장 큰 응답 — 인물 60명(17.6KB)', 'curation_people', {'query': '', 'limit': 60}, ['인물', '문서'], 'all'),
+    # ── 실시간 aks_* ────────────────────────────────────────────────
+    ('aks_catalog 없는 분류', 'aks_catalog', {'group': '없는분류'}, ['없습니다', '분류'], 'all'),
+    ('aks_find 빈 이름', 'aks_find', {'query': ''}, ['찾지 못했습니다', 'aks_catalog'], 'all'),
+    ('aks_find 공백 이름', 'aks_find', {'query': '   '}, ['찾지 못했습니다', 'aks_catalog'], 'all'),
+    ('aks_manifest 이름 없음', 'aks_manifest', {}, ['name 또는 data_url'], 'all'),
+    ('aks_manifest 없는 소장처', 'aks_manifest', {'name': '없는소장처XYZ'}, ['찾지 못했습니다', 'aks_find'], 'all'),
+    ('aks_manifest 잘못된 정규식', 'aks_manifest', {'name': '독락당', 'match': '['}, ['정규식', '읽을 수 없습니다'], 'all'),
+    ('aks_manifest 외부 data_url', 'aks_manifest', {'data_url': 'https://example.com/'}, ['archive.aks.ac.kr', 'data_url'], 'all'),
+    # ── 문서 유형 사전 · 통계 · 헬스 ──────────────────────────────────
+    ('doc_type 빈 질의', 'doc_type', {'query': ''}, ['찾지 못했습니다', '고신'], 'all'),
+    ('doc_type 한자 婚書', 'doc_type', {'query': '婚書'}, ['혼서', '찾지'], 'any'),
+    ('doc_type 자모 ㅁㄴㅇ', 'doc_type', {'query': 'ㅁㄴㅇ'}, ['찾지 못했습니다', 'curation_search'], 'all'),
+    ('health 그대로', 'health', {}, ['데이터 지문'], 'all'),
+]
+
+
+def latency_runs(c, per_tool, n, skip_live):
+    reps = {
+        'curation_search': ('curation_search', {'query': '이언적'}),
+        'curation_item': ('curation_item', {'id': 'EP.01#1'}),
+        'curation_episode': ('curation_episode', {'episode': 'EP.124'}),
+        'curation_people': ('curation_people', {'query': '최진립'}),
+        'curation_timeline': ('curation_timeline', {'year_from': 1592, 'year_to': 1598}),
+        'curation_quotes': ('curation_quotes', {'query': '농사'}),
+        'doc_type': ('doc_type', {'query': '홍패'}),
+        'curation_stats': ('curation_stats', {}),
+        'aks_catalog': ('aks_catalog', {'group': '문중', 'region': '경주'}),
+        'aks_find': ('aks_find', {'query': '독락당'}),
+        'health': ('health', {}),
+        'aks_manifest': ('aks_manifest', {'name': '경주 옥산 여주이씨 독락당', 'limit': 10, 'pages': 0}),
+    }
+    out = {}
+    for name, (tool, args) in reps.items():
+        if name == 'aks_manifest' and skip_live:
+            continue
+        times = []
+        for _ in range(n):
+            r = c.call(tool, args)
+            if r['error']:
+                times.append(None)
+                continue
+            times.append(r['ms'])
+        good = sorted(t for t in times if t is not None)
+        if not good:
+            out[name] = {'n': 0}
+            continue
+        k = max(1, int(round((len(good) - 1) * 0.95)))
+        out[name] = {
+            'n': len(good),
+            'min': good[0],
+            'median': int(statistics.median(good)),
+            'p95': good[k],
+            'max': good[-1],
+        }
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--url', default='https://archive-tools-mcp.vercel.app/api/mcp')
+    ap.add_argument('--repeat', type=int, default=15, help='도구별 응답시간 반복 횟수')
+    ap.add_argument('--skip-live', action='store_true')
+    ap.add_argument('--json-out', default='')
+    ap.add_argument('--quiet', action='store_true')
+    a = ap.parse_args()
+
+    c = Client(a.url)
+    print(f'endpoint: {a.url}')
+    print(f'server  : {c.server.get("name")} / {c.server.get("version")}\n')
+
+    rows = []
+    bad = 0
+    for label, tool, args, wants, mode in CASES:
+        if a.skip_live and tool == 'aks_manifest':
+            continue
+        r = c.call(tool, args)
+        hay = (r['error'] + ' ' + r['text'])
+        hit = all(w in hay for w in wants) if mode == 'all' else any(w in hay for w in wants)
+        # 잘린 흔적이 있으면 part 안내가 함께 있어야 한다
+        overflow = '한도로 잘림' in r['text'] or '24KB' in r['text']
+        ok = hit and (not overflow or 'part' in r['text']) and r['bytes'] <= LIMIT
+        rows.append({'label': label, 'tool': tool, 'args': args, 'ok': ok, 'http': r['http'],
+                     'status': r['status'], 'ms': r['ms'], 'bytes': r['bytes'], 'sample': show(r)})
+        if not ok:
+            bad += 1
+        print(f'{"PASS" if ok else "FAIL"}  {label:34s} {r["ms"]:>5}ms {r["bytes"]:>6}B  {show(r, 120)}')
+
+    print(f'\n— 응답 시간 (도구별 {a.repeat}회 · ms)')
+    lat = latency_runs(c, None, a.repeat, a.skip_live)
+    print(f'{"도구":18s} {"n":>3} {"min":>6} {"median":>7} {"p95":>6} {"max":>6}')
+    for name, s in lat.items():
+        if not s.get('n'):
+            print(f'{name:18s} {0:>3}  — 오류로 측정 못 함')
+            continue
+        print(f'{name:18s} {s["n"]:>3} {s["min"]:>6} {s["median"]:>7} {s["p95"]:>6} {s["max"]:>6}')
+
+    if a.json_out:
+        with open(a.json_out, 'w', encoding='utf-8') as fh:
+            json.dump({'endpoint': a.url, 'cases': rows, 'latency': lat}, fh, ensure_ascii=False, indent=1)
+        print('\njson:', a.json_out)
+    n_ok = sum(1 for r in rows if r['ok'])
+    print(f'\nRESULT: {"PASS" if not bad else "FAIL"} — 엣지케이스 {n_ok}/{len(rows)}건 · 모호한 안내 {bad}건')
+    sys.exit(0 if not bad else 1)
+
+
+if __name__ == '__main__':
+    main()

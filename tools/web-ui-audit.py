@@ -148,7 +148,8 @@ async def audit(url: str, width: int, height: int, shot_dir: str, wait_ms: int) 
 
     errors: list[str] = []
     async with async_playwright() as p:
-        browser = await p.chromium.launch(args=["--no-sandbox", "--enable-unsafe-swiftshader",
+        browser = await p.chromium.launch(executable_path=os.environ.get("CHROME_BIN") or None,
+                                          args=["--no-sandbox", "--enable-unsafe-swiftshader",
                                                 "--use-gl=swiftshader"])
         ctx = await browser.new_context(viewport={"width": width, "height": height},
                                         device_scale_factor=2, is_mobile=True, has_touch=True)

@@ -4,19 +4,23 @@
 
 기록·고문서 아카이브 조사와 수집을 위한 Claude 플러그인 모음입니다.
 
+▶ **바로 보기** — [갤러리 200편](https://changgi.github.io/archive-tools/examples/) · [3D 전시관](https://changgi.github.io/archive-tools/presentation/gallery-3d.html) · [발표 자료](https://changgi.github.io/archive-tools/presentation/) · [MCP 서버](https://archive-tools-mcp.vercel.app/)
+
 | 플러그인 | 하는 일 |
 |---|---|
 | [aks-archive-harvester](plugins/aks-archive-harvester) | 한국고문서자료관 고문서 ① 수집 ② 큐레이션 ③ 에디팅(문구 · 전달) ④ 매개(전시 웹페이지·카드뉴스·수업 활동지·영상) ⑤ 시리즈 사이트·통합 분석·연구 패키지·여러 문중 비교 연구 |
 
 **원격 MCP 서버 ([mcp/](mcp))** — 위 결과물을 AI 비서에서 바로 쓰게 하는 커넥터. 판독 · 번역 · 해제 726건을 검색·인용하고,
-한국고문서자료관 소장처 173곳의 문서 목록을 실시간으로 읽습니다.
-주소 `https://archive-tools-mcp.vercel.app/api/mcp` · 도구 12종 · MCP `2025-06-18` · 읽기 전용.
+한국고문서자료관 소장처 173곳의 문서 목록을 실시간으로 읽습니다(시리즈가 다룬 소장처는 131곳).
+주소 `https://archive-tools-mcp.vercel.app/api/mcp` · 도구 12종 · MCP `2025-06-18` · 읽기 전용 ·
+실측 [19/19 PASS · 골든 평가 10/10](mcp/VERIFICATION.md).
 
 ## 한눈에 보기 — 여기 있는 것 전부
 
 | 하려는 일 | 바로 가기 |
 |---|---|
-| 👀 구경하기 | [갤러리 첫 화면](https://changgi.github.io/archive-tools/examples/) · [「고문서 한 장」 200편](https://changgi.github.io/archive-tools/examples/#browse) · [1분 소개 릴스](https://changgi.github.io/archive-tools/examples/#series) |
+| 👀 구경하기 | [갤러리 첫 화면](https://changgi.github.io/archive-tools/examples/) · [「고문서 한 장」 200편](https://changgi.github.io/archive-tools/examples/#browse)(번호 전 기획 예시 3편 포함 203편) · [1분 소개 릴스](https://changgi.github.io/archive-tools/examples/#series) |
+| 🏛️ 걸어서 보기 | [3D 전시관](https://changgi.github.io/archive-tools/presentation/gallery-3d.html) — 한옥 서원 복도에 걸린 203점의 액자 · [3D 웹 필름](https://changgi.github.io/archive-tools/presentation/3d.html) — 고문서가 입체로 솟는 7장면 · [발표자료](https://changgi.github.io/archive-tools/presentation/) · [21쪽 기획서 PDF](https://changgi.github.io/archive-tools/presentation/files/archive_tools_mcp_proposal.pdf) |
 | 📊 전체를 한 장에 | [**통합 분석**](https://changgi.github.io/archive-tools/examples/analysis.html) — 문서 726건 · 소장처 131곳 · 1403–2000년 · 판독 한자 44,093자 · 원문 인용 763곳 |
 | 🌏 English | [English overview](https://changgi.github.io/archive-tools/examples/en.html) — what the series is and how to explore it |
 | 📦 데이터 | [전체 데이터 묶음 ZIP](https://changgi.github.io/archive-tools/examples/data.zip) — 판독 · 번역 · 해제 · 노트 · 분석 집계(이미지 없음) |

@@ -3,8 +3,25 @@
 //  · imgnode.do   : 문서 한 건의 페이지 목록(JSON: infoTitle · imgItems[].dzi)
 // 예절: 읽기만, 동시 요청 4개 이하, 문서 스스로를 밝히는 UA(브라우저 위장 없음), 실패는 숨기지 않고 표시.
 const SITE = 'https://archive.aks.ac.kr';
+const SITE_HOST = 'archive.aks.ac.kr';
 const VIEWER = `${SITE}/viewer/`;
 const UA = 'archive-tools-mcp/0.1 (+https://github.com/changgi/archive-tools; read-only archival metadata lookup)';
+
+// 이 모듈은 archive.aks.ac.kr만 읽는다. 모델이 준 임의의 http(s) 주소를 그대로 fetch하면
+// 서버가 대신 열어 주는 통로(내부 주소·다른 사이트)가 되므로 호스트를 못 박는다.
+function guardUrl(s) {
+  if (!/^https?:/i.test(s)) return s;
+  let u;
+  try {
+    u = new URL(s);
+  } catch {
+    throw new Error('주소를 읽을 수 없습니다(URL 형식 확인)');
+  }
+  if (u.protocol !== 'https:' || u.hostname.toLowerCase() !== SITE_HOST) {
+    throw new Error(`허용되지 않은 주소(${u.hostname}) — archive.aks.ac.kr만 읽습니다`);
+  }
+  return s;
+}
 
 export const viewerLink = (q) => `${SITE}/viewer/viewer.do#imgnode.do${q}`;
 
@@ -15,7 +32,7 @@ function unescapeHtml(s) {
 }
 
 async function getText(q, timeoutMs = 8000) {
-  const s = String(q == null ? '' : q).trim();
+  const s = guardUrl(String(q == null ? '' : q).trim());
   const url = /^https?:/i.test(s) ? s : VIEWER + (s.startsWith('?') ? 'treeAjax.do' + s : s.replace(/^\/+/, ''));
   const res = await fetch(url, {
     headers: { 'User-Agent': UA, Referer: `${VIEWER}viewer.do`, Accept: 'text/html,application/json;q=0.9,*/*;q=0.8' },
@@ -40,7 +57,7 @@ export function parseNodes(html) {
 }
 
 const normQuery = (q) => {
-  const s = String(q == null ? '' : q).trim();
+  const s = guardUrl(String(q == null ? '' : q).trim());
   if (/^https?:/i.test(s)) return s;
   const i = s.indexOf('?');
   return i > 0 ? s.slice(i) : s.startsWith('?') ? s : '?' + s;

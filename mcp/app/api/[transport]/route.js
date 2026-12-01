@@ -19,6 +19,33 @@ export const dynamic = 'force-dynamic';
 const VERSION = '0.1.0';
 const C = DATA.counts;
 
+// ── 입력 다듬기 ────────────────────────────────────────────────────────
+// 스키마는 느슨하게 받고 여기서 한국어로 안내한다. 모델이 "EP.999"·"ALL"·1500.5 같은 값을
+// 보내도 영어 검증 오류(zod) 대신 무엇을 고쳐야 하는지 바로 알 수 있는 답을 준다.
+const YEAR_MIN = 1000;
+const YEAR_MAX = 2100;
+const intArg = (v, { min, max, fallback = null, label = '값' } = {}) => {
+  if (v === undefined || v === null || (typeof v === 'string' && !v.trim())) return { value: fallback, note: '' };
+  const n = typeof v === 'number' ? v : Number(String(v).replace(/[,_\s]/g, ''));
+  if (!Number.isFinite(n)) return { error: `${label}을(를) 숫자로 읽을 수 없습니다('${v}'). 예: 1592` };
+  if (!Number.isInteger(n)) return { error: `${label}은(는) 정수로 주세요(받은 값 ${v}). 예: 1592` };
+  if (min != null && n < min) return { value: min, note: `${label} ${n}이(가) 범위를 벗어나 최소값 ${min}으로 맞췄습니다` };
+  if (max != null && n > max) return { value: max, note: `${label} ${n}이(가) 범위를 벗어나 최대값 ${max}으로 맞췄습니다` };
+  return { value: n, note: '' };
+};
+const yearArg = (v, label) => intArg(v, { min: YEAR_MIN, max: YEAR_MAX, fallback: null, label });
+const pickPart = (v, allowed, fallback) => {
+  const s = String(v == null ? '' : v).trim().toLowerCase();
+  if (!s) return { value: fallback, note: '' };
+  if (allowed.includes(s)) return { value: s, note: '' };
+  return { error: `part는 ${allowed.map((x) => `"${x}"`).join(' · ')} 가운데 하나입니다(받은 값 '${v}').`
+    + `\n- all: 전문 · ${allowed.filter((x) => x !== 'all').join(' · ')}: 그 부분만`
+    + '\n- 24KB를 넘으면 part로 나눠 받으세요(예: part="reading" → part="story")' };
+};
+const numSchema = (desc) => z.union([z.number(), z.string()]).optional().describe(desc);
+const looseSchema = (desc, def) => z.union([z.string(), z.number()]).default(def).describe(desc);
+const withNotes = (s, notes) => (notes.filter(Boolean).length ? `${s}\n\n※ ${notes.filter(Boolean).join(' · ')}` : s);
+
 const TOOLS = [
   'curation_search', 'curation_item', 'curation_episode', 'curation_people', 'curation_timeline',
   'curation_quotes', 'doc_type', 'curation_stats', 'aks_catalog', 'aks_find', 'aks_manifest', 'health',
@@ -103,27 +130,49 @@ const handler = createMcpHandler(
         query: z.string().default('').describe('찾을 낱말 — 한국어 · 한자 · 이름 · 문서명 일부. 여러 낱말이면 모두 들어간 문서를 먼저 찾고, 없으면 하나라도 들어간 문서를 보여 준다. 비우면 필터만 적용'),
         type: z.string().default('').describe('문서유형 (예: 고신, 교지, 홍패, 호구단자, 명문, 분재기, 편지, 유서)'),
         person: z.string().default('').describe('인물 이름 (예: 이언적, 최진립)'),
-        year_from: z.number().int().min(1000).max(2100).optional().describe('시작 연도'),
-        year_to: z.number().int().min(1000).max(2100).optional().describe('끝 연도'),
+        year_from: numSchema('시작 연도 (1000~2100)'),
+        year_to: numSchema('끝 연도 (1000~2100)'),
         episode: z.string().default('').describe('편 번호 또는 폴더 이름 (예: "17", "EP.17", "dongnakdang")'),
         scope: z.enum(['series', 'all']).default('series').describe('series=정식 200편(726건)만 · all=번호 전 기획 예시 3편(22건) 포함'),
-        limit: z.number().int().min(1).max(20).default(8),
+        limit: numSchema('보여 줄 문서 수 (1~20, 기본 8)'),
       },
       async ({ query, type, person, year_from, year_to, episode, scope, limit }) => {
-        let r = searchDocs({ query, type, person, yearFrom: year_from ?? null, yearTo: year_to ?? null, episode: episode || null, scope, limit });
+        const notes = [];
+        const yf = yearArg(year_from, '시작 연도(year_from)');
+        const yt = yearArg(year_to, '끝 연도(year_to)');
+        if (yf.error) return text(yf.error);
+        if (yt.error) return text(yt.error);
+        if (yf.note) notes.push(yf.note);
+        if (yt.note) notes.push(yt.note);
+        if (yf.value != null && yt.value != null && yf.value > yt.value) {
+          return text(`연도 범위가 거꾸로입니다 — year_from=${yf.value}, year_to=${yt.value}.\n`
+            + `두 값을 바꿔 다시 불러 주세요(예: year_from=${yt.value}, year_to=${yf.value}).\n`
+            + '범위 없이 찾으려면 두 값을 모두 비우면 됩니다.');
+        }
+        const lim = intArg(limit, { min: 1, max: 20, fallback: 8, label: 'limit' });
+        if (lim.error) return text(lim.error);
+        if (lim.note) notes.push(lim.note);
+        if (episode && !episodeByKey(episode)) {
+          return text(`'${episode}' 편을 찾지 못했습니다.\n`
+            + `- 편 번호는 1~${C.episodes} 사이입니다(예: "17", "EP.17").\n`
+            + `- 번호 전 기획 예시 ${C.episodes_pre_series}편은 폴더 이름으로만 찾을 수 있습니다(scope="all").\n`
+            + '- 편 번호 없이 찾으려면 episode를 비우고 query·type·person을 쓰세요.');
+        }
+        if (String(query || '').trim().length > 60) notes.push(`질의가 깁니다(${String(query).trim().length}자) — 낱말 하나로 줄이면 결과가 더 정확합니다`);
+        let r = searchDocs({ query, type, person, yearFrom: yf.value, yearTo: yt.value, episode: episode || null, scope, limit: lim.value });
         let widened = false;
         if (!r.hits.length && scope === 'series') { // 정식 200편에 없으면 번호 전 기획 예시까지 넓혀 본다(숨기지 않고 알린다)
-          const w = searchDocs({ query, type, person, yearFrom: year_from ?? null, yearTo: year_to ?? null, episode: episode || null, scope: 'all', limit });
+          const w = searchDocs({ query, type, person, yearFrom: yf.value, yearTo: yt.value, episode: episode || null, scope: 'all', limit: lim.value });
           if (w.hits.length) {
             r = w;
             widened = true;
           }
         }
         if (!r.hits.length) {
-          return text(`큐레이션에서 '${query || '(필터)'}'에 맞는 문서가 없습니다(편 ${C.episodes} · 문서 ${C.docs}).\n`
+          return text(withNotes(`큐레이션에서 '${query || '(필터)'}'에 맞는 문서가 없습니다(편 ${C.episodes} · 문서 ${C.docs}).\n`
             + '- 표기·연도를 바꿔 보세요(예: "고신" → "교지", "유관순" → "판결문").\n'
             + '- 데이터셋에 없을 수 있습니다 — 이 데이터셋은 사람이 고른 726건입니다(자료관 전체가 아님).\n'
-            + '- 자료관 원본을 직접 훑으려면 aks_catalog → aks_manifest.\n- 문서 유형 이름이 낯설면 doc_type(query="고신")으로 사전을 보세요.');
+            + '- 자료관 원본을 직접 훑으려면 aks_catalog → aks_manifest.\n- 문서 유형 이름이 낯설면 doc_type(query="고신")으로 사전을 보세요.', notes));
         }
         const toks = String(query || '').split(/\s+/).filter(Boolean);
         const lines = r.hits.map((i, k) => {
@@ -136,10 +185,10 @@ const handler = createMcpHandler(
         });
         const modeNote = (r.mode === 'any' ? '\n※ 모든 낱말이 함께 든 문서가 없어, 하나라도 든 문서를 보여 줍니다.' : '')
           + (widened ? `\n※ 정식 200편에는 없고, 번호 전 기획 예시 ${C.episodes_pre_series}편에서 찾았습니다(scope="all").` : '');
-        return text(`「고문서 한 장」 큐레이션 검색 — '${query || '(필터)'}' ${r.total}건 중 ${r.hits.length}건`
+        return text(withNotes(`「고문서 한 장」 큐레이션 검색 — '${query || '(필터)'}' ${r.total}건 중 ${r.hits.length}건`
           + ` (전체 ${C.episodes}편 · 문서 ${C.docs}건)` + modeNote + '\n\n' + lines.join('\n\n')
           + `\n\n→ 전문(판독·번역·해제·링크): curation_item(id="${docRef(DOCS[r.hits[0]])}")`
-          + '\n→ 원문 인용 검색: curation_quotes(query="…") · 인물: curation_people · 연표: curation_timeline');
+          + '\n→ 원문 인용 검색: curation_quotes(query="…") · 인물: curation_people · 연표: curation_timeline', notes));
       });
 
     // ── 2. 문서 상세 ─────────────────────────────────────────────────
@@ -147,15 +196,21 @@ const handler = createMcpHandler(
       '큐레이션 문서 한 건의 전문 — 판독(이미지에서 읽은 글자) · 원문 · 번역 · 해제 · 요약 · 이야기와 전시 웹페이지 · 수업 활동지 · 카드뉴스 · IIIF · 원본 뷰어 링크까지. id는 자료ID 또는 "EP.17#3"(편#순서). part로 읽기/이야기/메타만 골라 받을 수 있다.',
       {
         id: z.string().describe('자료ID(G002+AKS+…) 또는 "EP.17#3" · "dongnakdang#2"'),
-        part: z.enum(['all', 'reading', 'story', 'meta']).default('all').describe('all=전문 · reading=판독·원문·번역·해제 · story=이야기·캡션 · meta=머리 정보와 링크만'),
-        max_chars: z.number().int().min(400).max(6000).default(3000).describe('항목별 글자 상한(원문·번역은 더 넉넉)'),
+        part: looseSchema('all=전문 · reading=판독·원문·번역·해제 · story=이야기·캡션 · meta=머리 정보와 링크만', 'all'),
+        max_chars: numSchema('항목별 글자 상한 400~6000(기본 3000, 원문·번역은 더 넉넉)'),
       },
       async ({ id, part, max_chars }) => {
+        const p = pickPart(part, ['all', 'reading', 'story', 'meta'], 'all');
+        if (p.error) return text(p.error);
+        const mc = intArg(max_chars, { min: 400, max: 6000, fallback: 3000, label: 'max_chars' });
+        if (mc.error) return text(mc.error);
         const i = findDoc(id);
         if (i == null) {
-          return text(`'${id}' 문서를 찾지 못했습니다. 자료ID 전체 또는 "EP.17#3" 형식으로 주세요.\n찾는 법: curation_search(query="…")`);
+          const ep = String(id || '').match(/^\s*(?:EP\.?)?\s*(\d{1,4})\s*#/i);
+          const hint = ep && Number(ep[1]) > C.episodes ? `\n- ${ep[1]}편은 없습니다 — 편 번호는 1~${C.episodes} 사이입니다.` : '';
+          return text(`'${id}' 문서를 찾지 못했습니다. 자료ID 전체 또는 "EP.17#3" 형식으로 주세요.${hint}\n찾는 법: curation_search(query="…")`);
         }
-        return text(itemBody(DOCS[i], part, max_chars));
+        return text(withNotes(itemBody(DOCS[i], p.value, mc.value), [mc.note]));
       });
 
     // ── 3. 편 상세 ───────────────────────────────────────────────────
@@ -163,22 +218,24 @@ const handler = createMcpHandler(
       '「고문서 한 장」 한 편(회차)의 구성 — 제목 · 소장처 · 시대 · 기획 의도 · 큐레이터 노트 · 문서 목록과 이 편의 산출물 링크(전시 웹페이지 · 수업 활동지 · 카드뉴스 · IIIF · 기록 꾸러미). 200편 모두 같은 구조.',
       {
         episode: z.string().describe('편 번호 또는 폴더 이름 (예: "17", "EP.17", "dongnakdang")'),
-        part: z.enum(['all', 'list', 'meta']).default('all').describe('all=전부 · list=문서 목록만 · meta=기획 의도와 링크만'),
+        part: looseSchema('all=전부 · list=문서 목록만 · meta=기획 의도와 링크만', 'all'),
       },
       async ({ episode, part }) => {
+        const p = pickPart(part, ['all', 'list', 'meta'], 'all');
+        if (p.error) return text(p.error);
         const ep = episodeByKey(episode);
-        if (!ep) return text(`'${episode}' 편을 찾지 못했습니다. 1~200 사이 번호 또는 폴더 이름으로 주세요(예: "17").`);
+        if (!ep) return text(`'${episode}' 편을 찾지 못했습니다.\n- 편 번호는 1~${C.episodes} 사이입니다(예: "17", "EP.17").\n- 번호 전 기획 예시 ${C.episodes_pre_series}편은 폴더 이름으로만 찾을 수 있습니다(예: "dongchundang-marriage").`);
         const docs = docsOfEpisode(ep);
         const rows = [`[${ep.ep}] ${ep.title}`, `소장처: ${ep.collection}${ep.kind ? ` · ${ep.kind}` : ''}${ep.region ? ` · ${ep.region}` : ''}`,
           `문서 ${ep.docs}건 · 연도 ${ep.years.length ? `${ep.years[0]}~${ep.years[ep.years.length - 1]}` : '미상'}${ep.emotion ? ` · 정서: ${ep.emotion}` : ''}`];
-        if (part !== 'list') {
+        if (p.value !== 'list') {
           if (ep.purpose) rows.push('', '■ 기획 의도', ep.purpose);
           if (ep.message) rows.push('', '■ 전하고 싶은 것', ep.message);
           if (ep.wish && ep.wish !== ep.message) rows.push('', '■ 큐레이터 노트 — 전하고 싶은 것', ep.wish);
           if (ep.backstage) rows.push('', '■ 만들며 있었던 일', ep.backstage);
           if (ep.question) rows.push('', '■ 남겨 둔 질문', ep.question);
         }
-        if (part !== 'meta') {
+        if (p.value !== 'meta') {
           rows.push('', '■ 문서 목록');
           for (const d of docs) rows.push(`${d.o}. [${docRef(d)}] ${d.year || '연도 미상'} · ${d.type || '유형 미상'} · ${d.title}${d.persons.length ? ` (${d.persons.join(', ')})` : ''}`);
         }
@@ -198,10 +255,12 @@ const handler = createMcpHandler(
       '큐레이션에 나오는 인물 258명 찾아보기 — 이름으로 찾으면 그 사람이 적힌 문서와 편을 보여 준다(여러 편에 걸친 인물 포함). 문서에 적힌 이름만 세며, 같은 이름이 같은 사람인지는 문서로 확인해야 한다.',
       {
         query: z.string().default('').describe('이름 일부 (예: "이언적", "최진립", "김씨")'),
-        limit: z.number().int().min(1).max(60).default(15),
+        limit: numSchema('보여 줄 인물 수 (1~60, 기본 15)'),
       },
       async ({ query, limit }) => {
-        const r = peopleSearch(query, limit);
+        const lim = intArg(limit, { min: 1, max: 60, fallback: 15, label: 'limit' });
+        if (lim.error) return text(lim.error);
+        const r = peopleSearch(query, lim.value);
         if (!r.total) return text(`'${query}' 이름을 찾지 못했습니다. 성 없이 이름만(예: "관순") 또는 다른 표기로 시도해 보세요.`);
         const lines = r.rows.map(([name, idx]) => {
           const eps = [...new Set(idx.map((i) => DOCS[i].ep).filter(Boolean))];
@@ -217,19 +276,32 @@ const handler = createMcpHandler(
     server.tool('curation_timeline',
       '큐레이션 문서 726건의 연표 — 연도 범위로 그 시대 문서를 시간순으로 본다(연대 미상 52건 제외). 연도는 문서명·연호에서 읽은 값이고, 추정·자료관 연대는 데이터에 근거가 표시돼 있다.',
       {
-        year_from: z.number().int().min(1000).max(2100).optional().describe('시작 연도 (예: 1592)'),
-        year_to: z.number().int().min(1000).max(2100).optional().describe('끝 연도 (예: 1700)'),
+        year_from: numSchema('시작 연도 (예: 1592)'),
+        year_to: numSchema('끝 연도 (예: 1700)'),
         episode: z.string().default('').describe('한 편 안에서만 볼 때(예: "17")'),
-        limit: z.number().int().min(1).max(60).default(25),
+        limit: numSchema('보여 줄 문서 수 (1~60, 기본 25)'),
       },
       async ({ year_from, year_to, episode, limit }) => {
-        const r = timelineDocs({ yearFrom: year_from ?? null, yearTo: year_to ?? null, episode: episode || null, limit });
+        const notes = [];
+        const yf = yearArg(year_from, '시작 연도(year_from)');
+        const yt = yearArg(year_to, '끝 연도(year_to)');
+        if (yf.error) return text(yf.error);
+        if (yt.error) return text(yt.error);
+        if (yf.note) notes.push(yf.note);
+        if (yt.note) notes.push(yt.note);
+        if (yf.value != null && yt.value != null && yf.value > yt.value) {
+          return text(`연도 범위가 거꾸로입니다 — year_from=${yf.value}, year_to=${yt.value}. 두 값을 바꿔 다시 불러 주세요.`);
+        }
+        const lim = intArg(limit, { min: 1, max: 60, fallback: 25, label: 'limit' });
+        if (lim.error) return text(lim.error);
+        if (lim.note) notes.push(lim.note);
+        const r = timelineDocs({ yearFrom: yf.value, yearTo: yt.value, episode: episode || null, limit: lim.value });
         if (!r.total) return text('그 범위에 연대가 적힌 문서가 없습니다. 범위를 넓히거나 curation_search(type=…)로 찾아보세요.');
         const lines = r.rows.map((d) => `${d.year} · [${docRef(d)}] ${d.type || '유형 미상'} · ${oneLine(d.title, 70)}`);
-        return text(`연표 ${year_from ?? C.span[0]}~${year_to ?? C.span[1]} — ${r.total}건 중 ${r.rows.length}건(시간순)\n\n`
+        return text(withNotes(`연표 ${yf.value ?? C.span[0]}~${yt.value ?? C.span[1]} — ${r.total}건 중 ${r.rows.length}건(시간순)\n\n`
           + lines.join('\n')
           + `\n\n※ 전체 연대 범위 ${C.span[0]}–${C.span[1]}년 · 연대가 적히지 않은 문서는 이 목록에서 빠집니다.`
-          + `\n→ 전문: curation_item(id="${docRef(r.rows[0])}")`);
+          + `\n→ 전문: curation_item(id="${docRef(r.rows[0])}")`, notes));
       });
 
     // ── 6. 인용 ─────────────────────────────────────────────────────
@@ -237,10 +309,12 @@ const handler = createMcpHandler(
       '문서 위에 적힌 문장 763곳 — "현대어 풀이(原文)" 쌍으로 검색한다. 각주·강의·전시에 그대로 인용할 수 있는 원문과 그 뜻. 낱말 또는 한자로 찾는다.',
       {
         query: z.string().default('').describe('찾을 낱말 · 한자 (예: "농사", "課農桑", "어머니")'),
-        limit: z.number().int().min(1).max(30).default(15),
+        limit: numSchema('보여 줄 인용 수 (1~30, 기본 15)'),
       },
       async ({ query, limit }) => {
-        const rows = quotesSearch(query, limit);
+        const lim = intArg(limit, { min: 1, max: 30, fallback: 15, label: 'limit' });
+        if (lim.error) return text(lim.error);
+        const rows = quotesSearch(query, lim.value);
         if (!rows.length) return text(`'${query}'가 든 인용을 찾지 못했습니다. 더 짧은 낱말이나 한자 한두 자로 시도해 보세요.`);
         const lines = rows.map(([q, d], k) => `${k + 1}. "${q.h}" (${q.o})\n   — [${docRef(d)}] ${d.year || ''} ${oneLine(d.title, 60)}`);
         return text(`원문 인용 ${rows.length}곳${query ? ` — '${query}'` : ''}\n\n` + lines.join('\n')
@@ -328,9 +402,11 @@ const handler = createMcpHandler(
         group: z.string().default('').describe('분류 (문중 · 서원향교 · 박물관도서관 · 공공기관 · 사찰 · 촌락 · 개인 · 기타)'),
         region: z.string().default('').describe('지역 또는 지명 (예: "경상북도", "경주", "제주")'),
         query: z.string().default('').describe('소장처 이름 일부 (예: "독락당", "경성당")'),
-        limit: z.number().int().min(1).max(80).default(30),
+        limit: numSchema('보여 줄 소장처 수 (1~80, 기본 30)'),
       },
       async ({ group, region, query, limit }) => {
+        const lim = intArg(limit, { min: 1, max: 80, fallback: 30, label: 'limit' });
+        if (lim.error) return text(lim.error);
         const q = String(query || '').toLowerCase();
         const rows = CATALOG_COLLECTIONS.filter((c) => (!group || c.group.includes(group))
           && (!region || c.region.includes(region) || c.name.includes(region))
@@ -341,10 +417,10 @@ const handler = createMcpHandler(
           return text(`조건에 맞는 소장처가 없습니다. 분류: ${Object.entries(groups).map(([k, v]) => `${k} ${v}`).join(' · ')}\n`
             + '이름 찾기는 aks_find(query="…")를 쓰세요.');
         }
-        const lines = rows.slice(0, limit).map((c) => `[${c.id}] ${c.group} > ${c.region || '—'} > ${c.name}\n   → aks_manifest(name="${c.name}")`);
+        const lines = rows.slice(0, lim.value).map((c) => `[${c.id}] ${c.group} > ${c.region || '—'} > ${c.name}\n   → aks_manifest(name="${c.name}")`);
         return text(`한국고문서자료관 소장처 ${rows.length}곳 (전체 ${CATALOG_COLLECTIONS.length}곳 · 분류: ${Object.entries(groups).map(([k, v]) => `${k} ${v}`).join(' · ')})\n\n`
           + lines.join('\n')
-          + (rows.length > limit ? `\n…외 ${rows.length - limit}곳 — limit을 올리거나 group·region으로 좁히세요.` : '')
+          + (rows.length > lim.value ? `\n…외 ${rows.length - lim.value}곳 — limit을 올리거나 group·region으로 좁히세요.` : '')
           + '\n\n※ 문서 목록은 실시간 조회입니다(사이트 응답에 따라 시간이 걸릴 수 있음).');
       });
 
@@ -353,9 +429,11 @@ const handler = createMcpHandler(
       '소장처 이름으로 한국고문서자료관 찾기 — "동춘당 송준길", "독락당", "경성당"처럼 부르는 이름으로 후보와 data_url을 찾는다. aks_manifest에 이름을 그대로 넘겨도 된다.',
       {
         query: z.string().describe('소장처 이름 또는 그 일부 (지역명 · 성씨 · 인물명도 됨)'),
-        limit: z.number().int().min(1).max(20).default(8),
+        limit: numSchema('보여 줄 후보 수 (1~20, 기본 8)'),
       },
       async ({ query, limit }) => {
+        const lim = intArg(limit, { min: 1, max: 20, fallback: 8, label: 'limit' });
+        if (lim.error) return text(lim.error);
         const toks = String(query || '').toLowerCase().split(/\s+/).filter(Boolean);
         const scored = CATALOG_COLLECTIONS.map((c) => {
           const hay = `${c.group} ${c.region} ${c.name}`.toLowerCase();
@@ -364,7 +442,7 @@ const handler = createMcpHandler(
         }).filter((x) => x.hit > 0).sort((a, b) => b.hit - a.hit || a.c.name.localeCompare(b.c.name));
         if (!scored.length) return text(`'${query}'로 찾지 못했습니다. 지역명·성씨·인물명 등 다른 낱말로 시도하거나 aks_catalog로 목록을 보세요.`);
         const full = scored.filter((x) => x.hit === toks.length);
-        const rows = (full.length ? full : scored).slice(0, limit);
+        const rows = (full.length ? full : scored).slice(0, lim.value);
         return text(`'${query}' — ${rows.length}곳${full.length ? '' : ' (모든 낱말이 맞는 곳은 없어 일부만 맞는 곳을 보여 줍니다)'}\n\n`
           + rows.map(({ c }) => `[${c.id}] ${c.group} > ${c.region || '—'} > ${c.name}\n   → aks_manifest(name="${c.name}")`).join('\n')
           + '\n\n※ aks_manifest는 이 소장처의 문서 트리를 실시간으로 읽습니다.');
@@ -377,12 +455,29 @@ const handler = createMcpHandler(
         name: z.string().default('').describe('소장처 이름 (aks_find · aks_catalog로 확인)'),
         data_url: z.string().default('').describe('소장처 data-url (?itemId=book&…) — 이름 대신 직접 줄 때'),
         match: z.string().default('').describe('문서명 정규식 (예: "유지|소지", "상량문") — 비우면 전부'),
-        limit: z.number().int().min(1).max(50).default(20).describe('보여 줄 문서 수'),
-        pages: z.number().int().min(0).max(20).default(0).describe('페이지 수를 조회할 문서 수(0이면 조회 안 함 — 가장 빠름)'),
+        limit: numSchema('보여 줄 문서 수 (1~50, 기본 20)'),
+        pages: numSchema('페이지 수를 조회할 문서 수 0~20(0이면 조회 안 함 — 가장 빠름)'),
       },
       async ({ name, data_url, match, limit, pages }) => {
+        const lim = intArg(limit, { min: 1, max: 50, fallback: 20, label: 'limit' });
+        if (lim.error) return text(lim.error);
+        const pg = intArg(pages, { min: 0, max: 20, fallback: 0, label: 'pages' });
+        if (pg.error) return text(pg.error);
         let target = null;
         if (data_url) {
+          // 이 서버는 archive.aks.ac.kr만 읽는다 — 다른 주소를 받으면 서버가 대신 요청하는 통로가 된다.
+          const u = String(data_url).trim();
+          let host = '';
+          try {
+            if (/^https?:/i.test(u)) host = new URL(u).hostname.toLowerCase();
+          } catch { host = ''; }
+          const pathOnly = u.startsWith('?') || (!/^https?:/i.test(u) && u.includes('itemId='));
+          if (!pathOnly && host !== 'archive.aks.ac.kr') {
+            return text(`data_url은 한국고문서자료관(https://archive.aks.ac.kr) 주소만 받습니다 — 받은 값: ${u.slice(0, 80)}\n`
+              + '이 서버는 읽기 전용이며, 다른 주소를 대신 열지 않습니다.\n'
+              + '- 소장처 이름으로 찾으려면 aks_find(query="…") → name을 주세요.\n'
+              + '- 자료관 뷰어 주소라면 https://archive.aks.ac.kr/… 형태로 주세요.');
+          }
           target = { name: name || '(직접 지정)', data_url, group: '', region: '' };
         } else if (name) {
           const toks = name.toLowerCase().split(/\s+/).filter(Boolean);
@@ -414,9 +509,9 @@ const handler = createMcpHandler(
             + '\n※ 사이트가 응답하지 않았거나 소장처에 공개 문서가 없을 수 있습니다. 브라우저로 확인: https://archive.aks.ac.kr');
         }
         const matched = re ? t.docs.filter((d) => re.test(d.name)) : t.docs;
-        const shown = matched.slice(0, limit);
+        const shown = matched.slice(0, lim.value);
         let pagesInfo = { rows: [], failed: 0, elapsedMs: 0 };
-        if (pages > 0) pagesInfo = await aks.pagesFor(shown.slice(0, pages), { max: pages, concurrency: 4, budgetMs: 10000 });
+        if (pg.value > 0) pagesInfo = await aks.pagesFor(shown.slice(0, pg.value), { max: pg.value, concurrency: 4, budgetMs: 10000 });
         const pageOf = new Map(pagesInfo.rows.map((r) => [r.id, r.pages]));
         const lines = shown.map((d, k) => {
           const p = !pageOf.has(d.id) ? '' : pageOf.get(d.id) == null ? ' · 페이지 조회 실패' : ` · ${pageOf.get(d.id)}장`;
@@ -428,7 +523,7 @@ const handler = createMcpHandler(
           + (t.truncated ? ' · ※ 사이트 응답 한도로 일부만 읽었습니다(더 보려면 match로 좁히세요)' : '')
           + `\n\n${lines.join('\n')}`
           + (matched.length > shown.length ? `\n…외 ${matched.length - shown.length}건 — limit을 올리거나 match로 좁히세요.` : '')
-          + (pages > 0 ? `\n※ 페이지 수 ${pagesInfo.rows.filter((r) => r.pages != null).length}건 조회${pagesInfo.failed ? ` · 실패 ${pagesInfo.failed}건` : ''} — 원본은 자료관 사이트에서 확인하세요.` : '')
+          + (pg.value > 0 ? `\n※ 페이지 수 ${pagesInfo.rows.filter((r) => r.pages != null).length}건 조회${pagesInfo.failed ? ` · 실패 ${pagesInfo.failed}건` : ''} — 원본은 자료관 사이트에서 확인하세요.` : '')
           + `\n※ 수집·내려받기는 이 저장소의 harvest.py(플러그인)로 합니다. 이 도구는 읽기 전용 조회입니다.`);
       });
 
