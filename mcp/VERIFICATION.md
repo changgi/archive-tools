@@ -135,3 +135,31 @@ $ node mcp/scripts/client-check.mjs https://archive-tools-mcp.vercel.app/api/mcp
 
 - Vercel 대시보드에서 별도 커스텀 도메인 연결은 하지 않았습니다(필요 없으면 그대로).
 - `aks_*` 실시간 도구는 archive.aks.ac.kr 상태에 따라 느려지거나 실패할 수 있습니다(응답에 그대로 표시).
+
+## 7. 도구 주석 재실측 — 2026-12-01 (운영)
+
+정적 데이터셋만 읽는 도구 9종(`curation_*` 7종 · `doc_type` · `health`)의 `openWorldHint`를 `false`로 정정했습니다. 외부 세계(한국고문서자료관)를 실제로 조회하는 도구는 `aks_*` 3종뿐입니다. 도구 이름·설명·응답 계약은 바뀌지 않았습니다.
+
+```
+$ python3 mcp/scripts/verify_endpoint.py --url https://archive-tools-mcp.vercel.app/api/mcp --repeat 2
+initialize: protocol=2025-06-18 · server=mcp-typescript server on vercel/0.1.0 · instructions=452자 · session_header=none(stateless)
+tools/list: 12종
+  - curation_search    readOnly=True idempotent=True openWorld=False
+  - curation_item      readOnly=True idempotent=True openWorld=False
+  - curation_episode   readOnly=True idempotent=True openWorld=False
+  - curation_people    readOnly=True idempotent=True openWorld=False
+  - curation_timeline  readOnly=True idempotent=True openWorld=False
+  - curation_quotes    readOnly=True idempotent=True openWorld=False
+  - doc_type           readOnly=True idempotent=True openWorld=False
+  - curation_stats     readOnly=True idempotent=True openWorld=False
+  - aks_catalog        readOnly=True idempotent=True openWorld=True
+  - aks_find           readOnly=True idempotent=True openWorld=True
+  - aks_manifest       readOnly=True idempotent=True openWorld=True
+  - health             readOnly=True idempotent=True openWorld=False
+RESULT: PASS — 19/19건 · 같은 질의 2회 실행 바이트 일치(해시 1개)
+```
+
+- `tools/list` 출력의 `openWorld=True` 3회 · `False` 9회 — 위 표와 일치합니다.
+- `curation_search("혼인")` → 27건 중 3건(EP.162#2 · EP.142#1 · EP.57#1), 1,591 B — 데이터 계약 불변 확인.
+- 검증 스크립트도 새 계약을 봅니다: `verify_endpoint.py`는 도구별 기대값, `ci-verify.mjs`는 `STATIC` 집합이 `aks_*` 아닌 9종과 정확히 같은지 확인.
+- GitHub Actions `mcp` run [46651621477](https://github.com/changgi/archive-tools/actions/runs/46651621477) — success(정적 21건 · 빌드 · 로컬 실측).
