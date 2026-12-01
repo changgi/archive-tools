@@ -142,7 +142,7 @@ def main():
     p.check('curation_quotes("농사")', lambda: p.tool('curation_quotes', {'query': '농사'}), N, expect='원문 인용')
     p.check('doc_type("홍패")', lambda: p.tool('doc_type', {'query': '홍패'}), N, expect='■ 홍패')
     p.check('curation_lacuna("EP.02#2") — 二十□行 → 日', lambda: p.tool('curation_lacuna', {'id': 'EP.02#2'}), N, expect=('二十⟦□⟧行', '日 — 신뢰도 높음'))
-    p.check('curation_lacuna("EP.145#1") — 兼□□使 → 防禦', lambda: p.tool('curation_lacuna', {'id': 'EP.145#1'}), N, expect=('兼⟦□□⟧使', '防禦 — 신뢰도 중간'))
+    p.check('curation_lacuna("EP.145#1") — 兼□□使 → 防禦', lambda: p.tool('curation_lacuna', {'id': 'EP.145#1'}), N, expect=('兼⟦□□⟧使', '防禦 — 신뢰도 높음'))
     p.check('curation_lacuna(ep="145") — 편 단위 요약', lambda: p.tool('curation_lacuna', {'ep': '145'}), N, expect='최우선 후보')
     p.check('curation_lacuna() — 데이터셋 개요', lambda: p.tool('curation_lacuna'), N, expect='빈칸')
     p.check('curation_stats()', lambda: p.tool('curation_stats'), N, expect='sha256')

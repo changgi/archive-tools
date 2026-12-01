@@ -334,9 +334,9 @@ def contract_checks(c: Client):
                 "누락: " + ", ".join(miss) if miss else f"{r['bytes']}B"))
 
     r2 = c.call("curation_lacuna", {"id": "EP.145#1"})
-    want2 = ["兼⟦□□⟧使", "防禦 — 신뢰도 중간", "④ 코퍼스 교차"]
+    want2 = ["兼⟦□□⟧使", "防禦 — 신뢰도 높음", "④ 코퍼스 교차"]
     miss2 = [w for w in want2 if w not in r2["text"]]
-    out.append(("curation_lacuna(id=EP.145#1) — 兼□□使 → 防禦(중간)", not miss2 and not r2["error"],
+    out.append(("curation_lacuna(id=EP.145#1) — 兼□□使 → 防禦(높음)", not miss2 and not r2["error"],
                 "누락: " + ", ".join(miss2) if miss2 else f"{r2['bytes']}B"))
     return out
 
