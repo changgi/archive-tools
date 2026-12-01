@@ -596,7 +596,7 @@ $ node mcp/scripts/ci-verify.mjs
 | `mcp` | [46756418475](https://github.com/changgi/archive-tools/actions/runs/46756418475) | **success** |
 | `deploy-prebuilt` | [46756418527](https://github.com/changgi/archive-tools/actions/runs/46756418527) | **success** |
 | `pages` | [46757707256](https://github.com/changgi/archive-tools/actions/runs/46757707256) | **success** |
-| `selftest` | [46757710599](https://github.com/changgi/archive-tools/actions/runs/46757710599) | **success** (plugin 6 job) |
+| `selftest` | [46757710599](https://github.com/changgi/archive-tools/actions/runs/46757710599) · 최종 상태 재확인 [46760011965](https://github.com/changgi/archive-tools/actions/runs/46760011965)(workflow_dispatch) | **success** (plugin 6 job) |
 
 첫 푸시(`e3bf2a9e`)에서 `mcp`가 **실패**했습니다 — `verify_endpoint.py`의 `EP.145#1` 기대값이 `防禦 — 신뢰도 중간`이었는데
 엔진이 정확해져 `높음`을 냈기 때문입니다. 기대값을 `높음`으로 갱신(`5bb8a91f`)한 뒤 전 워크플로가 통과했습니다.
