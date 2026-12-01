@@ -450,6 +450,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       }
       if (!item) {
         if (/^⑤/.test(ln.trim())) addLinks(out.links, ln);
+        if (/^미확정 추정 가설 — 원문 □ 불변/.test(ln)) { out.notes.push(ln.trim()); continue; }
         if (/^※/.test(ln.trim())) {
           if (/직접 입력한 텍스트라|미확정 추정 가설/.test(ln)) out.notes.push(ln.trim());
           else out.warn.push(ln.trim());
@@ -476,6 +477,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
         mode = 'alt'; continue;
       }
       if (/^⑤/.test(ln.trim())) { addLinks(item.links, ln); continue; }
+      if (/^미확정 추정 가설 — 원문 □ 불변/.test(ln)) { out.notes.push(ln.trim()); continue; }
       if (/^※/.test(ln.trim())) {
         if (/직접 입력한 텍스트라|미확정 추정 가설/.test(ln)) out.notes.push(ln.trim());
         else out.warn.push(ln.trim());

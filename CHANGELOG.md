@@ -1,5 +1,11 @@
 # 변경 기록
 
+## 빈칸(□) 임의 텍스트 추론 · 체험관 입력/딥링크 · 3D 전시관 연결 (2026-12-02)
+- **`curation_lacuna(text=…)`** — id·ep 없이 □를 넣은 임의의 한문(최대 2,000자)을 넣으면 규칙 34종과 코퍼스 748건의 문맥을 대조해 즉시 후보·신뢰도·근거를 냅니다(`doc_type`으로 규칙을 좁힘). 파이썬(`lacuna_infer.py --text --ref-curation`)과 자바스크립트(`analyzeQuery`)가 같은 문구·같은 점수를 내며, `mcp/scripts/lacuna_text_parity.mjs`가 임의 텍스트 6종·안내 문구 5종을 1:1 대조(불일치 0건). 빈 값·공백만·□ 없음·2,000자 초과는 크래시 없이 한국어 안내
+- **체험관** `presentation/lacuna.html`: 「직접 한문 입력 테스트」 탭(예시 4종)과 `?id=EP.145#1`·`?ep=2` 딥링크. 편 단위 응답은 □ 있는 문서 목록으로 보여 주고 누르면 그 문서로 이동. 390×844 감사 PASS · WCAG AA 대비 · `prefers-reduced-motion` 준수
+- **3D 전시관** `examples/museum.html`: 지금 앞에 있는 편에 □가 있으면 HUD 「□ 빈칸 근거 · EP.n」, 패널에 「빈칸(□) 추정 근거 보기 →」 — `presentation/lacuna.html?id=…`로 이어집니다(□ 있는 91편 · 문서 179건 · 본문 743자리)
+- 검증: selftest · 문서 808자리 불일치 0 · ci-verify 29건 · verify_endpoint 26/26(로컬)·28/28(운영) · stress_edge 66/66 · golden 10/10 — [VERIFICATION.md 13절](mcp/VERIFICATION.md)
+
 ## 진입점 · 엣지케이스 · 3D 체감 속도 (2026-12-01)
 - **예시 203편 손 화면 가로 넘침**: 전시 웹페이지의 `.panel` 그리드가 모바일에서 내용의 최소 폭(692px)만큼 벌어져 문서 폭이 1145px가 되고, 본문·원문 이미지가 화면 밖으로 잘렸음(iPhone 13 실측). `.panel>*{min-width:0}` 한 줄로 문서 폭 1145 → 390, 203편 소급 적용
 - **3D 첫 화면**: `presentation/3d.html`의 396KB `@font-face` 다섯 벌이 `<style>` 밖에 있어 한 번도 적용되지 않으면서 원문이 스트리밍되는 동안 글자로 비치던 것을 제거(gzip 2.28MB → 1.97MB). 로딩 화면에 실제 3D 전시관 포스터(46KB · preload · `fetchpriority="high"`)와 "기다리는 동안 200편 갤러리 보기" 안내 — 느린 4G에서 로딩 안내가 사라지는 때 21.2초 → 18.1초, 첫 그림 764ms → 544ms

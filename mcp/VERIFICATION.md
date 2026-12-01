@@ -634,3 +634,142 @@ POST    /api/mcp  → 200 · Access-Control-Allow-Origin: * · curation_lacuna("
 
 - 원문·판독 데이터 변경 **0건** (CI가 매 실행 `docs` 원문을 비교) · 데이터 지문 `sha256 5fe988d2…`
 - 도구 13종 전부 readOnly · idempotent · `openWorld`는 `aks_*` 3종만 · 응답 24KB 상한 · 같은 입력 → 같은 바이트
+
+---
+
+## 13. 임의 텍스트 추론 · 체험관 입력·딥링크 · 3D 전시관 연결 — 2026-12-02 (운영)
+
+`curation_lacuna`에 **임의 텍스트(`text`) 추론**을 넣고, 발표 허브 체험관(`presentation/lacuna.html`)에
+**「직접 한문 입력 테스트」 탭**과 **`?id=`·`?ep=` 딥링크**를 붙였습니다. 3D 가상 전시관
+(`examples/museum.html`)에서는 지금 앞에 있는 편에 □가 있으면 체험관으로 이어집니다.
+원문 불변·readOnly·idempotent·24KB 상한·같은 입력 → 같은 바이트 계약은 그대로입니다.
+
+### 13-1. 도구 계약에 더한 것
+
+| 입력 | 뜻 |
+|---|---|
+| `text` | □(빈칸)를 넣은 임의의 고문서 한문 — 최대 2,000자. `id`·`ep` 없이 이것만 주면 코퍼스 748건을 기준으로 즉시 추론 |
+| `doc_type` | `text`의 문서 유형(선택). 규칙의 유형 정합(`types`)에 씀 — 예: 전령·간찰·차첩·소지 |
+
+- 우선순위: `id` > `ep` > `text` > 데이터셋 개요. `text`와 함께 `id`·`ep`가 오면 그쪽을 먼저 보고,
+  응답 끝에 `※ text도 함께 왔지만 id·ep를 먼저 봤습니다`로 밝힙니다.
+- 실패는 크래시 없이 한국어 한 줄:
+  - 빈 값·공백만 → `text가 비었습니다 — □(빈칸)를 넣은 한문 한두 줄을 주세요. 예: text="陰曆八月二十□行 景孝殿忌辰祭"`
+  - □ 없음 → `text에 □(빈칸)가 없습니다 — … 지워졌거나 읽지 못한 자리를 □로 바꿔 다시 보내 주세요.`
+  - 2,000자 초과 → `text는 2,000자까지입니다 — 받은 값 2,001자. …`
+- 응답은 문서 조회와 **같은 줄 모양**입니다 — 빈칸마다 `문맥 ⟦□⟧` · `후보: 글자 — 신뢰도 (점수)` ·
+  `근거 ②/④/④-b …` · `대안: …`, 끝에 `미확정 추정 가설 — 원문 □ 불변`.
+
+### 13-2. 실측 — 로컬 빌드 산출물
+
+```
+verify_endpoint.py --url http://127.0.0.1:3111/api/mcp --repeat 3 --skip-live
+curation_lacuna(text="陰曆八月二十□行 景孝殿忌辰祭") — 日          PASS  1,696B  0.19s
+curation_lacuna(text="兼□□使爲差定事", doc_type="전령") — 防禦      PASS  2,033B  0.18s
+curation_lacuna(text 공백만) — 한국어 안내                       PASS    137B
+curation_lacuna(text □ 없음) — 한국어 안내                      PASS    209B
+curation_lacuna(text 2,001자) — 한국어 거부                     PASS    181B
+RESULT: PASS — 26/26건 · 같은 질의 3회 실행 바이트 일치(해시 1개)
+```
+
+```
+stress_edge.py --url … --repeat 3 --skip-live
+PASS  text 공백만 · text 줄바꿈·탭만 · text □ 없음 · text 2,001자(상한 초과) · text 2,000자(상한 바로 아래)
+      · text □만 있음 · text 이모지·기호 섞임 · text 여러 줄(2자리) · text + 없는 문서 id · text + 있는 문서 id(id 우선)
+      · text + doc_type 모르는 유형 · text + field=read
+RESULT: PASS — 엣지케이스 62/62건 · 모호한 안내 0건
+```
+
+### 13-3. Python ↔ JS 1:1 대조 — 임의 텍스트 6종 · 불일치 0건
+
+`lacuna_infer.py --text … --ref-curation mcp/data/curation.json`과 `lib/lacuna.js`의 `analyzeQuery`가
+**같은 후보·같은 점수·같은 출처**를 내는지 대조합니다(`mcp/scripts/lacuna_text_parity.mjs`).
+
+```
+$ node mcp/scripts/lacuna_text_parity.mjs
+  ✓ 1. 陰曆八月二十□行 景孝殿忌辰祭     1자리 · 日(높음 0.62) · 코퍼스 0건
+  ✓ 2. 兼□□使爲差定事                1자리 · 防禦(높음 0.82) · 코퍼스 4건
+  ✓ 3. 伏□ 尊照 上狀                 1자리 · 惟(높음 0.93) · 코퍼스 5건
+  ✓ 4. 贈嘉善大夫 □曹參判兼同知經筵      1자리 · 吏(높음 0.64) · 코퍼스 8건
+  ✓ 5. 右謹□ 伏惟 尊體候萬安           1자리 · 拜(중간 0.44) · 코퍼스 0건
+  ✓ 6. 崇禎紀元後四乙卯三月□日 …         2자리 · 一(낮음 0.26)
+  ✓ 안내 문구 일치 — 빈 값 · 공백만 · 줄바꿈·탭만 · □ 없음 · 2,001자
+임의 텍스트 6종 · 빈칸 7자리(8자) · 대조 6건 · 불일치 0건
+```
+
+문서 코퍼스 대조도 그대로입니다 — `lacuna_parity.mjs` **748문서 · 808자리 · 불일치 0건**.
+이번에 회차 없는 문서의 키를 `PS#n` → `slug#o`로 맞춰, 두 판이 서버 `docRef`와 같은 출처 이름을 씁니다.
+
+### 13-4. 체험관 — 직접 입력 · 딥링크 (390×844)
+
+- `?id=EP.145#1` → `EP.145#1` 문서를 바로 호출(주소의 `#1`은 조각이라 `?id=EP.145`와 합쳐 읽음), `?ep=2` → 그 편의 □ 있는 문서 목록.
+- 「직접 한문 입력 테스트」 탭 — 한문(2,000자·`Ctrl`+`Enter`)과 문서 유형(선택), 예시 프리셋 4종(兼□□使·伏□·□曹·二十□行).
+- 결과 뒤 주소도 `?id=EP.145#1`·`?ep=2`로 동기화 — 그대로 복사해 공유하면 같은 화면이 열립니다.
+
+```
+$ python3 tools/web-ui-audit.py --url https://changgi.github.io/archive-tools/presentation/lacuna.html
+    뷰포트 390×844 · 문서 폭 390 · 누를 것 15개 · OK — 결함 없음
+
+(같은 잣대로 화면 안에서 잰 세 모드 — 문서 · 편 · 입력)
+(?id=EP.145#1) 문서 폭 390 · 넘침 0 · 겹침 0 · 11px 미만 0 · 24px 미만 누를 것 0
+(?ep=2)        문서 폭 390 · 넘침 0 · 겹침 0
+(입력 모드)     문서 폭 390 · 넘침 0 · 겹침 0 · 콘솔 오류 0
+```
+
+- 대비(WCAG AA) — 본문·보조 글자·칩·표·경고 상자 전부 4.5:1 이상. 버튼은 그라데이션 바탕이라
+  배경색 계산에서 투명으로 잡히는 1건이 남지만, 실제 값은 글자 `#1b1409` 대 바탕 `#D8A869` **8.45:1**(밝은 끝 12.15:1).
+- `prefers-reduced-motion: reduce` — 전환·애니메이션·부드러운 스크롤을 끕니다.
+- 허브(`presentation/index.html`)도 같은 날 390×844 **PASS**(추가한 `code` 라벨이 9.9px이던 것을 본문 글자로 바꿈).
+
+### 13-5. 3D 전시관 — 편별 빈칸 근거로 잇기
+
+- 편마다 본문 □를 엔진과 같은 기준(해설·범례 문구 속 기호 제외)으로 세어 데이터에 싣습니다 —
+  **91편 · 문서 179건(회차 있는 문서 170건) · 본문 743자리**. 756자리 가운데 13자리는 해설·범례 문구 속 기호입니다.
+  (「□가 있는 문서 186건」은 그 기호까지 포함한 수 — 본문만 세면 original 174 · read 92 · 합집합 179.)
+- HUD 「□ 빈칸 근거 · EP.n」 — 앞에 있는 편에 □가 있을 때만 나타나고, 오버레이(패널)가 열리면 패널 안
+  「빈칸(□) 추정 근거 보기 →」 버튼으로 바뀝니다. 둘 다 `../presentation/lacuna.html?id=EP.x#y`.
+- 재생성 결과는 기존 배포본과 **데이터(`lc`) 추가와 위 UI 변경 밖에 차이 없음**(OG·도움말·모바일 규칙 그대로).
+  `#ep17` 딥링크·영상관(`?hall=video`)·203편 `exhibit.html`은 손대지 않았습니다.
+
+```
+$ python3 tools/web-ui-audit.py --url https://changgi.github.io/archive-tools/examples/museum.html#ep17
+    뷰포트 390×844 · 문서 폭 390 · 누를 것 12개 · OK — 결함 없음
+(#ep2 · #ep17 · 영상관 모두 넘침 0 · 겹침 0 · 콘솔 오류 0, HUD/progress 겹침 없음)
+```
+
+끝에서 끝까지(운영): `#ep17` → HUD `?id=EP.17#5` → 3D 패널 버튼 → 체험관이 `EP.17#5`를 열어 □ 결과를 보여 줌.
+
+### 13-6. CI · 배포 — commit `9afc87f0`
+
+| 워크플로 | 실행 | 결과 |
+|---|---|---|
+| `mcp` | [46769438496](https://github.com/changgi/archive-tools/actions/runs/46769438496) | **success** (정적 29건 · 빌드 · 로컬 실측 26/26) |
+| `deploy-prebuilt` | [46769438157](https://github.com/changgi/archive-tools/actions/runs/46769438157) | **success** (prebuilt · 프로덕션 앨리어스 실측) |
+| `pages` | [46769435624](https://github.com/changgi/archive-tools/actions/runs/46769435624) | **success** |
+| `selftest` | [46769438097](https://github.com/changgi/archive-tools/actions/runs/46769438097) | **success** (plugin 6 job) |
+
+CI의 정적 검증에 이번 판 검사를 더했습니다 — `curation_lacuna(text="兼□□使爲差定事") → 防禦(높음) · 코퍼스 4건`,
+`text 인자 안내(빈 값 · □ 없음 · 2,000자 초과)`, `text · doc_type 스키마 선언` (전부 통과 29건).
+
+### 13-7. 운영 실측 — 2026-12-02 08:2x (KST)
+
+```
+verify_endpoint.py --url https://archive-tools-mcp.vercel.app/api/mcp --repeat 5
+  curation_lacuna(text=…) 5건 포함            PASS
+RESULT: PASS — 28/28건 · 같은 질의 5회 실행 바이트 일치(해시 1개)
+
+golden_10.py                                  PASS — 10/10문항 · 도구 계약 3/3 (25회 호출)
+stress_edge.py --repeat 5                     PASS — 엣지케이스 66/66건 · 모호한 안내 0건
+load_fuzz.py --parallel 15 --rounds 2         부하 PASS · 퍼징 19/19 PASS · 생존 PASS
+```
+
+교차 출처(브라우저 직접 호출): `OPTIONS → 204 · Access-Control-Allow-Origin: *`,
+`POST text="兼□□使爲差定事" → 防禦 — 신뢰도 높음 (0.82)`.
+
+체험관·전시관(운영, 390×844): 딥링크 2종 · 직접 입력 · □ 없음 안내 · 3D HUD/패널 링크 · 3D→체험관 이동 모두 PASS, 콘솔 오류 0.
+
+### 13-8. 이번 판에서도 그대로인 것
+
+- 원문·판독 데이터 변경 **0건** · 데이터 지문 `sha256 5fe988d2…` · 도구 13종 전부 readOnly · idempotent · `openWorld`는 `aks_*` 3종만
+- 기존 호출(`id`·`ep`·`field`·`max_candidates`)은 코드 경로가 그대로 — `id="EP.02#2"` 2,061B · `id="EP.145#1"` 2,180B · `ep="145"` 874B(v1.1.0과 같은 값).
+  데이터셋 개요만 임의 텍스트 사용법 한 줄이 늘어 1,011B → 1,196B.
