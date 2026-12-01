@@ -555,4 +555,33 @@ const handler = createMcpHandler(
   { basePath: '/api' },
 );
 
-export { handler as GET, handler as POST, handler as DELETE };
+// ── 본문 먼저 검사 — 깨진 JSON·빈 본문은 60초 뒤 504가 되던 자리 ─────────────
+// Streamable HTTP는 Accept에 text/event-stream이 있으면 응답 스트림을 연 채 본문 해석을 기다립니다.
+// 본문이 비었거나 JSON으로 읽히지 않으면 그 스트림이 끝나지 않아 Vercel 함수 제한(60초)까지 붙잡혀
+// 504가 났습니다(2026-12-02 퍼징 실측). 핸들러 앞에서 본문을 먼저 읽어 보고 JSON-RPC parse error로
+// 곧바로 답합니다. 정상 요청은 clone()으로 읽기만 하고 그대로 핸들러에 넘깁니다.
+const parseError = (detail) => new Response(
+  JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32700, message: `Parse error: ${detail}` } }),
+  { status: 400, headers: { 'Content-Type': 'application/json' } },
+);
+
+async function postWithBodyCheck(req) {
+  let raw;
+  try {
+    raw = await req.clone().text();
+  } catch {
+    return parseError('could not read request body');
+  }
+  const s = raw.trim();
+  if (!s) return parseError('empty request body');
+  const c = s[0];
+  if (c !== '{' && c !== '[') return parseError('Invalid JSON-RPC message');
+  try {
+    JSON.parse(s);
+  } catch {
+    return parseError('Invalid JSON-RPC message');
+  }
+  return handler(req);
+}
+
+export { handler as GET, postWithBodyCheck as POST, handler as DELETE };
