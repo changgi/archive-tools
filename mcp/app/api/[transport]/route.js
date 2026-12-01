@@ -29,8 +29,8 @@ const intArg = (v, { min, max, fallback = null, label = '값' } = {}) => {
   const n = typeof v === 'number' ? v : Number(String(v).replace(/[,_\s]/g, ''));
   if (!Number.isFinite(n)) return { error: `${label}을(를) 숫자로 읽을 수 없습니다('${v}'). 예: 1592` };
   if (!Number.isInteger(n)) return { error: `${label}은(는) 정수로 주세요(받은 값 ${v}). 예: 1592` };
-  if (min != null && n < min) return { value: min, note: `${label} ${n}이(가) 범위를 벗어나 최소값 ${min}으로 맞췄습니다` };
-  if (max != null && n > max) return { value: max, note: `${label} ${n}이(가) 범위를 벗어나 최대값 ${max}으로 맞췄습니다` };
+  if (min != null && n < min) return { value: min, note: `${label} ${n}이(가) 범위를 벗어나 최소값(${min})으로 맞췄습니다` };
+  if (max != null && n > max) return { value: max, note: `${label} ${n}이(가) 범위를 벗어나 최대값(${max})으로 맞췄습니다` };
   return { value: n, note: '' };
 };
 const yearArg = (v, label) => intArg(v, { min: YEAR_MIN, max: YEAR_MAX, fallback: null, label });

@@ -1,5 +1,13 @@
 # 변경 기록
 
+## 진입점 · 엣지케이스 · 3D 체감 속도 (2026-12-01)
+- **예시 203편 손 화면 가로 넘침**: 전시 웹페이지의 `.panel` 그리드가 모바일에서 내용의 최소 폭(692px)만큼 벌어져 문서 폭이 1145px가 되고, 본문·원문 이미지가 화면 밖으로 잘렸음(iPhone 13 실측). `.panel>*{min-width:0}` 한 줄로 문서 폭 1145 → 390, 203편 소급 적용
+- **3D 첫 화면**: `presentation/3d.html`의 396KB `@font-face` 다섯 벌이 `<style>` 밖에 있어 한 번도 적용되지 않으면서 원문이 스트리밍되는 동안 글자로 비치던 것을 제거(gzip 2.28MB → 1.97MB). 로딩 화면에 실제 3D 전시관 포스터(46KB · preload · `fetchpriority="high"`)와 "기다리는 동안 200편 갤러리 보기" 안내 — 느린 4G에서 로딩 안내가 사라지는 때 21.2초 → 18.1초, 첫 그림 764ms → 544ms
+- **`gallery-3d.html`**: 같은 방식의 포스터(61KB)와 안내
+- **루트 `index.html`**: 갤러리로 바로 보내던 빈 리다이렉트 대신 갤러리 · 3D 전시관 · 3D 웹 필름 · MCP로 가는 첫 화면. `404.html`에 3D · 발표자료 · MCP 링크 보강
+- **MCP 엣지케이스 46건**: 없는 편(`EP.999`)은 조건을 무시하지 않고 밝히고, 뒤집힌 연도 · 범위 밖 숫자 · 소수 연도 · `part="99"` · `max_chars` 상한 밖 · 400자 질의를 zod 영어 오류 대신 한국어 안내로. `aks_manifest`의 `data_url`은 `archive.aks.ac.kr`만 받도록 고정(서버가 다른 주소를 대신 열던 통로) — `mcp/scripts/stress_edge.py`, [VERIFICATION.md 9절](mcp/VERIFICATION.md)
+- **`tools/load-timing.py`**: 모바일 390×844 · 느린 4G에서 첫 그림(FCP/LCP) · 로딩 안내가 사라지는 때 · 문서 전송량을 재는 실측 도구
+
 ## 예시 사이트 전 편 입구 (2026-11-29)
 - **편 폴더 주소 404 복구**: MCP `curation_episode`의 첫 링크이자 갤러리가 주는 `examples/<편>/`가 전 편 404였음 — 폴더에 `index.html`이 없고 전시는 `exhibit.html`이라서. `tools/series/gallery_index.py`가 편마다 0.6KB짜리 리다이렉트 한 장(meta refresh · 자바스크립트 · 링크 · noindex · canonical)을 만들고, `site_build.sh`가 사이트를 다시 만들 때 함께 갱신하며, `tools/check_links.py --all`(CI의 「예시 사이트 깨진 링크 확인」 단계)이 편 폴더에 index.html이 없거나 전시로 넘기지 않으면 빨간불. 예시 203편 소급 적용 — EP.01 · EP.17 · EP.142 모두 HTTP 200 확인
 - **`studio.py record`**: 편 폴더 입구(리다이렉트 한 장)는 기록 꾸러미 파생물로 세지 않음(`REC_STUB` 표시로 구분 — mediate가 낸 실제 index.html은 그대로 기록)

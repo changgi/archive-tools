@@ -11,7 +11,7 @@ Claude 플러그인(`plugins/aks-archive-harvester`)은 그대로입니다.
 | 도구 | **12종** — 전부 `readOnlyHint` · `idempotentHint` · `openWorldHint`는 `aks_*` 3종만 true |
 | 응답 | 24KB 이내 · 같은 입력 → 같은 바이트(정렬 고정 · 시각 값 없음) |
 | 실행 리전 | 서울(icn1) — 국내 공공 사이트 정상 접근용 |
-| 실측 기록 | [VERIFICATION.md](VERIFICATION.md) — 데이터 재생성 바이트 일치 · 정적 21건 · 엔드포인트 19건 · MCP 클라이언트 14건 · **골든 평가 10문항 10/10** |
+| 실측 기록 | [VERIFICATION.md](VERIFICATION.md) — 데이터 재생성 바이트 일치 · 정적 21건 · 엔드포인트 19건 · MCP 클라이언트 14건 · **골든 평가 10문항 10/10** · **엣지케이스 46건 46/46** |
 
 ## 도구
 
@@ -54,9 +54,15 @@ node scripts/ci-verify.mjs           # 정적 검증 21건
 npx next build && npx next start -p 3111
 python3 scripts/verify_endpoint.py --url http://127.0.0.1:3111/api/mcp --repeat 3
 node scripts/client-check.mjs         # 실제 MCP 클라이언트(SDK)로 붙어 도구 12종 호출
+python3 scripts/stress_edge.py        # 엣지케이스 46건 + 도구별 min/median/p95 (운영 기본)
+python3 evals/golden_10.py            # 골든 평가 10문항(운영 기본)
 ```
 
 CI는 `mcp/ci/mcp-verify.yml`(데이터 재생성 대조 · 정적 21건 · 빌드 · 엔드포인트 실측)입니다.
+
+잘못된 입력은 zod 영어 오류 대신 **한국어 안내**로 돌려줍니다 — 없는 편·뒤집힌 연도·범위 밖 숫자·허용 밖 `part`·
+너무 긴 질의는 무엇을 고쳐 다시 부르면 되는지 알려 주고, `aks_manifest`의 `data_url`은
+`archive.aks.ac.kr`만 받습니다(서버가 다른 주소를 대신 열지 않도록).
 
 `verify_endpoint.py`는 initialize · tools/list · 도구 12종 실호출 · **같은 질의 여러 번 실행해
 바이트 일치** · 24KB 한도 · 세션 헤더 없이 동작을 확인합니다. 운영 URL을 그대로 넣어 점검할 수 있습니다.

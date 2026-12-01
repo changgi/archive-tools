@@ -208,3 +208,82 @@ RESULT: PASS — 10/10문항 · 22회 호출 · https://archive-tools-mcp.vercel
 
 - 배포 뒤 재확인(2026-12-01, commit `5331dae` · deploy-prebuilt run [46657238236](https://github.com/changgi/archive-tools/actions/runs/46657238236) — success):
   골든 10/10 · `verify_endpoint.py` 19/19 PASS. `https://archive-tools-mcp.vercel.app/` HTTP 200.
+
+## 9. 엣지케이스·응답속도 스트레스 — 2026-12-01 (운영) · 46/46 PASS
+
+까다로운 입력 46가지를 운영 엔드포인트에 직접 던지고(`mcp/scripts/stress_edge.py`), 도구별 응답 시간을
+min/median/p95로 쟀습니다. **계약(19/19 · 골든 10/10)은 그대로**이고, 불친절한 안내만 한국어로 고쳤습니다.
+
+```
+$ python3 mcp/scripts/stress_edge.py --url https://archive-tools-mcp.vercel.app/api/mcp --repeat 10
+endpoint: https://archive-tools-mcp.vercel.app/api/mcp
+server  : mcp-typescript server on vercel / 0.1.0
+
+PASS  없는 편 EP.999 (검색)          'EP.999' 편을 찾지 못했습니다. - 편 번호는 1~200 사이입니다 …
+PASS  없는 편 EP.999 (편 상세)        'EP.999' 편을 찾지 못했습니다. …
+PASS  편 번호 0 / 음수               '0' 편을 찾지 못했습니다. …
+PASS  없는 문서 EP.999#1             'EP.999#1' 문서를 찾지 못했습니다. … - 999편은 없습니다 — 편 번호는 1~200 사이입니다.
+PASS  문서 id 빈 문자열·공백·이상한 값   '…' 문서를 찾지 못했습니다. 자료ID 전체 또는 "EP.17#3" 형식으로 주세요.
+PASS  문서 id 소문자 ep.1#1          [EP.01#1] … (정상 조회)
+PASS  빈 질의·공백만·탭·줄바꿈 질의     726건 중 8건(필터만) — 오류 없음
+PASS  특수문자·정규식 메타문자·이모지     0건을 밝히고 표기 변경·aks_catalog 안내
+PASS  SQL 비슷한 질의 "' OR 1=1--"   584건('하나라도 든 문서' 표시) — 문자열 그대로 찾음(주입 없음)
+PASS  아주 긴 질의(400자)            ※ 질의가 깁니다(400자) — 낱말 하나로 줄이면 결과가 더 정확합니다
+PASS  없는 유형 / 연도 뒤집힘(2000→1500)  ※ 연도 범위가 거꾸로입니다 — 두 값을 바꿔 다시 불러 주세요
+PASS  연도 범위 밖(3000)             ※ 시작 연도(year_from) 3000이(가) 범위를 벗어나 최대값(2100)으로 맞췄습니다
+PASS  연도 소수(1500.5)              시작 연도(year_from)은(는) 정수로 주세요(받은 값 1500.5)
+PASS  limit 0                        ※ limit 0이(가) 범위를 벗어나 최소값(1)으로 맞췄습니다
+PASS  한자 질의 婚書 / 한글 혼서 / 혼용   13건 / 18건 / 13건 — 같은 문서군(EP.63#1 …)
+PASS  한자 낱자 婚                   24건
+PASS  part=99 (허용 밖)              part는 "all" · "reading" · "story" · "meta" 가운데 하나입니다 …
+PASS  part 대문자 ALL / 공백 " story "  정상 동작(소문자로 맞춰 처리)
+PASS  max_chars 10000 (상한 밖)       ※ max_chars 10000이(가) 범위를 벗어나 최대값(6000)으로 맞췄습니다
+PASS  가장 큰 응답 — 인물 60명          17,591B (24KB 한도 안) · 잘림 없음
+PASS  aks_catalog 없는 분류 / aks_find 빈 이름  0건을 밝히고 대안 안내
+PASS  aks_manifest 이름 없음 / 없는 소장처 / 잘못된 정규식  각각 안내
+PASS  aks_manifest 외부 data_url       data_url은 한국고문서자료관(https://archive.aks.ac.kr) 주소만 받습니다
+PASS  doc_type 빈 질의·한자·자모        0건을 밝히고 자주 쓰는 유형 안내
+PASS  health 그대로                   데이터 지문 포함 757B
+RESULT: PASS — 엣지케이스 46/46건 · 모호한 안내 0건
+```
+
+### 응답 시간 (운영 · 도구별 10회 · ms)
+
+| 도구 | n | min | median | p95 | max |
+|---|---:|---:|---:|---:|---:|
+| curation_search | 10 | 183 | 192 | 213 | 213 |
+| curation_item | 10 | 183 | 194 | 243 | 243 |
+| curation_episode | 10 | 178 | 188 | 242 | 242 |
+| curation_people | 10 | 184 | 194 | 249 | 249 |
+| curation_timeline | 10 | 182 | 190 | 226 | 226 |
+| curation_quotes | 10 | 188 | 192 | 203 | 203 |
+| doc_type | 10 | 179 | 189 | 254 | 254 |
+| curation_stats | 10 | 186 | 192 | 204 | 204 |
+| aks_catalog | 10 | 180 | 191 | 208 | 208 |
+| aks_find | 10 | 180 | 194 | 210 | 210 |
+| health | 10 | 186 | 189 | 206 | 206 |
+| **aks_manifest** (실시간) | 10 | 2,590 | 3,264 | 9,657 | 9,657 |
+
+- 정적 도구 11종은 **p95 203~254ms**(왕복 포함, 서울 icn1). `aks_manifest`만 자료관 사이트 응답에 종속돼
+  p95 9.7초까지 올라갑니다(같은 소장처도 사이트가 느리면 느려짐 — 응답 본문에 그대로 표시).
+- 24KB 한도: 이번 46건 가운데 한도에 닿은 응답은 없습니다. 가장 큰 응답은 인물 60명 17,591B,
+  문서 전문 최대 11,971B — 한도에 닿으면 `clamp`가 UTF-8 경계에서 자르고 `part`로 나누라고 안내합니다.
+
+### 무엇을 고쳤나 (계약 불변)
+
+| 입력 | 전(前) | 후(後) |
+|---|---|---|
+| `curation_search(episode="EP.999")` | 조건을 조용히 무시하고 726건 중 8건 반환 | 편을 찾지 못했다고 밝히고 1~200 범위·폴더 이름 안내 |
+| `year_from=2000, year_to=1500` | "맞는 문서가 없습니다" | 범위가 거꾸로라고 밝히고 두 값을 바꿔 다시 부탁 |
+| `year_from=3000` | `-32602` zod 영어 오류 | 최대값 2100으로 맞추고 그 사실을 덧붙임 |
+| `year_from=1500.5` | `-32602` invalid_type | "정수로 주세요(받은 값 1500.5)" |
+| `part="99"` / `"ALL"` | `-32602` invalid_enum_value | 허용값 4가지를 한국어로 안내 / 대소문자 받아 줌 |
+| `max_chars=10000`, `limit=0` | `-32602` too_big / too_small | 범위 안으로 맞추고 ※로 표시 |
+| 400자 질의 | 그대로 검색(긴 문자열) | 결과·빈 결과 모두에 "낱말 하나로 줄여 보세요" |
+| `aks_manifest(data_url="https://example.com/")` | 서버가 그 주소를 **대신 열어 봄**(임의 URL 통로) | `archive.aks.ac.kr`만 받는다고 밝히고 거절 — `lib/aks.js`에서도 호스트 고정 |
+
+- 도구 이름·설명·응답 크기·바이트 일치·`readOnly`/`idempotent`/`openWorld` 표시는 바뀌지 않았습니다.
+  `verify_endpoint.py` 19/19 · 골든 10/10 · 정적 21건이 그대로 통과합니다(아래 배포 기록).
+- 배포: commit `a2b0a71` · deploy-prebuilt run [46668678586](https://github.com/changgi/archive-tools/actions/runs/46668678586) — success ·
+  mcp run [46668678715](https://github.com/changgi/archive-tools/actions/runs/46668678715) — success.
+  배포 뒤 `verify_endpoint.py` **19/19**, `golden_10.py` **10/10**, `stress_edge.py` **46/46**.
