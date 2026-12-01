@@ -9,10 +9,11 @@
 | [`archive_tools_3d_presentation.html`](archive_tools_3d_presentation.html) | `3d.html` 로 바로 이동하는 리다이렉트 스텁 — 예전에 배포한 주소를 살려 두기 위한 1 KB 파일(내용은 `3d.html` 하나만 정본) |
 | [`gallery-3d.html`](gallery-3d.html) | **203편 3D 가상 전시관** — 한옥 서원 복도·홀에 203점의 액자, WASD 이동·액자 클릭으로 전시·활동지 연결 |
 | [`deck.html`](deck.html) | PPT 웹 덱 14장 |
-| [`files/archive_tools_presentation.pptx`](files/archive_tools_presentation.pptx) | 발표 원본 PPTX |
-| [`files/archive_tools_mcp_proposal.pdf`](files/archive_tools_mcp_proposal.pdf) | 기획(제안)서 PDF — 2026-12-01판(에디토리얼 조판 · 구동 화면 수록) |
+| [`files/archive_tools_presentation.pptx`](files/archive_tools_presentation.pptx) | 발표 원본 PPTX (도구 13종 · 빈칸 추정 포함) |
+| [`files/archive_tools_mcp_proposal.pdf`](files/archive_tools_mcp_proposal.pdf) | 기획(제안)서 PDF — 2026-12-02판 23쪽 1.1MB(에디토리얼 조판 · 구동 화면 수록 · 13도구) |
 | [`files/archive_tools_mcp_proposal_v2.pdf`](files/archive_tools_mcp_proposal_v2.pdf) | 같은 내용의 파일명 별본(v2) |
-| [`files/archive_tools_mcp_proposal.md`](files/archive_tools_mcp_proposal.md) | 기획서 원문 (Markdown · 2026-12-01판) |
+| [`files/archive_tools_mcp_proposal.md`](files/archive_tools_mcp_proposal.md) | 기획서 원문 (Markdown · 2026-12-02판) |
+| [`../plugins/lacuna-inference/`](../plugins/lacuna-inference/) | 빈칸(□) 추정 클로드 스킬 — `SKILL.md` · `references/patterns.md` · `scripts/lacuna_infer.py`(표준 python3만 사용) |
 | [`files/archive_tools_evidence_and_improvements.pdf`](files/archive_tools_evidence_and_improvements.pdf) | 증빙·설명 자료 — 외부 자료 권리와 기존 작품 개선 구분 |
 | [`files/archive_tools_evidence_and_improvements.md`](files/archive_tools_evidence_and_improvements.md) | 증빙 자료 원문 (Markdown) |
 | [`files/archive_tools_demo_5min_script.md`](files/archive_tools_demo_5min_script.md) | 5분 시연 대본 (4분 45초 · `museum.html#ep17` 반영) |
@@ -40,6 +41,7 @@ python3 tools/web-ui-audit.py --width 360 --height 800
 
 - `3d.html` · `deck.html` 은 **파일 하나로 완결**됩니다(폰트·three.js·이미지 모두 인라인, 외부 요청 0건). 내려받아 `file://` 로 열어도 그대로 동작합니다. `archive_tools_3d_presentation.html` 은 예전 주소 호환용 리다이렉트 스텁입니다.
 - 이 폴더는 GitHub Pages(`main` 브랜치 루트)의 하위 경로로 배포됩니다. 루트 `index.html`(→ `examples/`)과 전시 갤러리는 건드리지 않았습니다.
-- 수치(문서 726건 · 소장처 131/173곳 · 도구 12종 · 인용 763곳)는 2026-12-01 실호출로 확인한 값입니다.
+- 수치(문서 726건 · 소장처 131/173곳 · 도구 13종 · 인용 763곳 · 빈칸 후보 315자리)는 2026-12-02 실호출로 확인한 값입니다.
+- 빈칸(□) 추정 규칙·스크립트는 `plugins/lacuna-inference/`(클로드 스킬 패키지)에 있고, 서버의 `curation_lacuna`와 같은 결과를 냅니다(671자리 대조 불일치 0).
 - `3d.html` 의 모션 레이어는 오픈소스 `anime.js 4.5.0` · `ola 1.2.2` · `proton-engine 7.1.5`(모두 MIT)를 esbuild 로 인라인 번들한 것입니다. 빌드 원본은 저장소 밖 작업 폴더에서 관리하며, 배포본은 여전히 **파일 하나 · 외부 요청 0건**입니다.
 - 운영 점검표 등 내부 운영 문서는 공개 저장소에 두지 않습니다.
