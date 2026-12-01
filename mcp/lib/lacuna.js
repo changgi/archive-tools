@@ -576,17 +576,18 @@ export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3
   const body = [];
   items.forEach((it, i) => {
     const n = i + 1;
+    const tag = field.includes('+') ? `[${it.field}] ` : '';
     if (it.legend) {
-      body.push(`${n}) ${it.line}번째 줄 ${it.col}번째 글자 · 연속 ${it.run}자 — ${it.warnings[0]}`);
+      body.push(`${n}) ${tag}${it.line}번째 줄 ${it.col}번째 글자 · 연속 ${it.run}자 — ${it.warnings[0]}`);
       return;
     }
     const detail = i < detailLimit;
     if (!detail) {
       const best = it.candidates[0];
-      body.push(`${n}) ${it.line}번째 줄 ${it.col}번째 글자 · ${it.run}자: ${best ? `${best.text}(${best.confidence})` : '후보 없음'}`);
+      body.push(`${n}) ${tag}${it.line}번째 줄 ${it.col}번째 글자 · ${it.run}자: ${best ? `${best.text}(${best.confidence})` : '후보 없음'}`);
       return;
     }
-    body.push(`${n}) ${it.line}번째 줄 ${it.col}번째 글자 · 연속 ${it.run}자`);
+    body.push(`${n}) ${tag}${it.line}번째 줄 ${it.col}번째 글자 · 연속 ${it.run}자`);
     body.push(`   문맥: ${it.snippet}`);
     if (it.doc_note_hint) body.push(`   해제 단서: ${shortDoc(it.doc_note_hint, 200)}`);
     const cands = it.candidates.slice(0, maxCandidates);
