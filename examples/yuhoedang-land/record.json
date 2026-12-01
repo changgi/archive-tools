@@ -275,8 +275,8 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 2727750,
-   "sha256": "afff9d4b4d6f8fa2620d09f84bdc8ab8aff43b1b99231a475b4333da3a18888d"
+   "bytes": 2727772,
+   "sha256": "9539b7ed0f1a47bd462faef8c0fdfeaec83ae2c8710595403044e3dc34d4a291"
   },
   {
    "path": "handout.html",
@@ -355,7 +355,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-11-25",
+ "modified": "2026-12-01",
  "events": [
   {
    "date": "2026-11-21",
@@ -390,6 +390,15 @@
    "date": "2026-11-25",
    "type": "modification",
    "agent": "aks-archive-harvester 1.9.3",
+   "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 모바일 손 화면 가로 넘침 수정",
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
