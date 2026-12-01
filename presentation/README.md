@@ -34,6 +34,7 @@ python3 tools/web-ui-audit.py --width 360 --height 800
 |---|---|---|
 | `presentation/index.html` | PASS | 8~10px 라벨을 11~12px로, 문장 속 링크에 누를 높이 |
 | `presentation/deck.html` | PASS | 16:9 슬라이드를 통째로 줄여 보여 주는 문서 — 화면에 꽉 맞게 줄이고(`#stage` fixed · visualViewport 기준) 손 화면에는 "두 손가락으로 확대 · 기획서 PDF" 안내 |
+| `presentation/lacuna.html` | PASS | 문서·편·직접 입력 세 모드 — 딥링크 `?id=`·`?ep=`, 넘침·겹침 0 |
 | `examples/museum.html#ep17` | PASS | 좁은 화면에서 안내 문구 두 줄 허용 |
 | `archive-tools-mcp.vercel.app` | PASS | 바닥 출처 링크에 누를 높이 |
 
@@ -42,6 +43,6 @@ python3 tools/web-ui-audit.py --width 360 --height 800
 - `3d.html` · `deck.html` 은 **파일 하나로 완결**됩니다(폰트·three.js·이미지 모두 인라인, 외부 요청 0건). 내려받아 `file://` 로 열어도 그대로 동작합니다. `archive_tools_3d_presentation.html` 은 예전 주소 호환용 리다이렉트 스텁입니다.
 - 이 폴더는 GitHub Pages(`main` 브랜치 루트)의 하위 경로로 배포됩니다. 루트 `index.html`(→ `examples/`)과 전시 갤러리는 건드리지 않았습니다.
 - 수치(문서 726건 · 소장처 131/173곳 · 도구 13종 · 인용 763곳 · 빈칸 후보 315자리)는 2026-12-02 실호출로 확인한 값입니다.
-- 빈칸(□) 추정 규칙·스크립트는 `plugins/lacuna-inference/`(클로드 스킬 패키지)에 있고, 서버의 `curation_lacuna`와 같은 결과를 냅니다(671자리 대조 불일치 0).
+- 빈칸(□) 추정 규칙·스크립트는 `plugins/lacuna-inference/`(클로드 스킬 패키지)에 있고, 서버의 `curation_lacuna`와 같은 결과를 냅니다(748문서 808자리 대조 불일치 0).
 - `3d.html` 의 모션 레이어는 오픈소스 `anime.js 4.5.0` · `ola 1.2.2` · `proton-engine 7.1.5`(모두 MIT)를 esbuild 로 인라인 번들한 것입니다. 빌드 원본은 저장소 밖 작업 폴더에서 관리하며, 배포본은 여전히 **파일 하나 · 외부 요청 0건**입니다.
 - 운영 점검표 등 내부 운영 문서는 공개 저장소에 두지 않습니다.

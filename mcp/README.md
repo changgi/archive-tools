@@ -37,11 +37,14 @@ Claude 플러그인(`plugins/aks-archive-harvester`)은 그대로입니다.
 가설만 냅니다. 근거는 ① 관용구·서간 투식 ② 날짜·간지·관직·수량 정형 ③ 전거 ④ 같은 데이터셋
 다른 문서와의 문맥 교차 ⑤ 원문 이미지(사람이 확인) 다섯 가지입니다.
 
-- 엔진: `lib/lacuna.js` (파이썬 `plugins/lacuna-inference/…/scripts/lacuna_infer.py` 를 그대로 옮긴 것 — 671자리 실측 대조 0건 불일치)
+- 엔진: `lib/lacuna.js` (파이썬 `plugins/lacuna-inference/…/scripts/lacuna_infer.py` 를 그대로 옮긴 것 — 748문서 808자리 실측 대조 0건 불일치)
 - 규칙 사전의 단일 출처: `plugins/lacuna-inference/skills/lacuna-inference/references/patterns.md`
   → `python3 scripts/sync_lacuna_rules.py` 가 `lib/lacuna_rules.js` 를 만듭니다(CI가 동기화 대조).
 - `curation_lacuna(id="EP.02#2")` → `陰曆八月二十□行` 의 후보 **日**(신뢰도 높음),
   `curation_lacuna(ep="145")` → 그 편에서 □가 있는 문서 요약, 인자 없이 → 데이터셋 개요.
+- **임의 텍스트** — `curation_lacuna(text="兼□□使爲差定事", doc_type="전령")` → **防禦**(높음, 코퍼스 4건).
+  `text`는 □를 넣은 한문 2,000자까지, 코퍼스 748건을 기준으로 즉시 추론합니다(빈 값·□ 없음·길이 초과는 한국어 안내).
+  `id` > `ep` > `text` > 개요 순입니다.
 
 ## 데이터는 어디서 오나
 

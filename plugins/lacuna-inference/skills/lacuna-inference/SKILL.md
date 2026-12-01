@@ -56,9 +56,14 @@ python3 scripts/lacuna_infer.py --curation curation.json --ep EP.136
 
 # 5) 문장 하나만 (문서 없이)
 python3 scripts/lacuna_infer.py --text "陰曆八月二十□行 景孝殿忌辰祭"
+
+# 6) 문장 하나 — 코퍼스 교차(④)까지 근거로 쓰려면 기준 코퍼스를 함께
+python3 scripts/lacuna_infer.py --text "兼□□使爲差定事" --doc-type 전령 \
+    --ref-curation /path/to/mcp/data/curation.json
 ```
 
-주요 옵션: `--field original|read|both`(기본 original), `--md-limit N`(대표 사례 수),
+주요 옵션: `--text`(임의 텍스트, 2,000자까지) · `--doc-type`(그 텍스트의 문서 유형) · `--ref-curation`(임의 텍스트의 교차 검색 기준 코퍼스),
+`--field original|read|both`(기본 original), `--md-limit N`(대표 사례 수),
 `--md-all`(전체 빈칸 표 포함), `--json-only`, `--no-timestamp`(재현 비교), `--list-rules`.
 
 ## 작업 순서 (에이전트가 지킬 것)
