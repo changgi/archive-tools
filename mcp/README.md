@@ -11,7 +11,7 @@ Claude 플러그인(`plugins/aks-archive-harvester`)은 그대로입니다.
 | 도구 | **13종** — 전부 `readOnlyHint` · `idempotentHint` · `openWorldHint`는 `aks_*` 3종만 true |
 | 응답 | 24KB 이내 · 같은 입력 → 같은 바이트(정렬 고정 · 시각 값 없음) |
 | 실행 리전 | 서울(icn1) — 국내 공공 사이트 정상 접근용 |
-| 실측 기록 | [VERIFICATION.md](VERIFICATION.md) — 데이터 재생성 바이트 일치 · 정적 21건 · 엔드포인트 19건 · MCP 클라이언트 14건 · **골든 평가 10문항 10/10** · **엣지케이스 46건 46/46** |
+| 실측 기록 | [VERIFICATION.md](VERIFICATION.md) — 데이터 재생성 바이트 일치 · 정적 26건 · 엔드포인트 23건 · MCP 클라이언트 13종 · **골든 평가 10문항 10/10 + 도구 계약 3/3** · **엣지케이스 54건 54/54** · **동시 부하 45/45 · 퍼징 19/19** |
 
 ## 도구
 
@@ -63,11 +63,11 @@ python3 mcp/scripts/build_dataset.py      # examples/*/selection.csv + record.js
 cd mcp
 npm ci
 python3 scripts/build_dataset.py     # 데이터셋 재생성(같은 저장소 상태면 같은 바이트)
-node scripts/ci-verify.mjs           # 정적 검증 21건
+node scripts/ci-verify.mjs           # 정적 검증 26건
 npx next build && npx next start -p 3111
 python3 scripts/verify_endpoint.py --url http://127.0.0.1:3111/api/mcp --repeat 3
 node scripts/client-check.mjs         # 실제 MCP 클라이언트(SDK)로 붙어 도구 13종 호출
-python3 scripts/stress_edge.py        # 엣지케이스 46건 + 도구별 min/median/p95 (운영 기본)
+python3 scripts/stress_edge.py        # 엣지케이스 54건 + 도구별 min/median/p95 (운영 기본)
 python3 evals/golden_10.py            # 골든 평가 10문항(운영 기본)
 ```
 

@@ -397,3 +397,117 @@ load_fuzz.py --rounds 4         PASS — 부하 60/60 · 퍼징 19/19 · 생존 
 | **aks_manifest** (실시간) | 10 | 2,532 | 3,107 | 3,942 | 3,942 |
 
 - 정적 도구 11종 **p95 198~457ms**, 실시간 `aks_manifest`만 자료관 사이트 응답에 종속(p95 3.9초).
+
+## 11. 13번째 도구 `curation_lacuna` — 고문서 빈칸(□) 추정 — 2026-12-02 (운영)
+
+`work/lacuna-inference` 의 빈칸 추정 스킬(파이썬 `lacuna_infer.py` + `references/patterns.md`)을 MCP 서버
+JavaScript 로 옮겨 **13번째 읽기 전용 도구**로 넣고, 같은 스킬을 Claude Code 플러그인
+`plugins/lacuna-inference/` 로 저장소에 함께 넣었습니다. 원문의 `□`는 어느 경로에서도 고치지 않습니다.
+
+### 11-1. 이식 대조 — 671자리 · 불일치 0건
+
+파이썬 판 전체 실행(`field=original`, 748건)과 JS 엔진(`mcp/lib/lacuna.js`)의 결과를 **문서별·순서대로**
+최우선 후보 글자 · 신뢰도 · 점수 · 범례 분류까지 대조했습니다.
+
+```
+JS 671자리 · PY 671자리 · 불일치 0건
+범례 JS 52 / PY 52 · 후보 JS 315 / PY 315
+```
+
+### 11-2. 정적 검증 — 26건 전부 통과
+
+```
+$ node mcp/scripts/ci-verify.mjs
+  ✓ 도구 13종   ✓ 도구 이름 고유   ✓ curation_lacuna 포함
+  ✓ readOnly · idempotent · openWorld=aks_* 3종만
+  ✓ 빈칸 규칙 사전 동기화(규칙 17 · 전거 10)
+  ✓ curation_lacuna("EP.02#2") → 日(높음)
+  ✓ curation_lacuna("EP.145#1") → 防禦(중간)
+  ✓ 빈칸 추정이 데이터를 고치지 않음(원문 불변)
+  ✓ 데이터 지문 sha256 5fe988d21f83fdc0
+…
+전부 통과 26건
+```
+
+규칙 사전은 `plugins/lacuna-inference/skills/lacuna-inference/references/patterns.md` 하나가 원본이고,
+`python3 mcp/scripts/sync_lacuna_rules.py` 가 `mcp/lib/lacuna_rules.js` 를 만듭니다(`--check` 로 대조).
+CI는 이 동기화를 매번 확인합니다.
+
+### 11-3. 로컬 실측(빌드 산출물 `next start`) — 계약 그대로
+
+```
+verify_endpoint.py --skip-live --repeat 3   PASS — 21/21건 (13종 + 빈칸 4건) · 바이트 일치
+client-check.mjs (MCP SDK)                  통과 — tools/list 13종 · curation_lacuna 2,061B · 40ms
+golden_10.py                                PASS — 10/10문항 · 도구 계약 3/3
+stress_edge.py --skip-live --repeat 5       PASS — 엣지케이스 50/50건
+load_fuzz.py --parallel 15 --rounds 2       PASS — 부하 · 퍼징 19/19 · 생존
+```
+
+### 11-4. 배포 — commit `ccab8578`
+
+- `mcp` CI run [46693496226](https://github.com/changgi/archive-tools/actions/runs/46693496226) — **success** (데이터 재생성 바이트 일치 · 정적 26건 · 빌드 · 로컬 실측)
+- `deploy-prebuilt` run [46693496711](https://github.com/changgi/archive-tools/actions/runs/46693496711) — **success** (prebuilt · 프로덕션 앨리어스 실측 --skip-live 21/21)
+- `selftest` run [46693496697](https://github.com/changgi/archive-tools/actions/runs/46693496697) — site · plugin 6 job **success** (새 플러그인 폴더가 버전·dist·링크 점검을 깨지 않음)
+
+### 11-5. 운영 실측 — 23/23 · 10/10+3/3 · 54/54 · 45/45+19/19
+
+```
+$ python3 mcp/scripts/verify_endpoint.py --url https://archive-tools-mcp.vercel.app/api/mcp --repeat 5
+tools/list (13종 · readOnly/idempotent · openWorld=aks_* 3종)  PASS
+curation_lacuna("EP.02#2") — 二十□行 → 日          PASS   2,061B   0.20s
+curation_lacuna("EP.145#1") — 兼□□使 → 防禦        PASS   1,659B   0.19s
+curation_lacuna(ep="145") — 편 단위 요약              PASS     874B   0.19s
+curation_lacuna() — 데이터셋 개요                     PASS   1,011B   0.19s
+aks_manifest("경주 옥산 여주이씨 독락당", pages=3)     PASS   3,786B   3.97s
+RESULT: PASS — 23/23건 · 같은 질의 5회 실행 바이트 일치(해시 1개)
+```
+
+```
+$ python3 mcp/evals/golden_10.py
+— 도구 계약 (13종 · curation_lacuna)
+     PASS  tools/list 13종 · curation_lacuna readOnly/idempotent/openWorld=false
+     PASS  curation_lacuna(id=EP.02#2) — 二十□行 → 日(높음)
+     PASS  curation_lacuna(id=EP.145#1) — 兼□□使 → 防禦(중간)
+RESULT: PASS — 10/10문항 · 도구 계약 3/3 · 25회 호출
+```
+
+```
+$ python3 mcp/scripts/stress_edge.py --repeat 10
+PASS  curation_lacuna 인자 없음·없는 문서·빈칸 없는 문서·없는 편·field=99·field 대문자·max_candidates=9·가장 큰 문서(10,079B)
+RESULT: PASS — 엣지케이스 54/54건 · 모호한 안내 0건
+```
+
+```
+$ python3 mcp/scripts/load_fuzz.py --parallel 15 --rounds 3
+[부하] 요청 45건 · HTTP 200 45건(100%) · p50 199ms · p95 300ms · 최대 593ms · RPC/도구 오류 0건
+    curation_lacuna   n=10  p50 199ms  p95 300ms
+RESULT: 부하 PASS · 퍼징 19/19 PASS · 생존 PASS
+```
+
+| 도구 | n | min | median | p95 | max |
+|---|---:|---:|---:|---:|---:|
+| curation_lacuna | 10 | 185 | 190 | 291 | 291 |
+| **aks_manifest** (실시간) | 10 | 2,607 | 3,129 | 4,319 | 4,319 |
+
+### 11-6. 새 도구의 계약
+
+- `curation_lacuna(id, ep, field, max_candidates)` — `id`(자료ID 또는 `EP.02#2`), `ep`(편 번호·폴더 이름),
+  `field`(`original` 기본 · `read` · `all`), `max_candidates`(1~5, 기본 3).
+  `id`가 있으면 문서 하나의 빈칸마다, `ep`만 있으면 그 편에서 □가 있는 문서 요약, 둘 다 없으면 데이터셋 개요.
+- 응답에는 빈칸의 **문맥(`⟦□⟧`)·줄·글자 위치**, 후보 글자, **신뢰도(높음/중간/낮음)**, **근거 유형**
+  (① 관용구·서간 투식 ② 날짜·간지·관직·수량 + 병렬 줄 ③ 전거 ④ 코퍼스 교차(출처 `EP.xx#y`) ④-b 한쪽 문맥),
+  **⑤ 원문 이미지(IIIF)** 와 뷰어 주소, 그리고 **`※ 미확정 참고용 가설이며 원문 판독이 아닙니다`** 경고가 붙습니다.
+- `readOnlyHint: true` · `idempotentHint: true` · `openWorldHint: false` (`STATIC` 집합 — 외부 세계를 건드리지 않음).
+- 같은 입력 → 같은 바이트. 응답 상한 24KB(`clamp`) — 가장 큰 문서 `EP.06#7`(29자리)이 10,079B입니다.
+
+### 11-7. 데이터셋 실측(도구 개요가 말하는 값)
+
+```
+「고문서 한 장」 문서 748건의 빈칸(□) 추정
+- original(원문): 문서 186건 · 본문 빈칸 892자(619자리) · 해설·범례 문구 속 기호만 있는 문서 12건
+- read(판독문): 문서 92건 · 본문 빈칸 167자(137자리)
+```
+
+`EP.02#2` — `陰曆八月二十⟦□⟧行` → **日**(신뢰도 높음, ② `day-haeng` …日行 정형 + 해제의 명성황후 기일).
+`EP.145#1` — `兼⟦□□⟧使爲差定事` → **防禦**(중간, ④ 코퍼스 4건: `EP.145#3` · `EP.179#1` · `EP.179#2` · `EP.179#3`).
+`EP.06#7` — 초서 언간 29자리 → 대부분 자동 후보 없음(이미지 판독 대상으로 남김).

@@ -82,8 +82,8 @@ python3 scripts/lacuna_infer.py --text "陰曆八月二十□行 景孝殿忌辰
 
 ```json
 {
-  "summary": {"boxes": 892, "lacunae": 619, "with_candidate": 300,
-              "confidence": {"높음": 5, "중간": 12, "낮음": 283, "없음": 319}},
+  "summary": {"boxes": 892, "lacunae": 619, "with_candidate": 315,
+              "confidence": {"높음": 5, "중간": 10, "낮음": 300, "없음": 304}},
   "documents": {"EP.02#2": {"title": "...", "type": "차첩", "year": 1901, "note": "...", "iiif": "..."}},
   "items": [
     {"doc": "EP.02#2", "line": 1, "col": 7, "run": 1,
@@ -145,7 +145,7 @@ diff a/lacuna_results.json b/lacuna_results.json    # 같아야 한다(결정적
 ```
 
 실측(2026-12-02, archive-tools `curation.json` 748건): 문서 186건, 본문 빈칸 892자/619자리,
-자동 후보 300자리(48%), 높음 5 · 중간 12 · 낮음 283, 범례 기호 52자. 상세는 `out/lacuna_report.md`.
+자동 후보 315자리(51%), 높음 5 · 중간 10 · 낮음 300, 범례 기호 52자. 요약은 `references/corpus-results.md`, 전체 표는 로컬 `out/lacuna_report.md`.
 
 ## 알려진 한계
 
@@ -163,7 +163,7 @@ lacuna-inference/
 ├── README.md                설치·검증 안내 (Claude Code 플러그인으로 넣는 법)
 ├── references/patterns.md   규칙 표 + 전거 표 + RULES-JSON (스크립트가 읽는다)
 ├── scripts/lacuna_infer.py  결정적 분석 스크립트 (표준 python3, 외부 의존성 없음)
-└── out/                     실행 결과 (lacuna_results.json, lacuna_report.md)
+└── references/corpus-results.md   실측 요약(대용량 out/ 은 저장소에 넣지 않는다)
 ```
 
 `archive-tools` 저장소에 넣을 때는 `plugins/<이름>/skills/lacuna-inference/` 아래에 두고,

@@ -31,7 +31,7 @@ python3 scripts/lacuna_infer.py \
 출력:
 
 ```
-문서 186/748건, 빈칸 892자(619자리), 후보 300자리 (높음 5, 중간 12, 낮음 283)
+문서 186/748건, 빈칸 892자(619자리), 후보 315자리 (높음 5, 중간 10, 낮음 300)
 → out/lacuna_results.json
 → out/lacuna_report.md
 ```
@@ -71,7 +71,7 @@ python3 scripts/lacuna_infer.py --text "陰曆八月二十□行 景孝殿忌辰
 
 - `--selftest`: 규칙·전거 로드, 빈칸 추출, `二十□行`→日, `伏□`→惟, `□曹`→육조, 원문 불변, 결정적 출력, 사전 재파싱 등 12개 항목
 - 결정성: `--no-timestamp`로 두 번 돌린 JSON이 바이트 단위로 같아야 한다.
-- 실측 결과 요약은 `out/lacuna_report.md`의 「요약」·「대표 사례」·「수동 판독 대상」에 있다.
+- 실측 결과 요약은 [`references/corpus-results.md`](references/corpus-results.md)에 있고, 전체 보고서는 로컬 `out/lacuna_report.md`에 생성된다.
 
 ## Claude Code 플러그인으로 넣기
 
