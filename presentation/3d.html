@@ -14,15 +14,18 @@
 <style>
 
 :root{
+  color-scheme:dark;
   --ink:#04060b; --ink2:#080c15; --paper:#F4EEE3; --gold:#E3B36A; --gold-soft:#FFDCA6;
   --gold-deep:#8C6531; --rose:#F0D2C6; --rose-deep:#C98F75; --crimson:#8E1B1E;
-  --mist:#A9B6CD; --dim:#6B7691; --line:rgba(227,179,106,.26); --line2:rgba(190,210,240,.12);
+  --mist:#A9B6CD; --dim:#6E7994; --line:rgba(227,179,106,.26); --line2:rgba(190,210,240,.12);
+  --gold-deep-txt:#A87C46;
   --serif:"Noto Serif CJK KR","Noto Serif KR","AppleMyungjo","NanumMyeongjo",Georgia,serif;
   --sans:"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --mono:"Noto Sans Mono CJK KR","IBM Plex Mono",ui-monospace,"DejaVu Sans Mono",monospace;
   --pad:clamp(16px,2.6vw,46px);
 }
 *{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);
   font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   -webkit-tap-highlight-color:transparent}
@@ -259,7 +262,7 @@ body.explore #xlist{display:flex}
 #xlist .h{font:500 9px/1 var(--mono);letter-spacing:.26em;color:rgba(255,220,166,.62);margin:0 0 9px 8px}
 #xlist button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:9px;padding:6px 8px;border-radius:3px;
   border:1px solid transparent;font:400 10.5px/1.35 var(--sans);color:#9BA6BB;transition:color .18s,border-color .18s,background .18s}
-#xlist button i{font:400 8.5px/1 var(--mono);font-style:normal;color:var(--gold-deep);flex:none;min-width:16px}
+#xlist button i{font:400 8.5px/1 var(--mono);font-style:normal;color:var(--gold-deep-txt);flex:none;min-width:16px}
 #xlist button:hover,#xlist button.on{color:var(--paper);border-color:var(--line);background:rgba(10,15,24,.62)}
 #xlist button.on i{color:var(--gold)}
 
@@ -310,9 +313,9 @@ body.explore #xlist{display:flex}
 </style>
 </head>
 <body>
-<canvas id="gl"></canvas>
+<canvas id="gl" role="img" aria-label="고문서 726건이 입체로 솟아오르는 7장면 3D 파노라마 — 키보드 ←→ 또는 Space로 장면 이동"></canvas>
 
-<div id="still" class="play"><img id="openimg" alt="명동 곡면 LED 미디어파사드 — 고문서 한 장"><div class="grad"></div></div>
+<div id="still" class="play"><img id="openimg" alt="명동 곡면 LED 미디어파사드 — 고문서 한 장" width="1600" height="900"><div class="grad"></div></div>
 <div id="vig"></div>
 <div id="grain"></div>
 <div id="corners"><i></i><i></i><i></i><i></i></div>
@@ -1887,9 +1890,11 @@ if (SCENES[7]) SCENES[7].vid = { k: 'v3', f: 0.15, t: 4.02, c: [0, 1, 0.015, 0.9
 if (SCENES[8]) SCENES[8].vid = { k: 'v4', f: 0.30, t: 9.20, c: [0, 1, 0.01, 0.99] };
 
 /* ── 상태 ─────────────────────────────────────────────────────────── */
+/* 모션 축소 설정이면 자동 재생을 끄고 첫 장면에 멈춘 상태로 시작한다(첫 조작이 오면 재생) */
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const S = {
   mode: 'theatre',
-  i: 0, t: 0, playing: true, dragging: false,
+  i: 0, t: 0, playing: !REDUCED, dragging: false,
   mx: 0, my: 0, tx: 0, ty: 0, yaw: 0, pitch: 0, dolly: 0,
   intro: 1, curtain: 0, mix: 0, mixFrom: 0, mixing: false,
   fadeScreen: 1, era: 0
@@ -5247,7 +5252,7 @@ function frame() {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), 0.05);
   const t = clock.elapsedTime;
-  S.t += dt * 1000;
+  if (!REDUCED || S.playing) S.t += dt * 1000;
 
   /* 자동 진행 */
   if (S.mode !== 'explore' && S.playing && S.t > SCENES[S.i].dur) setScene(S.i + 1);

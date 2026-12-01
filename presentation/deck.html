@@ -14,11 +14,12 @@
 
 :root{
   --bg:#EFE9DD; --sur:#F6F2E8; --sura:#FBF8F0; --ink:#33302A; --num:#5A5448;
-  --mut:#7A7468; --rule:#9A9180; --bd:#C9C0AC;
+  --mut:#7A7468; --rule:#6F6858; --bd:#C9C0AC; --rule-on-ink:#B0A692;
   --serif:NSK,'Noto Serif KR','Apple SD Gothic Neo','Malgun Gothic',serif;
   --mono:Plex,NSans,ui-monospace,'SFMono-Regular',Menlo,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html,body{height:100%}
 body{background:#211F1B;font-family:var(--serif);color:var(--ink);overflow:hidden;
   -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
@@ -47,7 +48,7 @@ body{background:#211F1B;font-family:var(--serif);color:var(--ink);overflow:hidde
   font-size:11pt}
 .inkstrip2{background:var(--ink);color:var(--bg);position:relative}
 .inkstrip2 .rq{position:absolute;left:0.18in;top:0.07in;font-family:var(--mono);font-size:7.5pt;
-  letter-spacing:.12em;color:var(--rule);font-weight:600}
+  letter-spacing:.12em;color:var(--rule-on-ink);font-weight:600}
 .inkstrip2 .rqt{position:absolute;left:0.18in;top:0.26in;font-size:10pt}
 .inkfull{background:var(--ink);z-index:0}
 .bigtab{z-index:1;background:repeating-linear-gradient(45deg,rgba(154,145,128,.0) 0 0.075in,rgba(154,145,128,.30) 0.075in 0.082in),var(--ink)}
@@ -97,7 +98,7 @@ table.ledger td.k{font-weight:600}
   border-top:0.5pt solid var(--bd);font-family:var(--mono);font-size:7.2pt;color:var(--mut);
   line-height:1.3}
 .inkpanel{background:var(--ink);color:var(--bg);position:absolute;padding:0.12in 0.14in}
-.inkpanel .ua{font-family:var(--mono);font-size:7.5pt;letter-spacing:.12em;color:var(--rule);font-weight:600}
+.inkpanel .ua{font-family:var(--mono);font-size:7.5pt;letter-spacing:.12em;color:var(--rule-on-ink);font-weight:600}
 .inkpanel .uat{font-size:8.6pt;line-height:1.35;margin-top:0.06in}
 .openbox{background:var(--sur);border:0.75pt solid var(--bd);position:absolute;padding:0.10in 0.16in}
 .ob-h{font-family:var(--mono);font-size:7.5pt;letter-spacing:.08em;color:var(--mut);font-weight:600}

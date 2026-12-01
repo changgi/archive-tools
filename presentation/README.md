@@ -6,7 +6,7 @@
 |---|---|
 | [`index.html`](index.html) | 발표 허브 — 모든 자료로 가는 입구 |
 | [`3d.html`](3d.html) | **명동 아나모픽 3D 파사드** 발표 — 곡면 LED 33.0 m × 18.4 m · R 44 m, 휘도 기반 깊이 변위 2.55 m, 실사 아트워크 6종(인라인 WebP), 장면별 3D 돌출 조형(두루마리·문갑·인장·근대 전등·전보·문서 폭포·홀로그램 아크), 페일 로즈 피날레. 7장면 · **anime.js 타임라인**(커튼 개폐·스윕 광선·HUD 스태거·실측 카운트업) · **proton-engine 3D 파티클**(개막 금빛·반딧불·전등 스파크·황금 폭포·로즈골드 피날레) · **ola 보간**(패럴랙스·카메라 앵글·휘도 변위) |
-| [`archive_tools_3d_presentation.html`](archive_tools_3d_presentation.html) | 같은 발표의 배포용 원본 파일명(내용 동일) |
+| [`archive_tools_3d_presentation.html`](archive_tools_3d_presentation.html) | `3d.html` 로 바로 이동하는 리다이렉트 스텁 — 예전에 배포한 주소를 살려 두기 위한 1 KB 파일(내용은 `3d.html` 하나만 정본) |
 | [`gallery-3d.html`](gallery-3d.html) | **203편 3D 가상 전시관** — 한옥 서원 복도·홀에 203점의 액자, WASD 이동·액자 클릭으로 전시·활동지 연결 |
 | [`deck.html`](deck.html) | PPT 웹 덱 14장 |
 | [`files/archive_tools_presentation.pptx`](files/archive_tools_presentation.pptx) | 발표 원본 PPTX |
@@ -19,7 +19,7 @@
 
 ## 메모
 
-- `3d.html` · `archive_tools_3d_presentation.html` · `deck.html` 은 **파일 하나로 완결**됩니다(폰트·three.js·이미지 모두 인라인, 외부 요청 0건). 내려받아 `file://` 로 열어도 그대로 동작합니다.
+- `3d.html` · `deck.html` 은 **파일 하나로 완결**됩니다(폰트·three.js·이미지 모두 인라인, 외부 요청 0건). 내려받아 `file://` 로 열어도 그대로 동작합니다. `archive_tools_3d_presentation.html` 은 예전 주소 호환용 리다이렉트 스텁입니다.
 - 이 폴더는 GitHub Pages(`main` 브랜치 루트)의 하위 경로로 배포됩니다. 루트 `index.html`(→ `examples/`)과 전시 갤러리는 건드리지 않았습니다.
 - 수치(문서 726건 · 소장처 131/173곳 · 도구 12종 · 인용 763곳)는 2026-12-01 실호출로 확인한 값입니다.
 - `3d.html` 의 모션 레이어는 오픈소스 `anime.js 4.5.0` · `ola 1.2.2` · `proton-engine 7.1.5`(모두 MIT)를 esbuild 로 인라인 번들한 것입니다. 빌드 원본은 저장소 밖 작업 폴더에서 관리하며, 배포본은 여전히 **파일 하나 · 외부 요청 0건**입니다.
