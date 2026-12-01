@@ -623,12 +623,12 @@ POST    /api/mcp  → 200 · Access-Control-Allow-Origin: * · curation_lacuna("
 
 - 증빙 PDF 재조판 — **8쪽**(9-4절 「13번째 도구 curation_lacuna — 읽지 못한 글자(□) 추정」 신설, 13도구·계약 23/23·골든 10+3·엣지 54/54로 갱신).
   전 페이지 육안 검수. 조판 도구 결함 2건 수정: HTML 주석 노출, 코드 스팬의 한자 미표시(모노 글꼴에 한자 없음).
-- `presentation/files/` 와 `downloads/be_my_agent_2026/` 동일본 · SHA-256 `4d92ef72…3bcb9`.
+- `presentation/files/` 와 `downloads/be_my_agent_2026/` 동일본 · SHA-256 `273ca8bc…158c` (119,302B · 8쪽).
 - 구글 드라이브 `peacle/2026_비마이에이전트_공모전/01_최종제출_문서_archive-tools`
   — 증빙 PDF(`1OPd4pv…`)·MD(`1tTlP4R…`)를 `--replace` 로 교체, 다시 내려받아 SHA-256 일치 확인(양쪽 동일).
-- AIFactory 아레나 「2026 비 마이 에이전트」 제출 탭 — **④ 기타 증빙·설명 자료만** 교체(203KB → **119KB** · 12월 2일 07:18 · 기록 5).
+- AIFactory 아레나 「2026 비 마이 에이전트」 제출 탭 — **④ 기타 증빙·설명 자료만** 교체(203KB → **119KB** · 12월 2일 07:23 · 기록 6).
   ① 기획(제안)서(1.1MB · 06:43)는 그대로 두었습니다. 제출본을 다시 내려받아 SHA-256 `4d92ef72…` 일치 확인.
-  증빙: `downloads/be_my_agent_2026/_verify/aifactory_slot4_before_2026-12-02.png` · `…_after_2026-12-02.png`.
+  증빙: `downloads/be_my_agent_2026/_verify/aifactory_slot4_before_2026-12-02.png` · `…_final_2026-12-02.png`.
 
 ### 12-8. 이번 판에서도 그대로인 것
 
