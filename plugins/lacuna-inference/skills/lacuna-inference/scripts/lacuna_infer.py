@@ -40,11 +40,43 @@ CONF_HIGH, CONF_MID = 0.62, 0.38
 FIELD_ORDER = ("original", "read")
 
 _WS = re.compile(r"\s+")
+_ANNOT = re.compile(r"\(\?*\)|\(…\)|\(마멸\)|\(훼손\)|…")
 
 
 def norm(s: str) -> str:
     """비교용 정규화: 모든 공백 제거(한자 문서는 띄어쓰기가 일정하지 않다)."""
     return _WS.sub("", s or "")
+
+
+def clean_ctx(s: str) -> str:
+    """대조용 문맥 정리 — 판독 불확실 표시 `(?)`·`(…)`·`…`는 글자가 아니므로 지운다.
+
+    손상 문서는 거의 모든 줄에 이 표시가 붙어, 지우지 않으면 같은 구절을 맞출 수 없다.
+    `□`는 지우지 않는다(손상 글자 자리 — same_char가 '아무 글자'로 대조한다).
+    """
+    return _ANNOT.sub("", norm(s))
+
+
+def _strip_annot(s: str) -> tuple[str, list[int]]:
+    """주석 표시를 지운 사본과, 사본 글자 → 원문 위치 지도를 만든다."""
+    out: list[str] = []
+    cmap: list[int] = []
+    i = 0
+    n = len(s)
+    while i < n:
+        m = _ANNOT.match(s, i)
+        if m:
+            i = m.end()
+            continue
+        out.append(s[i])
+        cmap.append(i)
+        i += 1
+    return "".join(out), cmap
+
+
+def same_char(a: str, b: str) -> bool:
+    """문맥 대조 — 정리된 문맥은 글자 그대로 비교한다( `□`도 한 글자로 본다 )."""
+    return a == b
 
 
 def valid_fill(s: str) -> bool:
@@ -108,10 +140,17 @@ def load_patterns(path: str | None) -> dict:
     return data
 
 
-def rule_candidates(rule: dict, left: str, right: str, run: int) -> tuple[list[str], str | None]:
-    """규칙이 이 빈칸에 적용되면 후보 목록을, 아니면 (빈 목록, None)을 준다."""
+def rule_candidates(rule: dict, left: str, right: str, run: int,
+                    doc_type: str = "") -> tuple[list[str], str | None]:
+    """규칙이 이 빈칸에 적용되면 후보 목록을, 아니면 (빈 목록, None)을 준다.
+
+    `types`가 적힌 규칙은 그 문서 유형에서만 적용한다(v1.1 — 유형 정합 필터).
+    유형을 모르는 문서(빈 값)에는 적용한다 — 근거를 모른다고 버리지 않는다.
+    """
     lo, hi = rule.get("run", [1, 3])
     if not (lo <= run <= hi):
+        return [], None
+    if rule.get("types") and doc_type and doc_type not in rule["types"]:
         return [], None
     if rule.get("left"):
         if not re.search(r"(?:" + rule["left"] + r")$", left):
@@ -145,16 +184,22 @@ def rule_candidates(rule: dict, left: str, right: str, run: int) -> tuple[list[s
 class Corpus:
     """정규화한 문서 텍스트를 한 줄로 이어 붙이고, 2-gram 색인으로 문맥을 찾는다."""
 
-    def __init__(self, entries: list[dict]):
+    def __init__(self, entries: list[dict], clean: bool = True):
         self.buf_parts: list[str] = []
         self.info: list[dict] = []
         pos = 0
         for e in entries:
-            t = norm(e.get("text"))
+            raw = norm(e.get("text"))
+            if not raw:
+                continue
+            # 대조용으로 `(?)`·`…` 표시를 지운 사본을 쓰고, 위치는 원문으로 되돌릴 수 있게 지도를 남긴다.
+            # clean=False 이면 표시를 그대로 둔 '원문 버퍼'가 된다(느슨한 보조 일치용).
+            t, cmap = _strip_annot(raw) if clean else (raw, list(range(len(raw))))
             if not t:
                 continue
             self.buf_parts.append(t)
-            self.info.append({"key": e["key"], "field": e["field"], "start": pos, "length": len(t)})
+            self.info.append({"key": e["key"], "field": e["field"], "start": pos, "length": len(t),
+                              "raw": raw, "cmap": cmap})
             pos += len(t)
             self.buf_parts.append("\x00")
             pos += 1
@@ -180,113 +225,201 @@ class Corpus:
         return None
 
     def snippet(self, pos: int, fill_len: int, right_len: int, pad: int = 10) -> str:
+        """빈칸 자리를 `…`로 표시한 주변 구절 — 원문(표시 그대로)에서 잘라 낸다."""
         e = self.entry_at(pos)
         if not e:
             return ""
-        lo = max(e["start"], pos - pad)
-        hi = min(e["start"] + e["length"], pos + fill_len + right_len + pad)
-        s = self.buf[lo:hi]
-        return ("…" if lo > e["start"] else "") + s + ("…" if hi < e["start"] + e["length"] else "")
+        cmap, raw = e["cmap"], e["raw"]
+        c0 = pos - e["start"]
+        c1 = min(e["length"] - 1, c0 + max(fill_len, 1) - 1)
+        o0 = cmap[c0] if 0 <= c0 < len(cmap) else 0
+        o1 = cmap[c1] + 1 if 0 <= c1 < len(cmap) else len(raw)
+        lo = max(0, o0 - pad)
+        hi = min(len(raw), o1 + pad)
+        return ("…" if lo > 0 else "") + raw[lo:hi] + ("…" if hi < len(raw) else "")
 
     def complete(self, left: str, right: str, max_gap: int = 3) -> dict[str, dict[str, dict]]:
         """앞뒤 문맥이 일치하는 다른 자리에서 빈칸을 채울 글자를 찾는다.
 
-        문서마다 뒤에 오는 문장이 달라 문맥을 길게 잡으면 아무것도 못 찾는다.
-        그래서 왼쪽·오른쪽 문맥을 긴 것부터 줄여 가며, **가장 길게 일치하는** 조합을 쓴다.
+        v1.1 — 세 가지를 바꿨다.
+          ① 잡음 관용: 문맥의 `(?)`·`(…)`·`…` 표시를 먼저 지운다. 손상 문서는 거의 모든 줄에
+             판독 불확실 표시가 붙어 있어, 지우지 않으면 같은 구절을 맞출 수 없다.
+          ② 손상 내성: 문맥 속 다른 `□`는 '글자 하나'로 보고 대조한다(양쪽 모두).
+          ③ 최장 일치: 앞 문맥 기준점을 잡고, 뒤 문맥은 글자 수를 늘려 가며 가장 길게
+             일치하는 경계를 잰다. 예전에는 긴 왼쪽+짧은 오른쪽이 걸리면 바로 돌아가
+             다른 조합(짧은 왼쪽+긴 오른쪽)을 보지 못했다.
         """
-        lf = norm(left)[-10:]
-        rf = norm(right)[:10]
-        if not rf or (len(lf) < 2 and len(rf) < 2):
+        lf = clean_ctx(left)[-12:]
+        rf = clean_ctx(right)[:12]
+        if len(rf) < 2:
             return {}
-        if len(lf) >= 2:
-            for llen in range(len(lf), 1, -1):
-                for rlen in range(len(rf), 1, -1):
-                    hits = self._scan(lf[-llen:], rf[:rlen], max_gap)
-                    if hits:
-                        return hits
-        if len(lf) >= 1:
-            # 앞 문맥이 한 글자뿐이어도(예: `兼□使`) 뒤 문맥이 길면 쓴다.
-            for rlen in range(len(rf), 2, -1):
-                hits = self._scan(lf[-1:], rf[:rlen], max_gap)
-                if hits:
-                    return hits
-        return {}
-        # 빈칸이 문서 첫머리: 뒤 문맥 3자 이상으로만 찾는다
-        if len(rf) >= 3:
-            for rlen in range(len(rf), 2, -1):
-                hits = self._scan("", rf[:rlen], max_gap)
-                if hits:
-                    return hits
+        if len(lf) >= 2 and lf[-1] not in DEFAULT_BOXES and lf[-2] not in DEFAULT_BOXES:
+            return self._scan_complete(lf, rf, max_gap, anchor_side="left")
+        if len(rf) >= 3 and rf[0] not in DEFAULT_BOXES and rf[1] not in DEFAULT_BOXES:
+            return self._scan_complete(lf, rf, max_gap, anchor_side="right")
         return {}
 
-    def _scan(self, left: str, right: str, max_gap: int) -> dict[str, dict[str, dict]]:
-        out: dict[str, dict[str, dict]] = {}
+    def _scan_complete(self, lf: str, rf: str, max_gap: int, anchor_side: str) -> dict[str, dict[str, dict]]:
         buf = self.buf
-        if len(left) >= 2:
-            anchor = left[-2:]
+        out: dict[str, dict[str, dict]] = {}
+
+        def store(fill: str, s: int, g: int, ctx_len: int, rlen: int) -> None:
+            e = self.entry_at(s)
+            if not e:
+                return
+            bucket = out.setdefault(fill, {})
+            if e["key"] not in bucket:
+                bucket[e["key"]] = {"field": e["field"], "snippet": self.snippet(s, g, rlen), "ctx": ctx_len}
+            elif bucket[e["key"]]["ctx"] < ctx_len:
+                bucket[e["key"]]["ctx"] = ctx_len
+
+        if anchor_side == "left":
+            anchor = lf[-2:]
             for p in self.post.get(anchor, ()):
-                lstart = p - (len(left) - 2)
-                if lstart < 0:
-                    continue
-                if buf[lstart:p + 2] != left:
-                    continue
-                s = p + 2
-                for g in range(max_gap, 0, -1):
-                    if s + g + len(right) > len(buf):
-                        break
+                lmatch = 2
+                j, q = len(lf) - 3, p - 1
+                while j >= 0 and q >= 0 and same_char(lf[j], buf[q]):
+                    lmatch += 1
+                    j -= 1
+                    q -= 1
+                for g in range(1, max_gap + 1):
+                    s = p + 2
                     fill = buf[s:s + g]
-                    if "\x00" in fill or any(b in fill for b in DEFAULT_BOXES):
-                        break
+                    if len(fill) < g or "\x00" in fill or any(b in fill for b in DEFAULT_BOXES):
+                        break  # 다음 글자부터 훼손 — 더 긴 후보도 없다
                     if not valid_fill(fill):
                         continue
-                    if buf[s + g:s + g + len(right)] != right:
+                    # ① 그대로 맞붙는 자리
+                    rmatch, q = 0, s + g
+                    while rmatch < len(rf) and q < len(buf) and same_char(rf[rmatch], buf[q]):
+                        rmatch += 1
+                        q += 1
+                    if rmatch >= 2 and lmatch + rmatch >= 4:
+                        store(fill, s, g, lmatch + rmatch, rmatch)
+                        break
+                    # ② 원문 쪽에 글자 하나가 더 남아 있는 자리(삭제 1) — 문맥이 길 때만
+                    if lmatch >= 3:
+                        rmatch, q = 0, s + g + 1
+                        while rmatch < len(rf) and q < len(buf) and same_char(rf[rmatch], buf[q]):
+                            rmatch += 1
+                            q += 1
+                        if rmatch >= 2 and lmatch + rmatch >= 6:
+                            store(fill, s, g, lmatch + rmatch, rmatch)
+                            break
+            return out
+
+        # 오른쪽 기준점 — 앞 문맥이 짧거나 `□`로 시작할 때
+        anchor = rf[:2]
+        for p in self.post.get(anchor, ()):
+            if p + 2 > len(buf):
+                continue
+            rfix, q = 2, p + 2
+            while rfix < len(rf) and q < len(buf) and same_char(rf[rfix], buf[q]):
+                rfix += 1
+                q += 1
+            if rfix < 3:
+                continue
+            for g in range(1, max_gap + 1):
+                s = p - g
+                if s < 0:
+                    continue
+                fill = buf[s:p]
+                if len(fill) < g or "\x00" in fill or any(b in fill for b in DEFAULT_BOXES):
+                    continue
+                if not valid_fill(fill):
+                    continue
+                lmatch, qq = 0, s - 1
+                while lmatch < len(lf) and qq >= 0 and same_char(lf[len(lf) - 1 - lmatch], buf[qq]):
+                    lmatch += 1
+                    qq -= 1
+                # 빈칸 바로 앞 글자가 남아 있으면 반드시 같아야 한다 —
+                # `兼□使爲差定事`가 `行節制使爲差定事`(行節制使)에 끌려가지 않게 하는 조건.
+                if len(lf) >= 1 and lf[-1] not in DEFAULT_BOXES and lmatch < 1:
+                    continue
+                if lmatch + rfix < 5:
+                    continue
+                store(fill, s, g, lmatch + rfix, rfix)
+                break
+        return out
+
+    def complete_loose(self, left: str, right: str, max_gap: int = 3, clean: bool = True) -> dict[str, dict[str, dict]]:
+        """엄격 일치(complete)가 비었을 때만 쓰는 **보조** 일치.
+
+        빈칸 바로 옆이 또 `□`이거나 문맥이 2글자뿐인 자리는 엄격 일치로는 잡히지 않는다.
+        그런 자리까지 넓히되, 우연 일치 위험이 커서 결과에 `loose` 표시를 달고 점수를 낮게 묶는다.
+        """
+        prep = clean_ctx if clean else norm
+        lf = prep(left)[-10:]
+        rf = prep(right)[:10]
+        if len(rf) < 2:
+            return {}
+        buf = self.buf
+        out: dict[str, dict[str, dict]] = {}
+
+        def scan(anchor: str, rlen_fixed: int, gap_after: bool) -> None:
+            for p in self.post.get(anchor, ()):
+                for g in range(1, max_gap + 1):
+                    if gap_after:
+                        s = p + len(anchor)
+                        fill = buf[s:s + g]
+                        tail_start = s + g
+                        right_len = rlen_fixed
+                    else:
+                        s = p - g
+                        fill = buf[s:p]
+                        tail_start = p
+                        right_len = rlen_fixed
+                    if s < 0 or len(fill) < g or "\x00" in fill or any(b in fill for b in DEFAULT_BOXES):
+                        continue
+                    if not valid_fill(fill):
+                        continue
+                    if right_len and (tail_start + right_len > len(buf) or buf[tail_start:tail_start + right_len] != rf[:right_len]):
                         continue
                     e = self.entry_at(s)
                     if not e:
                         continue
                     bucket = out.setdefault(fill, {})
                     if e["key"] not in bucket:
-                        bucket[e["key"]] = {
-                            "field": e["field"],
-                            "snippet": self.snippet(s, g, len(right)),
-                            "ctx": cjk_len(left) + cjk_len(right),
-                        }
+                        bucket[e["key"]] = {"field": e["field"], "snippet": self.snippet(s, g, max(right_len, 2)),
+                                            "ctx": 4, "loose": True}
                     break
-        else:  # 빈칸이 문서 첫머리: 뒤 문맥만으로 찾는다
-            anchor = right[:2]
-            for p in self.post.get(anchor, ()):
-                for g in range(max_gap, 0, -1):
-                    start = p - g
-                    if start < 0:
-                        continue
-                    fill = buf[start:p]
-                    if "\x00" in fill or any(b in fill for b in DEFAULT_BOXES) or not valid_fill(fill):
-                        continue
-                    if left and buf[start - len(left):start] != left:
-                        continue
-                    e = self.entry_at(start)
-                    if not e:
-                        continue
-                    bucket = out.setdefault(fill, {})
-                    if e["key"] not in bucket:
-                        bucket[e["key"]] = {
-                            "field": e["field"],
-                            "snippet": self.snippet(start, g, len(right)),
-                            "ctx": cjk_len(left) + cjk_len(right),
-                        }
-                    break
-        return out
 
+        # ① 빈칸 앞 문맥을 기준점으로 (2글자 이상)
+        if len(lf) >= 2:
+            for rl in range(min(len(rf), 6), 1, -1):
+                scan(lf[-2:], rl, True)
+                if out:
+                    return out
+        if len(lf) >= 1:
+            for rl in range(min(len(rf), 6), 2, -1):
+                scan(lf[-1:], rl, True)
+                if out:
+                    return out
+        # ② 빈칸 뒤 문맥을 기준점으로
+        if len(rf) >= 3:
+            for rl in range(min(len(rf), 6), 2, -1):
+                scan(rf[:rl], 0, False)
+                if out:
+                    return out
+        return out
 
     def wildcard(self, left: str, right: str, max_gap: int = 2, limit: int = 8) -> dict[str, dict[str, dict]]:
         """한쪽 문맥(3자 이상)만으로 앞/뒤 글자를 훑는다. 확신도가 낮은 보조 근거.
 
         예: 앞이 `賓客`, 뒤가 `原君者`이고 양쪽을 다 만족하는 구절이 코퍼스에 없을 때,
-        `?原君者`만으로 德·綾 같은 봉군 작호 후보를 모은다.
+        `?原君者`만으로 德·綾 같은 봉군 작호 후보를 모은다. 판독 불확실 표시 `(?)`가 문맥을
+        덮고 있으면 표시를 지운 사본과 그대로 둔 원본을 **둘 다** 시도한다(v1.1).
         """
-        left = norm(left)[-6:]
-        right = norm(right)[:6]
         out: dict[str, dict[str, dict]] = {}
+        seen = set()
+        for lf, rf in ((clean_ctx(left), clean_ctx(right)), (norm(left), norm(right))):
+            if (lf, rf) in seen:
+                continue
+            seen.add((lf, rf))
+            self._wild_scan(out, lf[-6:], rf[:6], max_gap, limit)
+        return out
+
+    def _wild_scan(self, out: dict, left: str, right: str, max_gap: int, limit: int) -> None:
         buf = self.buf
 
         def add(fill, pos, glen, rlen):
@@ -302,21 +435,21 @@ class Corpus:
         if len(right) >= 3:
             anchor = right[:3]
             for p in self.post.get(anchor[:2], ()):
-                if buf[p:p + 3] != anchor:
+                if p + 3 > len(buf) or buf[p:p + 3] != anchor:
                     continue
                 for g in range(1, max_gap + 1):
                     st = p - g
                     if st < 0:
                         continue
                     fill = buf[st:p]
-                    if "\x00" in fill or any(b in fill for b in DEFAULT_BOXES):
+                    if len(fill) < g or "\x00" in fill or any(b in fill for b in DEFAULT_BOXES):
                         continue
                     add(fill, st, g, 3)
                     break
         elif len(left) >= 4:
             anchor = left[-3:]
             for p in self.post.get(anchor[:2], ()):
-                if buf[p:p + 3] != anchor:
+                if p + 3 > len(buf) or buf[p:p + 3] != anchor:
                     continue
                 st = p + 3
                 for g in range(1, max_gap + 1):
@@ -327,7 +460,6 @@ class Corpus:
                         break
                     add(fill, st, g, 0)
                     break
-        return out
 
 
 # ---------------------------------------------------------------------------
@@ -410,6 +542,7 @@ def analyze(docs: list[dict], episodes: dict, patterns: dict, fields: tuple[str,
                 corpus_entries.append({"key": key, "field": f, "text": t})
                 break
     corpus = Corpus(corpus_entries)
+    corpus_raw = Corpus(corpus_entries, clean=False)
 
     # 2) 전거 대조용 작은 코퍼스
     cite_entries = []
@@ -456,7 +589,7 @@ def analyze(docs: list[dict], episodes: dict, patterns: dict, fields: tuple[str,
                     documents[key] = doc_meta
                 doc_meta["lacunae"] += 1
                 item = build_item(key, d, f, pos, run, corpus, cites, cite_source, rules,
-                                  text, boxes, max_gap)
+                                  text, boxes, max_gap, corpus_raw)
                 items.append(item)
                 ids = {r["id"] for c in item["candidates"] for r in c["rules"]}
                 for rid in ids:
@@ -523,7 +656,7 @@ def is_legend(text: str, pos: dict) -> bool:
 
 
 def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
-               text, boxes, max_gap) -> dict:
+               text, boxes, max_gap, corpus_raw=None) -> dict:
     left, right = pos["left"], pos["right"]
     if is_legend(text, pos):
         return {
@@ -539,11 +672,12 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
     cand_map: dict[str, dict] = {}
 
     def slot(c: str) -> dict:
-        return cand_map.setdefault(c, {"rules": [], "corpus": {}, "cites": {}, "parallel": [], "wildcard": {}})
+        return cand_map.setdefault(c, {"rules": [], "corpus": {}, "cites": {}, "parallel": [], "wildcard": {}, "loose": {}})
 
     # ① ② 패턴 규칙
+    doc_type = str(d.get("type") or "")
     for rule in rules:
-        cands, _ = rule_candidates(rule, left, right, run)
+        cands, _ = rule_candidates(rule, left, right, run, doc_type)
         if not cands:
             continue
         for rank, c in enumerate(cands):
@@ -567,7 +701,18 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
             else:
                 e["corpus"][k] = info
 
-    # ④-b 한쪽 문맥만 맞는 보조 후보 (양쪽 문맥 일치가 없을 때만)
+    # ④-b 느슨한 앞뒤 일치 (엄격 일치가 비었을 때만, 우연 일치 위험 표시)
+    if not cand_map:
+        gap = min(max_gap, max(1, run))
+        loose = corpus.complete_loose(left, right, max_gap=gap)
+        if not loose and corpus_raw is not None:
+            # 표시까지 그대로 둔 원문 버퍼 — 같은 손상 구절이 여러 벌 있는 문서(초안·등본)에서만 걸린다.
+            loose = corpus_raw.complete_loose(left, right, max_gap=gap, clean=False)
+        ranked_loose = sorted(loose.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:6]
+        for c, hits in ranked_loose:
+            slot(c)["loose"] = hits
+
+    # ④-c 한쪽 문맥만 맞는 보조 후보 (앞뒤 일치가 없을 때만)
     if not cand_map:
         wild = corpus.wildcard(left, right, max_gap=min(max_gap, max(1, run)))
         ranked = sorted(wild.items(), key=lambda kv: (-len(kv[1]), kv[0]))
@@ -586,6 +731,10 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
 
     # 점수
     corpus_cands = [c for c, e in cand_map.items() if e["corpus"]]
+    # 만장일치 — 같은 문맥 틀에서 나온 후보 가운데 이 글자를 지지한 문서 비율
+    frame_docs = set()
+    for e in cand_map.values():
+        frame_docs.update(e["corpus"].keys())
     scored = []
     for c, e in cand_map.items():
         s = 0.0
@@ -595,10 +744,16 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
         n = len(e["corpus"])
         if n:
             ctx = max((v.get("ctx", 0) for v in e["corpus"].values()), default=0)
-            per = 0.12 if ctx >= 6 else (0.08 if ctx >= 4 else 0.04)
-            s += min(0.30, per * n) + (0.10 if n >= 2 else 0.0)
+            # 일치한 문맥이 길수록 강한 근거 — 8자 이상 0.14, 6자 0.11, 4자 0.07
+            per = 0.14 if ctx >= 8 else (0.11 if ctx >= 6 else (0.07 if ctx >= 4 else 0.04))
+            s += min(0.32, per * n) + (0.06 if n >= 2 else 0.0)
+            if n >= 2 and frame_docs and n / len(frame_docs) >= 0.8:
+                s += 0.05  # 같은 틀의 후보가 모두 이 글자를 가리킨다
             if len(corpus_cands) == 1 and n >= 2:
-                s += 0.08
+                s += 0.06
+        nl = len(e.get("loose") or {})
+        if nl:
+            s += min(0.16, 0.05 * nl)  # 느슨한 일치 — 우연일 수 있어 낮게 묶는다
         if e["cites"]:
             s += 0.25
         if e["parallel"]:
@@ -615,6 +770,7 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
                       for r, _ in e["rules"]],
             "corpus": [{"doc": k, "field": v["field"], "snippet": v["snippet"]} for k, v in e["corpus"].items()],
             "wildcard": [{"doc": k, "field": v["field"], "snippet": v["snippet"]} for k, v in e.get("wildcard", {}).items()],
+            "loose": [{"doc": k, "field": v["field"], "snippet": v["snippet"]} for k, v in (e.get("loose") or {}).items()],
             "citations": [{"source": v["source"], "snippet": v["snippet"]} for v in e["cites"].values()],
             "parallel": e["parallel"],
         })

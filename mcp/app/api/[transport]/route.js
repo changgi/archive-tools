@@ -639,4 +639,28 @@ async function postWithBodyCheck(req) {
   return handler(req);
 }
 
-export { handler as GET, postWithBodyCheck as POST, handler as DELETE };
+// ── 교차 출처(브라우저) 허용 — 발표 허브의 「빈칸 추정 체험관」(presentation/lacuna.html)이
+//    방문자 브라우저에서 이 엔드포인트를 직접 부른다. 읽기 전용·무인증·개인정보 없는 공개 데이터라
+//    `*`로 열어도 안전하고, 쿠키·자격증명은 쓰지 않는다(Allow-Credentials 없음).
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, Accept, MCP-Protocol-Version, Mcp-Session-Id, Last-Event-ID',
+  'Access-Control-Expose-Headers': 'Mcp-Session-Id',
+  'Access-Control-Max-Age': '86400',
+};
+
+const withCors = (res) => {
+  if (!res || !res.headers) return res;
+  for (const [k, v] of Object.entries(CORS)) {
+    try { res.headers.set(k, v); } catch { /* 불변 헤더면 그대로 둔다 */ }
+  }
+  return res;
+};
+
+const getCors = async (req) => withCors(await handler(req));
+const postCors = async (req) => withCors(await postWithBodyCheck(req));
+
+const OPTIONS = () => new Response(null, { status: 204, headers: CORS });
+
+export { getCors as GET, postCors as POST, getCors as DELETE, OPTIONS };

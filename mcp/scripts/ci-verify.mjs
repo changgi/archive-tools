@@ -103,7 +103,7 @@ l1 && l1.candidates[0].text === '日' && l1.candidates[0].confidence === '높음
   : bad(`빈칸 추정 실측 불일치(${l1 ? `${l1.candidates[0].text}/${l1.candidates[0].confidence}` : '없음'})`);
 const l2 = lacunaTop('EP.145#1');
 l2 && l2.candidates[0].text === '防禦' && l2.run === 2
-  ? ok('curation_lacuna("EP.145#1") → 防禦(중간)')
+  ? ok('curation_lacuna("EP.145#1") → 防禦(높음)')
   : bad(`EP.145#1 추정 불일치(${l2 ? `${l2.candidates[0].text}/${l2.candidates[0].confidence}` : '없음'})`);
 JSON.stringify(docs.map((d) => [d.original, d.read])) === docsBefore
   ? ok('빈칸 추정이 데이터를 고치지 않음(원문 불변)')

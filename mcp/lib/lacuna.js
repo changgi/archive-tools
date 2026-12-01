@@ -49,10 +49,38 @@ export function confidenceOf(score) {
 const escapeRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const hasBox = (s) => [...BOXES].some((b) => s.includes(b));
 
+// 판독 불확실 표시 `(?)`·`(…)`·`…` — 글자가 아니므로 대조 전에 지운다(v1.1).
+const ANNOT = /\(\?*\)|\(…\)|\(마멸\)|\(훼손\)|…/g;
+
+export const cleanCtx = (s) => norm(s).replace(ANNOT, '');
+
+// 표시를 지운 사본과 '사본 글자 → 원문 위치' 지도.
+export function stripAnnot(s) {
+  const out = [];
+  const cmap = [];
+  let i = 0;
+  while (i < s.length) {
+    ANNOT.lastIndex = i;
+    const m = ANNOT.exec(s);
+    if (m && m.index === i) {
+      i = m.index + m[0].length;
+      continue;
+    }
+    out.push(s[i]);
+    cmap.push(i);
+    i += 1;
+  }
+  return [out.join(''), cmap];
+}
+
+// 문맥 대조 — 정리된 문맥은 글자 그대로 비교한다(`□`도 한 글자로 본다).
+const sameChar = (a, b) => a === b;
+
 // 규칙 하나가 이 빈칸에 걸리는가 — 걸리면 후보 목록, 아니면 [].
-function ruleCandidates(rule, left, right, run) {
+function ruleCandidates(rule, left, right, run, docType = '') {
   const [lo, hi] = rule.run || [1, 3];
   if (!(lo <= run && run <= hi)) return [];
+  if (rule.types && docType && !rule.types.includes(docType)) return [];
   if (rule.left && !new RegExp('(?:' + rule.left + ')$').test(left)) return [];
   if (rule.right && !new RegExp('^(?:' + rule.right + ')').test(right)) return [];
   if (rule.right_contains && !rule.right_contains.some((s) => right.slice(0, 8).includes(s))) return [];
@@ -73,16 +101,20 @@ function ruleCandidates(rule, left, right, run) {
 // 정규화한 문서 텍스트를 '\0' 로 이어 붙이고 2-gram 전위 색인으로 문맥을 찾는다.
 // 위치는 모두 UTF-16 코드 단위 기준이다(고문서 한자는 BMP라 파이썬 판과 같다).
 export class Corpus {
-  constructor(entries) {
+  constructor(entries, { clean = true } = {}) {
     this.info = [];
     this.starts = [];
     const parts = [];
     let pos = 0;
     for (const e of entries) {
-      const t = norm(e.text);
+      const raw = norm(e.text);
+      if (!raw) continue;
+      // 대조용으로 `(?)`·`…` 표시를 지운 사본을 쓰고, 위치는 원문으로 되돌릴 수 있게 지도를 남긴다.
+      // clean=false 이면 표시를 그대로 둔 '원문 버퍼'(느슨한 보조 일치용).
+      const [t, cmap] = clean ? stripAnnot(raw) : [raw, Array.from({ length: raw.length }, (_, i) => i)];
       if (!t) continue;
       parts.push(t);
-      this.info.push({ key: e.key, field: e.field, start: pos, length: t.length });
+      this.info.push({ key: e.key, field: e.field, start: pos, length: t.length, raw, cmap });
       this.starts.push(pos);
       pos += t.length;
       parts.push('\0');
@@ -118,78 +150,151 @@ export class Corpus {
     return pos >= e.start && pos < e.start + e.length ? e : null;
   }
 
+  // 빈칸 자리를 `…`로 표시한 주변 구절 — 원문(표시 그대로)에서 잘라 낸다.
   snippet(pos, fillLen, rightLen, pad = 10) {
     const e = this.at(pos);
     if (!e) return '';
-    const lo = Math.max(e.start, pos - pad);
-    const hi = Math.min(e.start + e.length, pos + fillLen + rightLen + pad);
-    return (lo > e.start ? '…' : '') + this.buf.slice(lo, hi) + (hi < e.start + e.length ? '…' : '');
+    const { cmap, raw } = e;
+    const c0 = pos - e.start;
+    const c1 = Math.min(e.length - 1, c0 + Math.max(fillLen, 1) - 1);
+    const o0 = cmap[c0] != null ? cmap[c0] : 0;
+    const o1 = cmap[c1] != null ? cmap[c1] + 1 : raw.length;
+    const lo = Math.max(0, o0 - pad);
+    const hi = Math.min(raw.length, o1 + pad);
+    return (lo > 0 ? '…' : '') + raw.slice(lo, hi) + (hi < raw.length ? '…' : '');
   }
 
-  // 앞뒤 문맥이 일치하는 다른 자리에서 빈칸 글자를 찾는다(긴 문맥부터 줄여 가며).
+  // 앞뒤 문맥이 일치하는 다른 자리에서 빈칸 글자를 찾는다 — v1.1 최장 일치.
   complete(left, right, maxGap = 3) {
-    const lf = norm(left).slice(-10);
-    const rf = norm(right).slice(0, 10);
-    if (!rf || (lf.length < 2 && rf.length < 2)) return {};
-    if (lf.length >= 2) {
-      for (let llen = lf.length; llen > 1; llen--) {
-        for (let rlen = rf.length; rlen > 1; rlen--) {
-          const hits = this.scan(lf.slice(-llen), rf.slice(0, rlen), maxGap);
-          if (Object.keys(hits).length) return hits;
-        }
-      }
+    const lf = cleanCtx(left).slice(-12);
+    const rf = cleanCtx(right).slice(0, 12);
+    if (rf.length < 2) return {};
+    const noBox = (s) => !hasBox(s);
+    if (lf.length >= 2 && noBox(lf.slice(-1)) && noBox(lf.slice(-2, -1))) {
+      return this.scanComplete(lf, rf, maxGap, 'left');
     }
-    if (lf.length >= 1) {
-      // 앞 문맥이 한 글자뿐이어도(예: `兼□使`) 뒤 문맥이 길면 쓴다.
-      for (let rlen = rf.length; rlen > 2; rlen--) {
-        const hits = this.scan(lf.slice(-1), rf.slice(0, rlen), maxGap);
-        if (Object.keys(hits).length) return hits;
-      }
+    if (rf.length >= 3 && noBox(rf.slice(0, 1)) && noBox(rf.slice(1, 2))) {
+      return this.scanComplete(lf, rf, maxGap, 'right');
     }
     return {};
   }
 
-  scan(left, right, maxGap) {
-    const out = {};
+  scanComplete(lf, rf, maxGap, anchorSide) {
     const buf = this.buf;
-    const add = (fill, pos, glen, rlen2) => {
-      const e = this.at(pos);
+    const out = {};
+    const store = (fill, s, g, ctxLen, rlen) => {
+      const e = this.at(s);
       if (!e) return;
       const bucket = out[fill] || (out[fill] = {});
-      if (!bucket[e.key]) {
-        bucket[e.key] = { field: e.field, snippet: this.snippet(pos, glen, rlen2), ctx: cjkLen(left) + cjkLen(right) };
+      if (!bucket[e.key]) bucket[e.key] = { field: e.field, snippet: this.snippet(s, g, rlen), ctx: ctxLen };
+      else if (bucket[e.key].ctx < ctxLen) bucket[e.key].ctx = ctxLen;
+    };
+    if (anchorSide === 'left') {
+      const anchor = lf.slice(-2);
+      for (const p of this.post.get(anchor) || []) {
+        let lmatch = 2;
+        let j = lf.length - 3;
+        let q = p - 1;
+        while (j >= 0 && q >= 0 && sameChar(lf[j], buf[q])) { lmatch += 1; j -= 1; q -= 1; }
+        for (let g = 1; g <= maxGap; g++) {
+          const s = p + 2;
+          const fill = buf.slice(s, s + g);
+          if (fill.length < g || fill.includes('\0') || hasBox(fill)) break;
+          if (!validFill(fill)) continue;
+          // ① 그대로 맞붙는 자리
+          let rmatch = 0;
+          let rq = s + g;
+          while (rmatch < rf.length && rq < buf.length && sameChar(rf[rmatch], buf[rq])) { rmatch += 1; rq += 1; }
+          if (rmatch >= 2 && lmatch + rmatch >= 4) {
+            store(fill, s, g, lmatch + rmatch, rmatch);
+            break;
+          }
+          // ② 원문 쪽에 글자 하나가 더 남아 있는 자리(삭제 1) — 문맥이 길 때만
+          if (lmatch >= 3) {
+            rmatch = 0;
+            rq = s + g + 1;
+            while (rmatch < rf.length && rq < buf.length && sameChar(rf[rmatch], buf[rq])) { rmatch += 1; rq += 1; }
+            if (rmatch >= 2 && lmatch + rmatch >= 6) {
+              store(fill, s, g, lmatch + rmatch, rmatch);
+              break;
+            }
+          }
+        }
+      }
+      return out;
+    }
+    // 오른쪽 기준점 — 앞 문맥이 짧거나 `□`로 시작할 때
+    const anchor = rf.slice(0, 2);
+    for (const p of this.post.get(anchor) || []) {
+      if (p + 2 > buf.length) continue;
+      let rfix = 2;
+      let q = p + 2;
+      while (rfix < rf.length && q < buf.length && sameChar(rf[rfix], buf[q])) { rfix += 1; q += 1; }
+      if (rfix < 3) continue;
+      for (let g = 1; g <= maxGap; g++) {
+        const s = p - g;
+        if (s < 0) continue;
+        const fill = buf.slice(s, p);
+        if (fill.length < g || fill.includes('\0') || hasBox(fill)) continue;
+        if (!validFill(fill)) continue;
+        let lmatch = 0;
+        let qq = s - 1;
+        while (lmatch < lf.length && qq >= 0 && sameChar(lf[lf.length - 1 - lmatch], buf[qq])) { lmatch += 1; qq -= 1; }
+        // 빈칸 바로 앞 글자가 남아 있으면 반드시 같아야 한다
+        // — `兼□使爲差定事`가 `行節制使爲差定事`(行節制使)에 끌려가지 않게 하는 조건.
+        if (lf.length >= 1 && !hasBox(lf.slice(-1)) && lmatch < 1) continue;
+        if (lmatch + rfix < 5) continue;
+        store(fill, s, g, lmatch + rfix, rfix);
+        break;
+      }
+    }
+    return out;
+  }
+
+  // 엄격 일치(complete)가 비었을 때만 쓰는 보조 일치 — 근거 표시는 `loose`.
+  completeLoose(left, right, maxGap = 3, clean = true) {
+    const prep = clean ? cleanCtx : norm;
+    const lf = prep(left).slice(-10);
+    const rf = prep(right).slice(0, 10);
+    if (rf.length < 2) return {};
+    const buf = this.buf;
+    const out = {};
+    const scan = (anchor, rlenFixed, gapAfter) => {
+      for (const p of this.post.get(anchor) || []) {
+        for (let g = 1; g <= maxGap; g++) {
+          const s = gapAfter ? p + anchor.length : p - g;
+          const fill = gapAfter ? buf.slice(s, s + g) : buf.slice(s, p);
+          const tailStart = gapAfter ? s + g : p;
+          const rightLen = rlenFixed;
+          if (s < 0 || fill.length < g || fill.includes('\0') || hasBox(fill)) continue;
+          if (!validFill(fill)) continue;
+          if (rightLen && (tailStart + rightLen > buf.length || buf.slice(tailStart, tailStart + rightLen) !== rf.slice(0, rightLen))) continue;
+          const e = this.at(s);
+          if (!e) continue;
+          const bucket = out[fill] || (out[fill] = {});
+          if (!bucket[e.key]) {
+            bucket[e.key] = { field: e.field, snippet: this.snippet(s, g, Math.max(rightLen, 2)), ctx: 4, loose: true };
+          }
+          break;
+        }
       }
     };
-    if (left.length >= 2) {
-      const anchor = left.slice(-2);
-      for (const p of this.post.get(anchor) || []) {
-        const lstart = p - (left.length - 2);
-        if (lstart < 0) continue;
-        if (buf.slice(lstart, p + 2) !== left) continue;
-        const s = p + 2;
-        for (let g = maxGap; g > 0; g--) {
-          if (s + g + right.length > buf.length) break;
-          const fill = buf.slice(s, s + g);
-          if (fill.includes('\0') || hasBox(fill)) break;
-          if (!validFill(fill)) continue;
-          if (buf.slice(s + g, s + g + right.length) !== right) continue;
-          add(fill, s, g, right.length);
-          break;
-        }
+    if (lf.length >= 2) {
+      for (let rl = Math.min(rf.length, 6); rl > 1; rl--) {
+        scan(lf.slice(-2), rl, true);
+        if (Object.keys(out).length) return out;
       }
-    } else {
-      // 빈칸이 문서 첫머리: 뒤 문맥만으로 찾는다.
-      const anchor = right.slice(0, 2);
-      for (const p of this.post.get(anchor) || []) {
-        for (let g = maxGap; g > 0; g--) {
-          const start = p - g;
-          if (start < 0) continue;
-          const fill = buf.slice(start, p);
-          if (fill.includes('\0') || hasBox(fill) || !validFill(fill)) continue;
-          if (left && buf.slice(start - left.length, start) !== left) continue;
-          add(fill, start, g, right.length);
-          break;
-        }
+    }
+    if (lf.length >= 1) {
+      for (let rl = Math.min(rf.length, 6); rl > 2; rl--) {
+        scan(lf.slice(-1), rl, true);
+        if (Object.keys(out).length) return out;
+      }
+    }
+    if (rf.length >= 3) {
+      for (let rl = Math.min(rf.length, 6); rl > 2; rl--) {
+        scan(rf.slice(0, rl), 0, false);
+        if (Object.keys(out).length) return out;
       }
     }
     return out;
@@ -197,9 +302,18 @@ export class Corpus {
 
   // 한쪽 문맥(3자 이상)만으로 앞/뒤 글자를 훑는다 — 낮은 확신의 보조 근거.
   wildcard(left, right, maxGap = 2, limit = 8) {
-    const L = norm(left).slice(-6);
-    const R = norm(right).slice(0, 6);
     const out = {};
+    const seen = new Set();
+    for (const [lf, rf] of [[cleanCtx(left), cleanCtx(right)], [norm(left), norm(right)]]) {
+      const sig = lf + '\u0001' + rf;
+      if (seen.has(sig)) continue;
+      seen.add(sig);
+      this.wildScan(out, lf.slice(-6), rf.slice(0, 6), maxGap, limit);
+    }
+    return out;
+  }
+
+  wildScan(out, L, R, maxGap, limit) {
     const buf = this.buf;
     const add = (fill, pos, glen, rlen2) => {
       if (!validFill(fill)) return;
@@ -213,12 +327,12 @@ export class Corpus {
     if (R.length >= 3) {
       const anchor = R.slice(0, 3);
       for (const p of this.post.get(anchor.slice(0, 2)) || []) {
-        if (buf.slice(p, p + 3) !== anchor) continue;
+        if (p + 3 > buf.length || buf.slice(p, p + 3) !== anchor) continue;
         for (let g = 1; g <= maxGap; g++) {
           const st = p - g;
           if (st < 0) continue;
           const fill = buf.slice(st, p);
-          if (fill.includes('\0') || hasBox(fill)) continue;
+          if (fill.length < g || fill.includes('\0') || hasBox(fill)) continue;
           add(fill, st, g, 3);
           break;
         }
@@ -226,7 +340,7 @@ export class Corpus {
     } else if (L.length >= 4) {
       const anchor = L.slice(-3);
       for (const p of this.post.get(anchor.slice(0, 2)) || []) {
-        if (buf.slice(p, p + 3) !== anchor) continue;
+        if (p + 3 > buf.length || buf.slice(p, p + 3) !== anchor) continue;
         const st = p + 3;
         for (let g = 1; g <= maxGap; g++) {
           const fill = buf.slice(st, st + g);
@@ -237,11 +351,10 @@ export class Corpus {
         }
       }
     }
-    return out;
   }
 }
 
-export function buildCorpus(docs, keyOf) {
+export function buildCorpus(docs, keyOf, opts = {}) {
   const entries = [];
   for (const d of docs) {
     for (const f of SEARCH_FIELDS) {
@@ -252,7 +365,7 @@ export function buildCorpus(docs, keyOf) {
       }
     }
   }
-  return new Corpus(entries);
+  return new Corpus(entries, opts);
 }
 
 export function buildCitationCorpus() {
@@ -375,15 +488,15 @@ function snippetOf(text, pos, run) {
   const ls = pos.line_start || 0;
   let le = text.indexOf('\n', pos.end);
   if (le === -1) le = text.length;
-  const lo = Math.max(ls, pos.offset - 18);
-  const hi = Math.min(le, pos.end + 18);
-  const pre = text.slice(lo, pos.offset);
-  const post = text.slice(pos.end, hi);
-  return (lo > ls ? '…' : '') + pre + '⟦' + '□'.repeat(run) + '⟧' + post + (hi < le ? '…' : '');
+  const before = [...text.slice(ls, pos.offset)];
+  const after = [...text.slice(pos.end, le)];
+  const pre = before.slice(-18).join('');
+  const post = after.slice(0, 18).join('');
+  return (before.length > 18 ? '…' : '') + pre + '⟦' + '□'.repeat(run) + '⟧' + post + (after.length > 18 ? '…' : '');
 }
 
 // ── 한 빈칸의 후보 묶음 ─────────────────────────────────────────────────
-function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif }) {
+function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif, rawCorpus }) {
   const left = pos.left;
   const right = pos.right;
   const base = {
@@ -411,15 +524,16 @@ function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif }) {
   const slot = (c) => {
     let e = cands.get(c);
     if (!e) {
-      e = { rules: [], corpus: {}, cites: {}, parallel: [], wildcard: {} };
+      e = { rules: [], corpus: {}, cites: {}, parallel: [], wildcard: {}, loose: {} };
       cands.set(c, e);
     }
     return e;
   };
 
-  // ① ② 패턴 규칙
+  // ① ② 패턴 규칙 (유형 정합 — types 가 적힌 규칙은 그 문서 유형에서만)
+  const docType = String(doc.type || '');
   for (const rule of RULES) {
-    const list = ruleCandidates(rule, left, right, run);
+    const list = ruleCandidates(rule, left, right, run, docType);
     list.forEach((c, rank) => slot(c).rules.push({ rule, rank }));
   }
 
@@ -440,7 +554,19 @@ function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif }) {
     }
   }
 
-  // ④-b 양쪽 문맥 일치가 없을 때만 — 한쪽 문맥만 맞는 보조 후보
+  // ④-b 앞뒤 일치가 없을 때만 — 느슨한 일치(표시 포함 문맥까지 넓힌 보조 근거)
+  if (!cands.size) {
+    let loose = corpus.completeLoose(left, right, gap);
+    if (!Object.keys(loose).length && rawCorpus) {
+      // 같은 손상 구절이 여러 벌 있는 문서(초안·등본)에서만 걸리는 마지막 보조
+      loose = rawCorpus.completeLoose(left, right, gap, false);
+    }
+    const rankedLoose = Object.entries(loose).sort((a, b) => (Object.keys(b[1]).length - Object.keys(a[1]).length)
+      || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).slice(0, 6);
+    for (const [c, hits] of rankedLoose) slot(c).loose = hits;
+  }
+
+  // ④-c 한쪽 문맥만 맞는 보조 후보
   if (!cands.size) {
     const wild = corpus.wildcard(left, right, gap);
     let ranked = Object.entries(wild).sort((a, b) => (Object.keys(b[1]).length - Object.keys(a[1]).length)
@@ -458,6 +584,9 @@ function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif }) {
 
   // 점수 — 정형 하나만으로는 '높음'을 넘기 어렵고, 코퍼스 1건은 '중간', 한쪽 문맥만이면 '낮음'.
   const corpusCands = [...cands.entries()].filter(([, e]) => Object.keys(e.corpus).length).map(([c]) => c);
+  // 만장일치 — 같은 문맥 틀에서 나온 후보 가운데 이 글자를 지지한 문서 비율
+  const frameDocs = new Set();
+  for (const e of cands.values()) for (const k of Object.keys(e.corpus)) frameDocs.add(k);
   const scored = [];
   for (const [c, e] of cands) {
     let s = 0;
@@ -468,10 +597,14 @@ function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif }) {
     const n = Object.keys(e.corpus).length;
     if (n) {
       const ctx = Math.max(0, ...Object.values(e.corpus).map((v) => v.ctx || 0));
-      const per = ctx >= 6 ? 0.12 : ctx >= 4 ? 0.08 : 0.04;
-      s += Math.min(0.3, per * n) + (n >= 2 ? 0.1 : 0);
-      if (corpusCands.length === 1 && n >= 2) s += 0.08;
+      // 일치한 문맥이 길수록 강한 근거 — 8자 이상 0.14, 6자 0.11, 4자 0.07
+      const per = ctx >= 8 ? 0.14 : ctx >= 6 ? 0.11 : ctx >= 4 ? 0.07 : 0.04;
+      s += Math.min(0.32, per * n) + (n >= 2 ? 0.06 : 0);
+      if (n >= 2 && frameDocs.size && n / frameDocs.size >= 0.8) s += 0.05; // 같은 틀의 후보가 모두 이 글자를 가리킨다
+      if (corpusCands.length === 1 && n >= 2) s += 0.06;
     }
+    const nl = Object.keys(e.loose || {}).length;
+    if (nl) s += Math.min(0.16, 0.05 * nl); // 느슨한 일치 — 우연일 수 있어 낮게 묶는다
     if (Object.keys(e.cites).length) s += 0.25;
     if (e.parallel.length) s += 0.12;
     if (Object.keys(e.wildcard).length) s += Math.min(0.2, 0.09 * Object.keys(e.wildcard).length);
@@ -483,6 +616,7 @@ function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif }) {
       rules: e.rules.map(({ rule }) => ({ id: rule.id, slot: rule.slot || '', strength: rule.strength || '', basis: rule.basis || '', evidence_type: rule.evidence_type || 'structural' })),
       corpus: Object.entries(e.corpus).map(([k, v]) => ({ doc: k, field: v.field, snippet: v.snippet })),
       wildcard: Object.entries(e.wildcard).map(([k, v]) => ({ doc: k, field: v.field, snippet: v.snippet })),
+      loose: Object.entries(e.loose || {}).map(([k, v]) => ({ doc: k, field: v.field, snippet: v.snippet })),
       citations: Object.values(e.cites).map((v) => ({ source: v.source, snippet: v.snippet })),
       parallel: e.parallel,
     });
@@ -512,14 +646,14 @@ function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif }) {
 }
 
 // 문서 하나의 빈칸 전부(고른 필드만) — maxScan 으로 앞에서 몇 자리만 볼 수 있다.
-export function analyzeDocument({ doc, key, field, corpus, cites, iiif, boxes = BOXES, maxScan = 0 }) {
+export function analyzeDocument({ doc, key, field, corpus, cites, iiif, rawCorpus, boxes = BOXES, maxScan = 0 }) {
   const fields = field === 'all' ? SEARCH_FIELDS : [field];
   const items = [];
   for (const f of fields) {
     const text = doc[f] || '';
     if (!hasBox(text)) continue;
     for (const pos of lacunaPositions(text, boxes)) {
-      items.push(buildItem({ doc, key, field: f, text, pos, run: pos.run, corpus, cites, iiif }));
+      items.push(buildItem({ doc, key, field: f, text, pos, run: pos.run, corpus, cites, iiif, rawCorpus }));
       if (maxScan && items.length >= maxScan) return items;
     }
   }

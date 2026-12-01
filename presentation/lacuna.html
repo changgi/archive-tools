@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>읽지 못한 글자(□) 추정 체험관 — 「고문서 한 장」</title>
+<meta name="description" content="훼손된 조선시대 고문서의 빈칸(□)에 후보 글자·신뢰도·근거·원문 이미지를 붙여 보는 실시간 체험관. 원격 MCP 도구 curation_lacuna를 브라우저에서 직접 부릅니다.">
+<meta name="theme-color" content="#07080B">
+<meta property="og:title" content="읽지 못한 글자(□) 추정 체험관 — 「고문서 한 장」">
+<meta property="og:description" content="756자리 빈칸 가운데 335자리에 근거 붙은 후보 — 규칙 34종 · 신뢰도 · 원문 IIIF 이미지">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307080B'/%3E%3Crect x='13' y='9' width='38' height='46' rx='2' fill='%23EFE3C8'/%3E%3Cpath d='M20 19h24M20 27h24M20 35h17' stroke='%23C08B4C' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:dark;
+  --ink:#07080B; --ink-2:#0C0E13; --paper:#F3EBDB; --paper-2:rgba(243,235,219,.78);
+  --muted:rgba(243,235,219,.66); --gold:#E6BC82; --gold-l:#F7DDB1; --gold-d:#A87C46;
+  --jade:#9AD6C6; --line:rgba(224,180,120,.22); --glass:rgba(24,21,17,.5);
+  --serif:'Noto Serif KR','Nanum Myeongjo','Apple SD Gothic Neo','Malgun Gothic',serif;
+  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,'Plex Mono',monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--paper);background:var(--ink);font-family:var(--sans);line-height:1.75;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(58% 40% at 80% -8%, rgba(224,176,110,.14), rgba(224,176,110,0) 62%),
+    radial-gradient(46% 40% at 4% 14%, rgba(110,170,186,.07), rgba(110,170,186,0) 66%),
+    radial-gradient(90% 70% at 50% 108%, rgba(160,110,60,.11), rgba(160,110,60,0) 60%),
+    linear-gradient(180deg,#05060A 0%,#07080B 42%,#050508 100%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.5'/></svg>")}
+a{color:var(--gold-l);text-decoration:none}
+a:hover{color:#ffedc8}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:clamp(20px,4vw,44px) max(clamp(16px,4vw,36px),env(safe-area-inset-right)) 64px max(clamp(16px,4vw,36px),env(safe-area-inset-left))}
+.skip{position:absolute;left:-9999px;top:0;padding:10px 14px;background:#15120e;color:var(--paper);border:1px solid var(--gold);border-radius:3px;z-index:9}
+.skip:focus{left:12px;top:12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:clamp(18px,3vw,30px)}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .seal{width:32px;height:32px;display:grid;place-items:center;border:1px solid rgba(224,180,120,.6);
+  border-radius:2px;color:var(--gold-l);font-family:var(--serif);font-size:16px;background:rgba(224,180,120,.08)}
+.brand b{display:block;font-family:var(--serif);font-size:15px;letter-spacing:.02em}
+.brand i{display:block;font-style:normal;font-size:11.5px;letter-spacing:.18em;color:var(--muted)}
+.top .back{font-size:12px;letter-spacing:.12em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 13px;min-height:36px;display:inline-flex;align-items:center}
+.top .back:hover{color:var(--gold-l);border-color:rgba(224,180,120,.5)}
+.eyebrow{margin:0 0 8px;font-size:12px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+h1{margin:0 0 10px;font-family:var(--serif);font-weight:600;font-size:clamp(25px,5.2vw,38px);line-height:1.32;letter-spacing:-.01em}
+h1 small{display:block;margin-top:8px;font-family:var(--sans);font-size:clamp(13px,2.6vw,15px);font-weight:400;color:var(--muted);letter-spacing:.01em;line-height:1.6}
+.lede{margin:10px 0 18px;font-size:clamp(14.5px,2.6vw,16px);color:var(--paper-2);max-width:64ch}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0}
+.facts li{font-size:12.5px;color:var(--paper-2);border:1px solid var(--line);border-radius:999px;
+  padding:7px 12px;background:rgba(255,255,255,.02);min-height:32px;display:inline-flex;align-items:center;gap:5px}
+.facts b{color:var(--gold-l);font-variant-numeric:tabular-nums}
+
+.panel{border:1px solid var(--line);border-radius:12px;background:
+  linear-gradient(180deg,rgba(28,24,19,.72),rgba(12,11,9,.72));padding:clamp(14px,3vw,22px);
+  box-shadow:0 30px 60px -50px rgba(0,0,0,.9)}
+.panel + .panel{margin-top:18px}
+.panel h2{margin:0 0 4px;font-family:var(--serif);font-size:clamp(17px,3vw,20px);font-weight:600}
+.panel .sub{margin:0 0 14px;font-size:13px;color:var(--muted)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.chip{appearance:none;cursor:pointer;font:inherit;font-size:13px;color:var(--paper);background:rgba(224,180,120,.07);
+  border:1px solid rgba(224,180,120,.34);border-radius:999px;padding:9px 14px;min-height:40px;
+  display:inline-flex;align-items:center;gap:7px;transition:background .18s,border-color .18s,transform .18s}
+.chip:hover{background:rgba(224,180,120,.16);border-color:rgba(224,180,120,.6)}
+.chip b{font-family:var(--serif);color:var(--gold-l);font-weight:600}
+.chip[aria-pressed="true"]{background:rgba(224,180,120,.24);border-color:var(--gold);color:#fff}
+
+.picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+label.field{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px;letter-spacing:.02em}
+select,input[type=text]{width:100%;font:inherit;font-size:14px;color:var(--paper);background:#100E0B;
+  border:1px solid rgba(224,180,120,.32);border-radius:8px;padding:11px 12px;min-height:46px}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23E6BC82' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.go{appearance:none;cursor:pointer;font:inherit;font-size:14px;font-weight:600;color:#1b1409;
+  background:linear-gradient(180deg,#F0CE97,#D8A869);border:1px solid #E6BC82;border-radius:8px;
+  padding:11px 20px;min-height:46px;white-space:nowrap;transition:filter .18s,transform .18s}
+.go:hover{filter:brightness(1.06)}
+.go:active{transform:translateY(1px)}
+.go[disabled]{opacity:.55;cursor:progress}
+
+.status{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);box-shadow:0 0 0 3px rgba(255,255,255,.04)}
+.dot.live{background:#7FD8A8;box-shadow:0 0 0 3px rgba(127,216,168,.16)}
+.dot.fallback{background:#E6BC82;box-shadow:0 0 0 3px rgba(230,188,130,.16)}
+code{font-family:var(--mono);font-size:.92em;color:var(--gold-l);background:rgba(224,180,120,.09);
+  padding:1px 5px;border-radius:4px}
+
+.result{margin-top:20px}
+.doc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.doc-head .ref{font-family:var(--mono);font-size:13px;color:var(--gold-l);border:1px solid rgba(224,180,120,.35);
+  border-radius:5px;padding:3px 8px;background:rgba(224,180,120,.08)}
+.doc-head h3{margin:0;font-family:var(--serif);font-size:clamp(16px,3vw,19px);font-weight:600;line-height:1.45}
+.doc-head .meta{font-size:12.5px;color:var(--muted)}
+
+.item{border:1px solid rgba(224,180,120,.16);border-radius:10px;padding:14px;background:rgba(255,255,255,.015)}
+.item + .item{margin-top:12px}
+.item .where{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:8px}
+.ctx{font-family:var(--serif);font-size:clamp(17px,4vw,22px);line-height:1.9;letter-spacing:.02em;
+  padding:10px 12px;border-radius:8px;background:rgba(243,235,219,.05);border:1px solid rgba(243,235,219,.08);
+  word-break:break-all;overflow-wrap:anywhere}
+.ctx mark{background:rgba(224,180,120,.24);color:#fff;border:1px dashed rgba(224,180,120,.7);border-radius:4px;
+  padding:0 4px;font-weight:600}
+.note{margin:10px 0 0;font-size:13px;color:var(--paper-2);border-left:2px solid rgba(224,180,120,.45);padding-left:10px}
+.cands{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.cand{display:grid;grid-template-columns:auto auto 1fr;gap:10px 12px;align-items:start;
+  padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05)}
+.cand.best{background:rgba(224,180,120,.10);border-color:rgba(224,180,120,.42)}
+.cand .ch{font-family:var(--serif);font-size:26px;line-height:1.2;color:#fff;min-width:1.4em;text-align:center}
+.cand .conf{font-size:11.5px;letter-spacing:.04em;border-radius:999px;padding:4px 9px;white-space:nowrap;
+  border:1px solid currentColor;align-self:center}
+.conf.high{color:#8FE0B4}.conf.mid{color:#9AD6C6}.conf.low{color:rgba(243,235,219,.72)}
+.conf.none{color:rgba(243,235,219,.5)}
+.cand .body{min-width:0}
+.cand .score{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-left:6px}
+.cand .ev{margin:2px 0 0;font-size:12.5px;color:var(--paper-2);line-height:1.65}
+.altline{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.altline b{color:var(--paper-2);font-weight:600}
+.links{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.links a{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-height:30px;display:inline-flex;align-items:center}
+.links a:hover{border-color:rgba(224,180,120,.55);background:rgba(224,180,120,.08)}
+
+.warnbox{margin:14px 0 0;padding:12px 14px;border-radius:8px;border:1px solid rgba(224,180,120,.3);
+  background:rgba(224,180,120,.06);font-size:13px;color:var(--paper-2)}
+.warnbox b{color:var(--gold-l)}
+details.raw{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+details.raw summary{cursor:pointer;font-size:12.5px;color:var(--muted);min-height:24px;display:flex;align-items:center}
+details.raw pre{margin:10px 0 0;white-space:pre-wrap;word-break:break-all;font-family:var(--mono);font-size:12px;
+  line-height:1.7;color:var(--paper-2);background:#0B0A08;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:340px;overflow:auto}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:13.5px;border:1px dashed var(--line);border-radius:10px}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(27,20,9,.3);border-top-color:#1b1409;border-radius:50%;animation:sp .8s linear infinite;margin-right:7px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.principle{margin-top:22px;display:grid;gap:10px}
+.principle li{font-size:13px;color:var(--paper-2)}
+.principle b{color:var(--gold-l)}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;line-height:1.9}
+@media (max-width:560px){
+  .top .back{display:none}
+  h1 small{font-size:13px}
+  .picker{grid-template-columns:1fr}
+  .go{width:100%}
+  .cand{grid-template-columns:auto 1fr;gap:6px 10px}
+  .cand .conf{grid-column:2;justify-self:start;margin-top:-2px}
+  .cand .body{grid-column:1 / -1}
+  .ctx{font-size:18px;line-height:1.95;padding:10px}
+  footer{line-height:2}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">闕</div>
+      <div><b>고문서 한 장</b><i>READ THE MISSING GLYPH</i></div>
+    </div>
+    <a class="back" href="./index.html">← 발표 허브로</a>
+  </div>
+
+  <header>
+    <p class="eyebrow">실시간 체험 · curation_lacuna</p>
+    <h1>읽지 못한 글자(□) 추정 체험관
+      <small>먹 얼룩·마모로 비어 버린 자리에 — 근거와 신뢰도를 붙인 후보를 붙여 봅니다</small>
+    </h1>
+    <p class="lede">
+      200편 726건의 조선시대 고문서에는 훼손으로 읽지 못한 자리(<code>□</code>)가 <b>756</b>곳 있습니다.
+      13번째 도구 <code>curation_lacuna</code>는 그 자리의 앞뒤 문맥·문서 유형·같은 코퍼스의 다른 구절을 대조해
+      후보 글자와 근거·신뢰도·원문 이미지 주소를 냅니다. 원문의 <code>□</code>는 한 글자도 고치지 않습니다.
+      아래에서 바로 불러 보세요 — 이 페이지는 운영 중인 MCP 서버를 브라우저에서 직접 호출합니다.
+    </p>
+    <ul class="facts">
+      <li>빈칸 <b>756</b>자리</li>
+      <li>자동 후보 <b>335</b>자리</li>
+      <li>신뢰도 높음 <b>12</b></li>
+      <li>규칙 <b>34</b>종</li>
+      <li>원문 변경 <b>0</b>건</li>
+      <li>라이브 <b>MCP</b></li>
+    </ul>
+  </header>
+
+  <main id="main">
+    <section class="panel" aria-labelledby="pick">
+      <h2 id="pick">어느 빈칸을 볼까요</h2>
+      <p class="sub">대표 사례를 누르거나, <code>□</code>가 있는 문서 191건 가운데 하나를 고르세요.</p>
+
+      <ul class="chips" id="chips">
+        <li><button class="chip" type="button" data-ref="EP.02#2" aria-pressed="false"><b>EP.02#2</b> 기일 날짜 · 日行</button></li>
+        <li><button class="chip" type="button" data-ref="EP.145#1" aria-pressed="false"><b>EP.145#1</b> 겸임 관직 · 防禦使</button></li>
+        <li><button class="chip" type="button" data-ref="EP.130#2" aria-pressed="false"><b>EP.130#2</b> 연호 · 康熙</button></li>
+        <li><button class="chip" type="button" data-ref="EP.08#7" aria-pressed="false"><b>EP.08#7</b> 날짜 · 二十一日</button></li>
+      </ul>
+
+      <div class="picker">
+        <div>
+          <label class="field" for="doc">문서 고르기 — □가 있는 191건</label>
+          <select id="doc"></select>
+        </div>
+        <button class="go" id="go" type="button">빈칸 추정하기</button>
+      </div>
+
+      <p class="status" id="status">
+        <span class="dot" id="dot" aria-hidden="true"></span>
+        <span id="statusText">아직 호출하지 않았습니다 — 사례를 누르면 운영 서버에 바로 묻습니다.</span>
+      </p>
+    </section>
+
+    <section class="panel result" id="resultPanel" aria-live="polite" aria-labelledby="resTitle">
+      <h2 id="resTitle">추정 결과</h2>
+      <p class="sub" id="resSub">도구가 돌려준 응답을 그대로 풀어서 보여 줍니다. 모든 후보는 <b>미확정 가설</b>입니다.</p>
+      <div id="result">
+        <div class="empty">위에서 문서를 고르면 이 자리에 문맥 ⟦□⟧ · 후보 · 근거 · 원문 이미지가 나타납니다.</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>이 도구가 지키는 것</h2>
+      <ul class="principle">
+        <li><b>원문 불변</b> — <code>□</code>를 지우거나 덮어쓰지 않습니다. 도구에는 원문을 되쓰는 옵션이 아예 없습니다.</li>
+        <li><b>근거 우선</b> — 연호·간지·육조·품계·단위 같은 폐쇄집합, 간찰·소지의 투식, 같은 코퍼스의 다른 구절, 문서 유형을 함께 봅니다.</li>
+        <li><b>신뢰도 표시</b> — 높음도 확정이 아닙니다. 일치한 문맥의 길이와 지지 문서 수로 등급만 나눕니다(높음 0.62 · 중간 0.38 이상).</li>
+        <li><b>이미지 연결</b> — 모든 후보에 원문 IIIF 이미지·캔버스·자료관 뷰어 주소를 붙여, 사람이 필획을 확인하게 합니다.</li>
+        <li><b>같은 답</b> — 파이썬 판(<code>plugins/lacuna-inference</code>)과 자바스크립트 판(이 서버)이 748건 전 문서에서 같은 결과를 냅니다(불일치 0건).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>운영 엔드포인트 <code>archive-tools-mcp.vercel.app/api/mcp</code></span>
+    <span class="sep">·</span>
+    <a href="./index.html">발표 허브</a>
+    <span class="sep">·</span>
+    <a href="https://github.com/changgi/archive-tools">github.com/changgi/archive-tools</a>
+    <span class="sep">·</span>
+    <span>MIT License · 참가 송창기</span>
+  </footer>
+</div>
+
+<script id="docData" type="application/json">[{"r":"EP.06#7","t":"명성황후가 민영소에게 보낸 편지－089","y":"편지","n":29},{"r":"EP.17#5","t":"1565년 이전인(李全仁) 소지(所志)","y":"소지","n":26},{"r":"EP.09#6","t":"1825년 순영(巡營) 문간공위토사실영초건(文簡公位土査實營草件)","y":"문간공위토사실영초건","n":24},{"r":"EP.45#1","t":"1593년 조광의(趙光義) 소지(所志)","y":"소지","n":22},{"r":"EP.43#1","t":"1881년 향회회원(鄕會會員) 품목(稟目)","y":"품목","n":21},{"r":"EP.06#3","t":"1890년 명성황후가 민영소에게 보낸 편지－4","y":"편지","n":19},{"r":"EP.05#1","t":"1733〜1737년 남계서원전답양안등서(蘫溪書院田畓量案謄書)","y":"남계서원전답양안등서","n":17},{"r":"EP.11#5","t":"1897년 상하가양리수의성절목(上下加兩里收議成節目)","y":"상하가양리수의성절목","n":17},{"r":"EP.14#1","t":"1654년 윤증(尹拯) 화회문기(和會文記)","y":"화회문기","n":16},{"r":"EP.21#3","t":"김진화가 아내 여강이씨에게 보낸 편지","y":"편지","n":16},{"r":"EP.07#5","t":"명성왕후가 딸 명안공주에게 보낸 편지－1","y":"편지","n":15},{"r":"EP.10#7","t":"무자년 항리거민(項里居民) 등장(等狀)－1","y":"등장","n":15},{"r":"EP.11#4","t":"1895년 하가리 경민소(下加里 警民所) 회통(回通)－1","y":"회통","n":13},{"r":"EP.04#4","t":"1822년 호적소정식조례성책(戶籍所定式條例成冊)－1","y":"호적소정식조례성책","n":12},{"r":"EP.100#1","t":"1608년 하홍도(河弘度) 간찰(簡札)","y":"간찰","n":12},{"r":"EP.107#3","t":"쥬식방문[주식방문(酒食方文)]","y":"주식방문","n":12},{"r":"EP.07#6","t":"명성왕후가 딸 명안공주에게 보낸 편지－3","y":"편지","n":11},{"r":"EP.10#2","t":"1854년 암행어사(暗行御史) 절목(節目)","y":"절목","n":11},{"r":"EP.120#1","t":"1885년 김상덕(金商悳) 시권(試券) — 춘도기 「고유우씨지남풍」","y":"시권","n":10},{"r":"EP.42#1","t":"1461년 하원(河源) 소지(所志)","y":"소지","n":10},{"r":"EP.66#1","t":"1572년 박윤(朴潤) 분재기(分財記)","y":"분재기","n":10},{"r":"EP.06#5","t":"명성황후가 민영소에게 보낸 편지－068","y":"편지","n":9},{"r":"EP.47#1","t":"1622년 조향해(曹享海) 상서(上書)","y":"상서","n":9},{"r":"EP.04#5","t":"1826년 감시절목(減柴節目)","y":"감시절목","n":8},{"r":"EP.10#3","t":"1888년 거제부(巨濟府) 구조라양화망치삼동방폐절목(舊助羅楊花望峙三洞防弊節目)","y":"삼동방폐절목","n":8},{"r":"EP.191#1","t":"1651년 이하(李𩡘) 생원 백패(生員白牌)","y":"백패","n":8},{"r":"EP.49#2","t":"1652년 인선왕후가 숙명공주에게 보낸 편지","y":"편지","n":8},{"r":"EP.70#2","t":"1550년 김연(金緣) 남매 화회문기(和會文記)－1","y":"화회문기","n":8},{"r":"EP.06#2","t":"1890년 명성황후가 민영소에게 보낸 편지－2","y":"편지","n":7},{"r":"EP.03#3","t":"중건기(重建記)","y":"중건기","n":6},{"r":"EP.08#4","t":"1774년 유이주(柳爾胄) 호구단자(戶口單子)－1","y":"호구단자","n":6},{"r":"EP.11#8","t":"1912년 신우면 하가리(新右面 下加里) 환곡분급성책(還穀分給成冊)","y":"환곡분급성책","n":6},{"r":"EP.125#5","t":"1888년 제주목 입안(立案) — 말 열 필과 선산","y":"입안","n":6},{"r":"EP.136#2","t":"1900년 백락순(白樂順) 호적표(戶籍表)","y":"호적표","n":6},{"r":"EP.138#1","t":"1635년 강수황(姜受璜) 차첩(差帖)","y":"차첩","n":6},{"r":"EP.148#2","t":"혼례택일기(婚禮擇日記)－1","y":"혼례택일기","n":6},{"r":"EP.36#3","t":"1637년 최동열(崔東說) 등 소지(所志)","y":"소지","n":6},{"r":"EP.44#1","t":"1834년 경상도(慶尙道) 유생(儒生) 계초(啓草)","y":"계초","n":6},{"r":"yuhoedang-land#8","t":"이봉휘(李鳳輝) 고목(告目)","y":"고목","n":6},{"r":"EP.05#2","t":"1740년 함양군(咸陽郡) 남계서원전답양안(蘫溪書院田畓量案)","y":"남계서원전답양안","n":5},{"r":"EP.09#1","t":"1403년 정전(鄭悛) 조사첩(朝謝牒)","y":"조사첩","n":5},{"r":"EP.11#2","t":"1839년 월소엄금절목(越訴嚴禁節目)","y":"월소엄금절목","n":5},{"r":"EP.11#6","t":"1906년 제주군사립의신학교비기본금액급연리총책(濟州郡私立義信學校費基本金額及年利摠","y":"학교 기금 장부","n":5},{"r":"EP.128#2","t":"1681년 강세건(姜世建) 준호구(準戶口)","y":"준호구","n":5},{"r":"EP.136#3","t":"1901년 백락순(白樂順) 호적표(戶籍表)","y":"호적표","n":5},{"r":"EP.20#4","t":"1900년 이상희(李象羲) 소지(所志)","y":"소지","n":5},{"r":"EP.27#4","t":"차용증(借用證)－1","y":"차용증","n":5},{"r":"EP.31#2","t":"1593년 호노(戶奴) 윤보기(允卜只) 소지(所志)","y":"소지","n":5},{"r":"EP.41#2","t":"1671년 생원(生員) 임영(林泳) 시권(試券)","y":"시권","n":5},{"r":"EP.54#1","t":"1606년 노(奴) 세이(世伊) 소지(所志)","y":"소지","n":5},{"r":"EP.65#3","t":"1804년 강석구(姜碩龜) 등 14인 소지(所志)","y":"소지","n":5},{"r":"EP.03#4","t":"상량문(上樑文)－1","y":"상량문","n":4},{"r":"EP.04#8","t":"절목(節目)","y":"절목","n":4},{"r":"EP.06#4","t":"명성황후가 민영소에게 보낸 편지－065","y":"편지","n":4},{"r":"EP.07#4","t":"현종이 딸 명안공주에게 보낸 편지－3","y":"편지","n":4},{"r":"EP.10#1","t":"1850년 거제부(巨濟府) 항리각등진상구폐절목(項里各等進上捄弊節目)","y":"항리각등진상구폐절목","n":4},{"r":"EP.117#1","t":"1664년 김중일(金重鎰) 유서(諭書)","y":"유서","n":4},{"r":"EP.120#3","t":"1888년 김상덕(金商悳) 시권(試券) — 경무대 친림 「화기환성팔역개」","y":"시권","n":4},{"r":"EP.125#3","t":"1880년 강재오(康在五) 대정현감 고신(告身)","y":"고신","n":4},{"r":"EP.127#4","t":"1825년 정익환(鄭益煥) 별급문(別給文)","y":"분재기","n":4},{"r":"EP.13#4","t":"1730년 남명선생종향소축(南冥先生從享疏軸)","y":"남명선생종향소축","n":4},{"r":"EP.14#7","t":"1701년 윤증(尹拯) 간찰(簡札)","y":"간찰","n":4},{"r":"EP.143#3","t":"분재기(分財記)－13","y":"분재기","n":4},{"r":"EP.146#4","t":"명문(明文)－011","y":"명문","n":4},{"r":"EP.15#2","t":"1634년 상대계첩도(霜臺契貼圖)","y":"상대계첩도","n":4},{"r":"EP.15#6","t":"1771년 유규(柳{氵+奎}) 상량문(上樑文)","y":"상량문","n":4},{"r":"EP.16#1","t":"1607년 안응원(安應元) 추증교지(追贈敎旨)","y":"추증교지","n":4},{"r":"EP.175#4","t":"급마첩(給馬帖)－5","y":"급마첩","n":4},{"r":"EP.183#1","t":"1642년 김웅흠(金熊歆) 계후입안(繼後立案)","y":"계후입안","n":4},{"r":"EP.191#2","t":"1654년 이하(李𩡘) 문과 홍패(文科紅牌)","y":"홍패","n":4},{"r":"EP.24#1","t":"1686년 모(母) 이씨(李氏) 분재기(分財記)","y":"분재기","n":4},{"r":"EP.06#6","t":"명성황후가 민영소에게 보낸 편지－079","y":"편지","n":3},{"r":"EP.10#5","t":"1910년 노상헌(盧祥憲) 산판소유권신청서(山坂所有權申請書)－1","y":"산판소유권신청서","n":3},{"r":"EP.16#4","t":"1775년 회인현감(懷仁縣監) 안정복(安鼎福) 정사(呈辭)","y":"정사","n":3},{"r":"EP.32#2","t":"1805년 하태범(河泰範) 상서(上書)","y":"상서","n":3},{"r":"EP.34#2","t":"1891년 의정부(議政府) 완문(完文)","y":"완문","n":3},{"r":"EP.35#1","t":"1794년 잠녀무곽잡곽혁파절목(潛女貿藿雜藿革罷節目)","y":"잠녀무곽잡곽혁파절목","n":3},{"r":"EP.44#2","t":"1868년 박시묵(朴時黙) 등 소지(所志)","y":"소지","n":3},{"r":"EP.46#1","t":"1709년 용연서원(龍淵書院) 상서(上書)","y":"상서","n":3},{"r":"EP.51#1","t":"1727년 정혁선(鄭赫先) 별급 분재기(別給 分財記)－1","y":"분재기","n":3},{"r":"EP.02#2","t":"1901년 유원성(柳遠聲) 차첩(差帖)－1","y":"차첩","n":2},{"r":"EP.03#1","t":"경상도(慶尙道) 금산군(金山郡) 황악산(黃岳山) 직지사(直指寺) 고선종대가람(古","y":"사적","n":2},{"r":"EP.03#2","t":"경상도(慶尙道) 금산군(金山郡) 황악산(黃岳山) 직지사(直指寺) 사적(事蹟)","y":"사적","n":2},{"r":"EP.05#5","t":"1849년 하용도(河龍圖) 남계서원문루상량문(蘫溪書院門樓上樑文)","y":"남계서원문루상량문","n":2},{"r":"EP.08#1","t":"1659년 이김(李金) 가사매매명문(家舍賣買明文)","y":"가사매매명문","n":2},{"r":"EP.08#7","t":"1784년 유이주(柳爾胄) 고신(告身)","y":"고신","n":2},{"r":"EP.10#4","t":"1909년 거제군(巨濟郡) 고시대소인민(告示大小人民)","y":"고시대소인민","n":2},{"r":"EP.11#3","t":"1889년 전장주(傳掌主) 임백상(林栢祥) 전여기(傳與記)","y":"전여기","n":2},{"r":"EP.114#2","t":"1645년 박호(朴滈) 시권(試券) — 「도화시」","y":"시권","n":2},{"r":"EP.125#4","t":"1888년 강 영장 댁 노 달석 소지(所志) — 목장 안 선산","y":"소지","n":2},{"r":"EP.127#2","t":"1825년 정익환(鄭益煥) 진사시 시권(試券)","y":"시권","n":2},{"r":"EP.13#2","t":"1614〜1629년 남명종향소문(南冥從享疏文)","y":"남명종향소문","n":2},{"r":"EP.130#2","t":"1710년 김명산(金明山) 통정대부 고신(告身)","y":"고신","n":2},{"r":"EP.131#2","t":"1852년 강만식(康萬埴) 명월 수군만호 고신(告身)","y":"고신","n":2},{"r":"EP.131#6","t":"1879년 호조 해유관(解由關) — 전 정의군수 강우진","y":"해유관","n":2},{"r":"EP.132#1","t":"1699년 연잉군(延礽君) 이금(李昑) 봉작 고신(告身)","y":"고신","n":2},{"r":"EP.140#1","t":"준호구(準戶口)－02","y":"준호구","n":2},{"r":"EP.141#1","t":"혼서(婚書)－01","y":"혼서","n":2},{"r":"EP.142#1","t":"분재기(分財記)－01","y":"분재기","n":2},{"r":"EP.143#2","t":"분재기(分財記)－12","y":"분재기","n":2},{"r":"EP.144#1","t":"소지(所志)－01","y":"소지","n":2},{"r":"EP.144#4","t":"소지(所志)－05","y":"소지","n":2},{"r":"EP.145#1","t":"차첩(差帖)－03","y":"차첩","n":2},{"r":"EP.145#2","t":"차첩(差帖)－04","y":"차첩","n":2},{"r":"EP.145#4","t":"차첩(差帖)－11","y":"차첩","n":2},{"r":"EP.146#1","t":"명문(明文)－009","y":"명문","n":2},{"r":"EP.146#2","t":"명문(明文)－010","y":"명문","n":2},{"r":"EP.148#3","t":"혼례택일기(婚禮擇日記)－3","y":"혼례택일기","n":2},{"r":"EP.149#1","t":"장사택일기(葬事擇日記)－14","y":"장사택일기","n":2},{"r":"EP.149#4","t":"장사택일기(葬事擇日記)－20","y":"장사택일기","n":2},{"r":"EP.150#3","t":"망기(望記)－06","y":"망기","n":2},{"r":"EP.152#4","t":"족보단자(族譜單子)－4","y":"족보단자","n":2},{"r":"EP.153#1","t":"표문(標文)－1","y":"표문","n":2},{"r":"EP.153#3","t":"표문(標文)－4","y":"표문","n":2},{"r":"EP.153#4","t":"표문(標文)－5","y":"표문","n":2},{"r":"EP.154#4","t":"1601년 최진립(崔震立) 고신(告身)","y":"고신","n":2},{"r":"EP.160#4","t":"배지(牌旨)－11","y":"배지","n":2},{"r":"EP.172#1","t":"1705년 임욱(任勗) 무과 홍패(武科紅牌)","y":"홍패","n":2},{"r":"EP.176#4","t":"2000년 최호영(崔鎬泳) 간찰(簡札)","y":"간찰","n":2},{"r":"EP.182#4","t":"1905년 경무감옥서(警務監獄署) 김영선(金英善) 죄인상송장(罪人上送狀)－1","y":"죄인상송장","n":2},{"r":"EP.184#1","t":"민유산림약도(民有山林略圖)－2","y":"민유산림약도","n":2},{"r":"EP.184#2","t":"민유산림약도(民有山林略圖)－3","y":"민유산림약도","n":2},{"r":"EP.184#3","t":"민유산림약도(民有山林略圖)－7","y":"민유산림약도","n":2},{"r":"EP.184#4","t":"민유산림약도(民有山林略圖)－4","y":"민유산림약도","n":2},{"r":"EP.185#1","t":"1564년 김명일(金明一) 생원 백패(生員白牌)","y":"백패","n":2},{"r":"EP.185#4","t":"1679년 김복일(金復一) 추증교지(追贈敎旨)","y":"추증교지","n":2},{"r":"EP.187#1","t":"1735년 김성탁(金聖鐸) 유지(有旨)－1","y":"유지","n":2},{"r":"EP.188#2","t":"1679년 채씨(蔡氏) 추증교지(追贈敎旨)","y":"추증교지","n":2},{"r":"EP.189#3","t":"1690년 김창석(金昌錫) 문과 홍패(文科紅牌)","y":"홍패","n":2},{"r":"EP.193#1","t":"1624년 최연(崔葕) 유지(有旨)","y":"유지","n":2},{"r":"EP.194#2","t":"1624년 최휘지(崔徽之) 진사 백패(進士白牌)","y":"백패","n":2},{"r":"EP.194#4","t":"1638년 양씨(梁氏) 추증교지(追贈敎旨)","y":"추증교지","n":2},{"r":"EP.195#2","t":"1662년 최치옹(崔致翁) 유지(有旨)","y":"유지","n":2},{"r":"EP.197#3","t":"1599년 김홍원(金弘遠) 고신(告身)","y":"고신","n":2},{"r":"EP.197#4","t":"1606년 김홍원(金弘遠) 고신(告身)－1","y":"고신","n":2},{"r":"EP.198#3","t":"1654년 김홍원(金弘遠) 처(妻) 박씨(朴氏) 추증교지(追贈敎旨)","y":"추증교지","n":2},{"r":"EP.24#2","t":"1698년 김나그내(金羅斤乃) 명문(明文)","y":"명문","n":2},{"r":"EP.31#1","t":"1577년 박의장(朴毅長) 무과 홍패(武科紅牌)","y":"홍패","n":2},{"r":"EP.32#3","t":"1805년 강일(姜馹) 등 상서(上書)","y":"상서","n":2},{"r":"EP.35#2","t":"1844년 영목제복포무혁파절목(營牧祭鰒浦貿革罷節目)","y":"영목제복포무혁파절목","n":2},{"r":"EP.36#2","t":"1633년 최진립(崔震立) 교서(敎書)","y":"교서","n":2},{"r":"EP.39#1","t":"1756년 예조(禮曹) 입안(立案)","y":"입안","n":2},{"r":"EP.46#2","t":"1881년 박우신(朴雨新) 등 소지(所志)","y":"소지","n":2},{"r":"EP.55#2","t":"1795년 남집(南{火+集}) 준호구(準戶口)","y":"준호구","n":2},{"r":"EP.60#2","t":"조부(祖父) 언간(諺簡)－1","y":"언간","n":2},{"r":"EP.61#3","t":"1850년대 장자(長子) 보(𣼑) 유서등초(遺書謄抄)","y":"유서등초","n":2},{"r":"EP.97#1","t":"농암양세시첩(聾巖兩世詩帖)－01","y":"농암양세시첩","n":2},{"r":"EP.04#3","t":"1796년 혼례홀기(婚禮笏記)","y":"혼례홀기","n":1},{"r":"EP.04#7","t":"1880년 오면황우혁파설치본전절목(五面黃牛革罷設置本錢節目)－1","y":"황우혁파설치본전절목","n":1},{"r":"EP.07#1","t":"1665년 현종이 할머니 장렬왕후에게 보낸 편지","y":"편지","n":1},{"r":"EP.07#2","t":"현종이 할머니 장렬왕후에게 보낸 편지－1","y":"편지","n":1},{"r":"EP.09#5","t":"1820년 정종필(鄭宗弼) 문간공위토추급결안(文簡公位土推給決案)","y":"문간공위토추급결안","n":1},{"r":"EP.10#6","t":"1912년 김재진(金再鎭) 토지소유권보존증명신청(土地所有權保存證明申請)","y":"토지소유권보존증명신청","n":1},{"r":"EP.10#8","t":"임자년 조라동민(助羅洞民) 등장(等狀)","y":"등장","n":1},{"r":"EP.12#7","t":"원문(願文)－1","y":"원문","n":1},{"r":"EP.13#6","t":"홀기(笏記)","y":"홀기","n":1},{"r":"EP.15#3","t":"1663년 병산서원노비안(屛山書院奴婢案)","y":"병산서원노비안","n":1},{"r":"EP.15#4","t":"1691년 정무서(鄭武瑞) 등 변무록(辨誣錄)","y":"변무록","n":1},{"r":"EP.15#7","t":"1804〜1811년 병산서원(屛山書院) 경로회안(慶老會案)","y":"경로회안","n":1},{"r":"EP.152#3","t":"족보단자(族譜單子)－3","y":"족보단자","n":1},{"r":"EP.16#6","t":"1790년 안정복(安鼎福) 고신(告身)－2","y":"고신","n":1},{"r":"EP.16#7","t":"1790년 안정복(安鼎福) 녹패(祿牌)－1","y":"녹패","n":1},{"r":"EP.24#3","t":"1712년 황재중(黃載重) 소지(所志)","y":"소지","n":1},{"r":"EP.25#1","t":"1636년 서재신문 중수기(西齋神門重修記)","y":"중수기","n":1},{"r":"EP.27#1","t":"매도계약서(賣渡契約書)","y":"매도계약서","n":1},{"r":"EP.29#3","t":"1627년 호소사(號召使) 장현광(張顯光) 서목(書目)－1","y":"서목","n":1},{"r":"EP.31#3","t":"1598년 박의장(朴毅長) 유지(有旨)","y":"유지","n":1},{"r":"EP.31#5","t":"1612년 박의장(朴毅長) 유서(諭書)","y":"유서","n":1},{"r":"EP.32#4","t":"1805년 하제범(河濟範) 소지(所志)","y":"소지","n":1},{"r":"EP.33#4","t":"1903년 이남규(李南珪) 청원서(請願書)－1","y":"청원서","n":1},{"r":"EP.34#1","t":"1854년 암행어사(暗行御史) 완문(完文)","y":"완문","n":1},{"r":"EP.45#2","t":"1808년 자매비(自賣婢) 월섬(月暹) 소지(所志)","y":"소지","n":1},{"r":"EP.50#2","t":"1695년 송규렴이 딸 은진송씨에게 보낸 편지","y":"편지","n":1},{"r":"EP.52#1","t":"1680년 박동량(朴東亮) 호성공신교서(扈聖功臣敎書)","y":"호성공신교서","n":1},{"r":"EP.53#2","t":"1865년 이숭인(李崇仁) 영정(影幀)","y":"영정","n":1},{"r":"EP.54#2","t":"1798년 유중서(柳重序) 외 분재기(分財記)","y":"분재기","n":1},{"r":"EP.58#2","t":"1702년 이해조(李海朝) 문과 홍패(文科紅牌)","y":"홍패","n":1},{"r":"EP.60#1","t":"신미년 사돈(査頓) 조(趙) 언간(諺簡)－1","y":"언간","n":1},{"r":"EP.68#1","t":"1610년 초동(草童) 신응망(辛應望) 소지(所志)－1","y":"소지","n":1},{"r":"EP.68#2","t":"1658년 장령(掌令) 신응망(辛應望) 처(妻) 정씨(丁氏) 소지(所志)","y":"소지","n":1},{"r":"EP.99#1","t":"1906년 하계룡(河啓龍) 등 소지(所志)－2","y":"소지","n":1},{"r":"dongchundang-marriage#3","t":"1681년 회덕현감(懷德縣監) 준호구(準戶口)","y":"준호구","n":1},{"r":"dongchundang-marriage#4","t":"1697년 회덕현감(懷德縣監) 준호구(準戶口)","y":"준호구","n":1},{"r":"dongchundang-marriage#5","t":"1720년 송요화(宋堯和) 호구단자(戶口單子)","y":"호구단자","n":1},{"r":"dongchundang-marriage#6","t":"1783년 한성부(漢城府) 준호구(準戶口)","y":"준호구","n":1},{"r":"dongchundang-marriage#7","t":"1825년 송영로(宋永老) 호구단자(戶口單子)","y":"호구단자","n":1},{"r":"dongchundang-songjungil#2","t":"1657〜1662년 송준길(宋浚吉) 교지첩(敎旨帖)－1","y":"교지첩","n":1},{"r":"yuhoedang-land#1","t":"1695년 이근장(李根長) 토지매매명문(土地賣買明文)","y":"토지매매명문","n":1},{"r":"yuhoedang-land#2","t":"1712년 승(僧) 수담(守淡) 토지매매명문(土地賣買明文)","y":"토지매매명문","n":1},{"r":"yuhoedang-land#3","t":"1783년 용안현감(龍安縣監) 첩정(牒呈)－1","y":"첩정","n":1},{"r":"yuhoedang-land#7","t":"1843년 남유희(南有羲) 노비매매명문(奴婢賣買明文)","y":"노비매매명문","n":1}]</script>
+<script id="sampleData" type="application/json">{"ref":"EP.02#2","title":"1901년 유원성(柳顯聲) 차첩","meta":"차첩 · 1901 · EP.02 · 빈칸 2자리(field=all)","items":[{"meta":"1번째 줄 7번째 글자 · 연속 1자","context":"陰曆八月二十⟦□⟧行","note":"경효전은 1895년 세상을 떠난 명성황후의 신위를 모신 혼전이고, 날짜 '二十' 다음 글자는 먹 얼룩에 가렸으나 명성황후의 기일인 음력 8월 20일로 보입니다.","best":{"ch":"日","conf":"높음","score":"0.62","ev":"② 날짜·간지·관직·수량 day-haeng(날짜(일) + 거행): …日行은 '그날 거행'의 정형"},"alts":[["一","낮음","0.26"],["二","낮음","0.232"]],"img":"https://changgi.github.io/archive-tools-next/iiif/gyeongseongdang-chajeong/02.jpg"}],"warn":"미확정 참고용 가설이며 원문 판독이 아닙니다 — 원문 이미지 대조와 사람 검토 없이 인용·전시·간행에 쓰지 않는다."}</script>
+<script>
+(function () {
+  'use strict';
+  var ENDPOINT = 'https://archive-tools-mcp.vercel.app/api/mcp';
+  var DOCS = JSON.parse(document.getElementById('docData').textContent);
+  var SAMPLE = JSON.parse(document.getElementById('sampleData').textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  var sel = $('doc'), chips = $('chips'), result = $('result'), dot = $('dot'), statusText = $('statusText'), go = $('go');
+  var current = null, busy = false;
+
+  // ── 문서 목록 채우기 ──────────────────────────────────────────────
+  DOCS.sort(function (a, b) { return (b.n || 0) - (a.n || 0) || (a.r < b.r ? -1 : 1); });
+  sel.innerHTML = DOCS.map(function (d) {
+    var label = d.r + ' · ' + (d.t || '') + ' — □ ' + d.n + '자리';
+    return '<option value="' + d.r.replace(/"/g, '&quot;') + '">' + escapeHtml(label) + '</option>';
+  }).join('');
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function setStatus(kind, text) {
+    dot.className = 'dot' + (kind ? ' ' + kind : '');
+    statusText.innerHTML = text;
+  }
+
+  // ── MCP 호출 — JSON-RPC tools/call, Streamable HTTP(SSE 또는 JSON) ──
+  function parseRpc(text) {
+    var s = String(text || '').trim();
+    if (!s) throw new Error('빈 응답');
+    if (s.charAt(0) === '{' || s.charAt(0) === '[') return JSON.parse(s);
+    var last = null;
+    s.split(/\n\n/).forEach(function (block) {
+      block.split('\n').forEach(function (line) {
+        if (line.indexOf('data:') === 0) {
+          try { last = JSON.parse(line.slice(5).trim()); } catch (e) {}
+        }
+      });
+    });
+    if (!last) throw new Error('SSE 응답을 읽지 못했습니다');
+    return last;
+  }
+
+  function callLacuna(ref) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 25000);
+    return fetch(ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json, text/event-stream',
+        'MCP-Protocol-Version': '2025-06-18'
+      },
+      body: JSON.stringify({
+        jsonrpc: '2.0', id: 1, method: 'tools/call',
+        params: { name: 'curation_lacuna', arguments: { id: ref, field: 'all', max_candidates: 3 } }
+      }),
+      signal: ctrl.signal
+    }).then(function (res) {
+      return res.text().then(function (t) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        var msg = parseRpc(t);
+        if (msg.error) throw new Error(msg.error.message || 'JSON-RPC 오류');
+        var content = (msg.result && msg.result.content) || [];
+        var txt = content.filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('\n');
+        if (!txt) throw new Error('응답 본문이 비었습니다');
+        return txt;
+      });
+    }).finally(function () { clearTimeout(timer); });
+  }
+
+  // ── 응답(사람이 읽는 보고) 파서 ───────────────────────────────────
+  function parseReport(text) {
+    var lines = String(text).split('\n');
+    var out = { ref: '', title: '', meta: '', items: [], links: [], warn: [], raw: text };
+    var item = null, mode = 'best';
+    var addLinks = function (arr, ln) {
+      (ln.match(/https?:\/\/[^\s·]+/g) || []).forEach(function (u) { if (arr.indexOf(u) < 0) arr.push(u); });
+    };
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i], m;
+      if (/^\[[^\]]+\]\s/.test(ln) && !out.title) {
+        m = ln.match(/^\[([^\]]+)\]\s*(.*)$/);
+        out.ref = m[1]; out.title = m[2]; continue;
+      }
+      if (!out.meta && /^[^\s]+\s·\s/.test(ln) && /빈칸|□/.test(ln)) { out.meta = ln; continue; }
+      if ((m = ln.match(/^\s*(\d+)\)\s*(.*)$/))) {
+        item = { where: m[2], context: '', note: '', best: null, alts: [], links: [] };
+        out.items.push(item); mode = 'best'; continue;
+      }
+      if (!item) {
+        if (/^⑤/.test(ln.trim())) addLinks(out.links, ln);
+        if (/^※/.test(ln.trim())) out.warn.push(ln.trim());
+        continue;
+      }
+      if ((m = ln.match(/^\s*문맥:\s*(.*)$/))) { item.context = m[1]; continue; }
+      if ((m = ln.match(/^\s*해제 단서:\s*(.*)$/))) { item.note = m[1]; continue; }
+      if ((m = ln.match(/^\s*후보:\s*(\S+)\s*—\s*신뢰도\s*(\S+)\s*\(([^)]*)\)\s*$/))) {
+        item.best = { ch: m[1], conf: m[2], score: m[3], ev: [] };
+        mode = 'best'; continue;
+      }
+      if ((m = ln.match(/^\s*근거\s+(.+)$/))) {
+        if (mode === 'alt' && item.alts.length) item.alts[item.alts.length - 1].ev.push(m[1]);
+        else if (item.best) item.best.ev.push(m[1]);
+        continue;
+      }
+      if ((m = ln.match(/^\s*대안:\s*(.*)$/))) {
+        m[1].split(/,\s*/).forEach(function (p) {
+          var mm = p.match(/^(\S+)\s*—\s*신뢰도\s*(\S+)\s*\(?([^)]*)\)?/);
+          if (mm) item.alts.push({ ch: mm[1], conf: mm[2], score: mm[3], ev: [] });
+        });
+        mode = 'alt'; continue;
+      }
+      if (/^⑤/.test(ln.trim())) { addLinks(item.links, ln); continue; }
+      if (/^※/.test(ln.trim())) out.warn.push(ln.trim());
+    }
+    return out;
+  }
+
+  function confClass(c) { return c === '높음' ? 'high' : c === '중간' ? 'mid' : c === '낮음' ? 'low' : 'none'; }
+
+  function linkLabel(u) {
+    if (/viewer\.do/.test(u)) return '자료관 뷰어';
+    if (/\/canvas\//.test(u)) return 'IIIF 캔버스';
+    if (/\.(jpg|jpeg|png|tif)$/i.test(u)) return '원문 이미지';
+    return '원문 링크';
+  }
+
+  function renderParsed(d) {
+    var html = '';
+    html += '<div class="doc-head"><span class="ref">' + escapeHtml(d.ref || '—') + '</span>';
+    html += '<h3>' + escapeHtml(d.title || '문서') + '</h3>';
+    if (d.meta) html += '<span class="meta">' + escapeHtml(d.meta) + '</span>';
+    html += '</div>';
+    if (d.links.length) {
+      html += '<div class="links">' + d.links.slice(0, 4).map(function (u) {
+        return '<a href="' + escapeHtml(u) + '" target="_blank" rel="noopener">' + linkLabel(u) + ' ↗</a>';
+      }).join('') + '</div>';
+    }
+    d.items.forEach(function (it) {
+      html += '<article class="item">';
+      html += '<div class="where"><span>' + escapeHtml(it.where) + '</span></div>';
+      if (it.context) {
+        var ctx = escapeHtml(it.context).replace(/⟦([^⟧]*)⟧/g, '<mark>$1</mark>');
+        html += '<div class="ctx" lang="ko">' + ctx + '</div>';
+      }
+      if (it.note) html += '<p class="note">' + escapeHtml(it.note) + '</p>';
+      html += '<ul class="cands">';
+      if (it.best) {
+        html += '<li class="cand best"><span class="ch">' + escapeHtml(it.best.ch) + '</span>';
+        html += '<span class="conf ' + confClass(it.best.conf) + '">' + escapeHtml(it.best.conf) + '</span>';
+        html += '<div class="body"><span class="score">신뢰도 점수 ' + escapeHtml(it.best.score) + '</span>';
+        (it.best.ev || []).slice(0, 2).forEach(function (e) { html += '<p class="ev">' + escapeHtml(e) + '</p>'; });
+        html += '</div></li>';
+      } else {
+        html += '<li class="cand"><span class="ch">?</span><span class="conf none">후보 없음</span>';
+        html += '<div class="body"><p class="ev">자동 후보가 없습니다 — 원문 이미지를 보고 사람이 판독해야 하는 자리입니다.</p></div></li>';
+      }
+      html += '</ul>';
+      if (it.alts.length) {
+        html += '<p class="altline">대안 — ' + it.alts.map(function (a) {
+          return '<b>' + escapeHtml(a.ch) + '</b>(' + escapeHtml(a.conf) + ')';
+        }).join(' · ') + '</p>';
+      }
+      if (it.links.length) {
+        var seen = {};
+        html += '<div class="links">' + it.links.filter(function (u) {
+          if (seen[u]) return false; seen[u] = 1; return true;
+        }).slice(0, 4).map(function (u) {
+          return '<a href="' + escapeHtml(u) + '" target="_blank" rel="noopener">' + linkLabel(u) + ' ↗</a>';
+        }).join('') + '</div>';
+      }
+      html += '</article>';
+    });
+    if (!d.items.length) {
+      html += '<div class="empty">' + escapeHtml(d.raw.split('\n').slice(0, 6).join(' ')) + '</div>';
+    }
+    var warn = d.warn.filter(function (w) { return w.indexOf('※') === 0; }).slice(-2);
+    if (warn.length) {
+      html += '<div class="warnbox"><b>미확정 경고</b> · ' + warn.map(escapeHtml).join(' ') + '</div>';
+    }
+    html += '<details class="raw"><summary>도구 응답 원문 보기 (그대로)</summary><pre>' + escapeHtml(d.raw) + '</pre></details>';
+    return html;
+  }
+
+  function renderFallback(ref) {
+    var d = SAMPLE;
+    var html = '<div class="warnbox"><b>라이브 호출이 막혔습니다</b> · 네트워크가 끊겼거나 브라우저가 교차 출처 요청을 막았습니다(CORS·추적 방지 확장). ' +
+      '서버는 정상이며, <code>' + escapeHtml(ENDPOINT) + '</code> 로 같은 도구를 부를 수 있습니다. 아래는 실측 예시(' + escapeHtml(d.ref) + ')입니다.</div>';
+    html += '<div class="doc-head"><span class="ref">' + escapeHtml(d.ref) + '</span><h3>' + escapeHtml(d.title) + '</h3>' +
+      '<span class="meta">' + escapeHtml(d.meta) + '</span></div>';
+    d.items.forEach(function (it) {
+      html += '<article class="item"><div class="where"><span>' + escapeHtml(it.meta) + '</span></div>';
+      html += '<div class="ctx">' + escapeHtml(it.context).replace(/⟦([^⟧]*)⟧/g, '<mark>$1</mark>') + '</div>';
+      if (it.note) html += '<p class="note">' + escapeHtml(it.note) + '</p>';
+      html += '<ul class="cands"><li class="cand best"><span class="ch">' + it.best.ch + '</span>' +
+        '<span class="conf ' + confClass(it.best.conf) + '">' + it.best.conf + '</span>' +
+        '<div class="body"><span class="score">신뢰도 점수 ' + it.best.score + '</span><p class="ev">' + escapeHtml(it.best.ev) + '</p></div></li></ul>';
+      html += '<p class="altline">대안 — ' + it.alts.map(function (a) { return '<b>' + a[0] + '</b>(' + a[1] + ')'; }).join(' · ') + '</p>';
+      html += '</article>';
+    });
+    html += '<div class="warnbox"><b>미확정 경고</b> · ' + escapeHtml(d.warn) + '</div>';
+    return html;
+  }
+
+  function run(ref, useSample) {
+    if (busy || !ref) return;
+    busy = true; go.disabled = true;
+    var label = go.textContent;
+    go.innerHTML = '<span class="spin" aria-hidden="true"></span>묻는 중';
+    setStatus('', '운영 서버에 <code>' + escapeHtml(ref) + '</code>를 묻는 중입니다…');
+    result.innerHTML = '<div class="empty">응답을 기다리고 있습니다 — 첫 호출은 서버가 잠들어 2~3초 걸릴 수 있습니다.</div>';
+    Array.prototype.forEach.call(chips.querySelectorAll('.chip'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-ref') === ref ? 'true' : 'false');
+    });
+    sel.value = ref;
+
+    callLacuna(ref).then(function (txt) {
+      var parsed = parseReport(txt);
+      result.innerHTML = renderParsed(parsed);
+      setStatus('live', '지금 운영 서버(<code>archive-tools-mcp.vercel.app</code>)의 응답입니다 · ' + new Date().toLocaleTimeString('ko-KR'));
+    }).catch(function (err) {
+      result.innerHTML = renderFallback(ref);
+      setStatus('fallback', '라이브 호출 실패(' + escapeHtml(err && err.message ? err.message : '알 수 없음') + ') — 실측 예시로 대신했습니다.');
+    }).finally(function () {
+      busy = false; go.disabled = false; go.textContent = label;
+    });
+  }
+
+  chips.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.chip') : null;
+    if (!b) return;
+    run(b.getAttribute('data-ref'));
+  });
+  go.addEventListener('click', function () { run(sel.value); });
+  sel.addEventListener('change', function () {
+    Array.prototype.forEach.call(chips.querySelectorAll('.chip'), function (b) { b.setAttribute('aria-pressed', 'false'); });
+  });
+
+  // 첫 화면 — 대표 사례 하나를 미리 불러 둔다(실패하면 예시로)
+  if (DOCS.length) { sel.value = 'EP.02#2'; run('EP.02#2'); }
+})();
+</script>
+</body>
+</html>

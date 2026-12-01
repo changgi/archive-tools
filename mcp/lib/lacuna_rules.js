@@ -2,7 +2,7 @@
 // 원본: plugins/lacuna-inference/skills/lacuna-inference/references/patterns.md (RULES-JSON 블록)
 // 다시 만들기: python3 mcp/scripts/sync_lacuna_rules.py   ·   대조만: --check
 export const LACUNA_PATTERNS = {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "rules": [
     {
       "id": "era-char",
@@ -458,7 +458,17 @@ export const LACUNA_PATTERNS = {
         "以"
       ],
       "strength": "medium",
-      "basis": "간찰 첫머리 伏惟·伏承·伏想·伏乞·伏望·伏以. 伏惟가 가장 흔하다."
+      "basis": "간찰 첫머리 伏惟·伏承·伏想·伏乞·伏望·伏以. 伏惟가 가장 흔하다.",
+      "types": [
+        "편지",
+        "간찰",
+        "왕복서간",
+        "언간",
+        "상서",
+        "소장",
+        "발괄",
+        "청원서"
+      ]
     },
     {
       "id": "idiom-vobye-head",
@@ -473,7 +483,17 @@ export const LACUNA_PATTERNS = {
         "伏"
       ],
       "strength": "medium",
-      "basis": "□惟는 伏惟. 서간 첫머리 정형."
+      "basis": "□惟는 伏惟. 서간 첫머리 정형.",
+      "types": [
+        "편지",
+        "간찰",
+        "왕복서간",
+        "언간",
+        "상서",
+        "소장",
+        "발괄",
+        "청원서"
+      ]
     },
     {
       "id": "idiom-geunbae",
@@ -493,7 +513,17 @@ export const LACUNA_PATTERNS = {
         "書"
       ],
       "strength": "medium",
-      "basis": "간찰 말미 謹拜·謹啓·謹言·謹封. 謹拜가 가장 흔하다."
+      "basis": "간찰 말미 謹拜·謹啓·謹言·謹封. 謹拜가 가장 흔하다.",
+      "types": [
+        "편지",
+        "간찰",
+        "왕복서간",
+        "언간",
+        "상서",
+        "소장",
+        "발괄",
+        "청원서"
+      ]
     },
     {
       "id": "idiom-geunbae-head",
@@ -508,7 +538,17 @@ export const LACUNA_PATTERNS = {
         "謹"
       ],
       "strength": "medium",
-      "basis": "□拜는 謹拜. 이름 뒤에 붙는 말미 정형."
+      "basis": "□拜는 謹拜. 이름 뒤에 붙는 말미 정형.",
+      "types": [
+        "편지",
+        "간찰",
+        "왕복서간",
+        "언간",
+        "상서",
+        "소장",
+        "발괄",
+        "청원서"
+      ]
     },
     {
       "id": "idiom-right-jin",
@@ -526,7 +566,445 @@ export const LACUNA_PATTERNS = {
         "呈"
       ],
       "strength": "medium",
-      "basis": "소지 본문 右謹言·右謹陳. 言이 가장 흔하다."
+      "basis": "소지 본문 右謹言·右謹陳. 言이 가장 흔하다.",
+      "types": [
+        "소지",
+        "전령",
+        "입안",
+        "등장",
+        "발괄",
+        "소장",
+        "청원서",
+        "완문",
+        "첩정",
+        "감결"
+      ]
+    },
+    {
+      "id": "gyeomsa",
+      "slot": "관직(겸임)",
+      "evidence_type": "idiom",
+      "left": "兼$",
+      "right": "^使",
+      "run": [
+        2,
+        2
+      ],
+      "candidates": [
+        "防禦",
+        "節制",
+        "察理",
+        "觀察",
+        "兵馬",
+        "水軍"
+      ],
+      "strength": "medium",
+      "types": [
+        "차첩",
+        "전령",
+        "완문",
+        "첩정"
+      ],
+      "basis": "차첩·전령의 兼□□使 — 防禦使·節制使·察理使가 정형이고, 差定事와 함께 온다."
+    },
+    {
+      "id": "moon-yun",
+      "slot": "날짜(월)",
+      "evidence_type": "structural",
+      "left": "閏$",
+      "right": "^月",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "二",
+        "三",
+        "四",
+        "五",
+        "六",
+        "七",
+        "八",
+        "九",
+        "十",
+        "十一",
+        "十二"
+      ],
+      "strength": "medium",
+      "basis": "윤달은 二月 이후에만 든다 — 閏正月은 없다(중국·조선 역법)."
+    },
+    {
+      "id": "sijin",
+      "slot": "시각(시진)",
+      "evidence_type": "structural",
+      "right": "^時",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "子",
+        "丑",
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥"
+      ],
+      "strength": "low",
+      "basis": "□時는 십이시진 — 12지의 폐쇄집합."
+    },
+    {
+      "id": "gyeong",
+      "slot": "시각(경)",
+      "evidence_type": "structural",
+      "right": "^更",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "一",
+        "二",
+        "三",
+        "四",
+        "五"
+      ],
+      "strength": "medium",
+      "basis": "하룻밤은 오경(五更) — □更은 1~5로 닫힌 집합."
+    },
+    {
+      "id": "pumgye",
+      "slot": "품계",
+      "evidence_type": "structural",
+      "left": "(正|從)$",
+      "right": "^品",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "一",
+        "二",
+        "三",
+        "四",
+        "五",
+        "六",
+        "七",
+        "八",
+        "九"
+      ],
+      "strength": "medium",
+      "basis": "조선 문무 관阶은 正·從 각 1~9품, 모두 18등이다."
+    },
+    {
+      "id": "jeung-daebu",
+      "slot": "관직(증직)",
+      "evidence_type": "structural",
+      "left": "贈$",
+      "right": "^大夫",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "通政",
+        "嘉善",
+        "崇政",
+        "正憲",
+        "資憲"
+      ],
+      "strength": "low",
+      "basis": "贈□大夫는 추증 산계 — 通政·嘉善·崇政·正憲·資憲이 쓰인다."
+    },
+    {
+      "id": "baek-mun",
+      "slot": "공문 투식",
+      "evidence_type": "idiom",
+      "left": "爲白$",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "有",
+        "乎",
+        "去",
+        "遣",
+        "臥",
+        "昆"
+      ],
+      "strength": "medium",
+      "types": [
+        "소지",
+        "전령",
+        "입안",
+        "등장",
+        "발괄",
+        "소장",
+        "청원서",
+        "완문",
+        "첩정",
+        "감결"
+      ],
+      "basis": "공문서 白文 정형 — 爲白有·爲白乎·爲白去·爲白遣. 有·乎가 가장 흔하다."
+    },
+    {
+      "id": "sang-go-sa",
+      "slot": "소지 투식",
+      "evidence_type": "idiom",
+      "left": "爲$",
+      "right": "^考事",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "相"
+      ],
+      "strength": "medium",
+      "types": [
+        "소지",
+        "전령",
+        "입안",
+        "등장",
+        "발괄",
+        "소장",
+        "청원서",
+        "완문",
+        "첩정",
+        "감결"
+      ],
+      "basis": "소지·전령 첫 구절 爲相考事(위상고사)의 정형."
+    },
+    {
+      "id": "sang-baek",
+      "slot": "서간 투식",
+      "evidence_type": "idiom",
+      "left": "上$",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "白",
+        "書",
+        "狀"
+      ],
+      "strength": "low",
+      "types": [
+        "편지",
+        "간찰",
+        "왕복서간",
+        "언간",
+        "상서",
+        "소장",
+        "발괄",
+        "청원서"
+      ],
+      "basis": "간찰 첫머리 上白·上書·上狀."
+    },
+    {
+      "id": "ha-gam",
+      "slot": "서간 말미",
+      "evidence_type": "idiom",
+      "left": "下$",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "鑑",
+        "札",
+        "書"
+      ],
+      "strength": "low",
+      "types": [
+        "편지",
+        "간찰",
+        "왕복서간",
+        "언간",
+        "상서",
+        "소장",
+        "발괄",
+        "청원서"
+      ],
+      "basis": "간찰 말미 下鑑·下札·下書."
+    },
+    {
+      "id": "yeo-man",
+      "slot": "서간 말미",
+      "evidence_type": "idiom",
+      "left": "餘$",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "萬",
+        "祈",
+        "不備"
+      ],
+      "strength": "low",
+      "types": [
+        "편지",
+        "간찰",
+        "왕복서간",
+        "언간",
+        "상서",
+        "소장",
+        "발괄",
+        "청원서"
+      ],
+      "basis": "간찰 말미 餘萬·餘祈·餘不備. 餘萬이 가장 흔하다."
+    },
+    {
+      "id": "bul-bi",
+      "slot": "서간 말미",
+      "evidence_type": "idiom",
+      "left": "不$",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "備",
+        "宣"
+      ],
+      "strength": "low",
+      "types": [
+        "편지",
+        "간찰",
+        "왕복서간",
+        "언간",
+        "상서",
+        "소장",
+        "발괄",
+        "청원서"
+      ],
+      "basis": "간찰 말미 不備·不宣 — 편지 끝 인사."
+    },
+    {
+      "id": "ang-deok",
+      "slot": "서간 투식",
+      "evidence_type": "idiom",
+      "left": "仰$",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "德",
+        "請",
+        "俟",
+        "稟"
+      ],
+      "strength": "low",
+      "types": [
+        "편지",
+        "간찰",
+        "왕복서간",
+        "언간",
+        "상서",
+        "소장",
+        "발괄",
+        "청원서"
+      ],
+      "basis": "간찰 仰德·仰請·仰俟."
+    },
+    {
+      "id": "seo-ryu",
+      "slot": "수결·서압",
+      "evidence_type": "idiom",
+      "left": "着$",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "署",
+        "名",
+        "手",
+        "押"
+      ],
+      "strength": "medium",
+      "basis": "문서 말미 着署·着名·着手寸 — 서명·수결 표시."
+    },
+    {
+      "id": "do-seo",
+      "slot": "수결·서압",
+      "evidence_type": "idiom",
+      "right": "^署",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "着",
+        "圖"
+      ],
+      "strength": "medium",
+      "basis": "□署는 着署 또는 圖署(관인)."
+    },
+    {
+      "id": "ho-gu-tong",
+      "slot": "호구 정형",
+      "evidence_type": "structural",
+      "left": "第$",
+      "right": "^統",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "一",
+        "二",
+        "三",
+        "四",
+        "五",
+        "六",
+        "七",
+        "八",
+        "九",
+        "十"
+      ],
+      "strength": "medium",
+      "types": [
+        "준호구",
+        "호구단자",
+        "호적표",
+        "호적소정식조례성책"
+      ],
+      "basis": "호구단자·준호구의 第□統 — 통호 번호."
+    },
+    {
+      "id": "nab-bok",
+      "slot": "수량·단위",
+      "evidence_type": "structural",
+      "right": "^卜",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "一",
+        "二",
+        "三",
+        "四",
+        "五",
+        "六",
+        "七",
+        "八",
+        "九",
+        "十"
+      ],
+      "strength": "low",
+      "basis": "전답 면적 단위 卜(복) 앞의 수량."
     }
   ],
   "citations": [
