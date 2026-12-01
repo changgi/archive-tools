@@ -7,16 +7,20 @@
 | [`index.html`](index.html) | 발표 허브 — 모든 자료로 가는 입구 |
 | [`3d.html`](3d.html) | **명동 아나모픽 3D 파사드** 발표 — 곡면 LED 33.0 m × 18.4 m · R 44 m, 휘도 기반 깊이 변위 2.55 m, 실사 아트워크 6종(인라인 WebP), 장면별 3D 돌출 조형(두루마리·문갑·인장·근대 전등·전보·문서 폭포·홀로그램 아크), 페일 로즈 피날레. 7장면 · **anime.js 타임라인**(커튼 개폐·스윕 광선·HUD 스태거·실측 카운트업) · **proton-engine 3D 파티클**(개막 금빛·반딧불·전등 스파크·황금 폭포·로즈골드 피날레) · **ola 보간**(패럴랙스·카메라 앵글·휘도 변위) |
 | [`archive_tools_3d_presentation.html`](archive_tools_3d_presentation.html) | 같은 발표의 배포용 원본 파일명(내용 동일) |
+| [`gallery-3d.html`](gallery-3d.html) | **203편 3D 가상 전시관** — 한옥 서원 복도·홀에 203점의 액자, WASD 이동·액자 클릭으로 전시·활동지 연결 |
 | [`deck.html`](deck.html) | PPT 웹 덱 14장 |
 | [`files/archive_tools_presentation.pptx`](files/archive_tools_presentation.pptx) | 발표 원본 PPTX |
-| [`files/archive_tools_mcp_proposal.pdf`](files/archive_tools_mcp_proposal.pdf) | 기획(제안)서 PDF |
-| [`files/archive_tools_mcp_proposal.md`](files/archive_tools_mcp_proposal.md) | 기획서 원문 (Markdown) |
-| [`files/archive_tools_demo_5min_script.md`](files/archive_tools_demo_5min_script.md) | 5분 시연 대본 (4:40) |
+| [`files/archive_tools_mcp_proposal.pdf`](files/archive_tools_mcp_proposal.pdf) | 기획(제안)서 PDF — 2026-12-01판(에디토리얼 조판 · 구동 화면 수록) |
+| [`files/archive_tools_mcp_proposal_v2.pdf`](files/archive_tools_mcp_proposal_v2.pdf) | 같은 내용의 파일명 별본(v2) |
+| [`files/archive_tools_mcp_proposal.md`](files/archive_tools_mcp_proposal.md) | 기획서 원문 (Markdown · 2026-12-01판) |
+| [`files/archive_tools_evidence_and_improvements.pdf`](files/archive_tools_evidence_and_improvements.pdf) | 증빙·설명 자료 — 외부 자료 권리와 기존 작품 개선 구분 |
+| [`files/archive_tools_evidence_and_improvements.md`](files/archive_tools_evidence_and_improvements.md) | 증빙 자료 원문 (Markdown) |
+| [`files/archive_tools_demo_5min_script.md`](files/archive_tools_demo_5min_script.md) | 5분 시연 대본 (4분 45초 · `museum.html#ep17` 반영) |
 
 ## 메모
 
 - `3d.html` · `archive_tools_3d_presentation.html` · `deck.html` 은 **파일 하나로 완결**됩니다(폰트·three.js·이미지 모두 인라인, 외부 요청 0건). 내려받아 `file://` 로 열어도 그대로 동작합니다.
 - 이 폴더는 GitHub Pages(`main` 브랜치 루트)의 하위 경로로 배포됩니다. 루트 `index.html`(→ `examples/`)과 전시 갤러리는 건드리지 않았습니다.
-- 수치(문서 726건 · 소장처 131/173곳 · 도구 12종)는 2026-11-29 실호출로 확인한 값입니다.
+- 수치(문서 726건 · 소장처 131/173곳 · 도구 12종 · 인용 763곳)는 2026-12-01 실호출로 확인한 값입니다.
 - `3d.html` 의 모션 레이어는 오픈소스 `anime.js 4.5.0` · `ola 1.2.2` · `proton-engine 7.1.5`(모두 MIT)를 esbuild 로 인라인 번들한 것입니다. 빌드 원본은 저장소 밖 작업 폴더에서 관리하며, 배포본은 여전히 **파일 하나 · 외부 요청 0건**입니다.
 - 운영 점검표 등 내부 운영 문서는 공개 저장소에 두지 않습니다.
