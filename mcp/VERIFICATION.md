@@ -511,3 +511,12 @@ RESULT: 부하 PASS · 퍼징 19/19 PASS · 생존 PASS
 `EP.02#2` — `陰曆八月二十⟦□⟧行` → **日**(신뢰도 높음, ② `day-haeng` …日行 정형 + 해제의 명성황후 기일).
 `EP.145#1` — `兼⟦□□⟧使爲差定事` → **防禦**(중간, ④ 코퍼스 4건: `EP.145#3` · `EP.179#1` · `EP.179#2` · `EP.179#3`).
 `EP.06#7` — 초서 언간 29자리 → 대부분 자동 후보 없음(이미지 판독 대상으로 남김).
+
+### 11-8. 최종 확인 — commit `ebafaeb0`
+
+`field="all"` 응답에서 각 빈칸이 어느 필드인지(`[original]` · `[read]`) 표시하도록 다듬은 뒤 다시 배포·실측했습니다.
+
+- `mcp` run [46695342833](https://github.com/changgi/archive-tools/actions/runs/46695342833) — **success**
+- `deploy-prebuilt` run [46695342873](https://github.com/changgi/archive-tools/actions/runs/46695342873) — **success**
+- 운영 재실측: `verify_endpoint.py --repeat 3` **23/23** · `golden_10.py` **10/10 + 도구 계약 3/3** · `stress_edge.py` **54/54** · `load_fuzz.py` 부하 **30/30** · 퍼징 **19/19** · 생존 PASS
+- `curation_lacuna(id="EP.145#1", field="all")` → `1) [original] …` · `2) [read] …` (2,372B)
