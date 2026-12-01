@@ -748,6 +748,8 @@ $ python3 tools/web-ui-audit.py --url https://changgi.github.io/archive-tools/ex
 | `pages` | [46769435624](https://github.com/changgi/archive-tools/actions/runs/46769435624) | **success** |
 | `selftest` | [46769438097](https://github.com/changgi/archive-tools/actions/runs/46769438097) | **success** (plugin 6 job) |
 
+문서·화면 정리 커밋 `8eb98a87`의 실행도 같습니다 — `mcp` [46770579744](https://github.com/changgi/archive-tools/actions/runs/46770579744) · `deploy-prebuilt` [46770579795](https://github.com/changgi/archive-tools/actions/runs/46770579795) · `pages` [46770577199](https://github.com/changgi/archive-tools/actions/runs/46770577199) · `selftest` [46770579793](https://github.com/changgi/archive-tools/actions/runs/46770579793) — **전부 success**.
+
 CI의 정적 검증에 이번 판 검사를 더했습니다 — `curation_lacuna(text="兼□□使爲差定事") → 防禦(높음) · 코퍼스 4건`,
 `text 인자 안내(빈 값 · □ 없음 · 2,000자 초과)`, `text · doc_type 스키마 선언` (전부 통과 29건).
 
