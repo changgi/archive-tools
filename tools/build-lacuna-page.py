@@ -60,7 +60,7 @@ HTML = r"""<!DOCTYPE html>
 <meta name="description" content="훼손된 조선시대 고문서의 빈칸(□)에 후보 글자·신뢰도·근거·원문 이미지를 붙여 보는 실시간 체험관. 원격 MCP 도구 curation_lacuna를 브라우저에서 직접 부릅니다.">
 <meta name="theme-color" content="#07080B">
 <meta property="og:title" content="읽지 못한 글자(□) 추정 체험관 — 「고문서 한 장」">
-<meta property="og:description" content="756자리 빈칸 가운데 335자리에 근거 붙은 후보 — 규칙 34종 · 신뢰도 · 원문 IIIF 이미지">
+<meta property="og:description" content="756자리 빈칸 가운데 339자리에 근거 붙은 후보 — 규칙 34종 · 신뢰도 · 원문 IIIF 이미지">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307080B'/%3E%3Crect x='13' y='9' width='38' height='46' rx='2' fill='%23EFE3C8'/%3E%3Cpath d='M20 19h24M20 27h24M20 35h17' stroke='%23C08B4C' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -231,7 +231,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     </p>
     <ul class="facts">
       <li>빈칸 <b>756</b>자리</li>
-      <li>자동 후보 <b>335</b>자리</li>
+      <li>자동 후보 <b>339</b>자리</li>
       <li>신뢰도 높음 <b>12</b></li>
       <li>규칙 <b>34</b>종</li>
       <li>원문 변경 <b>0</b>건</li>
