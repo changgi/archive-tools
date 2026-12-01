@@ -87,7 +87,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.5'/></svg>")}
 a{color:var(--gold-l);text-decoration:none}
 a:hover{color:#ffedc8}
-a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .wrap{max-width:960px;margin:0 auto;padding:clamp(20px,4vw,44px) max(clamp(16px,4vw,36px),env(safe-area-inset-right)) 64px max(clamp(16px,4vw,36px),env(safe-area-inset-left))}
 .skip{position:absolute;left:-9999px;top:0;padding:10px 14px;background:#15120e;color:var(--paper);border:1px solid var(--gold);border-radius:3px;z-index:9}
 .skip:focus{left:12px;top:12px}
@@ -124,6 +124,25 @@ h1 small{display:block;margin-top:8px;font-family:var(--sans);font-size:clamp(13
 .chip[aria-pressed="true"]{background:rgba(224,180,120,.24);border-color:var(--gold);color:#fff}
 
 .picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.modes{display:flex;gap:6px;margin:0 0 14px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02)}
+.modes button{appearance:none;flex:1 1 0;min-height:44px;cursor:pointer;font:inherit;font-size:13.5px;color:var(--paper-2);
+  background:none;border:1px solid transparent;border-radius:999px;padding:8px 12px;transition:background .18s,border-color .18s}
+.modes button:hover{color:var(--gold-l)}
+.modes button[aria-selected="true"]{background:rgba(224,180,120,.2);border-color:rgba(224,180,120,.6);color:#fff;font-weight:600}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:0 0 12px}
+textarea{width:100%;font:inherit;font-size:16px;line-height:1.7;color:var(--paper);background:#100E0B;
+  border:1px solid rgba(224,180,120,.32);border-radius:8px;padding:12px;min-height:96px;resize:vertical;
+  font-family:var(--serif);letter-spacing:.02em}
+textarea::placeholder{color:rgba(243,235,219,.46)}
+.count{margin:6px 0 12px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.docrow{display:block;width:100%;text-align:left;font:inherit;font-size:14px;color:var(--paper);
+  background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:8px;
+  padding:10px 12px;margin:0 0 8px;min-height:46px;cursor:pointer}
+.docrow:hover{background:rgba(224,180,120,.1);border-color:rgba(224,180,120,.4)}
+.docrow b{color:var(--gold-l);font-family:var(--mono);font-size:12.5px;margin-right:6px}
+.docrow .best{display:block;margin-top:4px;font-size:12.5px;color:var(--paper-2)}
+.inputline{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:rgba(243,235,219,.05);border:1px solid rgba(243,235,219,.08);
+  font-family:var(--serif);font-size:15px;line-height:1.8;color:var(--paper-2);word-break:break-all}
 label.field{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px;letter-spacing:.02em}
 select,input[type=text]{width:100%;font:inherit;font-size:14px;color:var(--paper);background:#100E0B;
   border:1px solid rgba(224,180,120,.32);border-radius:8px;padding:11px 12px;min-height:46px}
@@ -228,21 +247,28 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       13번째 도구 <code>curation_lacuna</code>는 그 자리의 앞뒤 문맥·문서 유형·같은 코퍼스의 다른 구절을 대조해
       후보 글자와 근거·신뢰도·원문 이미지 주소를 냅니다. 원문의 <code>□</code>는 한 글자도 고치지 않습니다.
       아래에서 바로 불러 보세요 — 이 페이지는 운영 중인 MCP 서버를 브라우저에서 직접 호출합니다.
+      코퍼스에 없는 한문도 <b>「직접 한문 입력 테스트」</b>에 넣으면 같은 엔진이 규칙 34종과 코퍼스 748건을 대조해 즉시 추론합니다.
     </p>
     <ul class="facts">
       <li>빈칸 <b>756</b>자리</li>
       <li>자동 후보 <b>339</b>자리</li>
       <li>신뢰도 높음 <b>12</b></li>
       <li>규칙 <b>34</b>종</li>
+      <li>임의 텍스트 <b>즉시</b></li>
       <li>원문 변경 <b>0</b>건</li>
       <li>라이브 <b>MCP</b></li>
     </ul>
   </header>
 
   <main id="main">
-    <section class="panel" aria-labelledby="pick">
+    <div class="modes" role="tablist" aria-label="보는 방식">
+      <button type="button" role="tab" id="tabDoc" aria-selected="true" aria-controls="panelDoc">문서에서 찾기</button>
+      <button type="button" role="tab" id="tabText" aria-selected="false" aria-controls="panelText">직접 한문 입력 테스트</button>
+    </div>
+
+    <section class="panel" id="panelDoc" role="tabpanel" aria-labelledby="tabDoc">
       <h2 id="pick">어느 빈칸을 볼까요</h2>
-      <p class="sub">대표 사례를 누르거나, <code>□</code>가 있는 문서 191건 가운데 하나를 고르세요.</p>
+      <p class="sub">대표 사례를 누르거나, <code>□</code>가 있는 문서 191건 가운데 하나를 고르세요. 주소에 <code>?id=EP.145#1</code>·<code>?ep=2</code>를 붙이면 그 문서·편이 바로 열립니다.</p>
 
       <ul class="chips" id="chips">
         <li><button class="chip" type="button" data-ref="EP.02#2" aria-pressed="false"><b>EP.02#2</b> 기일 날짜 · 日行</button></li>
@@ -258,18 +284,39 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
         </div>
         <button class="go" id="go" type="button">빈칸 추정하기</button>
       </div>
+    </section>
 
-      <p class="status" id="status">
-        <span class="dot" id="dot" aria-hidden="true"></span>
-        <span id="statusText">아직 호출하지 않았습니다 — 사례를 누르면 운영 서버에 바로 묻습니다.</span>
-      </p>
+    <section class="panel" id="panelText" role="tabpanel" aria-labelledby="tabText" hidden>
+      <h2>직접 한문 입력 테스트</h2>
+      <p class="sub">코퍼스에 없는 문서도 됩니다 — <code>□</code>를 넣은 한문을 넣으면 규칙 34종과 코퍼스 748건의 문맥을 대조해 즉시 후보를 냅니다(최대 2,000자 · <code>□</code> 필수). 원문은 고치지 않습니다.</p>
+
+      <ul class="chips" id="presets">
+        <li><button class="chip" type="button" data-text="兼□□使爲差定事" data-type="전령"><b>관직</b> 兼□□使 → 防禦</button></li>
+        <li><button class="chip" type="button" data-text="伏□ 尊照 上狀" data-type="간찰"><b>간찰</b> 伏□ → 惟</button></li>
+        <li><button class="chip" type="button" data-text="贈嘉善大夫 □曹參判兼同知經筵" data-type="추증교지"><b>육조</b> □曹 → 吏</button></li>
+        <li><button class="chip" type="button" data-text="陰曆八月二十□行 景孝殿忌辰祭" data-type="차첩"><b>날짜</b> 二十□行 → 日</button></li>
+      </ul>
+
+      <div class="row">
+        <label class="field" for="ta">한문 입력 — 읽지 못한 자리를 □로</label>
+        <textarea id="ta" rows="3" maxlength="2000" spellcheck="false" lang="zh" placeholder="예: 兼□□使爲差定事"></textarea>
+        <p class="count"><span id="cnt">0</span> / 2,000자 · <kbd>Ctrl</kbd>+<kbd>Enter</kbd>로 바로 추정</p>
+        <label class="field" for="ty">문서 유형(선택 — 규칙을 좁힐 때)</label>
+        <input id="ty" type="text" maxlength="20" placeholder="예: 전령 · 간찰 · 차첩 · 소지">
+      </div>
+
+      <button class="go" id="goText" type="button">임의 텍스트로 추정하기</button>
     </section>
 
     <section class="panel result" id="resultPanel" aria-live="polite" aria-labelledby="resTitle">
       <h2 id="resTitle">추정 결과</h2>
       <p class="sub" id="resSub">도구가 돌려준 응답을 그대로 풀어서 보여 줍니다. 모든 후보는 <b>미확정 가설</b>입니다.</p>
+      <p class="status" id="status">
+        <span class="dot" id="dot" aria-hidden="true"></span>
+        <span id="statusText">아직 호출하지 않았습니다 — 사례를 누르면 운영 서버에 바로 묻습니다.</span>
+      </p>
       <div id="result">
-        <div class="empty">위에서 문서를 고르면 이 자리에 문맥 ⟦□⟧ · 후보 · 근거 · 원문 이미지가 나타납니다.</div>
+        <div class="empty">문서를 고르거나 임의의 한문을 넣으면 이 자리에 문맥 ⟦□⟧ · 후보 · 근거 · 원문 이미지가 나타납니다.</div>
       </div>
     </section>
 
@@ -277,6 +324,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       <h2>이 도구가 지키는 것</h2>
       <ul class="principle">
         <li><b>원문 불변</b> — <code>□</code>를 지우거나 덮어쓰지 않습니다. 도구에는 원문을 되쓰는 옵션이 아예 없습니다.</li>
+        <li><b>같은 엔진</b> — 문서로 찾든 임의 텍스트를 넣든 같은 엔진이 같은 규칙·같은 점수로 답합니다(파이썬·자바스크립트 대조 불일치 0건).</li>
         <li><b>근거 우선</b> — 연호·간지·육조·품계·단위 같은 폐쇄집합, 간찰·소지의 투식, 같은 코퍼스의 다른 구절, 문서 유형을 함께 봅니다.</li>
         <li><b>신뢰도 표시</b> — 높음도 확정이 아닙니다. 일치한 문맥의 길이와 지지 문서 수로 등급만 나눕니다(높음 0.62 · 중간 0.38 이상).</li>
         <li><b>이미지 연결</b> — 모든 후보에 원문 IIIF 이미지·캔버스·자료관 뷰어 주소를 붙여, 사람이 필획을 확인하게 합니다.</li>
@@ -304,9 +352,13 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
   var ENDPOINT = 'https://archive-tools-mcp.vercel.app/api/mcp';
   var DOCS = JSON.parse(document.getElementById('docData').textContent);
   var SAMPLE = JSON.parse(document.getElementById('sampleData').textContent);
+  var MAXLEN = 2000;
   var $ = function (id) { return document.getElementById(id); };
   var sel = $('doc'), chips = $('chips'), result = $('result'), dot = $('dot'), statusText = $('statusText'), go = $('go');
-  var current = null, busy = false;
+  var ta = $('ta'), ty = $('ty'), goText = $('goText'), cnt = $('cnt'), presets = $('presets');
+  var tabDoc = $('tabDoc'), tabText = $('tabText'), panelDoc = $('panelDoc'), panelText = $('panelText');
+  var resTitle = $('resTitle'), resSub = $('resSub');
+  var mode = 'doc', busy = false, current = null;
 
   // ── 문서 목록 채우기 ──────────────────────────────────────────────
   DOCS.sort(function (a, b) { return (b.n || 0) - (a.n || 0) || (a.r < b.r ? -1 : 1); });
@@ -326,6 +378,12 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     statusText.innerHTML = text;
   }
 
+  function setBusy(b) {
+    busy = b;
+    go.disabled = b;
+    goText.disabled = b;
+  }
+
   // ── MCP 호출 — JSON-RPC tools/call, Streamable HTTP(SSE 또는 JSON) ──
   function parseRpc(text) {
     var s = String(text || '').trim();
@@ -343,7 +401,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     return last;
   }
 
-  function callLacuna(ref) {
+  function callLacuna(args) {
     var ctrl = new AbortController();
     var timer = setTimeout(function () { ctrl.abort(); }, 25000);
     return fetch(ENDPOINT, {
@@ -355,7 +413,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       },
       body: JSON.stringify({
         jsonrpc: '2.0', id: 1, method: 'tools/call',
-        params: { name: 'curation_lacuna', arguments: { id: ref, field: 'all', max_candidates: 3 } }
+        params: { name: 'curation_lacuna', arguments: args }
       }),
       signal: ctrl.signal
     }).then(function (res) {
@@ -374,7 +432,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
   // ── 응답(사람이 읽는 보고) 파서 ───────────────────────────────────
   function parseReport(text) {
     var lines = String(text).split('\n');
-    var out = { ref: '', title: '', meta: '', items: [], links: [], warn: [], raw: text };
+    var out = { ref: '', title: '', meta: '', items: [], links: [], warn: [], notes: [], raw: text };
     var item = null, mode = 'best';
     var addLinks = function (arr, ln) {
       (ln.match(/https?:\/\/[^\s·]+/g) || []).forEach(function (u) { if (arr.indexOf(u) < 0) arr.push(u); });
@@ -385,14 +443,17 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
         m = ln.match(/^\[([^\]]+)\]\s*(.*)$/);
         out.ref = m[1]; out.title = m[2]; continue;
       }
-      if (!out.meta && /^[^\s]+\s·\s/.test(ln) && /빈칸|□/.test(ln)) { out.meta = ln; continue; }
+      if (!out.meta && !item && ln.indexOf('·') > 0 && /빈칸|□/.test(ln)) { out.meta = ln; continue; }
       if ((m = ln.match(/^\s*(\d+)\)\s*(.*)$/))) {
         item = { where: m[2], context: '', note: '', best: null, alts: [], links: [] };
         out.items.push(item); mode = 'best'; continue;
       }
       if (!item) {
         if (/^⑤/.test(ln.trim())) addLinks(out.links, ln);
-        if (/^※/.test(ln.trim())) out.warn.push(ln.trim());
+        if (/^※/.test(ln.trim())) {
+          if (/직접 입력한 텍스트라|미확정 추정 가설/.test(ln)) out.notes.push(ln.trim());
+          else out.warn.push(ln.trim());
+        }
         continue;
       }
       if ((m = ln.match(/^\s*문맥:\s*(.*)$/))) { item.context = m[1]; continue; }
@@ -401,6 +462,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
         item.best = { ch: m[1], conf: m[2], score: m[3], ev: [] };
         mode = 'best'; continue;
       }
+      if ((m = ln.match(/^\s*후보:\s*없음/))) { item.best = null; continue; }
       if ((m = ln.match(/^\s*근거\s+(.+)$/))) {
         if (mode === 'alt' && item.alts.length) item.alts[item.alts.length - 1].ev.push(m[1]);
         else if (item.best) item.best.ev.push(m[1]);
@@ -414,7 +476,10 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
         mode = 'alt'; continue;
       }
       if (/^⑤/.test(ln.trim())) { addLinks(item.links, ln); continue; }
-      if (/^※/.test(ln.trim())) out.warn.push(ln.trim());
+      if (/^※/.test(ln.trim())) {
+        if (/직접 입력한 텍스트라|미확정 추정 가설/.test(ln)) out.notes.push(ln.trim());
+        else out.warn.push(ln.trim());
+      }
     }
     return out;
   }
@@ -428,17 +493,23 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     return '원문 링크';
   }
 
-  function renderParsed(d) {
+  function linkRow(urls) {
+    var seen = {};
+    var list = urls.filter(function (u) { if (seen[u]) return false; seen[u] = 1; return true; }).slice(0, 4);
+    if (!list.length) return '';
+    return '<div class="links">' + list.map(function (u) {
+      return '<a href="' + escapeHtml(u) + '" target="_blank" rel="noopener">' + linkLabel(u) + ' ↗</a>';
+    }).join('') + '</div>';
+  }
+
+  function renderParsed(d, inputText) {
     var html = '';
     html += '<div class="doc-head"><span class="ref">' + escapeHtml(d.ref || '—') + '</span>';
     html += '<h3>' + escapeHtml(d.title || '문서') + '</h3>';
     if (d.meta) html += '<span class="meta">' + escapeHtml(d.meta) + '</span>';
     html += '</div>';
-    if (d.links.length) {
-      html += '<div class="links">' + d.links.slice(0, 4).map(function (u) {
-        return '<a href="' + escapeHtml(u) + '" target="_blank" rel="noopener">' + linkLabel(u) + ' ↗</a>';
-      }).join('') + '</div>';
-    }
+    if (inputText) html += '<div class="inputline" lang="zh">' + escapeHtml(inputText) + '</div>';
+    html += linkRow(d.links);
     d.items.forEach(function (it) {
       html += '<article class="item">';
       html += '<div class="where"><span>' + escapeHtml(it.where) + '</span></div>';
@@ -464,24 +535,47 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
           return '<b>' + escapeHtml(a.ch) + '</b>(' + escapeHtml(a.conf) + ')';
         }).join(' · ') + '</p>';
       }
-      if (it.links.length) {
-        var seen = {};
-        html += '<div class="links">' + it.links.filter(function (u) {
-          if (seen[u]) return false; seen[u] = 1; return true;
-        }).slice(0, 4).map(function (u) {
-          return '<a href="' + escapeHtml(u) + '" target="_blank" rel="noopener">' + linkLabel(u) + ' ↗</a>';
-        }).join('') + '</div>';
-      }
+      html += linkRow(it.links);
       html += '</article>';
     });
     if (!d.items.length) {
       html += '<div class="empty">' + escapeHtml(d.raw.split('\n').slice(0, 6).join(' ')) + '</div>';
+    }
+    if (d.notes.length) {
+      html += '<p class="note">' + d.notes.slice(0, 2).map(escapeHtml).join(' ') + '</p>';
     }
     var warn = d.warn.filter(function (w) { return w.indexOf('※') === 0; }).slice(-2);
     if (warn.length) {
       html += '<div class="warnbox"><b>미확정 경고</b> · ' + warn.map(escapeHtml).join(' ') + '</div>';
     }
     html += '<details class="raw"><summary>도구 응답 원문 보기 (그대로)</summary><pre>' + escapeHtml(d.raw) + '</pre></details>';
+    return html;
+  }
+
+  // 편 단위 응답 — □ 있는 문서 목록(누르면 그 문서로)
+  function renderEpisode(text, ep) {
+    var lines = String(text).split('\n');
+    var head = null, meta = '', rows = [];
+    lines.forEach(function (ln) {
+      var m;
+      if (!head && (m = ln.match(/^\[([^\]]+)\]\s*(.*)$/))) { head = { ref: m[1], title: m[2] }; return; }
+      if (!meta && /□\(빈칸\)가 있는 문서/.test(ln)) { meta = ln; return; }
+      if ((m = ln.match(/^(\d+)\.\s+\[([^\]]+)\]\s*(.*)$/))) { rows.push({ ref: m[2], rest: m[3], best: '' }); return; }
+      if ((m = ln.match(/^\s*최우선 후보:\s*(.*)$/)) && rows.length) { rows[rows.length - 1].best = m[1]; }
+    });
+    var html = '<div class="doc-head"><span class="ref">' + escapeHtml(head ? head.ref : ('EP.' + ep)) + '</span>'
+      + '<h3>' + escapeHtml(head ? head.title : ('EP.' + ep)) + '</h3>'
+      + (meta ? '<span class="meta">' + escapeHtml(meta) + '</span>' : '') + '</div>';
+    if (!rows.length) {
+      html += '<div class="empty">' + escapeHtml(lines.slice(0, 6).join(' ')) + '</div>';
+    } else {
+      html += rows.map(function (r) {
+        return '<button type="button" class="docrow" data-ref="' + escapeHtml(r.ref) + '"><b>' + escapeHtml(r.ref) + '</b>'
+          + escapeHtml(r.rest) + (r.best ? '<span class="best">최우선 후보 — ' + escapeHtml(r.best) + '</span>' : '') + '</button>';
+      }).join('');
+      html += '<p class="note">문서를 누르면 그 문서의 □ 자리별 후보·근거·원문 이미지로 넘어갑니다.</p>';
+    }
+    html += '<details class="raw"><summary>도구 응답 원문 보기 (그대로)</summary><pre>' + escapeHtml(text) + '</pre></details>';
     return html;
   }
 
@@ -505,9 +599,42 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     return html;
   }
 
-  function run(ref, useSample) {
+  // ── 모드 (문서 · 임의 텍스트) ────────────────────────────────────
+  function setMode(m) {
+    mode = m;
+    var isText = m === 'text';
+    tabDoc.setAttribute('aria-selected', isText ? 'false' : 'true');
+    tabText.setAttribute('aria-selected', isText ? 'true' : 'false');
+    panelDoc.hidden = isText;
+    panelText.hidden = !isText;
+    resTitle.textContent = isText ? '임의 텍스트 추정 결과' : '추정 결과';
+    resSub.innerHTML = isText
+      ? '넣으신 한문의 □ 자리마다 후보 · 신뢰도 · 근거를 붙였습니다. 모든 후보는 <b>미확정 가설</b>입니다.'
+      : '도구가 돌려준 응답을 그대로 풀어서 보여 줍니다. 모든 후보는 <b>미확정 가설</b>입니다.';
+  }
+
+  // 주소에 결과를 남긴다 — ?id=EP.145#1 · ?ep=2
+  function syncUrl(kind, value) {
+    try {
+      var u = new URL(location.href);
+      u.search = '';
+      u.hash = '';
+      if (kind === 'id' && value) {
+        var parts = String(value).split('#');
+        u.searchParams.set('id', parts[0]);
+        if (parts[1]) u.hash = '#' + parts[1];
+      } else if (kind === 'ep' && value) {
+        u.searchParams.set('ep', value);
+      }
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) { /* 주소를 못 바꿔도 결과는 그대로 */ }
+  }
+
+  function runDoc(ref) {
     if (busy || !ref) return;
-    busy = true; go.disabled = true;
+    setMode('doc');
+    current = ref;
+    setBusy(true);
     var label = go.textContent;
     go.innerHTML = '<span class="spin" aria-hidden="true"></span>묻는 중';
     setStatus('', '운영 서버에 <code>' + escapeHtml(ref) + '</code>를 묻는 중입니다…');
@@ -515,32 +642,130 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     Array.prototype.forEach.call(chips.querySelectorAll('.chip'), function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-ref') === ref ? 'true' : 'false');
     });
-    sel.value = ref;
+    if (sel.querySelector('option[value="' + ref.replace(/"/g, '\\"') + '"]')) sel.value = ref;
 
-    callLacuna(ref).then(function (txt) {
-      var parsed = parseReport(txt);
-      result.innerHTML = renderParsed(parsed);
+    callLacuna({ id: ref, field: 'all', max_candidates: 3 }).then(function (txt) {
+      result.innerHTML = renderParsed(parseReport(txt), '');
       setStatus('live', '지금 운영 서버(<code>archive-tools-mcp.vercel.app</code>)의 응답입니다 · ' + new Date().toLocaleTimeString('ko-KR'));
+      syncUrl('id', ref);
     }).catch(function (err) {
       result.innerHTML = renderFallback(ref);
       setStatus('fallback', '라이브 호출 실패(' + escapeHtml(err && err.message ? err.message : '알 수 없음') + ') — 실측 예시로 대신했습니다.');
     }).finally(function () {
-      busy = false; go.disabled = false; go.textContent = label;
+      setBusy(false); go.textContent = label;
     });
   }
 
+  function runEp(ep) {
+    if (busy || !ep) return;
+    setMode('doc');
+    current = ep;
+    setBusy(true);
+    setStatus('', '운영 서버에 <code>EP.' + escapeHtml(String(ep).replace(/^EP\.?/i, '')) + '</code> 편을 묻는 중입니다…');
+    result.innerHTML = '<div class="empty">그 편에서 □가 있는 문서를 찾고 있습니다…</div>';
+    callLacuna({ ep: ep }).then(function (txt) {
+      result.innerHTML = renderEpisode(txt, ep);
+      setStatus('live', '지금 운영 서버의 응답입니다 · ' + new Date().toLocaleTimeString('ko-KR'));
+      syncUrl('ep', String(ep).replace(/^EP\.?/i, ''));
+    }).catch(function (err) {
+      result.innerHTML = renderFallback(ep);
+      setStatus('fallback', '라이브 호출 실패(' + escapeHtml(err && err.message ? err.message : '알 수 없음') + ') — 실측 예시로 대신했습니다.');
+    }).finally(function () { setBusy(false); });
+  }
+
+  function runText() {
+    if (busy) return;
+    var value = ta.value.trim();
+    if (!value) {
+      setStatus('', '한문을 먼저 넣어 주세요 — 읽지 못한 자리를 <code>□</code>로 표시합니다.');
+      ta.focus();
+      return;
+    }
+    if (!/[□▢]/.test(value)) {
+      setStatus('', '<code>□</code>(빈칸)가 없습니다 — 추정할 자리를 <code>□</code>로 바꿔 주세요.');
+      ta.focus();
+      return;
+    }
+    current = null;
+    setMode('text');
+    setBusy(true);
+    var label = goText.textContent;
+    goText.innerHTML = '<span class="spin" aria-hidden="true"></span>묻는 중';
+    setStatus('', '임의 텍스트 ' + value.length + '자를 운영 서버에 보내는 중입니다…');
+    result.innerHTML = '<div class="empty">규칙 34종과 코퍼스 748건을 대조하고 있습니다…</div>';
+    var args = { text: value, max_candidates: 3 };
+    var t = ty.value.trim();
+    if (t) args.doc_type = t;
+    callLacuna(args).then(function (txt) {
+      result.innerHTML = renderParsed(parseReport(txt), value);
+      setStatus('live', '지금 운영 서버의 응답입니다 · ' + new Date().toLocaleTimeString('ko-KR'));
+      syncUrl('none');
+    }).catch(function (err) {
+      result.innerHTML = renderFallback('TEXT');
+      setStatus('fallback', '라이브 호출 실패(' + escapeHtml(err && err.message ? err.message : '알 수 없음') + ') — 실측 예시로 대신했습니다.');
+    }).finally(function () {
+      setBusy(false); goText.textContent = label;
+    });
+  }
+
+  // ── 이벤트 ──────────────────────────────────────────────────────
   chips.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('.chip') : null;
     if (!b) return;
-    run(b.getAttribute('data-ref'));
+    runDoc(b.getAttribute('data-ref'));
   });
-  go.addEventListener('click', function () { run(sel.value); });
+  go.addEventListener('click', function () { runDoc(sel.value); });
   sel.addEventListener('change', function () {
     Array.prototype.forEach.call(chips.querySelectorAll('.chip'), function (b) { b.setAttribute('aria-pressed', 'false'); });
   });
 
-  // 첫 화면 — 대표 사례 하나를 미리 불러 둔다(실패하면 예시로)
-  if (DOCS.length) { sel.value = 'EP.02#2'; run('EP.02#2'); }
+  presets.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.chip') : null;
+    if (!b) return;
+    ta.value = b.getAttribute('data-text') || '';
+    ty.value = b.getAttribute('data-type') || '';
+    cnt.textContent = String(ta.value.length);
+    setMode('text');
+    runText();
+  });
+  goText.addEventListener('click', runText);
+  ta.addEventListener('input', function () { cnt.textContent = String(ta.value.length); });
+  ta.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runText(); }
+  });
+
+  tabDoc.addEventListener('click', function () { setMode('doc'); });
+  tabText.addEventListener('click', function () { setMode('text'); ta.focus(); });
+
+  result.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.docrow') : null;
+    if (b) runDoc(b.getAttribute('data-ref'));
+  });
+
+  // ── 첫 화면 — 주소의 딥링크(?id= · ?ep= · ?text=)를 먼저 본다 ──────
+  function deepLink() {
+    var q = new URLSearchParams(location.search);
+    var id = q.get('id') || '', ep = q.get('ep') || '', tx = q.get('text') || '', tyv = q.get('type') || '';
+    var h = location.hash.replace(/^#/, '');
+    if (id && id.indexOf('#') < 0 && /^\d+$/.test(h)) id = id + '#' + h;
+    return { id: id, ep: ep, text: tx, type: tyv };
+  }
+
+  var dl = deepLink();
+  if (dl.text) {
+    setMode('text');
+    ta.value = dl.text.slice(0, MAXLEN);
+    if (dl.type) ty.value = dl.type;
+    cnt.textContent = String(ta.value.length);
+    runText();
+  } else if (dl.id) {
+    runDoc(dl.id);
+  } else if (dl.ep) {
+    runEp(dl.ep);
+  } else if (DOCS.length) {
+    sel.value = 'EP.02#2';
+    runDoc('EP.02#2');
+  }
 })();
 </script>
 </body>
