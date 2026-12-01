@@ -59,10 +59,10 @@ export default function Page() {
         <li>원문 인용 {C.quotes_series}곳 · 인물 {C.people}명 · 문서 유형 {C.types}개</li>
         <li>한국고문서자료관 소장처 {CATALOG_COLLECTIONS.length}곳(실시간 조회)</li>
       </ul>
-      <p style={{ color: '#555', fontSize: 14 }}>
+      <p style={{ color: '#555', fontSize: 14, lineHeight: 1.9 }}>
         출처: 한국학중앙연구원 한국고문서자료관(archive.aks.ac.kr) · 갤러리{' '}
-        <a href={DATA.source.gallery} style={{ color: '#8a6a2f' }}>changgi.github.io/archive-tools/examples</a> ·{' '}
-        <a href={DATA.source.repo} style={{ color: '#8a6a2f' }}>저장소</a>
+        <a href={DATA.source.gallery} style={{ display: 'inline-block', color: '#8a6a2f', padding: '6px 0' }}>changgi.github.io/archive-tools/examples</a> ·{' '}
+        <a href={DATA.source.repo} style={{ display: 'inline-block', color: '#8a6a2f', padding: '6px 0' }}>저장소</a>
       </p>
       <p style={{ color: '#6b6b6b', fontSize: 13 }}>
         텍스트 CC BY 4.0 · 코드 MIT · 고문서 이미지는 소장처 동의 필요 · 데이터 지문 sha256 {DATASET_SHA256.slice(0, 16)}…
