@@ -1,6 +1,6 @@
 # 「고문서 한 장」 — 2026 비 마이 에이전트 공모전 기획(제안)서
 
-<!-- cover: assets/museum_hall.png -->
+<!-- cover: assets/museum_hall.jpg -->
 
 | 항목 | 내용 |
 |---|---|
@@ -69,8 +69,8 @@
 | 화면으로 보는 결과물 | [아나모픽 3D 발표](https://changgi.github.io/archive-tools/presentation/3d.html) · [203편 전시관](https://changgi.github.io/archive-tools/presentation/gallery-3d.html) |
 
 <!-- fig 2
-assets/gallery_corridor.png | 203편 3D 가상 전시관 — 한옥 서원 복도에 203점의 액자를 걸었다. WASD로 걷고 액자를 누르면 그 편의 전시와 활동지가 열린다.
-assets/anamorphic1.png | 아나모픽 3D 발표 — 명동 곡면 LED를 옮긴 일곱 장면 가운데 첫 장면. 실사 아트워크 위에 휘도 기반 깊이 변위 2.55 m를 얹었다.
+assets/gallery_corridor.jpg | 203편 3D 가상 전시관 — 한옥 서원 복도에 203점의 액자를 걸었다. WASD로 걷고 액자를 누르면 그 편의 전시와 활동지가 열린다.
+assets/anamorphic1.jpg | 아나모픽 3D 발표 — 명동 곡면 LED를 옮긴 일곱 장면 가운데 첫 장면. 실사 아트워크 위에 휘도 기반 깊이 변위 2.55 m를 얹었다.
 -->
 
 ---
@@ -535,11 +535,11 @@ selftest는 2026-11-29 main에서 7 job 전 항목을 통과했습니다(깨진 
 | **5분 공식 시연 영상** | `films/archive_tools_demo_5min.mp4` (4분 45초 · 1920×1080) | 발굴 → 판독·검증 → 제작 3단계를 실제 운영 엔드포인트 응답과 실구동 화면으로 이어 붙였습니다. 마지막 제작 파트에 3D 전시관에 이어 문서관과 영상관의 전환, 릴스 스크린 재생(`museum.html#ep17`)을 실제 구동 화면으로 담았습니다. |
 | **실제 A4 활동지·전시 카드뉴스** | [examples/](https://changgi.github.io/archive-tools/examples/) | 203편의 전시 웹페이지·활동지·카드뉴스·검토지입니다. |
 
-<!-- wide: assets/museum_hall.png | 문서관(`museum.html#ep17`) — EP.17 앞에 섰을 때의 화면. 액자를 누르면 원문이 열리고, 「영상관으로」를 누르면 같은 자리의 액자가 그 편의 릴스 스크린으로 바뀐다. -->
+<!-- wide: assets/museum_hall.jpg | 문서관(`museum.html#ep17`) — EP.17 앞에 섰을 때의 화면. 액자를 누르면 원문이 열리고, 「영상관으로」를 누르면 같은 자리의 액자가 그 편의 릴스 스크린으로 바뀐다. -->
 
 <!-- fig 2
-assets/museum_video.png | 영상관 — 같은 200편을 세기별 여섯 전시실에 나누고, 관을 바꾸면 같은 자리에서 액자가 릴스 스크린이 된다.
-assets/hub.png | 발표 허브 — 기획서·시연 대본·PPTX·PDF·3D 전시관을 한곳에 모은 페이지.
+assets/museum_video.jpg | 영상관 — 같은 200편을 세기별 여섯 전시실에 나누고, 관을 바꾸면 같은 자리에서 액자가 릴스 스크린이 된다.
+assets/hub.jpg | 발표 허브 — 기획서·시연 대본·PPTX·PDF·3D 전시관을 한곳에 모은 페이지.
 -->
 
 드라마에서 기록연구사가 마지막에 묻습니다. "제가 서른 해 동안 못 한 걸, 이게 하루에 한 거예요?" 이 작품이 바꾸려는 것은 숫자가 아니라 이 문장입니다.
