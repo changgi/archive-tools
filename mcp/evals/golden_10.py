@@ -1,0 +1,369 @@
+#!/usr/bin/env python3
+"""골든 평가셋 10문항 — archive-tools MCP가 실제로 답할 수 있는가를 라이브로 확인한다.
+
+Microsoft `mcp-builder` 규격(Phase 4)의 조건을 따릅니다:
+  독립 · 읽기 전용 · 다단계(여러 도구 호출) · 현실적인 질문 · 단일 정답(문자열 비교) · 시간 불변.
+
+각 문항은 (1) 사람이 물을 법한 질문, (2) 도구를 잇는 풀이 경로, (3) 골든 정답으로 이루어지고,
+스크립트가 그 경로를 그대로 실행해 응답에서 답을 뽑아 골든과 비교합니다. 사람이 손으로 답을
+확인한 뒤 `mcp/data/curation.json`(정적 데이터)과 대조해 정답을 고정했습니다.
+
+  python3 mcp/evals/golden_10.py                                   # 운영(기본)
+  python3 mcp/evals/golden_10.py --url http://127.0.0.1:3111/api/mcp
+  python3 mcp/evals/golden_10.py --emit-xml                        # 10문항 XML 다시 쓰기
+
+종료 코드: 10/10 통과면 0, 아니면 1.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from xml.sax.saxutils import escape
+
+DEFAULT_URL = "https://archive-tools-mcp.vercel.app/api/mcp"
+LIMIT_BYTES = 23800  # 도구 응답 상한(24KB) — 서버 clamp와 같은 값
+
+
+# ── MCP 클라이언트(Streamable HTTP · stateless) ────────────────────────────────
+class Client:
+    def __init__(self, url: str):
+        self.url = url
+        self.n = 0
+
+    def _post(self, payload: dict, timeout: int = 120):
+        req = urllib.request.Request(
+            self.url,
+            data=json.dumps(payload).encode(),
+            method="POST",
+            headers={
+                "Content-Type": "application/json",
+                "Accept": "application/json, text/event-stream",
+                "MCP-Protocol-Version": "2025-06-18",
+            },
+        )
+        t0 = time.time()
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.status, r.read().decode("utf-8", "replace"), time.time() - t0
+        except urllib.error.HTTPError as e:
+            return e.code, e.read().decode("utf-8", "replace"), time.time() - t0
+
+    @staticmethod
+    def _parse(body: str) -> dict:
+        s = body.strip()
+        if s.startswith("{"):
+            return json.loads(s)
+        last = {}
+        for block in s.split("\n\n"):
+            for line in block.splitlines():
+                if line.startswith("data:"):
+                    last = json.loads(line[5:].strip())
+        return last
+
+    def rpc(self, method: str, params: dict):
+        self.n += 1
+        status, body, dt = self._post({"jsonrpc": "2.0", "id": self.n, "method": method, "params": params})
+        if status != 200:
+            raise RuntimeError(f"{method} HTTP {status}: {body[:200]}")
+        msg = self._parse(body)
+        if "error" in msg:
+            raise RuntimeError(f"{method} JSON-RPC error: {msg['error']}")
+        return msg.get("result", {}), dt
+
+    def call(self, name: str, args: dict | None = None):
+        res, dt = self.rpc("tools/call", {"name": name, "arguments": args or {}})
+        text = "\n".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
+        raw = json.dumps(res, ensure_ascii=False, sort_keys=True).encode()
+        return {
+            "text": text,
+            "bytes": len(text.encode()),
+            "ms": dt * 1000,
+            "sha": hashlib.sha256(raw).hexdigest()[:16],
+            "error": bool(res.get("isError")),
+        }
+
+    def initialize(self):
+        res, _ = self.rpc("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
+                                         "clientInfo": {"name": "golden-10", "version": "1.0"}})
+        return res
+
+
+# ── 문항 ────────────────────────────────────────────────────────────────────────
+def q1(c: Client):
+    """검색 — 문서유형 + 연도 조건을 함께 건 다중 조건 검색."""
+    r = c.call("curation_search", {"type": "홍패", "year_to": 1799, "limit": 20})
+    rows = re.findall(r"^\d+\. \[(EP\.\d+#\d+)\] (\d{4}) · 홍패", r["text"], re.M)
+    if not rows:
+        raise AssertionError("홍패 결과를 읽지 못했습니다")
+    ref, year = min(rows, key=lambda x: int(x[1]))
+    total = re.search(r"(\d+)건 중", r["text"])
+    return {
+        "answer": ref,
+        "expected": "EP.62#1",
+        "evidence": f"1800년 이전 홍패 {total.group(1) if total else '?'}건 · 가장 이른 해 {year}({ref})",
+        "bytes": r["bytes"],
+    }
+
+
+def q2(c: Client):
+    """편 상세 → 문서 상세 — 두 도구를 이어야 답이 나오는 다단계 질문."""
+    ep = c.call("curation_episode", {"episode": "EP.17", "part": "list"})
+    rows = re.findall(r"^\d+\. \[(EP\.17#\d+)\] (\d{4}) · (\S+)", ep["text"], re.M)
+    if len(rows) < 4:
+        raise AssertionError(f"EP.17 문서 목록이 4건 미만입니다({len(rows)}건)")
+    ref, year, kind = rows[3]
+    item = c.call("curation_item", {"id": ref, "part": "meta"})
+    raw_id = "G002+AKS+KSM-XB.1556.4713-20101008.B043a_065_00301_001"
+    if raw_id not in urllib.parse.unquote(item["text"]):
+        raise AssertionError(f"{ref} 응답에서 자료ID({raw_id})를 찾지 못했습니다")
+    return {
+        "answer": f"{ref} · {kind}",
+        "expected": "EP.17#4 · 소지",
+        "evidence": f"EP.17 문서 6건 중 4번째 = {year}년 {kind} · 자료ID 대조 통과",
+        "bytes": ep["bytes"] + item["bytes"],
+    }
+
+
+def q3(c: Client):
+    """유형 사전 — '완문'이 무엇인지와 데이터셋의 실제 문서."""
+    r = c.call("doc_type", {"query": "완문"})
+    lines = [ln.strip() for ln in r["text"].splitlines() if ln.strip()]
+    if len(lines) < 2 or not lines[0].startswith("■"):
+        raise AssertionError("사전 응답 형식을 읽지 못했습니다")
+    if "[EP.05#3]" not in r["text"]:
+        raise AssertionError("사전의 실제 문서 예(EP.05#3)가 없습니다")
+    return {
+        "answer": lines[1],
+        "expected": "권리·특혜를 확인해 준 관의 증명서",
+        "evidence": f"뜻 + 실제 문서 예 3건(EP.05#3 · EP.34#1 · EP.34#2) 확인",
+        "bytes": r["bytes"],
+    }
+
+
+def q4(c: Client):
+    """인물 → 연표 교차 — 한 사람이 몇 건, 어느 해부터 어느 해까지."""
+    p = c.call("curation_people", {"query": "최진립"})
+    m = re.search(r"문서 (\d+)건", p["text"])
+    years = [int(y) for y in re.findall(r"\b(1[5-9]\d{2})\b", p["text"])]
+    if not m or not years:
+        raise AssertionError("인물 응답에서 문서 수·연도를 읽지 못했습니다")
+    count, lo, hi = int(m.group(1)), min(years), max(years)
+    tl = c.call("curation_timeline", {"year_from": hi, "year_to": hi})
+    if "EP.36#4" not in tl["text"]:
+        raise AssertionError(f"{hi}년 연표에 EP.36#4(최진립 증시교지)가 없습니다")
+    return {
+        "answer": f"{count}건 · {lo}~{hi}",
+        "expected": "11건 · 1583~1651",
+        "evidence": f"인물 문서 {count}건 · {lo}→{hi}년 · 연표({hi}년)에서 EP.36#4 재확인",
+        "bytes": p["bytes"] + tl["bytes"],
+    }
+
+
+def q5(c: Client):
+    """원문 인용 → 그 문서의 원문 대조 — 인용이 지어낸 말이 아닌지 확인."""
+    q = c.call("curation_quotes", {"query": "課農桑"})
+    m = re.search(r"— \[(EP\.\d+#\d+)\]", q["text"])
+    if not m:
+        raise AssertionError("인용 응답에서 문서 참조를 읽지 못했습니다")
+    ref = m.group(1)
+    if "課農桑以衣食吾民" not in q["text"]:
+        raise AssertionError("인용 원문(課農桑以衣食吾民)이 응답에 없습니다")
+    item = c.call("curation_item", {"id": ref, "part": "reading"})
+    if "課農桑" not in item["text"]:
+        raise AssertionError(f"{ref} 원문에 인용 문장이 없습니다 — 인용 대조 실패")
+    return {
+        "answer": ref,
+        "expected": "EP.17#2",
+        "evidence": "인용 원문이 그 문서의 판독·원문에도 그대로 있음(대조 통과)",
+        "bytes": q["bytes"] + item["bytes"],
+    }
+
+
+def q6(c: Client):
+    """실시간 aks_find → aks_manifest — 자료관이 살아 있으면 문서 목록, 죽어 있으면 정직한 오류."""
+    f = c.call("aks_find", {"query": "독락당", "limit": 3})
+    m = re.search(r"^\[(L\d+)\] (.+)$", f["text"], re.M)
+    if not m:
+        raise AssertionError("aks_find에서 소장처를 찾지 못했습니다")
+    sid, path = m.group(1), m.group(2).strip()
+    name = path.split(">")[-1].strip()
+    man = c.call("aks_manifest", {"name": name, "limit": 5, "pages": 0})
+    live = bool(re.search(r"G002\+AKS\+", man["text"])) and "archive.aks.ac.kr" in man["text"]
+    honest = ("문서를 찾지 못했습니다" in man["text"] or "응답하지 않았" in man["text"]
+              or "찾지 못했습니다" in man["text"])
+    if not (live or honest):
+        raise AssertionError("aks_manifest가 문서 목록도, 정직한 오류도 주지 않았습니다")
+    return {
+        "answer": f"{sid} · {name}",
+        "expected": "L016712 · 경주 옥산 여주이씨 독락당",
+        "evidence": ("실시간 문서 목록 수신(자료ID·뷰어 링크 확인)" if live
+                     else "자료관 응답 없음 — 지어내지 않고 오류를 그대로 알림"),
+        "bytes": f["bytes"] + man["bytes"],
+    }
+
+
+def q7(c: Client):
+    """part 분할 — 어떤 조각으로 받아도 24KB를 넘지 않고, 메타에 IIIF 매니페스트가 있다."""
+    sizes = {}
+    for part in ("all", "reading", "story", "meta"):
+        r = c.call("curation_item", {"id": "EP.32#1", "part": part, "max_chars": 6000})
+        sizes[part] = r["bytes"]
+        if r["bytes"] > LIMIT_BYTES:
+            raise AssertionError(f"part={part} 응답이 {r['bytes']}B — 24KB 초과")
+        if part == "meta":
+            m = re.search(r"(https://\S+/iiif/\S+/manifest\.json)", r["text"])
+    if not m:
+        raise AssertionError("part=meta에 IIIF 매니페스트 주소가 없습니다")
+    return {
+        "answer": m.group(1),
+        "expected": "https://changgi.github.io/archive-tools-next/iiif/hahyeop/manifest.json",
+        "evidence": "조각별 크기 " + " · ".join(f"{k} {v:,}B" for k, v in sizes.items()) + f" (상한 {LIMIT_BYTES:,}B)",
+        "bytes": max(sizes.values()),
+    }
+
+
+def q8(c: Client):
+    """없는 말 — 0건을 숨기지 않고 대안을 알려 주는가."""
+    r = c.call("curation_search", {"query": "유관순"})
+    need = ["맞는 문서가 없습니다", "aks_catalog", "doc_type"]
+    missing = [n for n in need if n not in r["text"]]
+    if missing:
+        raise AssertionError(f"안내 문구 누락: {missing}")
+    return {
+        "answer": "aks_catalog",
+        "expected": "aks_catalog",
+        "evidence": "0건임을 밝히고 대안 3가지(표기 변경 · aks_catalog→aks_manifest · doc_type) 안내",
+        "bytes": r["bytes"],
+    }
+
+
+def q9(c: Client):
+    """결정론 — 같은 질문 세 번에 같은 바이트."""
+    shas = [c.call("curation_search", {"query": "혼인", "limit": 3})["sha"] for _ in range(3)]
+    if len(set(shas)) != 1:
+        raise AssertionError(f"같은 질문의 응답이 달랐습니다: {shas}")
+    return {
+        "answer": "동일",
+        "expected": "동일",
+        "evidence": f"3회 응답 해시 1개({shas[0][:12]})",
+        "bytes": 0,
+    }
+
+
+def q10(c: Client):
+    """지문 대조 — 통계와 헬스가 같은 데이터를 가리키는가(+ 실시간 probe)."""
+    st = c.call("curation_stats", {})
+    he = c.call("health", {})
+    a = re.search(r"sha256 ([0-9a-f]{64})", st["text"])
+    b = re.search(r"sha256 ([0-9a-f]{64})", he["text"])
+    if not a or not b:
+        raise AssertionError("지문을 읽지 못했습니다")
+    if a.group(1) != b.group(1):
+        raise AssertionError(f"지문 불일치: {a.group(1)[:12]} vs {b.group(1)[:12]}")
+    probe = c.call("health", {"probe": True})
+    line = next((ln for ln in probe["text"].splitlines() if ln.startswith("자료관 접속")), "")
+    if not line:
+        raise AssertionError("probe=true 응답에 접속 결과가 없습니다")
+    return {
+        "answer": a.group(1)[:12],
+        "expected": "5fe988d21f83",
+        "evidence": f"통계·헬스 지문 일치 · {line.strip()}",
+        "bytes": st["bytes"] + he["bytes"],
+    }
+
+
+QUESTIONS = [
+    ("1800년 이전에 발급된 홍패 가운데 가장 이른 문서는 몇 번째 편의 몇 번째 문서인가?",
+     "curation_search(type=홍패, year_to=1799) → 가장 이른 해", q1),
+    ("EP.17(임금이 부르고, 아들이 지킨 선비)의 문서 여섯 가운데 네 번째 문서는 몇 년도 어떤 유형이며, "
+     "그 문서의 한국고문서자료관 자료ID는?",
+     "curation_episode(EP.17, part=list) → 4번째 → curation_item(part=meta)", q2),
+    ("문서 유형 '완문'은 무엇이고, 이 데이터셋에는 그 유형의 문서가 어떤 것이 있나?",
+     "doc_type(완문) → 뜻 + 실제 문서 예", q3),
+    ("최진립(崔震立)이 적힌 문서는 모두 몇 건이며, 가장 이른 해와 가장 늦은 해는?",
+     "curation_people(최진립) → 연도 범위 → curation_timeline으로 재확인", q4),
+    ("원문 인용 '課農桑'이 실린 문서는 어느 편의 몇 번째 문서인가?",
+     "curation_quotes(課農桑) → 문서 참조 → curation_item(reading)으로 원문 대조", q5),
+    ("한국고문서자료관에서 '독락당' 소장처의 식별자와 정식 이름은 무엇이고, 그곳의 문서 목록은 "
+     "지금 읽히는가?",
+     "aks_find(독락당) → aks_manifest(name)", q6),
+    ("EP.32의 첫 문서를 part=meta로 받았을 때 나오는 IIIF 매니페스트 주소는? "
+     "(part=all·reading·story·meta 어느 쪽도 24KB를 넘지 않아야 한다)",
+     "curation_item(EP.32#1, part=meta) + 조각별 크기 확인", q7),
+    ("'유관순'으로 검색하면 몇 건이 나오며, 데이터에 없을 때 서버는 무엇을 안내하는가?",
+     "curation_search(유관순) → 0건 안내와 대안", q8),
+    ("같은 질문('혼인')을 세 번 하면 응답이 같은가?",
+     "curation_search(혼인, limit=3) × 3 → 해시 비교", q9),
+    ("curation_stats와 health가 말하는 데이터 지문(SHA-256)은 같은가? 그리고 자료관 실시간 접속은?",
+     "curation_stats + health + health(probe=true)", q10),
+]
+
+
+def emit_xml(path: str, answers: dict[int, str]) -> None:
+    out = ["<evaluation>",
+           "  <!-- archive-tools MCP · 골든 10문항 · mcp-builder 규격(독립·읽기 전용·다단계·단일 정답·시간 불변) -->"]
+    for i, (q, _, _) in enumerate(QUESTIONS, 1):
+        out.append("  <qa_pair>")
+        out.append(f"    <question>{escape(q)}</question>")
+        out.append(f"    <answer>{escape(answers.get(i, ''))}</answer>")
+        out.append("  </qa_pair>")
+    out.append("</evaluation>")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(out) + "\n")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--url", default=DEFAULT_URL)
+    ap.add_argument("--emit-xml", action="store_true", help="golden_10.xml을 다시 쓴다")
+    ap.add_argument("--only", type=int, help="한 문항만 실행(디버그)")
+    a = ap.parse_args()
+
+    c = Client(a.url)
+    info = c.initialize()
+    print(f"endpoint: {a.url}")
+    print(f"server  : {(info.get('serverInfo') or {}).get('name')} / {(info.get('serverInfo') or {}).get('version')}"
+          f" · protocol {info.get('protocolVersion')}\n")
+
+    rows, answers = [], {}
+    n_ok = 0
+    for i, (q, path, fn) in enumerate(QUESTIONS, 1):
+        if a.only and a.only != i:
+            continue
+        t0 = time.time()
+        try:
+            r = fn(c)
+            ok = r["answer"].strip() == r["expected"].strip()
+            note = r["evidence"]
+            got = r["answer"]
+        except Exception as e:  # noqa: BLE001 — 평가는 실패를 모아 보고한다
+            ok, note, got = False, f"{type(e).__name__}: {e}", "—"
+        dt = (time.time() - t0) * 1000
+        answers[i] = got
+        n_ok += 1 if ok else 0
+        rows.append((i, q, got, ok, note, dt))
+
+    print("%-3s %-6s %-7s %s" % ("#", "결과", "시간", "답 / 근거"))
+    for i, q, got, ok, note, dt in rows:
+        print(f"{i:2d}  {'PASS' if ok else 'FAIL':6s} {dt:6.0f}ms  {got}")
+        print(f"     {'':13s} {note}")
+        print(f"     {'':13s} {q}")
+    total = len(rows)
+    print(f"\nRESULT: {'PASS' if n_ok == total else 'FAIL'} — {n_ok}/{total}문항 · {c.n}회 호출 · {a.url}")
+
+    if a.emit_xml:
+        out = "mcp/evals/golden_10.xml"
+        emit_xml(out, answers)
+        print("wrote", out)
+    sys.exit(0 if n_ok == total else 1)
+
+
+if __name__ == "__main__":
+    main()

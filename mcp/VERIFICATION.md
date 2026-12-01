@@ -163,3 +163,45 @@ RESULT: PASS — 19/19건 · 같은 질의 2회 실행 바이트 일치(해시 1
 - `curation_search("혼인")` → 27건 중 3건(EP.162#2 · EP.142#1 · EP.57#1), 1,591 B — 데이터 계약 불변 확인.
 - 검증 스크립트도 새 계약을 봅니다: `verify_endpoint.py`는 도구별 기대값, `ci-verify.mjs`는 `STATIC` 집합이 `aks_*` 아닌 9종과 정확히 같은지 확인.
 - GitHub Actions `mcp` run [46651621477](https://github.com/changgi/archive-tools/actions/runs/46651621477) — success(정적 21건 · 빌드 · 로컬 실측).
+
+## 8. 골든 평가셋 10문항 — 2026-12-01 (운영) · 10/10 PASS
+
+Microsoft `mcp-builder` 규격(독립 · 읽기 전용 · 다단계 · 현실적 · 단일 정답 · 시간 불변)에 맞춘 문항 10개를
+운영 엔드포인트에 직접 실행했습니다. 문항·정답·정답을 고정한 방법은 [evals/README.md](evals/README.md).
+
+```
+$ python3 mcp/evals/golden_10.py
+endpoint: https://archive-tools-mcp.vercel.app/api/mcp
+server  : mcp-typescript server on vercel / 0.1.0 · protocol 2025-06-18
+
+#   결과     시간      답 / 근거
+ 1  PASS      188ms  EP.62#1
+                   1800년 이전 홍패 33건 · 가장 이른 해 1502(EP.62#1)
+ 2  PASS      371ms  EP.17#4 · 소지
+                   EP.17 문서 6건 중 4번째 = 1556년 소지 · 자료ID 대조 통과
+ 3  PASS      185ms  권리·특혜를 확인해 준 관의 증명서
+                   뜻 + 실제 문서 예 3건(EP.05#3 · EP.34#1 · EP.34#2) 확인
+ 4  PASS      468ms  11건 · 1583~1651
+                   인물 문서 11건 · 1583→1651년 · 연표(1651년)에서 EP.36#4 재확인
+ 5  PASS      362ms  EP.17#2
+                   인용 원문이 그 문서의 판독·원문에도 그대로 있음(대조 통과)
+ 6  PASS     2982ms  L016712 · 경주 옥산 여주이씨 독락당
+                   실시간 문서 목록 수신(자료ID·뷰어 링크 확인)
+ 7  PASS      760ms  https://changgi.github.io/archive-tools-next/iiif/hahyeop/manifest.json
+                   조각별 크기 all 11,971B · reading 11,446B · story 2,029B · meta 1,504B (상한 23,800B)
+ 8  PASS      213ms  aks_catalog
+                   0건임을 밝히고 대안 3가지(표기 변경 · aks_catalog→aks_manifest · doc_type) 안내
+ 9  PASS      585ms  동일
+                   3회 응답 해시 1개(ffac7ce36edb)
+10  PASS      679ms  5fe988d21f83
+                   통계·헬스 지문 일치 · 자료관 접속(probe): 정상 · HTTP 200 · 최상위 분류 8 · 59ms
+
+RESULT: PASS — 10/10문항 · 22회 호출 · https://archive-tools-mcp.vercel.app/api/mcp
+```
+
+- 세 번 연속 실행해 모두 10/10이었습니다(정적 문항은 응답 해시까지 동일).
+- 문항 6은 자료관 실시간 조회입니다. 사이트가 응답하지 않으면 정답(소장처 식별자)은 그대로 두고
+  `aks_manifest`가 **오류를 지어내지 않고 알리는지**를 봅니다.
+- 정답은 손으로 확인한 뒤 `mcp/data/curation.json`에서 독립적으로 다시 계산해 대조했습니다.
+  서버가 무엇을 답하든 통과하는 자기 충족 평가가 아닙니다.
+- 같은 문항을 로컬 서버(`http://127.0.0.1:3111/api/mcp`)에 돌려도 같은 10/10입니다(`--url`).

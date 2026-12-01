@@ -1,0 +1,43 @@
+<evaluation>
+  <!-- archive-tools MCP · 골든 10문항 · mcp-builder 규격(독립·읽기 전용·다단계·단일 정답·시간 불변) -->
+  <qa_pair>
+    <question>1800년 이전에 발급된 홍패 가운데 가장 이른 문서는 몇 번째 편의 몇 번째 문서인가?</question>
+    <answer>EP.62#1</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>EP.17(임금이 부르고, 아들이 지킨 선비)의 문서 여섯 가운데 네 번째 문서는 몇 년도 어떤 유형이며, 그 문서의 한국고문서자료관 자료ID는?</question>
+    <answer>EP.17#4 · 소지</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>문서 유형 '완문'은 무엇이고, 이 데이터셋에는 그 유형의 문서가 어떤 것이 있나?</question>
+    <answer>권리·특혜를 확인해 준 관의 증명서</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>최진립(崔震立)이 적힌 문서는 모두 몇 건이며, 가장 이른 해와 가장 늦은 해는?</question>
+    <answer>11건 · 1583~1651</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>원문 인용 '課農桑'이 실린 문서는 어느 편의 몇 번째 문서인가?</question>
+    <answer>EP.17#2</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>한국고문서자료관에서 '독락당' 소장처의 식별자와 정식 이름은 무엇이고, 그곳의 문서 목록은 지금 읽히는가?</question>
+    <answer>L016712 · 경주 옥산 여주이씨 독락당</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>EP.32의 첫 문서를 part=meta로 받았을 때 나오는 IIIF 매니페스트 주소는? (part=all·reading·story·meta 어느 쪽도 24KB를 넘지 않아야 한다)</question>
+    <answer>https://changgi.github.io/archive-tools-next/iiif/hahyeop/manifest.json</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>'유관순'으로 검색하면 몇 건이 나오며, 데이터에 없을 때 서버는 무엇을 안내하는가?</question>
+    <answer>aks_catalog</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>같은 질문('혼인')을 세 번 하면 응답이 같은가?</question>
+    <answer>동일</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>curation_stats와 health가 말하는 데이터 지문(SHA-256)은 같은가? 그리고 자료관 실시간 접속은?</question>
+    <answer>5fe988d21f83</answer>
+  </qa_pair>
+</evaluation>

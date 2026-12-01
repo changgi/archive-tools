@@ -71,6 +71,9 @@ jobs:
       - name: 엔드포인트 실측 — initialize · tools/list · 도구 호출 · 재실행 바이트 일치 (정적 데이터)
         run: python3 mcp/scripts/verify_endpoint.py --url http://127.0.0.1:3111/api/mcp --repeat 3 --skip-live
 
+      - name: 골든 평가 10문항 — 사람이 쓴 질문으로 도구를 이어 답이 나오는지
+        run: python3 mcp/evals/golden_10.py --url http://127.0.0.1:3111/api/mcp
+
       - name: 자료관 실시간 호출 점검 (archive.aks.ac.kr — 사이트 상태에 따라 실패할 수 있어 막지 않음)
         continue-on-error: true
         run: |
