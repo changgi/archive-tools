@@ -8,6 +8,9 @@ Microsoft `mcp-builder` 규격(Phase 4)의 조건을 따릅니다:
 스크립트가 그 경로를 그대로 실행해 응답에서 답을 뽑아 골든과 비교합니다. 사람이 손으로 답을
 확인한 뒤 `mcp/data/curation.json`(정적 데이터)과 대조해 정답을 고정했습니다.
 
+10문항 뒤에 도구 계약 점검(13종 · curation_lacuna 빈칸 추정 실측 2건)을 덧붙입니다 —
+문항은 그대로 10개이고, 계약 점검은 도구가 실제로 그렇게 답하는지만 봅니다.
+
   python3 mcp/evals/golden_10.py                                   # 운영(기본)
   python3 mcp/evals/golden_10.py --url http://127.0.0.1:3111/api/mcp
   python3 mcp/evals/golden_10.py --emit-xml                        # 10문항 XML 다시 쓰기
@@ -93,6 +96,10 @@ class Client:
         res, _ = self.rpc("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
                                          "clientInfo": {"name": "golden-10", "version": "1.0"}})
         return res
+
+    def tools(self):
+        res, _ = self.rpc("tools/list", {})
+        return res.get("tools", [])
 
 
 # ── 문항 ────────────────────────────────────────────────────────────────────────
@@ -306,6 +313,34 @@ QUESTIONS = [
 ]
 
 
+# ── 도구 계약(13종 · curation_lacuna) ───────────────────────────────────────────
+def contract_checks(c: Client):
+    """도구 목록이 13종이고, curation_lacuna가 읽기 전용 정적 도구로 실제 빈칸 후보를 내는지."""
+    out = []
+    tools = c.tools()
+    names = [t.get("name") for t in tools]
+    lac = next((t for t in tools if t.get("name") == "curation_lacuna"), None)
+    ann = (lac or {}).get("annotations") or {}
+    ok = (len(tools) == 13 and "curation_lacuna" in names
+          and ann.get("readOnlyHint") is True and ann.get("idempotentHint") is True
+          and ann.get("openWorldHint") is False)
+    out.append(("tools/list 13종 · curation_lacuna readOnly/idempotent/openWorld=false", ok,
+                ", ".join(names)))
+
+    r = c.call("curation_lacuna", {"id": "EP.02#2"})
+    want = ["二十⟦□⟧行", "日 — 신뢰도 높음", "미확정 참고용"]
+    miss = [w for w in want if w not in r["text"]]
+    out.append(("curation_lacuna(id=EP.02#2) — 二十□行 → 日(높음)", not miss and not r["error"],
+                "누락: " + ", ".join(miss) if miss else f"{r['bytes']}B"))
+
+    r2 = c.call("curation_lacuna", {"id": "EP.145#1"})
+    want2 = ["兼⟦□□⟧使", "防禦 — 신뢰도 중간", "④ 코퍼스 교차"]
+    miss2 = [w for w in want2 if w not in r2["text"]]
+    out.append(("curation_lacuna(id=EP.145#1) — 兼□□使 → 防禦(중간)", not miss2 and not r2["error"],
+                "누락: " + ", ".join(miss2) if miss2 else f"{r2['bytes']}B"))
+    return out
+
+
 def emit_xml(path: str, answers: dict[int, str]) -> None:
     out = ["<evaluation>",
            "  <!-- archive-tools MCP · 골든 10문항 · mcp-builder 규격(독립·읽기 전용·다단계·단일 정답·시간 불변) -->"]
@@ -355,14 +390,22 @@ def main() -> None:
         print(f"{i:2d}  {'PASS' if ok else 'FAIL':6s} {dt:6.0f}ms  {got}")
         print(f"     {'':13s} {note}")
         print(f"     {'':13s} {q}")
+    print("\n— 도구 계약 (13종 · curation_lacuna)")
+    contract = contract_checks(c)
+    for label, ok, note in contract:
+        print(f"     {'PASS' if ok else 'FAIL'}  {label}")
+        if not ok:
+            print(f"           {note}")
+    n_ok_c = sum(1 for _, ok, _ in contract if ok)
     total = len(rows)
-    print(f"\nRESULT: {'PASS' if n_ok == total else 'FAIL'} — {n_ok}/{total}문항 · {c.n}회 호출 · {a.url}")
+    ok_all = n_ok == total and n_ok_c == len(contract)
+    print(f"\nRESULT: {'PASS' if ok_all else 'FAIL'} — {n_ok}/{total}문항 · 도구 계약 {n_ok_c}/{len(contract)} · {c.n}회 호출 · {a.url}")
 
     if a.emit_xml:
         out = "mcp/evals/golden_10.xml"
         emit_xml(out, answers)
         print("wrote", out)
-    sys.exit(0 if n_ok == total else 1)
+    sys.exit(0 if ok_all else 1)
 
 
 if __name__ == "__main__":

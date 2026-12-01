@@ -5,6 +5,8 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { LACUNA_PATTERNS } from '../lib/lacuna_rules.js';
+import { analyzeDocument, buildCorpus, buildCitationCorpus } from '../lib/lacuna.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..'); // mcp/
@@ -59,11 +61,12 @@ const cat = readJson(join(ROOT, 'data/aks_catalog.json'));
 cat.collections.length >= 100 ? ok(`소장처 목록 ${cat.collections.length}곳`) : bad(`소장처 목록 ${cat.collections.length}곳(100 미만)`);
 cat.collections.every((x) => x.name && x.data_url && x.group) ? ok('소장처 항목 완전') : bad('소장처 항목 누락');
 
-// 5) 도구 정의 — 12종 · 이름 고유 · 읽기 전용 표시
+// 5) 도구 정의 — 13종 · 이름 고유 · 읽기 전용 표시
 const route = readFileSync(join(ROOT, 'app/api/[transport]/route.js'), 'utf8');
 const names = [...route.matchAll(/server\.tool\('([a-z_]+)'/g)].map((m) => m[1]);
-names.length === 12 ? ok(`도구 ${names.length}종`) : bad(`도구 ${names.length}종(12 아님): ${names.join(',')}`);
-new Set(names).size === 12 ? ok('도구 이름 고유') : bad('도구 이름 중복');
+names.length === 13 ? ok(`도구 ${names.length}종`) : bad(`도구 ${names.length}종(13 아님): ${names.join(',')}`);
+new Set(names).size === 13 ? ok('도구 이름 고유') : bad('도구 이름 중복');
+names.includes('curation_lacuna') ? ok('curation_lacuna 포함') : bad('curation_lacuna 없음');
 // 도구 annotation — readOnly/idempotent 는 전 도구 true, openWorld 는 aks_*(실시간 자료관 조회) 3종만 true
 const staticBlock = route.match(/const STATIC = new Set\(\[([\s\S]*?)\]\)/);
 const staticNames = staticBlock ? [...staticBlock[1].matchAll(/'([a-z_]+)'/g)].map((m) => m[1]) : [];
@@ -76,6 +79,35 @@ annOk
   : bad(`도구 annotation 불일치(openWorld=aks_*만 해당 — 정적 ${staticNames.length}종)`);
 /instructions:/.test(route) ? ok('서버 instructions 있음') : bad('instructions 없음');
 !route.includes('quested-With') ? ok('X-Requested-With 미사용(방화벽 예절)') : bad('X-Requested-With 사용');
+
+// 5-b) 빈칸(□) 추정 — 규칙 사전 동기화(lacuna_rules.js = patterns.md) · 실측 고정값
+const patternsMd = readFileSync(join(REPO, 'plugins/lacuna-inference/skills/lacuna-inference/references/patterns.md'), 'utf8');
+const ruleBlock = patternsMd.match(/<!--\s*RULES-JSON-BEGIN\s*-->([\s\S]*?)<!--\s*RULES-JSON-END\s*-->/);
+const patternsInMd = ruleBlock ? JSON.parse(ruleBlock[1].trim().replace(/^```(?:json)?\s*|\s*```$/g, '').trim()) : null;
+patternsInMd && JSON.stringify(patternsInMd) === JSON.stringify(LACUNA_PATTERNS)
+  ? ok(`빈칸 규칙 사전 동기화(규칙 ${LACUNA_PATTERNS.rules.length} · 전거 ${LACUNA_PATTERNS.citations.length})`)
+  : bad('mcp/lib/lacuna_rules.js 가 patterns.md 와 다릅니다 — python3 mcp/scripts/sync_lacuna_rules.py');
+const lk = (d) => (d.ep ? `${d.ep}#${d.o}` : `${d.slug}#${d.o}`);
+const lacunaCorpus = buildCorpus(docs, lk);
+const lacunaCites = buildCitationCorpus();
+const docsBefore = JSON.stringify(docs.map((d) => [d.original, d.read]));
+const lacunaTop = (ref) => {
+  const d = docs.find((x) => lk(x) === ref);
+  if (!d) return null;
+  const it = analyzeDocument({ doc: d, key: ref, field: 'original', corpus: lacunaCorpus, cites: lacunaCites, iiif: '' })[0];
+  return it && it.candidates[0] ? it : null;
+};
+const l1 = lacunaTop('EP.02#2');
+l1 && l1.candidates[0].text === '日' && l1.candidates[0].confidence === '높음' && l1.snippet.includes('二十⟦□⟧行')
+  ? ok('curation_lacuna("EP.02#2") → 日(높음)')
+  : bad(`빈칸 추정 실측 불일치(${l1 ? `${l1.candidates[0].text}/${l1.candidates[0].confidence}` : '없음'})`);
+const l2 = lacunaTop('EP.145#1');
+l2 && l2.candidates[0].text === '防禦' && l2.run === 2
+  ? ok('curation_lacuna("EP.145#1") → 防禦(중간)')
+  : bad(`EP.145#1 추정 불일치(${l2 ? `${l2.candidates[0].text}/${l2.candidates[0].confidence}` : '없음'})`);
+JSON.stringify(docs.map((d) => [d.original, d.read])) === docsBefore
+  ? ok('빈칸 추정이 데이터를 고치지 않음(원문 불변)')
+  : bad('빈칸 추정이 원문을 바꿈');
 
 // 6) 예절 — 브라우저 위장 UA 금지(정직 UA)
 const walk = (dir) => readdirSync(dir).flatMap((f) => {

@@ -19,7 +19,7 @@ const caps = client.getServerCapabilities();
 ok(`capabilities — tools=${!!caps?.tools}`);
 
 const { tools } = await client.listTools();
-tools.length === 12 ? ok(`tools/list ${tools.length}종`) : bad(`tools/list ${tools.length}종`);
+tools.length === 13 ? ok(`tools/list ${tools.length}종`) : bad(`tools/list ${tools.length}종`);
 
 const calls = [
   ['curation_search', { query: '이언적', limit: 3 }, 'EP.'],
@@ -29,6 +29,7 @@ const calls = [
   ['curation_timeline', { year_from: 1539, year_to: 1545 }, '연표'],
   ['curation_quotes', { query: '농사', limit: 3 }, '원문 인용'],
   ['doc_type', { query: '유서' }, '■ 유서'],
+  ['curation_lacuna', { id: 'EP.02#2' }, '日 — 신뢰도 높음'],
   ['curation_stats', {}, 'sha256'],
   ['aks_catalog', { group: '문중', region: '경주', limit: 5 }, '소장처'],
   ['health', {}, '데이터 지문'],

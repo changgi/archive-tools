@@ -1,0 +1,1190 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+lacuna_infer.py — 고문서 훼손 빈칸(□) 근거 기반 추정 후보 생성기
+
+원문의 □는 절대 고치지 않는다. 이 스크립트는 읽기만 하고, 별도의 '추정(가설)'
+레이어를 JSON과 Markdown으로 낸다. 원문을 되쓰는 옵션은 의도적으로 없다.
+
+근거 5종
+  ① 관용구·서간 투식        : references/patterns.md 의 idiom 규칙
+  ② 날짜·간지·관직·수량·대칭 : references/patterns.md 의 structural 규칙 + 같은 문서 병렬 줄
+  ③ 경전·고전 인용 대조      : references/patterns.md 의 citations
+  ④ 코퍼스 내부 교차 검색    : 같은 코퍼스의 다른 문서에서 앞뒤 문맥이 일치하는 구절
+  ⑤ 원문 이미지 잔존 필획    : 이미지 주소·캔버스를 함께 내고, 판독은 사람이 한다
+
+사용 예
+  python3 lacuna_infer.py --curation curation.json --out out
+  python3 lacuna_infer.py --curation curation.json --field both --doc EP.02#2
+  python3 lacuna_infer.py --text "陰曆八月二十□行 景孝殿忌辰祭"
+  python3 lacuna_infer.py --curation curation.json --ep EP.136 --limit 20
+  python3 lacuna_infer.py --selftest
+  python3 lacuna_infer.py --list-rules
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+from bisect import bisect_right
+
+VERSION = "1.0.0"
+DEFAULT_BOXES = "□▢"
+WARNING = "미확정 참고용 — 원문 이미지 대조와 사람 검토 없이 인용·전시·간행에 쓰지 않는다."
+STRENGTH = {"high": 0.62, "medium": 0.44, "low": 0.26}
+CONF_HIGH, CONF_MID = 0.62, 0.38
+FIELD_ORDER = ("original", "read")
+
+_WS = re.compile(r"\s+")
+
+
+def norm(s: str) -> str:
+    """비교용 정규화: 모든 공백 제거(한자 문서는 띄어쓰기가 일정하지 않다)."""
+    return _WS.sub("", s or "")
+
+
+def valid_fill(s: str) -> bool:
+    """채울 글자는 한자 또는 한글 음절이어야 한다(구두점·기호·숫자는 후보가 아니다)."""
+    if not s:
+        return False
+    for ch in s:
+        o = ord(ch)
+        if not (0x4E00 <= o <= 0x9FFF or 0x3400 <= o <= 0x4DBF
+                or 0xF900 <= o <= 0xFAFF or 0xAC00 <= o <= 0xD7A3):
+            return False
+    return True
+
+
+def cjk_len(s: str) -> int:
+    return sum(1 for ch in (s or "") if valid_fill(ch))
+
+
+def sha256_file(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 16), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def confidence_of(score: float) -> str:
+    if score >= CONF_HIGH:
+        return "높음"
+    if score >= CONF_MID:
+        return "중간"
+    if score > 0:
+        return "낮음"
+    return "없음"
+
+
+# ---------------------------------------------------------------------------
+# 패턴 사전
+# ---------------------------------------------------------------------------
+
+def load_patterns(path: str | None) -> dict:
+    """references/patterns.md 안의 RULES-JSON 블록을 읽는다."""
+    if not path:
+        here = os.path.dirname(os.path.abspath(__file__))
+        path = os.path.join(here, "..", "references", "patterns.md")
+    path = os.path.abspath(path)
+    if not os.path.exists(path):
+        return {"rules": [], "citations": [], "_path": path, "_error": "패턴 사전을 찾지 못했습니다."}
+    with open(path, encoding="utf-8") as f:
+        raw = f.read()
+    m = re.search(r"<!--\s*RULES-JSON-BEGIN\s*-->(.*?)<!--\s*RULES-JSON-END\s*-->", raw, re.S)
+    if not m:
+        return {"rules": [], "citations": [], "_path": path, "_error": "RULES-JSON 블록이 없습니다."}
+    block = m.group(1)
+    block = re.sub(r"^```(?:json)?\s*|\s*```$", "", block.strip(), flags=re.S)
+    try:
+        data = json.loads(block)
+    except json.JSONDecodeError as exc:  # 사전이 깨지면 조용히 넘어가지 않는다
+        raise SystemExit(f"패턴 사전 JSON을 읽을 수 없습니다 ({path}): {exc}")
+    data["_path"] = path
+    return data
+
+
+def rule_candidates(rule: dict, left: str, right: str, run: int) -> tuple[list[str], str | None]:
+    """규칙이 이 빈칸에 적용되면 후보 목록을, 아니면 (빈 목록, None)을 준다."""
+    lo, hi = rule.get("run", [1, 3])
+    if not (lo <= run <= hi):
+        return [], None
+    if rule.get("left"):
+        if not re.search(r"(?:" + rule["left"] + r")$", left):
+            return [], None
+    if rule.get("right"):
+        if not re.match(r"^(?:" + rule["right"] + r")", right):
+            return [], None
+    if rule.get("right_contains"):
+        if not any(s in right[:8] for s in rule["right_contains"]):
+            return [], None
+    if "candidates_by_left" in rule:
+        cands = rule["candidates_by_left"].get(left[-1:] if left else "")
+        if not cands:
+            return [], None
+    elif "candidates_by_right" in rule:
+        cands = rule["candidates_by_right"].get(right[:1])
+        if not cands:
+            return [], None
+    else:
+        cands = rule.get("candidates", [])
+    cands = [c for c in cands if c and len(c) <= run and valid_fill(c)]
+    if not cands:
+        return [], None
+    return cands, "matched"
+
+
+# ---------------------------------------------------------------------------
+# 코퍼스 (앞뒤 문맥 교차 검색)
+# ---------------------------------------------------------------------------
+
+class Corpus:
+    """정규화한 문서 텍스트를 한 줄로 이어 붙이고, 2-gram 색인으로 문맥을 찾는다."""
+
+    def __init__(self, entries: list[dict]):
+        self.buf_parts: list[str] = []
+        self.info: list[dict] = []
+        pos = 0
+        for e in entries:
+            t = norm(e.get("text"))
+            if not t:
+                continue
+            self.buf_parts.append(t)
+            self.info.append({"key": e["key"], "field": e["field"], "start": pos, "length": len(t)})
+            pos += len(t)
+            self.buf_parts.append("\x00")
+            pos += 1
+        self.buf = "".join(self.buf_parts)
+        self.starts = [i["start"] for i in self.info]
+        self.post: dict[str, list[int]] = {}
+        buf = self.buf
+        for i in range(len(buf) - 1):
+            two = buf[i:i + 2]
+            if "\x00" in two:
+                continue
+            self.post.setdefault(two, []).append(i)
+
+    def entry_at(self, pos: int) -> dict | None:
+        if not self.info:
+            return None
+        idx = bisect_right(self.starts, pos) - 1
+        if idx < 0:
+            return None
+        e = self.info[idx]
+        if e["start"] <= pos < e["start"] + e["length"]:
+            return e
+        return None
+
+    def snippet(self, pos: int, fill_len: int, right_len: int, pad: int = 10) -> str:
+        e = self.entry_at(pos)
+        if not e:
+            return ""
+        lo = max(e["start"], pos - pad)
+        hi = min(e["start"] + e["length"], pos + fill_len + right_len + pad)
+        s = self.buf[lo:hi]
+        return ("…" if lo > e["start"] else "") + s + ("…" if hi < e["start"] + e["length"] else "")
+
+    def complete(self, left: str, right: str, max_gap: int = 3) -> dict[str, dict[str, dict]]:
+        """앞뒤 문맥이 일치하는 다른 자리에서 빈칸을 채울 글자를 찾는다.
+
+        문서마다 뒤에 오는 문장이 달라 문맥을 길게 잡으면 아무것도 못 찾는다.
+        그래서 왼쪽·오른쪽 문맥을 긴 것부터 줄여 가며, **가장 길게 일치하는** 조합을 쓴다.
+        """
+        lf = norm(left)[-10:]
+        rf = norm(right)[:10]
+        if not rf or (len(lf) < 2 and len(rf) < 2):
+            return {}
+        if len(lf) >= 2:
+            for llen in range(len(lf), 1, -1):
+                for rlen in range(len(rf), 1, -1):
+                    hits = self._scan(lf[-llen:], rf[:rlen], max_gap)
+                    if hits:
+                        return hits
+        if len(lf) >= 1:
+            # 앞 문맥이 한 글자뿐이어도(예: `兼□使`) 뒤 문맥이 길면 쓴다.
+            for rlen in range(len(rf), 2, -1):
+                hits = self._scan(lf[-1:], rf[:rlen], max_gap)
+                if hits:
+                    return hits
+        return {}
+        # 빈칸이 문서 첫머리: 뒤 문맥 3자 이상으로만 찾는다
+        if len(rf) >= 3:
+            for rlen in range(len(rf), 2, -1):
+                hits = self._scan("", rf[:rlen], max_gap)
+                if hits:
+                    return hits
+        return {}
+
+    def _scan(self, left: str, right: str, max_gap: int) -> dict[str, dict[str, dict]]:
+        out: dict[str, dict[str, dict]] = {}
+        buf = self.buf
+        if len(left) >= 2:
+            anchor = left[-2:]
+            for p in self.post.get(anchor, ()):
+                lstart = p - (len(left) - 2)
+                if lstart < 0:
+                    continue
+                if buf[lstart:p + 2] != left:
+                    continue
+                s = p + 2
+                for g in range(max_gap, 0, -1):
+                    if s + g + len(right) > len(buf):
+                        break
+                    fill = buf[s:s + g]
+                    if "\x00" in fill or any(b in fill for b in DEFAULT_BOXES):
+                        break
+                    if not valid_fill(fill):
+                        continue
+                    if buf[s + g:s + g + len(right)] != right:
+                        continue
+                    e = self.entry_at(s)
+                    if not e:
+                        continue
+                    bucket = out.setdefault(fill, {})
+                    if e["key"] not in bucket:
+                        bucket[e["key"]] = {
+                            "field": e["field"],
+                            "snippet": self.snippet(s, g, len(right)),
+                            "ctx": cjk_len(left) + cjk_len(right),
+                        }
+                    break
+        else:  # 빈칸이 문서 첫머리: 뒤 문맥만으로 찾는다
+            anchor = right[:2]
+            for p in self.post.get(anchor, ()):
+                for g in range(max_gap, 0, -1):
+                    start = p - g
+                    if start < 0:
+                        continue
+                    fill = buf[start:p]
+                    if "\x00" in fill or any(b in fill for b in DEFAULT_BOXES) or not valid_fill(fill):
+                        continue
+                    if left and buf[start - len(left):start] != left:
+                        continue
+                    e = self.entry_at(start)
+                    if not e:
+                        continue
+                    bucket = out.setdefault(fill, {})
+                    if e["key"] not in bucket:
+                        bucket[e["key"]] = {
+                            "field": e["field"],
+                            "snippet": self.snippet(start, g, len(right)),
+                            "ctx": cjk_len(left) + cjk_len(right),
+                        }
+                    break
+        return out
+
+
+    def wildcard(self, left: str, right: str, max_gap: int = 2, limit: int = 8) -> dict[str, dict[str, dict]]:
+        """한쪽 문맥(3자 이상)만으로 앞/뒤 글자를 훑는다. 확신도가 낮은 보조 근거.
+
+        예: 앞이 `賓客`, 뒤가 `原君者`이고 양쪽을 다 만족하는 구절이 코퍼스에 없을 때,
+        `?原君者`만으로 德·綾 같은 봉군 작호 후보를 모은다.
+        """
+        left = norm(left)[-6:]
+        right = norm(right)[:6]
+        out: dict[str, dict[str, dict]] = {}
+        buf = self.buf
+
+        def add(fill, pos, glen, rlen):
+            if not valid_fill(fill):
+                return
+            e = self.entry_at(pos)
+            if not e:
+                return
+            bucket = out.setdefault(fill, {})
+            if e["key"] not in bucket and len(bucket) < limit:
+                bucket[e["key"]] = {"field": e["field"], "snippet": self.snippet(pos, glen, rlen)}
+
+        if len(right) >= 3:
+            anchor = right[:3]
+            for p in self.post.get(anchor[:2], ()):
+                if buf[p:p + 3] != anchor:
+                    continue
+                for g in range(1, max_gap + 1):
+                    st = p - g
+                    if st < 0:
+                        continue
+                    fill = buf[st:p]
+                    if "\x00" in fill or any(b in fill for b in DEFAULT_BOXES):
+                        continue
+                    add(fill, st, g, 3)
+                    break
+        elif len(left) >= 4:
+            anchor = left[-3:]
+            for p in self.post.get(anchor[:2], ()):
+                if buf[p:p + 3] != anchor:
+                    continue
+                st = p + 3
+                for g in range(1, max_gap + 1):
+                    fill = buf[st:st + g]
+                    if len(fill) < g or "\x00" in fill or any(b in fill for b in DEFAULT_BOXES):
+                        break
+                    if not valid_fill(fill):
+                        break
+                    add(fill, st, g, 0)
+                    break
+        return out
+
+
+# ---------------------------------------------------------------------------
+# 분석
+# ---------------------------------------------------------------------------
+
+def lacuna_positions(text: str, boxes: str = DEFAULT_BOXES) -> list[dict]:
+    pat = re.compile("[" + re.escape(boxes) + "]+")
+    items = []
+    for m in pat.finditer(text):
+        start, end = m.start(), m.end()
+        line_no = text.count("\n", 0, start) + 1
+        line_start = text.rfind("\n", 0, start) + 1
+        line_end = text.find("\n", start)
+        if line_end == -1:
+            line_end = len(text)
+        items.append({
+            "offset": start,
+            "end": end,
+            "run": end - start,
+            "line": line_no,
+            "line_start": line_start,
+            "col": start - line_start + 1,
+            "line_text": text[line_start:line_end].strip(),
+            "left": norm(text[max(0, start - 40):start])[-16:],
+            "right": norm(text[end:end + 40])[:16],
+        })
+    return items
+
+
+def parallel_candidates(text: str, offset: int, run: int, boxes: str) -> list[dict]:
+    """같은 문서 안에서 길이와 글자가 거의 같은 다른 줄을 대칭 근거로 쓴다."""
+    lines = text.split("\n")
+    if len(lines) < 2:
+        return []
+    # 빈칸이 있는 줄 찾기
+    acc = 0
+    target_idx = None
+    target_col = None
+    for i, ln in enumerate(lines):
+        if acc <= offset < acc + len(ln) + 1:
+            target_idx = i
+            target_col = offset - acc
+            break
+        acc += len(ln) + 1
+    if target_idx is None:
+        return []
+    target = lines[target_idx]
+    t_norm = norm(target)
+    box_norm_pos = len(norm(target[:target_col]))
+    out = []
+    for j, ln in enumerate(lines):
+        if j == target_idx or not ln.strip():
+            continue
+        o_norm = norm(ln)
+        if len(o_norm) != len(t_norm) or len(o_norm) < 2:
+            continue
+        diffs = [k for k in range(len(t_norm)) if t_norm[k] != o_norm[k]]
+        if not diffs or len(diffs) > max(1, len(t_norm) // 12):
+            continue
+        # 빈칸 자리만 다르고 나머지는 같아야 한다
+        if any(not (t_norm[k] in boxes) for k in diffs):
+            continue
+        cand = o_norm[box_norm_pos:box_norm_pos + run]
+        if len(cand) == run and not any(b in cand for b in boxes):
+            out.append({"text": cand, "line": j + 1, "source_line": ln.strip()})
+    return out
+
+
+def analyze(docs: list[dict], episodes: dict, patterns: dict, fields: tuple[str, ...],
+            boxes: str, max_gap: int, only: dict | None = None) -> dict:
+    keys = assign_keys(docs)
+    # 1) 코퍼스 구성 (판독이 있으면 판독을, 없으면 원문을 쓴다 — 문서당 한 벌)
+    corpus_entries = []
+    for i, d in enumerate(docs):
+        key = keys[i]
+        for f in FIELD_ORDER:
+            t = d.get(f) or ""
+            if t:
+                corpus_entries.append({"key": key, "field": f, "text": t})
+                break
+    corpus = Corpus(corpus_entries)
+
+    # 2) 전거 대조용 작은 코퍼스
+    cite_entries = []
+    for i, c in enumerate(patterns.get("citations", [])):
+        for v in [c["text"]] + list(c.get("variants") or []):
+            if v:
+                cite_entries.append({"key": f"CITE{i}:{c['source']}", "field": "citation", "text": v})
+    cites = Corpus(cite_entries)
+    cite_source = {}
+    for i, c in enumerate(patterns.get("citations", [])):
+        cite_source[f"CITE{i}"] = c["source"]
+
+    rules = patterns.get("rules", [])
+    documents: dict[str, dict] = {}
+    items: list[dict] = []
+    rule_usage: dict[str, int] = {}
+    evidence_slots = {"idiom": 0, "structural": 0, "citation": 0, "corpus": 0, "parallel": 0, "image": 0}
+
+    for i, d in enumerate(docs):
+        key = keys[i]
+        ep = episodes.get(d.get("ep")) or {}
+        doc_meta = {
+            "ep": d.get("ep"),
+            "o": d.get("o"),
+            "title": d.get("title", ""),
+            "type": d.get("type", ""),
+            "year": d.get("year"),
+            "note": (d.get("note") or "")[:600],
+            "viewer": d.get("viewer", ""),
+            "iiif": ep.get("iiif", ""),
+            "img": d.get("img", ""),
+            "lacunae": 0,
+            "with_candidate": 0,
+        }
+        for f in fields:
+            text = d.get(f) or ""
+            if boxes[0] not in text and not any(b in text for b in boxes):
+                continue
+            for pos in lacuna_positions(text, boxes):
+                if only and not _selected(key, only):
+                    continue
+                run = pos["run"]
+                if not doc_meta["lacunae"]:
+                    documents[key] = doc_meta
+                doc_meta["lacunae"] += 1
+                item = build_item(key, d, f, pos, run, corpus, cites, cite_source, rules,
+                                  text, boxes, max_gap)
+                items.append(item)
+                ids = {r["id"] for c in item["candidates"] for r in c["rules"]}
+                for rid in ids:
+                    rule_usage[rid] = rule_usage.get(rid, 0) + 1
+                if any(r.get("evidence_type") == "idiom" for c in item["candidates"] for r in c["rules"]):
+                    evidence_slots["idiom"] += 1
+                if any(r.get("evidence_type") != "idiom" for c in item["candidates"] for r in c["rules"]):
+                    evidence_slots["structural"] += 1
+                if any(c["corpus"] for c in item["candidates"]):
+                    evidence_slots["corpus"] += 1
+                if any(c["citations"] for c in item["candidates"]):
+                    evidence_slots["citation"] += 1
+                if any(c["parallel"] for c in item["candidates"]):
+                    evidence_slots["parallel"] += 1
+                if item["candidates"]:
+                    doc_meta["with_candidate"] += 1
+    evidence_slots["image"] = len(items)
+    evidence_slots["legend"] = sum(1 for it in items if it.get("legend"))
+    return {
+        "documents": documents,
+        "items": items,
+        "rule_usage": rule_usage,
+        "evidence_slots": evidence_slots,
+    }
+
+
+def assign_keys(docs: list[dict]) -> list[str]:
+    """문서 키를 유일하게 붙인다. 회차가 없는 옛 문서는 PS#n 으로 부른다."""
+    keys, used, ps = [], {}, 0
+    for d in docs:
+        ep = d.get("ep")
+        if ep in (None, "", "None"):
+            ps += 1
+            k = f"PS#{ps}"
+        else:
+            k = f"{ep}#{d.get('o')}"
+        if k in used:
+            used[k] += 1
+            k = f"{k}~{used[k]}"
+        else:
+            used[k] = 0
+        keys.append(k)
+    return keys
+
+
+def _selected(key: str, only: dict) -> bool:
+    if only.get("doc") and key != only["doc"]:
+        return False
+    if only.get("ep") and not key.startswith(only["ep"] + "#"):
+        return False
+    return True
+
+
+def is_legend(text: str, pos: dict) -> bool:
+    """`(… □·(?)는 확인 필요)` 처럼 해설 문구 안에 든 기호는 문서 글자가 아니다."""
+    line_start = pos.get("line_start", 0)
+    line = text[line_start:line_start + 200]
+    idx = pos["offset"] - line_start
+    seg = line[:idx]
+    if seg.count("(") <= seg.count(")") and seg.count("[") <= seg.count("]"):
+        return False
+    near = line[max(0, idx - 40): idx + 60]
+    return bool(re.search(r"판독|확인\s*필요|흘림|글씨|범례|메모|해설", near))
+
+
+def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
+               text, boxes, max_gap) -> dict:
+    left, right = pos["left"], pos["right"]
+    if is_legend(text, pos):
+        return {
+            "id": f"{key}:{field}:{pos['offset']}",
+            "doc": key, "field": field, "offset": pos["offset"],
+            "line": pos["line"], "col": pos["col"], "run": run,
+            "left": pos["left"][-12:], "right": pos["right"][:12],
+            "snippet": _snippet(text, pos, run),
+            "legend": True, "candidates": [],
+            "warnings": ["이 □는 문서 본문이 아니라 해설·범례 문구 안의 기호다 — 추정 대상이 아니다."],
+            "image": image_refs(d),
+        }
+    cand_map: dict[str, dict] = {}
+
+    def slot(c: str) -> dict:
+        return cand_map.setdefault(c, {"rules": [], "corpus": {}, "cites": {}, "parallel": [], "wildcard": {}})
+
+    # ① ② 패턴 규칙
+    for rule in rules:
+        cands, _ = rule_candidates(rule, left, right, run)
+        if not cands:
+            continue
+        for rank, c in enumerate(cands):
+            e = slot(c)
+            e["rules"].append((rule, rank))
+
+    # ③ 전거 대조
+    cite_hits = cites.complete(left, right, max_gap=min(max_gap, max(1, run)))
+    for c, hits in cite_hits.items():
+        e = slot(c)
+        for k, info in hits.items():
+            e["cites"][k] = {"source": cite_source.get(k.split(":")[0], k), "snippet": info["snippet"]}
+
+    # ④ 코퍼스 교차
+    corpus_hits = corpus.complete(left, right, max_gap=min(max_gap, max(1, run)))
+    for c, hits in corpus_hits.items():
+        e = slot(c)
+        for k, info in hits.items():
+            if k == key:  # 같은 문서의 다른 필드일 수 있으므로 버리지 않고 표시만 한다
+                e["corpus"][k + " (같은 문서)"] = info
+            else:
+                e["corpus"][k] = info
+
+    # ④-b 한쪽 문맥만 맞는 보조 후보 (양쪽 문맥 일치가 없을 때만)
+    if not cand_map:
+        wild = corpus.wildcard(left, right, max_gap=min(max_gap, max(1, run)))
+        ranked = sorted(wild.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+        strong = [x for x in ranked if len(x[1]) >= 2]
+        ranked = (strong or ranked)[:6]
+        for c, hits in ranked:
+            e = slot(c)
+            for k, info in hits.items():
+                e["wildcard"] = e.get("wildcard", {})
+                e["wildcard"][k] = info
+
+    # ②-b 같은 문서 병렬 줄
+    for pc in parallel_candidates(text, pos["offset"], run, boxes):
+        e = slot(pc["text"])
+        e["parallel"].append(pc)
+
+    # 점수
+    corpus_cands = [c for c, e in cand_map.items() if e["corpus"]]
+    scored = []
+    for c, e in cand_map.items():
+        s = 0.0
+        if e["rules"]:
+            best_rule, rank = max(e["rules"], key=lambda rr: STRENGTH.get(rr[0].get("strength", "low"), 0.26))
+            s += STRENGTH.get(best_rule.get("strength", "low"), 0.26) / (1 + 0.12 * rank)
+        n = len(e["corpus"])
+        if n:
+            ctx = max((v.get("ctx", 0) for v in e["corpus"].values()), default=0)
+            per = 0.12 if ctx >= 6 else (0.08 if ctx >= 4 else 0.04)
+            s += min(0.30, per * n) + (0.10 if n >= 2 else 0.0)
+            if len(corpus_cands) == 1 and n >= 2:
+                s += 0.08
+        if e["cites"]:
+            s += 0.25
+        if e["parallel"]:
+            s += 0.12
+        if e.get("wildcard"):
+            s += min(0.20, 0.09 * len(e["wildcard"]))
+        s = round(min(s, 0.95), 3)
+        scored.append({
+            "text": c,
+            "score": s,
+            "confidence": confidence_of(s),
+            "rules": [{"id": r["id"], "slot": r.get("slot", ""), "strength": r.get("strength", ""),
+                       "basis": r.get("basis", ""), "evidence_type": r.get("evidence_type", "structural")}
+                      for r, _ in e["rules"]],
+            "corpus": [{"doc": k, "field": v["field"], "snippet": v["snippet"]} for k, v in e["corpus"].items()],
+            "wildcard": [{"doc": k, "field": v["field"], "snippet": v["snippet"]} for k, v in e.get("wildcard", {}).items()],
+            "citations": [{"source": v["source"], "snippet": v["snippet"]} for v in e["cites"].values()],
+            "parallel": e["parallel"],
+        })
+    scored.sort(key=lambda x: (-x["score"], x["text"]))
+
+    warnings = [WARNING]
+    if run > 1:
+        if scored and len(scored[0]["text"]) < run:
+            warnings.append(f"빈칸 {run}자 중 {len(scored[0]['text'])}자만 채우는 후보다 — 나머지 자리는 공백·훼손일 수 있다.")
+        else:
+            warnings.append(f"연속 빈칸 {run}자 — 후보를 붙여 읽기 전에 이미지로 자리 수를 확인한다.")
+    if not scored:
+        warnings.append("자동 후보 없음 — 이 빈칸은 사람이 원문 이미지를 보고 판독해야 한다.")
+    if pos["line_text"].count("(?)") or "(?)" in text[max(0, pos["offset"] - 3):pos["offset"] + run + 3]:
+        warnings.append("원 판독에 (?) 표시가 붙은 자리다 — 판독자도 확신하지 못한 글자다.")
+
+    return {
+        "id": f"{key}:{field}:{pos['offset']}",
+        "doc": key,
+        "field": field,
+        "offset": pos["offset"],
+        "line": pos["line"],
+        "col": pos["col"],
+        "run": run,
+        "left": pos["left"][-12:],
+        "right": pos["right"][:12],
+        "snippet": _snippet(text, pos, run),
+        "doc_note_hint": note_hint(d.get("note") or "", pos["left"], pos["right"]),
+        "candidates": scored[:5],
+        "warnings": warnings,
+        "image": image_refs(d),
+    }
+
+
+def _snippet(text: str, pos: dict, run: int) -> str:
+    """빈칸 자리를 ⟦□⟧로 표시한 앞뒤 문맥(같은 줄 안에서)."""
+    ls = pos.get("line_start", 0)
+    le = text.find("\n", pos["end"])
+    if le == -1:
+        le = len(text)
+    lo = max(ls, pos["offset"] - 18)
+    hi = min(le, pos["end"] + 18)
+    pre = text[lo:pos["offset"]]
+    post = text[pos["end"]:hi]
+    return ("…" if lo > ls else "") + pre + "⟦" + "□" * run + "⟧" + post + ("…" if hi < le else "")
+
+
+NOTE_MARK = re.compile(r"가렸|먹\s*얼룩|먹으로|훼손|판독|결손|번짐|흘림|지워|마모|보입니다")
+
+
+def note_hint(note: str, left: str, right: str, limit: int = 220) -> str:
+    """해제에서 *이* 빈칸을 설명한 문장만 뽑는다(사람이 쓴 근거)."""
+    if not note:
+        return ""
+    toks = [t for t in (left[-4:], left[-3:], left[-2:], right[:2], right[:3], right[:4])
+            if t and len(t) >= 2]
+    parts = re.split(r"(?<=다\.)\s+|(?<=。)\s*", note)
+    picked = []
+    for p in parts:
+        p = p.strip()
+        if not p:
+            continue
+        if "□" in p:
+            picked.append(p)
+        elif any(t in p for t in toks) and NOTE_MARK.search(p):
+            picked.append(p)
+    return " ".join(picked[:2])[:limit]
+
+
+def image_refs(d: dict) -> dict:
+    ep = d.get("_ep_iiif") or ""
+    img = d.get("img") or ""
+    refs = {"viewer": d.get("viewer") or "", "canvas": "", "image": ""}
+    if ep:
+        refs["canvas"] = f"{ep}canvas/{d.get('o')}"
+        if img:
+            img = re.sub(r"^(?:\./|/)?images?/", "", img.lstrip("/"))
+            refs["image"] = ep + img
+    return refs
+
+
+# ---------------------------------------------------------------------------
+# 보고서
+# ---------------------------------------------------------------------------
+
+def summarize(result: dict, meta: dict) -> dict:
+    items = result["items"]
+    legend = [it for it in items if it.get("legend")]
+    real = [it for it in items if not it.get("legend")]
+    runs = {}
+    for it in real:
+        runs[it["run"]] = runs.get(it["run"], 0) + 1
+    conf = {"높음": 0, "중간": 0, "낮음": 0, "없음": 0}
+    with_candidate = 0
+    for it in real:
+        if it["candidates"]:
+            with_candidate += 1
+            conf[it["candidates"][0]["confidence"]] += 1
+        else:
+            conf["없음"] += 1
+    return {
+        "docs_scanned": meta["docs_scanned"],
+        "docs_with_lacunae": len(result["documents"]),
+        "docs_with_candidate": sum(1 for v in result["documents"].values() if v["with_candidate"]),
+        "lacunae": len(real),
+        "boxes": sum(it["run"] for it in real),
+        "legend_positions": len(legend),
+        "legend_boxes": sum(it["run"] for it in legend),
+        "runs": {str(k): v for k, v in sorted(runs.items())},
+        "with_candidate": with_candidate,
+        "without_candidate": len(real) - with_candidate,
+        "confidence": conf,
+        "evidence": result["evidence_slots"],
+        "rule_usage": dict(sorted(result["rule_usage"].items(), key=lambda kv: -kv[1])),
+    }
+
+
+def render_markdown(result: dict, summary: dict, meta: dict, md_limit: int, md_all: bool) -> str:
+    docs = result["documents"]
+    items = result["items"]
+    out = []
+    w = out.append
+    w("# 고문서 빈칸(□) 추정 후보 보고서")
+    w("")
+    w("> **원문 불변 원칙** — 이 보고서는 *추정(가설)*이다. 원문·판독의 `□`를 대체하지 않으며, "
+      "전시·간행·연구 인용에는 ⑤ 원문 이미지 대조와 사람 검토가 반드시 앞선다.")
+    w("")
+    w(f"- 대상: `{meta['curation']}` (sha256 `{meta['sha256'][:16]}…`, 필드 `{meta['fields']}`)")
+    w(f"- 도구: `lacuna_infer.py v{VERSION}` · 패턴 사전: `{meta['patterns']}`")
+    if meta.get("generated_at"):
+        w(f"- 생성: {meta['generated_at']}")
+    w("")
+    w("## 요약")
+    w("")
+    w("| 항목 | 값 |")
+    w("|---|---:|")
+    w(f"| 코퍼스 문서 | {summary['docs_scanned']:,} |")
+    w(f"| 빈칸이 있는 문서 | {summary['docs_with_lacunae']:,} |")
+    w(f"| 문서 본문 빈칸(□) | **{summary['boxes']:,}자** / {summary['lacunae']:,}자리 |")
+    for k, v in summary["runs"].items():
+        w(f"|　연속 {k}자 묶음 | {v:,} |")
+    w(f"| 범례·해설 문구 속 기호 | {summary['legend_boxes']:,}자 / {summary['legend_positions']:,}자리 (추정 대상 아님) |")
+    w(f"| 자동 후보가 잡힌 빈칸 | **{summary['with_candidate']:,}** / {summary['lacunae']:,} ({pct(summary['with_candidate'], summary['lacunae'])}) |")
+    w(f"| 후보 없음(수동 판독) | {summary['without_candidate']:,} |")
+    w(f"| 신뢰도 높음 / 중간 / 낮음 | {summary['confidence']['높음']:,} / {summary['confidence']['중간']:,} / {summary['confidence']['낮음']:,} |")
+    w("")
+    w("### 근거 유형별 적용")
+    w("")
+    ev = summary["evidence"]
+    w("| 근거 | 적용된 빈칸 | 설명 |")
+    w("|---|---:|---|")
+    w(f"| ① 관용구·서간 투식 | {ev['idiom']:,} | 伏惟·謹拜·右謹言 등 정형구 |")
+    w(f"| ② 날짜·간지·관직·수량·대칭 | {ev['structural']:,} | 연호·일자·육조·단위·60갑자 |")
+    w(f"| ③ 경전·고전 인용 대조 | {ev['citation']:,} | patterns.md citations |")
+    w(f"| ④ 코퍼스 교차 검색 | {ev['corpus']:,} | 앞뒤(또는 한쪽) 문맥이 일치하는 다른 문서 |")
+    w(f"| ⑤ 원문 이미지 위치 제공 | {summary['lacunae']:,} | 모든 빈칸에 viewer·IIIF 캔버스·이미지 |")
+    w("")
+    if ev["citation"] == 0:
+        w("> ③ 전거 대조는 사전에 실린 경전·고전 구절 **안에** 빈칸이 있을 때만 걸린다. "
+          "이 코퍼스에서는 그런 자리가 없어 0건이다(전거가 없다는 뜻이 아니라, 빈칸이 인용문 밖에 있다는 뜻).")
+        w("")
+    if summary["rule_usage"]:
+        w("### 많이 걸린 패턴 규칙")
+        w("")
+        w("| 규칙 | 적용 횟수 |")
+        w("|---|---:|")
+        for rid, n in list(summary["rule_usage"].items())[:15]:
+            w(f"| `{rid}` | {n:,} |")
+        w("")
+
+    # 대표 사례
+    rep = select_representatives(items, md_limit)
+    w(f"## 대표 사례 {len(rep)}건")
+    w("")
+    if not rep:
+        w("자동 후보가 잡힌 빈칸이 없다.")
+        w("")
+    for i, it in enumerate(rep, 1):
+        d = docs.get(it["doc"], {})
+        best = it["candidates"][0] if it["candidates"] else None
+        w(f"### {i}. `{it['doc']}` — {d.get('title', '')}")
+        w("")
+        w(f"- 유형 {d.get('type', '') or '—'} · 연도 {d.get('year', '—')} · 빈칸 {it['run']}자 "
+          f"(`{it['field']}` {it['line']}번째 줄 {it['col']}번째 글자)")
+        w(f"- 문맥: `{it['snippet']}`")
+        if it.get("doc_note_hint"):
+            w(f"- 해제에 적힌 단서: {it['doc_note_hint']}")
+        if best:
+            w(f"- 추정: **{best['text']}** — 신뢰도 **{best['confidence']}** (점수 {best['score']})")
+            for evd in best["rules"][:2]:
+                w(f"  - {'①' if evd['evidence_type'] == 'idiom' else '②'} `{evd['id']}` ({evd['slot']}): {evd['basis']}")
+            if best["corpus"]:
+                src = ", ".join(f"`{c['doc']}`" for c in best["corpus"][:5])
+                w(f"  - ④ 코퍼스 {len(best['corpus'])}건 일치: {src}")
+                w(f"    - 예: `{best['corpus'][0]['snippet']}`")
+            if best["citations"]:
+                w(f"  - ③ 전거: {best['citations'][0]['source']} — `{best['citations'][0]['snippet']}`")
+            if best.get("wildcard"):
+                src = ", ".join(f"`{c['doc']}`" for c in best["wildcard"][:5])
+                w(f"  - ④-b 한쪽 문맥만 일치(보조) {len(best['wildcard'])}건: {src} — `{best['wildcard'][0]['snippet']}`")
+            if best["parallel"]:
+                w(f"  - ②-b 같은 문서 병렬 줄 {len(best['parallel'])}건: `{best['parallel'][0]['source_line']}`")
+            alts = [c for c in it["candidates"][1:4]]
+            if alts:
+                w("- 대안: " + ", ".join(f"{c['text']}({c['confidence']})" for c in alts))
+            if best.get("image", {}).get("image") or it["image"].get("image"):
+                img = best.get("image") or it["image"]
+                w(f"- ⑤ 원문 이미지: {img.get('image') or img.get('canvas') or img.get('viewer')}")
+        else:
+            w("- **자동 후보 없음** — 이미지를 보고 사람이 판독해야 한다.")
+            if it["image"].get("viewer"):
+                w(f"- ⑤ 원문 뷰어: {it['image']['viewer']}")
+            if it.get("legend"):
+                w("- 이 기호는 문서 본문이 아니므로 후보를 내지 않는다.")
+        w("")
+
+    # 문서별 요약
+    w("## 문서별 요약")
+    w("")
+    w("| 문서 | 제목 | 유형 | 빈칸 | 후보 | 최고 신뢰도 |")
+    w("|---|---|---|---:|---:|---|")
+    by_doc: dict[str, list] = {}
+    for it in items:
+        by_doc.setdefault(it["doc"], []).append(it)
+    for key in sorted(by_doc, key=doc_sort_key):
+        d = docs.get(key, {})
+        its = [i for i in by_doc[key] if not i.get("legend")]
+        cands = [i for i in its if i["candidates"]]
+        top = max((i["candidates"][0]["confidence"] for i in cands), default="없음",
+                  key=lambda c: {"높음": 3, "중간": 2, "낮음": 1, "없음": 0}[c])
+        if not its:
+            continue
+        w(f"| `{key}` | {md_escape(d.get('title', ''))[:46]} | {d.get('type', '')} | {len(its)} | {len(cands)} | {top} |")
+    w("")
+
+    if md_all:
+        w("## 전체 빈칸 목록")
+        w("")
+        w("| # | 문서 | 줄 | 문맥 | 최우선 후보 | 신뢰도 | 근거 |")
+        w("|---:|---|---:|---|---|---|---|")
+        for i, it in enumerate(items, 1):
+            best = it["candidates"][0] if it["candidates"] else None
+            evs = []
+            if best:
+                if best["rules"]:
+                    evs.append("패턴")
+                if best["corpus"]:
+                    evs.append(f"코퍼스{len(best['corpus'])}")
+                if best["citations"]:
+                    evs.append("전거")
+                if best.get("wildcard"):
+                    evs.append(f"부분{len(best['wildcard'])}")
+                if best["parallel"]:
+                    evs.append("병렬")
+            w(f"| {i} | `{it['doc']}` | {it['line']} | {md_escape(it['snippet'])[:40]} | "
+              f"{best['text'] if best else '—'} | {best['confidence'] if best else '없음'} | {'·'.join(evs) or '—'} |")
+        w("")
+
+    # 수동 판독 대상
+    unresolved = [it for it in items if not it["candidates"] and not it.get("legend")]
+    w(f"## 수동 판독 대상 ({len(unresolved)}건)")
+    w("")
+    if unresolved:
+        w("| 문서 | 줄 | 문맥 | 원문 이미지 |")
+        w("|---|---:|---|---|")
+        for it in unresolved[:80]:
+            link = it["image"].get("viewer") or it["image"].get("canvas") or ""
+            w(f"| `{it['doc']}` | {it['line']} | {md_escape(it['snippet'])[:60]} | {md_link(link)} |")
+        if len(unresolved) > 80:
+            w(f"| … | | 나머지 {len(unresolved) - 80}건은 JSON의 `candidates: []` 항목 | |")
+    else:
+        w("없음 — 모든 빈칸에 최소 하나의 후보가 붙었다. 그래도 확정은 아니다.")
+    w("")
+    w("## 방법과 한계")
+    w("")
+    w("- ④ 코퍼스 교차는 **앞뒤 8자 문맥**이 같은 다른 문서의 구절을 찾아 빈칸 글자를 제안한다. 문맥이 짧거나 흔한 글자면 후보가 많이 나온다.")
+    w("- ② 패턴은 `references/patterns.md`의 규칙 표와 같은 내용이다. 규칙을 고치면 스크립트 적용도 함께 바뀐다.")
+    w("- ③ 전거 대조는 사전에 실린 구절만 본다. 사전에 없는 인용은 사람이 원전을 찾아 대조해야 한다.")
+    w("- ⑤ 이미지 판독은 자동화하지 않는다. `높음`도 확정이 아니며, 이미지에서 필획이 확인되기 전에는 `[추정]`으로만 쓴다.")
+    w(f"- {WARNING}")
+    w("")
+    return "\n".join(out)
+
+
+def md_escape(s: str) -> str:
+    return (s or "").replace("|", "\\|").replace("\n", " ")
+
+
+def md_link(url: str) -> str:
+    return f"[열기]({url})" if url else "—"
+
+
+def pct(a: int, b: int) -> str:
+    return f"{a / b * 100:.0f}%" if b else "0%"
+
+
+def doc_sort_key(key: str):
+    m = re.match(r"EP\.(\d+)#(\d+)$", key)
+    if m:
+        return (0, int(m.group(1)), int(m.group(2)))
+    return (1, 0, 0)
+
+
+def select_representatives(items: list[dict], limit: int) -> list[dict]:
+    """점수·근거 다양성·문서 중복을 고려해 대표 사례를 고른다."""
+    with_c = [it for it in items if it["candidates"]]
+    if not with_c:
+        return []
+    with_c.sort(key=lambda it: (-it["candidates"][0]["score"], -it["run"], it["doc"]))
+
+    def category(it):
+        best = it["candidates"][0]
+        if any(r.get("evidence_type") == "idiom" for r in best["rules"]):
+            return "idiom"
+        if best["rules"]:
+            return "structural"
+        if best["corpus"]:
+            return "corpus"
+        if best.get("wildcard"):
+            return "wildcard"
+        return "other"
+
+    picked, seen_docs = [], set()
+    # 1차: 근거 유형마다 하나씩(① 관용구 → ② 구조 → ④ 코퍼스 → ④-b 한쪽 문맥)
+    for want in ("idiom", "structural", "corpus", "wildcard"):
+        for it in with_c:
+            if category(it) == want and it["doc"] not in seen_docs:
+                picked.append(it)
+                seen_docs.add(it["doc"])
+                break
+        if len(picked) >= limit:
+            return picked
+    # 2차: 문서가 겹치지 않게 점수순
+    for it in with_c:
+        if it["doc"] in seen_docs:
+            continue
+        picked.append(it)
+        seen_docs.add(it["doc"])
+        if len(picked) >= limit:
+            return picked
+    # 3차: 남은 자리는 점수순
+    for it in with_c:
+        if it in picked:
+            continue
+        picked.append(it)
+        if len(picked) >= limit:
+            break
+    return picked
+
+
+# ---------------------------------------------------------------------------
+# 실행
+# ---------------------------------------------------------------------------
+
+def run(args) -> int:
+    patterns = load_patterns(args.patterns)
+    if patterns.get("_error"):
+        print(f"[경고] {patterns['_error']} — 패턴 없이 코퍼스 교차만 사용합니다.", file=sys.stderr)
+    if args.list_rules:
+        for r in patterns.get("rules", []):
+            print(f"{r['id']:24s} {r.get('slot',''):16s} {r.get('strength',''):7s} {r.get('basis','')}")
+        print(f"— 규칙 {len(patterns.get('rules', []))}개, 전거 {len(patterns.get('citations', []))}개")
+        return 0
+
+    docs: list[dict] = []
+    episodes: dict = {}
+    meta = {"curation": "", "sha256": "", "fields": "", "patterns": patterns.get("_path", "")}
+    docs_scanned = 0
+
+    if args.text:
+        docs = [{"ep": "TEXT", "o": 1, "title": "명령줄 입력 텍스트", "type": "", "year": None,
+                 "read": args.text, "original": args.text, "viewer": "", "img": ""}]
+        fields = ("original",)
+        docs_scanned = 1
+        meta["curation"] = "--text"
+        meta["sha256"] = hashlib.sha256(args.text.encode("utf-8")).hexdigest()
+    else:
+        if not args.curation:
+            print("--curation 또는 --text 가 필요합니다.", file=sys.stderr)
+            return 2
+        with open(args.curation, encoding="utf-8") as f:
+            payload = json.load(f)
+        docs = payload.get("docs") or []
+        episodes = {e.get("ep"): e for e in (payload.get("episodes") or [])}
+        docs_scanned = len(docs)
+        meta["curation"] = os.path.abspath(args.curation)
+        meta["sha256"] = sha256_file(args.curation)
+        fields = FIELD_ORDER if args.field == "both" else (args.field,)
+        for d in docs:  # 문서별 iiif 주소를 미리 붙여 둔다
+            ep = episodes.get(d.get("ep")) or {}
+            d["_ep_iiif"] = ep.get("iiif", "")
+    meta["fields"] = "+".join(fields)
+
+    only = {"doc": args.doc, "ep": args.ep} if (args.doc or args.ep) else None
+    if not args.text:
+        # 필터가 걸리면 대상 문서만 스캔하되 코퍼스는 전체를 쓴다
+        pass
+    result = analyze(docs, episodes, patterns, fields, args.boxes, args.max_gap, only)
+    if args.limit:
+        result["items"] = result["items"][:args.limit]
+        # 필터된 결과에 맞춰 문서 통계 다시 계산
+        keep = {it["doc"] for it in result["items"]}
+        result["documents"] = {k: v for k, v in result["documents"].items() if k in keep}
+
+    summary = summarize(result, {"docs_scanned": docs_scanned})
+    meta["generated_at"] = None if args.no_timestamp else now_iso()
+    payload = {
+        "tool": "lacuna_infer",
+        "version": VERSION,
+        "corpus": {"path": meta["curation"], "sha256": meta["sha256"], "docs": docs_scanned, "fields": meta["fields"]},
+        "policy": {
+            "original_immutable": True,
+            "note": WARNING,
+            "no_write_back": "이 도구는 원문 파일을 수정하지 않는다.",
+        },
+        "summary": summary,
+        "documents": result["documents"],
+        "items": result["items"],
+        "patterns": {"path": meta["patterns"], "rules": len(patterns.get("rules", [])),
+                     "citations": len(patterns.get("citations", []))},
+    }
+    if meta["generated_at"]:
+        payload["generated_at"] = meta["generated_at"]
+
+    os.makedirs(args.out, exist_ok=True)
+    json_path = os.path.join(args.out, args.json_name)
+    with open(json_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    md_path = os.path.join(args.out, args.md_name)
+    if not args.json_only:
+        md = render_markdown(result, summary, meta, args.md_limit, args.md_all)
+        with open(md_path, "w", encoding="utf-8") as f:
+            f.write(md)
+            f.write("\n")
+
+    print(f"문서 {summary['docs_with_lacunae']:,}/{docs_scanned:,}건, 빈칸 {summary['boxes']:,}자({summary['lacunae']:,}자리), "
+          f"후보 {summary['with_candidate']:,}개 "
+          f"(높음 {summary['confidence']['높음']}, 중간 {summary['confidence']['중간']}, 낮음 {summary['confidence']['낮음']})")
+    print(f"→ {json_path}")
+    if not args.json_only:
+        print(f"→ {md_path}")
+    return 0
+
+
+def now_iso() -> str:
+    import datetime
+    return datetime.datetime.now(datetime.timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M:%S %Z")
+
+
+# ---------------------------------------------------------------------------
+# 셀프테스트
+# ---------------------------------------------------------------------------
+
+def selftest() -> int:
+    import tempfile
+    ok = True
+    checks = []
+
+    def check(name, cond, detail=""):
+        nonlocal ok
+        checks.append((name, bool(cond), detail))
+        if not cond:
+            ok = False
+
+    patterns = load_patterns(None)
+    check("패턴 사전 로드", len(patterns.get("rules", [])) >= 10, f"규칙 {len(patterns.get('rules', []))}개")
+    check("전거 사전 로드", len(patterns.get("citations", [])) >= 5, f"전거 {len(patterns.get('citations', []))}개")
+
+    docs = [
+        {"ep": "EP.01", "o": 1, "title": "가상 차첩", "type": "차첩", "year": 1901,
+         "original": "陰曆八月二十□行 景孝殿忌辰祭\n光武五年九月 日", "read": "", "viewer": "", "img": "images/01.jpg"},
+        {"ep": "EP.02", "o": 1, "title": "가상 간찰", "type": "간찰", "year": 1901,
+         "original": "伏□ 尊照 上狀\n金某 謹拜", "read": "", "viewer": "", "img": ""},
+        {"ep": "EP.03", "o": 1, "title": "가상 추증", "type": "추증교지", "year": 1700,
+         "original": "贈嘉善大夫 □曹參判兼同知經筵", "read": "", "viewer": "", "img": ""},
+        {"ep": "EP.04", "o": 1, "title": "가상 대조문", "type": "차첩", "year": 1910,
+         "original": "陰曆八月二十日行 景孝殿忌辰祭", "read": "", "viewer": "", "img": ""},
+    ]
+    for d in docs:
+        d["_ep_iiif"] = "https://example.org/iiif/x/"
+    res = analyze(docs, {}, patterns, ("original",), DEFAULT_BOXES, 3, None)
+    items = res["items"]
+    check("빈칸 3개 추출", len(items) == 3, f"{len(items)}개")
+
+    def item_of(snippet_part):
+        for it in items:
+            if snippet_part in it["snippet"].replace("⟦", "").replace("⟧", ""):
+                return it
+        return None
+
+    it1 = item_of("二十□行")
+    check("二十□行 항목", it1 is not None)
+    if it1:
+        best = it1["candidates"][0]
+        check("日 후보", best["text"] == "日", f"최우선 {best['text']} ({best['confidence']})")
+        check("日 근거: 패턴+코퍼스",
+              any(r["id"] == "day-haeng" for r in best["rules"]) and any("EP.04#1" in c["doc"] for c in best["corpus"]),
+              f"rules={[r['id'] for r in best['rules']]} corpus={[c['doc'] for c in best['corpus']]}")
+        check("日 신뢰도 높음", best["confidence"] == "높음", best["confidence"])
+        check("이미지 주소", "01.jpg" in (it1["image"].get("image") or ""), it1["image"].get("image", ""))
+
+    it2 = item_of("伏□")
+    check("伏□ → 惟", it2 is not None and it2["candidates"][0]["text"] == "惟",
+          it2["candidates"][0]["text"] if it2 and it2["candidates"] else "없음")
+
+    it3 = item_of("□曹參判")
+    check("□曹 → 육조 후보", it3 is not None and {c["text"] for c in it3["candidates"]} >= {"吏", "禮", "兵"},
+          ",".join(c["text"] for c in it3["candidates"]) if it3 else "없음")
+
+    # 원문 불변: analyze가 입력 문자열을 바꾸지 않는다
+    check("원문 불변", docs[0]["original"].startswith("陰曆八月二十□行"))
+
+    # 결정성: 두 번 돌려 JSON이 같은가
+    r1 = analyze(docs, {}, patterns, ("original",), DEFAULT_BOXES, 3, None)
+    r2 = analyze(docs, {}, patterns, ("original",), DEFAULT_BOXES, 3, None)
+    j1 = json.dumps({"d": r1["documents"], "i": r1["items"]}, ensure_ascii=False, sort_keys=True)
+    j2 = json.dumps({"d": r2["documents"], "i": r2["items"]}, ensure_ascii=False, sort_keys=True)
+    check("결정적 출력", j1 == j2)
+
+    # --text 모드가 같은 결과를 내는가
+    with tempfile.TemporaryDirectory() as td:
+        p = os.path.join(td, "p.md")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write("<!-- RULES-JSON-BEGIN -->\n```json\n" + json.dumps(
+                {"rules": patterns["rules"], "citations": patterns["citations"]}, ensure_ascii=False) + "\n```\n<!-- RULES-JSON-END -->\n")
+        reloaded = load_patterns(p)
+        check("패턴 사전 재파싱", len(reloaded["rules"]) == len(patterns["rules"]))
+
+    for name, passed, detail in checks:
+        print(("PASS " if passed else "FAIL ") + name + (f"  [{detail}]" if detail else ""))
+    print("SELFTEST " + ("OK" if ok else "FAILED"))
+    return 0 if ok else 1
+
+
+# ---------------------------------------------------------------------------
+
+def build_parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(
+        description="고문서 훼손 빈칸(□) 추정 후보 생성기 — 원문은 고치지 않는다.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=__doc__)
+    ap.add_argument("--curation", help="curation.json 경로 (archive-tools-mcp 형식)")
+    ap.add_argument("--text", help='한 줄 텍스트 직접 입력 (예: --text "陰曆八月二十□行")')
+    ap.add_argument("--doc", help="문서 하나만: EP.02#2")
+    ap.add_argument("--ep", help="회차 하나만: EP.136")
+    ap.add_argument("--field", default="original", choices=["original", "read", "both"],
+                    help="스캔할 필드 (기본 original)")
+    ap.add_argument("--boxes", default=DEFAULT_BOXES, help="빈칸 문자 집합 (기본 □▢)")
+    ap.add_argument("--max-gap", type=int, default=3, help="코퍼스 교차 시 빈칸 최대 글자 수 (기본 3)")
+    ap.add_argument("--out", default="out", help="결과 폴더 (기본 out)")
+    ap.add_argument("--json-name", default="lacuna_results.json")
+    ap.add_argument("--md-name", default="lacuna_report.md")
+    ap.add_argument("--limit", type=int, default=0, help="앞에서 N개 빈칸만 (0=전체)")
+    ap.add_argument("--md-limit", type=int, default=14, help="대표 사례 개수")
+    ap.add_argument("--md-all", action="store_true", help="Markdown에 전체 빈칸 표 포함")
+    ap.add_argument("--json-only", action="store_true")
+    ap.add_argument("--patterns", help="patterns.md 경로 (기본 scripts/../references/patterns.md)")
+    ap.add_argument("--no-timestamp", action="store_true", help="생성 시각을 넣지 않는다(재현 비교용)")
+    ap.add_argument("--list-rules", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
+    return ap
+
+
+def main(argv=None) -> int:
+    args = build_parser().parse_args(argv)
+    if args.selftest:
+        return selftest()
+    return run(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

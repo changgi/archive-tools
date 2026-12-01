@@ -84,7 +84,8 @@ class Probe:
             if iserr:
                 err = 'isError=true: ' + t[:200]
         size = max((len(t.encode()) for t in texts), default=0)
-        ok = not err and size <= LIMIT and (expect is None or expect in texts[0]) and len(set(hashes)) == 1
+        wants = [] if expect is None else (list(expect) if isinstance(expect, (list, tuple)) else [expect])
+        ok = not err and size <= LIMIT and all(w in texts[0] for w in wants) and len(set(hashes)) == 1
         if not stable:
             ok = not err and size <= LIMIT
         self.results.append((label, ok, size, min(times) if times else 0, len(set(hashes)), err or ''))
@@ -115,7 +116,7 @@ def main():
     print(f'tools/list: {len(tools)}종')
     bad = []
     STATIC = {'curation_search', 'curation_item', 'curation_episode', 'curation_people', 'curation_timeline',
-              'curation_quotes', 'doc_type', 'curation_stats', 'health'}
+              'curation_quotes', 'doc_type', 'curation_lacuna', 'curation_stats', 'health'}
     for t in tools:
         an = t.get('annotations') or {}
         line = f'  - {t["name"]:18s} desc {len(t.get("description","")):4d}자  readOnly={an.get("readOnlyHint")} idempotent={an.get("idempotentHint")} openWorld={an.get("openWorldHint")}'
@@ -125,7 +126,7 @@ def main():
             bad.append(t['name'])
         if len(t.get('description', '')) > 1024:
             bad.append(t['name'] + '(설명 1024자 초과)')
-    p.results.append(('tools/list (12종 · readOnly/idempotent · openWorld=aks_* 3종 · 설명 ≤1024자)', len(tools) == 12 and not bad, 0, dt, 1, ','.join(bad)))
+    p.results.append(('tools/list (13종 · readOnly/idempotent · openWorld=aks_* 3종 · 설명 ≤1024자)', len(tools) == 13 and not bad, 0, dt, 1, ','.join(bad)))
 
     N = a.repeat
     p.check('curation_search("유관순") — 데이터에 없을 때 정직한 0건 안내', lambda: p.tool('curation_search', {'query': '유관순'}), N, expect='맞는 문서가 없습니다')
@@ -140,6 +141,10 @@ def main():
     p.check('curation_timeline(1592~1598)', lambda: p.tool('curation_timeline', {'year_from': 1592, 'year_to': 1598}), N, expect='연표')
     p.check('curation_quotes("농사")', lambda: p.tool('curation_quotes', {'query': '농사'}), N, expect='원문 인용')
     p.check('doc_type("홍패")', lambda: p.tool('doc_type', {'query': '홍패'}), N, expect='■ 홍패')
+    p.check('curation_lacuna("EP.02#2") — 二十□行 → 日', lambda: p.tool('curation_lacuna', {'id': 'EP.02#2'}), N, expect=('二十⟦□⟧行', '日 — 신뢰도 높음'))
+    p.check('curation_lacuna("EP.145#1") — 兼□□使 → 防禦', lambda: p.tool('curation_lacuna', {'id': 'EP.145#1'}), N, expect=('兼⟦□□⟧使', '防禦 — 신뢰도 중간'))
+    p.check('curation_lacuna(ep="145") — 편 단위 요약', lambda: p.tool('curation_lacuna', {'ep': '145'}), N, expect='최우선 후보')
+    p.check('curation_lacuna() — 데이터셋 개요', lambda: p.tool('curation_lacuna'), N, expect='빈칸')
     p.check('curation_stats()', lambda: p.tool('curation_stats'), N, expect='sha256')
     p.check('aks_catalog(group="문중", region="경주")', lambda: p.tool('aks_catalog', {'group': '문중', 'region': '경주'}), N, expect='소장처')
     p.check('aks_find("독락당")', lambda: p.tool('aks_find', {'query': '독락당'}), N, expect='독락당')

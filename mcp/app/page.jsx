@@ -8,6 +8,7 @@ const TOOLS = [
   ['curation_timeline', '726건 연표 — 1403~2000년'],
   ['curation_quotes', '종이에 적힌 문장 763곳 — 현대어(原文) 쌍'],
   ['doc_type', '문서 유형 사전 — 고신 · 홍패 · 준호구 · 명문 …'],
+  ['curation_lacuna', '훼손 빈칸(□) 추정 후보 — 근거 · 신뢰도 · 출처 · 원문 이미지'],
   ['curation_stats', '규모 · 분포 · 데이터 지문'],
   ['aks_catalog', '한국고문서자료관 소장처 173곳'],
   ['aks_find', '소장처 이름으로 찾기'],
@@ -28,13 +29,13 @@ export default function Page() {
 
       <h2 style={{ fontSize: 19, marginTop: 34 }}>연결 주소</h2>
       <pre style={{ background: '#fff', border: '1px solid #e6e1d6', borderRadius: 8, padding: '12px 14px', overflowX: 'auto' }}>https://archive-tools-mcp.vercel.app/api/mcp</pre>
-      <p style={{ color: '#555', fontSize: 14 }}>Streamable HTTP · stateless · 프로토콜 2025-06-18 · 도구 12종(전부 읽기 전용)</p>
+      <p style={{ color: '#555', fontSize: 14 }}>Streamable HTTP · stateless · 프로토콜 2025-06-18 · 도구 13종(전부 읽기 전용)</p>
 
       <h2 style={{ fontSize: 19, marginTop: 34 }}>무엇을 할 수 있나</h2>
       <div style={{ overflowX: 'auto' }}>
       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
         <caption style={{ captionSide: 'top', textAlign: 'left', fontSize: 13, color: '#555', paddingBottom: 6 }}>
-          도구 12종 — 전부 읽기 전용
+          도구 13종 — 전부 읽기 전용
         </caption>
         <thead>
           <tr>

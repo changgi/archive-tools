@@ -1,0 +1,18 @@
+{
+  "name": "lacuna-inference",
+  "version": "1.0.0",
+  "description": "고문서 훼손 빈칸(□) 근거 기반 추정 — 관용구·날짜·관직·전거·코퍼스 교차·원문 이미지. 원문은 고치지 않고 후보·근거·신뢰도만 낸다.",
+  "author": {
+    "name": "Song Chang-gi",
+    "email": "chgsong@naver.com",
+    "url": "https://github.com/changgi"
+  },
+  "keywords": [
+    "고문서",
+    "판독",
+    "빈칸",
+    "lacuna",
+    "archive",
+    "한국고문서자료관"
+  ]
+}

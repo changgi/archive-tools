@@ -149,6 +149,16 @@ CASES = [
     ('doc_type 한자 婚書', 'doc_type', {'query': '婚書'}, ['혼서', '찾지'], 'any'),
     ('doc_type 자모 ㅁㄴㅇ', 'doc_type', {'query': 'ㅁㄴㅇ'}, ['찾지 못했습니다', 'curation_search'], 'all'),
     ('health 그대로', 'health', {}, ['데이터 지문'], 'all'),
+    # ── 빈칸(□) 추정 ─────────────────────────────────────────────
+    ('curation_lacuna 인자 없음', 'curation_lacuna', {}, ['빈칸(□) 추정', 'curation_lacuna(id='], 'all'),
+    ('curation_lacuna 없는 문서', 'curation_lacuna', {'id': 'EP.999#1'}, ['찾지 못했습니다', '1~200'], 'all'),
+    ('curation_lacuna 빈칸 없는 문서', 'curation_lacuna', {'id': 'EP.17#1'}, ['없습니다', 'field="read"'], 'all'),
+    ('curation_lacuna 없는 편', 'curation_lacuna', {'ep': 'EP.999'}, ['찾지 못했습니다'], 'all'),
+    ('curation_lacuna field=99', 'curation_lacuna', {'id': 'EP.02#2', 'field': '99'}, ['field는', 'original'], 'all'),
+    ('curation_lacuna field 대문자', 'curation_lacuna', {'id': 'EP.02#2', 'field': 'ORIGINAL'}, ['二十⟦□⟧行'], 'all'),
+    ('curation_lacuna max_candidates=9', 'curation_lacuna', {'id': 'EP.02#2', 'max_candidates': 9},
+     ['범위를 벗어나', '5'], 'all'),
+    ('curation_lacuna 가장 큰 문서', 'curation_lacuna', {'id': 'EP.06#7'}, ['빈칸', '원문 이미지'], 'all'),
 ]
 
 
@@ -165,6 +175,7 @@ def latency_runs(c, per_tool, n, skip_live):
         'aks_catalog': ('aks_catalog', {'group': '문중', 'region': '경주'}),
         'aks_find': ('aks_find', {'query': '독락당'}),
         'health': ('health', {}),
+        'curation_lacuna': ('curation_lacuna', {'id': 'EP.02#2'}),
         'aks_manifest': ('aks_manifest', {'name': '경주 옥산 여주이씨 독락당', 'limit': 10, 'pages': 0}),
     }
     out = {}

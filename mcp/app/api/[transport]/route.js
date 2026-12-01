@@ -1,15 +1,19 @@
 // archive-tools 원격 MCP 서버 — Streamable HTTP(stateless), 프로토콜 2025-06-18.
 //   큐레이션: curation_* — 「고문서 한 장」 200편 · 문서 726건 · 인용 763곳 · 인물 258명(오프라인 데이터셋)
+//             curation_lacuna — 훼손 빈칸(□) 추정 후보(관용구·정형·전거·코퍼스 교차·원문 이미지)
 //   실시간  : aks_*       — 한국고문서자료관(archive.aks.ac.kr) 소장처·문서 트리 읽기
-//   도구 12종 · 전 도구 readOnly / idempotent · openWorld는 aks_*(실시간 자료관 조회) 3종만 · 응답 24KB 한도 · 같은 입력 → 같은 바이트
+//   도구 13종 · 전 도구 readOnly / idempotent · openWorld는 aks_*(실시간 자료관 조회) 3종만 · 응답 24KB 한도 · 같은 입력 → 같은 바이트
 import { z } from 'zod';
 import { createMcpHandler } from 'mcp-handler';
 import {
-  DATA, DOCS, DATASET_SHA256, GALLERY, CATALOG_COLLECTIONS, CATALOG,
+  DATA, DOCS, EPISODES, DATASET_SHA256, GALLERY, CATALOG_COLLECTIONS, CATALOG,
   searchDocs, findDoc, docRef, episodeByKey, episodeOf, docsOfEpisode, linksOf,
   peopleSearch, timelineDocs, quotesSearch, glossaryLookup, examplesOfType,
 } from '../../../lib/core.js';
 import { text, clamp, cut, oneLine, excerpt } from '../../../lib/text.js';
+import {
+  buildCorpus, buildCitationCorpus, lacunaToolText,
+} from '../../../lib/lacuna.js';
 import * as aks from '../../../lib/aks.js';
 
 export const maxDuration = 60;
@@ -48,7 +52,7 @@ const withNotes = (s, notes) => (notes.filter(Boolean).length ? `${s}\n\n※ ${n
 
 const TOOLS = [
   'curation_search', 'curation_item', 'curation_episode', 'curation_people', 'curation_timeline',
-  'curation_quotes', 'doc_type', 'curation_stats', 'aks_catalog', 'aks_find', 'aks_manifest', 'health',
+  'curation_quotes', 'doc_type', 'curation_lacuna', 'curation_stats', 'aks_catalog', 'aks_find', 'aks_manifest', 'health',
 ];
 
 const linkBlock = (d, ep) => {
@@ -113,12 +117,34 @@ function itemBody(d, part, maxChars) {
   return rows.join('\n');
 }
 
+// ── 빈칸(□) 추정 — 코퍼스·전거 색인은 처음 부를 때 한 번만 만든다 ──────────
+let _lacuna = null;
+function lacunaIndex() {
+  if (!_lacuna) {
+    _lacuna = {
+      corpus: buildCorpus(DOCS, docRef),
+      cites: buildCitationCorpus(),
+      iiif: new Map(EPISODES.map((e) => [e.ep, e.iiif || ''])),
+    };
+  }
+  return _lacuna;
+}
+
+const LACUNA_FIELD_HELP = 'field는 "original" · "read" · "all" 가운데 하나입니다'
+  + '\n- original: 판독 전 원문(기본) · read: 판독문 · all: 둘을 함께';
+const pickField = (v) => {
+  const s = String(v == null ? '' : v).trim().toLowerCase();
+  if (!s) return { value: 'original' };
+  if (['original', 'read', 'all'].includes(s)) return { value: s };
+  return { error: `${LACUNA_FIELD_HELP}(받은 값 '${v}').` };
+};
+
 const handler = createMcpHandler(
   (server) => {
     const _tool = server.tool.bind(server);
     // 정적 데이터셋(curation_* · doc_type · health)은 외부 세계를 건드리지 않는다 — aks_* 3종만 openWorld
     const STATIC = new Set(['curation_search', 'curation_item', 'curation_episode', 'curation_people',
-      'curation_timeline', 'curation_quotes', 'doc_type', 'curation_stats', 'health']);
+      'curation_timeline', 'curation_quotes', 'doc_type', 'curation_lacuna', 'curation_stats', 'health']);
     server.tool = (name, desc, schema, cb) => _tool(name, desc.slice(0, 1024), schema, {
       title: name, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: !STATIC.has(name),
     }, async (args) => clamp(await cb(args)));
@@ -346,7 +372,36 @@ const handler = createMcpHandler(
         return text(rows.filter(Boolean).join('\n'));
       });
 
-    // ── 8. 통합 통계 ────────────────────────────────────────────────
+    // ── 8. 빈칸(□) 추정 후보 ───────────────────────────────────────
+    server.tool('curation_lacuna',
+      '고문서 훼손 빈칸(□)의 추정 후보 — 원문은 그대로 두고 근거 · 신뢰도 · 출처(EP.xx#y) · 원문 이미지 주소를 함께 낸다. 근거는 ① 관용구·서간 투식 ② 날짜·간지·관직·수량 정형 ③ 경전 인용 ④ 같은 데이터셋 다른 문서와의 문맥 교차 ⑤ 원문 이미지(사람 확인). id로 문서 하나("EP.02#2"), ep로 편 하나("145")의 □ 있는 문서 요약. 결과는 “미확정 참고용 가설”이며 원문 판독이 아니다. 예: curation_lacuna(id="EP.02#2") → 陰曆八月二十□行 의 후보 日(신뢰도 높음).',
+      {
+        id: z.string().default('').describe('문서 ID — 자료ID 또는 "EP.02#2"(편#순서). 비우면 ep로 편 단위 요약'),
+        ep: z.string().default('').describe('편 번호 또는 폴더 이름 (예: "145", "EP.145") — id 없이 그 편에서 □가 있는 문서를 요약'),
+        field: looseSchema('original=판독 전 원문(기본) · read=판독문 · all=둘 다', 'original'),
+        max_candidates: numSchema('보여 줄 후보 수 (1~5, 기본 3)'),
+      },
+      async ({ id, ep, field, max_candidates }) => {
+        const f = pickField(field);
+        if (f.error) return text(f.error);
+        const mc = intArg(max_candidates, { min: 1, max: 5, fallback: 3, label: 'max_candidates' });
+        if (mc.error) return text(mc.error);
+        const idx = lacunaIndex();
+        const out = lacunaToolText({
+          docs: DOCS,
+          docRef,
+          findDoc,
+          episodeByKey,
+          docsOfEpisode,
+          iiifOf: (d) => idx.iiif.get(d.ep) || '',
+          corpus: idx.corpus,
+          cites: idx.cites,
+          counts: { episodes: C.episodes, episodes_pre_series: C.episodes_pre_series, docs: C.docs, docs_pre_series: C.docs_pre_series },
+        }, { id, ep, field: f.value, maxCandidates: mc.value });
+        return text(withNotes(out, [mc.note]));
+      });
+
+    // ── 9. 통합 통계 ────────────────────────────────────────────────
     server.tool('curation_stats',
       '「고문서 한 장」 데이터셋의 규모와 분포 — 편·문서·소장처·연대 범위·판독 한자·인용·인물 수, 문서 유형·세기·소장처 종류·지역 분포, 검토 진행 상황. 데이터의 지문(SHA-256)도 함께 준다.',
       {},
@@ -395,7 +450,7 @@ const handler = createMcpHandler(
         return text(lines.filter((x) => x !== '').join('\n'));
       });
 
-    // ── 9. 소장처 목록 ──────────────────────────────────────────────
+    // ── 10. 소장처 목록 ─────────────────────────────────────────────
     server.tool('aks_catalog',
       '한국고문서자료관(archive.aks.ac.kr) 소장처 목록 173곳 — 문중 · 서원향교 · 박물관도서관 · 공공기관 · 사찰 · 촌락 · 개인. 분류·지역·이름으로 걸러 본다. 소장처를 고르면 aks_manifest로 그 안의 문서 목록을 읽는다.',
       {
@@ -424,7 +479,7 @@ const handler = createMcpHandler(
           + '\n\n※ 문서 목록은 실시간 조회입니다(사이트 응답에 따라 시간이 걸릴 수 있음).');
       });
 
-    // ── 10. 소장처 이름 찾기 ─────────────────────────────────────────
+    // ── 11. 소장처 이름 찾기 ────────────────────────────────────────
     server.tool('aks_find',
       '소장처 이름으로 한국고문서자료관 찾기 — "동춘당 송준길", "독락당", "경성당"처럼 부르는 이름으로 후보와 data_url을 찾는다. aks_manifest에 이름을 그대로 넘겨도 된다.',
       {
@@ -448,7 +503,7 @@ const handler = createMcpHandler(
           + '\n\n※ aks_manifest는 이 소장처의 문서 트리를 실시간으로 읽습니다.');
       });
 
-    // ── 11. 소장처 문서 목록(실시간) ─────────────────────────────────
+    // ── 12. 소장처 문서 목록(실시간) ────────────────────────────────
     server.tool('aks_manifest',
       '한국고문서자료관 소장처 안의 문서 목록을 실시간으로 읽는다 — 문서마다 자료ID · 문서명 · 페이지 수 · 원본 뷰어 링크. 정규식 match로 문서를 골라낼 수 있다(예: "유지|소지|명문"). 목록만 필요하면 pages=0(빠름), 페이지 수까지 보려면 pages=8~20.',
       {
@@ -527,7 +582,7 @@ const handler = createMcpHandler(
           + `\n※ 수집·내려받기는 이 저장소의 harvest.py(플러그인)로 합니다. 이 도구는 읽기 전용 조회입니다.`);
       });
 
-    // ── 12. 헬스체크 ────────────────────────────────────────────────
+    // ── 13. 헬스체크 ───────────────────────────────────────────────
     server.tool('health',
       '이 서버의 상태 — 버전 · 도구 목록 · 데이터셋 지문과 규모 · 자료관 실시간 접속(probe=true일 때). 심사·점검용이며, probe 없이 부르면 언제나 같은 값이 나온다.',
       {
@@ -550,7 +605,7 @@ const handler = createMcpHandler(
       });
   },
   {
-    instructions: '한국 기록·고문서 조사용 커넥터입니다. (1) 「고문서 한 장」 200편 · 문서 726건의 판독·번역·해제·이야기를 찾을 때는 curation_search → curation_item 순서로 부르고, 원문 인용은 curation_quotes를 쓰세요. (2) 한국고문서자료관(archive.aks.ac.kr) 원본을 직접 훑을 때는 aks_find/aks_catalog로 소장처를 찾고 aks_manifest로 문서 목록을 읽으세요. (3) 판독·번역·해제는 데이터에 있는 문자열만 인용하고 새로 지어내지 마세요. 특히 한자 원문은 데이터에 있는 것만 옮기세요. (4) 검토 칸이 비어 있는 문서는 "사람 대조 전 초안"이라고 밝히세요. (5) 고문서 이미지의 이용·재배포는 소장처 동의가 필요합니다(응답의 링크 안내). (6) 응답은 24KB 한도라 limit·max_chars·part로 나눠 받으세요.',
+    instructions: '한국 기록·고문서 조사용 커넥터입니다. (1) 「고문서 한 장」 200편 · 문서 726건의 판독·번역·해제·이야기를 찾을 때는 curation_search → curation_item 순서로 부르고, 원문 인용은 curation_quotes를 쓰세요. (2) 훼손·마모로 읽지 못한 □(빈칸)은 curation_lacuna로 근거·신뢰도·출처·원문 이미지가 붙은 추정 후보를 받으세요 — 원문의 □는 그대로 두고, 후보는 “미확정 참고용 가설”로만 쓰세요. (3) 한국고문서자료관(archive.aks.ac.kr) 원본을 직접 훑을 때는 aks_find/aks_catalog로 소장처를 찾고 aks_manifest로 문서 목록을 읽으세요. (4) 판독·번역·해제는 데이터에 있는 문자열만 인용하고 새로 지어내지 마세요. 특히 한자 원문은 데이터에 있는 것만 옮기세요. (5) 검토 칸이 비어 있는 문서는 "사람 대조 전 초안"이라고 밝히세요. (6) 고문서 이미지의 이용·재배포는 소장처 동의가 필요합니다(응답의 링크 안내). (7) 응답은 24KB 한도라 limit·max_chars·part로 나눠 받으세요.',
   },
   { basePath: '/api' },
 );

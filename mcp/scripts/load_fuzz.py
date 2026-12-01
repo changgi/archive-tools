@@ -76,6 +76,8 @@ CALLS = [
     ('curation_item', {'id': 'EP.124#2', 'part': 'story'}),
     ('curation_stats', {}),
     ('health', {}),
+    ('curation_lacuna', {'id': 'EP.02#2'}),
+    ('curation_lacuna', {'ep': '145'}),
 ]
 
 

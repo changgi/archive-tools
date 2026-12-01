@@ -8,7 +8,7 @@ Claude 플러그인(`plugins/aks-archive-harvester`)은 그대로입니다.
 |---|---|
 | 엔드포인트 | `https://archive-tools-mcp.vercel.app/api/mcp` |
 | 프로토콜 | MCP **2025-06-18** · Streamable HTTP · **stateless**(세션 없이 매 요청 독립) |
-| 도구 | **12종** — 전부 `readOnlyHint` · `idempotentHint` · `openWorldHint`는 `aks_*` 3종만 true |
+| 도구 | **13종** — 전부 `readOnlyHint` · `idempotentHint` · `openWorldHint`는 `aks_*` 3종만 true |
 | 응답 | 24KB 이내 · 같은 입력 → 같은 바이트(정렬 고정 · 시각 값 없음) |
 | 실행 리전 | 서울(icn1) — 국내 공공 사이트 정상 접근용 |
 | 실측 기록 | [VERIFICATION.md](VERIFICATION.md) — 데이터 재생성 바이트 일치 · 정적 21건 · 엔드포인트 19건 · MCP 클라이언트 14건 · **골든 평가 10문항 10/10** · **엣지케이스 46건 46/46** |
@@ -24,11 +24,24 @@ Claude 플러그인(`plugins/aks-archive-harvester`)은 그대로입니다.
 | | `curation_timeline` | 726건 연표(1403–2000) |
 | | `curation_quotes` | 문서 위 문장 763곳 — "현대어(原文)" 쌍 |
 | | `doc_type` | 문서 유형 사전(79항목) + 유형별 실제 문서 |
+| | `curation_lacuna` | 훼손 빈칸(□) **추정 후보** — 근거 5종 · 신뢰도 · 출처(EP.xx#y) · 원문 이미지. 원문은 고치지 않음 |
 | | `curation_stats` | 규모 · 분포 · 데이터 지문 |
 | 실시간 | `aks_catalog` | 한국고문서자료관 소장처 173곳 |
 | | `aks_find` | 이름으로 소장처 찾기 |
 | | `aks_manifest` | 소장처 안의 문서 목록(자료ID · 문서명 · 페이지 수 · 원본 뷰어) — 실시간 |
 | 상태 | `health` | 버전 · 도구 목록 · 데이터 지문 · (선택) 자료관 접속 |
+
+## 빈칸(□) 추정 — `curation_lacuna`
+
+훼손·마모로 읽지 못한 `□`에 대해 **원문은 그대로 두고** 근거·신뢰도·출처·원문 이미지가 붙은
+가설만 냅니다. 근거는 ① 관용구·서간 투식 ② 날짜·간지·관직·수량 정형 ③ 전거 ④ 같은 데이터셋
+다른 문서와의 문맥 교차 ⑤ 원문 이미지(사람이 확인) 다섯 가지입니다.
+
+- 엔진: `lib/lacuna.js` (파이썬 `plugins/lacuna-inference/…/scripts/lacuna_infer.py` 를 그대로 옮긴 것 — 671자리 실측 대조 0건 불일치)
+- 규칙 사전의 단일 출처: `plugins/lacuna-inference/skills/lacuna-inference/references/patterns.md`
+  → `python3 scripts/sync_lacuna_rules.py` 가 `lib/lacuna_rules.js` 를 만듭니다(CI가 동기화 대조).
+- `curation_lacuna(id="EP.02#2")` → `陰曆八月二十□行` 의 후보 **日**(신뢰도 높음),
+  `curation_lacuna(ep="145")` → 그 편에서 □가 있는 문서 요약, 인자 없이 → 데이터셋 개요.
 
 ## 데이터는 어디서 오나
 
@@ -53,7 +66,7 @@ python3 scripts/build_dataset.py     # 데이터셋 재생성(같은 저장소 �
 node scripts/ci-verify.mjs           # 정적 검증 21건
 npx next build && npx next start -p 3111
 python3 scripts/verify_endpoint.py --url http://127.0.0.1:3111/api/mcp --repeat 3
-node scripts/client-check.mjs         # 실제 MCP 클라이언트(SDK)로 붙어 도구 12종 호출
+node scripts/client-check.mjs         # 실제 MCP 클라이언트(SDK)로 붙어 도구 13종 호출
 python3 scripts/stress_edge.py        # 엣지케이스 46건 + 도구별 min/median/p95 (운영 기본)
 python3 evals/golden_10.py            # 골든 평가 10문항(운영 기본)
 ```
@@ -64,7 +77,7 @@ CI는 `mcp/ci/mcp-verify.yml`(데이터 재생성 대조 · 정적 21건 · 빌�
 너무 긴 질의는 무엇을 고쳐 다시 부르면 되는지 알려 주고, `aks_manifest`의 `data_url`은
 `archive.aks.ac.kr`만 받습니다(서버가 다른 주소를 대신 열지 않도록).
 
-`verify_endpoint.py`는 initialize · tools/list · 도구 12종 실호출 · **같은 질의 여러 번 실행해
+`verify_endpoint.py`는 initialize · tools/list · 도구 13종 실호출 · **같은 질의 여러 번 실행해
 바이트 일치** · 24KB 한도 · 세션 헤더 없이 동작을 확인합니다. 운영 URL을 그대로 넣어 점검할 수 있습니다.
 
 ## 배포 (Vercel 빌드 CPU 0원)
