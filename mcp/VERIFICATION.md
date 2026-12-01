@@ -520,3 +520,117 @@ RESULT: 부하 PASS · 퍼징 19/19 PASS · 생존 PASS
 - `deploy-prebuilt` run [46695342873](https://github.com/changgi/archive-tools/actions/runs/46695342873) — **success**
 - 운영 재실측: `verify_endpoint.py --repeat 3` **23/23** · `golden_10.py` **10/10 + 도구 계약 3/3** · `stress_edge.py` **54/54** · `load_fuzz.py` 부하 **30/30** · 퍼징 **19/19** · 생존 PASS
 - `curation_lacuna(id="EP.145#1", field="all")` → `1) [original] …` · `2) [read] …` (2,372B)
+
+---
+
+## 12. v1.1.0 — 빈칸 추정 정밀도 재편 · 실시간 체험관 · 증빙 PDF 동기화 — 2026-12-02 (운영)
+
+이번 판에서 `curation_lacuna`를 **v1.1.0**으로 올리고, 발표 허브에 **실시간 체험관**(`presentation/lacuna.html`)을 붙였습니다.
+원문 불변 원칙과 도구 계약(입력·응답 상한·readOnly/idempotent/openWorld)은 그대로입니다.
+
+### 12-1. 엔진 변경 — 측정값
+
+| 항목 | v1.0.0 | v1.1.0 |
+|---|---:|---:|
+| 원문 필드 자동 후보 | 315 / 619 | **262 / 619** |
+| 원문+판독 자동 후보 | 396 / 756 | **339 / 756** |
+| 신뢰도 높음 / 중간(원문+판독) | 8 / 18 | **12 / 17** |
+| 규칙 수 | 17 | **34** |
+| Python↔JS 불일치 | 671자리 대조(수기) | **748문서 · 808자리 · 0건** (`mcp/scripts/lacuna_parity.mjs`) |
+
+- **줄어든 후보는 우연 일치였습니다.** 걸러낸 72자리 가운데 **66자리**가 판독 불확실 표시 `(?)`·`(…)`에 바로 붙은 자리로,
+  예전 판은 그 표기를 글자로 세어 `乎` 같은 후보를 냈습니다(예: `寺之巨擘□□(?)常指之曰` → `乎`). 새 근거로 15자리가 새로 붙었습니다.
+- **오답 1건 확인·수정:** `兼□□使爲差定事`가 `行節制使`(行節制使)에 끌려가 `制`를 내던 것을, 빈칸 바로 앞 글자 일치를 필수 조건으로 두어 잡았습니다.
+  `EP.145#1` → **防禦(높음 0.82)**. (`verify_endpoint.py`·`golden_10.py` 기대값을 '높음'으로 갱신)
+- **규칙 17종 추가:** `gyeomsa`(兼防禦·節制·察理使) · `moon-yun`(閏二月~) · `sijin`(□時) · `gyeong`(□更) · `pumgye`(正·從□品) ·
+  `jeung-daebu`(贈□大夫) · `baek-mun`(爲白有·乎) · `sang-go-sa`(爲相考事) · `sang-baek`/`ha-gam`/`yeo-man`/`bul-bi`/`ang-deok`(간찰) ·
+  `seo-ryu`/`do-seo`(着署·圖署) · `ho-gu-tong`(第□統) · `nab-bok`(□卜).
+- **문서 유형 정합(`types`)**: 간찰 투식은 편지·간찰류, 공문 투식은 소지·전령류에서만 적용 — `시권(試券)`의 `□惟`를 伏惟로 오인하지 않습니다.
+- **손상 문맥 내성**: 원문 쪽에 글자가 하나 더 남은 자리(삭제 1)를 문맥이 길 때만 대조(`二所□場內` → **東**, `二所東場內`).
+
+### 12-2. Python ↔ JS 1:1 대조 — 748문서 · 808자리 · 불일치 0건
+
+```
+$ python3 plugins/lacuna-inference/…/lacuna_infer.py --curation mcp/data/curation.json --field both --out out --json-only
+문서 191/748건, 빈칸 1,059자(756자리), 후보 339개 (높음 12, 중간 17, 낮음 310)
+
+$ node scripts/lacuna_parity.mjs --python out/lacuna_results.json
+문서 748 · □가 있는 문서 191 · 빈칸 808 · 후보 있는 빈칸 339
+대조 808건 · 불일치 0건
+```
+
+대조 항목: 문서 키 · 필드 · 줄 · 열 · 빈칸 길이 · 문맥(`⟦□⟧`) · 후보(글자·점수·신뢰도·근거 규칙·코퍼스 출처·전거·병렬).
+
+### 12-3. 정적 검증 — 26건 전부 통과
+
+```
+$ node mcp/scripts/ci-verify.mjs
+  ✓ 빈칸 규칙 사전 동기화(규칙 34 · 전거 10)
+  ✓ curation_lacuna("EP.02#2") → 日(높음)
+  ✓ curation_lacuna("EP.145#1") → 防禦(높음)
+  ✓ 빈칸 추정이 데이터를 고치지 않음(원문 불변)
+  전부 통과 26건
+```
+
+`python3 mcp/scripts/sync_lacuna_rules.py --check` → `lacuna_rules.js 동기화 정상 — 규칙 34개 · 전거 10개`.
+
+### 12-4. 체험관 `presentation/lacuna.html`
+
+- 방문자 브라우저가 `https://archive-tools-mcp.vercel.app/api/mcp` 를 **JSON-RPC**(`tools/call` · `curation_lacuna`)로 직접 호출합니다.
+  서버에 교차 출처 헤더를 넣었습니다(`OPTIONS` 204 · `Access-Control-Allow-Origin: *` · 허용 헤더 `Content-Type, Accept, MCP-Protocol-Version, Mcp-Session-Id, Last-Event-ID`).
+- 191건 문서 선택기 · 대표 사례 4개 · 문맥 `⟦□⟧` 강조 · 후보·신뢰도·근거·IIIF 링크 렌더링 · 오프라인/CORS 폴백 · 응답 원문 토글.
+- 라이브 확인: `EP.02#2` → 日(높음 0.62) · `EP.145#1` → 防禦(높음 0.82). 허브(`presentation/index.html`)에 카드 연결.
+- 손 화면 점검(390×844, `tools/web-ui-audit.py`):
+  ```
+  $ python3 tools/web-ui-audit.py --shot-dir browser/audit \
+      --url https://changgi.github.io/archive-tools/presentation/lacuna.html
+  뷰포트 390×844 · 문서 폭 390 · 누를 것 13개 · OK — 결함 없음
+  RESULT: PASS — 1/1곳 점검
+  ```
+  (허브 `index.html`·`deck.html`도 같은 날 390×844 **PASS 2/2**)
+
+### 12-5. 배포 — commit `a897fba9`
+
+| 워크플로 | 실행 | 결과 |
+|---|---|---|
+| `mcp` | [46756418475](https://github.com/changgi/archive-tools/actions/runs/46756418475) | **success** |
+| `deploy-prebuilt` | [46756418527](https://github.com/changgi/archive-tools/actions/runs/46756418527) | **success** |
+| `pages` | [46757707256](https://github.com/changgi/archive-tools/actions/runs/46757707256) | **success** |
+| `selftest` | [46757710599](https://github.com/changgi/archive-tools/actions/runs/46757710599) | **success** (plugin 6 job) |
+
+첫 푸시(`e3bf2a9e`)에서 `mcp`가 **실패**했습니다 — `verify_endpoint.py`의 `EP.145#1` 기대값이 `防禦 — 신뢰도 중간`이었는데
+엔진이 정확해져 `높음`을 냈기 때문입니다. 기대값을 `높음`으로 갱신(`5bb8a91f`)한 뒤 전 워크플로가 통과했습니다.
+
+### 12-6. 운영 재실측 — 2026-12-02 07:1x (KST)
+
+```
+verify_endpoint.py --repeat 5   PASS — 23/23건 · 같은 질의 5회 바이트 일치(해시 1개)
+golden_10.py                    PASS — 10/10문항 · 도구 계약 3/3 (25회 호출)
+stress_edge.py --repeat 5       PASS — 엣지케이스 54/54건 · 모호한 안내 0건
+load_fuzz.py --parallel 15 --rounds 3
+                                부하 PASS — 45/45 HTTP 200 · p50 193ms · p95 351ms · 최대 670ms · 오류 0
+                                퍼징 19/19 PASS · 생존 PASS (health 200 · 180ms)
+```
+
+교차 출처 실측:
+
+```
+OPTIONS /api/mcp  → 204 · Access-Control-Allow-Origin: * · Allow-Methods GET, POST, DELETE, OPTIONS
+POST    /api/mcp  → 200 · Access-Control-Allow-Origin: * · curation_lacuna("EP.145#1") → 防禦 — 신뢰도 높음 (0.82)
+```
+
+### 12-7. 증빙 PDF·드라이브·제출 탭 동기화
+
+- 증빙 PDF 재조판 — **8쪽**(9-4절 「13번째 도구 curation_lacuna — 읽지 못한 글자(□) 추정」 신설, 13도구·계약 23/23·골든 10+3·엣지 54/54로 갱신).
+  전 페이지 육안 검수. 조판 도구 결함 2건 수정: HTML 주석 노출, 코드 스팬의 한자 미표시(모노 글꼴에 한자 없음).
+- `presentation/files/` 와 `downloads/be_my_agent_2026/` 동일본 · SHA-256 `4d92ef72…3bcb9`.
+- 구글 드라이브 `peacle/2026_비마이에이전트_공모전/01_최종제출_문서_archive-tools`
+  — 증빙 PDF(`1OPd4pv…`)·MD(`1tTlP4R…`)를 `--replace` 로 교체, 다시 내려받아 SHA-256 일치 확인(양쪽 동일).
+- AIFactory 아레나 「2026 비 마이 에이전트」 제출 탭 — **④ 기타 증빙·설명 자료만** 교체(203KB → **119KB** · 12월 2일 07:18 · 기록 5).
+  ① 기획(제안)서(1.1MB · 06:43)는 그대로 두었습니다. 제출본을 다시 내려받아 SHA-256 `4d92ef72…` 일치 확인.
+  증빙: `downloads/be_my_agent_2026/_verify/aifactory_slot4_before_2026-12-02.png` · `…_after_2026-12-02.png`.
+
+### 12-8. 이번 판에서도 그대로인 것
+
+- 원문·판독 데이터 변경 **0건** (CI가 매 실행 `docs` 원문을 비교) · 데이터 지문 `sha256 5fe988d2…`
+- 도구 13종 전부 readOnly · idempotent · `openWorld`는 `aks_*` 3종만 · 응답 24KB 상한 · 같은 입력 → 같은 바이트
