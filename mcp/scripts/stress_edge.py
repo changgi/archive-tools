@@ -159,6 +159,25 @@ CASES = [
     ('curation_lacuna max_candidates=9', 'curation_lacuna', {'id': 'EP.02#2', 'max_candidates': 9},
      ['범위를 벗어나', '5'], 'all'),
     ('curation_lacuna 가장 큰 문서', 'curation_lacuna', {'id': 'EP.06#7'}, ['빈칸', '원문 이미지'], 'all'),
+    # ── 빈칸(□) 추정 — 임의 텍스트(text=) ──────────────────────────
+    ('text 공백만', 'curation_lacuna', {'text': '   '}, ['text가 비었습니다', '예:'], 'all'),
+    ('text 줄바꿈·탭만', 'curation_lacuna', {'text': '\n\t  \n'}, ['text가 비었습니다'], 'all'),
+    ('text □ 없음', 'curation_lacuna', {'text': '陰曆八月二十行 景孝殿忌辰祭'}, ['□(빈칸)가 없습니다', '□로 바꿔'], 'all'),
+    ('text 2,001자(상한 초과)', 'curation_lacuna', {'text': '□' * 2001}, ['2,000자까지입니다', '2,001자'], 'all'),
+    ('text 2,000자(상한 바로 아래)', 'curation_lacuna', {'text': '陰曆八月二十□行' + '景孝殿忌辰祭親行時' * 60},
+     ['직접 입력', '빈칸'], 'all'),
+    ('text □만 있음', 'curation_lacuna', {'text': '□□□'}, ['직접 입력', '원문 □ 불변'], 'all'),
+    ('text 이모지·기호 섞임', 'curation_lacuna', {'text': '😀□📜 !!'}, ['직접 입력', '원문 □ 불변'], 'all'),
+    ('text 여러 줄', 'curation_lacuna', {'text': '崇禎紀元後四乙卯三月□日\n嘉善大夫行龍驤衛副護軍鄭□'},
+     ['직접 입력', '2자리'], 'all'),
+    ('text + 없는 문서 id', 'curation_lacuna', {'id': 'EP.999#1', 'text': '兼□□使'},
+     ['찾지 못했습니다', '1~200'], 'all'),
+    ('text + 있는 문서 id (id 우선)', 'curation_lacuna', {'id': 'EP.02#2', 'text': '兼□□使'},
+     ['二十⟦□⟧行', 'id·ep를 먼저'], 'all'),
+    ('text + doc_type 모르는 유형', 'curation_lacuna', {'text': '兼□□使爲差定事', 'doc_type': '없는유형'},
+     ['직접 입력', '유형 없는유형'], 'all'),
+    ('text + field=read(무시해도 안전)', 'curation_lacuna', {'text': '兼□□使爲差定事', 'field': 'read'},
+     ['직접 입력'], 'all'),
 ]
 
 

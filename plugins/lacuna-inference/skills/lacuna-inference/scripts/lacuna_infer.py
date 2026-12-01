@@ -17,6 +17,7 @@ lacuna_infer.py — 고문서 훼손 빈칸(□) 근거 기반 추정 후보 생
   python3 lacuna_infer.py --curation curation.json --out out
   python3 lacuna_infer.py --curation curation.json --field both --doc EP.02#2
   python3 lacuna_infer.py --text "陰曆八月二十□行 景孝殿忌辰祭"
+  python3 lacuna_infer.py --text "兼□□使爲差定事" --ref-curation curation.json --doc-type 전령
   python3 lacuna_infer.py --curation curation.json --ep EP.136 --limit 20
   python3 lacuna_infer.py --selftest
   python3 lacuna_infer.py --list-rules
@@ -32,8 +33,10 @@ import re
 import sys
 from bisect import bisect_right
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 DEFAULT_BOXES = "□▢"
+MAX_QUERY_TEXT = 2000          # 임의 텍스트(text=) 입력 상한 — 넘으면 한국어 안내로 거부
+QUERY_DISCLAIMER = "미확정 추정 가설 — 원문 □ 불변"
 WARNING = "미확정 참고용 — 원문 이미지 대조와 사람 검토 없이 인용·전시·간행에 쓰지 않는다."
 STRENGTH = {"high": 0.62, "medium": 0.44, "low": 0.26}
 CONF_HIGH, CONF_MID = 0.62, 0.38
@@ -530,12 +533,20 @@ def parallel_candidates(text: str, offset: int, run: int, boxes: str) -> list[di
 
 
 def analyze(docs: list[dict], episodes: dict, patterns: dict, fields: tuple[str, ...],
-            boxes: str, max_gap: int, only: dict | None = None) -> dict:
+            boxes: str, max_gap: int, only: dict | None = None,
+            corpus_source: list[dict] | None = None) -> dict:
+    """문서 목록을 훑어 빈칸마다 후보를 낸다.
+
+    corpus_source 를 주면 **분석 대상은 docs 뿐이지만 교차 검색 기준 코퍼스는 corpus_source** 로 만든다.
+    임의 텍스트(text=) 추론이 코퍼스 748건을 기준으로 문맥을 찾게 하려고 둔 갈래다(원문 불변은 그대로).
+    """
     keys = assign_keys(docs)
     # 1) 코퍼스 구성 (판독이 있으면 판독을, 없으면 원문을 쓴다 — 문서당 한 벌)
+    corpus_docs = docs if corpus_source is None else corpus_source
+    corpus_keys = keys if corpus_source is None else assign_keys(corpus_docs)
     corpus_entries = []
-    for i, d in enumerate(docs):
-        key = keys[i]
+    for i, d in enumerate(corpus_docs):
+        key = corpus_keys[i]
         for f in FIELD_ORDER:
             t = d.get(f) or ""
             if t:
@@ -616,14 +627,56 @@ def analyze(docs: list[dict], episodes: dict, patterns: dict, fields: tuple[str,
     }
 
 
+def query_text_doc(text: str, doc_type: str = "") -> dict:
+    """임의 텍스트 한 건을 코퍼스 문서와 같은 모양으로 감싼다(키는 TEXT#1)."""
+    return {"ep": "TEXT", "o": 1, "title": "직접 입력한 한문", "type": doc_type or "", "year": None,
+            "read": "", "original": text, "viewer": "", "img": ""}
+
+
+def analyze_text(text: str, doc_type: str = "", patterns: dict | None = None,
+                 ref_docs: list[dict] | None = None, ref_episodes: dict | None = None,
+                 boxes: str = DEFAULT_BOXES, max_gap: int = 3) -> dict:
+    """id·ep 없이 임의 텍스트만으로 추론한다 — 같은 엔진, 같은 점수, 같은 구조.
+
+    ref_docs 를 주면 그 코퍼스(예: 「고문서 한 장」 748건)의 문맥 대조를 근거로 쓴다.
+    주지 않으면 입력 텍스트 한 건만으로 보므로 ① ② 규칙 근거만 남는다.
+    """
+    patterns = patterns if patterns is not None else load_patterns(None)
+    doc = query_text_doc(text, doc_type)
+    return analyze([doc], ref_episodes or {}, patterns, ("original",), boxes, max_gap, None,
+                   corpus_source=ref_docs)
+
+
+def text_arg_problem(text: str | None) -> str:
+    """text 인자의 문제를 한국어 안내 한 줄로 돌려준다(문제가 없으면 빈 문자열)."""
+    s = text or ""
+    if not s.strip():
+        return ('text가 비었습니다 — □(빈칸)를 넣은 한문 한두 줄을 주세요.'
+                ' 예: text="陰曆八月二十□行 景孝殿忌辰祭"')
+    if len(s) > MAX_QUERY_TEXT:
+        return (f'text는 {MAX_QUERY_TEXT:,}자까지입니다 — 받은 값 {len(s):,}자. '
+                '문서 한두 줄로 줄이거나, 코퍼스에 있는 문서는 curation_lacuna(id="EP.01#1")처럼 id로 불러 주세요.')
+    if not any(b in s for b in DEFAULT_BOXES):
+        return ('text에 □(빈칸)가 없습니다 — 추정할 자리가 없어 결과를 낼 수 없습니다. '
+                '지워졌거나 읽지 못한 자리를 □로 바꿔 다시 보내 주세요. 예: "陰曆八月二十□行"')
+    return ""
+
+
 def assign_keys(docs: list[dict]) -> list[str]:
-    """문서 키를 유일하게 붙인다. 회차가 없는 옛 문서는 PS#n 으로 부른다."""
+    """문서 키를 유일하게 붙인다.
+
+    회차가 없는 옛 문서는 폴더 이름(slug)#순서로 부른다 — MCP 서버의 docRef 와 같은 이름이라
+    같은 문서를 두 판(파이썬·JS)이 같은 출처 이름으로 보여 준다. slug 마저 없으면 PS#n.
+    """
     keys, used, ps = [], {}, 0
     for d in docs:
         ep = d.get("ep")
         if ep in (None, "", "None"):
-            ps += 1
-            k = f"PS#{ps}"
+            if d.get("slug"):
+                k = f"{d.get('slug')}#{d.get('o')}"
+            else:
+                ps += 1
+                k = f"PS#{ps}"
         else:
             k = f"{ep}#{d.get('o')}"
         if k in used:
@@ -1137,16 +1190,26 @@ def run(args) -> int:
 
     docs: list[dict] = []
     episodes: dict = {}
+    ref_docs: list[dict] | None = None
     meta = {"curation": "", "sha256": "", "fields": "", "patterns": patterns.get("_path", "")}
     docs_scanned = 0
 
-    if args.text:
-        docs = [{"ep": "TEXT", "o": 1, "title": "명령줄 입력 텍스트", "type": "", "year": None,
-                 "read": args.text, "original": args.text, "viewer": "", "img": ""}]
+    if args.text is not None:
+        problem = text_arg_problem(args.text)
+        if problem:
+            print(problem, file=sys.stderr)
+            return 2
+        docs = [query_text_doc(args.text, args.doc_type)]
         fields = ("original",)
         docs_scanned = 1
         meta["curation"] = "--text"
         meta["sha256"] = hashlib.sha256(args.text.encode("utf-8")).hexdigest()
+        if args.ref_curation:   # 임의 텍스트도 코퍼스 교차(④)를 근거로 쓰게 한다
+            with open(args.ref_curation, encoding="utf-8") as f:
+                ref = json.load(f)
+            ref_docs = ref.get("docs") or []
+            episodes = {e.get("ep"): e for e in (ref.get("episodes") or [])}
+            meta["ref_corpus"] = os.path.abspath(args.ref_curation)
     else:
         if not args.curation:
             print("--curation 또는 --text 가 필요합니다.", file=sys.stderr)
@@ -1168,7 +1231,8 @@ def run(args) -> int:
     if not args.text:
         # 필터가 걸리면 대상 문서만 스캔하되 코퍼스는 전체를 쓴다
         pass
-    result = analyze(docs, episodes, patterns, fields, args.boxes, args.max_gap, only)
+    result = analyze(docs, episodes, patterns, fields, args.boxes, args.max_gap, only,
+                     corpus_source=ref_docs)
     if args.limit:
         result["items"] = result["items"][:args.limit]
         # 필터된 결과에 맞춰 문서 통계 다시 계산
@@ -1300,6 +1364,28 @@ def selftest() -> int:
         reloaded = load_patterns(p)
         check("패턴 사전 재파싱", len(reloaded["rules"]) == len(patterns["rules"]))
 
+    # ── 임의 텍스트(text=) 추론 — id·ep 없이 같은 엔진으로 ──
+    tref = [dict(x) for x in docs]
+    t1 = analyze_text("陰曆八月二十□行 景孝殿忌辰祭", "", patterns, tref)
+    check("text= 즉시 추론 — 日", len(t1["items"]) == 1 and
+          (t1["items"][0]["candidates"] or [{}])[0].get("text") == "日",
+          f"{t1['items'][0]['candidates'][0]['text'] if t1['items'] and t1['items'][0]['candidates'] else '없음'}")
+    check("text= 코퍼스 교차가 근거로 붙는다",
+          any("EP.04#1" in [c["doc"] for c in cand["corpus"]] for cand in t1["items"][0]["candidates"]),
+          str([c["doc"] for cand in t1["items"][0]["candidates"] for c in cand["corpus"]]))
+    t2 = analyze_text("兼□□使爲差定事", "전령", patterns, tref)
+    check("text= + doc_type", (t2["items"][0]["candidates"] or [{}])[0].get("text") == "防禦",
+          f"{t2['items'][0]['candidates'][0]['text'] if t2['items'] and t2['items'][0]['candidates'] else '없음'}")
+    check("text 빈 값 안내", "비었습니다" in text_arg_problem(""))
+    check("text 공백만 안내", "비었습니다" in text_arg_problem("  \n "))
+    check("text □ 없음 안내", "□(빈칸)가 없습니다" in text_arg_problem("陰曆八月二十行"))
+    check("text 길이 초과 안내", "2,000자까지" in text_arg_problem("□" * (MAX_QUERY_TEXT + 1)))
+    check("text 정상은 안내 없음", text_arg_problem("陰曆八月二十□行") == "")
+    t1b = analyze_text("陰曆八月二十□行 景孝殿忌辰祭", "", patterns, tref)
+    check("text 추론 결정적",
+          json.dumps(t1["items"], ensure_ascii=False, sort_keys=True) == json.dumps(t1b["items"], ensure_ascii=False, sort_keys=True))
+    check("text 추론 원문 불변", docs[0]["original"].startswith("陰曆八月二十□行") and tref[0]["original"] == docs[0]["original"])
+
     for name, passed, detail in checks:
         print(("PASS " if passed else "FAIL ") + name + (f"  [{detail}]" if detail else ""))
     print("SELFTEST " + ("OK" if ok else "FAILED"))
@@ -1315,6 +1401,8 @@ def build_parser() -> argparse.ArgumentParser:
         epilog=__doc__)
     ap.add_argument("--curation", help="curation.json 경로 (archive-tools-mcp 형식)")
     ap.add_argument("--text", help='한 줄 텍스트 직접 입력 (예: --text "陰曆八月二十□行")')
+    ap.add_argument("--doc-type", default="", help="임의 텍스트(--text)의 문서 유형 — 규칙의 types 필터에 쓴다(예: 전령, 간찰)")
+    ap.add_argument("--ref-curation", help="--text 의 교차 검색 기준 코퍼스(예: mcp/data/curation.json)")
     ap.add_argument("--doc", help="문서 하나만: EP.02#2")
     ap.add_argument("--ep", help="회차 하나만: EP.136")
     ap.add_argument("--field", default="original", choices=["original", "read", "both"],

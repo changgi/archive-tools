@@ -6,7 +6,7 @@ import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { LACUNA_PATTERNS } from '../lib/lacuna_rules.js';
-import { analyzeDocument, buildCorpus, buildCitationCorpus } from '../lib/lacuna.js';
+import { analyzeDocument, analyzeQuery, buildCorpus, buildCitationCorpus, textArgProblem } from '../lib/lacuna.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..'); // mcp/
@@ -107,7 +107,21 @@ l2 && l2.candidates[0].text === '防禦' && l2.run === 2
   : bad(`EP.145#1 추정 불일치(${l2 ? `${l2.candidates[0].text}/${l2.candidates[0].confidence}` : '없음'})`);
 JSON.stringify(docs.map((d) => [d.original, d.read])) === docsBefore
   ? ok('빈칸 추정이 데이터를 고치지 않음(원문 불변)')
-  : bad('빈칸 추정이 원문을 바꿈');
+  : bad('빈칸 추정이 원문을 고쳤음');
+
+// 5-c) 임의 텍스트(text=) — 코퍼스 748건을 기준으로 같은 엔진이 즉시 추론한다
+const tq = analyzeQuery({ text: '兼□□使爲差定事', docType: '전령', corpus: lacunaCorpus, cites: lacunaCites });
+const t0 = tq[0] && tq[0].candidates[0];
+t0 && t0.text === '防禦' && t0.confidence === '높음' && t0.corpus.length >= 4
+  ? ok(`curation_lacuna(text="兼□□使爲差定事") → 防禦(높음) · 코퍼스 ${t0.corpus.length}건`)
+  : bad(`text= 추론 실측 불일치(${t0 ? `${t0.text}/${t0.confidence}/${t0.corpus.length}건` : '없음'})`);
+const tBad = [textArgProblem(''), textArgProblem('陰曆八月二十行'), textArgProblem('□'.repeat(2001))];
+tBad[0].includes('비었습니다') && tBad[1].includes('□(빈칸)가 없습니다') && tBad[2].includes('2,000자까지')
+  ? ok('text 인자 안내(빈 값 · □ 없음 · 2,000자 초과)')
+  : bad(`text 인자 안내 누락: ${tBad.map((x) => x.slice(0, 24)).join(' | ')}`);
+/text: z\.string\(\)/.test(route) && /doc_type: z\.string\(\)/.test(route)
+  ? ok('curation_lacuna 입력에 text · doc_type 선언')
+  : bad('curation_lacuna 스키마에 text · doc_type 없음');
 
 // 6) 예절 — 브라우저 위장 UA 금지(정직 UA)
 const walk = (dir) => readdirSync(dir).flatMap((f) => {

@@ -52,7 +52,7 @@ python3 scripts/lacuna_infer.py --text "陰曆八月二十□行 景孝殿忌辰
 |---|---|---|
 | `--curation PATH` | — | curation.json 경로 |
 | `--text STR` | — | 한 줄 텍스트 직접 분석 |
-| `--doc KEY` | 전체 | 문서 하나 (`EP.02#2`, 회차 없는 옛 문서는 `PS#1`) |
+| `--doc KEY` | 전체 | 문서 하나 (`EP.02#2`, 회차 없는 옛 문서는 폴더 이름(`dongchundang-marriage#5`)) |
 | `--ep EP` | 전체 | 회차 하나 (`EP.136`) |
 | `--field` | `original` | `original` / `read` / `both` |
 | `--boxes` | `□▢` | 빈칸으로 볼 문자 집합 |

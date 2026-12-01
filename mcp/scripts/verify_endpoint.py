@@ -145,6 +145,19 @@ def main():
     p.check('curation_lacuna("EP.145#1") — 兼□□使 → 防禦', lambda: p.tool('curation_lacuna', {'id': 'EP.145#1'}), N, expect=('兼⟦□□⟧使', '防禦 — 신뢰도 높음'))
     p.check('curation_lacuna(ep="145") — 편 단위 요약', lambda: p.tool('curation_lacuna', {'ep': '145'}), N, expect='최우선 후보')
     p.check('curation_lacuna() — 데이터셋 개요', lambda: p.tool('curation_lacuna'), N, expect='빈칸')
+    # 임의 텍스트(text=) — id·ep 없이 코퍼스 748건을 기준으로 즉시 추론
+    p.check('curation_lacuna(text="陰曆八月二十□行 景孝殿忌辰祭") — 日',
+            lambda: p.tool('curation_lacuna', {'text': '陰曆八月二十□行 景孝殿忌辰祭'}), N,
+            expect=('二十⟦□⟧行', '日 — 신뢰도 높음', '미확정 추정 가설 — 원문 □ 불변'))
+    p.check('curation_lacuna(text="兼□□使爲差定事", doc_type="전령") — 防禦',
+            lambda: p.tool('curation_lacuna', {'text': '兼□□使爲差定事', 'doc_type': '전령'}), N,
+            expect=('兼⟦□□⟧使', '防禦 — 신뢰도 높음', '코퍼스 교차 4건'))
+    p.check('curation_lacuna(text 공백만) — 한국어 안내',
+            lambda: p.tool('curation_lacuna', {'text': '   '}), N, expect='text가 비었습니다')
+    p.check('curation_lacuna(text □ 없음) — 한국어 안내',
+            lambda: p.tool('curation_lacuna', {'text': '陰曆八月二十行 景孝殿忌辰祭'}), N, expect='□(빈칸)가 없습니다')
+    p.check('curation_lacuna(text 2,001자) — 한국어 거부',
+            lambda: p.tool('curation_lacuna', {'text': '□' * 2001}), N, expect='2,000자까지입니다')
     p.check('curation_stats()', lambda: p.tool('curation_stats'), N, expect='sha256')
     p.check('aks_catalog(group="문중", region="경주")', lambda: p.tool('aks_catalog', {'group': '문중', 'region': '경주'}), N, expect='소장처')
     p.check('aks_find("독락당")', lambda: p.tool('aks_find', {'query': '독락당'}), N, expect='독락당')

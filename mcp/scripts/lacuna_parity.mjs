@@ -20,7 +20,7 @@ const arg = (name, fallback = '') => {
   return i > -1 ? process.argv[i + 1] : fallback;
 };
 
-// lacuna_infer.py 의 assign_keys 와 같은 규칙 — 회차 없는 옛 문서는 PS#n, 중복은 ~2
+// lacuna_infer.py 의 assign_keys 와 같은 규칙 — 회차 없는 옛 문서는 폴더 이름(slug)#순서, 중복은 ~2
 function assignKeys(docs) {
   const keys = [];
   const used = new Map();
@@ -28,8 +28,12 @@ function assignKeys(docs) {
   for (const d of docs) {
     let k;
     if (d.ep === null || d.ep === undefined || d.ep === '' || d.ep === 'None') {
-      ps += 1;
-      k = `PS#${ps}`;
+      if (d.slug) {
+        k = `${d.slug}#${d.o}`;
+      } else {
+        ps += 1;
+        k = `PS#${ps}`;
+      }
     } else {
       k = `${d.ep}#${d.o}`;
     }

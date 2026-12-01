@@ -16,6 +16,8 @@ export const LACUNA_WARNING = '※ 미확정 참고용 가설이며 원문 판�
 export const LACUNA_FOOTNOTE = '※ 원문의 □는 지우거나 덮어쓰지 않았습니다. 후보는 근거와 신뢰도를 붙인 가설일 뿐이며, ⑤ 원문 이미지에서 필획을 확인하기 전에는 확정으로 쓰지 마세요.';
 export const BOXES = '□▢';
 export const LACUNA_FIELDS = ['original', 'read', 'all'];
+export const MAX_QUERY_TEXT = 2000;   // 임의 텍스트(text=) 입력 상한 — 넘으면 한국어 안내로 거부
+export const QUERY_DISCLAIMER = '미확정 추정 가설 — 원문 □ 불변';
 
 const STRENGTH = { high: 0.62, medium: 0.44, low: 0.26 };
 const CONF_HIGH = 0.62;
@@ -495,6 +497,37 @@ function snippetOf(text, pos, run) {
   return (before.length > 18 ? '…' : '') + pre + '⟦' + '□'.repeat(run) + '⟧' + post + (after.length > 18 ? '…' : '');
 }
 
+// 임의 텍스트(text=) 한 건 → 코퍼스 문서와 같은 모양(키는 TEXT#1).
+export function queryTextDoc(text, docType = '') {
+  return { ep: 'TEXT', o: 1, title: '직접 입력한 한문', type: docType || '', year: null,
+    read: '', original: text, viewer: '', img: '' };
+}
+
+// text 인자의 문제를 한국어 안내 한 줄로 돌려준다(문제가 없으면 빈 문자열).
+// — lacuna_infer.py 의 text_arg_problem 과 같은 문구를 쓴다(파이썬·JS 단일 출처).
+export function textArgProblem(text) {
+  const s = String(text == null ? '' : text);
+  if (!s.trim()) {
+    return 'text가 비었습니다 — □(빈칸)를 넣은 한문 한두 줄을 주세요.'
+      + ' 예: text="陰曆八月二十□行 景孝殿忌辰祭"';
+  }
+  if ([...s].length > MAX_QUERY_TEXT) {
+    return `text는 ${MAX_QUERY_TEXT.toLocaleString('en-US')}자까지입니다 — 받은 값 ${[...s].length.toLocaleString('en-US')}자. `
+      + '문서 한두 줄로 줄이거나, 코퍼스에 있는 문서는 curation_lacuna(id="EP.01#1")처럼 id로 불러 주세요.';
+  }
+  if (!hasBox(s)) {
+    return 'text에 □(빈칸)가 없습니다 — 추정할 자리가 없어 결과를 낼 수 없습니다. '
+      + '지워졌거나 읽지 못한 자리를 □로 바꿔 다시 보내 주세요. 예: "陰曆八月二十□行"';
+  }
+  return '';
+}
+
+// 임의 텍스트만으로 추론한다 — 문서 하나를 볼 때와 같은 엔진·같은 점수·같은 구조.
+export function analyzeQuery({ text, docType = '', corpus, cites }) {
+  const doc = queryTextDoc(text, docType);
+  return analyzeDocument({ doc, key: 'TEXT#1', field: 'original', corpus, cites, iiif: '' });
+}
+
 // ── 한 빈칸의 후보 묶음 ─────────────────────────────────────────────────
 function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif, rawCorpus }) {
   const left = pos.left;
@@ -694,14 +727,15 @@ function evidenceLines(c) {
   return rows;
 }
 
-export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3, detailLimit = 15 }) {
-  const first = items.find((it) => it.image && (it.image.image || it.image.canvas || it.image.viewer));
+export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3, detailLimit = 15, noImage = false,
+  subhead = '', footNotes = [] }) {
+  const first = noImage ? null : items.find((it) => it.image && (it.image.image || it.image.canvas || it.image.viewer));
   const real = items.filter((it) => !it.legend).length;
   const legend = items.length - real;
   const head = [
     `[${key}] ${doc.title || '(제목 없음)'}`,
-    `${doc.type || '유형 미상'} · ${doc.year || '연도 미상'}${doc.ep ? ` · ${doc.ep}` : ''} · 빈칸 ${real}자리(field=${field})`
-      + (legend ? ` · 해설·범례 문구 속 기호 ${legend}자리 별도` : ''),
+    subhead || (`${doc.type || '유형 미상'} · ${doc.year || '연도 미상'}${doc.ep ? ` · ${doc.ep}` : ''} · 빈칸 ${real}자리(field=${field})`
+      + (legend ? ` · 해설·범례 문구 속 기호 ${legend}자리 별도` : '')),
     '원문의 □는 그대로 두고, 아래는 근거를 붙인 추정 후보입니다.',
   ];
   if (first && first.image.image) head.push(`⑤ 원문 이미지: ${first.image.image}${first.image.canvas ? ` · 캔버스 ${first.image.canvas}` : ''}`);
@@ -736,7 +770,7 @@ export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3
         body.push(`   (후보 ${it.candidates.length}개 중 ${cands.length}개 — max_candidates 1~5로 조절)`);
       }
     }
-    if (!first || !first.image.image) {
+    if (!noImage && (!first || !first.image.image)) {
       const img = it.image.image || it.image.canvas || it.image.viewer;
       body.push(`   ⑤ 원문 이미지: ${img || '(주소 없음)'}`);
     }
@@ -744,7 +778,23 @@ export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3
   if (items.length > detailLimit) {
     body.push('', `※ ${detailLimit}자리까지만 상세히 보였습니다 — 나머지 ${items.length - detailLimit}자리는 위 요약 줄에 최우선 후보만 적었습니다.`);
   }
-  return [...head, ...body, '', LACUNA_WARNING, LACUNA_FOOTNOTE].join('\n');
+  return [...head, ...body, '', ...footNotes, LACUNA_WARNING, LACUNA_FOOTNOTE].join('\n');
+}
+
+// 임의 텍스트(text=) 보고 — 문서 하나를 볼 때와 같은 줄 모양(문맥·후보·신뢰도·근거)을 그대로 쓴다.
+export function lacunaTextReport({ text, docType = '', items, maxCandidates = 3, corpusDocs = 0 }) {
+  const doc = queryTextDoc(text, docType);
+  const boxes = items.reduce((a, it) => a + it.run, 0);
+  const subhead = `직접 입력한 한문 · 유형 ${docType || '지정 안 함'} · 입력 ${[...String(text)].length}자 · `
+    + `빈칸 ${items.filter((it) => !it.legend).length}자리(${boxes}자)`
+    + (corpusDocs ? ` · 코퍼스 교차 기준 「고문서 한 장」 ${corpusDocs}건` : ' · 코퍼스 없이 규칙 근거만');
+  return renderDocumentReport({
+    doc, key: '직접 입력', items, field: 'original', maxCandidates, noImage: true, subhead,
+    footNotes: [
+      '※ 직접 입력한 텍스트라 원문 이미지(⑤)는 없습니다 — 필획 대조는 같은 구절이 있는 코퍼스 문서의 IIIF 이미지로 하세요.',
+      QUERY_DISCLAIMER,
+    ],
+  });
 }
 
 export { RULES as LACUNA_RULE_LIST, CITATIONS as LACUNA_CITATION_LIST };
@@ -775,10 +825,23 @@ function statsOf(docs) {
   return s;
 }
 
-export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxCandidates = 3 }) {
+export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxCandidates = 3, text = '', docType = '' }) {
   const { docs, docRef, findDoc, episodeByKey, docsOfEpisode, iiifOf, corpus, cites, counts } = ctx;
   const fieldNote = field === 'all' ? 'original+read' : field;
   const other = field === 'original' ? 'read' : field === 'read' ? 'original' : '';
+  const hasId = String(id || '').trim().length > 0;
+  const hasEp = String(ep || '').trim().length > 0;
+  const hasText = text != null && String(text).length > 0;
+  const ignored = !hasId && !hasEp ? '' : (hasText && String(text).trim()
+    ? '\n※ text도 함께 왔지만 id·ep를 먼저 봤습니다 — 임의 텍스트만 추론하려면 id·ep 없이 text만 보내 주세요.' : '');
+
+  // (1-a) 임의 텍스트 — id·ep 없이 text 만 왔을 때(2,000자 이하·□ 필수)
+  if (!hasId && !hasEp && hasText) {
+    const problem = textArgProblem(text);
+    if (problem) return problem;   // 빈 값·공백만·□ 없음·길이 초과를 한국어로 안내한다(크래시 없음)
+    const items = analyzeQuery({ text, docType, corpus, cites });
+    return lacunaTextReport({ text, docType, items, maxCandidates, corpusDocs: corpus.size });
+  }
 
   // (1) 문서 하나 — 빈칸마다 후보·근거·이미지
   if (String(id || '').trim()) {
@@ -794,7 +857,7 @@ export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxC
     if (!items.length) {
       return `[${key}] ${d.title || ''}\n${fieldNote} 필드에는 □(빈칸)가 없습니다.${other ? ` field="${other}"로도 확인해 보세요.` : ''}\n→ 원문·판독 전문: curation_item(id="${key}")`;
     }
-    return renderDocumentReport({ doc: d, key, items, field: fieldNote, maxCandidates });
+    return renderDocumentReport({ doc: d, key, items, field: fieldNote, maxCandidates }) + (ignored ? `\n${ignored}` : '');
   }
 
   // (2) 편 하나 — □가 있는 문서와 최우선 후보만 요약
@@ -819,7 +882,7 @@ export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxC
     }
     return `[${e.ep}] ${e.title}\n□(빈칸)가 있는 문서 ${rows.length}건 (field=${fieldNote})\n\n` + rows.join('\n')
       + `\n\n→ 문서 하나 자세히: curation_lacuna(id="${rows[0].match(/\[([^\]]+)\]/)[1]}") — 후보·근거·원문 이미지\n`
-      + LACUNA_WARNING;
+      + LACUNA_WARNING + (ignored ? `\n${ignored}` : '');
   }
 
   // (3) 아무것도 없으면 — 데이터셋 개요와 쓰는 법
@@ -831,6 +894,7 @@ export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxC
     + line(s.original, 'original(원문)') + '\n' + line(s.read, 'read(판독문)') + '\n\n'
     + '쓰는 법\n- 문서 하나: curation_lacuna(id="EP.02#2") → 빈칸마다 후보·근거 유형·신뢰도·출처·IIIF 이미지\n'
     + '- 편 하나: curation_lacuna(ep="145") → 그 편에서 □가 있는 문서와 최우선 후보만 요약\n'
+    + '- 임의 텍스트: curation_lacuna(text="兼□□使爲差定事") → 코퍼스 ${counts.docs + counts.docs_pre_series}건을 기준으로 즉시 추론(최대 2,000자, □ 필수)\n'
     + '- field="read"로 판독문의 □를 보거나 field="all"로 둘 다 볼 수 있습니다.\n\n'
     + `예: EP.02#2의 陰曆八月二十□行 → 日(신뢰도 높음, ② …日行 정형). ${LACUNA_WARNING}`;
 }
