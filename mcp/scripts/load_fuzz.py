@@ -149,6 +149,10 @@ def main():
     async def load():
         sem = asyncio.Semaphore(a.parallel)
         rows = []
+        # 예열 — 첫 버스트의 콜드스타트(1초대)를 측정값에 섞지 않으려고 한 판 먼저 돌립니다.
+        warm = [CALLS[i % len(CALLS)] for i in range(a.parallel)]
+        await asyncio.gather(*[one_load(a.url, sem, t, g, 1 + i) for i, (t, g) in enumerate(warm)])
+        print(f'  예열 {a.parallel}건 완료', flush=True)
         for r in range(a.rounds):
             batch = [CALLS[(r * a.parallel + i) % len(CALLS)] for i in range(a.parallel)]
             got = await asyncio.gather(*[one_load(a.url, sem, t, g, 1000 + r * 100 + i) for i, (t, g) in enumerate(batch)])

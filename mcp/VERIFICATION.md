@@ -287,3 +287,113 @@ RESULT: PASS — 엣지케이스 46/46건 · 모호한 안내 0건
 - 배포: commit `a2b0a71` · deploy-prebuilt run [46668678586](https://github.com/changgi/archive-tools/actions/runs/46668678586) — success ·
   mcp run [46668678715](https://github.com/changgi/archive-tools/actions/runs/46668678715) — success.
   배포 뒤 `verify_endpoint.py` **19/19**, `golden_10.py` **10/10**, `stress_edge.py` **46/46**.
+
+## 10. 라이브 전수 무결성 · 동시 부하(15병렬) · 퍼징 — 2026-12-02 (운영)
+
+계약(19/19 · 골든 10/10 · 엣지 46/46)은 그대로 두고, **사이트 전 파일**과 **서버가 비정상 요청을 받았을 때**를
+실측했습니다. 이 과정에서 빈 본문·깨진 JSON이 60초 붙잡힌 뒤 504가 되던 자리를 찾아 고쳤습니다(배포 `cc59e04d`).
+
+### 10-1. GitHub Pages 전수 — 5,968개 파일 · 1,966개 주소 · 실패 0건
+
+```
+$ python3 tools/live_file_check.py --prefix examples/ presentation/
+파일 5,968개 확인 시작 (동시 10)
+  5,968/5,968 · 실패 0 · 69s
+RESULT: 5,968/5,968 HTTP 200 · 실패 0건
+```
+
+```
+$ python3 tools/live_link_crawl.py
+페이지 935쪽 · 자원 1,031개 확인 중…
+RESULT: 1,966/1,966 HTTP 200 · 실패 0건 · 페이지 935쪽 · 자원 1,031개 · 바깥 링크 754종
+```
+
+- `tools/live_file_check.py` — 저장소 HEAD에 있는 `examples/`·`presentation/` 파일 5,968개를 한글 경로까지
+  그대로 라이브 주소로 바꿔 확인(HEAD·필요하면 GET, 200이 아니면 세 번 재시도). **전부 200.**
+- `tools/live_link_crawl.py` — 루트·발표·예제 상단·203편 `index.html`/`exhibit.html`/`handout.html`을 씨앗으로
+  내부 `href`·`src`·`srcset`·`poster`·`meta og:image`·`fetch()`·CSS `url()`을 따라간 비동기 크롤러.
+  **935쪽에서 모은 1,966개 주소 전부 200**, 바깥 출처 754종은 확인 대상에서 제외(개수만 셈).
+- `tools/live_browser_crawl.py` — Chromium으로 **432쪽**(203편 편 페이지·전시 전부 + 발표·예제 상단)을 실제로 열어
+  화면이 부르는 자원의 응답을 잡았습니다. **요청 1,023건 · 같은 출처 4xx/5xx 0건.**
+  3D 전시관·갤러리처럼 자바스크립트가 주소를 계산해 넣는 그림까지 포함한 결과입니다.
+  (영상 1건은 브라우저가 재생을 접어 `ERR_ABORTED`로 남지만, 같은 주소를 직접 부르면 206 정상입니다.)
+- 203편 전시 페이지는 그림을 data URI로 품고 있어 한 쪽당 네트워크 요청이 1~4건입니다 — 그래서 5,968개 파일
+  확인과 935쪽 크롤링을 함께 돌렸습니다. 깨진 링크·404 이미지는 **0건**이었습니다.
+
+### 10-2. 동시 부하 — 15병렬 × 4회, 60/60 HTTP 200
+
+```
+$ python3 mcp/scripts/load_fuzz.py --url https://archive-tools-mcp.vercel.app/api/mcp --parallel 15 --rounds 4
+예열 15건 완료
+부하 1/4: 15건 동시 · HTTP 200 15건 · 최대 258ms
+부하 2/4: 15건 동시 · HTTP 200 15건 · 최대 234ms
+부하 3/4: 15건 동시 · HTTP 200 15건 · 최대 197ms
+부하 4/4: 15건 동시 · HTTP 200 15건 · 최대 261ms
+[부하] 요청 60건 · HTTP 200 60건(100%) · p50 194ms · p95 227ms · 최대 261ms · RPC/도구 오류 0건
+```
+
+| 도구 | n | p50 | p95 | 최대 |
+|---|---:|---:|---:|---:|
+| curation_search | 20 | 194 | 203 | 215 |
+| curation_item | 20 | 192 | 234 | 258 |
+| curation_stats | 10 | 196 | 227 | 227 |
+| health | 10 | 222 | 246 | 246 |
+
+- 15개를 동시에 보내도 **전부 200 · 오류 0건 · p95 227ms**(왕복 포함, 서울 icn1). 예열 15건을 먼저 보내
+  콜드스타트(1.0~1.4초)는 측정값에서 뺐습니다 — 예열 없이 재면 첫 버스트만 1,074ms까지 올라갑니다.
+- 큐레이션 도구는 정적 데이터셋만 읽어 동시 요청에 약해질 이유가 없고, 실측도 그렇습니다.
+
+### 10-3. 퍼징 — 19/19 (수리 전 17/19)
+
+| 비정상 요청 | 수리 전 | 수리 후 |
+|---|---|---|
+| 빈 본문 | **HTTP 504 · 60.7초** (`An error occurred with your deployment`) | HTTP 400 · 193ms · `-32700 Parse error: empty request body` |
+| 깨진 JSON (`{"jsonrpc":"2.0","id":1,`) | **HTTP 504 · 60.2초** | HTTP 400 · 407ms · `-32700 Parse error: Invalid JSON-RPC message` |
+| JSON-RPC 아닌 JSON | 400 · `-32700` | 400 · `-32700` (같음) |
+| 없는 메서드 `tools/nonexistent` | 200 · `-32601 Method not found` | 같음 |
+| 없는 도구 이름 | 200 · 도구 오류 안내 | 같음 |
+| 10KB 초대형 질의 | 200 · 긴 질의 안내와 함께 정상 검색 | 같음 |
+| `Content-Type: text/plain` | 415 · `-32000 Unsupported Media Type` | 같음 |
+| `Accept: text/html` | 406 · `-32000 Not Acceptable` | 같음 |
+| `jsonrpc` 없음 · `id`가 객체 · `params`가 문자열 | 400 · `-32700` | 같음 |
+| 배치(배열) | 200 · 정상 | 같음 |
+| 깊은 중첩 params(120단) | 200 · `-32603` 안내 | 같음 |
+| 깨진 UTF-8 바이트 | 200 · 정상(치환) | 같음 |
+| GET · DELETE | 405 · `Method not allowed` | 같음 |
+| 256KB 쓰레기 본문 | 400 · `-32700` | 같음 |
+| `null` params · `arguments` 없음 | 400 · `-32700` / 200 정상 | 같음 |
+
+- 퍼징 뒤 `health` 호출 **HTTP 200 · 186ms** — 서버는 살아 있습니다.
+- **원인**: Streamable HTTP는 `Accept`에 `text/event-stream`이 있으면 응답 스트림을 연 채 본문 해석을 기다립니다.
+  본문이 비었거나 JSON으로 읽히지 않으면 그 스트림이 끝나지 않아 Vercel 함수 제한(60초)까지 붙잡혔습니다.
+  악의적 요청 한 건이 함수 하나를 60초 점유하는 자리라 그대로 두지 않았습니다.
+- **고친 방법** (`mcp/app/api/[transport]/route.js`): POST 핸들러 앞에서 본문을 `clone()`으로 먼저 읽어 보고,
+  비었거나 `{`·`[`로 시작하지 않거나 JSON.parse가 실패하면 JSON-RPC `-32700`(HTTP 400)을 곧바로 돌려줍니다.
+  정상 요청·배치 요청은 본문을 그대로 핸들러에 넘기므로 응답 바이트가 바뀌지 않습니다(19/19 · 10/10 재통과).
+- 배포: commit `cc59e04d` · deploy-prebuilt run [46685205829](https://github.com/changgi/archive-tools/actions/runs/46685205829) — success.
+
+### 10-4. 배포 뒤 재실측 (2026-12-02 01:00 KST, `cc59e04d`)
+
+```
+verify_endpoint.py --repeat 3   PASS — 19/19건 · 같은 질의 3회 실행 바이트 일치(해시 1개)
+golden_10.py                    PASS — 10/10문항 · 22회 호출
+stress_edge.py --repeat 10      PASS — 엣지케이스 46/46건 · 모호한 안내 0건
+load_fuzz.py --rounds 4         PASS — 부하 60/60 · 퍼징 19/19 · 생존 PASS
+```
+
+| 도구 | n | min | median | p95 | max |
+|---|---:|---:|---:|---:|---:|
+| curation_search | 10 | 180 | 186 | 268 | 268 |
+| curation_item | 10 | 188 | 191 | 198 | 198 |
+| curation_episode | 10 | 180 | 190 | 338 | 338 |
+| curation_people | 10 | 184 | 196 | 457 | 457 |
+| curation_timeline | 10 | 180 | 193 | 212 | 212 |
+| curation_quotes | 10 | 180 | 192 | 199 | 199 |
+| doc_type | 10 | 181 | 190 | 201 | 201 |
+| curation_stats | 10 | 185 | 196 | 209 | 209 |
+| aks_catalog | 10 | 184 | 190 | 202 | 202 |
+| aks_find | 10 | 180 | 194 | 251 | 251 |
+| health | 10 | 182 | 193 | 310 | 310 |
+| **aks_manifest** (실시간) | 10 | 2,532 | 3,107 | 3,942 | 3,942 |
+
+- 정적 도구 11종 **p95 198~457ms**, 실시간 `aks_manifest`만 자료관 사이트 응답에 종속(p95 3.9초).
