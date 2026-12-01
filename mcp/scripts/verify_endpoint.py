@@ -114,15 +114,18 @@ def main():
     tools = res.get('tools', [])
     print(f'tools/list: {len(tools)}종')
     bad = []
+    STATIC = {'curation_search', 'curation_item', 'curation_episode', 'curation_people', 'curation_timeline',
+              'curation_quotes', 'doc_type', 'curation_stats', 'health'}
     for t in tools:
         an = t.get('annotations') or {}
         line = f'  - {t["name"]:18s} desc {len(t.get("description","")):4d}자  readOnly={an.get("readOnlyHint")} idempotent={an.get("idempotentHint")} openWorld={an.get("openWorldHint")}'
         print(line)
-        if not (an.get('readOnlyHint') is True and an.get('idempotentHint') is True and an.get('openWorldHint') is True):
+        want_open = t['name'] not in STATIC  # 정적 데이터셋은 openWorld 아님 — aks_* 3종만 true
+        if not (an.get('readOnlyHint') is True and an.get('idempotentHint') is True and an.get('openWorldHint') is want_open):
             bad.append(t['name'])
         if len(t.get('description', '')) > 1024:
             bad.append(t['name'] + '(설명 1024자 초과)')
-    p.results.append(('tools/list (12종 · readOnly/idempotent/openWorld · 설명 ≤1024자)', len(tools) == 12 and not bad, 0, dt, 1, ','.join(bad)))
+    p.results.append(('tools/list (12종 · readOnly/idempotent · openWorld=aks_* 3종 · 설명 ≤1024자)', len(tools) == 12 and not bad, 0, dt, 1, ','.join(bad)))
 
     N = a.repeat
     p.check('curation_search("유관순") — 데이터에 없을 때 정직한 0건 안내', lambda: p.tool('curation_search', {'query': '유관순'}), N, expect='맞는 문서가 없습니다')

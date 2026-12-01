@@ -1,7 +1,7 @@
 // archive-tools 원격 MCP 서버 — Streamable HTTP(stateless), 프로토콜 2025-06-18.
 //   큐레이션: curation_* — 「고문서 한 장」 200편 · 문서 726건 · 인용 763곳 · 인물 258명(오프라인 데이터셋)
 //   실시간  : aks_*       — 한국고문서자료관(archive.aks.ac.kr) 소장처·문서 트리 읽기
-//   도구 12종 · 전 도구 readOnly / idempotent / openWorld · 응답 24KB 한도 · 같은 입력 → 같은 바이트
+//   도구 12종 · 전 도구 readOnly / idempotent · openWorld는 aks_*(실시간 자료관 조회) 3종만 · 응답 24KB 한도 · 같은 입력 → 같은 바이트
 import { z } from 'zod';
 import { createMcpHandler } from 'mcp-handler';
 import {
@@ -89,8 +89,11 @@ function itemBody(d, part, maxChars) {
 const handler = createMcpHandler(
   (server) => {
     const _tool = server.tool.bind(server);
+    // 정적 데이터셋(curation_* · doc_type · health)은 외부 세계를 건드리지 않는다 — aks_* 3종만 openWorld
+    const STATIC = new Set(['curation_search', 'curation_item', 'curation_episode', 'curation_people',
+      'curation_timeline', 'curation_quotes', 'doc_type', 'curation_stats', 'health']);
     server.tool = (name, desc, schema, cb) => _tool(name, desc.slice(0, 1024), schema, {
-      title: name, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true,
+      title: name, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: !STATIC.has(name),
     }, async (args) => clamp(await cb(args)));
 
     // ── 1. 큐레이션 검색 ──────────────────────────────────────────────

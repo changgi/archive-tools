@@ -64,8 +64,16 @@ const route = readFileSync(join(ROOT, 'app/api/[transport]/route.js'), 'utf8');
 const names = [...route.matchAll(/server\.tool\('([a-z_]+)'/g)].map((m) => m[1]);
 names.length === 12 ? ok(`도구 ${names.length}종`) : bad(`도구 ${names.length}종(12 아님): ${names.join(',')}`);
 new Set(names).size === 12 ? ok('도구 이름 고유') : bad('도구 이름 중복');
-/readOnlyHint: true/.test(route) && /idempotentHint: true/.test(route) && /openWorldHint: true/.test(route)
-  ? ok('readOnly · idempotent · openWorld 표시') : bad('도구 annotation 누락');
+// 도구 annotation — readOnly/idempotent 는 전 도구 true, openWorld 는 aks_*(실시간 자료관 조회) 3종만 true
+const staticBlock = route.match(/const STATIC = new Set\(\[([\s\S]*?)\]\)/);
+const staticNames = staticBlock ? [...staticBlock[1].matchAll(/'([a-z_]+)'/g)].map((m) => m[1]) : [];
+const annOk = /readOnlyHint: true/.test(route) && /idempotentHint: true/.test(route)
+  && /openWorldHint: !STATIC\.has\(name\)/.test(route)
+  && staticNames.length === names.filter((n) => !n.startsWith('aks_')).length
+  && names.filter((n) => !n.startsWith('aks_')).every((n) => staticNames.includes(n));
+annOk
+  ? ok(`readOnly · idempotent · openWorld=aks_* ${names.filter((n) => n.startsWith('aks_')).length}종만`)
+  : bad(`도구 annotation 불일치(openWorld=aks_*만 해당 — 정적 ${staticNames.length}종)`);
 /instructions:/.test(route) ? ok('서버 instructions 있음') : bad('instructions 없음');
 !route.includes('quested-With') ? ok('X-Requested-With 미사용(방화벽 예절)') : bad('X-Requested-With 사용');
 

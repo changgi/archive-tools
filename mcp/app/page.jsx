@@ -31,7 +31,17 @@ export default function Page() {
       <p style={{ color: '#555', fontSize: 14 }}>Streamable HTTP · stateless · 프로토콜 2025-06-18 · 도구 12종(전부 읽기 전용)</p>
 
       <h2 style={{ fontSize: 19, marginTop: 34 }}>무엇을 할 수 있나</h2>
+      <div style={{ overflowX: 'auto' }}>
       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
+        <caption style={{ captionSide: 'top', textAlign: 'left', fontSize: 13, color: '#555', paddingBottom: 6 }}>
+          도구 12종 — 전부 읽기 전용
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" style={{ textAlign: 'left', padding: '6px 10px 6px 0', fontSize: 13, color: '#555', borderBottom: '1px solid #e6e1d6' }}>도구</th>
+            <th scope="col" style={{ textAlign: 'left', padding: '6px 0', fontSize: 13, color: '#555', borderBottom: '1px solid #e6e1d6' }}>기능</th>
+          </tr>
+        </thead>
         <tbody>
           {TOOLS.map(([name, what]) => (
             <tr key={name}>
@@ -41,6 +51,7 @@ export default function Page() {
           ))}
         </tbody>
       </table>
+      </div>
 
       <h2 style={{ fontSize: 19, marginTop: 34 }}>데이터</h2>
       <ul style={{ paddingLeft: 20, color: '#333', fontSize: 15 }}>
@@ -53,7 +64,7 @@ export default function Page() {
         <a href={DATA.source.gallery} style={{ color: '#8a6a2f' }}>changgi.github.io/archive-tools/examples</a> ·{' '}
         <a href={DATA.source.repo} style={{ color: '#8a6a2f' }}>저장소</a>
       </p>
-      <p style={{ color: '#777', fontSize: 13 }}>
+      <p style={{ color: '#6b6b6b', fontSize: 13 }}>
         텍스트 CC BY 4.0 · 코드 MIT · 고문서 이미지는 소장처 동의 필요 · 데이터 지문 sha256 {DATASET_SHA256.slice(0, 16)}…
       </p>
     </main>
