@@ -16,6 +16,25 @@
 | [`files/archive_tools_evidence_and_improvements.pdf`](files/archive_tools_evidence_and_improvements.pdf) | 증빙·설명 자료 — 외부 자료 권리와 기존 작품 개선 구분 |
 | [`files/archive_tools_evidence_and_improvements.md`](files/archive_tools_evidence_and_improvements.md) | 증빙 자료 원문 (Markdown) |
 | [`files/archive_tools_demo_5min_script.md`](files/archive_tools_demo_5min_script.md) | 5분 시연 대본 (4분 45초 · `museum.html#ep17` 반영) |
+| [`files/og-card.png`](files/og-card.png) | **공유 카드 1200×630** — 3D 전시관 화면 + 먹·청자 타이포. 진입 5쪽(`index`·`3d`·`deck`·`gallery-3d`·`museum`)이 `og:image`로 씁니다 |
+
+## 손 화면(모바일) 점검
+
+`tools/web-ui-audit.py`로 390×844(360×800)에서 실제로 열어 넘침 · 겹침 · 작은 글씨 · 누름 크기를 잽니다.
+
+```
+python3 tools/web-ui-audit.py                     # 기본 4곳(운영)
+python3 tools/web-ui-audit.py --width 360 --height 800
+```
+
+2026-12-01 운영 실측 — 4/4곳 PASS.
+
+| 페이지 | 390×844 | 비고 |
+|---|---|---|
+| `presentation/index.html` | PASS | 8~10px 라벨을 11~12px로, 문장 속 링크에 누를 높이 |
+| `presentation/deck.html` | PASS | 16:9 슬라이드를 통째로 줄여 보여 주는 문서 — 화면에 꽉 맞게 줄이고(`#stage` fixed · visualViewport 기준) 손 화면에는 "두 손가락으로 확대 · 기획서 PDF" 안내 |
+| `examples/museum.html#ep17` | PASS | 좁은 화면에서 안내 문구 두 줄 허용 |
+| `archive-tools-mcp.vercel.app` | PASS | 바닥 출처 링크에 누를 높이 |
 
 ## 메모
 

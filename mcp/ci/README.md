@@ -13,6 +13,10 @@ Pickle의 GitHub 연결에 **워크플로 파일 쓰기(`workflows`) 권한이 �
 `.github/workflows/*` 를 만들 수 없습니다(`refusing to allow a GitHub App to create or update workflow … without workflows permission`).
 권한을 켜지 않고도 코드·데이터·문서는 그대로 커밋되도록, 워크플로만 여기에 두었습니다.
 
+> **2026-12-01** — `mcp-verify.yml`에 *골든 평가 10문항*(`python3 mcp/evals/golden_10.py`) 단계를 넣었습니다.
+> 이 파일은 원본이고, 실제로 도는 `.github/workflows/mcp-verify.yml`에도 같은 줄이 있어야 CI에서 평가가 돕니다
+> (아래 「옮기는 법」로 복사).
+
 ## 옮기는 법 (둘 중 하나)
 
 1. **GitHub 웹 화면에서** — `.github/workflows/` 폴더에서 *Add file → Create new file* 로 위 이름의 파일을 만들고

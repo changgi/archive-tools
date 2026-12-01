@@ -205,3 +205,6 @@ RESULT: PASS — 10/10문항 · 22회 호출 · https://archive-tools-mcp.vercel
 - 정답은 손으로 확인한 뒤 `mcp/data/curation.json`에서 독립적으로 다시 계산해 대조했습니다.
   서버가 무엇을 답하든 통과하는 자기 충족 평가가 아닙니다.
 - 같은 문항을 로컬 서버(`http://127.0.0.1:3111/api/mcp`)에 돌려도 같은 10/10입니다(`--url`).
+
+- 배포 뒤 재확인(2026-12-01, commit `5331dae` · deploy-prebuilt run [46657238236](https://github.com/changgi/archive-tools/actions/runs/46657238236) — success):
+  골든 10/10 · `verify_endpoint.py` 19/19 PASS. `https://archive-tools-mcp.vercel.app/` HTTP 200.
