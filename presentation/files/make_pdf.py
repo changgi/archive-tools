@@ -84,6 +84,8 @@ def fonts():
     pdfmetrics.registerFont(TTFont("Sans", f"{FONT_DIR}/NotoSansKR-400.ttf"))
     pdfmetrics.registerFont(TTFont("SansM", f"{FONT_DIR}/NotoSansKR-500.ttf"))
     pdfmetrics.registerFont(TTFont("SansB", f"{FONT_DIR}/NotoSansKR-700.ttf"))
+    # 한국어 Noto에 없는 한자(查·羣 등)만 받치는 대체 글꼴 — 두부(□) 대신 같은 글자를 그린다
+    pdfmetrics.registerFont(TTFont("Han", "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc", subfontIndex=0))
     pdfmetrics.registerFontFamily("Sans", normal="Sans", bold="SansB", italic="Sans", boldItalic="SansB")
     pdfmetrics.registerFontFamily("Serif", normal="Serif", bold="SansB", italic="Serif", boldItalic="SansB")
 
@@ -121,6 +123,9 @@ def inline(text: str) -> str:
     t = (text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
     # 폰트에 없는 대괄호 표시(⟦⟧)는 CJK 괄호로 옮긴다 — PDF에서 두부(□)로 떨어지지 않게
     t = t.replace("⟦", "【").replace("⟧", "】")
+    for ch in ("查", "羣"):
+        if ch in t:
+            t = t.replace(ch, f'<font name="Han">{ch}</font>')
     t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<link href="\2" color="#2B4A63">\1</link>', t)
     t = re.sub(r"`([^`]+)`", r'<font name="Sans">\1</font>', t)
     t = re.sub(r"\*\*([^*]+)\*\*", r'<font name="SansB">\1</font>', t)
