@@ -116,7 +116,7 @@ const l3 = (() => {
   if (!d) return null;
   return analyzeDocument({ doc: d, key: 'EP.20#4', field: 'original', corpus: lacunaCorpus, cites: lacunaCites, iiif: '', pools: lacunaPools });
 })();
-const l3item = l3 && l3.find((it) => it.snippet.includes('松楸'));
+const l3item = l3 && l3.find((it) => it.snippet.includes('⟦□□⟧松楸'));
 const l3c = l3item && l3item.candidates[0];
 l3c && l3c.text === '亂斫' && (l3c.cross || []).some((x) => x.source === '같은 문서')
   ? ok('⑧ 같은 문서 반복어 — EP.20#4 □□松楸 → 亂斫')
