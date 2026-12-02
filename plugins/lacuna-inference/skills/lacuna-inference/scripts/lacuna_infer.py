@@ -12,12 +12,16 @@ lacuna_infer.py — 고문서 훼손 빈칸(□) 근거 기반 추정 후보 생
   ③ 경전·고전 인용 대조      : references/patterns.md 의 citations
   ④ 코퍼스 내부 교차 검색    : 같은 코퍼스의 다른 문서에서 앞뒤 문맥이 일치하는 구절
   ⑤ 원문 이미지 잔존 필획    : 이미지 주소·캔버스를 함께 내고, 판독은 사람이 한다
+  ⑥ 잔획·부수 단서 (v1.2)    : partial_clue로 준 부수·변방·총획에 맞는 글자를 교차 가중·재정렬한다
+                               (references/radicals.json — Unihan kRSUnicode·kTotalStrokes)
 
 사용 예
   python3 lacuna_infer.py --curation curation.json --out out
   python3 lacuna_infer.py --curation curation.json --field both --doc EP.02#2
   python3 lacuna_infer.py --text "陰曆八月二十□行 景孝殿忌辰祭"
   python3 lacuna_infer.py --text "兼□□使爲差定事" --ref-curation curation.json --doc-type 전령
+  python3 lacuna_infer.py --text "兼□□使爲差定事" --partial-clue "氵"
+  python3 lacuna_infer.py --curation curation.json --field both --doc EP.02#2 --clue "氵"
   python3 lacuna_infer.py --curation curation.json --ep EP.136 --limit 20
   python3 lacuna_infer.py --selftest
   python3 lacuna_infer.py --list-rules
@@ -33,9 +37,12 @@ import re
 import sys
 from bisect import bisect_right
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 DEFAULT_BOXES = "□▢"
 MAX_QUERY_TEXT = 2000          # 임의 텍스트(text=) 입력 상한 — 넘으면 한국어 안내로 거부
+CLUE_WEIGHT = 0.12             # ⑥ 잔획·부수 단서가 맞을 때 더하는 점수
+CLUE_ONLY_BASE = 0.06          # 단서만 맞고 문맥 근거가 얕은 후보의 기본 점수
+CLUE_ONLY_PER_DOC = 0.04
 QUERY_DISCLAIMER = "미확정 추정 가설 — 원문 □ 불변"
 WARNING = "미확정 참고용 — 원문 이미지 대조와 사람 검토 없이 인용·전시·간행에 쓰지 않는다."
 STRENGTH = {"high": 0.62, "medium": 0.44, "low": 0.26}
@@ -141,6 +148,151 @@ def load_patterns(path: str | None) -> dict:
         raise SystemExit(f"패턴 사전 JSON을 읽을 수 없습니다 ({path}): {exc}")
     data["_path"] = path
     return data
+
+
+# ---------------------------------------------------------------------------
+# ⑥ 잔획·부수 단서 (partial_clue) — 부수 번호·총획 사전
+# ---------------------------------------------------------------------------
+
+_RADICALS_CACHE: dict | None = None
+_STROKE_RE = re.compile(r"(?:총\s*)?(\d{1,2})\s*(?:획|strokes?)", re.I)
+_CLUE_SPLIT = re.compile(r"[\s,/·+;|]+")
+
+
+def load_radicals(path: str | None = None) -> dict:
+    """references/radicals.json — 한자→[부수, 총획] 표와 부수 단서 이름표."""
+    global _RADICALS_CACHE
+    if path is None and _RADICALS_CACHE is not None:
+        return _RADICALS_CACHE
+    if not path:
+        here = os.path.dirname(os.path.abspath(__file__))
+        path = os.path.join(here, "..", "references", "radicals.json")
+    path = os.path.abspath(path)
+    if not os.path.exists(path):
+        return {"clues": [], "chars": {}, "_path": path, "_error": "부수 사전을 찾지 못했습니다."}
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    data["_path"] = path
+    data["_variants"] = {}
+    data["_names"] = {}
+    for c in data.get("clues") or []:
+        for v in [c.get("char")] + list(c.get("variants") or []):
+            if v:
+                data["_variants"][v] = c
+        for n in c.get("names") or []:
+            data["_names"][n] = c
+    if path is None:
+        _RADICALS_CACHE = data
+    return data
+
+
+def parse_clue(raw: str | None, radicals: dict | None = None) -> dict:
+    """부분 단서(`氵`, `삼수변`, `氵 10획`, `10획`)를 부수 번호·총획 조건으로 푼다.
+
+    알아보지 못하면 ok=False와 함께 쓸 수 있는 형태를 한국어로 알려 준다(추측해서 끼워 맞추지 않는다).
+    """
+    radicals = radicals or load_radicals()
+    asked = (raw or "").strip()
+    out = {"ok": False, "asked": asked, "radical": None, "strokes": None,
+           "label": "", "position": "", "note": "", "id": ""}
+    if not asked:
+        out["note"] = "부분 단서가 비었습니다."
+        return out
+    if radicals.get("_error"):
+        out["note"] = f"{radicals['_error']} — 부수 단서를 쓰지 못했습니다."
+        return out
+    work = asked
+    m = _STROKE_RE.search(work)
+    if m:
+        out["strokes"] = int(m.group(1))
+        if not (1 <= out["strokes"] <= 40):
+            out["note"] = f"획수 {out['strokes']}은(는) 1~40 사이로 주세요."
+            out["strokes"] = None
+            return out
+        work = (work[:m.start()] + " " + work[m.end():]).strip()
+    tokens = [t for t in _CLUE_SPLIT.split(work) if t]
+    clue = None
+    rest = []
+    for tok in tokens:
+        if clue is None and tok in radicals.get("_variants", {}):
+            clue = radicals["_variants"][tok]
+        elif clue is None and tok in radicals.get("_names", {}):
+            clue = radicals["_names"][tok]
+        else:
+            rest.append(tok)
+    if rest:
+        out["note"] = (f"부분 단서 '{asked}' 가운데 '{' '.join(rest)}'을(를) 알아보지 못했습니다 — "
+                       "부수 글자(예: 氵 亻 訁 辶 日 木 心 艹)나 이름(삼수변·사람인변·책받침·날일·나무목), "
+                       "또는 총획(예: 10획)으로 주세요.")
+        return out
+    if clue is None and out["strokes"] is None:
+        out["note"] = (f"부분 단서 '{asked}'을(를) 알아보지 못했습니다 — "
+                       "부수 글자(예: 氵 亻 訁 辶 日 木 心 艹)나 이름(삼수변·사람인변·책받침·날일·나무목), "
+                       "또는 총획(예: 10획)으로 주세요.")
+        return out
+    if clue is not None:
+        out["radical"] = clue["radical"]
+        out["position"] = clue.get("position", "") or ""
+        out["id"] = clue.get("id", "")
+        variants = clue.get("variants") or []
+        names = clue.get("names") or []
+        # 쓴 글자가 변형(氵·亻·艹)이면 그 모양의 이름(물수변·사람인변·초두머리)을 보여 준다.
+        if clue.get("char") in tokens:
+            sym = clue.get("char")
+        elif variants:
+            sym = variants[0]
+        else:
+            sym = clue.get("char") or ""
+        name = names[0] if names else ""
+        if sym in variants:
+            shaped = [n for n in names if any(k in n for k in ("변", "머리", "받침"))]
+            if shaped:
+                name = shaped[0]
+        out["label"] = (f"{sym} {name}" if name else sym)
+        if out["strokes"]:
+            out["label"] += f" · 총 {out['strokes']}획"
+    else:
+        out["label"] = f"총 {out['strokes']}획"
+    out["ok"] = True
+    return out
+
+
+def char_clue_status(ch: str, clue: dict, radicals: dict | None = None) -> bool | None:
+    """글자 하나가 단서에 맞는가 — True/False, 표에 없으면 None(모른다고 단정하지 않음)."""
+    radicals = radicals or load_radicals()
+    info = (radicals.get("chars") or {}).get(ch)
+    if not info:
+        return None
+    if clue.get("radical") is not None and info[0] != clue["radical"]:
+        return False
+    if clue.get("strokes") is not None and info[1] != clue["strokes"]:
+        return False
+    return True
+
+
+def clue_status(text: str, clue: dict, radicals: dict | None = None) -> bool | None:
+    """후보 글자(1~3자) 전체가 단서에 맞는가. 한 글자라도 어긋나면 False."""
+    if not clue or not clue.get("ok"):
+        return None
+    unknown = False
+    for ch in text or "":
+        st = char_clue_status(ch, clue, radicals)
+        if st is False:
+            return False
+        if st is None:
+            unknown = True
+    return None if unknown else True
+
+
+def clue_evidence(text: str, clue: dict, radicals: dict | None = None) -> str:
+    """보고서에 쓸 ⑥ 근거 한 줄 — 氵(삼수변) 일치 · 海 10획."""
+    parts = []
+    for ch in text or "":
+        info = (radicals or load_radicals()).get("chars", {}).get(ch)
+        if info:
+            parts.append(f"{ch} {info[1]}획")
+    suffix = f" ({', '.join(parts)})" if parts else ""
+    return f"{clue.get('label', '')} 일치{suffix}"
 
 
 def rule_candidates(rule: dict, left: str, right: str, run: int,
@@ -534,7 +686,8 @@ def parallel_candidates(text: str, offset: int, run: int, boxes: str) -> list[di
 
 def analyze(docs: list[dict], episodes: dict, patterns: dict, fields: tuple[str, ...],
             boxes: str, max_gap: int, only: dict | None = None,
-            corpus_source: list[dict] | None = None) -> dict:
+            corpus_source: list[dict] | None = None, clue: dict | None = None,
+            radicals: dict | None = None) -> dict:
     """문서 목록을 훑어 빈칸마다 후보를 낸다.
 
     corpus_source 를 주면 **분석 대상은 docs 뿐이지만 교차 검색 기준 코퍼스는 corpus_source** 로 만든다.
@@ -600,7 +753,7 @@ def analyze(docs: list[dict], episodes: dict, patterns: dict, fields: tuple[str,
                     documents[key] = doc_meta
                 doc_meta["lacunae"] += 1
                 item = build_item(key, d, f, pos, run, corpus, cites, cite_source, rules,
-                                  text, boxes, max_gap, corpus_raw)
+                                  text, boxes, max_gap, corpus_raw, clue=clue, radicals=radicals)
                 items.append(item)
                 ids = {r["id"] for c in item["candidates"] for r in c["rules"]}
                 for rid in ids:
@@ -619,6 +772,10 @@ def analyze(docs: list[dict], episodes: dict, patterns: dict, fields: tuple[str,
                     doc_meta["with_candidate"] += 1
     evidence_slots["image"] = len(items)
     evidence_slots["legend"] = sum(1 for it in items if it.get("legend"))
+    if clue and clue.get("ok"):
+        real = [it for it in items if not it.get("legend")]
+        evidence_slots["clue"] = sum(1 for it in real if it.get("clue_match"))
+        evidence_slots["clue_mismatch"] = sum(1 for it in real if it.get("clue_mismatch"))
     return {
         "documents": documents,
         "items": items,
@@ -635,7 +792,8 @@ def query_text_doc(text: str, doc_type: str = "") -> dict:
 
 def analyze_text(text: str, doc_type: str = "", patterns: dict | None = None,
                  ref_docs: list[dict] | None = None, ref_episodes: dict | None = None,
-                 boxes: str = DEFAULT_BOXES, max_gap: int = 3) -> dict:
+                 boxes: str = DEFAULT_BOXES, max_gap: int = 3, clue: dict | None = None,
+                 radicals: dict | None = None) -> dict:
     """id·ep 없이 임의 텍스트만으로 추론한다 — 같은 엔진, 같은 점수, 같은 구조.
 
     ref_docs 를 주면 그 코퍼스(예: 「고문서 한 장」 748건)의 문맥 대조를 근거로 쓴다.
@@ -644,7 +802,7 @@ def analyze_text(text: str, doc_type: str = "", patterns: dict | None = None,
     patterns = patterns if patterns is not None else load_patterns(None)
     doc = query_text_doc(text, doc_type)
     return analyze([doc], ref_episodes or {}, patterns, ("original",), boxes, max_gap, None,
-                   corpus_source=ref_docs)
+                   corpus_source=ref_docs, clue=clue, radicals=radicals)
 
 
 def text_arg_problem(text: str | None) -> str:
@@ -709,8 +867,9 @@ def is_legend(text: str, pos: dict) -> bool:
 
 
 def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
-               text, boxes, max_gap, corpus_raw=None) -> dict:
+               text, boxes, max_gap, corpus_raw=None, clue=None, radicals=None) -> dict:
     left, right = pos["left"], pos["right"]
+    radicals = radicals or (load_radicals() if clue else None)
     if is_legend(text, pos):
         return {
             "id": f"{key}:{field}:{pos['offset']}",
@@ -783,6 +942,10 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
         e["parallel"].append(pc)
 
     # 점수
+    use_clue = bool(clue and clue.get("ok"))
+    if use_clue:
+        for c, e in cand_map.items():
+            e["clue"] = clue_status(c, clue, radicals)
     corpus_cands = [c for c, e in cand_map.items() if e["corpus"]]
     # 만장일치 — 같은 문맥 틀에서 나온 후보 가운데 이 글자를 지지한 문서 비율
     frame_docs = set()
@@ -813,6 +976,8 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
             s += 0.12
         if e.get("wildcard"):
             s += min(0.20, 0.09 * len(e["wildcard"]))
+        if use_clue and e.get("clue") is True:
+            s += CLUE_WEIGHT  # ⑥ 잔획·부수 단서가 맞는 글자를 우선 가중
         s = round(min(s, 0.95), 3)
         scored.append({
             "text": c,
@@ -826,8 +991,27 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
             "loose": [{"doc": k, "field": v["field"], "snippet": v["snippet"]} for k, v in (e.get("loose") or {}).items()],
             "citations": [{"source": v["source"], "snippet": v["snippet"]} for v in e["cites"].values()],
             "parallel": e["parallel"],
+            "clue_match": (True if e.get("clue") is True else (False if e.get("clue") is False else None)),
         })
-    scored.sort(key=lambda x: (-x["score"], x["text"]))
+
+    # ⑥-b 단서만 맞는 보조 후보 — 단서에 맞는 후보가 하나도 없고, 코퍼스 한쪽 문맥에 그 글자가 있을 때
+    if use_clue and not any(x.get("clue_match") for x in scored):
+        for c, hits in _clue_hints(corpus, left, right, clue, radicals, max_gap):
+            if any(x["text"] == c for x in scored):
+                continue
+            s = round(min(CLUE_ONLY_BASE + CLUE_ONLY_PER_DOC * len(hits), 0.22), 3)
+            scored.append({
+                "text": c, "score": s, "confidence": confidence_of(s),
+                "rules": [], "corpus": [],
+                "wildcard": [{"doc": k, "field": v["field"], "snippet": v["snippet"]} for k, v in hits.items()],
+                "loose": [], "citations": [], "parallel": [], "clue_match": True, "clue_only": True,
+            })
+
+    if use_clue:
+        # 단서에 맞는 글자를 먼저 — 다른 근거가 강해도 보이는 필획과 어긋나는 후보를 앞세우지 않는다.
+        scored.sort(key=lambda x: (0 if x.get("clue_match") else 1, -x["score"], x["text"]))
+    else:
+        scored.sort(key=lambda x: (-x["score"], x["text"]))
 
     warnings = [WARNING]
     if run > 1:
@@ -839,6 +1023,16 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
         warnings.append("자동 후보 없음 — 이 빈칸은 사람이 원문 이미지를 보고 판독해야 한다.")
     if pos["line_text"].count("(?)") or "(?)" in text[max(0, pos["offset"] - 3):pos["offset"] + run + 3]:
         warnings.append("원 판독에 (?) 표시가 붙은 자리다 — 판독자도 확신하지 못한 글자다.")
+    clue_mismatch = False
+    if use_clue:
+        if not any(x.get("clue_match") for x in scored):
+            clue_mismatch = True
+            warnings.append(f"부분 단서 '{clue.get('label', clue.get('asked', ''))}'에 맞는 후보가 없습니다 — "
+                            "후보를 단서에 끼워 맞추지 않았습니다. 단서(부수·총획)를 다시 확인하거나, "
+                            "원문 이미지에서 필획을 확인한 뒤 후보 없음으로 두세요.")
+        elif scored[0].get("clue_only"):
+            warnings.append(f"⑥ 단서 '{clue.get('label', '')}'만 맞는 보조 후보다 — 문맥 근거가 얕으니 "
+                            "단서 자체가 맞는지 원문 이미지로 확인하세요.")
 
     return {
         "id": f"{key}:{field}:{pos['offset']}",
@@ -855,7 +1049,24 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
         "candidates": scored[:5],
         "warnings": warnings,
         "image": image_refs(d),
+        "clue": {"asked": clue.get("asked", ""), "label": clue.get("label", ""),
+                  "radical": clue.get("radical"), "strokes": clue.get("strokes")} if use_clue else None,
+        "clue_mismatch": clue_mismatch,
     }
+
+
+def _clue_hints(corpus, left: str, right: str, clue: dict, radicals: dict, max_gap: int) -> list[tuple]:
+    """한쪽 문맥만 맞는 후보 가운데 ⑥ 단서(부수·총획)에 맞는 글자만 골라 낸다.
+
+    후보가 하나도 없을 때 억지로 글자를 만들지 않고, 코퍼스에 실제로 쓰인 글자 중에서만 고른다.
+    """
+    wild = corpus.wildcard(left, right, max_gap=min(max_gap, 2), limit=40)
+    out = []
+    for c, hits in wild.items():
+        if clue_status(c, clue, radicals) is True:
+            out.append((c, hits))
+    out.sort(key=lambda kv: (-len(kv[1]), kv[0]))
+    return out[:6]
 
 
 def _snippet(text: str, pos: dict, run: int) -> str:
@@ -941,6 +1152,21 @@ def summarize(result: dict, meta: dict) -> dict:
     }
 
 
+def ev_label(ev: dict) -> str:
+    """근거 번호 — 규칙의 evidence_type 보다 slot 이 더 정확한 경우가 있다."""
+    et = ev.get("evidence_type", "structural")
+    slot = ev.get("slot", "") or ""
+    if any(k in slot for k in ("날짜", "간지", "수량")):
+        return "② 날짜·간지·수량"
+    if any(k in slot for k in ("관직", "관제", "관청", "품계", "서식")):
+        return "② 관직·관제·정형"
+    if et == "citation":
+        return "③ 경전·고전 인용"
+    if et == "idiom":
+        return "① 관용구·서간 투식"
+    return "② 날짜·간지·관직·수량"
+
+
 def render_markdown(result: dict, summary: dict, meta: dict, md_limit: int, md_all: bool) -> str:
     docs = result["documents"]
     items = result["items"]
@@ -953,6 +1179,11 @@ def render_markdown(result: dict, summary: dict, meta: dict, md_limit: int, md_a
     w("")
     w(f"- 대상: `{meta['curation']}` (sha256 `{meta['sha256'][:16]}…`, 필드 `{meta['fields']}`)")
     w(f"- 도구: `lacuna_infer.py v{VERSION}` · 패턴 사전: `{meta['patterns']}`")
+    if meta.get("clue"):
+        w(f"- ⑥ 잔획·부수 단서: **{meta['clue'].get('label', '')}** — 단서에 맞는 글자를 후보 앞에 놓았습니다 "
+          "(맞는 후보가 없으면 끼워 맞추지 않고 그대로 알립니다).")
+    if meta.get("clue_note"):
+        w(f"- ⑥ 잔획·부수 단서: {meta['clue_note']}")
     if meta.get("generated_at"):
         w(f"- 생성: {meta['generated_at']}")
     w("")
@@ -980,6 +1211,9 @@ def render_markdown(result: dict, summary: dict, meta: dict, md_limit: int, md_a
     w(f"| ③ 경전·고전 인용 대조 | {ev['citation']:,} | patterns.md citations |")
     w(f"| ④ 코퍼스 교차 검색 | {ev['corpus']:,} | 앞뒤(또는 한쪽) 문맥이 일치하는 다른 문서 |")
     w(f"| ⑤ 원문 이미지 위치 제공 | {summary['lacunae']:,} | 모든 빈칸에 viewer·IIIF 캔버스·이미지 |")
+    if meta.get("clue"):
+        w(f"| ⑥ 잔획·부수 단서 | {ev.get('clue', 0):,} | {meta['clue'].get('label', '')} — 단서 일치 후보"
+          + (f" · 불일치 {ev.get('clue_mismatch', 0)}자리" if ev.get('clue_mismatch') else '') + " |")
     w("")
     if ev["citation"] == 0:
         w("> ③ 전거 대조는 사전에 실린 경전·고전 구절 **안에** 빈칸이 있을 때만 걸린다. "
@@ -1014,7 +1248,7 @@ def render_markdown(result: dict, summary: dict, meta: dict, md_limit: int, md_a
         if best:
             w(f"- 추정: **{best['text']}** — 신뢰도 **{best['confidence']}** (점수 {best['score']})")
             for evd in best["rules"][:2]:
-                w(f"  - {'①' if evd['evidence_type'] == 'idiom' else '②'} `{evd['id']}` ({evd['slot']}): {evd['basis']}")
+                w(f"  - {ev_label(evd)} `{evd['id']}` ({evd['slot']}): {evd['basis']}")
             if best["corpus"]:
                 src = ", ".join(f"`{c['doc']}`" for c in best["corpus"][:5])
                 w(f"  - ④ 코퍼스 {len(best['corpus'])}건 일치: {src}")
@@ -1024,6 +1258,11 @@ def render_markdown(result: dict, summary: dict, meta: dict, md_limit: int, md_a
             if best.get("wildcard"):
                 src = ", ".join(f"`{c['doc']}`" for c in best["wildcard"][:5])
                 w(f"  - ④-b 한쪽 문맥만 일치(보조) {len(best['wildcard'])}건: {src} — `{best['wildcard'][0]['snippet']}`")
+            if best.get("clue_match"):
+                w(f"  - ⑥ 잔획·부수 단서: {clue_evidence(best['text'], meta['clue'])}"
+                  + (" *(단서만 일치 — 문맥 근거 얕음)*" if best.get("clue_only") else ""))
+            if it.get("clue_mismatch"):
+                w(f"  - ⑥ 잔획·부수 단서 '{meta['clue'].get('label', '')}'와 맞는 후보가 없습니다 — 끼워 맞추지 않았습니다.")
             if best["parallel"]:
                 w(f"  - ②-b 같은 문서 병렬 줄 {len(best['parallel'])}건: `{best['parallel'][0]['source_line']}`")
             alts = [c for c in it["candidates"][1:4]]
@@ -1193,6 +1432,14 @@ def run(args) -> int:
     ref_docs: list[dict] | None = None
     meta = {"curation": "", "sha256": "", "fields": "", "patterns": patterns.get("_path", "")}
     docs_scanned = 0
+    clue = parse_clue(args.partial_clue) if getattr(args, "partial_clue", None) else None
+    radicals = load_radicals() if clue and clue.get("ok") else None
+    if clue:
+        if clue.get("ok"):
+            meta["clue"] = clue
+        else:
+            meta["clue_note"] = clue.get("note", "")
+            print(f"[경고] {clue.get('note', '')}", file=sys.stderr)
 
     if args.text is not None:
         problem = text_arg_problem(args.text)
@@ -1232,7 +1479,7 @@ def run(args) -> int:
         # 필터가 걸리면 대상 문서만 스캔하되 코퍼스는 전체를 쓴다
         pass
     result = analyze(docs, episodes, patterns, fields, args.boxes, args.max_gap, only,
-                     corpus_source=ref_docs)
+                     corpus_source=ref_docs, clue=clue, radicals=radicals)
     if args.limit:
         result["items"] = result["items"][:args.limit]
         # 필터된 결과에 맞춰 문서 통계 다시 계산
@@ -1255,6 +1502,11 @@ def run(args) -> int:
         "items": result["items"],
         "patterns": {"path": meta["patterns"], "rules": len(patterns.get("rules", [])),
                      "citations": len(patterns.get("citations", []))},
+        "partial_clue": ({"asked": clue.get("asked"), "ok": True, "label": clue.get("label"),
+                          "radical": clue.get("radical"), "strokes": clue.get("strokes")}
+                         if clue and clue.get("ok") else
+                         ({"asked": clue.get("asked"), "ok": False, "note": clue.get("note", "")}
+                          if clue else None)),
     }
     if meta["generated_at"]:
         payload["generated_at"] = meta["generated_at"]
@@ -1386,6 +1638,39 @@ def selftest() -> int:
           json.dumps(t1["items"], ensure_ascii=False, sort_keys=True) == json.dumps(t1b["items"], ensure_ascii=False, sort_keys=True))
     check("text 추론 원문 불변", docs[0]["original"].startswith("陰曆八月二十□行") and tref[0]["original"] == docs[0]["original"])
 
+    # ── ⑥ 잔획·부수 단서(partial_clue) ──
+    c1 = parse_clue("氵")
+    c2 = parse_clue("삼수변")
+    c3 = parse_clue("10획")
+    c4 = parse_clue("氵 10획")
+    c5 = parse_clue("가")
+    check("clue 氵 → 물수변(85)", c1["ok"] and c1["radical"] == 85 and ("삼수변" in c1["label"] or "물수변" in c1["label"]), str(c1))
+    check("clue 삼수변 = 氵", c2["ok"] and c2["radical"] == 85, str(c2))
+    check("clue 10획", c3["ok"] and c3["strokes"] == 10 and c3["radical"] is None, str(c3))
+    check("clue 氵+10획", c4["ok"] and c4["radical"] == 85 and c4["strokes"] == 10, str(c4))
+    check("clue 모르는 값 안내", (not c5["ok"]) and "알아보지 못했습니다" in c5["note"], c5["note"][:40])
+    check("clue 표에 없는 글자는 None(단정 안 함)", char_clue_status("☃", c1) is None)
+
+    base_noclue = analyze_text("陰曆八月二十□行 景孝殿忌辰祭", "", patterns, tref)["items"][0]
+    with_day = analyze_text("陰曆八月二十□行 景孝殿忌辰祭", "", patterns, tref, clue=parse_clue("日"))["items"][0]
+    check("clue 日 — 단서 일치 표시", bool(with_day["candidates"]) and with_day["candidates"][0].get("clue_match") is True,
+          str(with_day["candidates"][0].get("clue_match")) if with_day["candidates"] else "없음")
+    check("clue 日 — 점수 가중", bool(with_day["candidates"]) and
+          with_day["candidates"][0]["score"] > base_noclue["candidates"][0]["score"],
+          f"{with_day['candidates'][0]['score']} > {base_noclue['candidates'][0]['score']}" if with_day["candidates"] else "없음")
+    with_water = analyze_text("陰曆八月二十□行 景孝殿忌辰祭", "", patterns, tref, clue=parse_clue("氵"))["items"][0]
+    check("clue 氵 — 일치 없으면 불일치로 솔직히", with_water.get("clue_mismatch") is True and
+          all(x.get("clue_match") is not True for x in with_water["candidates"]),
+          str(with_water.get("clue_mismatch")))
+    check("clue 氵 — 끼워 맞추지 않음(후보 글자 그대로)",
+          [x["text"] for x in with_water["candidates"]] == [x["text"] for x in base_noclue["candidates"]],
+          ",".join(x["text"] for x in with_water["candidates"]))
+    stroke1 = analyze_text("崇禎紀元後四乙卯三月□日", "", patterns, tref, clue=parse_clue("1획"))["items"][0]
+    check("clue 1획 — 一획 후보를 앞에", bool(stroke1["candidates"]) and stroke1["candidates"][0]["text"] == "一"
+          and stroke1["candidates"][0].get("clue_match") is True,
+          stroke1["candidates"][0]["text"] if stroke1["candidates"] else "없음")
+    check("clue 원문 불변", docs[0]["original"].startswith("陰曆八月二十□行"))
+
     for name, passed, detail in checks:
         print(("PASS " if passed else "FAIL ") + name + (f"  [{detail}]" if detail else ""))
     print("SELFTEST " + ("OK" if ok else "FAILED"))
@@ -1417,6 +1702,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--md-all", action="store_true", help="Markdown에 전체 빈칸 표 포함")
     ap.add_argument("--json-only", action="store_true")
     ap.add_argument("--patterns", help="patterns.md 경로 (기본 scripts/../references/patterns.md)")
+    ap.add_argument("--partial-clue", "--clue", dest="partial_clue",
+                    help='잔획·부수 단서 (예: "氵", "삼수변", "氵 10획", "10획") — 맞는 후보를 앞에 놓는다')
     ap.add_argument("--no-timestamp", action="store_true", help="생성 시각을 넣지 않는다(재현 비교용)")
     ap.add_argument("--list-rules", action="store_true")
     ap.add_argument("--selftest", action="store_true")

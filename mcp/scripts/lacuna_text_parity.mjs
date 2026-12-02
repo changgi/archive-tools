@@ -11,7 +11,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { DOCS } from '../lib/core.js';
-import { analyzeQuery, buildCorpus, buildCitationCorpus, textArgProblem } from '../lib/lacuna.js';
+import { analyzeQuery, buildCorpus, buildCitationCorpus, textArgProblem, parseClue } from '../lib/lacuna.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
@@ -25,7 +25,8 @@ const arg = (name, fallback = '') => {
 const python3 = arg('--python3', 'python3');
 const limit = Number(arg('--limit', '3'));
 
-// 대표 글 — 규칙 근거만 서는 자리, 코퍼스 교차가 서는 자리, 둘이 함께 서는 자리, 연속 빈칸, 줄바꿈.
+// 대표 글 — 규칙 근거만 서는 자리, 코퍼스 교차가 서는 자리, 둘이 함께 서는 자리, 연속 빈칸, 줄바꿈,
+// 그리고 ⑥ 잔획·부수 단서(partial_clue)가 맞는 자리·어긋나는 자리·총획만 주는 자리.
 const QUERIES = [
   { text: '陰曆八月二十□行 景孝殿忌辰祭', docType: '' },
   { text: '兼□□使爲差定事', docType: '전령' },
@@ -33,6 +34,10 @@ const QUERIES = [
   { text: '贈嘉善大夫 □曹參判兼同知經筵', docType: '' },
   { text: '右謹□ 伏惟 尊體候萬安', docType: '' },
   { text: '崇禎紀元後四乙卯三月□日\n嘉善大夫行龍驤衛副護軍鄭□', docType: '' },
+  { text: '陰曆八月二十□行 景孝殿忌辰祭', docType: '', clue: '日' },
+  { text: '陰曆八月二十□行 景孝殿忌辰祭', docType: '', clue: '氵' },
+  { text: '兼□□使爲差定事', docType: '전령', clue: '사람인변' },
+  { text: '崇禎紀元後四乙卯三月□日', docType: '', clue: '1획' },
 ];
 
 const ref = (d) => (d.ep ? `${d.ep}#${d.o}` : `${d.slug}#${d.o}`);
@@ -55,7 +60,9 @@ const sigItems = (items) => items.map((it) => ({
     wildcard: (c.wildcard || []).map((x) => x.doc).sort(),
     citations: c.citations.map((x) => x.source).sort(),
     parallel: (c.parallel || []).map((x) => x.text).sort(),
+    clue_match: c.clue_match === true ? 'T' : (c.clue_match === false ? 'F' : null),
   })),
+  clue_mismatch: !!it.clue_mismatch,
 }));
 
 const tmp = mkdtempSync(join(tmpdir(), 'lacuna-text-'));
@@ -64,17 +71,19 @@ let compared = 0;
 let slots = 0;
 let boxes = 0;
 
-QUERIES.forEach(({ text, docType }, n) => {
+QUERIES.forEach(({ text, docType, clue }, n) => {
   const out = join(tmp, `q${n}`);
-  const r = spawnSync(python3, [PY, '--text', text, '--doc-type', docType, '--ref-curation', CURATION,
-    '--out', out, '--json-only', '--no-timestamp'], { encoding: 'utf8' });
+  const pyArgs = [PY, '--text', text, '--doc-type', docType, '--ref-curation', CURATION,
+    '--out', out, '--json-only', '--no-timestamp'];
+  if (clue) pyArgs.push('--partial-clue', clue);
+  const r = spawnSync(python3, pyArgs, { encoding: 'utf8' });
   if (r.status !== 0) {
     problems.push(`[${n}] Python 실행 실패(status ${r.status}): ${(r.stderr || '').trim().slice(0, 200)}`);
     return;
   }
   const payload = JSON.parse(readFileSync(join(out, 'lacuna_results.json'), 'utf8'));
   const py = sigItems(payload.items || []);
-  const js = sigItems(analyzeQuery({ text, docType, corpus, cites }));
+  const js = sigItems(analyzeQuery({ text, docType, corpus, cites, clue: clue ? parseClue(clue) : null }));
   slots += js.length;
   boxes += js.reduce((a, x) => a + x.run, 0);
   if (JSON.stringify(py) !== JSON.stringify(js)) {
@@ -85,7 +94,7 @@ QUERIES.forEach(({ text, docType }, n) => {
   } else {
     compared += 1;
     const best = js[0] && js[0].cands[0];
-    console.log(`  ✓ ${String(n + 1).padStart(2)}. ${text.slice(0, 22).padEnd(24)} ${js.length}자리 · `
+    console.log(`  ✓ ${String(n + 1).padStart(2)}. ${text.slice(0, 22).padEnd(24)} ${clue ? `[${clue}] ` : ''}${js.length}자리 · `
       + (best ? `${best.text}(${best.confidence} ${best.score}) · 코퍼스 ${best.corpus.length}건` : '후보 없음'));
   }
 });

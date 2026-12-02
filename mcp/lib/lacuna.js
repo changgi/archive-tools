@@ -10,6 +10,7 @@
 //
 // 이 파일은 데이터를 읽지 않는다(순수 함수). 코퍼스·문서는 호출부(route.js)가 DOCS 로 만든다.
 import { LACUNA_PATTERNS } from './lacuna_rules.js';
+import { LACUNA_RADICALS } from './lacuna_radicals.js';
 import { oneLine } from './text.js';
 
 export const LACUNA_WARNING = '※ 미확정 참고용 가설이며 원문 판독이 아닙니다 — 원문 이미지 대조와 사람 검토 없이 인용·전시·간행에 쓰지 않는다.';
@@ -25,6 +26,9 @@ const CONF_MID = 0.38;
 const SEARCH_FIELDS = ['original', 'read'];
 const RULES = LACUNA_PATTERNS.rules || [];
 const CITATIONS = LACUNA_PATTERNS.citations || [];
+const CLUE_WEIGHT = 0.12;      // ⑥ 잔획·부수 단서가 맞을 때 더하는 점수 (파이썬 판과 같은 값)
+const CLUE_ONLY_BASE = 0.06;   // 단서만 맞고 문맥 근거가 얕은 후보
+const CLUE_ONLY_PER_DOC = 0.04;
 
 // ── 작은 도구들 ────────────────────────────────────────────────────────
 export const norm = (s) => String(s == null ? '' : s).replace(/\s+/g, '');
@@ -53,6 +57,110 @@ const hasBox = (s) => [...BOXES].some((b) => s.includes(b));
 
 // 판독 불확실 표시 `(?)`·`(…)`·`…` — 글자가 아니므로 대조 전에 지운다(v1.1).
 const ANNOT = /\(\?*\)|\(…\)|\(마멸\)|\(훼손\)|…/g;
+
+const CLUE_STROKE = /(?:총\s*)?(\d{1,2})\s*(?:획|strokes?)/i;
+const CLUE_SPLIT = /[\s,/·+;|]+/;
+const CLUE_BY_VARIANT = new Map();
+const CLUE_BY_NAME = new Map();
+for (const c of LACUNA_RADICALS.clues || []) {
+  for (const v of [c.char, ...(c.variants || [])]) if (v) CLUE_BY_VARIANT.set(v, c);
+  for (const n of c.names || []) CLUE_BY_NAME.set(n, c);
+}
+
+// 부분 단서(`氵`, `삼수변`, `氵 10획`, `10획`)를 부수 번호·총획 조건으로 푼다 — lacuna_infer.py 와 같은 문구.
+export function parseClue(raw) {
+  const asked = String(raw == null ? '' : raw).trim();
+  const out = { ok: false, asked, radical: null, strokes: null, label: '', position: '', note: '', id: '' };
+  if (!asked) {
+    out.note = '부분 단서가 비었습니다.';
+    return out;
+  }
+  let work = asked;
+  const m = CLUE_STROKE.exec(work);
+  if (m) {
+    out.strokes = Number(m[1]);
+    if (!(out.strokes >= 1 && out.strokes <= 40)) {
+      out.note = `획수 ${out.strokes}은(는) 1~40 사이로 주세요.`;
+      out.strokes = null;
+      return out;
+    }
+    work = `${work.slice(0, m.index)} ${work.slice(m.index + m[0].length)}`.trim();
+  }
+  const tokens = work.split(CLUE_SPLIT).filter(Boolean);
+  let clue = null;
+  const rest = [];
+  for (const tok of tokens) {
+    if (!clue && CLUE_BY_VARIANT.has(tok)) clue = CLUE_BY_VARIANT.get(tok);
+    else if (!clue && CLUE_BY_NAME.has(tok)) clue = CLUE_BY_NAME.get(tok);
+    else rest.push(tok);
+  }
+  if (rest.length) {
+    out.note = `부분 단서 '${asked}' 가운데 '${rest.join(' ')}'을(를) 알아보지 못했습니다 — `
+      + '부수 글자(예: 氵 亻 訁 辶 日 木 心 艹)나 이름(삼수변·사람인변·책받침·날일·나무목), '
+      + '또는 총획(예: 10획)으로 주세요.';
+    return out;
+  }
+  if (!clue && out.strokes == null) {
+    out.note = `부분 단서 '${asked}'을(를) 알아보지 못했습니다 — `
+      + '부수 글자(예: 氵 亻 訁 辶 日 木 心 艹)나 이름(삼수변·사람인변·책받침·날일·나무목), '
+      + '또는 총획(예: 10획)으로 주세요.';
+    return out;
+  }
+  if (clue) {
+    out.radical = clue.radical;
+    out.position = clue.position || '';
+    out.id = clue.id || '';
+    const variants = clue.variants || [];
+    const names = clue.names || [];
+    let sym;
+    if (tokens.includes(clue.char)) sym = clue.char;
+    else if (variants.length) sym = variants[0];
+    else sym = clue.char || '';
+    let name = names[0] || '';
+    if (variants.includes(sym)) {
+      const shaped = names.find((n) => /변|머리|받침/.test(n));
+      if (shaped) name = shaped;
+    }
+    out.label = name ? `${sym} ${name}` : sym;
+    if (out.strokes) out.label += ` · 총 ${out.strokes}획`;
+  } else {
+    out.label = `총 ${out.strokes}획`;
+  }
+  out.ok = true;
+  return out;
+}
+
+// 글자 하나가 단서에 맞는가 — true/false, 표에 없으면 null(모른다고 단정하지 않음).
+export function charClueStatus(ch, clue) {
+  if (!clue || !clue.ok) return null;
+  const info = (LACUNA_RADICALS.chars || {})[ch];
+  if (!info) return null;
+  if (clue.radical != null && info[0] !== clue.radical) return false;
+  if (clue.strokes != null && info[1] !== clue.strokes) return false;
+  return true;
+}
+
+// 후보 글자(1~3자) 전체가 단서에 맞는가. 한 글자라도 어긋나면 false.
+export function clueStatus(text, clue) {
+  if (!clue || !clue.ok) return null;
+  let unknown = false;
+  for (const ch of String(text || '')) {
+    const st = charClueStatus(ch, clue);
+    if (st === false) return false;
+    if (st === null) unknown = true;
+  }
+  return unknown ? null : true;
+}
+
+// 보고서에 쓸 ⑥ 근거 한 줄 — 氵(삼수변) 일치 · 海 10획.
+export function clueEvidence(text, clue) {
+  const parts = [];
+  for (const ch of String(text || '')) {
+    const info = (LACUNA_RADICALS.chars || {})[ch];
+    if (info) parts.push(`${ch} ${info[1]}획`);
+  }
+  return `${(clue && clue.label) || ''} 일치${parts.length ? ` (${parts.join(', ')})` : ''}`;
+}
 
 export const cleanCtx = (s) => norm(s).replace(ANNOT, '');
 
@@ -523,15 +631,16 @@ export function textArgProblem(text) {
 }
 
 // 임의 텍스트만으로 추론한다 — 문서 하나를 볼 때와 같은 엔진·같은 점수·같은 구조.
-export function analyzeQuery({ text, docType = '', corpus, cites }) {
+export function analyzeQuery({ text, docType = '', corpus, cites, clue }) {
   const doc = queryTextDoc(text, docType);
-  return analyzeDocument({ doc, key: 'TEXT#1', field: 'original', corpus, cites, iiif: '' });
+  return analyzeDocument({ doc, key: 'TEXT#1', field: 'original', corpus, cites, iiif: '', clue });
 }
 
 // ── 한 빈칸의 후보 묶음 ─────────────────────────────────────────────────
-function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif, rawCorpus }) {
+function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif, rawCorpus, clue }) {
   const left = pos.left;
   const right = pos.right;
+  const useClue = !!(clue && clue.ok);
   const base = {
     id: `${key}:${field}:${pos.offset}`,
     doc: key,
@@ -623,6 +732,7 @@ function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif, rawCo
   const scored = [];
   for (const [c, e] of cands) {
     let s = 0;
+    const cstat = useClue ? clueStatus(c, clue) : null;
     if (e.rules.length) {
       const best = e.rules.reduce((a, b) => ((STRENGTH[a.rule.strength || 'low'] || 0.26) >= (STRENGTH[b.rule.strength || 'low'] || 0.26) ? a : b));
       s += (STRENGTH[best.rule.strength || 'low'] || 0.26) / (1 + 0.12 * best.rank);
@@ -641,6 +751,7 @@ function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif, rawCo
     if (Object.keys(e.cites).length) s += 0.25;
     if (e.parallel.length) s += 0.12;
     if (Object.keys(e.wildcard).length) s += Math.min(0.2, 0.09 * Object.keys(e.wildcard).length);
+    if (useClue && cstat === true) s += CLUE_WEIGHT; // ⑥ 잔획·부수 단서가 맞는 글자를 우선 가중
     s = Math.round(Math.min(s, 0.95) * 1000) / 1000;
     scored.push({
       text: c,
@@ -652,9 +763,30 @@ function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif, rawCo
       loose: Object.entries(e.loose || {}).map(([k, v]) => ({ doc: k, field: v.field, snippet: v.snippet })),
       citations: Object.values(e.cites).map((v) => ({ source: v.source, snippet: v.snippet })),
       parallel: e.parallel,
+      clue_match: cstat === true ? true : (cstat === false ? false : null),
     });
   }
-  scored.sort((a, b) => b.score - a.score || (a.text < b.text ? -1 : a.text > b.text ? 1 : 0));
+
+  // ⑥-b 단서만 맞는 보조 후보 — 단서에 맞는 후보가 하나도 없고, 코퍼스 한쪽 문맥에 그 글자가 있을 때
+  if (useClue && !scored.some((x) => x.clue_match)) {
+    for (const [c, hits] of clueHints(corpus, left, right, clue)) {
+      if (scored.some((x) => x.text === c)) continue;
+      const s = Math.round(Math.min(CLUE_ONLY_BASE + CLUE_ONLY_PER_DOC * Object.keys(hits).length, 0.22) * 1000) / 1000;
+      scored.push({
+        text: c, score: s, confidence: confidenceOf(s), rules: [], corpus: [],
+        wildcard: Object.entries(hits).map(([k, v]) => ({ doc: k, field: v.field, snippet: v.snippet })),
+        loose: [], citations: [], parallel: [], clue_match: true, clue_only: true,
+      });
+    }
+  }
+
+  if (useClue) {
+    // 단서에 맞는 글자를 먼저 — 다른 근거가 강해도 보이는 필획과 어긋나는 후보를 앞세우지 않는다.
+    scored.sort((a, b) => (a.clue_match === b.clue_match ? 0 : a.clue_match ? -1 : 1)
+      || b.score - a.score || (a.text < b.text ? -1 : a.text > b.text ? 1 : 0));
+  } else {
+    scored.sort((a, b) => b.score - a.score || (a.text < b.text ? -1 : a.text > b.text ? 1 : 0));
+  }
 
   const warnings = [LACUNA_WARNING];
   if (run > 1) {
@@ -669,24 +801,46 @@ function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif, rawCo
   if (pos.line_text.includes('(?)') || near.includes('(?)')) {
     warnings.push('원 판독에 (?) 표시가 붙은 자리다 — 판독자도 확신하지 못한 글자다.');
   }
+  let clueMismatch = false;
+  if (useClue) {
+    if (!scored.some((x) => x.clue_match)) {
+      clueMismatch = true;
+      warnings.push(`부분 단서 '${clue.label || clue.asked}'에 맞는 후보가 없습니다 — `
+        + '후보를 단서에 끼워 맞추지 않았습니다. 단서(부수·총획)를 다시 확인하거나, '
+        + '원문 이미지에서 필획을 확인한 뒤 후보 없음으로 두세요.');
+    } else if (scored[0].clue_only) {
+      warnings.push(`⑥ 단서 '${clue.label}'만 맞는 보조 후보다 — 문맥 근거가 얕으니 단서 자체가 맞는지 원문 이미지로 확인하세요.`);
+    }
+  }
 
   return {
     ...base,
     doc_note_hint: noteHint(doc.note || '', left, right),
     candidates: scored.slice(0, 5),
     warnings,
+    clue: useClue ? { asked: clue.asked, label: clue.label, radical: clue.radical, strokes: clue.strokes } : null,
+    clue_mismatch: clueMismatch,
   };
 }
 
+// 한쪽 문맥만 맞는 후보 가운데 ⑥ 단서(부수·총획)에 맞는 글자만 골라 낸다.
+function clueHints(corpus, left, right, clue) {
+  const wild = corpus.wildcard(left, right, 2, 40);
+  return Object.entries(wild)
+    .filter(([c]) => clueStatus(c, clue) === true)
+    .sort((a, b) => Object.keys(b[1]).length - Object.keys(a[1]).length || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
+    .slice(0, 6);
+}
+
 // 문서 하나의 빈칸 전부(고른 필드만) — maxScan 으로 앞에서 몇 자리만 볼 수 있다.
-export function analyzeDocument({ doc, key, field, corpus, cites, iiif, rawCorpus, boxes = BOXES, maxScan = 0 }) {
+export function analyzeDocument({ doc, key, field, corpus, cites, iiif, rawCorpus, boxes = BOXES, maxScan = 0, clue }) {
   const fields = field === 'all' ? SEARCH_FIELDS : [field];
   const items = [];
   for (const f of fields) {
     const text = doc[f] || '';
     if (!hasBox(text)) continue;
     for (const pos of lacunaPositions(text, boxes)) {
-      items.push(buildItem({ doc, key, field: f, text, pos, run: pos.run, corpus, cites, iiif, rawCorpus }));
+      items.push(buildItem({ doc, key, field: f, text, pos, run: pos.run, corpus, cites, iiif, rawCorpus, clue }));
       if (maxScan && items.length >= maxScan) return items;
     }
   }
@@ -696,16 +850,21 @@ export function analyzeDocument({ doc, key, field, corpus, cites, iiif, rawCorpu
 // ── 사람이 읽는 보고 — 원문은 그대로, 후보는 근거와 함께 ──────────────────
 const EV = {
   idiom: '① 관용구·서간 투식',
-  structural: '② 날짜·간지·관직·수량',
+  citation: '③ 경전·고전 인용',
+  structural: '② 날짜·간지·수량',
 };
-const STRUCTURAL_SLOT = /연호|날짜|관직|수량|간지|서식/;
+const STRUCTURAL_SLOT = /날짜|간지|수량/;
+const OFFICE_SLOT = /관직|관제|관청|품계|서식/;
 
 // 근거 번호 — 규칙의 evidence_type 보다 slot 이 더 정확한 경우가 있다(예: day-haeng 은 idiom 표시지만 날짜 정형).
-const evLabel = (ev) => (STRUCTURAL_SLOT.test(ev.slot || '') ? EV.structural : (EV[ev.evidence_type] || EV.structural));
+const evLabel = (ev) => (STRUCTURAL_SLOT.test(ev.slot || '') ? EV.structural
+  : OFFICE_SLOT.test(ev.slot || '') ? '② 관직·관제·정형'
+    : ev.evidence_type === 'citation' ? EV.citation
+      : ev.evidence_type === 'idiom' ? EV.idiom : '② 날짜·간지·관직·수량');
 
 const shortDoc = (s, n = 60) => (String(s || '').length <= n ? String(s || '') : String(s || '').slice(0, n - 1) + '…');
 
-function evidenceLines(c) {
+function evidenceLines(c, clue = null) {
   const rows = [];
   for (const ev of c.rules.slice(0, 2)) {
     rows.push(`    근거 ${evLabel(ev)} ${ev.id}${ev.slot ? `(${ev.slot})` : ''}: ${ev.basis}`);
@@ -724,11 +883,14 @@ function evidenceLines(c) {
   if (c.parallel.length) {
     rows.push(`    근거 ②-b 같은 문서 병렬 줄 ${c.parallel.length}건: 「${shortDoc(c.parallel[0].source_line, 70)}」`);
   }
+  if (c.clue_match) {
+    rows.push(`    근거 ⑥ 잔획·부수 단서: ${clueEvidence(c.text, clue || {})}${c.clue_only ? ' (단서만 일치 — 문맥 근거 얕음)' : ''}`);
+  }
   return rows;
 }
 
 export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3, detailLimit = 15, noImage = false,
-  subhead = '', footNotes = [] }) {
+  subhead = '', footNotes = [], clue = null, clueNote = '' }) {
   const first = noImage ? null : items.find((it) => it.image && (it.image.image || it.image.canvas || it.image.viewer));
   const real = items.filter((it) => !it.legend).length;
   const legend = items.length - real;
@@ -738,6 +900,8 @@ export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3
       + (legend ? ` · 해설·범례 문구 속 기호 ${legend}자리 별도` : '')),
     '원문의 □는 그대로 두고, 아래는 근거를 붙인 추정 후보입니다.',
   ];
+  if (clue && clue.ok) head.push(`⑥ 잔획·부수 단서: ${clue.label} — 단서에 맞는 글자를 후보 앞에 두었습니다(맞는 후보가 없으면 끼워 맞추지 않음).`);
+  else if (clueNote) head.push(`⑥ 잔획·부수 단서: ${clueNote}`);
   if (first && first.image.image) head.push(`⑤ 원문 이미지: ${first.image.image}${first.image.canvas ? ` · 캔버스 ${first.image.canvas}` : ''}`);
   if (first && first.image.viewer) head.push(`⑤ 자료관 뷰어: ${first.image.viewer}`);
   head.push('');
@@ -764,11 +928,14 @@ export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3
     } else {
       cands.forEach((c, k) => {
         body.push(`   ${k === 0 ? '후보' : '대안'}: ${c.text} — 신뢰도 ${c.confidence} (${c.score})`);
-        body.push(...evidenceLines(c));
+        body.push(...evidenceLines(c, clue));
       });
       if (it.candidates.length > cands.length) {
         body.push(`   (후보 ${it.candidates.length}개 중 ${cands.length}개 — max_candidates 1~5로 조절)`);
       }
+    }
+    if (it.clue_mismatch) {
+      body.push(`   ⑥ 잔획·부수 단서 '${clue ? clue.label : ''}'와 맞는 후보가 없습니다 — 끼워 맞추지 않았습니다.`);
     }
     if (!noImage && (!first || !first.image.image)) {
       const img = it.image.image || it.image.canvas || it.image.viewer;
@@ -782,14 +949,15 @@ export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3
 }
 
 // 임의 텍스트(text=) 보고 — 문서 하나를 볼 때와 같은 줄 모양(문맥·후보·신뢰도·근거)을 그대로 쓴다.
-export function lacunaTextReport({ text, docType = '', items, maxCandidates = 3, corpusDocs = 0 }) {
+export function lacunaTextReport({ text, docType = '', items, maxCandidates = 3, corpusDocs = 0, clue = null }) {
   const doc = queryTextDoc(text, docType);
   const boxes = items.reduce((a, it) => a + it.run, 0);
   const subhead = `직접 입력한 한문 · 유형 ${docType || '지정 안 함'} · 입력 ${[...String(text)].length}자 · `
     + `빈칸 ${items.filter((it) => !it.legend).length}자리(${boxes}자)`
-    + (corpusDocs ? ` · 코퍼스 교차 기준 「고문서 한 장」 ${corpusDocs}건` : ' · 코퍼스 없이 규칙 근거만');
+    + (corpusDocs ? ` · 코퍼스 교차 기준 「고문서 한 장」 ${corpusDocs}건` : ' · 코퍼스 없이 규칙 근거만')
+    + (clue && clue.ok ? ` · ⑥ 단서 ${clue.label}` : '');
   return renderDocumentReport({
-    doc, key: '직접 입력', items, field: 'original', maxCandidates, noImage: true, subhead,
+    doc, key: '직접 입력', items, field: 'original', maxCandidates, noImage: true, subhead, clue,
     footNotes: [
       '※ 직접 입력한 텍스트라 원문 이미지(⑤)는 없습니다 — 필획 대조는 같은 구절이 있는 코퍼스 문서의 IIIF 이미지로 하세요.',
       QUERY_DISCLAIMER,
@@ -825,8 +993,10 @@ function statsOf(docs) {
   return s;
 }
 
-export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxCandidates = 3, text = '', docType = '' }) {
+export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxCandidates = 3, text = '', docType = '', partialClue = '' }) {
   const { docs, docRef, findDoc, episodeByKey, docsOfEpisode, iiifOf, corpus, cites, counts } = ctx;
+  const clue = String(partialClue == null ? '' : partialClue).trim() ? parseClue(partialClue) : null;
+  const clueNote = clue && !clue.ok ? clue.note : '';
   const fieldNote = field === 'all' ? 'original+read' : field;
   const other = field === 'original' ? 'read' : field === 'read' ? 'original' : '';
   const hasId = String(id || '').trim().length > 0;
@@ -839,8 +1009,8 @@ export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxC
   if (!hasId && !hasEp && hasText) {
     const problem = textArgProblem(text);
     if (problem) return problem;   // 빈 값·공백만·□ 없음·길이 초과를 한국어로 안내한다(크래시 없음)
-    const items = analyzeQuery({ text, docType, corpus, cites });
-    return lacunaTextReport({ text, docType, items, maxCandidates, corpusDocs: corpus.size });
+    const items = analyzeQuery({ text, docType, corpus, cites, clue });
+    return lacunaTextReport({ text, docType, items, maxCandidates, corpusDocs: corpus.size, clue });
   }
 
   // (1) 문서 하나 — 빈칸마다 후보·근거·이미지
@@ -853,11 +1023,11 @@ export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxC
     }
     const d = docs[i];
     const key = docRef(d);
-    const items = analyzeDocument({ doc: d, key, field, corpus, cites, iiif: iiifOf(d) });
+    const items = analyzeDocument({ doc: d, key, field, corpus, cites, iiif: iiifOf(d), clue });
     if (!items.length) {
       return `[${key}] ${d.title || ''}\n${fieldNote} 필드에는 □(빈칸)가 없습니다.${other ? ` field="${other}"로도 확인해 보세요.` : ''}\n→ 원문·판독 전문: curation_item(id="${key}")`;
     }
-    return renderDocumentReport({ doc: d, key, items, field: fieldNote, maxCandidates }) + (ignored ? `\n${ignored}` : '');
+    return renderDocumentReport({ doc: d, key, items, field: fieldNote, maxCandidates, clue, clueNote }) + (ignored ? `\n${ignored}` : '');
   }
 
   // (2) 편 하나 — □가 있는 문서와 최우선 후보만 요약
@@ -870,7 +1040,7 @@ export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxC
       const key = docRef(d);
       const pos = fields.reduce((a, ff) => a + lacunaPositions(d[ff] || '', BOXES).filter((p) => !isLegend(d[ff] || '', p)).length, 0);
       if (!pos) continue;
-      const first = analyzeDocument({ doc: d, key, field, corpus, cites, iiif: iiifOf(d), maxScan: 1 })[0];
+      const first = analyzeDocument({ doc: d, key, field, corpus, cites, iiif: iiifOf(d), maxScan: 1, clue })[0];
       const best = first && first.candidates[0];
       rows.push(`${rows.length + 1}. [${key}] ${d.year || '연도 미상'} · ${d.type || '유형 미상'} · ${oneLine(d.title, 50)} — 빈칸 ${pos}자리`
         + (best ? `\n   최우선 후보: ${best.text}(${best.confidence}) — ${first.snippet}` : '\n   자동 후보 없음 — 원문 이미지를 보고 사람이 판독해야 합니다.'));
@@ -895,6 +1065,7 @@ export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxC
     + '쓰는 법\n- 문서 하나: curation_lacuna(id="EP.02#2") → 빈칸마다 후보·근거 유형·신뢰도·출처·IIIF 이미지\n'
     + '- 편 하나: curation_lacuna(ep="145") → 그 편에서 □가 있는 문서와 최우선 후보만 요약\n'
     + '- 임의 텍스트: curation_lacuna(text="兼□□使爲差定事") → 코퍼스 ${counts.docs + counts.docs_pre_series}건을 기준으로 즉시 추론(최대 2,000자, □ 필수)\n'
+    + '- 잔획·부수 단서: curation_lacuna(text="海□圖", partial_clue="氵") → 보이는 부수(氵·亻·訁·辶)·이름(삼수변)·총획(10획)에 맞는 후보를 앞에 놓는다\n'
     + '- field="read"로 판독문의 □를 보거나 field="all"로 둘 다 볼 수 있습니다.\n\n'
     + `예: EP.02#2의 陰曆八月二十□行 → 日(신뢰도 높음, ② …日行 정형). ${LACUNA_WARNING}`;
 }

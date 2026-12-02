@@ -6,7 +6,7 @@ import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { LACUNA_PATTERNS } from '../lib/lacuna_rules.js';
-import { analyzeDocument, analyzeQuery, buildCorpus, buildCitationCorpus, textArgProblem } from '../lib/lacuna.js';
+import { analyzeDocument, analyzeQuery, buildCorpus, buildCitationCorpus, textArgProblem, parseClue } from '../lib/lacuna.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..'); // mcp/
@@ -122,6 +122,38 @@ tBad[0].includes('비었습니다') && tBad[1].includes('□(빈칸)가 없습�
 /text: z\.string\(\)/.test(route) && /doc_type: z\.string\(\)/.test(route)
   ? ok('curation_lacuna 입력에 text · doc_type 선언')
   : bad('curation_lacuna 스키마에 text · doc_type 없음');
+
+// 5-d) 잔획·부수 단서(partial_clue) — 부수 사전 동기화 · 단서 일치/불일치 실측
+const radicals = readJson(join(REPO, 'plugins/lacuna-inference/skills/lacuna-inference/references/radicals.json'));
+const radicalsJs = readFileSync(join(ROOT, 'lib/lacuna_radicals.js'), 'utf8');
+const radicalsInJs = radicalsJs.match(/export const LACUNA_RADICALS = ([\s\S]*);\s*$/);
+let radicalsSame = false;
+try {
+  radicalsSame = !!radicalsInJs && JSON.stringify(JSON.parse(radicalsInJs[1])) === JSON.stringify(radicals);
+} catch { radicalsSame = false; }
+radicalsSame
+  ? ok(`부수 사전 동기화(radicals.json = lacuna_radicals.js · 단서 ${radicals.clues.length}종 · 글자 ${Object.keys(radicals.chars).length.toLocaleString('en-US')}자)`)
+  : bad('mcp/lib/lacuna_radicals.js 가 radicals.json 과 다릅니다 — python3 mcp/scripts/build_lacuna_radicals.py --unihan Unihan.zip');
+const cWater = parseClue('氵');
+const cName = parseClue('삼수변');
+const cStroke = parseClue('1획');
+const cBad = parseClue('가');
+cWater.ok && cWater.radical === 85 && cName.ok && cName.radical === 85 && cStroke.ok && cStroke.strokes === 1 && !cBad.ok
+  ? ok(`partial_clue 해석(氵=삼수변=${cWater.radical} · 1획 · 모르는 값 안내)`)
+  : bad(`partial_clue 해석 불일치(${JSON.stringify([cWater, cName, cStroke, cBad])})`);
+const cDay = analyzeQuery({ text: '陰曆八月二十□行 景孝殿忌辰祭', docType: '', corpus: lacunaCorpus, cites: lacunaCites, clue: cWater });
+const cDayOk = analyzeQuery({ text: '陰曆八月二十□行 景孝殿忌辰祭', docType: '', corpus: lacunaCorpus, cites: lacunaCites, clue: parseClue('日') });
+const cd0 = cDayOk[0].candidates[0];
+cDay[0].clue_mismatch === true && cDay[0].candidates.every((x) => x.clue_match !== true)
+  && cd0.clue_match === true && cd0.text === '日' && cd0.score > 0.62
+  ? ok(`partial_clue 재정렬(日 단서 → 日 ${cd0.score} · 氵 단서 → 불일치 ${cDay[0].candidates.length}건 그대로)`)
+  : bad(`partial_clue 재정렬 실패(${cDay[0].clue_mismatch}/${cd0.text}/${cd0.score})`);
+/partial_clue: z\.string\(\)/.test(route)
+  ? ok('curation_lacuna 입력에 partial_clue 선언')
+  : bad('curation_lacuna 스키마에 partial_clue 없음');
+LACUNA_PATTERNS.rules.length >= 50
+  ? ok(`빈칸 규칙 ${LACUNA_PATTERNS.rules.length}종(50 이상)`)
+  : bad(`빈칸 규칙 ${LACUNA_PATTERNS.rules.length}종(50 미만)`);
 
 // 6) 예절 — 브라우저 위장 UA 금지(정직 UA)
 const walk = (dir) => readdirSync(dir).flatMap((f) => {

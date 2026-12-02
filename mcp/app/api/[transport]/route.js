@@ -374,17 +374,18 @@ const handler = createMcpHandler(
 
     // ── 8. 빈칸(□) 추정 후보 ───────────────────────────────────────
     server.tool('curation_lacuna',
-      '고문서 훼손 빈칸(□)의 추정 후보 — 원문은 그대로 두고 근거 · 신뢰도 · 출처(EP.xx#y) · 원문 이미지 주소를 함께 낸다. 근거는 ① 관용구·서간 투식 ② 날짜·간지·관직·수량 정형 ③ 경전 인용 ④ 같은 데이터셋 다른 문서와의 문맥 교차 ⑤ 원문 이미지(사람 확인). id로 문서 하나("EP.02#2"), ep로 편 하나("145")의 □ 있는 문서 요약, text로 임의의 한문(□ 포함, 2,000자 이하)을 즉시 추론한다 — text는 코퍼스 748건을 기준으로 대조하고 doc_type(선택)으로 규칙을 좁힌다. 결과는 “미확정 참고용 가설”이며 원문 판독이 아니다. 예: curation_lacuna(id="EP.02#2") → 二十□行 의 후보 日(높음). curation_lacuna(text="兼□□使爲差定事") → 防禦(높음).',
+      '고문서 훼손 빈칸(□)의 추정 후보 — 원문은 그대로 두고 근거 · 신뢰도 · 출처(EP.xx#y) · 원문 이미지 주소를 함께 낸다. 근거는 ① 관용구·서간 투식 ② 날짜·간지·관직·수량 정형 ③ 경전 인용 ④ 같은 데이터셋 다른 문서와의 문맥 교차 ⑤ 원문 이미지(사람 확인) ⑥ 잔획·부수 단서(partial_clue). id로 문서 하나("EP.02#2"), ep로 편 하나("145")의 □ 있는 문서 요약, text로 임의의 한문(□ 포함, 2,000자 이하)을 즉시 추론한다 — text는 코퍼스 748건을 기준으로 대조하고 doc_type(선택)으로 규칙을 좁힌다. partial_clue로 보이는 부수·변방(氵·亻·訁·辶·日·木·心·艹 등)이나 이름(삼수변·사람인변), 총획(10획)을 주면 그 단서에 맞는 글자를 후보 앞에 놓는다 — 맞는 후보가 없으면 끼워 맞추지 않고 단서 불일치를 밝힌다. 결과는 “미확정 참고용 가설”이며 원문 판독이 아니다. 예: curation_lacuna(id="EP.02#2") → 二十□行 의 후보 日(높음). curation_lacuna(text="兼□□使爲差定事") → 防禦(높음). curation_lacuna(text="承□院", partial_clue="氵") → 단서 불일치 안내.',
       {
         id: z.string().default('').describe('문서 ID — 자료ID 또는 "EP.02#2"(편#순서). 비우면 ep·text로 넘어간다'),
         ep: z.string().default('').describe('편 번호 또는 폴더 이름 (예: "145", "EP.145") — id 없이 그 편에서 □가 있는 문서를 요약'),
         text: z.string().default('').describe('임의 텍스트 — □(빈칸)를 넣은 고문서 한문 한두 줄(최대 2,000자). id·ep 없이 이것만 주면 코퍼스 748건과 대조해 즉시 추론한다'),
         doc_type: z.string().default('').describe('text의 문서 유형(선택) — 예: 간찰, 전령, 차첩, 소지. 규칙의 유형 정합(types)에 쓴다'),
+        partial_clue: z.string().default('').describe('잔획·부수 단서(선택) — 보이는 부수·변방(氵 亻 訁 辶 日 木 心 艹 金 手 口 女 王 山 石 禾 竹 …)이나 이름(삼수변·사람인변·책받침·날일·나무목·초두머리), 총획(예: 10획). 맞는 후보를 앞에 놓고, 맞는 후보가 없으면 끼워 맞추지 않고 단서 불일치를 알린다'),
         field: looseSchema('original=판독 전 원문(기본) · read=판독문 · all=둘 다', 'original'),
         max_candidates: numSchema('보여 줄 후보 수 (1~5, 기본 3)'),
       },
       // text 는 lib/text.js 의 응답 헬퍼 이름이기도 하다 — 인자는 query_text 로 받아 그림자를 피한다
-      async ({ id, ep, text: query_text, doc_type, field, max_candidates }) => {
+      async ({ id, ep, text: query_text, doc_type, field, max_candidates, partial_clue }) => {
         const f = pickField(field);
         if (f.error) return text(f.error);
         const mc = intArg(max_candidates, { min: 1, max: 5, fallback: 3, label: 'max_candidates' });
@@ -400,7 +401,7 @@ const handler = createMcpHandler(
           corpus: idx.corpus,
           cites: idx.cites,
           counts: { episodes: C.episodes, episodes_pre_series: C.episodes_pre_series, docs: C.docs, docs_pre_series: C.docs_pre_series },
-        }, { id, ep, field: f.value, maxCandidates: mc.value, text: query_text, docType: doc_type });
+        }, { id, ep, field: f.value, maxCandidates: mc.value, text: query_text, docType: doc_type, partialClue: partial_clue });
         return text(withNotes(out, [mc.note]));
       });
 

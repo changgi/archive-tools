@@ -25,17 +25,19 @@ description: This skill should be used when old Korean documents (고문서) hav
 4. **모르면 비워 둔다.** 근거가 없으면 "자동 후보 없음"으로 남긴다. 그럴듯한 글자를 지어내지 않는다.
 5. **해제·번역에 반영할 때는 표시를 남긴다.** `[추정]`, 검토자, 날짜를 기록한다.
 
-## 다섯 가지 근거
+## 여섯 가지 근거
 
 | # | 근거 | 무엇을 보나 | 스크립트가 하는 일 |
 |---|---|---|---|
 | ① | 관용구·서간 투식 | 伏惟·伏承·謹拜·右謹言·拋樑東… 같은 정형구 | `patterns.md`의 `evidence_type: idiom` 규칙 |
-| ② | 날짜·간지·관직·수량·대칭 | 연호(康熙·光武), 일자(初□日), 육조(□曹), 단위(□束), 60갑자, 같은 문서의 병렬 줄 | `structural` 규칙 + 병렬 줄 비교 |
-| ③ | 경전·고전 인용 | 中庸·論語·禮記 등 인용문 안의 글자 | `patterns.md`의 `citations`와 대조 |
+| ② | 날짜·간지·관직·수량·대칭 | 연호(康熙·光武), 일자(初□日), 육조(□曹), 단위(□束), 60갑자, 관제(承政院·司憲府), 같은 문서의 병렬 줄 | `structural` 규칙 + 병렬 줄 비교 |
+| ③ | 경전·고전 인용 | 中庸·論語·大學·千字文 등 인용문 안의 글자 | `patterns.md`의 `citations`·경전 규칙과 대조 |
 | ④ | 코퍼스 교차 검색 | 같은 코퍼스 다른 문서에서 앞뒤 문맥이 일치하는 구절 | 2-gram 색인으로 전체 문서 검색 |
 | ⑤ | 원문 이미지 잔존 필획 | 日/曰, 己/已/巳처럼 필획 하나로 갈리는 글자 | 이미지·IIIF 캔버스 주소를 함께 출력 |
+| ⑥ | 잔획·부수 단서 | 흐릿하게 남은 부수·변방(氵·亻·訁·辶·艹)과 총획(10획) | `references/radicals.json`(Unihan 부수·총획 20,990자)로 후보를 재정렬 |
 
-①~④는 기계가 하고, ⑤는 사람이 한다. ⑤를 하지 않은 결과는 절대 `확정`으로 쓰지 않는다.
+①~④·⑥은 기계가 하고, ⑤는 사람이 한다. ⑤를 하지 않은 결과는 절대 `확정`으로 쓰지 않는다.
+⑥은 **후보를 좁히는 보조 근거**다 — 단서에 맞는 후보가 없으면 끼워 맞추지 않고 `clue_mismatch: true`와 경고를 낸다.
 
 ## 빠른 시작
 
@@ -60,9 +62,14 @@ python3 scripts/lacuna_infer.py --text "陰曆八月二十□行 景孝殿忌辰
 # 6) 문장 하나 — 코퍼스 교차(④)까지 근거로 쓰려면 기준 코퍼스를 함께
 python3 scripts/lacuna_infer.py --text "兼□□使爲差定事" --doc-type 전령 \
     --ref-curation /path/to/mcp/data/curation.json
+
+# 7) 잔획·부수 단서(⑥) — 흐릿하게 보이는 부수·이름·총획으로 후보를 좁힌다
+python3 scripts/lacuna_infer.py --text "崇禎紀元後四乙卯三月□日" --partial-clue "1획"
+python3 scripts/lacuna_infer.py --curation curation.json --doc 'EP.02#2' --partial-clue "日"
 ```
 
 주요 옵션: `--text`(임의 텍스트, 2,000자까지) · `--doc-type`(그 텍스트의 문서 유형) · `--ref-curation`(임의 텍스트의 교차 검색 기준 코퍼스),
+`--partial-clue`/`--clue`(잔획·부수 단서 — `氵`·`삼수변`·`10획`·`氵 10획`), `--partial-clue`는 문서·임의 텍스트 양쪽에 쓸 수 있고, 맞는 후보를 앞에 놓으며, 맞는 후보가 없으면 끼워 맞추지 않는다,
 `--field original|read|both`(기본 original), `--md-limit N`(대표 사례 수),
 `--md-all`(전체 빈칸 표 포함), `--json-only`, `--no-timestamp`(재현 비교), `--list-rules`.
 
@@ -143,14 +150,16 @@ python3 scripts/lacuna_infer.py --text "兼□□使爲差定事" --doc-type 전
 ## 검증
 
 ```bash
-python3 scripts/lacuna_infer.py --selftest          # 내장 픽스처 12개 검사
+python3 scripts/lacuna_infer.py --selftest          # 내장 픽스처·단서 검사 35개
 python3 scripts/lacuna_infer.py --curation c.json --out a --no-timestamp
 python3 scripts/lacuna_infer.py --curation c.json --out b --no-timestamp
 diff a/lacuna_results.json b/lacuna_results.json    # 같아야 한다(결정적)
 ```
 
-실측(2026-12-02, archive-tools `curation.json` 748건): 문서 186건, 본문 빈칸 892자/619자리,
-자동 후보 315자리(51%), 높음 5 · 중간 10 · 낮음 300, 범례 기호 52자. 요약은 `references/corpus-results.md`, 전체 표는 로컬 `out/lacuna_report.md`.
+실측(2026-12-02, archive-tools `curation.json` 748건): 문서 191건, 본문 빈칸 1,059자/756자리(original+read),
+자동 후보 339자리(45%), 높음 12 · 중간 17 · 낮음 310, 범례 기호 52자리. 규칙 64종·전거 13종.
+⑥ 잔획·부수 단서는 부수 사전 20,990자(단서 122종)로 후보를 재정렬하고, 맞는 후보가 없으면 불일치로 남긴다.
+요약은 `references/corpus-results.md`, 전체 표는 로컬 `out/lacuna_report.md`.
 
 ## 알려진 한계
 
@@ -167,6 +176,7 @@ lacuna-inference/
 ├── SKILL.md                 이 문서
 ├── README.md                설치·검증 안내 (Claude Code 플러그인으로 넣는 법)
 ├── references/patterns.md   규칙 표 + 전거 표 + RULES-JSON (스크립트가 읽는다)
+├── references/radicals.json 부수·총획 표 20,990자 + 단서 122종 (⑥ 잔획·부수 단서)
 ├── scripts/lacuna_infer.py  결정적 분석 스크립트 (표준 python3, 외부 의존성 없음)
 └── references/corpus-results.md   실측 요약(대용량 out/ 은 저장소에 넣지 않는다)
 ```

@@ -60,7 +60,7 @@ HTML = r"""<!DOCTYPE html>
 <meta name="description" content="훼손된 조선시대 고문서의 빈칸(□)에 후보 글자·신뢰도·근거·원문 이미지를 붙여 보는 실시간 체험관. 원격 MCP 도구 curation_lacuna를 브라우저에서 직접 부릅니다.">
 <meta name="theme-color" content="#07080B">
 <meta property="og:title" content="읽지 못한 글자(□) 추정 체험관 — 「고문서 한 장」">
-<meta property="og:description" content="756자리 빈칸 가운데 339자리에 근거 붙은 후보 — 규칙 34종 · 신뢰도 · 원문 IIIF 이미지">
+<meta property="og:description" content="756자리 빈칸 가운데 339자리에 근거 붙은 후보 — 규칙 64종 · 잔획·부수 단서 · 신뢰도 · 원문 IIIF 이미지">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307080B'/%3E%3Crect x='13' y='9' width='38' height='46' rx='2' fill='%23EFE3C8'/%3E%3Cpath d='M20 19h24M20 27h24M20 35h17' stroke='%23C08B4C' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -130,6 +130,9 @@ h1 small{display:block;margin-top:8px;font-family:var(--sans);font-size:clamp(13
 .modes button:hover{color:var(--gold-l)}
 .modes button[aria-selected="true"]{background:rgba(224,180,120,.2);border-color:rgba(224,180,120,.6);color:#fff;font-weight:600}
 .row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:0 0 12px}
+fieldset.cluebox{border:0;padding:0;margin:0 0 14px;min-width:0}
+fieldset.cluebox legend{padding:0;margin-bottom:8px}
+fieldset.cluebox .chips{margin-bottom:10px}
 textarea{width:100%;font:inherit;font-size:16px;line-height:1.7;color:var(--paper);background:#100E0B;
   border:1px solid rgba(224,180,120,.32);border-radius:8px;padding:12px;min-height:96px;resize:vertical;
   font-family:var(--serif);letter-spacing:.02em}
@@ -247,13 +250,16 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       13번째 도구 <code>curation_lacuna</code>는 그 자리의 앞뒤 문맥·문서 유형·같은 코퍼스의 다른 구절을 대조해
       후보 글자와 근거·신뢰도·원문 이미지 주소를 냅니다. 원문의 <code>□</code>는 한 글자도 고치지 않습니다.
       아래에서 바로 불러 보세요 — 이 페이지는 운영 중인 MCP 서버를 브라우저에서 직접 호출합니다.
-      코퍼스에 없는 한문도 <b>「직접 한문 입력 테스트」</b>에 넣으면 같은 엔진이 규칙 34종과 코퍼스 748건을 대조해 즉시 추론합니다.
+      코퍼스에 없는 한문도 <b>「직접 한문 입력 테스트」</b>에 넣으면 같은 엔진이 규칙 64종과 코퍼스 748건을 대조해 즉시 추론합니다.
+      흐릿하게 남은 부수·필획(<code>氵</code>·<code>亻</code>·<code>艹</code>)이나 총획(<code>10획</code>)을 알려 주면
+      <b>⑥ 잔획·부수 단서</b>로 후보를 좁혀, 보이는 흔적과 어긋나는 후보를 뒤로 보냅니다.
     </p>
     <ul class="facts">
       <li>빈칸 <b>756</b>자리</li>
       <li>자동 후보 <b>339</b>자리</li>
       <li>신뢰도 높음 <b>12</b></li>
-      <li>규칙 <b>34</b>종</li>
+      <li>규칙 <b>64</b>종</li>
+      <li>잔획 단서 <b>⑥</b></li>
       <li>임의 텍스트 <b>즉시</b></li>
       <li>원문 변경 <b>0</b>건</li>
       <li>라이브 <b>MCP</b></li>
@@ -288,13 +294,14 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
 
     <section class="panel" id="panelText" role="tabpanel" aria-labelledby="tabText" hidden>
       <h2>직접 한문 입력 테스트</h2>
-      <p class="sub">코퍼스에 없는 문서도 됩니다 — <code>□</code>를 넣은 한문을 넣으면 규칙 34종과 코퍼스 748건의 문맥을 대조해 즉시 후보를 냅니다(최대 2,000자 · <code>□</code> 필수). 원문은 고치지 않습니다.</p>
+      <p class="sub">코퍼스에 없는 문서도 됩니다 — <code>□</code>를 넣은 한문을 넣으면 규칙 64종과 코퍼스 748건의 문맥을 대조해 즉시 후보를 냅니다(최대 2,000자 · <code>□</code> 필수). 원문은 고치지 않습니다.</p>
 
       <ul class="chips" id="presets">
         <li><button class="chip" type="button" data-text="兼□□使爲差定事" data-type="전령"><b>관직</b> 兼□□使 → 防禦</button></li>
         <li><button class="chip" type="button" data-text="伏□ 尊照 上狀" data-type="간찰"><b>간찰</b> 伏□ → 惟</button></li>
         <li><button class="chip" type="button" data-text="贈嘉善大夫 □曹參判兼同知經筵" data-type="추증교지"><b>육조</b> □曹 → 吏</button></li>
         <li><button class="chip" type="button" data-text="陰曆八月二十□行 景孝殿忌辰祭" data-type="차첩"><b>날짜</b> 二十□行 → 日</button></li>
+        <li><button class="chip" type="button" data-text="崇禎紀元後四乙卯三月□日" data-type="" data-clue="1획"><b>잔획</b> 1획 → 一</button></li>
       </ul>
 
       <div class="row">
@@ -304,6 +311,24 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
         <label class="field" for="ty">문서 유형(선택 — 규칙을 좁힐 때)</label>
         <input id="ty" type="text" maxlength="20" placeholder="예: 전령 · 간찰 · 차첩 · 소지">
       </div>
+
+      <fieldset class="cluebox">
+        <legend class="field">⑥ 잔획·부수 단서(선택) — 흐릿하게 보이는 부수·변방·총획</legend>
+        <ul class="chips" id="clues" role="group" aria-label="잔획·부수 단서">
+          <li><button class="chip" type="button" data-clue="" aria-pressed="true">없음</button></li>
+          <li><button class="chip" type="button" data-clue="氵" aria-pressed="false"><b>氵</b> 물수변</button></li>
+          <li><button class="chip" type="button" data-clue="亻" aria-pressed="false"><b>亻</b> 사람인변</button></li>
+          <li><button class="chip" type="button" data-clue="訁" aria-pressed="false"><b>訁</b> 말씀언</button></li>
+          <li><button class="chip" type="button" data-clue="辶" aria-pressed="false"><b>辶</b> 책받침</button></li>
+          <li><button class="chip" type="button" data-clue="日" aria-pressed="false"><b>日</b> 날일</button></li>
+          <li><button class="chip" type="button" data-clue="木" aria-pressed="false"><b>木</b> 나무목</button></li>
+          <li><button class="chip" type="button" data-clue="艹" aria-pressed="false"><b>艹</b> 초두머리</button></li>
+          <li><button class="chip" type="button" data-clue="忄" aria-pressed="false"><b>忄</b> 마음심</button></li>
+        </ul>
+        <label class="field" for="clueCustom">직접 입력 — 부수 글자·이름·총획 (예: 石 · 삼수변 · 8획)</label>
+        <input id="clueCustom" type="text" maxlength="20" placeholder="예: 氵 10획" autocomplete="off">
+        <p class="count">단서에 맞는 후보를 앞에 놓습니다. 맞는 후보가 없으면 억지로 끼워 맞추지 않고 그대로 알립니다.</p>
+      </fieldset>
 
       <button class="go" id="goText" type="button">임의 텍스트로 추정하기</button>
     </section>
@@ -325,6 +350,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       <ul class="principle">
         <li><b>원문 불변</b> — <code>□</code>를 지우거나 덮어쓰지 않습니다. 도구에는 원문을 되쓰는 옵션이 아예 없습니다.</li>
         <li><b>같은 엔진</b> — 문서로 찾든 임의 텍스트를 넣든 같은 엔진이 같은 규칙·같은 점수로 답합니다(파이썬·자바스크립트 대조 불일치 0건).</li>
+        <li><b>잔획 단서</b> — 흐릿하게 남은 부수(氵·亻·艹)나 총획(10획)을 주면 ⑥ 근거로 맞는 글자를 앞에 놓습니다. 맞는 후보가 없으면 끼워 맞추지 않고 그대로 알립니다.</li>
         <li><b>근거 우선</b> — 연호·간지·육조·품계·단위 같은 폐쇄집합, 간찰·소지의 투식, 같은 코퍼스의 다른 구절, 문서 유형을 함께 봅니다.</li>
         <li><b>신뢰도 표시</b> — 높음도 확정이 아닙니다. 일치한 문맥의 길이와 지지 문서 수로 등급만 나눕니다(높음 0.62 · 중간 0.38 이상).</li>
         <li><b>이미지 연결</b> — 모든 후보에 원문 IIIF 이미지·캔버스·자료관 뷰어 주소를 붙여, 사람이 필획을 확인하게 합니다.</li>
@@ -356,9 +382,10 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
   var $ = function (id) { return document.getElementById(id); };
   var sel = $('doc'), chips = $('chips'), result = $('result'), dot = $('dot'), statusText = $('statusText'), go = $('go');
   var ta = $('ta'), ty = $('ty'), goText = $('goText'), cnt = $('cnt'), presets = $('presets');
+  var clues = $('clues'), clueCustom = $('clueCustom');
   var tabDoc = $('tabDoc'), tabText = $('tabText'), panelDoc = $('panelDoc'), panelText = $('panelText');
   var resTitle = $('resTitle'), resSub = $('resSub');
-  var mode = 'doc', busy = false, current = null;
+  var mode = 'doc', busy = false, current = null, clueSel = '';
 
   // ── 문서 목록 채우기 ──────────────────────────────────────────────
   DOCS.sort(function (a, b) { return (b.n || 0) - (a.n || 0) || (a.r < b.r ? -1 : 1); });
@@ -382,6 +409,25 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     busy = b;
     go.disabled = b;
     goText.disabled = b;
+  }
+
+  // ⑥ 잔획·부수 단서 — 칩과 직접 입력을 한 값으로 모은다(직접 입력이 이긴다).
+  function clueValue() {
+    var custom = (clueCustom.value || '').trim();
+    return custom || clueSel || '';
+  }
+
+  function applyClue(value) {
+    var v = (value || '').trim();
+    var hit = null;
+    Array.prototype.forEach.call(clues.querySelectorAll('.chip'), function (b) {
+      if (b.getAttribute('data-clue') === v) hit = b;
+    });
+    clueSel = hit ? v : '';
+    Array.prototype.forEach.call(clues.querySelectorAll('.chip'), function (b) {
+      b.setAttribute('aria-pressed', b === hit ? 'true' : 'false');
+    });
+    clueCustom.value = hit ? '' : v;
   }
 
   // ── MCP 호출 — JSON-RPC tools/call, Streamable HTTP(SSE 또는 JSON) ──
@@ -450,6 +496,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       }
       if (!item) {
         if (/^⑤/.test(ln.trim())) addLinks(out.links, ln);
+        if (/^⑥/.test(ln.trim())) { out.clueLine = ln.trim(); continue; }
         if (/^미확정 추정 가설 — 원문 □ 불변/.test(ln)) { out.notes.push(ln.trim()); continue; }
         if (/^※/.test(ln.trim())) {
           if (/직접 입력한 텍스트라|미확정 추정 가설/.test(ln)) out.notes.push(ln.trim());
@@ -511,6 +558,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     if (d.meta) html += '<span class="meta">' + escapeHtml(d.meta) + '</span>';
     html += '</div>';
     if (inputText) html += '<div class="inputline" lang="zh">' + escapeHtml(inputText) + '</div>';
+    if (d.clueLine) html += '<p class="note">' + escapeHtml(d.clueLine) + '</p>';
     html += linkRow(d.links);
     d.items.forEach(function (it) {
       html += '<article class="item">';
@@ -525,7 +573,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
         html += '<li class="cand best"><span class="ch">' + escapeHtml(it.best.ch) + '</span>';
         html += '<span class="conf ' + confClass(it.best.conf) + '">' + escapeHtml(it.best.conf) + '</span>';
         html += '<div class="body"><span class="score">신뢰도 점수 ' + escapeHtml(it.best.score) + '</span>';
-        (it.best.ev || []).slice(0, 2).forEach(function (e) { html += '<p class="ev">' + escapeHtml(e) + '</p>'; });
+        (it.best.ev || []).slice(0, 3).forEach(function (e) { html += '<p class="ev">' + escapeHtml(e) + '</p>'; });
         html += '</div></li>';
       } else {
         html += '<li class="cand"><span class="ch">?</span><span class="conf none">후보 없음</span>';
@@ -627,6 +675,13 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
         if (parts[1]) u.hash = '#' + parts[1];
       } else if (kind === 'ep' && value) {
         u.searchParams.set('ep', value);
+      } else if (kind === 'text') {
+        var tx = (ta.value || '').trim();
+        if (tx) u.searchParams.set('text', tx);
+        var tyv = (ty.value || '').trim();
+        if (tyv) u.searchParams.set('type', tyv);
+        var cl = clueValue();
+        if (cl) u.searchParams.set('clue', cl);
       }
       history.replaceState(null, '', u.pathname + u.search + u.hash);
     } catch (e) { /* 주소를 못 바꿔도 결과는 그대로 */ }
@@ -694,14 +749,16 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     var label = goText.textContent;
     goText.innerHTML = '<span class="spin" aria-hidden="true"></span>묻는 중';
     setStatus('', '임의 텍스트 ' + value.length + '자를 운영 서버에 보내는 중입니다…');
-    result.innerHTML = '<div class="empty">규칙 34종과 코퍼스 748건을 대조하고 있습니다…</div>';
+    result.innerHTML = '<div class="empty">규칙 64종과 코퍼스 748건을 대조하고 있습니다…</div>';
     var args = { text: value, max_candidates: 3 };
     var t = ty.value.trim();
     if (t) args.doc_type = t;
+    var cl = clueValue();
+    if (cl) args.partial_clue = cl;
     callLacuna(args).then(function (txt) {
       result.innerHTML = renderParsed(parseReport(txt), value);
       setStatus('live', '지금 운영 서버의 응답입니다 · ' + new Date().toLocaleTimeString('ko-KR'));
-      syncUrl('none');
+      syncUrl('text');
     }).catch(function (err) {
       result.innerHTML = renderFallback('TEXT');
       setStatus('fallback', '라이브 호출 실패(' + escapeHtml(err && err.message ? err.message : '알 수 없음') + ') — 실측 예시로 대신했습니다.');
@@ -726,9 +783,22 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     if (!b) return;
     ta.value = b.getAttribute('data-text') || '';
     ty.value = b.getAttribute('data-type') || '';
+    applyClue(b.getAttribute('data-clue') || '');
     cnt.textContent = String(ta.value.length);
     setMode('text');
     runText();
+  });
+  clues.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.chip') : null;
+    if (!b) return;
+    applyClue(b.getAttribute('data-clue') || '');
+    setMode('text');
+  });
+  clueCustom.addEventListener('input', function () {
+    clueSel = '';
+    Array.prototype.forEach.call(clues.querySelectorAll('.chip'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-clue') === '' ? 'true' : 'false');
+    });
   });
   goText.addEventListener('click', runText);
   ta.addEventListener('input', function () { cnt.textContent = String(ta.value.length); });
@@ -747,10 +817,11 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
   // ── 첫 화면 — 주소의 딥링크(?id= · ?ep= · ?text=)를 먼저 본다 ──────
   function deepLink() {
     var q = new URLSearchParams(location.search);
-    var id = q.get('id') || '', ep = q.get('ep') || '', tx = q.get('text') || '', tyv = q.get('type') || '';
+    var id = q.get('id') || '', ep = q.get('ep') || '', tx = q.get('text') || '', tyv = q.get('type') || '',
+      cl = q.get('clue') || '';
     var h = location.hash.replace(/^#/, '');
     if (id && id.indexOf('#') < 0 && /^\d+$/.test(h)) id = id + '#' + h;
-    return { id: id, ep: ep, text: tx, type: tyv };
+    return { id: id, ep: ep, text: tx, type: tyv, clue: cl };
   }
 
   var dl = deepLink();
@@ -758,6 +829,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     setMode('text');
     ta.value = dl.text.slice(0, MAXLEN);
     if (dl.type) ty.value = dl.type;
+    applyClue(dl.clue || '');
     cnt.textContent = String(ta.value.length);
     runText();
   } else if (dl.id) {

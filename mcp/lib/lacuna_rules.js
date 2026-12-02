@@ -2,7 +2,7 @@
 // 원본: plugins/lacuna-inference/skills/lacuna-inference/references/patterns.md (RULES-JSON 블록)
 // 다시 만들기: python3 mcp/scripts/sync_lacuna_rules.py   ·   대조만: --check
 export const LACUNA_PATTERNS = {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "rules": [
     {
       "id": "era-char",
@@ -1005,6 +1005,487 @@ export const LACUNA_PATTERNS = {
       ],
       "strength": "low",
       "basis": "전답 면적 단위 卜(복) 앞의 수량."
+    },
+    {
+      "id": "office-ui",
+      "slot": "관제·의정부",
+      "evidence_type": "structural",
+      "right": "^政府",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "議"
+      ],
+      "strength": "medium",
+      "basis": "議政府 — 빈칸 뒤가 政府면 앞은 議."
+    },
+    {
+      "id": "seungjeong",
+      "slot": "관제·승정원",
+      "evidence_type": "structural",
+      "left": "承$",
+      "right": "^院",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "政"
+      ],
+      "strength": "medium",
+      "basis": "承政院 — 승정원 정형."
+    },
+    {
+      "id": "seungjeong2",
+      "slot": "관제·승정원",
+      "evidence_type": "structural",
+      "left": "承政$",
+      "right": "^院",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "院"
+      ],
+      "strength": "medium",
+      "basis": "承政□ — 承政院의 끝 글자."
+    },
+    {
+      "id": "sagan",
+      "slot": "관제·사헌부",
+      "evidence_type": "structural",
+      "left": "司$",
+      "right": "^院",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "諫"
+      ],
+      "strength": "medium",
+      "basis": "司諫院 — 사간원 정형."
+    },
+    {
+      "id": "sahon",
+      "slot": "관제·사헌부",
+      "evidence_type": "structural",
+      "left": "司$",
+      "right": "^府",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "憲"
+      ],
+      "strength": "medium",
+      "basis": "司憲府 — 사헌부 정형."
+    },
+    {
+      "id": "bibeon",
+      "slot": "관제·비변사",
+      "evidence_type": "structural",
+      "left": "備$",
+      "right": "^司",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "邊"
+      ],
+      "strength": "medium",
+      "basis": "備邊司 — 비변사 정형."
+    },
+    {
+      "id": "bibeon2",
+      "slot": "관제·비변사",
+      "evidence_type": "structural",
+      "left": "備邊$",
+      "right": "^司",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "司"
+      ],
+      "strength": "medium",
+      "basis": "備邊□ — 비변사의 끝 글자."
+    },
+    {
+      "id": "seungji",
+      "slot": "관제·승지",
+      "evidence_type": "structural",
+      "left": "承$",
+      "right": "^旨",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "旨"
+      ],
+      "strength": "medium",
+      "basis": "承旨 — 승지. 承政院과 달리 뒤가 旨로 온다."
+    },
+    {
+      "id": "panseo",
+      "slot": "관제·판서",
+      "evidence_type": "structural",
+      "left": "判$",
+      "right": "^書",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "書"
+      ],
+      "strength": "medium",
+      "basis": "判書 — 판서."
+    },
+    {
+      "id": "champan",
+      "slot": "관제·참판",
+      "evidence_type": "structural",
+      "left": "參$",
+      "right": "^(判|議)",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "判",
+        "議"
+      ],
+      "strength": "low",
+      "basis": "參判·參議 — 參 뒤에 判(참판)·議(참의)가 온다."
+    },
+    {
+      "id": "dangsang",
+      "slot": "관제·당상",
+      "evidence_type": "structural",
+      "left": "堂$",
+      "right": "^(上|下)",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "上",
+        "下"
+      ],
+      "strength": "low",
+      "basis": "堂上·堂下 — 품계에 따른 당상관·당하관."
+    },
+    {
+      "id": "yukjo-rev",
+      "slot": "관제·육조",
+      "evidence_type": "structural",
+      "left": "(吏|戶|禮|兵|刑|工)$",
+      "right": "^曹",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "曹"
+      ],
+      "strength": "low",
+      "basis": "吏曹·戶曹·禮曹·兵曹·刑曹·工曹 — 六曹의 앞 글자가 남으면 뒤는 曹."
+    },
+    {
+      "id": "gyeongyeon",
+      "slot": "관제·경연",
+      "evidence_type": "structural",
+      "left": "經$",
+      "right": "^筵",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "筵"
+      ],
+      "strength": "medium",
+      "basis": "經筵 — 경연."
+    },
+    {
+      "id": "chunchugwan",
+      "slot": "관제·춘추관",
+      "evidence_type": "structural",
+      "left": "春$",
+      "right": "^秋",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "秋"
+      ],
+      "strength": "medium",
+      "basis": "春秋館 — 춘추관 정형."
+    },
+    {
+      "id": "chunchugwan2",
+      "slot": "관제·춘추관",
+      "evidence_type": "structural",
+      "left": "春秋$",
+      "right": "^館",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "館"
+      ],
+      "strength": "medium",
+      "basis": "春秋□ — 춘추관의 끝 글자."
+    },
+    {
+      "id": "noneo-seup",
+      "slot": "경전·논어",
+      "evidence_type": "citation",
+      "left": "時$",
+      "right": "^之",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "習"
+      ],
+      "strength": "medium",
+      "basis": "學而時習之 — 論語 學而. 時□之면 習."
+    },
+    {
+      "id": "myeongdeok",
+      "slot": "경전·대학",
+      "evidence_type": "citation",
+      "left": "在明$",
+      "right": "^德",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "德"
+      ],
+      "strength": "medium",
+      "basis": "在明明德 — 大學 經一章."
+    },
+    {
+      "id": "jungyong",
+      "slot": "경전·중용",
+      "evidence_type": "citation",
+      "left": "中$",
+      "right": "^庸",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "庸"
+      ],
+      "strength": "low",
+      "basis": "中庸 — 中□庸이면 庸."
+    },
+    {
+      "id": "saseo",
+      "slot": "경전·사서",
+      "evidence_type": "citation",
+      "left": "四$",
+      "right": "^書",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "書"
+      ],
+      "strength": "low",
+      "basis": "四書 — 사서."
+    },
+    {
+      "id": "ini",
+      "slot": "경전·인의",
+      "evidence_type": "citation",
+      "left": "仁$",
+      "right": "^義",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "義"
+      ],
+      "strength": "low",
+      "basis": "仁義 — 인의."
+    },
+    {
+      "id": "cheonji",
+      "slot": "경전·천지",
+      "evidence_type": "citation",
+      "left": "天$",
+      "right": "^地",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "地"
+      ],
+      "strength": "low",
+      "basis": "天地 — 천지."
+    },
+    {
+      "id": "cheonjamun",
+      "slot": "경전·천자문",
+      "evidence_type": "citation",
+      "left": "天地玄$",
+      "right": "^黃",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "黃"
+      ],
+      "strength": "high",
+      "basis": "天地玄黃 — 千字文 첫 구절."
+    },
+    {
+      "id": "donusu",
+      "slot": "투식·간찰 말미",
+      "evidence_type": "structural",
+      "left": "頓$",
+      "right": "^首",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "首"
+      ],
+      "strength": "medium",
+      "basis": "頓首 — 간찰 말미의 정형."
+    },
+    {
+      "id": "baekbae",
+      "slot": "투식·간찰 말미",
+      "evidence_type": "structural",
+      "left": "百$",
+      "right": "^拜",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "拜"
+      ],
+      "strength": "medium",
+      "basis": "百拜 — 거듭 절하는 정형."
+    },
+    {
+      "id": "gamchi",
+      "slot": "투식·소지",
+      "evidence_type": "structural",
+      "left": "敢$",
+      "right": "^此",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "此"
+      ],
+      "strength": "medium",
+      "basis": "敢此 — 소지·발괄의 정형(감히 이에)."
+    },
+    {
+      "id": "jeonryeong",
+      "slot": "투식·전령",
+      "evidence_type": "structural",
+      "left": "傳$",
+      "right": "^令",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "令"
+      ],
+      "strength": "medium",
+      "basis": "傳令 — 전령의 머리."
+    },
+    {
+      "id": "yuji",
+      "slot": "투식·유지",
+      "evidence_type": "structural",
+      "left": "諭$",
+      "right": "^旨",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "旨"
+      ],
+      "strength": "medium",
+      "basis": "諭旨 — 유지(임금의 분부)."
+    },
+    {
+      "id": "gyoji",
+      "slot": "투식·교지",
+      "evidence_type": "structural",
+      "left": "敎$",
+      "right": "^旨",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "旨"
+      ],
+      "strength": "medium",
+      "basis": "敎旨 — 교지."
+    },
+    {
+      "id": "chajeong",
+      "slot": "투식·차첩",
+      "evidence_type": "structural",
+      "left": "差$",
+      "right": "^定",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "定"
+      ],
+      "strength": "medium",
+      "basis": "差定 — 차정(임명). 差帖·傳令에 온다."
+    },
+    {
+      "id": "sangseo",
+      "slot": "투식·상서",
+      "evidence_type": "structural",
+      "left": "上$",
+      "right": "^書",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "書"
+      ],
+      "strength": "low",
+      "basis": "上書 — 상서."
     }
   ],
   "citations": [
@@ -1064,6 +1545,25 @@ export const LACUNA_PATTERNS = {
     {
       "text": "維歲次",
       "source": "제문·축문 정형",
+      "variants": []
+    },
+    {
+      "text": "在明明德 在親民",
+      "source": "大學 經一章",
+      "variants": [
+        "在明明德"
+      ]
+    },
+    {
+      "text": "天命之謂性 率性之謂道",
+      "source": "中庸 1장",
+      "variants": [
+        "率性之謂道"
+      ]
+    },
+    {
+      "text": "學而時習之",
+      "source": "論語 學而",
       "variants": []
     }
   ]
