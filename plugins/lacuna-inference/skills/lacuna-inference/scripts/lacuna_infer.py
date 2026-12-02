@@ -1180,8 +1180,13 @@ def render_markdown(result: dict, summary: dict, meta: dict, md_limit: int, md_a
     w(f"- 대상: `{meta['curation']}` (sha256 `{meta['sha256'][:16]}…`, 필드 `{meta['fields']}`)")
     w(f"- 도구: `lacuna_infer.py v{VERSION}` · 패턴 사전: `{meta['patterns']}`")
     if meta.get("clue"):
-        w(f"- ⑥ 잔획·부수 단서: **{meta['clue'].get('label', '')}** — 단서에 맞는 글자를 후보 앞에 놓았습니다 "
-          "(맞는 후보가 없으면 끼워 맞추지 않고 그대로 알립니다).")
+        any_match = any(c.get("clue_match") for it in items for c in it.get("candidates") or [])
+        if any_match:
+            w(f"- ⑥ 잔획·부수 단서: **{meta['clue'].get('label', '')}** — 단서에 맞는 글자를 후보 앞에 놓았습니다 "
+              "(맞는 후보가 없으면 끼워 맞추지 않고 그대로 알립니다).")
+        else:
+            w(f"- ⑥ 잔획·부수 단서: **{meta['clue'].get('label', '')}** — 단서에 맞는 후보가 없어 "
+              "끼워 맞추지 않았습니다. 단서(부수·총획)를 다시 확인하세요.")
     if meta.get("clue_note"):
         w(f"- ⑥ 잔획·부수 단서: {meta['clue_note']}")
     if meta.get("generated_at"):

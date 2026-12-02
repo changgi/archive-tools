@@ -900,8 +900,12 @@ export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3
       + (legend ? ` · 해설·범례 문구 속 기호 ${legend}자리 별도` : '')),
     '원문의 □는 그대로 두고, 아래는 근거를 붙인 추정 후보입니다.',
   ];
-  if (clue && clue.ok) head.push(`⑥ 잔획·부수 단서: ${clue.label} — 단서에 맞는 글자를 후보 앞에 두었습니다(맞는 후보가 없으면 끼워 맞추지 않음).`);
-  else if (clueNote) head.push(`⑥ 잔획·부수 단서: ${clueNote}`);
+  if (clue && clue.ok) {
+    const anyMatch = items.some((it) => (it.candidates || []).some((c) => c.clue_match === true));
+    head.push(anyMatch
+      ? `⑥ 잔획·부수 단서: ${clue.label} — 단서에 맞는 글자를 후보 앞에 두었습니다(맞는 후보가 없으면 끼워 맞추지 않음).`
+      : `⑥ 잔획·부수 단서: ${clue.label} — 단서에 맞는 후보가 없어 끼워 맞추지 않았습니다. 단서(부수·총획)를 다시 확인하세요.`);
+  } else if (clueNote) head.push(`⑥ 잔획·부수 단서: ${clueNote}`);
   if (first && first.image.image) head.push(`⑤ 원문 이미지: ${first.image.image}${first.image.canvas ? ` · 캔버스 ${first.image.canvas}` : ''}`);
   if (first && first.image.viewer) head.push(`⑤ 자료관 뷰어: ${first.image.viewer}`);
   head.push('');

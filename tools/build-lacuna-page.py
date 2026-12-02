@@ -491,7 +491,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       }
       if (!out.meta && !item && ln.indexOf('·') > 0 && /빈칸|□/.test(ln)) { out.meta = ln; continue; }
       if ((m = ln.match(/^\s*(\d+)\)\s*(.*)$/))) {
-        item = { where: m[2], context: '', note: '', best: null, alts: [], links: [] };
+        item = { where: m[2], context: '', note: '', clueNote: '', best: null, alts: [], links: [] };
         out.items.push(item); mode = 'best'; continue;
       }
       if (!item) {
@@ -505,6 +505,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
         continue;
       }
       if ((m = ln.match(/^\s*문맥:\s*(.*)$/))) { item.context = m[1]; continue; }
+      if ((m = ln.match(/^\s*⑥\s*(?:잔획·부수 단서)?\s*(.*)$/))) { item.clueNote = m[1]; continue; }
       if ((m = ln.match(/^\s*해제 단서:\s*(.*)$/))) { item.note = m[1]; continue; }
       if ((m = ln.match(/^\s*후보:\s*(\S+)\s*—\s*신뢰도\s*(\S+)\s*\(([^)]*)\)\s*$/))) {
         item.best = { ch: m[1], conf: m[2], score: m[3], ev: [] };
@@ -568,6 +569,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
         html += '<div class="ctx" lang="ko">' + ctx + '</div>';
       }
       if (it.note) html += '<p class="note">' + escapeHtml(it.note) + '</p>';
+      if (it.clueNote) html += '<p class="note">⑥ ' + escapeHtml(it.clueNote) + '</p>';
       html += '<ul class="cands">';
       if (it.best) {
         html += '<li class="cand best"><span class="ch">' + escapeHtml(it.best.ch) + '</span>';
