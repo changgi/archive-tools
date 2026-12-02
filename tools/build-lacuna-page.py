@@ -2,35 +2,91 @@
 # -*- coding: utf-8 -*-
 """presentation/lacuna.html 생성 — 「읽지 못한 글자(□) 추정 체험관」.
 
-문서 목록(□가 있는 191건)을 페이지에 심고, 라이브 MCP 엔드포인트의 curation_lacuna 를
+문서 목록(본문에 □가 있는 179건)을 페이지에 심고, 라이브 MCP 엔드포인트의 curation_lacuna 를
 브라우저 fetch(JSON-RPC)로 직접 부른다. 오프라인·CORS 차단이면 대체 안내와 정적 예시를 보여 준다.
+
+「코퍼스 빈칸 탐색」 탭에 쓰는 인덱스는 플러그인 엔진(lacuna_infer.py)을 그대로 불러 만든다 —
+해설·범례 문구 속 기호는 빼고 본문(원문·판독문) □만 세므로, 화면의 수치가 도구의 답과 같아진다.
 """
 import json
 import os
+import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CURATION = os.path.join(ROOT, 'mcp', 'data', 'curation.json')
+ENGINE = os.path.join(ROOT, 'plugins', 'lacuna-inference', 'skills', 'lacuna-inference', 'scripts', 'lacuna_infer.py')
+PATTERNS = os.path.join(ROOT, 'plugins', 'lacuna-inference', 'skills', 'lacuna-inference', 'references', 'patterns.md')
 OUT = os.path.join(ROOT, 'presentation', 'lacuna.html')
+CONF_RANK = {'높음': 3, '중간': 2, '낮음': 1, '없음': 0}
 
 
-def doc_list():
-    """□가 있는 문서 목록 — curation.json에서 바로 센다(빌드 때마다 데이터와 함께 움직이게)."""
-    import re
+def _engine():
+    """플러그인 엔진을 그대로 불러온다 — 페이지가 도구와 같은 기준으로 세고 같은 후보를 고르게."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('lacuna_infer_build', ENGINE)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _short(s, n):
+    """카드에 실을 제목 — 길면 자르고 말줄임표를 붙인다(있는 말을 지어내지 않는다)."""
+    s = (s or '').strip()
+    return s if len(s) <= n else s[:n - 1].rstrip() + '…'
+
+
+def corpus_index():
+    """본문에 실제 □가 있는 문서 인덱스(179건) — 엔진과 같은 기준(해설·범례 기호 제외).
+
+    카드에 쓸 대표 후보는 그 문서 빈칸 가운데 신뢰도 점수가 가장 높은 후보 하나다.
+    """
     payload = json.load(open(CURATION, encoding='utf-8'))
-    rows = []
-    for d in payload.get('docs') or []:
-        text = (d.get('read') or '') + '\n' + (d.get('original') or '')
-        runs = re.findall(r'[\u25a1\u25a2]+', text)
-        if not runs:
+    docs = payload.get('docs') or []
+    eng = _engine()
+    episodes = {e.get('ep'): e for e in (payload.get('episodes') or [])}
+    res = eng.analyze(docs, episodes, eng.load_patterns(PATTERNS), eng.FIELD_ORDER, eng.DEFAULT_BOXES, 3)
+    by_key = {}
+    for it in res.get('items') or []:
+        if it.get('legend'):
             continue
+        by_key.setdefault(it['doc'], []).append(it)
+    meta = {}
+    for d in docs:
         ref = f"{d['ep']}#{d['o']}" if d.get('ep') not in (None, '', 'None') else f"{d['slug']}#{d['o']}"
-        rows.append({'r': ref, 't': (d.get('title') or '')[:44], 'y': d.get('type') or '', 'n': len(runs)})
-    rows.sort(key=lambda x: (-x['n'], x['r']))
+        meta[ref] = d
+    rows = []
+    for ref, items in by_key.items():
+        d = meta.get(ref) or {}
+        best = None
+        for it in items:
+            for c in it['candidates'][:1]:
+                if best is None or c['score'] > best[1]['score']:
+                    best = (it, c)
+        ep = d.get('ep') or ''
+        num = int(ep.split('.')[1]) if re.match(r'^EP\.\d+$', ep) else 0
+        rows.append({
+            'r': ref, 'e': num, 't': _short(d.get('title') or '', 46), 'y': d.get('type') or '유형 미상',
+            'n': len(items), 'b': sum(it['run'] for it in items),
+            'c': best[1]['text'] if best else '',
+            'cc': best[1]['confidence'] if best else '없음',
+            'cs': best[1]['score'] if best else 0,
+            's': best[0]['snippet'] if best else items[0]['snippet'],
+        })
+    rows.sort(key=lambda x: (-CONF_RANK.get(x['cc'], 0), -x['n'], x['r']))
     return rows
 
 
-DOCS = doc_list()
+INDEX = corpus_index()
+DOCS = [{'r': x['r'], 't': x['t'], 'y': x['y'], 'n': x['n']} for x in INDEX]
+STATS = {
+    'docs': len(INDEX),
+    'eps': len({x['e'] for x in INDEX if x['e']}),
+    'pos': sum(x['n'] for x in INDEX),
+    'boxes': sum(x['b'] for x in INDEX),
+    'high': sum(1 for x in INDEX if x['cc'] == '높음'),
+    'types': len({x['y'] for x in INDEX}),
+}
 
 # 정적 대체 예시 — 라이브 호출이 막힐 때 보여 주는 최소 결과(EP.02#2 실측값)
 SAMPLE = {
@@ -124,9 +180,11 @@ h1 small{display:block;margin-top:8px;font-family:var(--sans);font-size:clamp(13
 .chip[aria-pressed="true"]{background:rgba(224,180,120,.24);border-color:var(--gold);color:#fff}
 
 .picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
-.modes{display:flex;gap:6px;margin:0 0 14px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02)}
-.modes button{appearance:none;flex:1 1 0;min-height:44px;cursor:pointer;font:inherit;font-size:13.5px;color:var(--paper-2);
+.modes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02)}
+.modes button{appearance:none;flex:1 1 auto;min-width:0;min-height:44px;cursor:pointer;font:inherit;font-size:13.5px;color:var(--paper-2);
   background:none;border:1px solid transparent;border-radius:999px;padding:8px 12px;transition:background .18s,border-color .18s}
+.modes .tabn{font-family:var(--mono);font-size:11.5px;color:var(--gold-l);background:rgba(224,180,120,.15);
+  border-radius:999px;padding:1px 6px;margin-left:5px;white-space:nowrap}
 .modes button:hover{color:var(--gold-l)}
 .modes button[aria-selected="true"]{background:rgba(224,180,120,.2);border-color:rgba(224,180,120,.6);color:#fff;font-weight:600}
 .modes button[aria-pressed="true"]{background:rgba(224,180,120,.2);border-color:rgba(224,180,120,.6);color:#fff;font-weight:600}
@@ -249,6 +307,31 @@ details.raw pre{margin:10px 0 0;white-space:pre-wrap;word-break:break-all;font-f
 .principle{margin-top:22px;display:grid;gap:10px}
 .principle li{font-size:13px;color:var(--paper-2)}
 .principle b{color:var(--gold-l)}
+/* 코퍼스 빈칸 탐색 */
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:0 0 12px}
+.filters .wide{grid-column:1 / -1}
+.ixcard{border:1px solid rgba(224,180,120,.16);border-radius:10px;padding:12px 13px;background:rgba(255,255,255,.015)}
+.ixcard + .ixcard{margin-top:10px}
+.ixcard.on{border-color:rgba(224,180,120,.55);background:rgba(224,180,120,.07)}
+.ixhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:6px}
+.ixhead .ref{font-family:var(--mono);font-size:12.5px;color:var(--gold-l);border:1px solid rgba(224,180,120,.35);
+  border-radius:5px;padding:2px 7px;background:rgba(224,180,120,.08)}
+.ixtype{font-size:12px;color:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:rgba(255,255,255,.02)}
+.ixn{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ixt{margin:0 0 4px;font-family:var(--serif);font-size:15px;font-weight:600;line-height:1.5;color:var(--paper)}
+.ixs{margin:0 0 10px;font-family:var(--serif);font-size:13.5px;line-height:1.65;color:var(--paper-2);
+  word-break:break-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ixfoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ixbest{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);min-width:0}
+.ixbest .ch{font-family:var(--serif);font-size:19px;line-height:1.2;color:#fff}
+.ixbest .conf{font-size:11.5px;letter-spacing:.03em;border:1px solid currentColor;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.ixbest .score{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.ixacts{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.ixbtn{appearance:none;cursor:pointer;font:inherit;font-size:12.5px;color:var(--paper);text-align:center;
+  background:rgba(255,255,255,.03);border:1px solid rgba(224,180,120,.42);border-radius:8px;
+  padding:8px 12px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ixbtn:hover{background:rgba(224,180,120,.15);border-color:rgba(224,180,120,.7)}
+.ixbtn.pri{color:#1b1409;background:linear-gradient(180deg,#F0CE97,#D8A869);border-color:#E6BC82;font-weight:600}
 footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);
   display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;line-height:1.9}
 @media (max-width:560px){
@@ -262,6 +345,12 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
   .ctx{font-size:18px;line-height:1.95;padding:10px}
   .bentry .bsum{margin-left:0;flex-basis:100%}
   .btn2{width:100%;justify-content:center}
+  .filters{grid-template-columns:1fr}
+  .ixacts{margin-left:0;flex-basis:100%}
+  .ixbtn{flex:1 1 auto}
+  .modes:not(.mini){flex-direction:column;border-radius:14px}
+  .modes:not(.mini) button{flex:0 0 auto;width:100%;text-align:left;justify-content:flex-start;padding-left:14px;border-radius:9px}
+  .modes:not(.mini) .tabn{margin-left:auto}
   footer{line-height:2}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}}
@@ -295,6 +384,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     </p>
     <ul class="facts">
       <li>빈칸 <b>756</b>자리</li>
+      <li>빈칸 문서 <b>__N_DOCS__</b>건</li>
       <li>자동 후보 <b>339</b>자리</li>
       <li>신뢰도 높음 <b>12</b></li>
       <li>규칙 <b>64</b>종</li>
@@ -308,12 +398,13 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
   <main id="main">
     <div class="modes" role="tablist" aria-label="보는 방식">
       <button type="button" role="tab" id="tabDoc" aria-selected="true" aria-controls="panelDoc">문서에서 찾기</button>
+      <button type="button" role="tab" id="tabIndex" aria-selected="false" aria-controls="panelIndex">코퍼스 빈칸 탐색<span class="tabn">__N_DOCS__</span></button>
       <button type="button" role="tab" id="tabText" aria-selected="false" aria-controls="panelText">직접 한문 입력 테스트</button>
     </div>
 
     <section class="panel" id="panelDoc" role="tabpanel" aria-labelledby="tabDoc">
       <h2 id="pick">어느 빈칸을 볼까요</h2>
-      <p class="sub">대표 사례를 누르거나, <code>□</code>가 있는 문서 191건 가운데 하나를 고르세요. 주소에 <code>?id=EP.145#1</code>·<code>?ep=2</code>를 붙이면 그 문서·편이 바로 열립니다.</p>
+      <p class="sub">대표 사례를 누르거나, 본문에 <code>□</code>가 있는 문서 __N_DOCS__건 가운데 하나를 고르세요. 주소에 <code>?id=EP.145#1</code>·<code>?ep=2</code>를 붙이면 그 문서·편이 바로 열립니다.</p>
 
       <ul class="chips" id="chips">
         <li><button class="chip" type="button" data-ref="EP.02#2" aria-pressed="false"><b>EP.02#2</b> 기일 날짜 · 日行</button></li>
@@ -324,11 +415,40 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
 
       <div class="picker">
         <div>
-          <label class="field" for="doc">문서 고르기 — □가 있는 191건</label>
+          <label class="field" for="doc">문서 고르기 — □가 있는 __N_DOCS__건</label>
           <select id="doc"></select>
         </div>
         <button class="go" id="go" type="button">빈칸 추정하기</button>
       </div>
+    </section>
+
+    <section class="panel" id="panelIndex" role="tabpanel" aria-labelledby="tabIndex" hidden>
+      <h2 id="ixTitle">코퍼스 빈칸 탐색 — __N_DOCS__건</h2>
+      <p class="sub">본문(원문·판독문)에 실제 <code>□</code>가 있는 문서 <b>__N_DOCS__건</b>·<b>__N_EPS__편</b>을 한자리에 모았습니다(해설·범례 문구 속 기호는 빼고 셉니다). 유형·최고 신뢰도로 좁히거나 편 번호·제목·원문 일부로 찾아보세요.</p>
+
+      <div class="filters">
+        <div>
+          <label class="field" for="ixType">문서 유형</label>
+          <select id="ixType"></select>
+        </div>
+        <div>
+          <label class="field" for="ixConf">최고 신뢰도</label>
+          <select id="ixConf">
+            <option value="">전체</option>
+            <option value="mid">중간 이상</option>
+            <option value="high">높음</option>
+          </select>
+        </div>
+        <div class="wide">
+          <label class="field" for="ixQ">검색 — 편 번호 · 제목 · 원문 일부</label>
+          <input id="ixQ" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="예: 145 · 소지 · 兼□">
+        </div>
+      </div>
+
+      <p class="count" id="ixCount" aria-live="polite">인덱스를 읽는 중입니다…</p>
+      <div id="ixList"></div>
+      <button class="go" id="ixMore" type="button" hidden>더 보기</button>
+      <p class="count">카드의 「빈칸 추정 보기」는 그 문서를 지금 운영 서버에 바로 묻고, 「3D 박물관에서 보기」는 그 편이 걸린 액자 앞으로 데려갑니다. 모든 후보는 <b>미확정 가설</b>이며 원문 <code>□</code>는 그대로 둡니다.</p>
     </section>
 
     <section class="panel" id="panelText" role="tabpanel" aria-labelledby="tabText" hidden>
@@ -424,12 +544,14 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
   </footer>
 </div>
 
+<script id="indexData" type="application/json">__INDEX__</script>
 <script id="docData" type="application/json">__DOCS__</script>
 <script id="sampleData" type="application/json">__SAMPLE__</script>
 <script>
 (function () {
   'use strict';
   var ENDPOINT = 'https://archive-tools-mcp.vercel.app/api/mcp';
+  var INDEX = JSON.parse(document.getElementById('indexData').textContent);
   var DOCS = JSON.parse(document.getElementById('docData').textContent);
   var SAMPLE = JSON.parse(document.getElementById('sampleData').textContent);
   var MAXLEN = 2000, MAXLINES = 10;
@@ -438,6 +560,8 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
   var ta = $('ta'), ty = $('ty'), goText = $('goText'), cnt = $('cnt'), presets = $('presets');
   var clues = $('clues'), clueCustom = $('clueCustom');
   var tabDoc = $('tabDoc'), tabText = $('tabText'), panelDoc = $('panelDoc'), panelText = $('panelText');
+  var tabIndex = $('tabIndex'), panelIndex = $('panelIndex');
+  var ixType = $('ixType'), ixConf = $('ixConf'), ixQ = $('ixQ'), ixList = $('ixList'), ixCount = $('ixCount'), ixMore = $('ixMore');
   var resTitle = $('resTitle'), resSub = $('resSub');
   var oneMode = $('oneMode'), batchMode = $('batchMode'), modeHint = $('modeHint'), lineCnt = $('lineCnt'), taLabel = $('taLabel');
   var exportBar = $('exportBar'), copyMd = $('copyMd'), dlJson = $('dlJson'), expNote = $('expNote');
@@ -716,15 +840,85 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
   // ── 모드 (문서 · 임의 텍스트) ────────────────────────────────────
   function setMode(m) {
     mode = m;
-    var isText = m === 'text';
-    tabDoc.setAttribute('aria-selected', isText ? 'false' : 'true');
+    var isText = m === 'text', isIndex = m === 'index';
+    tabDoc.setAttribute('aria-selected', m === 'doc' ? 'true' : 'false');
+    tabIndex.setAttribute('aria-selected', isIndex ? 'true' : 'false');
     tabText.setAttribute('aria-selected', isText ? 'true' : 'false');
-    panelDoc.hidden = isText;
+    panelDoc.hidden = m !== 'doc';
+    panelIndex.hidden = !isIndex;
     panelText.hidden = !isText;
+    if (isIndex) return;
     resTitle.textContent = isText ? '임의 텍스트 추정 결과' : '추정 결과';
     resSub.innerHTML = isText
       ? '넣으신 한문의 □ 자리마다 후보 · 신뢰도 · 근거를 붙였습니다. 모든 후보는 <b>미확정 가설</b>입니다.'
       : '도구가 돌려준 응답을 그대로 풀어서 보여 줍니다. 모든 후보는 <b>미확정 가설</b>입니다.';
+  }
+
+  // ── 코퍼스 빈칸 탐색 — 본문 □가 있는 문서 인덱스(빌드 때 엔진이 만든다) ──
+  var IX_PAGE = 20;
+  var ixShown = IX_PAGE, ixHits = [];
+
+  function ixRank(c) { return c === '높음' ? 3 : c === '중간' ? 2 : c === '낮음' ? 1 : 0; }
+
+  function fillIxTypes() {
+    var counts = {};
+    INDEX.forEach(function (d) { counts[d.y] = (counts[d.y] || 0) + 1; });
+    var list = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || (a < b ? -1 : 1); });
+    ixType.innerHTML = '<option value="">전체 유형 (' + INDEX.length + '건)</option>' + list.map(function (t) {
+      return '<option value="' + escapeHtml(t) + '">' + escapeHtml(t) + ' — ' + counts[t] + '건</option>';
+    }).join('');
+  }
+
+  function ixCard(d) {
+    var badge = d.c
+      ? '<span class="ch">' + escapeHtml(d.c) + '</span><span class="conf ' + confClass(d.cc) + '">' + escapeHtml(d.cc) + '</span>'
+        + '<span class="score">' + escapeHtml(String(d.cs)) + '</span>'
+      : '<span class="conf none">후보 없음</span>';
+    var snip = escapeHtml(d.s).replace(/⟦|⟧/g, '');
+    var mus = d.e ? '<a class="ixbtn" href="../examples/museum.html#ep' + d.e + '">3D 박물관에서 보기</a>' : '';
+    return '<article class="ixcard" data-ref="' + escapeHtml(d.r) + '">'
+      + '<div class="ixhead"><span class="ref">' + escapeHtml(d.r) + '</span>'
+      + '<span class="ixtype">' + escapeHtml(d.y) + '</span>'
+      + '<span class="ixn">□ ' + d.n + '자리 · ' + d.b + '글자</span></div>'
+      + '<h3 class="ixt">' + escapeHtml(d.t) + '</h3>'
+      + '<p class="ixs" lang="zh">' + snip + '</p>'
+      + '<div class="ixfoot"><span class="ixbest">대표 후보 ' + badge + '</span>'
+      + '<span class="ixacts"><button type="button" class="ixbtn pri" data-act="open" data-ref="'
+      + escapeHtml(d.r) + '">빈칸 추정 보기</button>' + mus + '</span></div>'
+      + '</article>';
+  }
+
+  function ixRender() {
+    var cards = ixHits.slice(0, ixShown);
+    ixList.innerHTML = cards.length ? cards.map(ixCard).join('')
+      : '<div class="empty">조건에 맞는 문서가 없습니다 — 유형·신뢰도·검색어를 바꿔 보세요.</div>';
+    var bits = [];
+    if (ixType.value) bits.push('유형 ' + ixType.value);
+    if (ixConf.value === 'high') bits.push('신뢰도 높음');
+    else if (ixConf.value === 'mid') bits.push('신뢰도 중간 이상');
+    if (ixQ.value.trim()) bits.push('검색어 ' + ixQ.value.trim());
+    ixCount.innerHTML = (bits.length
+      ? '전체 <b>' + INDEX.length + '건</b> 가운데 <b>' + ixHits.length + '건</b> · ' + escapeHtml(bits.join(' · '))
+      : '전체 <b>' + INDEX.length + '건</b> · 필터 없음')
+      + ' — 지금 ' + cards.length + '건 보임';
+    ixMore.hidden = ixShown >= ixHits.length;
+    ixMore.textContent = '더 보기 (' + Math.min(IX_PAGE, Math.max(0, ixHits.length - ixShown)) + '건 · 20건씩)';
+  }
+
+  function ixApply() {
+    var t = ixType.value, q = (ixQ.value || '').trim().toLowerCase(), cf = ixConf.value;
+    ixHits = INDEX.filter(function (d) {
+      if (t && d.y !== t) return false;
+      if (cf === 'high' && d.cc !== '높음') return false;
+      if (cf === 'mid' && ixRank(d.cc) < 2) return false;
+      if (q) {
+        var hay = (d.r + ' ' + d.t + ' ' + d.y + ' ' + String(d.s).replace(/[⟦⟧]/g, '')).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    ixShown = IX_PAGE;
+    ixRender();
   }
 
   // 주소에 결과를 남긴다 — ?id=EP.145#1 · ?ep=2
@@ -1336,7 +1530,27 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
   });
 
   tabDoc.addEventListener('click', function () { setMode('doc'); });
+  tabIndex.addEventListener('click', function () { setMode('index'); });
   tabText.addEventListener('click', function () { setMode('text'); ta.focus(); });
+
+  // 코퍼스 빈칸 탐색 — 필터 · 페어지네이션(20건씩) · 카드에서 바로 호출
+  ixType.addEventListener('change', ixApply);
+  ixConf.addEventListener('change', ixApply);
+  ixQ.addEventListener('input', ixApply);
+  ixMore.addEventListener('click', function () { ixShown += IX_PAGE; ixRender(); });
+  ixList.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-act="open"]') : null;
+    if (!b) return;
+    var ref = b.getAttribute('data-ref');
+    Array.prototype.forEach.call(ixList.querySelectorAll('.ixcard'), function (c) {
+      c.classList.toggle('on', c.getAttribute('data-ref') === ref);
+    });
+    runDoc(ref);
+    setTimeout(function () {
+      var rp = $('resultPanel');
+      if (rp && rp.scrollIntoView) rp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 160);
+  });
 
   result.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('.docrow') : null;
@@ -1350,11 +1564,16 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       cl = q.get('clue') || '';
     var h = location.hash.replace(/^#/, '');
     if (id && id.indexOf('#') < 0 && /^\d+$/.test(h)) id = id + '#' + h;
-    return { id: id, ep: ep, text: tx, type: tyv, clue: cl };
+    return { id: id, ep: ep, text: tx, type: tyv, clue: cl, tab: q.get('tab') || '' };
   }
 
+  fillIxTypes();
+  ixApply();
+
   var dl = deepLink();
-  if (dl.text) {
+  if (dl.tab === 'index') {
+    setMode('index');
+  } else if (dl.text) {
     setMode('text');
     ta.value = dl.text.slice(0, MAXLEN);
     if (dl.type) ty.value = dl.type;
@@ -1378,13 +1597,21 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
 
 
 def main():
+    index_json = json.dumps(INDEX, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     docs_json = json.dumps(DOCS, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     sample_json = json.dumps(SAMPLE, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    html = HTML.replace('__DOCS__', docs_json).replace('__SAMPLE__', sample_json)
+    html = (HTML.replace('__INDEX__', index_json).replace('__DOCS__', docs_json)
+            .replace('__SAMPLE__', sample_json))
+    for key, val in (('__N_DOCS__', STATS['docs']), ('__N_EPS__', STATS['eps']),
+                     ('__N_POS__', STATS['pos']), ('__N_BOX__', STATS['boxes']),
+                     ('__N_TYPES__', STATS['types'])):
+        html = html.replace(key, str(val))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
         f.write(html)
-    print(f'→ {os.path.relpath(OUT, ROOT)} ({len(html) / 1024:.1f} KB)')
+    print(f'→ {os.path.relpath(OUT, ROOT)} ({len(html) / 1024:.1f} KB) · '
+          f'빈칸 문서 {STATS["docs"]}건 · {STATS["eps"]}편 · {STATS["pos"]}자리({STATS["boxes"]}글자) · '
+          f'유형 {STATS["types"]}종 · 신뢰도 높음 {STATS["high"]}건')
 
 
 if __name__ == '__main__':
