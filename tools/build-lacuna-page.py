@@ -19,6 +19,7 @@ ENGINE = os.path.join(ROOT, 'plugins', 'lacuna-inference', 'skills', 'lacuna-inf
 PATTERNS = os.path.join(ROOT, 'plugins', 'lacuna-inference', 'skills', 'lacuna-inference', 'references', 'patterns.md')
 OUT = os.path.join(ROOT, 'presentation', 'lacuna.html')
 CONF_RANK = {'높음': 3, '중간': 2, '낮음': 1, '없음': 0}
+CORPUS = {}  # 엔진·사전에서 계산한 실측값 — 페이지 문구가 손으로 적은 수와 어긋나지 않게
 
 
 def _engine():
@@ -45,7 +46,15 @@ def corpus_index():
     docs = payload.get('docs') or []
     eng = _engine()
     episodes = {e.get('ep'): e for e in (payload.get('episodes') or [])}
-    res = eng.analyze(docs, episodes, eng.load_patterns(PATTERNS), eng.FIELD_ORDER, eng.DEFAULT_BOXES, 3)
+    pats = eng.load_patterns(PATTERNS)
+    res = eng.analyze(docs, episodes, pats, eng.FIELD_ORDER, eng.DEFAULT_BOXES, 3)
+    summary = eng.summarize(res, {'docs_scanned': len(docs)})
+    CORPUS.update({
+        'slots': summary['lacunae'], 'boxes': summary['boxes'],
+        'cands': summary['with_candidate'], 'rules': len(pats.get('rules') or []),
+        'cites': len(pats.get('citations') or []),
+        'cand_docs': summary['docs_with_candidate'],
+    })
     by_key = {}
     for it in res.get('items') or []:
         if it.get('legend'):
@@ -116,7 +125,7 @@ HTML = r"""<!DOCTYPE html>
 <meta name="description" content="훼손된 조선시대 고문서의 빈칸(□)에 후보 글자·신뢰도·근거·원문 이미지를 붙여 보는 실시간 체험관. 원격 MCP 도구 curation_lacuna를 브라우저에서 직접 부릅니다.">
 <meta name="theme-color" content="#07080B">
 <meta property="og:title" content="읽지 못한 글자(□) 추정 체험관 — 「고문서 한 장」">
-<meta property="og:description" content="756자리 빈칸 가운데 339자리에 근거 붙은 후보 — 규칙 64종 · 잔획·부수 단서 · 신뢰도 · 원문 IIIF 이미지">
+<meta property="og:description" content="__N_POS__자리 빈칸 가운데 __N_CAND__자리에 근거 붙은 후보 — 규칙 __N_RULES__종 · 잔획·부수 단서 · 신뢰도 · 원문 IIIF 이미지">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307080B'/%3E%3Crect x='13' y='9' width='38' height='46' rx='2' fill='%23EFE3C8'/%3E%3Cpath d='M20 19h24M20 27h24M20 35h17' stroke='%23C08B4C' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -378,7 +387,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       13번째 도구 <code>curation_lacuna</code>는 그 자리의 앞뒤 문맥·문서 유형·같은 코퍼스의 다른 구절을 대조해
       후보 글자와 근거·신뢰도·원문 이미지 주소를 냅니다. 원문의 <code>□</code>는 한 글자도 고치지 않습니다.
       아래에서 바로 불러 보세요 — 이 페이지는 운영 중인 MCP 서버를 브라우저에서 직접 호출합니다.
-      코퍼스에 없는 한문도 <b>「직접 한문 입력 테스트」</b>에 넣으면 같은 엔진이 규칙 64종과 코퍼스 748건을 대조해 즉시 추론합니다.
+      코퍼스에 없는 한문도 <b>「직접 한문 입력 테스트」</b>에 넣으면 같은 엔진이 규칙 __N_RULES__종과 코퍼스 748건을 대조해 즉시 추론합니다.
       흐릿하게 남은 부수·필획(<code>氵</code>·<code>亻</code>·<code>艹</code>)이나 총획(<code>10획</code>)을 알려 주면
       <b>⑥ 잔획·부수 단서</b>로 후보를 좁혀, 보이는 흔적과 어긋나는 후보를 뒤로 보냅니다.
     </p>
@@ -453,7 +462,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
 
     <section class="panel" id="panelText" role="tabpanel" aria-labelledby="tabText" hidden>
       <h2>직접 한문 입력 테스트</h2>
-      <p class="sub">코퍼스에 없는 문서도 됩니다 — <code>□</code>를 넣은 한문을 넣으면 규칙 64종과 코퍼스 748건의 문맥을 대조해 즉시 후보를 냅니다(최대 2,000자 · <code>□</code> 필수). 원문은 고치지 않습니다.</p>
+      <p class="sub">코퍼스에 없는 문서도 됩니다 — <code>□</code>를 넣은 한문을 넣으면 규칙 __N_RULES__종과 코퍼스 748건의 문맥을 대조해 즉시 후보를 냅니다(최대 2,000자 · <code>□</code> 필수). 원문은 고치지 않습니다.</p>
 
       <div class="modes mini" role="group" aria-label="입력 방식">
         <button type="button" id="oneMode" aria-pressed="true">한 문장</button>
@@ -1053,7 +1062,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     var t0 = Date.now();
     goText.innerHTML = '<span class="spin" aria-hidden="true"></span>묻는 중';
     setStatus('', '임의 텍스트 ' + value.length + '자를 운영 서버에 보내는 중입니다…');
-    result.innerHTML = '<div class="empty">규칙 64종과 코퍼스 748건을 대조하고 있습니다…</div>';
+    result.innerHTML = '<div class="empty">규칙 __N_RULES__종과 코퍼스 748건을 대조하고 있습니다…</div>';
     var args = { text: value, max_candidates: 3 };
     var t = ty.value.trim();
     if (t) args.doc_type = t;
@@ -1604,7 +1613,8 @@ def main():
             .replace('__SAMPLE__', sample_json))
     for key, val in (('__N_DOCS__', STATS['docs']), ('__N_EPS__', STATS['eps']),
                      ('__N_POS__', STATS['pos']), ('__N_BOX__', STATS['boxes']),
-                     ('__N_TYPES__', STATS['types'])):
+                     ('__N_TYPES__', STATS['types']), ('__N_CAND__', CORPUS['cands']),
+                     ('__N_RULES__', CORPUS['rules']), ('__N_CITES__', CORPUS['cites'])):
         html = html.replace(key, str(val))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:

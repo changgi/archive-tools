@@ -156,8 +156,9 @@ python3 scripts/lacuna_infer.py --curation c.json --out b --no-timestamp
 diff a/lacuna_results.json b/lacuna_results.json    # 같아야 한다(결정적)
 ```
 
-실측(2026-12-02, archive-tools `curation.json` 748건): 문서 191건, 본문 빈칸 1,059자/756자리(original+read),
-자동 후보 339자리(45%), 높음 12 · 중간 17 · 낮음 310, 범례 기호 52자리. 규칙 64종·전거 13종.
+실측(2026-12-02, archive-tools `curation.json` 748건 · v1.3.0): 문서 191건, 본문 빈칸 1,059자/756자리(original+read),
+자동 후보 358자리(47%), 높음 12 · 중간 20 · 낮음 326, 범례 기호 52자리. 규칙 77종·전거 13종.
+문서 단위(「코퍼스 빈칸 탐색」 카드 기준 179건)로는 높음 7 · 중간 13 · 낮음 113 · 후보 없음 46 — v1.3.0에서 후보 없음이 59건에서 46건으로 줄었다(초서·한글 편지·인명·가림은 근거가 없어 그대로 비워 둔다).
 ⑥ 잔획·부수 단서는 부수 사전 20,990자(단서 122종)로 후보를 재정렬하고, 맞는 후보가 없으면 불일치로 남긴다.
 요약은 `references/corpus-results.md`, 전체 표는 로컬 `out/lacuna_report.md`.
 

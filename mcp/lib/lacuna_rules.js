@@ -2,7 +2,7 @@
 // 원본: plugins/lacuna-inference/skills/lacuna-inference/references/patterns.md (RULES-JSON 블록)
 // 다시 만들기: python3 mcp/scripts/sync_lacuna_rules.py   ·   대조만: --check
 export const LACUNA_PATTERNS = {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "rules": [
     {
       "id": "era-char",
@@ -1486,6 +1486,232 @@ export const LACUNA_PATTERNS = {
       ],
       "strength": "low",
       "basis": "上書 — 상서."
+    },
+    {
+      "id": "gosin-beopjeon",
+      "slot": "관직·고신 근거",
+      "evidence_type": "structural",
+      "left": "依法$",
+      "right": "^臣追贈",
+      "run": [
+        1,
+        3
+      ],
+      "candidates": [
+        "典"
+      ],
+      "strength": "low",
+      "basis": "告身·敎旨의 작은 글씨 근거는 '依法典追贈'(법전에 따라 추증한다)로 시작한다 — 같은 코퍼스의 고신·교지 10곳(EP.08#6 依法典從夫職 · EP.09#4 등)."
+    },
+    {
+      "id": "seong-gyeong",
+      "slot": "경전·상용구",
+      "evidence_type": "citation",
+      "left": "以至於$",
+      "right": "^經賢傳",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "聖"
+      ],
+      "strength": "medium",
+      "basis": "聖經賢傳(성경현전) — 성인의 경전과 현인의 전기. 표준국어대사전·한국민족문화대백과(이언적)에 오르는 유학 상용구."
+    },
+    {
+      "id": "mak-ga",
+      "slot": "문어 정형",
+      "evidence_type": "structural",
+      "left": "莫$",
+      "right": "^支",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "可"
+      ],
+      "strength": "low",
+      "basis": "莫可~ — '더 이상 ~할 수 없다'. 莫可는 붙여 쓰는 부정 정형(莫可支·莫可收拾·莫可支保)."
+    },
+    {
+      "id": "jin-mil",
+      "slot": "어휘 정형",
+      "evidence_type": "structural",
+      "left": "縝\\(\\?\\)$",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "密"
+      ],
+      "strength": "low",
+      "basis": "縝密(진밀) — 빽빽하고 곱다. 縝은 密과만 붙어 쓰는 글자다."
+    },
+    {
+      "id": "su-sang",
+      "slot": "한시 대구",
+      "evidence_type": "citation",
+      "left": "鬚雪鬢$",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "霜"
+      ],
+      "strength": "low",
+      "basis": "鬚雪鬢霜(수염은 눈, 귀밑머리는 서리) — 노년을 이르는 雪/霜 대구. 짝줄 '赤花黃葉'과도 짜인다."
+    },
+    {
+      "id": "wi-jang-hu",
+      "slot": "투식·위장",
+      "evidence_type": "idiom",
+      "left": "哀$",
+      "right": "^違常",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "候"
+      ],
+      "strength": "low",
+      "types": [
+        "간찰",
+        "편지",
+        "언간",
+        "왕복서간",
+        "위장"
+      ],
+      "basis": "哀候 — 상중인 이의 안부. 위장(慰狀)에서 '哀候違常'(상중 안부가 평상과 다르다)으로 쓴다."
+    },
+    {
+      "id": "gomoek-deung",
+      "slot": "이두 연결",
+      "evidence_type": "structural",
+      "left": "白乎$",
+      "right": "^今日",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "等",
+        "亦"
+      ],
+      "strength": "low",
+      "basis": "白乎等(…하므로)·白乎亦(…하되) — 공문 이두의 연결 어미. 같은 코퍼스에 白乎等以·白乎亦이 7곳."
+    },
+    {
+      "id": "andong-gim",
+      "slot": "본관",
+      "evidence_type": "structural",
+      "right": "^동김씨",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "安"
+      ],
+      "strength": "low",
+      "basis": "安東金氏 — 표지에 한글 '안동김씨'와 한자 '安東金氏'를 나란히 적었다(노가재 김창업 집안의 본관)."
+    },
+    {
+      "id": "seungcha",
+      "slot": "관직·인사",
+      "evidence_type": "structural",
+      "left": "陞\\(\\?\\)$",
+      "right": "^本",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "差"
+      ],
+      "strength": "low",
+      "basis": "陞差(승차) — 품계를 올려 임명함. '把總陞差 本官中差定'처럼 군영 인사 문구에 온다."
+    },
+    {
+      "id": "usaeng",
+      "slot": "투식·자기칭",
+      "evidence_type": "idiom",
+      "left": "愚$",
+      "right": "^은",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "生",
+        "弟"
+      ],
+      "strength": "low",
+      "basis": "愚生(아랫사람이 윗사람에게)·愚弟(벗 사이) — 간찰의 자기칭 정형 두 가지."
+    },
+    {
+      "id": "yanggi-sang",
+      "slot": "같은 글 반복",
+      "evidence_type": "structural",
+      "left": "陽氣之或$",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "傷"
+      ],
+      "strength": "low",
+      "basis": "같은 답안 앞단에 '蓋念念之惟恐其或傷兮'가 있어 或傷으로 짝을 이룬다 — 한 글 안의 반복(병렬 근거)."
+    },
+    {
+      "id": "jangsa-bangwi",
+      "slot": "택일 방위",
+      "evidence_type": "structural",
+      "left": "先破$",
+      "right": "^方",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "子",
+        "丑",
+        "寅",
+        "卯",
+        "辰",
+        "巳",
+        "午",
+        "未",
+        "申",
+        "酉",
+        "戌",
+        "亥"
+      ],
+      "strength": "medium",
+      "basis": "葬事擇日記의 '先破□方'은 땅을 처음 파는 방위 — 12지 폐쇄집합. 같은 집안 택일기 EP.149#3에 '先破酉 出柩午時 酉方'."
+    },
+    {
+      "id": "hyojeong-huwanghu",
+      "slot": "호칭·시호",
+      "evidence_type": "structural",
+      "left": "孝定$",
+      "right_contains": [
+        "祔太廟"
+      ],
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "王"
+      ],
+      "strength": "low",
+      "basis": "효정왕후(孝定王后) — 1904년 서거 당시 시호. 1908년 순종 때 孝定成皇后로 추존되므로 1906년 문서는 孝定王后로 쓴다(한국민족문화대백과)."
     }
   ],
   "citations": [
