@@ -1415,7 +1415,47 @@ stress_edge.py --repeat 10      RESULT: PASS — 엖지케이스 84/84건 · 모
 
 ### 19-7. 이번에 하지 않은 것
 
-- **아레나 제출물(기획서·증빙 PDF #1·#4)은 손대지 않았습니다** — 지시대로 v1.5.0 연구 결과를 먼저 보고한 뒤 일괄 판단할 몫입니다.
-  제안서·증빙 본문(`presentation/files/archive_tools_mcp_proposal_v2.md` 등)은 아직 “여섯 가지 근거·358자리” 기준입니다.
-- ② 시연 영상과 ③ 운영 엔드포인트 두 칸은 그대로 `미제출`입니다(마감 12월 11일 15:00).
+- **아레나 제출물(기획서·증빙 PDF #1·#4)은 이 판의 연구 단계에서 손대지 않았습니다** — v1.5.0 연구 결과를 먼저 보고한 뒤 일괄 판단할 몫이었고, 아래 19-8에서 동기화했습니다.
+- ② 시연 영상과 ③ 운영 엔드포인트는 19절 작성 시점에는 `미제출`이었고, 같은 날 14:47에 제출되어 **필수 3/3**이 되었습니다.
 - 대용량 일괄(20건 초과)은 나눠 부르게 안내만 합니다 — 토큰·24KB 한도 안에서 안전한 상한입니다.
+
+### 19-8. 제출 문서·허브·드라이브·아레나 동기화 — 2026-12-02 15:2x (KST)
+
+19절의 실측을 제출물 전면에 반영했습니다. 바뀐 값은 **360자리(높음 15·중간 30·낮음 315) · 문서 179건(10·19·105·후보 없음 45) · 8대 근거 ①~⑧ · 규칙 77종·전거 13종 · `ids` 최대 20건 일괄 · 도구 13+프롬프트 4+리소스 2 · `verify_endpoint` 39/39 · 골든 20/20+계약 5/5 · 엣지 84/84 · Python↔JS 808자리 불일치 0**입니다.
+
+| 곳 | 바꾼 것 |
+|---|---|
+| `presentation/files/archive_tools_mcp_proposal_v2.md`/`.pdf` | §0 기재란·§3-2-B 여덟 근거 표(⑧ 행)·규모표(문서 단위·⑧ 4자리)·⑧·`ids` 문단·§6-1 MCP 구성·§6-2 실측(39/39·20/20+5/5·84/84)·§7-1·§13·제출 확인표(②③ 제출 완료) |
+| `presentation/files/archive_tools_evidence_and_improvements.md`/`.pdf` | §9-2 계약 재확인·§9-4 표(360·15/30/315·문서 단위·⑧)·판 이력표(v1.5.0 열)·⑧·`ids` 문단·§11 점검표 |
+| `presentation/index.html` | 빈칸 360자리·높음 15·계약 39/39·골든 20/20+5/5·엣지 84/84·p95 264ms·기획서 링크를 v2(22쪽)로 |
+| `presentation/deck.html`·`files/archive_tools_presentation.pptx` | ⑥쪽 주(v1.5.0·360·높음 15·⑧)·`ids`/`max_docs` 파라미터·⑦쪽 S-04 39/39·프롬프트4/리소스2 |
+| `presentation/files/make_pdf.py` | 한국어 Noto에 없는 한자(查·羣)만 받치는 대체 글꼴 — PDF 두부 0 |
+
+**PDF 육안 검수** — `archive_tools_mcp_proposal_v2.pdf` 22쪽 · `archive_tools_evidence_and_improvements.pdf` 10쪽을 110dpi로 전 페이지 렌더해 표지·§0·여덟 근거 표·규모표·실측·부록·제출 확인표를 확인했습니다. 텍스트 추출에서 두부(U+0000) **0건**, 표 넘침 0, `358`/`36/36`/`23/23` 잔존 0(과거 판 이력표의 358은 기록으로 유지).
+
+**CI — 커밋 `017429ed`** (문서만 바뀌어 push 트리거는 pages만 돌아, 나머지는 수동 실행)
+
+| 워크플로 | 실행 | 결과 |
+|---|---|---|
+| mcp(수동) | [46824188978](https://github.com/changgi/archive-tools/actions/runs/46824188978) | success |
+| deploy-prebuilt(수동) | [46824192257](https://github.com/changgi/archive-tools/actions/runs/46824192257) | success |
+| pages(push) | [46824043344](https://github.com/changgi/archive-tools/actions/runs/46824043344) | success |
+| selftest(수동) | [46824195702](https://github.com/changgi/archive-tools/actions/runs/46824195702) | success |
+
+**구글 드라이브** `peacle/2026_비마이에이전트_공모전/01_최종제출_문서_archive-tools` — 같은 파일 ID를 유지한 채 `--replace`로 덮어썼습니다(공유 링크 보존).
+
+| 파일 | ID | 새 크기 |
+|---|---:|---:|
+| `archive_tools_mcp_proposal_v2.md` | `1G8Ie_Bz7OTr7AwtMhcFolGbb3D4W6vRS` | 66,646B |
+| `archive_tools_mcp_proposal_v2.pdf` | `133WJJTqFHfA2JQBZFlPrrlDbjt-gJVqd` | 1,876,886B |
+| `archive_tools_evidence_and_improvements.md` | `1tTlP4RlpNa2JSebN8fPz-bQemWcSELH8` | 28,856B |
+| `archive_tools_evidence_and_improvements.pdf` | `1OPd4pvcSjTmLJgcNOeS9K48cON3vNGiK` | 224,582B |
+
+**AIFactory 아레나** 팀 창기창기(접수 0381) — #1 기획서와 #4 증빙만 바꿨고 ② 시연 영상(14:47)·③ 운영 엔드포인트(14:47)는 손대지 않았습니다.
+
+| 칸 | 전 | 후 | 확인 |
+|---|---|---|---|
+| #1 기획(제안)서 | 1.9MB · 14:22 · 기록 9 | **1.9MB · 15:24 · 기록 10** | 화면 보기로 내려받은 파일 **sha256 `c8960165…` = 로컬과 일치**(1,876,886B) |
+| #4 기타 증빙 | 206KB · 14:16 · 기록 9 | **225KB · 15:25 · 기록 10** | 내려받기 **sha256 `95f18fe4…` = 로컬과 일치**(224,582B) |
+
+제출 현황은 **제출 완료 3/3**(기획서·시연 영상·운영 엔드포인트) 그대로입니다. 스크린샷 `work/arena_20261202/arena-v150-final.png`(전체) · `arena-v150-final-closeup.png`(#4·3/3 확대).
