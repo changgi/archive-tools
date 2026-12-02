@@ -250,6 +250,8 @@ POST https://archive-tools-mcp.vercel.app/api/mcp
 | `EP.145#1` | `兼□□使爲差定事` | **防禦** | 높음 (0.82) | 차첩 겸임 정형 + 같은 코퍼스 4건(`EP.145#3`·`EP.179#1~3`) |
 | `EP.08#7` | `乾隆四十九年二十□日` | **一** | 높음 (0.64) | 날짜 폐쇄집합 + 코퍼스 8건 |
 
+3D 전시관(`examples/museum.html`)은 편마다 본문 □를 엔진과 같은 기준(범례 문구 제외)으로 세어 **91편 · 문서 179건 · 본문 743자리**에 「□ 빈칸 근거」를 붙였고, 그 버튼이 `presentation/lacuna.html?id=EP.n#y`로 이어집니다.
+
 **확인 방법** — ① 발표 허브의 [빈칸 추정 체험관](https://changgi.github.io/archive-tools/presentation/lacuna.html)에서 문서를 골라 직접 호출 ② `POST /api/mcp`에 `{"name":"curation_lacuna","arguments":{"id":"EP.145#1"}}` ③ 파이썬 판은 저장소 `plugins/lacuna-inference/` 에서 `python3 lacuna_infer.py --selftest`.
 
 ---

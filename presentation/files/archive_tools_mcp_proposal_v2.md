@@ -580,7 +580,7 @@ selftest는 2026-11-29 main에서 7 job 전 항목을 통과했습니다(깨진 
 | 자료 | 여는 곳 | 무엇인가 |
 |---|---|---|
 | **203편 3D 가상 전시관** | [gallery-3d.html](https://changgi.github.io/archive-tools/presentation/gallery-3d.html) | 한옥 서원의 복도와 홀에 203점의 액자를 걸었습니다. WASD로 걷고, 액자를 누르면 그 편의 전시·활동지가 열립니다. 파일 하나(0.9MB)로 동작합니다. |
-| **문서관과 영상관** | [museum.html](https://changgi.github.io/archive-tools/examples/museum.html) | 같은 200편을 세기별 6개 전시실에 나눠 걸고, 관을 둘로 나눴습니다. 문서관은 그 편의 문서가 액자로, 영상관은 같은 자리에 그 편의 릴스 스크린이 걸립니다(EP.17 릴스 1분 57초). 관을 바꿔도 보던 편 앞에 그대로 서고, 주소 끝에 `#ep17`·`#ep200`처럼 편 번호를 붙이면 그 편 앞으로 곧장 갑니다. |
+| **문서관과 영상관** | [museum.html](https://changgi.github.io/archive-tools/examples/museum.html) | 같은 200편을 세기별 6개 전시실에 나눠 걸고, 관을 둘로 나눴습니다. 문서관은 그 편의 문서가 액자로, 영상관은 같은 자리에 그 편의 릴스 스크린이 걸립니다(EP.17 릴스 1분 57초). 관을 바꿔도 보던 편 앞에 그대로 서고, 주소 끝에 `#ep17`·`#ep200`처럼 편 번호를 붙이면 그 편 앞으로 곧장 갑니다. 문서관에서는 지금 앞에 있는 편에 □가 있으면 HUD 「□ 빈칸 근거」와 패널 버튼으로 `presentation/lacuna.html?id=EP.n#y`에 이어집니다 — **91편 · 문서 179건 · 본문 743자리**(범례 문구 속 기호 13자리 제외) 실측. |
 | **아나모픽 3D 발표** | [3d.html](https://changgi.github.io/archive-tools/presentation/3d.html) | 726건의 고문서가 화면 밖으로 입체로 솟아오르는 일곱 장면(명동 · 1539 옥산 독락당 · 호적과 소지 · 1895 개화기 · 2026 AI 큐레이션 · 131 소장처 · 피날레). 실사 아트워크와 휘도 기반 깊이 변위 2.55m를 브라우저에서 그립니다. |
 | **발표 허브** | [presentation/](https://changgi.github.io/archive-tools/presentation/) | 위 자료와 기획서·시연 대본·PPTX·PDF를 한곳에 모은 페이지입니다. |
 | **4분 드라마 《종이 위의 이름》** | 저장소 `films/` | `archive_tools_4min_drama.mp4` 4분 02초 — 기능 소개가 아니라 드라마입니다. 서고에서 30년 문서를 붙들고 있던 기록연구사와, 노트북을 들고 온 개발자가 실제 기록을 읽어 내려가는 과정을 4역 48개 대사로 옮겼습니다. 대사에 나오는 문서와 수치는 전부 이 서버의 실제 응답에서 가져왔습니다. |
