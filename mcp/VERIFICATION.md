@@ -1251,19 +1251,58 @@ $ python3 mcp/scripts/sync_lacuna_rules.py --check    → 규칙 77개 · 전거
   새 조판기는 지시자를 해석하고, `⟦□⟧`(폰트에 없어 두부로 떨어지던 글자)를 `【□】`로 옮겨 인쇄합니다.
   전 쪽을 이미지로 열어 표 넘침·쪽 끝 고아 제목·겹침 0건을 확인했습니다.
 
-### 18-5. CI — 커밋 `378748bd`
+### 18-5. CI
 
-| 워크플로 | 실행 | 결과 |
-|---|---|---|
-| mcp | [46813215929](https://github.com/changgi/archive-tools/actions/runs/46813215929) | success |
-| deploy-prebuilt | [46813215935](https://github.com/changgi/archive-tools/actions/runs/46813215935) | success |
-| pages build and deployment | [46813214421](https://github.com/changgi/archive-tools/actions/runs/46813214421) | success |
-| selftest | [46813216065](https://github.com/changgi/archive-tools/actions/runs/46813216065) | success |
+| 커밋 | 워크플로 | 실행 | 결과 |
+|---|---|---|---|
+| `378748bd` v1.4.0 엔진·문서 | mcp | [46813215929](https://github.com/changgi/archive-tools/actions/runs/46813215929) | success |
+| | deploy-prebuilt | [46813215935](https://github.com/changgi/archive-tools/actions/runs/46813215935) | success |
+| | pages | [46813214421](https://github.com/changgi/archive-tools/actions/runs/46813214421) | success |
+| | selftest | [46813216065](https://github.com/changgi/archive-tools/actions/runs/46813216065) | success |
+| `c4712af8` 방법론 리소스 ⑦ | mcp | [46814539021](https://github.com/changgi/archive-tools/actions/runs/46814539021) | success |
+| | deploy-prebuilt | [46814539020](https://github.com/changgi/archive-tools/actions/runs/46814539020) | success |
+| | pages | [46814537356](https://github.com/changgi/archive-tools/actions/runs/46814537356) | success |
+| | selftest(수동 실행) | [46814937520](https://github.com/changgi/archive-tools/actions/runs/46814937520) | success |
+| `ef6e5384` 체험관 ⑦ 칩 | pages · selftest | [46815611056](https://github.com/changgi/archive-tools/actions/runs/46815611056) · [46815612621](https://github.com/changgi/archive-tools/actions/runs/46815612621) | success |
+
+`a7621fe9`는 `verify_endpoint.py`가 리소스 문구 `여섯 가지 근거`를 기대해 mcp·deploy-prebuilt가 실패했고,
+`c4712af8`(기대 문구를 `일곱 가지 근거`로)에서 다시 통과했습니다. 마지막 두 커밋은 `presentation/`·`mcp/VERIFICATION.md`만
+건드려 경로 필터상 mcp·deploy-prebuilt가 돌지 않았습니다(엔진·서버 코드가 `c4712af8`과 동일).
 
 ### 18-6. 라이브 검증 — 2026-12-02 14:0x (KST)
 
 ```
 verify_endpoint.py --url https://archive-tools-mcp.vercel.app/api/mcp --repeat 5
                                 RESULT: PASS — 36/36건 · 같은 질의 5회 바이트 일치(해시 1개)
+                                (resources/read archive://lacuna/methodology 3,243B — ⑦ 문단 포함)
 golden_10.py                    RESULT: PASS — 18/18문항 · 도구 계약 3/3 · 33회 호출
+stress_edge.py --repeat 10      RESULT: PASS — 엣지케이스 75/75건 · 모호한 안내 0건
 ```
+
+**390×844 실측** — 이 작업 환경의 브라우저는 시스템 라이브러리(`libnspr4`·`libnss3`)가 없어 실행되지 않습니다
+(`chrome-headless-shell: error while loading shared libraries: libnspr4.so`). 그래서 `tools/web-ui-audit.py`(Playwright)를
+돌리지 못했고, 대신 **390×844 iframe 안에서 같은 조건**(뷰포트 390 · 문서 폭 · 넘침 · 겹침 · 24px 미만 타깃 · 11px 미만 글씨)을
+재는 방식으로 확인했습니다 — `tools/web-ui-audit.py`의 판정 기준을 그대로 옮겨 잰 값입니다.
+
+| 화면 | 문서 폭 | 넘침 | 넓은 요소 | 겹침 | 24px 미만 타깃 | 11px 미만 글씨 |
+|---|---|---|---|---|---|---|
+| `presentation/lacuna.html` | 375 | −15 (없음) | 0 | 0 | 0 | 0 |
+| `presentation/index.html` | 375 | −15 (없음) | 0 | 0 | 0 | 0 |
+| `presentation/deck.html` | 390 | 0 | 0 | 0 | 0 | 9(슬라이드를 통째로 축소해 보는 문서 — 감사 기준의 `scaledCount`) |
+
+스크린샷: `work/at-patch/work/lac_quad/np*.png`(기획서 21쪽)·`ev*.png`(증빙 10쪽), 체험관 390px 실렌더 `browser/v140-lacuna-index-390x844-*.png`
+
+### 18-7. 제출처 동기화 — 구글 드라이브 · AIFactory 아레나
+
+| 곳 | 항목 | 전 | 후 |
+|---|---|---|---|
+| 드라이브 `peacle/2026_비마이에이전트_공모전/01_최종제출_문서_archive-tools` | `archive_tools_mcp_proposal_v2.md` | 62,037B | **63,791B** |
+| | `archive_tools_mcp_proposal_v2.pdf` | 1,151,731B | **1,856,656B** |
+| | `archive_tools_evidence_and_improvements.md` | 25,262B | **26,537B** |
+| | `archive_tools_evidence_and_improvements.pdf` | 254,572B | **205,693B** |
+| 아레나 `arena.aifactory.space/bemyagent` 팀 창기창기(접수 0381) | #1 기획(제안)서 | 1.2MB(09:41 · 기록 7) | **1.9MB(14:16 · 기록 8)** — 미리보기 **1/21쪽** |
+| | #4 기타 증빙·설명 자료 | 255KB(09:42) | **206KB(14:16 · 기록 9)** — 미리보기 **1/10쪽** |
+
+② 시연 영상과 ③ 운영 엔드포인트는 손대지 않았습니다. **다만 이 두 칸은 지금 `미제출`이고, 화면은 "필수 항목 2개가 남았습니다 —
+제출을 다 하지 않은 팀은 심사 대상이 되지 않습니다"라고 경고합니다**(마감 12월 11일 15:00). 시연 영상 링크와 엔드포인트
+주소를 넣어야 제출이 완성됩니다.
