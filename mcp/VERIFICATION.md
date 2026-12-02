@@ -1163,6 +1163,11 @@ yuhoedang-land#8 敎是白乎⟦□⟧ 今日 → 等 (낮음 0.26) · 대안 �
 | pages build and deployment | [46807521484](https://github.com/changgi/archive-tools/actions/runs/46807521484) | success |
 | selftest | [46807524220](https://github.com/changgi/archive-tools/actions/runs/46807524220) | success |
 
+이어 붙인 문서 커밋 `41efce6e`(이 17절 + 체험관 수치 칩 358·77) · `3c16f557`(허브 카드에 프롬프트·리소스 한 문장)도
+mcp [46808469007](https://github.com/changgi/archive-tools/actions/runs/46808469007) · deploy-prebuilt [46808469107](https://github.com/changgi/archive-tools/actions/runs/46808469107) ·
+pages [46808466599](https://github.com/changgi/archive-tools/actions/runs/46808466599)/[46808951995](https://github.com/changgi/archive-tools/actions/runs/46808951995) ·
+selftest [46808469115](https://github.com/changgi/archive-tools/actions/runs/46808469115) 모두 success입니다.
+
 ### 17-6. 이번에 하지 않은 것 / 남은 것
 
 - 아레나 제출 PDF(#1·#4) 교체는 하지 않았습니다(지시대로). 기획서·증빙 PDF의 수치(339자리·규칙 64종)는
