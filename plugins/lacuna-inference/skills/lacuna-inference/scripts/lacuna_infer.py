@@ -14,6 +14,9 @@ lacuna_infer.py — 고문서 훼손 빈칸(□) 근거 기반 추정 후보 생
   ⑤ 원문 이미지 잔존 필획    : 이미지 주소·캔버스를 함께 내고, 판독은 사람이 한다
   ⑥ 잔획·부수 단서 (v1.2)    : partial_clue로 준 부수·변방·총획에 맞는 글자를 교차 가중·재정렬한다
                                (references/radicals.json — Unihan kRSUnicode·kTotalStrokes)
+⑦ 같은 문서 안 대조 (v1.4)  : 원문↔판독문이 같은 자리를 서로 보완하는지, 국역이 같은 날짜를
+                               숫자로 적었는지, 연호 원년+문서 연도로 연수를 셀 수 있는지 본다.
+                               근거끼리 어긋나면 후보를 내지 않는다(억지 추측 금지).
 
 사용 예
   python3 lacuna_infer.py --curation curation.json --out out
@@ -37,7 +40,7 @@ import re
 import sys
 from bisect import bisect_right
 
-VERSION = "1.2.0"
+VERSION = "1.4.0"
 DEFAULT_BOXES = "□▢"
 MAX_QUERY_TEXT = 2000          # 임의 텍스트(text=) 입력 상한 — 넘으면 한국어 안내로 거부
 CLUE_WEIGHT = 0.12             # ⑥ 잔획·부수 단서가 맞을 때 더하는 점수
@@ -618,6 +621,434 @@ class Corpus:
 
 
 # ---------------------------------------------------------------------------
+# ⑦ 문서 내부 대조 (v1.4.0) — 같은 문서의 다른 필드·국역·연도가 빈칸을 푼다
+# ---------------------------------------------------------------------------
+
+# 연호 원년(서기). patterns.md 1절 표와 같은 값 — ⑦ 연호 연수 계산에 쓴다.
+ERAS = (
+    ("洪武", 1368), ("萬曆", 1573), ("天啓", 1621), ("崇禎", 1628), ("順治", 1644),
+    ("康熙", 1662), ("雍正", 1723), ("乾隆", 1736), ("嘉慶", 1796), ("道光", 1821),
+    ("咸豐", 1851), ("同治", 1862), ("光緖", 1875), ("宣統", 1909),
+    ("開國", 1392), ("建陽", 1896), ("光武", 1897), ("隆熙", 1907),
+)
+ERA_NAMES = tuple(n for n, _ in ERAS)
+_ERA_ALT = "|".join(sorted(ERA_NAMES, key=len, reverse=True))
+HAN_DIGITS = "〇一二三四五六七八九"
+_HAN_RUN = "〇元一二十三四五六七八九廿卅百"
+
+INTERNAL_READ = 0.42     # ⑦-a 같은 문서 판독문이 그 글자를 그대로 적은 자리
+INTERNAL_FIELD = 0.44    # ⑦-a 본문(원문↔판독) 상호 보완
+INTERNAL_TRANS = 0.38    # ⑦-b 국역이 같은 날짜를 숫자로 풀어 적은 자리
+INTERNAL_META = 0.34     # ⑦-c 연호 원년 + 문서 연도로 계산한 연수
+INTERNAL_AGREE = 0.22    # 서로 다른 근거 두 가지가 같은 글자를 가리킬 때
+
+
+def han_num(n: int) -> str:
+    """1~999 → 한자 숫자(고문서 표기: 10=十, 21=二十一, 504=五百四)."""
+    if n is None or n <= 0:
+        return ""
+    if n < 10:
+        return HAN_DIGITS[n]
+    if n < 20:
+        return "十" + (HAN_DIGITS[n % 10] if n % 10 else "")
+    if n < 100:
+        t, o = divmod(n, 10)
+        return HAN_DIGITS[t] + "十" + (HAN_DIGITS[o] if o else "")
+    h, rem = divmod(n, 100)
+    s = (HAN_DIGITS[h] if h > 1 else "") + "百"
+    if rem:
+        s += HAN_DIGITS[rem] if rem < 10 else han_num(rem)
+    return s
+
+
+def han_value(s: str) -> int | None:
+    """한자 숫자 문자열 → 값. 알아보지 못하면 None(추측하지 않는다)."""
+    total, cur, ok = 0, 0, False
+    for ch in s or "":
+        if ch in HAN_DIGITS and ch != "〇":
+            cur, ok = HAN_DIGITS.index(ch), True
+        elif ch == "十":
+            total += (cur or 1) * 10
+            cur, ok = 0, True
+        elif ch == "百":
+            total += (cur or 1) * 100
+            cur, ok = 0, True
+        elif ch == "廿":
+            total, cur, ok = total + 20, 0, True
+        elif ch == "卅":
+            total, cur, ok = total + 30, 0, True
+        elif ch == "元":
+            cur, ok = 1, True
+        else:
+            return None
+    return total + cur if ok else None
+
+
+_YEAR_TOK = re.compile(r"(?:(崇禎紀元後|" + _ERA_ALT + r")\s*)?([" + _HAN_RUN + r"□▢]{1,4})年")
+_MONTH_TOK = re.compile(r"(閏?)([正" + _HAN_RUN + r"□▢]{1,3})月")
+_DAY_TOK = re.compile(r"(초?)([" + _HAN_RUN + r"□▢]{1,4})(日|行)")
+_TR_DATE = re.compile(
+    r"(\d{1,4})\s*년\s*(?:\(\s*(\d{3,4})\s*\))?\s*"
+    r"(?:(\d{1,2})\s*월\s*)?(?:(\d{1,2})\s*일)?")
+_TR_MD = re.compile(r"(?<![\d년])(\d{1,2})\s*월(?:\s*(\d{1,2})\s*일)?")
+
+
+def _tok_value(body: str) -> int | None:
+    if not body or any(b in body for b in DEFAULT_BOXES):
+        return None
+    if body == "正":
+        return 1
+    return han_value(body)
+
+
+def date_tokens(line: str) -> list[dict]:
+    """한 줄에서 날짜 토큰(연·월·일)을 뽑는다 — 위치·연호·값·빈칸 수·남은 글자."""
+    out = []
+    for m in _YEAR_TOK.finditer(line):
+        body = m.group(2)
+        out.append({"kind": "year", "start": m.start(2), "end": m.end(2), "era": m.group(1) or "",
+                    "body": body, "value": _tok_value(body),
+                    "boxes": sum(1 for c in body if c in DEFAULT_BOXES)})
+    for m in _MONTH_TOK.finditer(line):
+        body = m.group(2)
+        out.append({"kind": "month", "start": m.start(2), "end": m.end(2), "era": "", "body": body,
+                    "value": _tok_value(body),
+                    "boxes": sum(1 for c in body if c in DEFAULT_BOXES)})
+    for m in _DAY_TOK.finditer(line):
+        body = m.group(2)
+        out.append({"kind": "day", "start": m.start(2), "end": m.end(2), "era": "", "body": body,
+                    "value": _tok_value(body),
+                    "boxes": sum(1 for c in body if c in DEFAULT_BOXES)})
+    out.sort(key=lambda t: t["start"])
+    return out
+
+
+def fill_for_value(v: int | None, boxes_n: int, body: str = "") -> str:
+    """값 → 채울 글자. 날짜틀에 남은 글자가 있으면 그 앞뒤만 채운다(三□十八 · 二十□).
+
+    남은 글자와 어긋나는 값은 버린다 — 틀에 맞추어 글자를 만들지 않는다.
+    """
+    full = han_num(v) if v else ""
+    if not full:
+        return ""
+    known = "".join(ch for ch in (body or "") if ch not in DEFAULT_BOXES)
+    if len(full) == boxes_n:
+        return full
+    if known and len(full) > boxes_n:
+        if full.startswith(known) and len(full) - len(known) == boxes_n:
+            return full[len(known):]
+        if full.endswith(known) and len(full) - len(known) == boxes_n:
+            return full[:len(full) - len(known)]
+    return ""
+
+
+def frame_around(tokens: list[dict], off: int) -> dict | None:
+    """빈칸이 속한 날짜틀 — 같은 줄의 연·월·일 토큰을 이어 붙인다."""
+    owner = None
+    for t in tokens:
+        if t["start"] <= off < max(t["end"], t["start"] + 1):
+            owner = t
+            break
+    if not owner:
+        return None
+    frame = {"year": None, "month": None, "day": None, "comp": owner["kind"]}
+    frame[owner["kind"]] = owner
+    idx = tokens.index(owner)
+    # 앞뒤 토큰을 거리 안에서만 잇는다(다른 줄·다른 날짜와 섞이지 않게).
+    def take(kind, order):
+        best = None
+        seq = tokens[idx + 1:] if order > 0 else list(reversed(tokens[:idx]))
+        for t in seq:
+            if t["kind"] == kind:
+                gap = t["start"] - owner["end"] if order > 0 else owner["start"] - t["end"]
+                if -2 <= gap <= 14:
+                    best = t
+                break
+            if order > 0 and t["start"] - owner["end"] > 14:
+                break
+            if order < 0 and owner["start"] - t["end"] > 14:
+                break
+        return best
+    if owner["kind"] == "year":
+        frame["month"] = take("month", 1)
+        if frame["month"]:
+            base = frame["month"]
+            for t in tokens:
+                if t["kind"] == "day" and 0 <= t["start"] - base["end"] <= 10:
+                    frame["day"] = t
+                    break
+    elif owner["kind"] == "month":
+        frame["year"] = take("year", -1)
+        base = owner
+        for t in tokens:
+            if t["kind"] == "day" and 0 <= t["start"] - base["end"] <= 10:
+                frame["day"] = t
+                break
+    else:
+        frame["month"] = take("month", -1)
+        if frame["month"]:
+            frame["year"] = take("year", -1) if False else None
+            for t in tokens[:idx][::-1]:
+                if t["kind"] == "year" and 0 <= frame["month"]["start"] - t["end"] <= 14:
+                    frame["year"] = t
+                    break
+    return frame
+
+
+def _era_start(era: str) -> int | None:
+    for name, start in ERAS:
+        if era and era.startswith(name):
+            return start
+    return None
+
+
+def doc_date_frames(text: str) -> list[dict]:
+    """문서 한 필드에서 날짜틀을 모두 뽑는다 — 같은 문서의 판독문·국역 대조용."""
+    frames = []
+    for line in (text or "").split("\n"):
+        toks = date_tokens(line)
+        for t in toks:
+            if t["kind"] != "year":
+                continue
+            f = frame_around(toks, t["start"])
+            if f:
+                frames.append(f)
+        if not any(t["kind"] == "year" for t in toks):
+            for t in toks:
+                if t["kind"] == "month":
+                    f = frame_around(toks, t["start"])
+                    if f:
+                        frames.append(f)
+    return frames
+
+
+def translation_dates(tr: str) -> list[dict]:
+    """국역에서 날짜를 뽑는다 — (연수, 서기, 월, 일)."""
+    out = []
+    for m in _TR_DATE.finditer(tr or ""):
+        if not any(m.groups()):
+            continue
+        out.append({"y": int(m.group(1)) if m.group(1) else None,
+                    "gy": int(m.group(2)) if m.group(2) else None,
+                    "m": int(m.group(3)) if m.group(3) else None,
+                    "d": int(m.group(4)) if m.group(4) else None})
+    for m in _TR_MD.finditer(tr or ""):
+        out.append({"y": None, "gy": None, "m": int(m.group(1)),
+                    "d": int(m.group(2)) if m.group(2) else None})
+    return out
+
+
+def _frame_conflict(frame: dict, era: str, year, month, day, doc_year) -> tuple[bool, int]:
+    """날짜틀과 후보 날짜가 어긋나는가 — (어긋남, 맞은 구성요소 수)."""
+    hits = 0
+    fy = frame["year"]["value"] if frame.get("year") else None
+    fm = frame["month"]["value"] if frame.get("month") else None
+    fd = frame["day"]["value"] if frame.get("day") else None
+    fera = (frame["year"]["era"] if frame.get("year") else "") or ""
+    if fy is not None and year is not None:
+        if fy != year:
+            return True, hits
+        hits += 1
+    if fm is not None and month is not None:
+        if fm != month:
+            return True, hits
+        hits += 1
+    if fd is not None and day is not None:
+        if fd != day:
+            return True, hits
+        hits += 1
+    if fera and era and fera != era:
+        return True, hits
+    if fy is None and fera and doc_year and year is None and frame.get("year") is not None:
+        start = _era_start(fera)
+        if start:
+            hits += 1  # 연호가 같으면 같은 날짜틀로 본다
+    return False, hits
+
+
+def internal_evidence(doc: dict, field: str, left: str, right: str, run: int,
+                      raw_line: str, off: int, boxes: str = DEFAULT_BOXES) -> dict[str, list[dict]]:
+    """⑦ 같은 문서 안 대조 — 다른 필드(원문↔판독)·국역 날짜·연호+문서 연도.
+
+    돌려주는 값: {채울 글자: [{source, basis, weight}]}. 근거가 서로 어긋나면 아무것도 내지 않는다.
+    """
+    found: dict[str, list[dict]] = {}
+
+    def add(ch: str, source: str, basis: str, weight: float) -> None:
+        if not ch or not valid_fill(ch):
+            return
+        found.setdefault(ch, []).append({"source": source, "basis": basis, "weight": weight})
+
+    # ⑦-a 다른 필드(원문↔판독)가 같은 자리에 글자를 적었는가 — 날짜가 아닌 자리
+    other = doc.get("read" if field == "original" else "original") or ""
+    if other:
+        ot = clean_ctx(other)
+        lf = clean_ctx(left)[-8:]
+        rf = clean_ctx(right)[:8]
+        hit = None
+        for L in range(min(len(lf), 8), 2, -1):
+            seg = lf[-L:]
+            for m in re.finditer(re.escape(seg), ot):
+                s = m.end()
+                fill = ot[s:s + run]
+                if len(fill) < run or any(b in fill for b in boxes) or not valid_fill(fill):
+                    continue
+                if rf and not ot[s + run:].startswith(rf[:min(len(rf), 3)]):
+                    continue
+                hit = (fill, L, ot[max(0, s - 8):s + run + 8])
+                break
+            if hit:
+                break
+        if not hit and len(rf) >= 3:
+            for L in range(min(len(rf), 8), 2, -1):
+                seg = rf[:L]
+                for m in re.finditer(re.escape(seg), ot):
+                    s = m.start() - run
+                    if s < 0:
+                        continue
+                    fill = ot[s:m.start()]
+                    if len(fill) < run or any(b in fill for b in boxes) or not valid_fill(fill):
+                        continue
+                    if lf and not ot[:s].endswith(lf[-min(len(lf), 4):]):
+                        continue
+                    hit = (fill, L, ot[max(0, s - 8):s + run + 8])
+                    break
+                if hit:
+                    break
+        if hit:
+            src = "read" if field == "original" else "original"
+            add(hit[0], src,
+                f"{src} 필드 같은 자리에 '{hit[0]}' — 「…{hit[2]}…」", INTERNAL_FIELD)
+
+    # ⑦ 날짜틀 — 연·월·일 구성요소를 같은 문서의 판독문·국역·문서 연도로 푼다
+    toks = date_tokens(raw_line)
+    frame = frame_around(toks, off)
+    if not frame:
+        return found
+    comp = frame["comp"]
+    my = frame.get(comp) or {}
+    boxes_n = my.get("boxes") or run
+    era = (frame.get("year") or {}).get("era") or ""
+    fy = (frame.get("year") or {}).get("value")
+    fm = (frame.get("month") or {}).get("value")
+    fd = (frame.get("day") or {}).get("value")
+    doc_year = doc.get("year")
+    doc_year = doc_year if isinstance(doc_year, int) else None
+    era_year = None
+    if era and doc_year:
+        start = _era_start(era)
+        era_year = doc_year - start + 1 if start else None
+    values: list[tuple[str, str, str, float]] = []  # (값, 출처, 근거, 가중)
+
+    def usable(v, n) -> bool:
+        return bool(fill_for_value(v, n, my.get("body") or ""))
+
+    # ⑦-b 같은 문서 판독문의 날짜틀 — 남은 구성요소가 모두 맞을 때만
+    for f in doc_date_frames(other):
+        qy = (f.get("year") or {}).get("value")
+        qm = (f.get("month") or {}).get("value")
+        qd = (f.get("day") or {}).get("value")
+        qera = ((f.get("year") or {}).get("era") or "") if f.get("year") else ""
+        if era and qera and era != qera:
+            continue
+        if fy is not None and qy is not None and fy != qy:
+            continue
+        if fm is not None and qm is not None and fm != qm:
+            continue
+        if fd is not None and qd is not None and fd != qd:
+            continue
+        hits = sum(1 for a, b in ((fy, qy), (fm, qm), (fd, qd)) if a is not None and b is not None)
+        v = {"year": qy, "month": qm, "day": qd}[comp]
+        if v is None or hits < 1 or not usable(v, boxes_n):
+            continue
+        src = "read" if field == "original" else "original"
+        h = fill_for_value(v, boxes_n, my.get("body") or "")
+        values.append((h, f"{src} 날짜", f"{src} 필드의 같은 날짜틀 — {comp}={v}「{h}」", INTERNAL_READ))
+
+    tr_dates = translation_dates(doc.get("translation") or "")
+    for e in tr_dates:
+        if comp == "year":
+            cand = e.get("y")
+        elif comp == "month":
+            cand = e.get("m")
+        else:
+            cand = e.get("d")
+        if cand is None:
+            continue
+        # 이 국역 날짜가 같은 날짜인가 — 남은 구성요소끼리 숫자가 맞아야 한다.
+        if fy is not None and e.get("y") is not None and fy != e["y"]:
+            continue
+        if fm is not None and e.get("m") is not None and fm != e["m"]:
+            continue
+        if fd is not None and e.get("d") is not None and fd != e["d"]:
+            continue
+        hits = sum(1 for a, b in ((fy, e.get("y")), (fm, e.get("m")), (fd, e.get("d")))
+                   if a is not None and b is not None)
+        if fy is None and era_year is not None and e.get("y") == era_year:
+            hits += 1   # 연호 연수가 맞으면 같은 날짜로 본다
+        if e.get("gy") and doc_year and e["gy"] == doc_year:
+            hits += 1   # 국역의 서기 표기가 문서 연도와 같다
+        if hits < 1:
+            continue
+        if comp == "day":
+            m = re.search(r"([" + _HAN_RUN + r"]+)$", left)
+            pre = han_value(m.group(1)) if m else None
+            if pre is not None and 0 < cand - pre < 10 and boxes_n == 1:
+                values.append((han_num(cand - pre), "국역 날짜",
+                               f"국역 '{cand}일' − 앞자리 {pre} = {cand - pre}", INTERNAL_TRANS))
+                continue
+        if usable(cand, boxes_n):
+            label = {"year": "년", "month": "월", "day": "일"}[comp]
+            values.append((fill_for_value(cand, boxes_n, my.get("body") or ""), "국역 날짜",
+                           f"국역이 같은 날짜를 '{cand}{label}'로 적었다", INTERNAL_TRANS))
+
+    if comp == "year" and era and doc_year and fy is None:
+        start = _era_start(era)
+        if start:
+            v = doc_year - start + 1
+            # 같은 날짜(월·일이 맞는 국역 날짜)가 다른 연수를 적으면 이 줄은 그 해가 아니다.
+            clash = any(
+                (fm is None or e.get("m") is None or fm == e.get("m"))
+                and (fd is None or e.get("d") is None or fd == e.get("d"))
+                and (e.get("y") is not None and e["y"] != v)
+                and (e.get("m") is not None or e.get("d") is not None)
+                for e in tr_dates)
+            if clash:
+                v = None
+            if v and 1 <= v <= 400 and usable(v, boxes_n):
+                h = fill_for_value(v, boxes_n, my.get("body") or "")
+                gy_ok = any(e.get("gy") == doc_year for e in tr_dates)
+                agree = any(e.get("y") == v for e in tr_dates)
+                values.append((h, "연호·연도",
+                               f"연호 {era} 원년 {start} · 문서 연도 {doc_year} → {v}년"
+                               + (" · 국역의 서기 표기와 일치" if gy_ok else "")
+                               + (" · 국역의 연수와 일치" if agree else ""),
+                               INTERNAL_META + (0.06 if (gy_ok or agree) else 0)))
+
+    # 채울 글자마다 근거를 모으고, 출처가 둘 이상이면 서로 같은 글자일 때만 인정한다.
+    out: dict[str, list[dict]] = {}
+    seen: set[tuple[str, str, str]] = set()
+    for ch, source, basis, weight in values:
+        if not ch or not valid_fill(ch):
+            continue
+        key = (ch, source, basis)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.setdefault(ch, []).append({"source": source, "basis": basis, "weight": weight})
+    for ch, evs in out.items():
+        srcs = {e["source"] for e in evs}
+        if len(srcs) >= 2:
+            evs.append({"source": "대조 일치", "basis": f"서로 다른 근거 {len(srcs)}가지가 모두 '{ch}'",
+                        "weight": INTERNAL_AGREE})
+    if len(out) > 1:
+        for ch in list(out):
+            if len({e["source"] for e in out[ch] if e["source"] != "대조 일치"}) < 2:
+                out.pop(ch)
+    return out
+
+
+# ---------------------------------------------------------------------------
 # 분석
 # ---------------------------------------------------------------------------
 
@@ -723,7 +1154,8 @@ def analyze(docs: list[dict], episodes: dict, patterns: dict, fields: tuple[str,
     documents: dict[str, dict] = {}
     items: list[dict] = []
     rule_usage: dict[str, int] = {}
-    evidence_slots = {"idiom": 0, "structural": 0, "citation": 0, "corpus": 0, "parallel": 0, "image": 0}
+    evidence_slots = {"idiom": 0, "structural": 0, "citation": 0, "corpus": 0, "parallel": 0,
+                      "image": 0, "internal": 0}
 
     for i, d in enumerate(docs):
         key = keys[i]
@@ -768,6 +1200,8 @@ def analyze(docs: list[dict], episodes: dict, patterns: dict, fields: tuple[str,
                     evidence_slots["citation"] += 1
                 if any(c["parallel"] for c in item["candidates"]):
                     evidence_slots["parallel"] += 1
+                if any(c.get("internal") for c in item["candidates"]):
+                    evidence_slots["internal"] += 1
                 if item["candidates"]:
                     doc_meta["with_candidate"] += 1
     evidence_slots["image"] = len(items)
@@ -884,7 +1318,16 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
     cand_map: dict[str, dict] = {}
 
     def slot(c: str) -> dict:
-        return cand_map.setdefault(c, {"rules": [], "corpus": {}, "cites": {}, "parallel": [], "wildcard": {}, "loose": {}})
+        return cand_map.setdefault(c, {"rules": [], "corpus": {}, "cites": {}, "parallel": [], "wildcard": {}, "loose": {}, "internal": []})
+
+    # ⑦ 같은 문서 안 대조 (v1.4.0) — 판독문·국역·연호+문서 연도
+    line_end = text.find("\n", pos["offset"])
+    if line_end == -1:
+        line_end = len(text)
+    raw_line = text[pos["line_start"]:line_end]
+    for c, evs in internal_evidence(d, field, left, right, run, raw_line,
+                                   pos["offset"] - pos["line_start"], boxes).items():
+        slot(c)["internal"] = evs
 
     # ① ② 패턴 규칙
     doc_type = str(d.get("type") or "")
@@ -972,6 +1415,15 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
             s += min(0.16, 0.05 * nl)  # 느슨한 일치 — 우연일 수 있어 낮게 묶는다
         if e["cites"]:
             s += 0.25
+        if e.get("internal"):
+            by_src: dict[str, float] = {}
+            for ev in e["internal"]:
+                if ev.get("source") == "대조 일치":
+                    continue
+                by_src[ev["source"]] = max(by_src.get(ev["source"], 0.0), ev.get("weight", 0.0))
+            s += sum(by_src.values())
+            if len(by_src) >= 2:
+                s += INTERNAL_AGREE
         if e["parallel"]:
             s += 0.12
         if e.get("wildcard"):
@@ -991,6 +1443,7 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
             "loose": [{"doc": k, "field": v["field"], "snippet": v["snippet"]} for k, v in (e.get("loose") or {}).items()],
             "citations": [{"source": v["source"], "snippet": v["snippet"]} for v in e["cites"].values()],
             "parallel": e["parallel"],
+            "internal": [{"source": v["source"], "basis": v["basis"]} for v in e.get("internal") or []],
             "clue_match": (True if e.get("clue") is True else (False if e.get("clue") is False else None)),
         })
 
@@ -1156,6 +1609,8 @@ def ev_label(ev: dict) -> str:
     """근거 번호 — 규칙의 evidence_type 보다 slot 이 더 정확한 경우가 있다."""
     et = ev.get("evidence_type", "structural")
     slot = ev.get("slot", "") or ""
+    if et == "internal":
+        return "⑦ 문서 내부 대조"
     if any(k in slot for k in ("날짜", "간지", "수량")):
         return "② 날짜·간지·수량"
     if any(k in slot for k in ("관직", "관제", "관청", "품계", "서식")):
@@ -1216,6 +1671,7 @@ def render_markdown(result: dict, summary: dict, meta: dict, md_limit: int, md_a
     w(f"| ③ 경전·고전 인용 대조 | {ev['citation']:,} | patterns.md citations |")
     w(f"| ④ 코퍼스 교차 검색 | {ev['corpus']:,} | 앞뒤(또는 한쪽) 문맥이 일치하는 다른 문서 |")
     w(f"| ⑤ 원문 이미지 위치 제공 | {summary['lacunae']:,} | 모든 빈칸에 viewer·IIIF 캔버스·이미지 |")
+    w(f"| ⑦ 문서 내부 대조 | {ev.get('internal', 0):,} | 판독문·국역·연호+문서 연도가 같은 자리를 풀어 준 경우 |")
     if meta.get("clue"):
         w(f"| ⑥ 잔획·부수 단서 | {ev.get('clue', 0):,} | {meta['clue'].get('label', '')} — 단서 일치 후보"
           + (f" · 불일치 {ev.get('clue_mismatch', 0)}자리" if ev.get('clue_mismatch') else '') + " |")
@@ -1270,6 +1726,9 @@ def render_markdown(result: dict, summary: dict, meta: dict, md_limit: int, md_a
                 w(f"  - ⑥ 잔획·부수 단서 '{meta['clue'].get('label', '')}'와 맞는 후보가 없습니다 — 끼워 맞추지 않았습니다.")
             if best["parallel"]:
                 w(f"  - ②-b 같은 문서 병렬 줄 {len(best['parallel'])}건: `{best['parallel'][0]['source_line']}`")
+            if best.get("internal"):
+                for iv in best["internal"][:3]:
+                    w(f"  - ⑦ {iv['source']}: {iv['basis']}")
             alts = [c for c in it["candidates"][1:4]]
             if alts:
                 w("- 대안: " + ", ".join(f"{c['text']}({c['confidence']})" for c in alts))
@@ -1344,6 +1803,7 @@ def render_markdown(result: dict, summary: dict, meta: dict, md_limit: int, md_a
     w("## 방법과 한계")
     w("")
     w("- ④ 코퍼스 교차는 **앞뒤 8자 문맥**이 같은 다른 문서의 구절을 찾아 빈칸 글자를 제안한다. 문맥이 짧거나 흔한 글자면 후보가 많이 나온다.")
+    w("- ⑦ 문서 내부 대조는 같은 문서의 다른 필드만 본다 — 판독문이 같은 자리를 적었는지, 국역이 같은 날짜를 숫자로 풀었는지, 연호 원년과 문서 연도로 연수를 셀 수 있는지. 근거끼리 어긋나면 비운다.")
     w("- ② 패턴은 `references/patterns.md`의 규칙 표와 같은 내용이다. 규칙을 고치면 스크립트 적용도 함께 바뀐다.")
     w("- ③ 전거 대조는 사전에 실린 구절만 본다. 사전에 없는 인용은 사람이 원전을 찾아 대조해야 한다.")
     w("- ⑤ 이미지 판독은 자동화하지 않는다. `높음`도 확정이 아니며, 이미지에서 필획이 확인되기 전에는 `[추정]`으로만 쓴다.")
@@ -1675,6 +2135,40 @@ def selftest() -> int:
           and stroke1["candidates"][0].get("clue_match") is True,
           stroke1["candidates"][0]["text"] if stroke1["candidates"] else "없음")
     check("clue 원문 불변", docs[0]["original"].startswith("陰曆八月二十□行"))
+
+    # ── ⑦ 같은 문서 안 대조 (v1.4) ──
+    d7 = [{"ep": "EP.90", "o": 1, "title": "가상 교지", "type": "교지", "year": 1699,
+           "original": "康熙□十八年十二月二十四日",
+           "read": "康熙三十八年十二月二十四日",
+           "translation": "교지. 강희 38년(1699) 12월 24일.", "viewer": "", "img": ""},
+          {"ep": "EP.90", "o": 2, "title": "가상 차용증", "type": "차용증", "year": 1906,
+           "original": "還報期限은□年□月로定ᄒᆞ되\n丙午九月初三日",
+           "read": "還報期限은 … / 丙午九月初三日",
+           "translation": "갚을 기한은 ○년 ○월로 정하되. 병오년 9월 초3일.", "viewer": "", "img": ""},
+          {"ep": "EP.90", "o": 3, "title": "가상 입안", "type": "입안", "year": 1756,
+           "original": "乾隆二十一年□月二十八日",
+           "read": "乾隆二十一年八月 日",
+           "translation": "건륭 21년(1756) 8월 일.", "viewer": "", "img": ""}]
+    for x in d7:
+        x["_ep_iiif"] = ""
+    r7 = analyze(d7, {}, patterns, ("original",), DEFAULT_BOXES, 3, None)
+    i7 = {it["doc"]: it for it in r7["items"]}
+    c1_7 = i7.get("EP.90#1", {}).get("candidates") or [{}]
+    check("⑦ 연호+문서 연도 — 康熙□十八年 → 三", c1_7[0].get("text") == "三",
+          f"{c1_7[0].get('text')} ({c1_7[0].get('confidence')})")
+    check("⑦ 두 근거 일치 — 높음", c1_7[0].get("confidence") == "높음", str(c1_7[0].get("confidence")))
+    check("⑦ 판독문·국역 근거가 근거 목록에 남는다",
+          len(c1_7[0].get("internal") or []) >= 2, str(c1_7[0].get("internal")))
+    c2_7 = i7.get("EP.90#2", {}).get("candidates") or []
+    check("⑦ 날짜가 아닌 □年□月 — 국역 다른 날짜로 채우지 않음",
+          all(x.get("text") != "九" for x in c2_7), str([x.get("text") for x in c2_7][:3]))
+    c3_7 = i7.get("EP.90#3", {}).get("candidates") or [{}]
+    check("⑦ 판독문 날짜틀 — 乾隆二十一年□月 → 八", c3_7[0].get("text") == "八", str(c3_7[0].get("text")))
+    check("⑦ 날짜 계산 함수", han_num(38) == "三十八" and han_num(504) == "五百四" and han_value("二十七") == 27)
+    check("⑦ 남은 글자 맞춤", fill_for_value(38, 1, "□十八") == "三" and fill_for_value(25, 1, "二十□") == "五"
+          and fill_for_value(27, 2, "□□") == "",
+          f"{fill_for_value(38, 1, '□十八')}/{fill_for_value(25, 1, '二十□')}")
+    check("⑦ 원문 불변", d7[0]["original"] == "康熙□十八年十二月二十四日")
 
     for name, passed, detail in checks:
         print(("PASS " if passed else "FAIL ") + name + (f"  [{detail}]" if detail else ""))

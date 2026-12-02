@@ -2,7 +2,7 @@
 // 원본: plugins/lacuna-inference/skills/lacuna-inference/references/patterns.md (RULES-JSON 블록)
 // 다시 만들기: python3 mcp/scripts/sync_lacuna_rules.py   ·   대조만: --check
 export const LACUNA_PATTERNS = {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "rules": [
     {
       "id": "era-char",
@@ -119,20 +119,55 @@ export const LACUNA_PATTERNS = {
         1,
         1
       ],
-      "candidates": [
-        "一",
-        "二",
-        "三",
-        "四",
-        "五",
-        "六",
-        "七",
-        "八",
-        "九",
-        "十"
-      ],
+      "candidates_by_left": {
+        "初": [
+          "一",
+          "二",
+          "三",
+          "四",
+          "五",
+          "六",
+          "七",
+          "八",
+          "九",
+          "十"
+        ],
+        "十": [
+          "一",
+          "二",
+          "三",
+          "四",
+          "五",
+          "六",
+          "七",
+          "八",
+          "九"
+        ],
+        "廿": [
+          "一",
+          "二",
+          "三",
+          "四",
+          "五",
+          "六",
+          "七",
+          "八",
+          "九"
+        ],
+        "卅": [
+          "一",
+          "二",
+          "三",
+          "四",
+          "五",
+          "六",
+          "七",
+          "八",
+          "九"
+        ]
+      },
       "strength": "low",
-      "basis": "初 뒤는 초하루~초열흘, 十·二十·三十 뒤는 一~九. 한 달 안의 날짜라 폐쇄집합이다."
+      "basis": "初 뒤는 초하루~초열흘(一~十). 十·二十·三十·廿·卅 뒤는 한 자리가 남을 때 一~九만 온다 — 十을 넣으면 十十·二十十이 되어 날짜가 되지 않는다(v1.4.0)."
     },
     {
       "id": "day-haeng",

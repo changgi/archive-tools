@@ -1204,7 +1204,8 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     ['③', '경전·고전 인용 전거'],
     ['④', '같은 코퍼스 다른 문서와의 문맥 교차'],
     ['⑤', '원문 이미지 잔존 필획(사람 확인)'],
-    ['⑥', '잔획·부수 단서(partial_clue)']
+    ['⑥', '잔획·부수 단서(partial_clue)'],
+    ['⑦', '문서 내부 대조(판독문·국역·연호+문서 연도)']
   ];
   var DISCLAIMER = '미확정 가설(원문 □ 불변) — 원문의 □는 지우거나 덮어쓰지 않았습니다. 후보는 근거와 신뢰도를 붙인 가설일 뿐이며, ⑤ 원문 이미지에서 필획을 사람이 확인하기 전에는 인용·전시·간행에 쓰지 마세요.';
 
@@ -1232,7 +1233,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
   }
 
   function evidenceCounts(entries) {
-    var counts = { '①': 0, '②': 0, '③': 0, '④': 0, '⑤': 0, '⑥': 0 };
+    var counts = { '①': 0, '②': 0, '③': 0, '④': 0, '⑤': 0, '⑥': 0, '⑦': 0 };
     entries.forEach(function (e) {
       var p = e.parsed;
       if (!p) return;
@@ -1393,7 +1394,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       ? '일괄 ' + lastRun.entries.length + '문장'
       : lastRun.kind === 'doc' ? '문서 ' + (lastRun.ref || '') : '1문장')
       + ' · ' + fmtStamp(lastRun.at)
-      + ' · 미확정 가설(원문 □ 불변) · 근거 ①~⑥ 포함';
+      + ' · 미확정 가설(원문 □ 불변) · 근거 ①~⑦ 포함';
     copyMd.textContent = 'Markdown 보고서 복사';
     copyMd.classList.remove('done');
     dlJson.textContent = 'JSON 내보내기';

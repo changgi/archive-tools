@@ -7,6 +7,8 @@
 //   ③ 경전·고전 인용 대조      : lacuna_rules.js 의 citations
 //   ④ 코퍼스 내부 교차 검색    : 같은 데이터셋 다른 문서에서 앞뒤 문맥이 일치하는 구절
 //   ⑤ 원문 이미지 잔존 필획    : 이미지·캔버스·뷰어 주소를 함께 내고, 판독은 사람이 한다
+//   ⑥ 잔획·부수 단서 (v1.2)    : partial_clue 로 준 부수·총획에 맞는 글자를 교차 가중·재정렬
+//   ⑦ 같은 문서 안 대조 (v1.4): 원문↔판독 상호 보완 · 국역 날짜 · 연호 원년+문서 연도
 //
 // 이 파일은 데이터를 읽지 않는다(순수 함수). 코퍼스·문서는 호출부(route.js)가 DOCS 로 만든다.
 import { LACUNA_PATTERNS } from './lacuna_rules.js';
@@ -554,6 +556,403 @@ export function parallelCandidates(text, offset, run, boxes = BOXES) {
   return out;
 }
 
+// ── ⑦ 문서 내부 대조 (v1.4.0) — 같은 문서의 다른 필드·국역·연도가 빈칸을 푼다 ──────
+// lacuna_infer.py 와 같은 표·같은 규칙·같은 점수. 고문서 한자는 BMP라 코드 단위가 같다.
+export const ERAS = [
+  ['洪武', 1368], ['萬曆', 1573], ['天啓', 1621], ['崇禎', 1628], ['順治', 1644],
+  ['康熙', 1662], ['雍正', 1723], ['乾隆', 1736], ['嘉慶', 1796], ['道光', 1821],
+  ['咸豐', 1851], ['同治', 1862], ['光緖', 1875], ['宣統', 1909],
+  ['開國', 1392], ['建陽', 1896], ['光武', 1897], ['隆熙', 1907],
+];
+const ERA_NAMES = ERAS.map(([n]) => n);
+const ERAS_ALT = [...ERA_NAMES].sort((a, b) => b.length - a.length || (a < b ? -1 : a > b ? 1 : 0)).join('|');
+const HAN_DIGITS = '〇一二三四五六七八九';
+const HAN_RUN = '〇元一二十三四五六七八九廿卅百';
+const INTERNAL_READ = 0.42;
+const INTERNAL_FIELD = 0.44;
+const INTERNAL_TRANS = 0.38;
+const INTERNAL_META = 0.34;
+const INTERNAL_AGREE = 0.22;
+
+// 1~999 → 한자 숫자(고문서 표기: 10=十, 21=二十一, 504=五百四).
+export function hanNum(n) {
+  if (n == null || n <= 0) return '';
+  if (n < 10) return HAN_DIGITS[n];
+  if (n < 20) return '十' + (n % 10 ? HAN_DIGITS[n % 10] : '');
+  if (n < 100) {
+    const t = Math.floor(n / 10);
+    const o = n % 10;
+    return HAN_DIGITS[t] + '十' + (o ? HAN_DIGITS[o] : '');
+  }
+  const h = Math.floor(n / 100);
+  const rem = n % 100;
+  let s = (h > 1 ? HAN_DIGITS[h] : '') + '百';
+  if (rem) s += rem < 10 ? HAN_DIGITS[rem] : hanNum(rem);
+  return s;
+}
+
+// 한자 숫자 문자열 → 값. 알아보지 못하면 null(추측하지 않는다).
+export function hanValue(s) {
+  let total = 0;
+  let cur = 0;
+  let ok = false;
+  for (const ch of String(s || '')) {
+    if (HAN_DIGITS.includes(ch) && ch !== '〇') {
+      cur = HAN_DIGITS.indexOf(ch);
+      ok = true;
+    } else if (ch === '十') {
+      total += (cur || 1) * 10;
+      cur = 0;
+      ok = true;
+    } else if (ch === '百') {
+      total += (cur || 1) * 100;
+      cur = 0;
+      ok = true;
+    } else if (ch === '廿') {
+      total += 20;
+      cur = 0;
+      ok = true;
+    } else if (ch === '卅') {
+      total += 30;
+      cur = 0;
+      ok = true;
+    } else if (ch === '元') {
+      cur = 1;
+      ok = true;
+    } else {
+      return null;
+    }
+  }
+  return ok ? total + cur : null;
+}
+
+const YEAR_TOK = new RegExp('(?:(崇禎紀元後|' + ERAS_ALT + ')\\s*)?([' + HAN_RUN + '□▢]{1,4})年', 'g');
+const MONTH_TOK = new RegExp('(閏?)([正' + HAN_RUN + '□▢]{1,3})月', 'g');
+const DAY_TOK = new RegExp('(초?)([' + HAN_RUN + '□▢]{1,4})(日|行)', 'g');
+const TR_DATE = /(\d{1,4})\s*년\s*(?:\(\s*(\d{3,4})\s*\))?\s*(?:(\d{1,2})\s*월\s*)?(?:(\d{1,2})\s*일)?/g;
+const TR_MD = /(?<![\d년])(\d{1,2})\s*월(?:\s*(\d{1,2})\s*일)?/g;
+
+function tokValue(body) {
+  if (!body || hasBox(body)) return null;
+  if (body === '正') return 1;
+  return hanValue(body);
+}
+
+// 한 줄에서 날짜 토큰(연·월·일)을 뽑는다 — 위치·연호·값·빈칸 수·남은 글자.
+export function dateTokens(line) {
+  const out = [];
+  const scan = (re, kind) => {
+    re.lastIndex = 0;
+    let m;
+    while ((m = re.exec(line)) !== null) {
+      const body = kind === 'year' ? m[2] : m[2];
+      const start = kind === 'year' ? m.index + m[0].length - 1 - body.length : m.index + m[0].length - 1 - body.length;
+      out.push({
+        kind,
+        start,
+        end: start + body.length,
+        era: kind === 'year' ? (m[1] || '') : '',
+        body,
+        value: tokValue(body),
+        boxes: [...body].filter((c) => BOXES.includes(c)).length,
+      });
+      if (m[0].length === 0) re.lastIndex += 1;
+    }
+  };
+  scan(YEAR_TOK, 'year');
+  scan(MONTH_TOK, 'month');
+  scan(DAY_TOK, 'day');
+  out.sort((a, b) => a.start - b.start);
+  return out;
+}
+
+// 값 → 채울 글자. 날짜틀에 남은 글자가 있으면 그 앞뒤만 채운다(三□十八 · 二十□).
+export function fillForValue(v, boxesN, body = '') {
+  const full = v ? hanNum(v) : '';
+  if (!full) return '';
+  const known = [...String(body || '')].filter((c) => !BOXES.includes(c)).join('');
+  if (full.length === boxesN) return full;
+  if (known && full.length > boxesN) {
+    if (full.startsWith(known) && full.length - known.length === boxesN) return full.slice(known.length);
+    if (full.endsWith(known) && full.length - known.length === boxesN) return full.slice(0, full.length - known.length);
+  }
+  return '';
+}
+
+// 빈칸이 속한 날짜틀 — 같은 줄의 연·월·일 토큰을 이어 붙인다.
+export function frameAround(tokens, off) {
+  let idx = -1;
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    if (t.start <= off && off < Math.max(t.end, t.start + 1)) {
+      idx = i;
+      break;
+    }
+  }
+  if (idx < 0) return null;
+  const owner = tokens[idx];
+  const frame = { year: null, month: null, day: null, comp: owner.kind };
+  frame[owner.kind] = owner;
+  const take = (kind, order) => {
+    let best = null;
+    const seq = order > 0 ? tokens.slice(idx + 1) : tokens.slice(0, idx).reverse();
+    for (const t of seq) {
+      if (t.kind === kind) {
+        const gap = order > 0 ? t.start - owner.end : owner.start - t.end;
+        if (gap >= -2 && gap <= 14) best = t;
+        break;
+      }
+      if (order > 0 && t.start - owner.end > 14) break;
+      if (order < 0 && owner.start - t.end > 14) break;
+    }
+    return best;
+  };
+  if (owner.kind === 'year') {
+    frame.month = take('month', 1);
+    if (frame.month) {
+      const base = frame.month;
+      for (const t of tokens) {
+        if (t.kind === 'day' && t.start - base.end >= 0 && t.start - base.end <= 10) {
+          frame.day = t;
+          break;
+        }
+      }
+    }
+  } else if (owner.kind === 'month') {
+    frame.year = take('year', -1);
+    for (const t of tokens) {
+      if (t.kind === 'day' && t.start - owner.end >= 0 && t.start - owner.end <= 10) {
+        frame.day = t;
+        break;
+      }
+    }
+  } else {
+    frame.month = take('month', -1);
+    if (frame.month) {
+      for (let i = idx - 1; i >= 0; i--) {
+        const t = tokens[i];
+        if (t.kind === 'year' && frame.month.start - t.end >= 0 && frame.month.start - t.end <= 14) {
+          frame.year = t;
+          break;
+        }
+      }
+    }
+  }
+  return frame;
+}
+
+export function eraStart(era) {
+  for (const [name, start] of ERAS) if (era && era.startsWith(name)) return start;
+  return null;
+}
+
+// 문서 한 필드에서 날짜틀을 모두 뽑는다 — 같은 문서의 판독문·국역 대조용.
+export function docDateFrames(text) {
+  const frames = [];
+  for (const line of String(text || '').split('\n')) {
+    const toks = dateTokens(line);
+    for (const t of toks) {
+      if (t.kind !== 'year') continue;
+      const f = frameAround(toks, t.start);
+      if (f) frames.push(f);
+    }
+    if (!toks.some((t) => t.kind === 'year')) {
+      for (const t of toks) {
+        if (t.kind !== 'month') continue;
+        const f = frameAround(toks, t.start);
+        if (f) frames.push(f);
+      }
+    }
+  }
+  return frames;
+}
+
+// 국역에서 날짜를 뽑는다 — (연수, 서기, 월, 일).
+export function translationDates(tr) {
+  const out = [];
+  TR_DATE.lastIndex = 0;
+  let m;
+  while ((m = TR_DATE.exec(tr || '')) !== null) {
+    if (!m.slice(1).some((x) => x)) continue;
+    out.push({ y: m[1] ? Number(m[1]) : null, gy: m[2] ? Number(m[2]) : null,
+      m: m[3] ? Number(m[3]) : null, d: m[4] ? Number(m[4]) : null });
+    if (m[0].length === 0) TR_DATE.lastIndex += 1;
+  }
+  TR_MD.lastIndex = 0;
+  while ((m = TR_MD.exec(tr || '')) !== null) {
+    out.push({ y: null, gy: null, m: Number(m[1]), d: m[2] ? Number(m[2]) : null });
+    if (m[0].length === 0) TR_MD.lastIndex += 1;
+  }
+  return out;
+}
+
+// ⑦ 같은 문서 안 대조 — 다른 필드(원문↔판독)·국역 날짜·연호+문서 연도.
+// 돌려주는 값: {채울 글자: [{source, basis, weight}]}. 근거가 서로 어긋나면 아무것도 내지 않는다.
+export function internalEvidence(doc, field, left, right, run, rawLine, off, boxes = BOXES) {
+  const found = new Map();
+  const add = (ch, source, basis, weight) => {
+    if (!ch || !validFill(ch)) return;
+    if (!found.has(ch)) found.set(ch, []);
+    found.get(ch).push({ source, basis, weight });
+  };
+
+  const other = doc[field === 'original' ? 'read' : 'original'] || '';
+  if (other) {
+    const ot = cleanCtx(other);
+    const lf = cleanCtx(left).slice(-8);
+    const rf = cleanCtx(right).slice(0, 8);
+    let hit = null;
+    for (let L = Math.min(lf.length, 8); L >= 3 && !hit; L--) {
+      const seg = lf.slice(-L);
+      let idx = ot.indexOf(seg);
+      while (idx >= 0) {
+        const s = idx + seg.length;
+        const fill = ot.slice(s, s + run);
+        if (fill.length >= run && !hasBox(fill) && validFill(fill)
+          && (!rf || ot.slice(s + run).startsWith(rf.slice(0, Math.min(rf.length, 3))))) {
+          hit = [fill, L, ot.slice(Math.max(0, s - 8), s + run + 8)];
+          break;
+        }
+        idx = ot.indexOf(seg, idx + 1);
+      }
+    }
+    if (!hit && rf.length >= 3) {
+      for (let L = Math.min(rf.length, 8); L >= 3 && !hit; L--) {
+        const seg = rf.slice(0, L);
+        let idx = ot.indexOf(seg);
+        while (idx >= 0) {
+          const s = idx - run;
+          if (s >= 0) {
+            const fill = ot.slice(s, idx);
+            if (fill.length >= run && !hasBox(fill) && validFill(fill)
+              && (!lf || ot.slice(0, s).endsWith(lf.slice(-Math.min(lf.length, 4))))) {
+              hit = [fill, L, ot.slice(Math.max(0, s - 8), s + run + 8)];
+              break;
+            }
+          }
+          idx = ot.indexOf(seg, idx + 1);
+        }
+      }
+    }
+    if (hit) {
+      const src = field === 'original' ? 'read' : 'original';
+      add(hit[0], src, `${src} 필드 같은 자리에 '${hit[0]}' — 「…${hit[2]}…」`, INTERNAL_FIELD);
+    }
+  }
+
+  const toks = dateTokens(rawLine);
+  const frame = frameAround(toks, off);
+  if (!frame) return found;
+  const comp = frame.comp;
+  const my = frame[comp] || {};
+  const boxesN = my.boxes || run;
+  const era = (frame.year || {}).era || '';
+  const fy = (frame.year || {}).value;
+  const fm = (frame.month || {}).value;
+  const fd = (frame.day || {}).value;
+  const docYear = typeof doc.year === 'number' ? doc.year : null;
+  let eraYear = null;
+  if (era && docYear) {
+    const start = eraStart(era);
+    eraYear = start ? docYear - start + 1 : null;
+  }
+  const values = []; // [값, 출처, 근거, 가중]
+  const body = my.body || '';
+  const usable = (v) => !!fillForValue(v, boxesN, body);
+
+  for (const f of docDateFrames(other)) {
+    const qy = (f.year || {}).value;
+    const qm = (f.month || {}).value;
+    const qd = (f.day || {}).value;
+    const qera = (f.year || {}).era || '';
+    if (era && qera && era !== qera) continue;
+    if (fy != null && qy != null && fy !== qy) continue;
+    if (fm != null && qm != null && fm !== qm) continue;
+    if (fd != null && qd != null && fd !== qd) continue;
+    let hits = 0;
+    if (fy != null && qy != null) hits += 1;
+    if (fm != null && qm != null) hits += 1;
+    if (fd != null && qd != null) hits += 1;
+    const v = { year: qy, month: qm, day: qd }[comp];
+    if (v == null || hits < 1 || !usable(v)) continue;
+    const src = field === 'original' ? 'read' : 'original';
+    const h = fillForValue(v, boxesN, body);
+    values.push([h, `${src} 날짜`, `${src} 필드의 같은 날짜틀 — ${comp}=${v}「${h}」`, INTERNAL_READ]);
+  }
+
+  const trDates = translationDates(doc.translation || '');
+  for (const e of trDates) {
+    const cand = comp === 'year' ? e.y : comp === 'month' ? e.m : e.d;
+    if (cand == null) continue;
+    if (fy != null && e.y != null && fy !== e.y) continue;
+    if (fm != null && e.m != null && fm !== e.m) continue;
+    if (fd != null && e.d != null && fd !== e.d) continue;
+    let hits = 0;
+    if (fy != null && e.y != null) hits += 1;
+    if (fm != null && e.m != null) hits += 1;
+    if (fd != null && e.d != null) hits += 1;
+    if (fy == null && eraYear != null && e.y === eraYear) hits += 1;
+    if (e.gy && docYear && e.gy === docYear) hits += 1;
+    if (hits < 1) continue;
+    if (comp === 'day') {
+      const m = new RegExp('([' + HAN_RUN + ']+)$').exec(left);
+      const pre = m ? hanValue(m[1]) : null;
+      if (pre != null && cand - pre > 0 && cand - pre < 10 && boxesN === 1) {
+        values.push([hanNum(cand - pre), '국역 날짜', `국역 '${cand}일' − 앞자리 ${pre} = ${cand - pre}`, INTERNAL_TRANS]);
+        continue;
+      }
+    }
+    if (usable(cand)) {
+      const label = { year: '년', month: '월', day: '일' }[comp];
+      values.push([fillForValue(cand, boxesN, body), '국역 날짜', `국역이 같은 날짜를 '${cand}${label}'로 적었다`, INTERNAL_TRANS]);
+    }
+  }
+
+  if (comp === 'year' && era && docYear && fy == null) {
+    const start = eraStart(era);
+    if (start) {
+      let v = docYear - start + 1;
+      const clash = trDates.some((e) => (fm == null || e.m == null || fm === e.m)
+        && (fd == null || e.d == null || fd === e.d)
+        && (e.y != null && e.y !== v)
+        && (e.m != null || e.d != null));
+      if (clash) v = null;
+      if (v && v >= 1 && v <= 400 && usable(v)) {
+        const h = fillForValue(v, boxesN, body);
+        const gyOk = trDates.some((e) => e.gy === docYear);
+        const agree = trDates.some((e) => e.y === v);
+        values.push([h, '연호·연도',
+          `연호 ${era} 원년 ${start} · 문서 연도 ${docYear} → ${v}년`
+          + (gyOk ? ' · 국역의 서기 표기와 일치' : '') + (agree ? ' · 국역의 연수와 일치' : ''),
+          INTERNAL_META + (gyOk || agree ? 0.06 : 0)]);
+      }
+    }
+  }
+
+  const out = new Map();
+  const seen = new Set();
+  for (const [ch, source, basis, weight] of values) {
+    if (!ch || !validFill(ch)) continue;
+    const key = `${ch}\u0000${source}\u0000${basis}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    if (!out.has(ch)) out.set(ch, []);
+    out.get(ch).push({ source, basis, weight });
+  }
+  for (const [ch, evs] of out) {
+    const srcs = new Set(evs.map((e) => e.source));
+    if (srcs.size >= 2) {
+      evs.push({ source: '대조 일치', basis: `서로 다른 근거 ${srcs.size}가지가 모두 '${ch}'`, weight: INTERNAL_AGREE });
+    }
+  }
+  if (out.size > 1) {
+    for (const ch of [...out.keys()]) {
+      if (new Set(out.get(ch).filter((e) => e.source !== '대조 일치').map((e) => e.source)).size < 2) out.delete(ch);
+    }
+  }
+  return out;
+}
+
 // `(… □·(?)는 확인 필요)` 처럼 해설 문구 안에 든 기호는 문서 글자가 아니다.
 export function isLegend(text, pos) {
   const lineStart = pos.line_start || 0;
@@ -666,11 +1065,18 @@ function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif, rawCo
   const slot = (c) => {
     let e = cands.get(c);
     if (!e) {
-      e = { rules: [], corpus: {}, cites: {}, parallel: [], wildcard: {}, loose: {} };
+      e = { rules: [], corpus: {}, cites: {}, parallel: [], wildcard: {}, loose: {}, internal: [] };
       cands.set(c, e);
     }
     return e;
   };
+
+  // ⑦ 같은 문서 안 대조 (v1.4.0) — 판독문·국역·연호+문서 연도
+  const lineEnd = text.indexOf('\n', pos.offset) === -1 ? text.length : text.indexOf('\n', pos.offset);
+  const rawLine = text.slice(pos.line_start || 0, lineEnd);
+  for (const [c, evs] of internalEvidence(doc, field, left, right, run, rawLine, pos.offset - (pos.line_start || 0), BOXES)) {
+    slot(c).internal = evs;
+  }
 
   // ① ② 패턴 규칙 (유형 정합 — types 가 적힌 규칙은 그 문서 유형에서만)
   const docType = String(doc.type || '');
@@ -749,6 +1155,17 @@ function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif, rawCo
     const nl = Object.keys(e.loose || {}).length;
     if (nl) s += Math.min(0.16, 0.05 * nl); // 느슨한 일치 — 우연일 수 있어 낮게 묶는다
     if (Object.keys(e.cites).length) s += 0.25;
+    if (e.internal && e.internal.length) {
+      const bySrc = new Map();
+      for (const ev of e.internal) {
+        if (ev.source === '대조 일치') continue;
+        bySrc.set(ev.source, Math.max(bySrc.get(ev.source) || 0, ev.weight || 0));
+      }
+      let sum = 0;
+      for (const w of bySrc.values()) sum += w;
+      s += sum;
+      if (bySrc.size >= 2) s += INTERNAL_AGREE;
+    }
     if (e.parallel.length) s += 0.12;
     if (Object.keys(e.wildcard).length) s += Math.min(0.2, 0.09 * Object.keys(e.wildcard).length);
     if (useClue && cstat === true) s += CLUE_WEIGHT; // ⑥ 잔획·부수 단서가 맞는 글자를 우선 가중
@@ -763,6 +1180,7 @@ function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif, rawCo
       loose: Object.entries(e.loose || {}).map(([k, v]) => ({ doc: k, field: v.field, snippet: v.snippet })),
       citations: Object.values(e.cites).map((v) => ({ source: v.source, snippet: v.snippet })),
       parallel: e.parallel,
+      internal: (e.internal || []).map((v) => ({ source: v.source, basis: v.basis })),
       clue_match: cstat === true ? true : (cstat === false ? false : null),
     });
   }
@@ -857,10 +1275,11 @@ const STRUCTURAL_SLOT = /날짜|간지|수량/;
 const OFFICE_SLOT = /관직|관제|관청|품계|서식/;
 
 // 근거 번호 — 규칙의 evidence_type 보다 slot 이 더 정확한 경우가 있다(예: day-haeng 은 idiom 표시지만 날짜 정형).
-const evLabel = (ev) => (STRUCTURAL_SLOT.test(ev.slot || '') ? EV.structural
-  : OFFICE_SLOT.test(ev.slot || '') ? '② 관직·관제·정형'
-    : ev.evidence_type === 'citation' ? EV.citation
-      : ev.evidence_type === 'idiom' ? EV.idiom : '② 날짜·간지·관직·수량');
+const evLabel = (ev) => (ev.evidence_type === 'internal' ? '⑦ 문서 내부 대조'
+  : STRUCTURAL_SLOT.test(ev.slot || '') ? EV.structural
+    : OFFICE_SLOT.test(ev.slot || '') ? '② 관직·관제·정형'
+      : ev.evidence_type === 'citation' ? EV.citation
+        : ev.evidence_type === 'idiom' ? EV.idiom : '② 날짜·간지·관직·수량');
 
 const shortDoc = (s, n = 60) => (String(s || '').length <= n ? String(s || '') : String(s || '').slice(0, n - 1) + '…');
 
@@ -882,6 +1301,9 @@ function evidenceLines(c, clue = null) {
   }
   if (c.parallel.length) {
     rows.push(`    근거 ②-b 같은 문서 병렬 줄 ${c.parallel.length}건: 「${shortDoc(c.parallel[0].source_line, 70)}」`);
+  }
+  for (const iv of (c.internal || []).slice(0, 3)) {
+    rows.push(`    근거 ⑦ ${iv.source}: ${iv.basis}`);
   }
   if (c.clue_match) {
     rows.push(`    근거 ⑥ 잔획·부수 단서: ${clueEvidence(c.text, clue || {})}${c.clue_only ? ' (단서만 일치 — 문맥 근거 얕음)' : ''}`);
