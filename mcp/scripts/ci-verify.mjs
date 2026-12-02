@@ -7,7 +7,6 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { LACUNA_PATTERNS } from '../lib/lacuna_rules.js';
 import { analyzeDocument, analyzeQuery, buildCorpus, buildCitationCorpus, buildTermPools, textArgProblem, parseClue } from '../lib/lacuna.js';
-import { EPISODES } from '../lib/core.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..'); // mcp/
@@ -91,7 +90,7 @@ patternsInMd && JSON.stringify(patternsInMd) === JSON.stringify(LACUNA_PATTERNS)
 const lk = (d) => (d.ep ? `${d.ep}#${d.o}` : `${d.slug}#${d.o}`);
 const lacunaCorpus = buildCorpus(docs, lk);
 const lacunaCites = buildCitationCorpus();
-const lacunaPools = buildTermPools(docs, lk, EPISODES);
+const lacunaPools = buildTermPools(docs, lk, data.episodes || []); // core.js 를 쓰지 않는다 — 그것은 process.cwd()/data 를 읽는다
 const docsBefore = JSON.stringify(docs.map((d) => [d.original, d.read]));
 const lacunaTop = (ref) => {
   const d = docs.find((x) => lk(x) === ref);
