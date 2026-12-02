@@ -2,7 +2,7 @@
 """archive-tools MCP 엣지케이스 · 응답속도 스트레스 점검.
 
 까다로운 입력을 실제 엔드포인트에 던져 (1) 어떤 안내가 돌아오는지, (2) 도구별 응답 시간
-(min/median/p95)을 잰다. 계약(19/19 · 골든 10/10)은 건드리지 않고, 안내 문구만 봐서
+(min/median/p95)을 잰다. 계약(19/19 · 골든 15/15)은 건드리지 않고, 안내 문구만 봐서
 불친절한 곳을 찾는 것이 목적이다.
 
   python3 mcp/scripts/stress_edge.py --url https://archive-tools-mcp.vercel.app/api/mcp

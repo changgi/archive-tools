@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""골든 평가셋 10문항 — archive-tools MCP가 실제로 답할 수 있는가를 라이브로 확인한다.
+"""골든 평가셋 15문항 — archive-tools MCP가 실제로 답할 수 있는가를 라이브로 확인한다.
+
+(v1.2.2) 빈칸 추정 도구의 ⑥ 잔획·부수 단서(일치·불일치) · 임의 텍스트 · 편 조회 · 코퍼스 개요
+네 갈래를 더해 10문항 → 15문항으로 넓혔습니다. 파일 이름과 실행 명령은 그대로입니다.
 
 Microsoft `mcp-builder` 규격(Phase 4)의 조건을 따릅니다:
   독립 · 읽기 전용 · 다단계(여러 도구 호출) · 현실적인 질문 · 단일 정답(문자열 비교) · 시간 불변.
@@ -8,14 +11,14 @@ Microsoft `mcp-builder` 규격(Phase 4)의 조건을 따릅니다:
 스크립트가 그 경로를 그대로 실행해 응답에서 답을 뽑아 골든과 비교합니다. 사람이 손으로 답을
 확인한 뒤 `mcp/data/curation.json`(정적 데이터)과 대조해 정답을 고정했습니다.
 
-10문항 뒤에 도구 계약 점검(13종 · curation_lacuna 빈칸 추정 실측 2건)을 덧붙입니다 —
-문항은 그대로 10개이고, 계약 점검은 도구가 실제로 그렇게 답하는지만 봅니다.
+15문항 뒤에 도구 계약 점검(13종 · curation_lacuna 빈칸 추정 실측 2건)을 덧붙입니다 —
+계약 점검은 도구가 실제로 그렇게 답하는지만 봅니다.
 
   python3 mcp/evals/golden_10.py                                   # 운영(기본)
   python3 mcp/evals/golden_10.py --url http://127.0.0.1:3111/api/mcp
-  python3 mcp/evals/golden_10.py --emit-xml                        # 10문항 XML 다시 쓰기
+  python3 mcp/evals/golden_10.py --emit-xml                        # 15문항 XML 다시 쓰기
 
-종료 코드: 10/10 통과면 0, 아니면 1.
+종료 코드: 15/15 통과면 0, 아니면 1.
 """
 from __future__ import annotations
 
@@ -149,7 +152,7 @@ def q3(c: Client):
     return {
         "answer": lines[1],
         "expected": "권리·특혜를 확인해 준 관의 증명서",
-        "evidence": f"뜻 + 실제 문서 예 3건(EP.05#3 · EP.34#1 · EP.34#2) 확인",
+        "evidence": "뜻 + 실제 문서 예 3건(EP.05#3 · EP.34#1 · EP.34#2) 확인",
         "bytes": r["bytes"],
     }
 
@@ -286,6 +289,101 @@ def q10(c: Client):
     }
 
 
+def q11(c: Client):
+    """⑥ 잔획·부수 단서가 맞을 때 — 총획 단서가 후보를 앞으로 놓고 근거 ⑥을 붙이는가."""
+    r = c.call("curation_lacuna", {"text": "崇禎紀元後四乙卯三月□日", "partial_clue": "1획"})
+    m = re.search(r"후보: (\S+) — 신뢰도 (\S+)", r["text"])
+    if not m:
+        raise AssertionError("후보 줄을 읽지 못했습니다")
+    if m.group(1) != "一":
+        raise AssertionError(f"1획 단서의 첫 후보가 一이 아닙니다({m.group(1)})")
+    for need in ("근거 ⑥ 잔획·부수 단서: 총 1획 일치", "⑥ 단서 총 1획"):
+        if need not in r["text"]:
+            raise AssertionError(f"⑥ 근거 표시가 없습니다: {need}")
+    return {
+        "answer": f"{m.group(1)} · {m.group(2)}",
+        "expected": "一 · 중간",
+        "evidence": "부수·필획 대신 총획 1획만 알려 줘도 ⑥ 근거로 一을 앞에 두고, ② 날짜 규칙(一~十)과 함께 '중간'",
+        "bytes": r["bytes"],
+    }
+
+
+def q12(c: Client):
+    """⑥ 단서가 어긋날 때 — 끼워 맞추지 않고 그대로 알리는가."""
+    r = c.call("curation_lacuna", {"text": "陰曆八月二十□行 景孝殿忌辰祭", "partial_clue": "氵"})
+    m = re.search(r"후보: (\S+) — 신뢰도 (\S+)", r["text"])
+    if not m or m.group(1) != "日":
+        raise AssertionError(f"단서가 어긋나도 원래 후보(日)를 지키지 않았습니다: {m.group(1) if m else '없음'}")
+    if "끼워 맞추지 않았습니다" not in r["text"]:
+        raise AssertionError("불일치를 알리는 문구가 없습니다")
+    if r["text"].count("끼워 맞추지 않았습니다") < 2:
+        raise AssertionError("머리글과 빈칸마다 불일치를 알리지 않았습니다")
+    return {
+        "answer": f"{m.group(1)} · 끼워 맞추지 않음",
+        "expected": "日 · 끼워 맞추지 않음",
+        "evidence": "氵 단서와 맞는 후보가 없음을 머리글·빈칸 두 곳에서 알리고, 후보 日(높음)을 바꾸지 않음",
+        "bytes": r["bytes"],
+    }
+
+
+def q13(c: Client):
+    """임의 텍스트 + 문서 유형 — 코퍼스에 없는 문장도 ④ 코퍼스 교차까지 붙는가."""
+    r = c.call("curation_lacuna", {"text": "兼□□使爲差定事", "doc_type": "전령"})
+    m = re.search(r"후보: (\S+) — 신뢰도 (\S+)", r["text"])
+    if not m or m.group(1) != "防禦":
+        raise AssertionError(f"전령 兼□□使의 첫 후보가 防禦가 아닙니다: {m.group(1) if m else '없음'}")
+    if "유형 전령" not in r["text"]:
+        raise AssertionError("문서 유형이 응답 머리글에 반영되지 않았습니다")
+    span = re.search(r"④ 코퍼스 교차 (\d+)건: (EP\.\d+#\d+)", r["text"])
+    if not span:
+        raise AssertionError("④ 코퍼스 교차 근거가 없습니다")
+    return {
+        "answer": f"{m.group(1)} · {span.group(2)}",
+        "expected": "防禦 · EP.145#3",
+        "evidence": f"유형 전령 · {m.group(2)} · ④ 코퍼스 교차 {span.group(1)}건(첫 문서 {span.group(2)})",
+        "bytes": r["bytes"],
+    }
+
+
+def q14(c: Client):
+    """편 조회 — EP.145에서 □가 있는 문서 수와 첫 문서의 최우선 후보."""
+    r = c.call("curation_lacuna", {"ep": "145"})
+    refs = re.findall(r"^\d+\. \[(EP\.145#\d+)\]", r["text"], re.M)
+    if len(refs) != 3:
+        raise AssertionError(f"EP.145의 빈칸 문서가 3건이 아닙니다({len(refs)}건: {refs})")
+    best = re.search(r"최우선 후보: (\S+)\((\S+)\)", r["text"])
+    if not best or best.group(1) != "防禦":
+        raise AssertionError(f"첫 문서의 최우선 후보가 防禦가 아닙니다: {best.group(1) if best else '없음'}")
+    return {
+        "answer": f"{len(refs)}건 · {best.group(1)}",
+        "expected": "3건 · 防禦",
+        "evidence": f"EP.145 빈칸 문서 {', '.join(refs)} · 첫 문서 {best.group(1)}({best.group(2)})",
+        "bytes": r["bytes"],
+    }
+
+
+def q15(c: Client):
+    """코퍼스 개요 — 필드별 본문 빈칸을 더해 전체 자리·글자를 내고, 안내문이 깨지지 않았는가."""
+    r = c.call("curation_lacuna", {"field": "all"})
+    orig = re.search(r"original\(원문\): 문서 (\d+)건 · 본문 빈칸 (\d+)자\((\d+)자리\)", r["text"])
+    read = re.search(r"read\(판독문\): 문서 (\d+)건 · 본문 빈칸 (\d+)자\((\d+)자리\)", r["text"])
+    if not orig or not read:
+        raise AssertionError("개요의 필드별 수치를 읽지 못했습니다")
+    pos, boxes = int(orig.group(3)) + int(read.group(3)), int(orig.group(2)) + int(read.group(2))
+    if (pos, boxes) != (756, 1059):
+        raise AssertionError(f"본문 빈칸 합계가 756자리·1,059자가 아닙니다({pos}자리·{boxes}자)")
+    if "해설·범례 문구 속 기호만 있는 문서" not in r["text"]:
+        raise AssertionError("범례 기호만 있는 문서를 따로 알리지 않습니다")
+    if "코퍼스 748건" not in r["text"]:
+        raise AssertionError("안내문의 코퍼스 수가 그대로 새어 나옵니다(템플릿 미전개)")
+    return {
+        "answer": f"{pos}자리 · {boxes}자",
+        "expected": "756자리 · 1059자",
+        "evidence": f"원문 {orig.group(3)}자리+판독문 {read.group(3)}자리 · 문서 {orig.group(1)}+{read.group(1)}(중복 포함) · 범례 전용 문서 별도 표기 · 안내문 '코퍼스 748건'",
+        "bytes": r["bytes"],
+    }
+
+
 QUESTIONS = [
     ("1800년 이전에 발급된 홍패 가운데 가장 이른 문서는 몇 번째 편의 몇 번째 문서인가?",
      "curation_search(type=홍패, year_to=1799) → 가장 이른 해", q1),
@@ -310,6 +408,19 @@ QUESTIONS = [
      "curation_search(혼인, limit=3) × 3 → 해시 비교", q9),
     ("curation_stats와 health가 말하는 데이터 지문(SHA-256)은 같은가? 그리고 자료관 실시간 접속은?",
      "curation_stats + health + health(probe=true)", q10),
+    ("흐릿하게 '1획'만 남은 자리 — 崇禎紀元後四乙卯三月□日에서 엔진은 어떤 글자를 앞에 놓고, "
+     "그 근거를 ⑥으로 표시하는가?",
+     "curation_lacuna(text=崇禎…三月□日, partial_clue=1획) → 첫 후보 + ⑥ 근거", q11),
+    ("보이는 흔적이 氵(물수변)인데 陰曆八月二十□行의 후보가 日이라면, 엔진은 단서를 어떻게 다루는가?",
+     "curation_lacuna(text=二十□行, partial_clue=氵) → 불일치 처리", q12),
+    ("코퍼스에 없는 兼□□使爲差定事를 '전령'으로 넣으면 어떤 후보가 나오고, ④ 코퍼스 교차는 어느 문서를 "
+     "가리키는가?",
+     "curation_lacuna(text=兼□□使爲差定事, doc_type=전령) → 후보 + ④", q13),
+    ("EP.145에서 □가 있는 문서는 모두 몇 건이며, 그 첫 문서의 최우선 후보는 무엇인가?",
+     "curation_lacuna(ep=145) → 문서 목록 + 최우선 후보", q14),
+    ("코퍼스 전체(원문+판독문)에서 본문 빈칸은 모두 몇 자리·몇 글자이며, 해설·범례 기호만 있는 문서는 "
+     "따로 어떻게 알리는가?",
+     "curation_lacuna(field=all) → 필드별 수치 합계 + 범례 전용 문서", q15),
 ]
 
 
@@ -343,7 +454,7 @@ def contract_checks(c: Client):
 
 def emit_xml(path: str, answers: dict[int, str]) -> None:
     out = ["<evaluation>",
-           "  <!-- archive-tools MCP · 골든 10문항 · mcp-builder 규격(독립·읽기 전용·다단계·단일 정답·시간 불변) -->"]
+           "  <!-- archive-tools MCP · 골든 15문항 · mcp-builder 규격(독립·읽기 전용·다단계·단일 정답·시간 불변) -->"]
     for i, (q, _, _) in enumerate(QUESTIONS, 1):
         out.append("  <qa_pair>")
         out.append(f"    <question>{escape(q)}</question>")

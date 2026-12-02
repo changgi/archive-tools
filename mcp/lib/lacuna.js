@@ -1068,7 +1068,7 @@ export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxC
     + line(s.original, 'original(원문)') + '\n' + line(s.read, 'read(판독문)') + '\n\n'
     + '쓰는 법\n- 문서 하나: curation_lacuna(id="EP.02#2") → 빈칸마다 후보·근거 유형·신뢰도·출처·IIIF 이미지\n'
     + '- 편 하나: curation_lacuna(ep="145") → 그 편에서 □가 있는 문서와 최우선 후보만 요약\n'
-    + '- 임의 텍스트: curation_lacuna(text="兼□□使爲差定事") → 코퍼스 ${counts.docs + counts.docs_pre_series}건을 기준으로 즉시 추론(최대 2,000자, □ 필수)\n'
+    + `- 임의 텍스트: curation_lacuna(text="兼□□使爲差定事") → 코퍼스 ${counts.docs + counts.docs_pre_series}건을 기준으로 즉시 추론(최대 2,000자, □ 필수)\n`
     + '- 잔획·부수 단서: curation_lacuna(text="海□圖", partial_clue="氵") → 보이는 부수(氵·亻·訁·辶)·이름(삼수변)·총획(10획)에 맞는 후보를 앞에 놓는다\n'
     + '- field="read"로 판독문의 □를 보거나 field="all"로 둘 다 볼 수 있습니다.\n\n'
     + `예: EP.02#2의 陰曆八月二十□行 → 日(신뢰도 높음, ② …日行 정형). ${LACUNA_WARNING}`;
