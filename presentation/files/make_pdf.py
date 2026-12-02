@@ -248,6 +248,11 @@ def _figure_block(payload, kind, sty, cfg):
     if not pairs:
         pairs = [("", re.sub(r"\s+", " ", body).strip())]
     n = max(1, len(pairs))
+    have = [path and os.path.exists(os.path.join(HERE, path)) for path, _ in pairs]
+    if not any(have):
+        # 그림 파일이 없으면 캡션만 — 좁은 여러 칸 대신 한 줄씩 세로로 쌓는다
+        blocks = [Paragraph(inline(cap), sty["figcap"]) for _, cap in pairs if cap]
+        return KeepTogether(blocks) if blocks else Spacer(1, 0)
     colw = AVAIL / n - 6
     imgs, caps = [], []
     for path, cap in pairs:
