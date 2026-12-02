@@ -216,7 +216,7 @@ def main():
             expect=('코퍼스 개요', '도구 13종', '24KB'))
     p.check('resources/read archive://lacuna/methodology',
             lambda: p.resource('archive://lacuna/methodology'), N,
-            expect=('여섯 가지 근거', '원문 불변', '신뢰도'))
+            expect=('일곱 가지 근거', '원문 불변', '신뢰도'))
     if not a.skip_live:
         p.check('aks_manifest("경주 옥산 여주이씨 독락당", limit=10, pages=3)',
                 lambda: p.tool('aks_manifest', {'name': '경주 옥산 여주이씨 독락당', 'limit': 10, 'pages': 3}), 1, expect='문서')
