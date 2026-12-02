@@ -453,6 +453,46 @@ def q18(c: Client):
     }
 
 
+def q19(c: Client):
+    """여러 문서 일괄 — 한 번의 호출로 문서마다 최우선 후보와 합계를 내는가."""
+    r = c.call("curation_lacuna", {"ids": "EP.02#2,EP.39#1,EP.184#1"})
+    head = re.search(r"빈칸 일괄 조회 — 요청 3건", r["text"])
+    if not head:
+        raise AssertionError("일괄 조회 머리글이 없습니다")
+    refs = re.findall(r"^\d+\. \[(EP\.\d+#\d+)\]", r["text"], re.M)
+    if refs != ["EP.02#2", "EP.39#1", "EP.184#1"]:
+        raise AssertionError(f"문서 순서·목록이 다릅니다: {refs}")
+    tot = re.search(r"합계: □ 있는 문서 (\d+)건 · 빈칸 (\d+)자리 — 후보 있음 (\d+)"
+                    r"\(높음 (\d+)·중간 (\d+)·낮음 (\d+)\) · 후보 없음 (\d+)", r["text"])
+    if not tot:
+        raise AssertionError("합계 줄을 읽지 못했습니다")
+    got = (int(tot.group(1)), int(tot.group(2)), int(tot.group(3)), int(tot.group(4)), int(tot.group(5)), int(tot.group(6)))
+    if got != (3, 4, 4, 2, 1, 1):
+        raise AssertionError(f"합계가 예상과 다릅니다: {got}")
+    return {
+        "answer": f"{got[0]}건 · {got[1]}자리 · 후보 {got[2]}(높음 {got[3]}·중간 {got[4]}·낮음 {got[5]})",
+        "expected": "3건 · 4자리 · 후보 4(높음 2·중간 1·낮음 1)",
+        "evidence": f"curation_lacuna(ids=EP.02#2,EP.39#1,EP.184#1) {r['bytes']}B — 문서 {', '.join(refs)} · 합계 줄 확인",
+        "bytes": r["bytes"],
+    }
+
+
+def q20(c: Client):
+    """⑧ 같은 문서 반복어 — 빈칸을 품은 구절이 같은 문서 앞문장에 그대로 있을 때."""
+    r = c.call("curation_lacuna", {"id": "EP.20#4"})
+    m = re.search(r"후보: (亂斫) — 신뢰도 (\S+)", r["text"])
+    if not m:
+        raise AssertionError("□□松楸 자리의 후보 亂斫이 없습니다")
+    if "근거 ⑧ 같은 문서" not in r["text"]:
+        raise AssertionError("⑧ 근거 표시가 없습니다")
+    return {
+        "answer": f"{m.group(1)} · {m.group(2)} · ⑧ 같은 문서",
+        "expected": "亂斫 · 낮음 · ⑧ 같은 문서",
+        "evidence": "같은 문서 앞문장 '成羣作黨 亂斫松楸'가 뒤 문장 '□□松楸'의 빈칸을 풀었다 — 원문 □ 불변",
+        "bytes": r["bytes"],
+    }
+
+
 QUESTIONS = [
     ("1800년 이전에 발급된 홍패 가운데 가장 이른 문서는 몇 번째 편의 몇 번째 문서인가?",
      "curation_search(type=홍패, year_to=1799) → 가장 이른 해", q1),    ("EP.17(임금이 부르고, 아들이 지킨 선비)의 문서 여섯 가운데 네 번째 문서는 몇 년도 어떤 유형이며, "
@@ -494,9 +534,14 @@ QUESTIONS = [
     ("EP.145#1의 빈칸을 기록학적으로 검증하려 할 때, 프롬프트 lacuna-verify는 어떤 순서로 도구를 부르라고 "
      "안내하며, 첫 단계와 원문 대조 단계에서 쓰는 도구는 각각 무엇인가?",
      "prompts/get(lacuna-verify, doc=EP.145#1) → 단계별 도구", q17),
-    ("리소스 archive://lacuna/methodology에서 일곱 번째가 아닌 여섯 근거 중 ‘잔획·부수 단서’는 몇 번이며, "
+    ("리소스 archive://lacuna/methodology에서 여덟 근거 가운데 ‘잔획·부수 단서’는 몇 번이며, "
      "그 단서에 맞는 후보가 없을 때 엔진은 어떻게 하는가?",
      "resources/read(archive://lacuna/methodology) → ⑥ + 불일치 처리", q18),
+    ("서로 다른 편의 문서 세 건(EP.02#2 · EP.39#1 · EP.184#1)을 한 번에 물었을 때, 문서마다 무엇을 "
+     "보여 주고 합계는 몇 건·몇 자리인가?",
+     "curation_lacuna(ids=…) → 문서별 한 줄 + 합계", q19),
+    ("EP.20#4의 '□□松楸'은 같은 문서 어느 문장으로 풀리며, 그 근거는 몇 번인가?",
+     "curation_lacuna(id=EP.20#4) → ⑧ 같은 문서 반복어", q20),
 ]
 
 
@@ -525,12 +570,24 @@ def contract_checks(c: Client):
     miss2 = [w for w in want2 if w not in r2["text"]]
     out.append(("curation_lacuna(id=EP.145#1) — 兼□□使 → 防禦(높음)", not miss2 and not r2["error"],
                 "누락: " + ", ".join(miss2) if miss2 else f"{r2['bytes']}B"))
+
+    r3 = c.call("curation_lacuna", {"ids": "EP.02#2,EP.39#1,EP.184#1"})
+    want3 = ["빈칸 일괄 조회 — 요청 3건", "합계:", "근거 ⑧ 같은 편"]
+    miss3 = [w for w in want3 if w not in r3["text"]]
+    out.append(("curation_lacuna(ids=3건) — 일괄 조회 + 합계 + ⑧ 근거", not miss3 and not r3["error"],
+                "누락: " + ", ".join(miss3) if miss3 else f"{r3['bytes']}B"))
+
+    r4 = c.call("curation_lacuna", {"ids": "EP.02#2,EP.999#9"})
+    want4 = ["찾지 못한 ID", "EP.999#9", "빈칸 일괄 조회 — 요청 2건"]
+    miss4 = [w for w in want4 if w not in r4["text"]]
+    out.append(("curation_lacuna(ids=없는 문서 섞임) — 나머지를 처리하고 못 찾은 ID를 알린다",
+                not miss4 and not r4["error"], "누락: " + ", ".join(miss4) if miss4 else f"{r4['bytes']}B"))
     return out
 
 
 def emit_xml(path: str, answers: dict[int, str]) -> None:
     out = ["<evaluation>",
-           "  <!-- archive-tools MCP · 골든 18문항 · mcp-builder 규격(독립·읽기 전용·다단계·단일 정답·시간 불변) -->"]
+           "  <!-- archive-tools MCP · 골든 20문항 · mcp-builder 규격(독립·읽기 전용·다단계·단일 정답·시간 불변) -->"]
     for i, (q, _, _) in enumerate(QUESTIONS, 1):
         out.append("  <qa_pair>")
         out.append(f"    <question>{escape(q)}</question>")

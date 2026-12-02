@@ -6,7 +6,8 @@ import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { LACUNA_PATTERNS } from '../lib/lacuna_rules.js';
-import { analyzeDocument, analyzeQuery, buildCorpus, buildCitationCorpus, textArgProblem, parseClue } from '../lib/lacuna.js';
+import { analyzeDocument, analyzeQuery, buildCorpus, buildCitationCorpus, buildTermPools, textArgProblem, parseClue } from '../lib/lacuna.js';
+import { EPISODES } from '../lib/core.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..'); // mcp/
@@ -90,11 +91,12 @@ patternsInMd && JSON.stringify(patternsInMd) === JSON.stringify(LACUNA_PATTERNS)
 const lk = (d) => (d.ep ? `${d.ep}#${d.o}` : `${d.slug}#${d.o}`);
 const lacunaCorpus = buildCorpus(docs, lk);
 const lacunaCites = buildCitationCorpus();
+const lacunaPools = buildTermPools(docs, lk, EPISODES);
 const docsBefore = JSON.stringify(docs.map((d) => [d.original, d.read]));
 const lacunaTop = (ref) => {
   const d = docs.find((x) => lk(x) === ref);
   if (!d) return null;
-  const it = analyzeDocument({ doc: d, key: ref, field: 'original', corpus: lacunaCorpus, cites: lacunaCites, iiif: '' })[0];
+  const it = analyzeDocument({ doc: d, key: ref, field: 'original', corpus: lacunaCorpus, cites: lacunaCites, iiif: '', pools: lacunaPools })[0];
   return it && it.candidates[0] ? it : null;
 };
 const l1 = lacunaTop('EP.02#2');
@@ -108,6 +110,30 @@ l2 && l2.candidates[0].text === '防禦' && l2.run === 2
 JSON.stringify(docs.map((d) => [d.original, d.read])) === docsBefore
   ? ok('빈칸 추정이 데이터를 고치지 않음(원문 불변)')
   : bad('빈칸 추정이 원문을 고쳤음');
+
+// 5-b-2) ⑧ 동일 편·문서 교차(v1.5.0) — 같은 문서 반복어가 빈칸을 풀고, 서식만 같은 문서는 쓰지 않는지
+const l3 = (() => {
+  const d = docs.find((x) => lk(x) === 'EP.20#4');
+  if (!d) return null;
+  return analyzeDocument({ doc: d, key: 'EP.20#4', field: 'original', corpus: lacunaCorpus, cites: lacunaCites, iiif: '', pools: lacunaPools });
+})();
+const l3item = l3 && l3.find((it) => it.snippet.includes('松楸'));
+const l3c = l3item && l3item.candidates[0];
+l3c && l3c.text === '亂斫' && (l3c.cross || []).some((x) => x.source === '같은 문서')
+  ? ok('⑧ 같은 문서 반복어 — EP.20#4 □□松楸 → 亂斫')
+  : bad(`⑧ 실측 불일치(${l3c ? `${l3c.text}/${JSON.stringify(l3c.cross)}` : '없음'})`);
+const l4 = (() => {
+  const d = docs.find((x) => lk(x) === 'EP.160#4');
+  if (!d) return null;
+  return analyzeDocument({ doc: d, key: 'EP.160#4', field: 'original', corpus: lacunaCorpus, cites: lacunaCites, iiif: '', pools: lacunaPools });
+})();
+const l4cross = (l4 || []).flatMap((it) => (it.candidates || []).flatMap((c) => c.cross || []));
+!l4cross.length
+  ? ok('⑧ 서식만 같고 상전이 다른 문서(養奴□□處 ↔ 養奴海金處)는 쓰지 않음')
+  : bad(`⑧ 오답 유도 방어 실패(${JSON.stringify(l4cross).slice(0, 120)})`);
+/⑧ 동일 편·문서 교차/.test(route) && /ids: listSchema\(/.test(route) && /max_docs: numSchema\(/.test(route)
+  ? ok('curation_lacuna 입력에 ids · max_docs 선언 · ⑧ 설명')
+  : bad('curation_lacuna 스키마에 ids · max_docs 또는 ⑧ 설명 없음');
 
 // 5-c) 임의 텍스트(text=) — 코퍼스 748건을 기준으로 같은 엔진이 즉시 추론한다
 const tq = analyzeQuery({ text: '兼□□使爲差定事', docType: '전령', corpus: lacunaCorpus, cites: lacunaCites });

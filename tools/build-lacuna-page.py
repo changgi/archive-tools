@@ -391,7 +391,8 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       코퍼스에 없는 한문도 <b>「직접 한문 입력 테스트」</b>에 넣으면 같은 엔진이 규칙 __N_RULES__종과 코퍼스 748건을 대조해 즉시 추론합니다.
       흐릿하게 남은 부수·필획(<code>氵</code>·<code>亻</code>·<code>艹</code>)이나 총획(<code>10획</code>)을 알려 주면
       <b>⑥ 잔획·부수 단서</b>로 후보를 좁혀, 보이는 흔적과 어긋나는 후보를 뒤로 보냅니다.
-      같은 문서의 판독문·국역·연호+문서 연도를 대조하는 <b>⑦ 문서 내부 대조</b>도 함께 씁니다.
+      같은 문서의 판독문·국역·연호+문서 연도를 대조하는 <b>⑦ 문서 내부 대조</b>, 빈칸을 품은 구절이
+      같은 문서·같은 편에 글자 그대로 있는지 보는 <b>⑧ 동일 편·문서 교차</b>도 함께 씁니다.
     </p>
     <ul class="facts">
       <li>빈칸 <b>__N_POS__</b>자리</li>
@@ -401,6 +402,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       <li>규칙 <b>__N_RULES__</b>종</li>
       <li>잔획 단서 <b>⑥</b></li>
       <li>내부 대조 <b>⑦</b></li>
+      <li>동일 편 <b>⑧</b></li>
       <li>임의 텍스트 <b>즉시</b></li>
       <li>원문 변경 <b>0</b>건</li>
       <li>라이브 <b>MCP</b></li>
@@ -539,6 +541,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
         <li><b>잔획 단서</b> — 흐릿하게 남은 부수(氵·亻·艹)나 총획(10획)을 주면 ⑥ 근거로 맞는 글자를 앞에 놓습니다. 맞는 후보가 없으면 끼워 맞추지 않고 그대로 알립니다.</li>
         <li><b>근거 우선</b> — 연호·간지·육조·품계·단위 같은 폐쇄집합, 간찰·소지의 투식, 같은 코퍼스의 다른 구절, 문서 유형을 함께 봅니다.</li>
         <li><b>문서 내부 대조</b> — 같은 문서의 판독문이 그 자리를 적었는지, 국역이 같은 날짜를 숫자로 풀었는지, 연호 원년+문서 연도로 연수를 셀 수 있는지를 ⑦ 근거로 봅니다(<code>光緖□年</code>·1880 → 六). 근거끼리 어긋나면 후보를 내지 않습니다.</li>
+        <li><b>동일 편·문서 교차</b> — 빈칸을 품은 한자 덩어리 전체(예: <code>養奴□□處</code>)가 같은 문서 다른 곳·같은 편 다른 문서에 <b>글자 그대로</b> 있을 때만 ⑧ 근거로 씁니다. 수량·날짜 글자와, 서식만 같고 상전·사람이 다른 문서는 쓰지 않습니다.</li>
         <li><b>신뢰도 표시</b> — 높음도 확정이 아닙니다. 일치한 문맥의 길이와 지지 문서 수로 등급만 나눕니다(높음 0.62 · 중간 0.38 이상).</li>
         <li><b>이미지 연결</b> — 모든 후보에 원문 IIIF 이미지·캔버스·자료관 뷰어 주소를 붙여, 사람이 필획을 확인하게 합니다.</li>
         <li><b>같은 답</b> — 파이썬 판(<code>plugins/lacuna-inference</code>)과 자바스크립트 판(이 서버)이 748건 전 문서에서 같은 결과를 냅니다(불일치 0건).</li>
@@ -1208,7 +1211,8 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     ['④', '같은 코퍼스 다른 문서와의 문맥 교차'],
     ['⑤', '원문 이미지 잔존 필획(사람 확인)'],
     ['⑥', '잔획·부수 단서(partial_clue)'],
-    ['⑦', '문서 내부 대조(판독문·국역·연호+문서 연도)']
+    ['⑦', '문서 내부 대조(판독문·국역·연호+문서 연도)'],
+    ['⑧', '동일 편·문서 교차(같은 문서·같은 편에 그대로 있는 구절)']
   ];
   var DISCLAIMER = '미확정 가설(원문 □ 불변) — 원문의 □는 지우거나 덮어쓰지 않았습니다. 후보는 근거와 신뢰도를 붙인 가설일 뿐이며, ⑤ 원문 이미지에서 필획을 사람이 확인하기 전에는 인용·전시·간행에 쓰지 마세요.';
 
@@ -1236,7 +1240,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
   }
 
   function evidenceCounts(entries) {
-    var counts = { '①': 0, '②': 0, '③': 0, '④': 0, '⑤': 0, '⑥': 0, '⑦': 0 };
+    var counts = { '①': 0, '②': 0, '③': 0, '④': 0, '⑤': 0, '⑥': 0, '⑦': 0, '⑧': 0 };
     entries.forEach(function (e) {
       var p = e.parsed;
       if (!p) return;
@@ -1397,7 +1401,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       ? '일괄 ' + lastRun.entries.length + '문장'
       : lastRun.kind === 'doc' ? '문서 ' + (lastRun.ref || '') : '1문장')
       + ' · ' + fmtStamp(lastRun.at)
-      + ' · 미확정 가설(원문 □ 불변) · 근거 ①~⑦ 포함';
+      + ' · 미확정 가설(원문 □ 불변) · 근거 ①~⑧ 포함';
     copyMd.textContent = 'Markdown 보고서 복사';
     copyMd.classList.remove('done');
     dlJson.textContent = 'JSON 내보내기';

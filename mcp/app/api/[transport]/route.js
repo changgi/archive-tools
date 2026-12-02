@@ -14,7 +14,7 @@ import {
 } from '../../../lib/core.js';
 import { text, clamp, cut, oneLine, excerpt } from '../../../lib/text.js';
 import {
-  buildCorpus, buildCitationCorpus, lacunaToolText, lacunaPositions, isLegend, BOXES,
+  buildCorpus, buildCitationCorpus, buildTermPools, lacunaToolText, lacunaPositions, isLegend, BOXES,
 } from '../../../lib/lacuna.js';
 import * as aks from '../../../lib/aks.js';
 
@@ -50,6 +50,11 @@ const pickPart = (v, allowed, fallback) => {
 };
 const numSchema = (desc) => z.union([z.number(), z.string()]).optional().describe(desc);
 const looseSchema = (desc, def) => z.union([z.string(), z.number()]).default(def).describe(desc);
+// 배열도 문자열도 받는다 — 여러 문서를 한 번에 볼 때(ids) 모델이 둘 다 보내기 때문이다.
+const listSchema = (desc, def = '') => z.union([z.string(), z.array(z.string())]).default(def).describe(desc);
+// 받은 값을 문서 ID 목록으로 — 쉼표·세마포·공백·줄바꿈 어느 것으로 나눠도 된다.
+const idList = (v) => (Array.isArray(v) ? v : String(v == null ? '' : v).split(/[,;\n\s]+/))
+  .map((x) => String(x || '').trim()).filter(Boolean);
 const withNotes = (s, notes) => (notes.filter(Boolean).length ? `${s}\n\n※ ${notes.filter(Boolean).join(' · ')}` : s);
 
 const TOOLS = [
@@ -126,6 +131,7 @@ function lacunaIndex() {
     _lacuna = {
       corpus: buildCorpus(DOCS, docRef),
       cites: buildCitationCorpus(),
+      pools: buildTermPools(DOCS, docRef, EPISODES),
       iiif: new Map(EPISODES.map((e) => [e.ep, e.iiif || ''])),
     };
   }
@@ -226,7 +232,7 @@ const RESOURCE_OVERVIEW = () => {
 };
 
 const RESOURCE_METHODOLOGY = () => [
-  '# 빈칸(□) 추정 방법론 — archive-tools `curation_lacuna` v1.4.0',
+  '# 빈칸(□) 추정 방법론 — archive-tools `curation_lacuna` v1.5.0',
   '',
   '## 절대 원칙',
   '1. **원문 불변** — `original`·`read`의 `□`는 지우지도 덮어쓰지도 않는다. 서버는 읽기 전용이고 되쓰기 경로가 없다.',
@@ -234,7 +240,7 @@ const RESOURCE_METHODOLOGY = () => [
   '3. **높음도 확정이 아니다** — 전시·간행·연구 인용 전에는 원문 이미지 대조와 사람 검토가 필요하다.',
   '4. **모르면 비워 둔다** — 근거가 없으면 `자동 후보 없음`으로 남긴다. 그럴듯한 글자를 지어내지 않는다.',
   '',
-  '## 일곱 가지 근거',
+  '## 여덟 가지 근거',
   '- ① 관용구·서간 투식 — 伏惟·謹拜·右謹言·兒郞偉拋樑東 같은 정형구',
   '- ② 날짜·간지·관직·수량·문서 정형 — 연호·간지·육조·품계·단위·“依法典追贈”·“先破□方” 같은 서식',
   '- ③ 경전·고전 인용 — 中庸·論語·大學·千字文 등 인용문 안의 글자(전거 사전 13구절)',
@@ -242,6 +248,7 @@ const RESOURCE_METHODOLOGY = () => [
   '- ⑤ 원문 이미지 — 사람이 IIIF 캔버스·자료관 뷰어에서 남은 필획을 본다(스크립트는 대신하지 않는다)',
   '- ⑥ 잔획·부수 단서 — 보이는 부수·변방(氵·亻·訁·辶)이나 총획으로 후보를 재정렬(부수 사전 20,990자). 맞는 후보가 없으면 끼워 맞추지 않고 불일치를 알린다.',
   '- ⑦ 문서 내부 대조 — 같은 문서의 판독문이 그 자리를 적었는지, 국역이 같은 날짜를 숫자로 풀었는지, 연호 원년+문서 연도로 연수를 셀 수 있는지 본다(예: `光緖□年`·문서 연도 1880 → 六). 근거끼리 어긋나면 후보를 내지 않고, 국역이 `2○일`처럼 스스로 비워 둔 자리는 채우지 않는다.',
+  '- ⑧ 동일 편·문서 교차 — 빈칸을 품은 한자 덩어리 전체(예: `養奴□□處`)가 같은 문서 다른 곳·같은 편 다른 문서·편 해제에 **글자 그대로** 있는지 본다. 단, 같은 편은 2건 이상의 문서가 같은 용어를 쓸 때만, 수량·날짜 글자는 후보로 쓰지 않는다(양안·배지 서식의 빈 자리는 항목마다 값이 다르다).',
   '',
   '## 신뢰도',
   '- `높음`(점수 0.62 이상) — 정형(high) 하나 또는 문맥 근거가 겹칠 때. 그래도 가설이다.',
@@ -252,6 +259,9 @@ const RESOURCE_METHODOLOGY = () => [
   '## 규칙 사전(단일 출처)',
   '- 규칙 77종·전거 13구절은 저장소 `plugins/lacuna-inference/skills/lacuna-inference/references/patterns.md` 한 곳에 있고, 서버의 `mcp/lib/lacuna_rules.js`는 그 사본이다(CI가 동기화를 검사).',
   '- 파이썬 판(`lacuna_infer.py`)과 자바스크립트 판이 같은 코퍼스 748건 전 자리에서 같은 결과를 낸다(불일치 0건).',
+  '',
+  '## 쓰는 법 — 한 번에 여러 문서',
+  '- `curation_lacuna(ids="EP.02#2,EP.39#1,EP.184#1")` — 문서마다 빈칸·최우선 후보를 한 줄로, 끝에 합계(후보 있음/없음·신뢰도 분포)를 낸다. 한 번에 20건까지(`max_docs`).',
   '',
   '## 알려진 한계',
   '- 초서·흘림이 심한 언간, 인명, 지번, 가림(마스킹) 자리는 후보가 잡히지 않는다. 비워 두는 것이 정답이다.',
@@ -494,22 +504,26 @@ const handler = createMcpHandler(
 
     // ── 8. 빈칸(□) 추정 후보 ───────────────────────────────────────
     server.tool('curation_lacuna',
-      '고문서 훼손 빈칸(□)의 추정 후보 — 원문은 그대로 두고 근거 · 신뢰도 · 출처(EP.xx#y) · 원문 이미지 주소를 함께 낸다. 근거는 ① 관용구·서간 투식 ② 날짜·간지·관직·수량 정형 ③ 경전 인용 ④ 같은 데이터셋 다른 문서와의 문맥 교차 ⑤ 원문 이미지(사람 확인) ⑥ 잔획·부수 단서(partial_clue) ⑦ 문서 내부 대조(같은 문서의 판독문·국역·연호+문서 연도). id로 문서 하나("EP.02#2"), ep로 편 하나("145")의 □ 있는 문서 요약, text로 임의의 한문(□ 포함, 2,000자 이하)을 즉시 추론한다 — text는 코퍼스 748건을 기준으로 대조하고 doc_type(선택)으로 규칙을 좁힌다. partial_clue로 보이는 부수·변방(氵·亻·訁·辶·日·木·心·艹 등)이나 이름(삼수변·사람인변), 총획(10획)을 주면 그 단서에 맞는 글자를 후보 앞에 놓는다 — 맞는 후보가 없으면 끼워 맞추지 않고 단서 불일치를 밝힌다. 결과는 “미확정 참고용 가설”이며 원문 판독이 아니다. 예: curation_lacuna(id="EP.02#2") → 二十□行 의 후보 日(높음). curation_lacuna(text="兼□□使爲差定事") → 防禦(높음). curation_lacuna(text="承□院", partial_clue="氵") → 단서 불일치 안내.',
+      '고문서 훼손 빈칸(□)의 추정 후보 — 원문은 그대로 두고 근거 · 신뢰도 · 출처(EP.xx#y) · 원문 이미지 주소를 함께 낸다. 근거는 ① 관용구·서간 투식 ② 날짜·간지·관직·수량 정형 ③ 경전 인용 ④ 같은 데이터셋 다른 문서와의 문맥 교차 ⑤ 원문 이미지(사람 확인) ⑥ 잔획·부수 단서(partial_clue) ⑦ 문서 내부 대조(같은 문서의 판독문·국역·연호+문서 연도) ⑧ 동일 편·문서 교차(같은 문서·같은 편에 그 글자가 든 구절이 글자 그대로 있는지). id로 문서 하나("EP.02#2"), ids로 여러 문서를 한 번에("EP.02#2,EP.39#1"), ep로 편 하나("145")의 □ 있는 문서 요약, text로 임의의 한문(□ 포함, 2,000자 이하)을 즉시 추론한다 — text는 코퍼스 748건을 기준으로 대조하고 doc_type(선택)으로 규칙을 좁혀다. partial_clue로 보이는 부수·변방(氵·亻·訁·辶·日·木·心·艹 등)이나 이름(삼수변·사람인변), 총획(10획)을 주면 그 단서에 맞는 글자를 후보 앞에 놓는다 — 맞는 후보가 없으면 끼워 맞추지 않고 단서 불일치를 밝힌다. 결과는 “미확정 참고용 가설”이며 원문 판독이 아니다. 예: curation_lacuna(id="EP.02#2") → 二十□行 의 후보 日(높음). curation_lacuna(ids="EP.02#2,EP.39#1") → 문서마다 최우선 후보와 합계. curation_lacuna(text="兼□□使爲差定事") → 防禦(높음). curation_lacuna(text="承□院", partial_clue="氵") → 단서 불일치 안내.',
       {
-        id: z.string().default('').describe('문서 ID — 자료ID 또는 "EP.02#2"(편#순서). 비우면 ep·text로 넘어간다'),
+        id: z.string().default('').describe('문서 ID — 자료ID 또는 "EP.02#2"(편#순서). 비우면 ids·ep·text로 넘어간다'),
+        ids: listSchema('여러 문서를 한 번에 — 쉼표로 나열("EP.02#2,EP.39#1") 또는 문자열 배열. 문서마다 빈칸·최우선 후보를 한 줄로 주고 끝에 합계(후보 있음/없음·신뢰도 분포)를 낸다. 최대 20건(max_docs)'),
         ep: z.string().default('').describe('편 번호 또는 폴더 이름 (예: "145", "EP.145") — id 없이 그 편에서 □가 있는 문서를 요약'),
-        text: z.string().default('').describe('임의 텍스트 — □(빈칸)를 넣은 고문서 한문 한두 줄(최대 2,000자). id·ep 없이 이것만 주면 코퍼스 748건과 대조해 즉시 추론한다'),
+        text: z.string().default('').describe('임의 텍스트 — □(빈칸)를 넣은 고문서 한문 한두 줄(최대 2,000자). id·ids·ep 없이 이것만 주면 코퍼스 748건과 대조해 즉시 추론한다'),
         doc_type: z.string().default('').describe('text의 문서 유형(선택) — 예: 간찰, 전령, 차첩, 소지. 규칙의 유형 정합(types)에 쓴다'),
         partial_clue: z.string().default('').describe('잔획·부수 단서(선택) — 보이는 부수·변방(氵 亻 訁 辶 日 木 心 艹 金 手 口 女 王 山 石 禾 竹 …)이나 이름(삼수변·사람인변·책받침·날일·나무목·초두머리), 총획(예: 10획). 맞는 후보를 앞에 놓고, 맞는 후보가 없으면 끼워 맞추지 않고 단서 불일치를 알린다'),
         field: looseSchema('original=판독 전 원문(기본) · read=판독문 · all=둘 다', 'original'),
         max_candidates: numSchema('보여 줄 후보 수 (1~5, 기본 3)'),
+        max_docs: numSchema('ids 일괄 조회에서 한 번에 볼 문서 수 (1~20, 기본 12)'),
       },
       // text 는 lib/text.js 의 응답 헬퍼 이름이기도 하다 — 인자는 query_text 로 받아 그림자를 피한다
-      async ({ id, ep, text: query_text, doc_type, field, max_candidates, partial_clue }) => {
+      async ({ id, ids, ep, text: query_text, doc_type, field, max_candidates, partial_clue, max_docs }) => {
         const f = pickField(field);
         if (f.error) return text(f.error);
         const mc = intArg(max_candidates, { min: 1, max: 5, fallback: 3, label: 'max_candidates' });
         if (mc.error) return text(mc.error);
+        const md = intArg(max_docs, { min: 1, max: 20, fallback: 12, label: 'max_docs' });
+        if (md.error) return text(md.error);
         const idx = lacunaIndex();
         const out = lacunaToolText({
           docs: DOCS,
@@ -520,9 +534,10 @@ const handler = createMcpHandler(
           iiifOf: (d) => idx.iiif.get(d.ep) || '',
           corpus: idx.corpus,
           cites: idx.cites,
+          pools: idx.pools,
           counts: { episodes: C.episodes, episodes_pre_series: C.episodes_pre_series, docs: C.docs, docs_pre_series: C.docs_pre_series },
-        }, { id, ep, field: f.value, maxCandidates: mc.value, text: query_text, docType: doc_type, partialClue: partial_clue });
-        return text(withNotes(out, [mc.note]));
+        }, { id, ids: idList(ids), ep, field: f.value, maxCandidates: mc.value, text: query_text, docType: doc_type, partialClue: partial_clue, maxDocs: md.value });
+        return text(withNotes(out, [mc.note, md.note]));
       });
 
     // ── 9. 통합 통계 ────────────────────────────────────────────────
@@ -842,7 +857,7 @@ const handler = createMcpHandler(
     server.resource('lacuna-methodology', 'archive://lacuna/methodology',
       {
         title: '빈칸(□) 추정 방법론 — 일곱 근거와 미확정 원칙',
-        description: '원문 불변·미확정 가설 원칙, 근거 ①~⑦, 신뢰도 등급, 규칙 사전의 단일 출처와 알려진 한계.',
+        description: '원문 불변·미확정 가설 원칙, 근거 ①~⑧, 신뢰도 등급, 규칙 사전의 단일 출처와 알려진 한계.',
         mimeType: 'text/markdown',
       },
       async (uri) => ({ contents: [{ uri: String(uri), mimeType: 'text/markdown', text: RESOURCE_METHODOLOGY() }] }));

@@ -17,6 +17,9 @@ lacuna_infer.py — 고문서 훼손 빈칸(□) 근거 기반 추정 후보 생
 ⑦ 같은 문서 안 대조 (v1.4)  : 원문↔판독문이 같은 자리를 서로 보완하는지, 국역이 같은 날짜를
                                숫자로 적었는지, 연호 원년+문서 연도로 연수를 셀 수 있는지 본다.
                                근거끼리 어긋나면 후보를 내지 않는다(억지 추측 금지).
+⑧ 동일 편·문서 교차 (v1.5)  : 빈칸을 품은 한자 덩어리 전체(예: 養奴□□處)가 같은 문서의 다른 곳(⑧-c),
+                               같은 편 다른 문서(⑧-a), 편 해제(⑧-b)에 글자 그대로 있는지 본다.
+                               앵커가 짧거나 값이 갈리면 내지 않는다.
 
 사용 예
   python3 lacuna_infer.py --curation curation.json --out out
@@ -40,7 +43,7 @@ import re
 import sys
 from bisect import bisect_right
 
-VERSION = "1.4.0"
+VERSION = "1.5.0"
 DEFAULT_BOXES = "□▢"
 MAX_QUERY_TEXT = 2000          # 임의 텍스트(text=) 입력 상한 — 넘으면 한국어 안내로 거부
 CLUE_WEIGHT = 0.12             # ⑥ 잔획·부수 단서가 맞을 때 더하는 점수
@@ -48,6 +51,15 @@ CLUE_ONLY_BASE = 0.06          # 단서만 맞고 문맥 근거가 얕은 후보
 CLUE_ONLY_PER_DOC = 0.04
 QUERY_DISCLAIMER = "미확정 추정 가설 — 원문 □ 불변"
 WARNING = "미확정 참고용 — 원문 이미지 대조와 사람 검토 없이 인용·전시·간행에 쓰지 않는다."
+CROSS_SAME_DOC = 0.36        # ⑧-c 같은 문서 반복어 — 앞뒤 문맥이 모두 잡힐 때
+CROSS_SAME_DOC_ONE = 0.30    # ⑧-c 한쪽 문맥만(2자 이상) 잡힐 때
+CROSS_SAME_EP = 0.32         # ⑧-a 같은 편 다른 문서 — 양쪽 문맥 + 문서 2건 이상 일치
+CROSS_EP_META = 0.28         # ⑧-b 편 해제·이야기 — 양쪽 문맥
+CROSS_AGREE = 0.06           # 서로 다른 출처 둘이 같은 글자를 가리킬 때
+# 수량·날짜 글자는 ⑧ 후보로 쓰지 않는다 — 서식(양안·배지)의 빈 자리는 항목마다 값이 다르다
+# (東西長□拾□尺 → 伍拾 은 우연히 남은 다른 항목의 값, 養奴□□處 → 海金 은 상전이 다른 다른 종).
+CROSS_NO_FILL = set("〇元一二三四五六七八九十百千萬億廿卅初壹貳參肆伍陸柒捌玖拾佰仟"
+                    "年月日時分寸尺斗升石束負結卜畝反步里間")
 STRENGTH = {"high": 0.62, "medium": 0.44, "low": 0.26}
 CONF_HIGH, CONF_MID = 0.62, 0.38
 FIELD_ORDER = ("original", "read")
@@ -1049,6 +1061,129 @@ def internal_evidence(doc: dict, field: str, left: str, right: str, run: int,
 
 
 # ---------------------------------------------------------------------------
+# ⑧ 동일 편·문서 교차 (v1.5.0) — 같은 문서의 반복어(⑧-c) · 같은 편 다른 문서(⑧-a) · 편 해제(⑧-b)
+# ---------------------------------------------------------------------------
+
+_CROSS_HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
+_CROSS_TERM = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]{2,}")
+CROSS_FIELDS = ("read", "original", "title", "caption", "story", "summary", "note", "translation", "tdesc")
+CROSS_EP_FIELDS = ("title", "purpose", "message", "question", "wish", "backstage", "collection", "holder")
+
+
+def _han_terms(s) -> set:
+    if not isinstance(s, str) or not s:
+        return set()
+    return {m.group(0) for m in _CROSS_TERM.finditer(s)}
+
+
+def term_pools(docs: list[dict], keys: list[str], episodes: dict | None) -> dict:
+    """⑧ 교차용 한자 용어 색인 — 문서 전체 필드(보조 필드 포함)와 편 메타데이터.
+
+    ④ 코퍼스 교차는 문서마다 본문 한 필드(판독이 있으면 판독)만 본다. 그래서 해제·이야기·제목에만
+    적힌 완전한 이름/구절, 같은 문서의 다른 구절, 편 해제가 만든 근거는 잡지 못했다. 이 색인이 그 틈을 메운다.
+    """
+    doc_terms: dict[str, set] = {}
+    ep_terms: dict[str, dict[str, set]] = {}
+    for i, d in enumerate(docs):
+        key = keys[i]
+        s: set = set()
+        for f in CROSS_FIELDS:
+            s |= _han_terms(d.get(f))
+        for p in d.get("persons") or []:
+            s |= _han_terms(p)
+        doc_terms[key] = s
+        ep_terms.setdefault(d.get("ep"), {})[key] = s
+    meta: dict[str, set] = {}
+    for ep, e in (episodes or {}).items():
+        s = set()
+        for f in CROSS_EP_FIELDS:
+            s |= _han_terms((e or {}).get(f))
+        meta[ep] = s
+    return {"doc": doc_terms, "ep": ep_terms, "meta": meta}
+
+
+def cross_evidence(key: str, ep, text: str, off: int, run: int, pools: dict | None,
+                   boxes: str = DEFAULT_BOXES) -> dict[str, list[dict]]:
+    """⑧ 한 자리의 교차 근거 — 빈칸을 품은 한자 덩어리 전체가 다른 곳에 그대로 있을 때만.
+
+    앵커 규칙(∵지 추측 금지)
+      · ⑧-c 같은 문서: 앞 글자·뒤 글자가 둘 다 있고 합쳐 3자 이상, 또는 한쪽이 2자 이상
+      · ⑧-a 같은 편: 양쪽 문맥(합 3자 이상) + **서로 다른 문서 2건 이상**이 같은 용어를 쓸 때만
+        — 서식만 같고 상전·사람이 다른 문서(배지 養奴□□處 ↔ 다른 집 養奴海金處)를 끌어오지 않는다
+      · ⑧-b 편 해제: 양쪽 문맥일 때만
+      · 채울 글자가 수량·날짜 글자(伍·拾·年·日·尺 …)면 버린다 — 양안의 東西長□拾□尺 같은 빈 자리는
+        항목마다 값이 다르므로, 남은 다른 항목의 수치를 가져오면 오답이다
+      · 채울 글자가 둘 이상으로 갈리면 아무것도 내지 않는다(예: 盧□□ → 祥憲·道淳)
+    날짜틀 안은 ⑦·② 이 다루므로 ⑧을 걸지 않는다(五月□日 → 今 같은 우연 일치 방지).
+    """
+    if not pools:
+        return {}
+    s = off
+    while s > 0 and text[s - 1] not in boxes and _CROSS_HAN.match(text[s - 1]):
+        s -= 1
+    e = off + run
+    while e < len(text) and text[e] not in boxes and _CROSS_HAN.match(text[e]):
+        e += 1
+    P, S = text[s:off], text[off + run:e]
+    if len(P) + len(S) < 2:
+        return {}
+    both = bool(P) and bool(S) and len(P) + len(S) >= 3
+    one_side = (not P and len(S) >= 2) or (not S and len(P) >= 2)
+    if not (both or one_side):
+        return {}
+    want = len(P) + run + len(S)
+    siblings: dict[str, set] = {}
+    for k2, t2 in (pools["ep"].get(ep) or {}).items():
+        if k2 == key:
+            continue
+        for t in t2:
+            if len(t) == want and t.startswith(P) and t.endswith(S):
+                siblings.setdefault(t, set()).add(k2)
+    groups: list[tuple[str, list[str]]] = []
+    doc_hits = sorted(t for t in (pools["doc"].get(key) or set())
+                      if len(t) == want and t.startswith(P) and t.endswith(S))
+    if doc_hits:
+        groups.append(("same_doc", doc_hits))
+    if both:
+        # 같은 편 다른 문서 — 문서 2건 이상이 같은 용어를 쓸 때만(서식만 같은 경우를 가른다)
+        sib = sorted(t for t, ks in siblings.items() if len(ks) >= 2 and t not in set(doc_hits))
+        if sib:
+            groups.append(("same_ep", sib))
+        meta_hits = sorted(t for t in (pools["meta"].get(ep) or set())
+                           if len(t) == want and t.startswith(P) and t.endswith(S))
+        if meta_hits:
+            groups.append(("ep_meta", meta_hits))
+    if not groups:
+        return {}
+    values = {t[len(P):len(P) + run] for _, found in groups for t in found}
+    if len(values) != 1:
+        return {}
+    ch = next(iter(values))
+    if not valid_fill(ch) or any(c in CROSS_NO_FILL for c in ch):
+        return {}
+    out: dict[str, list[dict]] = {}
+    for name, found in groups:
+        if name == "same_doc":
+            label, term = "같은 문서", found[0]
+            weight = CROSS_SAME_DOC if both else CROSS_SAME_DOC_ONE
+            basis = f"같은 문서 다른 곳에 '{term}'가 글자 그대로 있다 — 이 자리만 □"
+        elif name == "same_ep":
+            label, term = "같은 편", found[0]
+            weight = CROSS_SAME_EP
+            where = " · ".join(sorted(siblings.get(term) or [])[:3])
+            basis = f"같은 편 다른 문서 {len(siblings.get(term) or [])}건({where})에 '{term}'가 글자 그대로 있다"
+        else:
+            label, term = "편 해제", found[0]
+            weight = CROSS_EP_META
+            basis = f"편 해제·이야기에 '{term}'가 적혀 있다"
+        out.setdefault(ch, []).append({"source": label, "basis": basis, "weight": weight, "term": term})
+    if len(out) == 1 and len({ev["source"] for ev in out[ch]}) >= 2:
+        out[ch].append({"source": "교차 일치", "basis": "서로 다른 출처가 같은 글자를 가리킨다",
+                        "weight": CROSS_AGREE, "term": ""})
+    return out
+
+
+# ---------------------------------------------------------------------------
 # 분석
 # ---------------------------------------------------------------------------
 
@@ -1150,12 +1285,15 @@ def analyze(docs: list[dict], episodes: dict, patterns: dict, fields: tuple[str,
     for i, c in enumerate(patterns.get("citations", [])):
         cite_source[f"CITE{i}"] = c["source"]
 
+    # ⑧ 동일 편·문서 교차용 용어 색인 — 분석 대상 코퍼스 전체(보조 필드·편 해제 포함)
+    pools = term_pools(corpus_docs, corpus_keys, episodes)
+
     rules = patterns.get("rules", [])
     documents: dict[str, dict] = {}
     items: list[dict] = []
     rule_usage: dict[str, int] = {}
     evidence_slots = {"idiom": 0, "structural": 0, "citation": 0, "corpus": 0, "parallel": 0,
-                      "image": 0, "internal": 0}
+                      "image": 0, "internal": 0, "cross": 0}
 
     for i, d in enumerate(docs):
         key = keys[i]
@@ -1185,7 +1323,7 @@ def analyze(docs: list[dict], episodes: dict, patterns: dict, fields: tuple[str,
                     documents[key] = doc_meta
                 doc_meta["lacunae"] += 1
                 item = build_item(key, d, f, pos, run, corpus, cites, cite_source, rules,
-                                  text, boxes, max_gap, corpus_raw, clue=clue, radicals=radicals)
+                                  text, boxes, max_gap, corpus_raw, clue=clue, radicals=radicals, pools=pools)
                 items.append(item)
                 ids = {r["id"] for c in item["candidates"] for r in c["rules"]}
                 for rid in ids:
@@ -1202,6 +1340,8 @@ def analyze(docs: list[dict], episodes: dict, patterns: dict, fields: tuple[str,
                     evidence_slots["parallel"] += 1
                 if any(c.get("internal") for c in item["candidates"]):
                     evidence_slots["internal"] += 1
+                if any(c.get("cross") for c in item["candidates"]):
+                    evidence_slots["cross"] += 1
                 if item["candidates"]:
                     doc_meta["with_candidate"] += 1
     evidence_slots["image"] = len(items)
@@ -1301,7 +1441,7 @@ def is_legend(text: str, pos: dict) -> bool:
 
 
 def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
-               text, boxes, max_gap, corpus_raw=None, clue=None, radicals=None) -> dict:
+               text, boxes, max_gap, corpus_raw=None, clue=None, radicals=None, pools=None) -> dict:
     left, right = pos["left"], pos["right"]
     radicals = radicals or (load_radicals() if clue else None)
     if is_legend(text, pos):
@@ -1318,7 +1458,7 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
     cand_map: dict[str, dict] = {}
 
     def slot(c: str) -> dict:
-        return cand_map.setdefault(c, {"rules": [], "corpus": {}, "cites": {}, "parallel": [], "wildcard": {}, "loose": {}, "internal": []})
+        return cand_map.setdefault(c, {"rules": [], "corpus": {}, "cites": {}, "parallel": [], "wildcard": {}, "loose": {}, "internal": [], "cross": []})
 
     # ⑦ 같은 문서 안 대조 (v1.4.0) — 판독문·국역·연호+문서 연도
     line_end = text.find("\n", pos["offset"])
@@ -1328,6 +1468,11 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
     for c, evs in internal_evidence(d, field, left, right, run, raw_line,
                                    pos["offset"] - pos["line_start"], boxes).items():
         slot(c)["internal"] = evs
+
+    # ⑧ 같은 문서·같은 편 교차 (v1.5.0) — 날짜틀 안은 ②·⑦ 이 다룬다
+    if pools and not frame_around(date_tokens(raw_line), pos["offset"] - pos["line_start"]):
+        for c, evs in cross_evidence(key, d.get("ep"), text, pos["offset"], run, pools, boxes).items():
+            slot(c)["cross"] = evs
 
     # ① ② 패턴 규칙
     doc_type = str(d.get("type") or "")
@@ -1424,6 +1569,12 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
             s += sum(by_src.values())
             if len(by_src) >= 2:
                 s += INTERNAL_AGREE
+        if e.get("cross"):
+            weights = [ev.get("weight", 0.0) for ev in e["cross"] if ev.get("source") != "교차 일치"]
+            if weights:
+                s += max(weights)
+            if any(ev.get("source") == "교차 일치" for ev in e["cross"]):
+                s += CROSS_AGREE
         if e["parallel"]:
             s += 0.12
         if e.get("wildcard"):
@@ -1444,6 +1595,8 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
             "citations": [{"source": v["source"], "snippet": v["snippet"]} for v in e["cites"].values()],
             "parallel": e["parallel"],
             "internal": [{"source": v["source"], "basis": v["basis"]} for v in e.get("internal") or []],
+            "cross": [{"source": v["source"], "term": v.get("term", ""), "basis": v["basis"]}
+                      for v in e.get("cross") or []],
             "clue_match": (True if e.get("clue") is True else (False if e.get("clue") is False else None)),
         })
 
@@ -1672,6 +1825,7 @@ def render_markdown(result: dict, summary: dict, meta: dict, md_limit: int, md_a
     w(f"| ④ 코퍼스 교차 검색 | {ev['corpus']:,} | 앞뒤(또는 한쪽) 문맥이 일치하는 다른 문서 |")
     w(f"| ⑤ 원문 이미지 위치 제공 | {summary['lacunae']:,} | 모든 빈칸에 viewer·IIIF 캔버스·이미지 |")
     w(f"| ⑦ 문서 내부 대조 | {ev.get('internal', 0):,} | 판독문·국역·연호+문서 연도가 같은 자리를 풀어 준 경우 |")
+    w(f"| ⑧ 동일 편·문서 교차 | {ev.get('cross', 0):,} | 빈칸을 품은 한자 덩어리가 같은 문서·같은 편에 그대로 있는 경우 |")
     if meta.get("clue"):
         w(f"| ⑥ 잔획·부수 단서 | {ev.get('clue', 0):,} | {meta['clue'].get('label', '')} — 단서 일치 후보"
           + (f" · 불일치 {ev.get('clue_mismatch', 0)}자리" if ev.get('clue_mismatch') else '') + " |")
@@ -1729,6 +1883,9 @@ def render_markdown(result: dict, summary: dict, meta: dict, md_limit: int, md_a
             if best.get("internal"):
                 for iv in best["internal"][:3]:
                     w(f"  - ⑦ {iv['source']}: {iv['basis']}")
+            if best.get("cross"):
+                for cv in best["cross"][:3]:
+                    w(f"  - ⑧ {cv['source']}: {cv['basis']}")
             alts = [c for c in it["candidates"][1:4]]
             if alts:
                 w("- 대안: " + ", ".join(f"{c['text']}({c['confidence']})" for c in alts))
@@ -1804,6 +1961,7 @@ def render_markdown(result: dict, summary: dict, meta: dict, md_limit: int, md_a
     w("")
     w("- ④ 코퍼스 교차는 **앞뒤 8자 문맥**이 같은 다른 문서의 구절을 찾아 빈칸 글자를 제안한다. 문맥이 짧거나 흔한 글자면 후보가 많이 나온다.")
     w("- ⑦ 문서 내부 대조는 같은 문서의 다른 필드만 본다 — 판독문이 같은 자리를 적었는지, 국역이 같은 날짜를 숫자로 풀었는지, 연호 원년과 문서 연도로 연수를 셀 수 있는지. 근거끼리 어긋나면 비운다.")
+    w("- ⑧ 동일 편·문서 교차는 빈칸을 품은 한자 덩어리 전체가 같은 문서(⑧-c)·같은 편 다른 문서(⑧-a)·편 해제(⑧-b)에 글자 그대로 있을 때만 걸린다. 앵커가 1자짜리뿐이거나 값이 둘로 갈리면 비운다.")
     w("- ② 패턴은 `references/patterns.md`의 규칙 표와 같은 내용이다. 규칙을 고치면 스크립트 적용도 함께 바뀐다.")
     w("- ③ 전거 대조는 사전에 실린 구절만 본다. 사전에 없는 인용은 사람이 원전을 찾아 대조해야 한다.")
     w("- ⑤ 이미지 판독은 자동화하지 않는다. `높음`도 확정이 아니며, 이미지에서 필획이 확인되기 전에는 `[추정]`으로만 쓴다.")
@@ -2169,6 +2327,56 @@ def selftest() -> int:
           and fill_for_value(27, 2, "□□") == "",
           f"{fill_for_value(38, 1, '□十八')}/{fill_for_value(25, 1, '二十□')}")
     check("⑦ 원문 불변", d7[0]["original"] == "康熙□十八年十二月二十四日")
+
+    # ── ⑧ 동일 편·문서 교차 (v1.5) ──
+    d8 = [{"ep": "EP.91", "o": 1, "title": "가상 약도", "type": "지도", "year": 1900,
+           "original": "所有者 金東周 / (지도 안) 崔□□山林",
+           "read": "所有者 金東周 / (지도 안) 崔□□山林",
+           "note": "이웃 산의 주인은 최□□입니다.", "translation": "", "viewer": "", "img": ""},
+          {"ep": "EP.91", "o": 2, "title": "가상 약도 2", "type": "지도", "year": 1900,
+           "original": "(지도 안) 金東周山林 · 崔漢述山林",
+           "read": "(지도 안) 金東周山林 · 崔漢述山林",
+           "note": "최한술(崔漢述)의 산이 옆에 있습니다.", "translation": "", "viewer": "", "img": ""},
+          {"ep": "EP.91", "o": 3, "title": "가상 완문", "type": "완문", "year": 1900,
+           "original": "成羣作黨 亂斫松楸 載至灌 / 民之入山 數百年之間 □□松楸 亦已五六次",
+           "read": "成羣作黨 亂斫松楸 載至灌 / 民之入山 數百年之間 □□松楸 亦已五六次",
+           "note": "", "translation": "", "viewer": "", "img": ""},
+          {"ep": "EP.91", "o": 4, "title": "가상 노비 명단", "type": "분재기", "year": 1700,
+           "original": "二所生 婢後化 年乙亥 / 三所生 婢□化 年癸未",
+           "read": "二所生 婢後化 年乙亥 / 三所生 婢□化 年癸未",
+           "note": "", "translation": "", "viewer": "", "img": ""},
+          {"ep": "EP.91", "o": 5, "title": "가상 약도 3", "type": "지도", "year": 1900,
+           "original": "(지도 안) 崔漢述山林 · 宋仁學山林",
+           "read": "(지도 안) 崔漢述山林 · 宋仁學山林",
+           "note": "", "translation": "", "viewer": "", "img": ""},
+          {"ep": "EP.91", "o": 6, "title": "가상 배지 1", "type": "배지", "year": 1753,
+           "original": "養奴海金處 無他 要用所致",
+           "read": "養奴海金處 無他 要用所致",
+           "note": "상전 조(曹)씨가 양노 해금(海金)에게 써 준 배지입니다.", "translation": "", "viewer": "", "img": ""},
+          {"ep": "EP.91", "o": 7, "title": "가상 배지 2", "type": "배지", "year": 1763,
+           "original": "養奴□□處 此上典宅以要用所致",
+           "read": "養奴□□處 此上典宅以要用所致",
+           "note": "상전 김(金)씨가 양노에게 써 준 배지입니다. 종의 이름은 확정하지 못했습니다.",
+           "translation": "", "viewer": "", "img": ""}]
+    for x in d8:
+        x["_ep_iiif"] = ""
+    r8 = analyze(d8, {}, patterns, ("original",), DEFAULT_BOXES, 3, None)
+    i8 = {it["doc"]: it for it in r8["items"]}
+    c8a = (i8.get("EP.91#1", {}).get("candidates") or [{}])[0]
+    check("⑧-a 같은 편 다른 문서 2건 일치 — 崔□□山林 → 漢述", c8a.get("text") == "漢述",
+          f"{c8a.get('text')} ({c8a.get('confidence')})")
+    check("⑧-a 근거 출처를 남긴다", any(ev.get("source") == "같은 편" for ev in c8a.get("cross") or []),
+          str(c8a.get("cross")))
+    c8c = (i8.get("EP.91#3", {}).get("candidates") or [{}])[0]
+    check("⑧-c 같은 문서 반복어 — □□松楸 → 亂斫", c8c.get("text") == "亂斫", str(c8c.get("text")))
+    c8d = i8.get("EP.91#4", {}).get("candidates") or []
+    check("⑧-c 앵커 1자뿐 — 이웃 항목 婢後化를 끌어오지 않음",
+          all(not x.get("cross") for x in c8d),
+          str([(x.get("text"), x.get("cross")) for x in c8d][:3]))
+    c8e = i8.get("EP.91#7", {}).get("candidates") or []
+    check("⑧-a 서식만 같고 상전·사람이 다른 문서(배지 한 건)는 쓰지 않음",
+          all(not x.get("cross") for x in c8e), str([(x.get("text"), x.get("cross")) for x in c8e][:3]))
+    check("⑧ 원문 불변", d8[2]["original"].count("□□松楸") == 1 and d8[0]["original"].endswith("崔□□山林"))
 
     for name, passed, detail in checks:
         print(("PASS " if passed else "FAIL ") + name + (f"  [{detail}]" if detail else ""))

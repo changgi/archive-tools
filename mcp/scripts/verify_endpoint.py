@@ -178,6 +178,12 @@ def main():
     p.check('doc_type("홍패")', lambda: p.tool('doc_type', {'query': '홍패'}), N, expect='■ 홍패')
     p.check('curation_lacuna("EP.02#2") — 二十□行 → 日', lambda: p.tool('curation_lacuna', {'id': 'EP.02#2'}), N, expect=('二十⟦□⟧行', '日 — 신뢰도 높음'))
     p.check('curation_lacuna("EP.145#1") — 兼□□使 → 防禦', lambda: p.tool('curation_lacuna', {'id': 'EP.145#1'}), N, expect=('兼⟦□□⟧使', '防禦 — 신뢰도 높음'))
+    p.check('curation_lacuna(ids=3건) — 일괄 조회·합계', lambda: p.tool('curation_lacuna', {'ids': 'EP.02#2,EP.39#1,EP.184#1'}), N,
+            expect=('빈칸 일괄 조회 — 요청 3건', '합계:', '근거 ⑧ 같은 편'))
+    p.check('curation_lacuna(ids=없는 ID 섞임) — 나머지 처리 + 안내', lambda: p.tool('curation_lacuna', {'ids': 'EP.02#2,EP.999#9'}), N,
+            expect=('찾지 못한 ID', 'EP.999#9'))
+    p.check('curation_lacuna("EP.20#4") — ⑧ 같은 문서 반복어', lambda: p.tool('curation_lacuna', {'id': 'EP.20#4'}), N,
+            expect=('⟦□□⟧松楸', '亂斫 — 신뢰도 낮음', '근거 ⑧ 같은 문서'))
     p.check('curation_lacuna(ep="145") — 편 단위 요약', lambda: p.tool('curation_lacuna', {'ep': '145'}), N, expect='최우선 후보')
     p.check('curation_lacuna() — 데이터셋 개요', lambda: p.tool('curation_lacuna'), N, expect='빈칸')
     # 임의 텍스트(text=) — id·ep 없이 코퍼스 748건을 기준으로 즉시 추론
@@ -216,7 +222,7 @@ def main():
             expect=('코퍼스 개요', '도구 13종', '24KB'))
     p.check('resources/read archive://lacuna/methodology',
             lambda: p.resource('archive://lacuna/methodology'), N,
-            expect=('일곱 가지 근거', '원문 불변', '신뢰도'))
+            expect=('여덟 가지 근거', '원문 불변', '신뢰도'))
     if not a.skip_live:
         p.check('aks_manifest("경주 옥산 여주이씨 독락당", limit=10, pages=3)',
                 lambda: p.tool('aks_manifest', {'name': '경주 옥산 여주이씨 독락당', 'limit': 10, 'pages': 3}), 1, expect='문서')

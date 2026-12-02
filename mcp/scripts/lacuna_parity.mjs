@@ -9,8 +9,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DOCS } from '../lib/core.js';
-import { analyzeDocument, buildCorpus, buildCitationCorpus } from '../lib/lacuna.js';
+import { DOCS, EPISODES } from '../lib/core.js';
+import { analyzeDocument, buildCorpus, buildCitationCorpus, buildTermPools } from '../lib/lacuna.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
@@ -52,13 +52,14 @@ const keys = assignKeys(DOCS);
 const corpus = buildCorpus(DOCS, (d) => keys[DOCS.indexOf(d)]);
 const rawCorpus = buildCorpus(DOCS, (d) => keys[DOCS.indexOf(d)], { clean: false });
 const cites = buildCitationCorpus();
+const pools = buildTermPools(DOCS, (d) => keys[DOCS.indexOf(d)], EPISODES);
 
 const jsItems = [];
 for (let i = 0; i < DOCS.length; i++) {
   const d = DOCS[i];
   if (!/\u25a1|\u25a2/.test(`${d.original || ''}${d.read || ''}`)) continue;
   for (const it of analyzeDocument({
-    doc: d, key: keys[i], field: 'all', corpus, cites, rawCorpus, iiif: '',
+    doc: d, key: keys[i], field: 'all', corpus, cites, rawCorpus, iiif: '', pools,
   })) {
     jsItems.push({
       doc: it.doc,

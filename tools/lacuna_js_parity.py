@@ -102,10 +102,11 @@ const corpus = buildCorpus(docs, (d) => keyOf.get(d));
 const rawCorpus = buildCorpus(docs, (d) => keyOf.get(d), { clean: false });
 const cites = buildCitationCorpus();
 const episodes = new Map((DATA.episodes || []).map((e) => [e.ep, e]));
+const termPools = buildTermPools(docs, (d) => keyOf.get(d), DATA.episodes || []);
 const out = [];
 docs.forEach((d, i) => {
   const ep = episodes.get(d.ep) || {};
-  const items = analyzeDocument({ doc: d, key: keys[i], field: 'all', corpus, cites, rawCorpus, iiif: ep.iiif || '' });
+  const items = analyzeDocument({ doc: d, key: keys[i], field: 'all', corpus, cites, rawCorpus, iiif: ep.iiif || '', pools: termPools });
   for (const it of items) {
     out.push({
       id: it.id, doc: it.doc, field: it.field, line: it.line, col: it.col, run: it.run, legend: !!it.legend,

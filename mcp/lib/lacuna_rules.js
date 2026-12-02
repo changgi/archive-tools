@@ -2,7 +2,7 @@
 // 원본: plugins/lacuna-inference/skills/lacuna-inference/references/patterns.md (RULES-JSON 블록)
 // 다시 만들기: python3 mcp/scripts/sync_lacuna_rules.py   ·   대조만: --check
 export const LACUNA_PATTERNS = {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "rules": [
     {
       "id": "era-char",
