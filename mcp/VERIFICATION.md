@@ -873,3 +873,17 @@ RESULT: PASS — 3/3곳
 | `archive_tools_evidence_and_improvements.pdf` | 10 | `d63760e9…f4b5` | 179건(원문 174·판독 92)·⑥ 단서 20,990자/122종·v1.2 비교표·66/66·p95 305ms |
 
 전 페이지(23+10쪽)를 PNG로 렌더해 육안 검수했습니다 — 넘침·겹침·깨진 글자 0(한자가 든 코드 조각은 Sans로 짚어 렌더).
+
+### 14-8. 배포·제출 탭 동기화 (2026-12-02 09:3x)
+
+| 곳 | 무엇 | 확인 |
+|---|---|---|
+| GitHub Pages | `presentation/files/archive_tools_mcp_proposal.pdf` · `…_v2.pdf` | 내려받아 SHA-256 `17ed71a7…8147` 일치 |
+| GitHub Pages | `presentation/files/archive_tools_evidence_and_improvements.pdf` | SHA-256 `d63760e9…f4b5` 일치 |
+| Google Drive | `peacle/2026_비마이에이전트_공모전/01_최종제출_문서_archive-tools` 의 기획서·증빙 PDF·md 4개 | `--replace`(파일 ID 유지) · 기획서 1,151,329B · 증빙 253,092B |
+| AIFactory 아레나 #1 기획(제안)서 | `proposal_v12.pdf` **1.2MB · 2026-12-02 09:32** | 내려받아 SHA-256 `17ed71a7…8147` **일치** · 23쪽 |
+| AIFactory 아레나 #4 증빙·설명 자료 | `archive_tools_evidence_and_improvements.pdf` **253KB · 09:35** | 내려받아 SHA-256 `d63760e9…f4b5` **일치** · 10쪽 |
+
+- 아레나 #1은 바꾸기 업로드가 올린 파일 이름(`proposal_v12.pdf`)으로 기록됐습니다(내용은 새 기획서, 해시 일치). 같은 이름으로 다시 올리려던 두 번째 시도는 사이트 `upload-url` 요청이 시간 초과로 끝나 기록을 바꾸지 못했고, 다시 읽어 보니 첫 교체본이 그대로 남아 있어 그대로 두었습니다.
+- 문서 커밋 `969719d9`의 CI는 `mcp` [46779545840](https://github.com/changgi/archive-tools/actions/runs/46779545840) · `deploy-prebuilt` [46779545815](https://github.com/changgi/archive-tools/actions/runs/46779545815) · `pages` [46779544229](https://github.com/changgi/archive-tools/actions/runs/46779544229) — 전부 success(문서만 바꾼 커밋이라 `selftest`는 경로 필터로 실행되지 않음).
+- 화면: `browser/arena_item1_v12-2026-12-02-093903.png` · `browser/arena_item4_v12-2026-12-02-093852.png` · `browser/arena_submission_v12-2026-12-02-093601.png`
