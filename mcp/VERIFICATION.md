@@ -775,3 +775,101 @@ load_fuzz.py --parallel 15 --rounds 2         부하 PASS · 퍼징 19/19 PASS �
 - 원문·판독 데이터 변경 **0건** · 데이터 지문 `sha256 5fe988d2…` · 도구 13종 전부 readOnly · idempotent · `openWorld`는 `aks_*` 3종만
 - 기존 호출(`id`·`ep`·`field`·`max_candidates`)은 코드 경로가 그대로 — `id="EP.02#2"` 2,061B · `id="EP.145#1"` 2,180B · `ep="145"` 874B(v1.1.0과 같은 값).
   데이터셋 개요만 임의 텍스트 사용법 한 줄이 늘어 1,011B → 1,196B.
+
+---
+
+## 14. v1.2.0 — 잔획·부수 단서(⑥) · 규칙 64종 · 체험관·허브·PDF 동기화 — 2026-12-02 (운영)
+
+`curation_lacuna`에 **⑥ 잔획·부수 단서(`partial_clue`)** 를 더하고, 규칙을 34종에서 **64종**으로 늘렸습니다.
+Unihan `kRSUnicode`·`kTotalStrokes`로 만든 부수 사전(한자 20,990자 · 단서 122종)을 파이썬·JS가 함께 읽고,
+후보를 교차 가중·재정렬합니다. **맞는 후보가 없으면 끼워 맞추지 않고** `clue_mismatch`와 경고로 밝힙니다.
+원문 `□` 불변·미확정 표시·readOnly·idempotent·24KB·같은 입력 → 같은 바이트 계약은 그대로입니다.
+
+### 14-1. 도구 계약에 더한 것
+
+| 입력 | 뜻 |
+|---|---|
+| `partial_clue` | 흐릿하게 남은 부수·변방(`氵`·`亻`·`言`·`辶`·`艹`·`日`·`木`·`心` …), 이름(`삼수변`·`사람인변`·`책받침`·`날일`·`나무목`·`초두머리`), 총획(`10획`), 둘을 함께(`氵 10획`). `id`·`ep`·`text` 어느 쪽에도 쓸 수 있다 |
+
+- 단서에 맞는 후보를 **앞에** 놓고 점수를 더합니다(일치 +0.12). 다른 근거가 강해도 보이는 필획과 어긋나는 후보를 앞세우지 않습니다.
+- 단서에 맞는 후보가 없으면 **후보를 바꾸지 않고** `clue_mismatch: true` + `부분 단서 '…'에 맞는 후보가 없습니다 — 후보를 단서에 끼워 맞추지 않았습니다` 경고.
+- 모르는 단서(예: `가`)는 크래시 없이 쓸 수 있는 형태(부수 글자·이름·총획)를 한국어로 안내하고 단서 없이 계속합니다.
+- 부수 표에 없는 글자는 `None`(모른다)으로 두고 단정하지 않습니다.
+- 결과 JSON: `partial_clue`(요청·해석), 항목마다 `clue`·`clue_mismatch`, 후보마다 `clue_match`·`clue_only`.
+- 보고서: 머리글 `⑥ 잔획·부수 단서: …`, 후보 근거 `근거 ⑥ 잔획·부수 단서: 日 날일 일치 (日 4획)`.
+
+규칙 64종 = 기존 34 + 관제 14(의정부·승정원·사간원·사헌부·비변사·승지·판서·참판·당상·육조·경연·춘추관) + 경전 7(論語·大學·中庸·四書·仁義·天地·千字文) + 투식 8(頓首·百拜·敢此·傳令·諭旨·敎旨·差定·上書) + 기존 보강.
+전거 10 → 13종(在明明德·率性之謂道·學而時習之).
+
+### 14-2. 실측 — 로컬 (커밋 `ae6ee75f` · `4ab74650`)
+
+```
+python3 mcp/scripts/sync_lacuna_rules.py --check     lacuna_rules.js 동기화 정상 — 규칙 64개 · 전거 13개
+python3 mcp/scripts/build_lacuna_radicals.py --check lacuna_radicals.js 동기화 정상 — 단서 122종 · 글자 20,990자
+python3 …/lacuna_infer.py --selftest                 SELFTEST OK (35검사 — 단서 해석·가중·불일치·원문 불변 포함)
+lacuna_infer.py --curation mcp/data/curation.json --field both
+  문서 191/748건, 빈칸 1,059자(756자리), 후보 339개 (높음 12, 중간 17, 낮음 310)
+node scripts/lacuna_parity.mjs --python …            748문서 · 808자리 · 불일치 0건
+node scripts/lacuna_text_parity.mjs                  임의 텍스트 10종(단서 4종 포함) · 불일치 0건
+node scripts/ci-verify.mjs                           전부 통과 34건
+```
+
+`ci-verify`에 더한 검사 — 부수 사전 동기화(radicals.json = lacuna_radicals.js) · 단서 해석(氵=삼수변=85 · 1획 · 모르는 값 안내) ·
+단서 재정렬(日 단서 → 日 0.74, 氵 단서 → 불일치 5건 그대로) · `partial_clue` 스키마 선언 · 규칙 50종 이상.
+
+### 14-3. 잔획·부수 단서 실측 — 전/후 (운영 응답)
+
+| 입력 | 단서 없음 | 단서 있음 |
+|---|---|---|
+| `崇禎紀元後四乙卯三月□日` | 一 낮음 0.26 (1,589B) | `1획` → **一 중간 0.38** · `근거 ⑥ … (一 1획)` (1,827B) |
+| `陰曆八月二十□行 景孝殿忌辰祭` | 日 높음 0.62 (1,672B) | `日` → **日 높음 0.74** (—) |
+| `陰曆八月二十□行 景孝殿忌辰祭` | 日 높음 0.62 | `氵` → 日 그대로 + `⑥ … 맞는 후보가 없습니다 — 끼워 맞추지 않았습니다` (1,979B) |
+| `承□院` | 政 중간 0.44 | `氵` → 政 그대로 + 머리글 `단서에 맞는 후보가 없어 끼워 맞추지 않았습니다` (1,387B) |
+| `兼□□使爲差定事`(전령) | 防禦 높음 0.82 | `사람인변` → 防禦 그대로(일치 없음) + 불일치 안내 |
+
+원문 `□`는 어느 경우에도 바뀌지 않습니다(CI·selftest가 검사).
+
+### 14-4. 운영 실측 — 2026-12-02 09:2x (KST)
+
+```
+verify_endpoint.py --url https://archive-tools-mcp.vercel.app/api/mcp --repeat 5
+                                          RESULT: PASS — 28/28건 · 같은 질의 5회 바이트 일치(해시 1개)
+golden_10.py                              RESULT: PASS — 10/10문항 · 도구 계약 3/3 · 25회 호출
+stress_edge.py                            RESULT: PASS — 엣지케이스 66/66건 · 모호한 안내 0건
+load_fuzz.py                              부하 45/45 HTTP 200 · p50 196ms · p95 305ms · 최대 607ms
+                                          퍼징 19/19 PASS · 생존 PASS
+```
+
+응답 크기(운영): `id="EP.02#2"` **2,037B** · `id="EP.145#1", field=all` **3,366B** · `ep="145"` **874B** ·
+데이터셋 개요 **1,387B**(단서 사용법 한 줄 추가) · `text="陰曆八月二十□行…"` **1,672B** ·
+`text=…, partial_clue="1획"` **1,827B**.
+
+### 14-5. 체험관·허브 (운영, 390×844)
+
+```
+lacuna.html                                       뷰포트 390×844 · 문서 폭 390 · OK — 결함 없음
+lacuna.html?text=崇禎紀元後四乙卯三月□日&clue=1획   문서 폭 390 · OK — 결함 없음 · 콘솔 오류 0
+presentation/index.html                           문서 폭 390 · OK — 결함 없음
+RESULT: PASS — 3/3곳
+```
+
+- 체험관 「직접 한문 입력 테스트」에 ⑥ 칩 9종(없음·氵·亻·言·辶·日·木·艹·忄)과 직접 입력, 프리셋 「잔획 1획 → 一」, `?clue=` 딥링크 동기화.
+- 결과에 `⑥ 잔획·부수 단서` 머리글과 후보별 `근거 ⑥ …` 줄, 불일치면 `⑥ … 끼워 맞추지 않았습니다` 줄.
+- 허브: 13도구·규칙 64종·⑥·체험관·3D 전시관(91편 179건 743자리) 연결 문구 반영.
+- 화면: `work/lac_audit/live/changgi.github.io-archive-tools-presentation-lacuna.html-text=…-390x844.png` · `work/lac_audit/live/clue-result-live-390x844.png`
+
+### 14-6. CI — 커밋별 4종 전부 success
+
+| 커밋 | mcp | deploy-prebuilt | pages | selftest |
+|---|---|---|---|---|
+| `ae6ee75f` (v1.2.0) | [46777540419](https://github.com/changgi/archive-tools/actions/runs/46777540419) success | [46777540459](https://github.com/changgi/archive-tools/actions/runs/46777540459) success | [46777538289](https://github.com/changgi/archive-tools/actions/runs/46777538289) success | [46777540369](https://github.com/changgi/archive-tools/actions/runs/46777540369) success |
+| `4ab74650` (머리글 정직) | [46778423797](https://github.com/changgi/archive-tools/actions/runs/46778423797) success | [46778423718](https://github.com/changgi/archive-tools/actions/runs/46778423718) success | [46778421074](https://github.com/changgi/archive-tools/actions/runs/46778421074) success | [46778423752](https://github.com/changgi/archive-tools/actions/runs/46778423752) success |
+
+### 14-7. 제출 문서 재조판
+
+| 문서 | 쪽 | SHA-256 | 내용 |
+|---|---:|---|---|
+| `archive_tools_mcp_proposal_v2.pdf` | 23 | `17ed71a7…8147` | ⑥ 행·여섯 근거·756자리/339자리/808자리·규칙 64종·28/28·66/66·최신 응답 크기 |
+| `archive_tools_evidence_and_improvements.pdf` | 10 | `d63760e9…f4b5` | 179건(원문 174·판독 92)·⑥ 단서 20,990자/122종·v1.2 비교표·66/66·p95 305ms |
+
+전 페이지(23+10쪽)를 PNG로 렌더해 육안 검수했습니다 — 넘침·겹침·깨진 글자 0(한자가 든 코드 조각은 Sans로 짚어 렌더).
