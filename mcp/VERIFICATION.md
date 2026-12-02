@@ -1290,14 +1290,15 @@ stress_edge.py --repeat 10      RESULT: PASS — 엣지케이스 75/75건 · 모
 | `presentation/index.html` | 375 | −15 (없음) | 0 | 0 | 0 | 0 |
 | `presentation/deck.html` | 390 | 0 | 0 | 0 | 0 | 9(슬라이드를 통째로 축소해 보는 문서 — 감사 기준의 `scaledCount`) |
 
-스크린샷: `work/at-patch/work/lac_quad/np*.png`(기획서 21쪽)·`ev*.png`(증빙 10쪽), 체험관 390px 실렌더 `browser/v140-lacuna-index-390x844-*.png`
+스크린샷: `work/at-patch/work/lac_quad/np*.png`(기획서 21쪽)·`ev*.png`(증빙 10쪽), 체험관 390px 실렌더 `browser/v140-lacuna-index-390x844-*.png`,
+아레나 교체 `work/at-patch/work/arena_20261202/`(최종 상태 `arena-final-submission-state-2026-12-02-142335.png` · 기획서 21쪽 미리보기 `arena-item1-preview-rev9-21pages-2026-12-02-142318.png` · 증빙 10쪽 `arena-item4-preview-10pages-2026-12-02-141756.png`)
 
 ### 18-7. 제출처 동기화 — 구글 드라이브 · AIFactory 아레나
 
 | 곳 | 항목 | 전 | 후 |
 |---|---|---|---|
 | 드라이브 `peacle/2026_비마이에이전트_공모전/01_최종제출_문서_archive-tools` | `archive_tools_mcp_proposal_v2.md` | 62,037B | **63,791B** |
-| | `archive_tools_mcp_proposal_v2.pdf` | 1,151,731B | **1,856,656B** |
+| | `archive_tools_mcp_proposal_v2.pdf` | 1,151,731B | **1,856,580B** |
 | | `archive_tools_evidence_and_improvements.md` | 25,262B | **26,537B** |
 | | `archive_tools_evidence_and_improvements.pdf` | 254,572B | **205,693B** |
 | 아레나 `arena.aifactory.space/bemyagent` 팀 창기창기(접수 0381) | #1 기획(제안)서 | 1.2MB(09:41 · 기록 7) | **1.9MB(14:16 · 기록 8)** — 미리보기 **1/21쪽** |
