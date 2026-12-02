@@ -887,3 +887,82 @@ RESULT: PASS — 3/3곳
 - 아레나 #1은 첫 바꾸기가 올린 파일 이름(`proposal_v12.pdf`)으로 기록됐다가, 최종본을 원래 이름(`archive_tools_mcp_proposal_v2.pdf`)으로 다시 올려 이름·내용 모두 맞췄습니다(두 번째 시도의 `upload-url` 시간 초과는 화면 경고만 남고 첫 교체본을 건드리지 않았습니다). 다시 읽어 두 항목 모두 `제출됨`·해시 일치를 확인했습니다.
 - 문서 커밋 `969719d9`의 CI는 `mcp` [46779545840](https://github.com/changgi/archive-tools/actions/runs/46779545840) · `deploy-prebuilt` [46779545815](https://github.com/changgi/archive-tools/actions/runs/46779545815) · `pages` [46779544229](https://github.com/changgi/archive-tools/actions/runs/46779544229) — 전부 success. 최종 PDF 커밋 `11605685`는 `pages` [46780952339](https://github.com/changgi/archive-tools/actions/runs/46780952339) success(문서·PDF만 바꾼 커밋이라 `mcp`·`deploy-prebuilt`·`selftest`는 경로 필터로 실행되지 않음).
 - 화면: `browser/arena_final_item1-2026-12-02-094340.png` · `browser/arena_final_item4-2026-12-02-094435.png` · `browser/arena_submission_v12-2026-12-02-093601.png`
+
+## 15. v1.2.1 — 체험관 일괄 분석·보고서 내보내기 · 허브 MCP 원클릭 연결 — 2026-12-02 (운영)
+
+심사위원과 연구자가 **여러 문장을 한 번에** 넣고 결과를 **문서로 바로 가져갈 수 있게** 체험관을 넓히고,
+허브에서 **자기 에이전트에 이 서버를 바로 붙일 수 있는 설정**을 복사하게 했습니다. 서버 코드·데이터·계약은
+그대로이고(도구 13종 · 같은 입력 → 같은 바이트 · 원문 `□` 불변), 바뀐 것은 `presentation/` 두 쪽과 생성기입니다.
+커밋 `80566283`.
+
+### 15-1. 더한 것
+
+| 곳 | 더한 것 | 지키는 것 |
+|---|---|---|
+| `presentation/lacuna.html` — 「직접 한문 입력 테스트」 | **한 문장 / 일괄 분석** 토글. 줄바꿈으로 나눈 훼손 한문 **최대 10문장**을 순서대로 호출해 한 화면에 쌓기(줄마다 같은 `doc_type`·`partial_clue` 적용) | 기존 단일 테스트 동작 그대로 · ⑥ 단서 칩 9종 그대로 |
+| 같은 곳 — 입력 검증 | 빈 줄은 건너뜀 · `□` 없는 줄·2,000자 초과·11번째 줄은 **이유를 붙여** 건너뜀 안내 · 한 문장 모드에 여러 줄을 붙여넣으면 일괄로 이어짐 | 오류로 멈추지 않고 부분 결과를 남김 |
+| 같은 곳 — **Markdown 보고서 복사** | 입력·시각·도구·유형·⑥ 단서 + 문장별 문맥·후보·신뢰도·대안·근거 + **적용된 근거 ①~⑥ 범례(건수)** · 클립보드 실패 시 직접 선택할 수 있는 대체 상자 | 본문에 **미확정 가설(원문 □ 불변)** 문구 필수 포함 |
+| 같은 곳 — **JSON 내보내기** | `lacuna-report-YYYYMMDD-HHmmss.json` — 같은 내용을 구조화(`entries[].boxes[].candidates[].evidence`)하고 **도구 응답 원문 `raw`** 까지 보존 | `disclaimer`·`evidence_applied` 필드 포함 |
+| 딥링크 | `?text=` 에 줄바꿈이 있으면 일괄 모드로 열고 그대로 실행 · `?type=`·`?clue=` 는 모든 줄에 적용 | `?id=`·`?ep=`·한 줄 `?text=` 동작 그대로 |
+| `presentation/index.html` | **MCP 클라이언트 연결** 카드 — Endpoint URL 복사 · **Claude Desktop / Cursor / 범용 HTTP MCP(JSON)** 탭별 설정 스니펫 · 설정 복사 · `curl` 헬스체크 명령 복사 | 먹·한지·청자 토큰 그대로 · 390×844 무결점 |
+
+Claude Desktop은 `claude_desktop_config.json`에서 `"type": "http"`를 읽지 않으므로, 카드에는 **설정 → 커넥터 →
+사용자 지정 커넥터 추가** 경로와 `mcp-remote` 다리 설정을 함께 적었습니다(Cursor·범용은 `url`/`type: http` 그대로).
+
+### 15-2. 로컬 실측 — 기능 시나리오 (`127.0.0.1:8765`, 엔드포인트는 운영)
+
+```
+단일 · 兼□□使爲差定事(전령)            → 防禦 높음 0.82 · Markdown 1,440자(주의문구·근거 포함)
+일괄 · 4문장(兼□□使 / 伏□ / 二十□行 / 三月□日) → 카드 4 · 후보 4자리 · 0.7초 · 콘솔 오류 0
+   Markdown 2,913자 · JSON 11,559B · 근거 적용 ①3 ②9 ③0 ④4 ⑤0 ⑥0
+   클립보드 복사 2,913자 바이트 일치 · JSON 다운로드 lacuna-report-20261202-113503.json 18,905B
+일괄 상한 · 12줄(10문장 + □없는 1줄 + 빈 줄)  → 카드 10 · "건너뛴 줄 11번째(한 번에 10문장까지)" · 1.6초
+단일 모드에 두 줄 붙여넣기             → 일괄로 전환 · 카드 2
+□ 없는 입력                            → "□(빈칸)가 없습니다" 안내(기존 문구 그대로)
+딥링크 ?text=두 줄&clue=日              → 일괄 카드 2 · 주소 유지
+딥링크 ?text=崇禎…三月□日&clue=1획      → 一 중간 0.38 (단서 반영)
+딥링크 ?id=EP.145#1 · ?ep=2             → 문서 카드 · 편 문서 목록 1건
+허브 3탭 · 설정 복사(JSON 파싱 mcpServers.archive-tools) · curl 복사(4줄 일치) · URL 복사 — 전부 실동작
+```
+
+### 15-3. 운영 실측 — 2026-12-02 11:4x (KST)
+
+```
+verify_endpoint.py --url https://archive-tools-mcp.vercel.app/api/mcp --repeat 5
+                                     RESULT: PASS — 28/28건 · 같은 질의 5회 바이트 일치(해시 1개)
+golden_10.py                         RESULT: PASS — 10/10문항 · 도구 계약 3/3 · 25회 호출
+stress_edge.py                       RESULT: PASS — 엣지케이스 66/66건 · 모호한 안내 0건
+   curation_lacuna  n=15  min 184 · median 190 · p95 218 · max 255ms
+   큐레이션 8종      n=15  median 189~195ms · aks_manifest(실시간) median 3,398 · p95 4,376ms
+lacuna.html?text=4문장(라이브)        카드 4 · "일괄 4문장 모두 운영 서버 응답" · 1.0초 · 복사 실동작 일치
+```
+
+### 15-4. 화면 (390×844 실렌더, 넘침·겹침·작은 글씨·누름 크기·콘솔 오류)
+
+```
+로컬  index.html / lacuna.html / lacuna.html?text=4문장&clue=日   RESULT: PASS — 3/3곳
+라이브 changgi.github.io 동일 3곳(문서 폭 390 유지)              RESULT: PASS — 3/3곳
+```
+
+- `work/lac_audit/v121/batch-input-390x844.png` — 일괄 토글·4줄 입력·"46 / 2,000자 · 4문장 / 최대 10"
+- `work/lac_audit/v121/batch-result-390x844.png` — 내보내기 바(복사·JSON)·"미확정 가설(원문 □ 불변)·근거 ①~⑥ 포함"
+- `work/lac_audit/v121/batch-entries-390x844.png` — 문장별 카드(번호·원문·후보 요약·근거·대체 후보·원문 응답)
+- `work/lac_audit/v121/export-copied-390x844.png` — "복사됨 ✓ (2,913자)"
+- `work/lac_audit/v121/hub-connect-390x844.png` · `hub-connect-cursor-390x844.png` — 연결 카드 3탭·복사·curl
+- `work/lac_audit/v121/live/live-batch-export-390x844.png` · `live-hub-connect-390x844.png` — 배포본 같은 화면
+- 내보낸 본문 표본: `work/lac_audit/v121/batch-report.md` · `batch-report.json`
+
+### 15-5. CI — 커밋 `80566283`
+
+| 워크플로 | 실행 | 결과 |
+|---|---|---|
+| mcp | [46796243163](https://github.com/changgi/archive-tools/actions/runs/46796243163) | success |
+| deploy-prebuilt | [46796243181](https://github.com/changgi/archive-tools/actions/runs/46796243181) | success |
+| pages build and deployment | [46796241114](https://github.com/changgi/archive-tools/actions/runs/46796241114) | success |
+| selftest | [46796243255](https://github.com/changgi/archive-tools/actions/runs/46796243255) | success |
+
+### 15-6. 이번에 하지 않은 것
+
+- 아레나 #1·#4 제출 PDF 교체는 하지 않았습니다(서버·데이터·도구 계약 변화가 없어 기획서 수치가 그대로입니다).
+- 일괄 분석은 **브라우저가 순서대로 10번 호출**하는 방식입니다(서버에 batch 인자를 더하지 않음). 문장 하나가
+  25초를 넘기면 그 줄만 실패로 남고 나머지는 계속 진행합니다.
