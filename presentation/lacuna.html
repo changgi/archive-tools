@@ -76,6 +76,10 @@ h1 small{display:block;margin-top:8px;font-family:var(--sans);font-size:clamp(13
   background:none;border:1px solid transparent;border-radius:999px;padding:8px 12px;transition:background .18s,border-color .18s}
 .modes button:hover{color:var(--gold-l)}
 .modes button[aria-selected="true"]{background:rgba(224,180,120,.2);border-color:rgba(224,180,120,.6);color:#fff;font-weight:600}
+.modes button[aria-pressed="true"]{background:rgba(224,180,120,.2);border-color:rgba(224,180,120,.6);color:#fff;font-weight:600}
+.modes button[disabled]{opacity:.55;cursor:progress}
+.modes.mini{margin:0 0 10px}
+.modes.mini button{min-height:42px;font-size:13px}
 .row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:0 0 12px}
 fieldset.cluebox{border:0;padding:0;margin:0 0 14px;min-width:0}
 fieldset.cluebox legend{padding:0;margin-bottom:8px}
@@ -149,6 +153,39 @@ code{font-family:var(--mono);font-size:.92em;color:var(--gold-l);background:rgba
 .warnbox{margin:14px 0 0;padding:12px 14px;border-radius:8px;border:1px solid rgba(224,180,120,.3);
   background:rgba(224,180,120,.06);font-size:13px;color:var(--paper-2)}
 .warnbox b{color:var(--gold-l)}
+
+/* 내보내기 */
+.exportbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;padding:11px 12px;
+  border:1px solid rgba(224,180,120,.26);border-radius:10px;background:rgba(224,180,120,.05)}
+.exportbar[hidden]{display:none}
+.btn2{appearance:none;cursor:pointer;font:inherit;font-size:13px;color:var(--paper);
+  background:rgba(255,255,255,.03);border:1px solid rgba(224,180,120,.42);border-radius:8px;
+  padding:9px 14px;min-height:42px;display:inline-flex;align-items:center;gap:7px;
+  transition:background .18s,border-color .18s,color .18s}
+.btn2:hover{background:rgba(224,180,120,.15);border-color:rgba(224,180,120,.7)}
+.btn2.done{color:#8FE0B4;border-color:rgba(143,224,180,.55)}
+.exp-note{flex:1 1 100%;order:3;font-size:12px;color:var(--muted);line-height:1.6}
+.fallbackbox{margin:0 0 14px}
+.fallbackbox[hidden]{display:none}
+.fallbackbox textarea{font-family:var(--mono);font-size:12.5px;line-height:1.7;min-height:180px}
+
+/* 일괄 분석 */
+.batchhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;padding:0 0 12px;
+  border-bottom:1px solid var(--line);margin-bottom:14px}
+.batchhead .ref{font-family:var(--mono);font-size:13px;color:var(--gold-l);border:1px solid rgba(224,180,120,.35);
+  border-radius:5px;padding:3px 8px;background:rgba(224,180,120,.08)}
+.batchhead .sum{font-size:12.5px;color:var(--muted);line-height:1.6}
+.bentry{border:1px solid rgba(224,180,120,.16);border-radius:10px;padding:12px 13px;background:rgba(255,255,255,.015)}
+.bentry + .bentry{margin-top:12px}
+.bentry .bhead{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin-bottom:10px}
+.bno{font-family:var(--mono);font-size:11.5px;color:var(--gold-l);border:1px solid rgba(224,180,120,.38);
+  border-radius:5px;padding:1px 7px;background:rgba(224,180,120,.09);min-width:26px;text-align:center}
+.btext{font-family:var(--serif);font-size:15px;line-height:1.6;color:var(--paper);
+  word-break:break-all;overflow-wrap:anywhere;min-width:0}
+.bsum{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.6}
+.bsum b{color:var(--gold-l);font-weight:600}
+.berr{margin:0;padding:10px 12px;border-radius:8px;border:1px dashed rgba(224,180,120,.42);
+  font-size:12.5px;color:var(--paper-2);background:rgba(224,180,120,.04)}
 details.raw{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 details.raw summary{cursor:pointer;font-size:12.5px;color:var(--muted);min-height:24px;display:flex;align-items:center}
 details.raw pre{margin:10px 0 0;white-space:pre-wrap;word-break:break-all;font-family:var(--mono);font-size:12px;
@@ -170,6 +207,8 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
   .cand .conf{grid-column:2;justify-self:start;margin-top:-2px}
   .cand .body{grid-column:1 / -1}
   .ctx{font-size:18px;line-height:1.95;padding:10px}
+  .bentry .bsum{margin-left:0;flex-basis:100%}
+  .btn2{width:100%;justify-content:center}
   footer{line-height:2}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}}
@@ -243,6 +282,12 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       <h2>직접 한문 입력 테스트</h2>
       <p class="sub">코퍼스에 없는 문서도 됩니다 — <code>□</code>를 넣은 한문을 넣으면 규칙 64종과 코퍼스 748건의 문맥을 대조해 즉시 후보를 냅니다(최대 2,000자 · <code>□</code> 필수). 원문은 고치지 않습니다.</p>
 
+      <div class="modes mini" role="group" aria-label="입력 방식">
+        <button type="button" id="oneMode" aria-pressed="true">한 문장</button>
+        <button type="button" id="batchMode" aria-pressed="false">일괄 분석</button>
+      </div>
+      <p class="sub" id="modeHint">한 문장씩 넣어 추론합니다. 여러 문장을 한 번에 보려면 「일괄」을 고르세요.</p>
+
       <ul class="chips" id="presets">
         <li><button class="chip" type="button" data-text="兼□□使爲差定事" data-type="전령"><b>관직</b> 兼□□使 → 防禦</button></li>
         <li><button class="chip" type="button" data-text="伏□ 尊照 上狀" data-type="간찰"><b>간찰</b> 伏□ → 惟</button></li>
@@ -252,9 +297,9 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       </ul>
 
       <div class="row">
-        <label class="field" for="ta">한문 입력 — 읽지 못한 자리를 □로</label>
+        <label class="field" for="ta" id="taLabel">한문 입력 — 읽지 못한 자리를 □로</label>
         <textarea id="ta" rows="3" maxlength="2000" spellcheck="false" lang="zh" placeholder="예: 兼□□使爲差定事"></textarea>
-        <p class="count"><span id="cnt">0</span> / 2,000자 · <kbd>Ctrl</kbd>+<kbd>Enter</kbd>로 바로 추정</p>
+        <p class="count"><span id="cnt">0</span> / 2,000자<span id="lineCnt"></span> · <kbd>Ctrl</kbd>+<kbd>Enter</kbd>로 바로 추정</p>
         <label class="field" for="ty">문서 유형(선택 — 규칙을 좁힐 때)</label>
         <input id="ty" type="text" maxlength="20" placeholder="예: 전령 · 간찰 · 차첩 · 소지">
       </div>
@@ -283,6 +328,15 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     <section class="panel result" id="resultPanel" aria-live="polite" aria-labelledby="resTitle">
       <h2 id="resTitle">추정 결과</h2>
       <p class="sub" id="resSub">도구가 돌려준 응답을 그대로 풀어서 보여 줍니다. 모든 후보는 <b>미확정 가설</b>입니다.</p>
+      <div class="exportbar" id="exportBar" hidden>
+        <button type="button" class="btn2" id="copyMd">Markdown 보고서 복사</button>
+        <button type="button" class="btn2" id="dlJson">JSON 내보내기</button>
+        <span class="exp-note" id="expNote"></span>
+      </div>
+      <div class="fallbackbox" id="fallbackBox" hidden>
+        <label class="field" for="exportFallback">브라우저가 복사를 막았습니다 — 아래 글을 직접 선택해 복사하세요</label>
+        <textarea id="exportFallback" rows="8" readonly spellcheck="false"></textarea>
+      </div>
       <p class="status" id="status">
         <span class="dot" id="dot" aria-hidden="true"></span>
         <span id="statusText">아직 호출하지 않았습니다 — 사례를 누르면 운영 서버에 바로 묻습니다.</span>
@@ -325,14 +379,17 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
   var ENDPOINT = 'https://archive-tools-mcp.vercel.app/api/mcp';
   var DOCS = JSON.parse(document.getElementById('docData').textContent);
   var SAMPLE = JSON.parse(document.getElementById('sampleData').textContent);
-  var MAXLEN = 2000;
+  var MAXLEN = 2000, MAXLINES = 10;
   var $ = function (id) { return document.getElementById(id); };
   var sel = $('doc'), chips = $('chips'), result = $('result'), dot = $('dot'), statusText = $('statusText'), go = $('go');
   var ta = $('ta'), ty = $('ty'), goText = $('goText'), cnt = $('cnt'), presets = $('presets');
   var clues = $('clues'), clueCustom = $('clueCustom');
   var tabDoc = $('tabDoc'), tabText = $('tabText'), panelDoc = $('panelDoc'), panelText = $('panelText');
   var resTitle = $('resTitle'), resSub = $('resSub');
-  var mode = 'doc', busy = false, current = null, clueSel = '';
+  var oneMode = $('oneMode'), batchMode = $('batchMode'), modeHint = $('modeHint'), lineCnt = $('lineCnt'), taLabel = $('taLabel');
+  var exportBar = $('exportBar'), copyMd = $('copyMd'), dlJson = $('dlJson'), expNote = $('expNote');
+  var fallbackBox = $('fallbackBox'), exportFallback = $('exportFallback');
+  var mode = 'doc', busy = false, current = null, clueSel = '', textMode = 'one', lastRun = null;
 
   // ── 문서 목록 채우기 ──────────────────────────────────────────────
   DOCS.sort(function (a, b) { return (b.n || 0) - (a.n || 0) || (a.r < b.r ? -1 : 1); });
@@ -356,6 +413,8 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     busy = b;
     go.disabled = b;
     goText.disabled = b;
+    oneMode.disabled = b;
+    batchMode.disabled = b;
   }
 
   // ⑥ 잔획·부수 단서 — 칩과 직접 입력을 한 값으로 모은다(직접 입력이 이긴다).
@@ -499,12 +558,15 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     }).join('') + '</div>';
   }
 
-  function renderParsed(d, inputText) {
+  function renderParsed(d, inputText, opts) {
+    opts = opts || {};
     var html = '';
-    html += '<div class="doc-head"><span class="ref">' + escapeHtml(d.ref || '—') + '</span>';
-    html += '<h3>' + escapeHtml(d.title || '문서') + '</h3>';
-    if (d.meta) html += '<span class="meta">' + escapeHtml(d.meta) + '</span>';
-    html += '</div>';
+    if (opts.head !== false) {
+      html += '<div class="doc-head"><span class="ref">' + escapeHtml(d.ref || '—') + '</span>';
+      html += '<h3>' + escapeHtml(d.title || '문서') + '</h3>';
+      if (d.meta) html += '<span class="meta">' + escapeHtml(d.meta) + '</span>';
+      html += '</div>';
+    }
     if (inputText) html += '<div class="inputline" lang="zh">' + escapeHtml(inputText) + '</div>';
     if (d.clueLine) html += '<p class="note">' + escapeHtml(d.clueLine) + '</p>';
     html += linkRow(d.links);
@@ -641,7 +703,9 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     setMode('doc');
     current = ref;
     setBusy(true);
+    hideExport();
     var label = go.textContent;
+    var t0 = Date.now();
     go.innerHTML = '<span class="spin" aria-hidden="true"></span>묻는 중';
     setStatus('', '운영 서버에 <code>' + escapeHtml(ref) + '</code>를 묻는 중입니다…');
     result.innerHTML = '<div class="empty">응답을 기다리고 있습니다 — 첫 호출은 서버가 잠들어 2~3초 걸릴 수 있습니다.</div>';
@@ -651,7 +715,11 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     if (sel.querySelector('option[value="' + ref.replace(/"/g, '\\"') + '"]')) sel.value = ref;
 
     callLacuna({ id: ref, field: 'all', max_candidates: 3 }).then(function (txt) {
-      result.innerHTML = renderParsed(parseReport(txt), '');
+      var parsed = parseReport(txt);
+      result.innerHTML = renderParsed(parsed, '');
+      lastRun = { kind: 'doc', ref: ref, at: new Date(), docType: '', clue: '',
+        entries: [{ no: 1, input: '', ok: true, ms: Date.now() - t0, parsed: parsed, raw: txt }] };
+      showExport();
       setStatus('live', '지금 운영 서버(<code>archive-tools-mcp.vercel.app</code>)의 응답입니다 · ' + new Date().toLocaleTimeString('ko-KR'));
       syncUrl('id', ref);
     }).catch(function (err) {
@@ -667,6 +735,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     setMode('doc');
     current = ep;
     setBusy(true);
+    hideExport();
     setStatus('', '운영 서버에 <code>EP.' + escapeHtml(String(ep).replace(/^EP\.?/i, '')) + '</code> 편을 묻는 중입니다…');
     result.innerHTML = '<div class="empty">그 편에서 □가 있는 문서를 찾고 있습니다…</div>';
     callLacuna({ ep: ep }).then(function (txt) {
@@ -679,9 +748,46 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     }).finally(function () { setBusy(false); });
   }
 
+  // ── 입력 방식 (한 문장 · 일괄) ──────────────────────────────────
+  function goLabel() { return textMode === 'batch' ? '일괄 추정하기' : '임의 텍스트로 추정하기'; }
+
+  function batchLines() {
+    return String(ta.value || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+
+  function refreshCount() {
+    cnt.textContent = String(ta.value.length);
+    if (textMode === 'batch') {
+      var n = batchLines().length;
+      lineCnt.textContent = ' · ' + n + '문장' + (n > MAXLINES ? ' (앞 ' + MAXLINES + '문장만 분석)' : '') + ' / 최대 ' + MAXLINES;
+    } else {
+      lineCnt.textContent = '';
+    }
+  }
+
+  function setTextMode(m) {
+    textMode = m === 'batch' ? 'batch' : 'one';
+    var b = textMode === 'batch';
+    oneMode.setAttribute('aria-pressed', b ? 'false' : 'true');
+    batchMode.setAttribute('aria-pressed', b ? 'true' : 'false');
+    modeHint.innerHTML = b
+      ? '줄바꿈으로 나눈 한문을 최대 10문장까지 한 번에 보냅니다 — 줄마다 같은 문서 유형·⑥ 단서를 적용하고, 순서대로 결과를 쌓습니다. 빈 줄은 건너뜁니다.'
+      : '한 문장씩 넣어 추론합니다. 여러 문장을 한 번에 보려면 「일괄」을 고르세요. 줄바꿈을 넣고 추정해도 일괄로 이어집니다.';
+    taLabel.textContent = b ? '한문 입력 — 한 줄에 한 문장씩 (읽지 못한 자리는 □)' : '한문 입력 — 읽지 못한 자리를 □로';
+    ta.rows = b ? 6 : 3;
+    ta.placeholder = b ? '예:\n兼□□使爲差定事\n伏□ 尊照 上狀\n陰曆八月二十□行' : '예: 兼□□使爲差定事';
+    goText.textContent = goLabel();
+    refreshCount();
+  }
+
   function runText() {
     if (busy) return;
     var value = ta.value.trim();
+    if (textMode === 'batch' || (/[\r\n]/.test(value) && batchLines().length > 1)) {
+      if (textMode !== 'batch') setTextMode('batch');
+      runBatch();
+      return;
+    }
     if (!value) {
       setStatus('', '한문을 먼저 넣어 주세요 — 읽지 못한 자리를 <code>□</code>로 표시합니다.');
       ta.focus();
@@ -694,8 +800,10 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     }
     current = null;
     setMode('text');
+    resTitle.textContent = '임의 텍스트 추정 결과';
     setBusy(true);
-    var label = goText.textContent;
+    hideExport();
+    var t0 = Date.now();
     goText.innerHTML = '<span class="spin" aria-hidden="true"></span>묻는 중';
     setStatus('', '임의 텍스트 ' + value.length + '자를 운영 서버에 보내는 중입니다…');
     result.innerHTML = '<div class="empty">규칙 64종과 코퍼스 748건을 대조하고 있습니다…</div>';
@@ -705,16 +813,413 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     var cl = clueValue();
     if (cl) args.partial_clue = cl;
     callLacuna(args).then(function (txt) {
-      result.innerHTML = renderParsed(parseReport(txt), value);
+      var parsed = parseReport(txt);
+      result.innerHTML = renderParsed(parsed, value);
+      lastRun = { kind: 'text', at: new Date(), docType: t, clue: cl,
+        entries: [{ no: 1, input: value, ok: true, ms: Date.now() - t0, parsed: parsed, raw: txt }] };
+      showExport();
       setStatus('live', '지금 운영 서버의 응답입니다 · ' + new Date().toLocaleTimeString('ko-KR'));
       syncUrl('text');
     }).catch(function (err) {
       result.innerHTML = renderFallback('TEXT');
       setStatus('fallback', '라이브 호출 실패(' + escapeHtml(err && err.message ? err.message : '알 수 없음') + ') — 실측 예시로 대신했습니다.');
     }).finally(function () {
-      setBusy(false); goText.textContent = label;
+      setBusy(false); goText.textContent = goLabel();
     });
   }
+
+  // ── 일괄 분석 — 줄바꿈으로 나눈 문장을 순서대로 보낸다(최대 10) ──────
+  function runBatch() {
+    var all = batchLines();
+    var valid = [], skipped = [];
+    all.forEach(function (line, i) {
+      if (valid.length >= MAXLINES) { skipped.push({ no: i + 1, why: '한 번에 ' + MAXLINES + '문장까지' }); return; }
+      if (!/[□▢]/.test(line)) { skipped.push({ no: i + 1, why: '□ 없음' }); return; }
+      if (line.length > MAXLEN) { skipped.push({ no: i + 1, why: '2,000자 초과' }); return; }
+      valid.push({ no: i + 1, line: line });
+    });
+    if (!valid.length) {
+      setStatus('', all.length
+        ? '□(빈칸)가 있는 줄이 없습니다 — 추정할 자리를 <code>□</code>로 표시해 주세요.'
+        : '한문을 먼저 넣어 주세요 — 한 줄에 한 문장씩 넣습니다.');
+        ta.focus();
+      return;
+    }
+    current = null;
+    setMode('text');
+    resTitle.textContent = '일괄 분석 결과';
+    resSub.innerHTML = valid.length + '문장을 순서대로 보내 줄마다 후보 · 신뢰도 · 근거를 붙였습니다. 모든 후보는 <b>미확정 가설</b>입니다.';
+    setBusy(true);
+    hideExport();
+    var t = ty.value.trim(), cl = clueValue(), entries = [], started = Date.now();
+    result.innerHTML = '<div class="empty">' + valid.length + '문장을 순서대로 보내고 있습니다…</div>';
+
+    function step(i) {
+      if (i >= valid.length) return finish();
+      var v = valid[i];
+      goText.innerHTML = '<span class="spin" aria-hidden="true"></span>묻는 중 ' + (i + 1) + '/' + valid.length;
+      setStatus('', '일괄 분석 ' + (i + 1) + '/' + valid.length + ' — <code>'
+        + escapeHtml(v.line.length > 24 ? v.line.slice(0, 24) + '…' : v.line) + '</code>');
+      var args = { text: v.line, max_candidates: 3 };
+      if (t) args.doc_type = t;
+      if (cl) args.partial_clue = cl;
+      var t0 = Date.now();
+      callLacuna(args).then(function (txt) {
+        entries.push({ no: v.no, input: v.line, ok: true, ms: Date.now() - t0, parsed: parseReport(txt), raw: txt });
+      }, function (err) {
+        entries.push({ no: v.no, input: v.line, ok: false, ms: Date.now() - t0, error: (err && err.message) || '알 수 없음' });
+      }).then(function () {
+        result.innerHTML = renderBatch(entries, valid.length, skipped);
+        step(i + 1);
+      });
+    }
+
+    function finish() {
+      setBusy(false);
+      goText.textContent = goLabel();
+      var okCount = entries.filter(function (e) { return e.ok; }).length;
+      lastRun = { kind: 'batch', at: new Date(), docType: t, clue: cl, entries: entries, skipped: skipped };
+      showExport();
+      setStatus(okCount === valid.length ? 'live' : 'fallback',
+        (okCount === valid.length
+          ? '일괄 ' + okCount + '문장 모두 운영 서버 응답'
+          : '일괄 ' + okCount + '/' + valid.length + '문장 응답 — 실패한 줄은 다시 눌러 주세요')
+        + ' · ' + new Date().toLocaleTimeString('ko-KR')
+        + ' · 합계 ' + ((Date.now() - started) / 1000).toFixed(1) + '초');
+      syncUrl('text');
+    }
+
+    step(0);
+  }
+
+  function bestSummary(p) {
+    var bits = (p && p.items ? p.items : []).map(function (it) {
+      return it.best ? it.best.ch + '(' + it.best.conf + ')' : '후보 없음';
+    });
+    return bits.length ? bits.join(' · ') : '자리 없음';
+  }
+
+  function renderEntry(e) {
+    var html = '<article class="bentry"><div class="bhead"><span class="bno">' + e.no + '</span>'
+      + '<span class="btext" lang="zh">' + escapeHtml(e.input) + '</span>';
+    if (e.ok) {
+      html += '<span class="bsum"><b>' + escapeHtml(bestSummary(e.parsed)) + '</b> · '
+        + (e.ms / 1000).toFixed(2) + '초</span>';
+    }
+    html += '</div>';
+    if (e.ok) {
+      html += renderParsed(e.parsed, '', { head: false });
+    } else {
+      html += '<p class="berr">이 줄은 호출에 실패했습니다 — ' + escapeHtml(e.error)
+        + '. 잠시 뒤 「일괄 추정하기」를 다시 눌러 주세요.</p>';
+    }
+    html += '</article>';
+    return html;
+  }
+
+  function renderBatch(entries, total, skipped) {
+    var boxes = 0;
+    entries.forEach(function (e) { if (e.ok) boxes += (e.parsed.items || []).length; });
+    var html = '<div class="batchhead"><span class="ref">일괄 분석</span><span class="sum">'
+      + entries.length + '/' + total + '문장 응답 · □ ' + boxes + '자리'
+      + (skipped && skipped.length ? ' · 건너뜀 ' + skipped.length + '줄' : '')
+      + (textModeHint() ? ' · ' + escapeHtml(textModeHint()) : '') + '</span></div>';
+    entries.forEach(function (e) { html += renderEntry(e); });
+    if (skipped && skipped.length) {
+      html += '<div class="warnbox"><b>건너뛴 줄</b> · ' + skipped.map(function (s) {
+        return s.no + '번째(' + escapeHtml(s.why) + ')';
+      }).join(' · ') + ' — 고쳐서 다시 보내면 함께 분석합니다.</div>';
+    }
+    return html;
+  }
+
+  function textModeHint() {
+    var t = ty.value.trim(), cl = clueValue(), bits = [];
+    if (t) bits.push('문서 유형 ' + t);
+    if (cl) bits.push('⑥ 단서 ' + cl);
+    return bits.join(' · ');
+  }
+
+  // ── 내보내기 — Markdown 보고서 · JSON ────────────────────────────
+  var EVIDENCE_LEGEND = [
+    ['①', '관용구·서간 투식'],
+    ['②', '날짜·간지·관직·수량 정형'],
+    ['③', '경전·고전 인용 전거'],
+    ['④', '같은 코퍼스 다른 문서와의 문맥 교차'],
+    ['⑤', '원문 이미지 잔존 필획(사람 확인)'],
+    ['⑥', '잔획·부수 단서(partial_clue)']
+  ];
+  var DISCLAIMER = '미확정 가설(원문 □ 불변) — 원문의 □는 지우거나 덮어쓰지 않았습니다. 후보는 근거와 신뢰도를 붙인 가설일 뿐이며, ⑤ 원문 이미지에서 필획을 사람이 확인하기 전에는 인용·전시·간행에 쓰지 마세요.';
+
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function fmtStamp(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' '
+      + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+  function stampFile(d) {
+    return '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-'
+      + pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds());
+  }
+  function isoTz(d) {
+    var off = -d.getTimezoneOffset(), sign = off >= 0 ? '+' : '-', a = Math.abs(off);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + 'T'
+      + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds())
+      + sign + pad2(Math.floor(a / 60)) + ':' + pad2(a % 60);
+  }
+  function mdText(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+
+  function inputLabel(run) {
+    if (run.kind === 'doc') return '문서 ' + (run.ref || '') + '의 □ 자리';
+    if (run.kind === 'batch') return '임의 한문 ' + run.entries.length + '문장 (줄바꿈 일괄)';
+    return '임의 한문 1문장';
+  }
+
+  function evidenceCounts(entries) {
+    var counts = { '①': 0, '②': 0, '③': 0, '④': 0, '⑤': 0, '⑥': 0 };
+    entries.forEach(function (e) {
+      var p = e.parsed;
+      if (!p) return;
+      (p.items || []).forEach(function (it) {
+        var list = (it.best ? it.best.ev || [] : []).slice();
+        (it.alts || []).forEach(function (a) { list = list.concat(a.ev || []); });
+        list.forEach(function (ev) {
+          var k = String(ev).trim().charAt(0);
+          if (counts[k] !== undefined) counts[k]++;
+        });
+        counts['⑤'] += (it.links || []).length;
+      });
+      counts['⑤'] += (p.links || []).length;
+    });
+    return counts;
+  }
+
+  function mdItems(p) {
+    var out = [];
+    if (p.clueLine) out.push('- ' + mdText(p.clueLine));
+    (p.links || []).forEach(function (u) { out.push('- ⑤ 원문 이미지: ' + u); });
+    p.items.forEach(function (it, k) {
+      out.push('### ' + (k + 1) + ') ' + mdText(it.where));
+      if (it.context) out.push('- 문맥: `' + mdText(it.context) + '`');
+      if (it.note) out.push('- 해제 단서: ' + mdText(it.note));
+      if (it.clueNote) out.push('- ⑥ 잔획·부수 단서: ' + mdText(it.clueNote));
+      if (it.best) {
+        out.push('- 후보: **' + it.best.ch + '** — 신뢰도 ' + it.best.conf + ' (' + it.best.score + ')');
+        (it.best.ev || []).forEach(function (ev) { out.push('  - 근거 ' + mdText(ev)); });
+      } else {
+        out.push('- 후보: 없음 — 자동 근거를 찾지 못했습니다. 원문 이미지를 보고 사람이 판독해야 합니다.');
+      }
+      (it.alts || []).forEach(function (a) {
+        out.push('- 대안: **' + a.ch + '** — 신뢰도 ' + a.conf + ' (' + a.score + ')');
+        (a.ev || []).forEach(function (ev) { out.push('  - 근거 ' + mdText(ev)); });
+      });
+      if (it.links && it.links.length) out.push('- ⑤ 원문 이미지: ' + it.links.join(' · '));
+      out.push('');
+    });
+    return out;
+  }
+
+  function buildMarkdown(run) {
+    var L = [], counts = evidenceCounts(run.entries);
+    L.push('# 읽지 못한 글자(□) 추정 보고서');
+    L.push('');
+    L.push('- 만든 때: ' + fmtStamp(run.at) + ' (KST 기준 브라우저 시각)');
+    L.push('- 도구: `curation_lacuna` — ' + ENDPOINT);
+    L.push('- 입력: ' + inputLabel(run));
+    if (run.docType) L.push('- 문서 유형: ' + run.docType);
+    if (run.clue) L.push('- ⑥ 잔획·부수 단서: ' + run.clue + ' (모든 문장에 같은 단서 적용)');
+    L.push('- 원문 변경: 0건 — □는 그대로 두었습니다.');
+    L.push('');
+    L.push('> **' + DISCLAIMER + '**');
+    L.push('');
+    run.entries.forEach(function (e, i) {
+      var p = e.parsed || {};
+      if (run.kind === 'doc') {
+        L.push('## ' + (p.ref || run.ref || '문서') + ' — ' + mdText(p.title || '문서'));
+        if (p.meta) { L.push(''); L.push('_' + mdText(p.meta) + '_'); }
+      } else {
+        L.push('## ' + (i + 1) + '. `' + String(e.input || '').replace(/`/g, '') + '`');
+        if (p.meta) { L.push(''); L.push('_' + mdText(p.meta) + '_'); }
+      }
+      L.push('');
+      if (!e.ok) {
+        L.push('- 호출 실패 — ' + mdText(e.error || '알 수 없음'));
+        L.push('');
+        return;
+      }
+      L.push.apply(L, mdItems(p));
+    });
+    if (run.skipped && run.skipped.length) {
+      L.push('## 건너뛴 줄');
+      L.push('');
+      run.skipped.forEach(function (s) { L.push('- ' + s.no + '번째 — ' + s.why); });
+      L.push('');
+    }
+    L.push('## 근거 범례 — 이 보고서에 적용된 근거');
+    L.push('');
+    EVIDENCE_LEGEND.forEach(function (pair) {
+      var n = counts[pair[0]] || 0;
+      L.push('- ' + pair[0] + ' ' + pair[1] + ' — ' + (n ? n + '건 적용' : '이번 추론에서는 쓰이지 않음'));
+    });
+    L.push('');
+    var notes = [];
+    run.entries.forEach(function (e) {
+      if (!e.parsed) return;
+      (e.parsed.notes || []).forEach(function (n) { if (notes.indexOf(n) < 0) notes.push(n); });
+    });
+    if (notes.length) {
+      L.push('## 함께 읽을 주의');
+      L.push('');
+      notes.slice(0, 6).forEach(function (n) { L.push('- ' + mdText(n)); });
+      L.push('');
+    }
+    L.push('---');
+    L.push('');
+    L.push('응답 원문은 같은 화면의 「JSON 내보내기」에 `raw`로 그대로 담깁니다. '
+      + '이 보고서는 「고문서 한 장」 빈칸 추정 체험관에서 만들었습니다 — ' + ENDPOINT);
+    return L.join('\n');
+  }
+
+  function buildJson(run) {
+    var legend = {};
+    EVIDENCE_LEGEND.forEach(function (p) { legend[p[0]] = p[1]; });
+    return {
+      tool: 'curation_lacuna',
+      endpoint: ENDPOINT,
+      generated_at: isoTz(run.at),
+      mode: run.kind,
+      input_summary: inputLabel(run),
+      doc_type: run.docType || '',
+      partial_clue: run.clue || '',
+      disclaimer: DISCLAIMER,
+      original_text_changed: false,
+      evidence_legend: legend,
+      evidence_applied: evidenceCounts(run.entries),
+      skipped: (run.skipped || []).map(function (s) { return { line_no: s.no, reason: s.why }; }),
+      entries: run.entries.map(function (e, i) {
+        var p = e.parsed || {};
+        return {
+          index: i + 1,
+          line_no: e.no || i + 1,
+          input: e.input || '',
+          ok: !!e.ok,
+          error: e.ok ? null : (e.error || '알 수 없음'),
+          elapsed_ms: e.ms || 0,
+          ref: p.ref || '',
+          title: p.title || '',
+          meta: p.meta || '',
+          clue_line: p.clueLine || '',
+          boxes: (p.items || []).map(function (it) {
+            var cands = [];
+            if (it.best) cands.push({ text: it.best.ch, confidence: it.best.conf, score: it.best.score, best: true, evidence: it.best.ev || [] });
+            (it.alts || []).forEach(function (a) {
+              cands.push({ text: a.ch, confidence: a.conf, score: a.score, best: false, evidence: a.ev || [] });
+            });
+            return {
+              where: it.where, context: it.context || '', note: it.note || '', clue_note: it.clueNote || '',
+              candidates: cands, links: it.links || []
+            };
+          }),
+          links: p.links || [],
+          warnings: p.warn || [],
+          notes: p.notes || [],
+          raw: e.raw || ''
+        };
+      })
+    };
+  }
+
+  function showExport() {
+    if (!lastRun) { exportBar.hidden = true; return; }
+    fallbackBox.hidden = true;
+    exportBar.hidden = false;
+    expNote.textContent = (lastRun.kind === 'batch'
+      ? '일괄 ' + lastRun.entries.length + '문장'
+      : lastRun.kind === 'doc' ? '문서 ' + (lastRun.ref || '') : '1문장')
+      + ' · ' + fmtStamp(lastRun.at)
+      + ' · 미확정 가설(원문 □ 불변) · 근거 ①~⑥ 포함';
+    copyMd.textContent = 'Markdown 보고서 복사';
+    copyMd.classList.remove('done');
+    dlJson.textContent = 'JSON 내보내기';
+    dlJson.classList.remove('done');
+  }
+
+  function hideExport() {
+    exportBar.hidden = true;
+    fallbackBox.hidden = true;
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var t = document.createElement('textarea');
+        t.value = text;
+        t.setAttribute('readonly', '');
+        t.style.position = 'fixed';
+        t.style.left = '-9999px';
+        document.body.appendChild(t);
+        t.select();
+        var ok = document.execCommand('copy');
+        t.remove();
+        if (ok) resolve(); else reject(new Error('execCommand'));
+      } catch (err) { reject(err); }
+    });
+  }
+
+  function downloadFile(name, text, mime) {
+    try {
+      var blob = new Blob([text], { type: mime });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); if (a.parentNode) a.remove(); }, 1500);
+      return true;
+    } catch (err) { return false; }
+  }
+
+  function flash(btn, text, back) {
+    btn.textContent = text;
+    btn.classList.add('done');
+    setTimeout(function () { btn.textContent = back; btn.classList.remove('done'); }, 2800);
+  }
+
+  copyMd.addEventListener('click', function () {
+    if (!lastRun) return;
+    var md = buildMarkdown(lastRun);
+    copyToClipboard(md).then(function () {
+      fallbackBox.hidden = true;
+      flash(copyMd, '복사됨 ✓ (' + md.length.toLocaleString('ko-KR') + '자)', 'Markdown 보고서 복사');
+    }).catch(function () {
+      exportFallback.value = md;
+      fallbackBox.hidden = false;
+      exportFallback.focus();
+      exportFallback.select();
+    });
+  });
+
+  dlJson.addEventListener('click', function () {
+    if (!lastRun) return;
+    var txt = JSON.stringify(buildJson(lastRun), null, 2);
+    if (downloadFile('lacuna-report-' + stampFile(lastRun.at) + '.json', txt, 'application/json;charset=utf-8')) {
+      flash(dlJson, '내려받음 ✓ ' + (txt.length / 1024).toFixed(1) + 'KB', 'JSON 내보내기');
+    } else {
+      exportFallback.value = txt;
+      fallbackBox.hidden = false;
+      exportFallback.focus();
+      exportFallback.select();
+    }
+  });
+
+  // 검수용 — 콘솔에서 내보내기 본문을 그대로 확인할 수 있게 둔다(비밀 없음).
+  window.__lacunaExport = {
+    markdown: function () { return lastRun ? buildMarkdown(lastRun) : ''; },
+    json: function () { return lastRun ? JSON.stringify(buildJson(lastRun), null, 2) : ''; },
+    run: function () { return lastRun; }
+  };
 
   // ── 이벤트 ──────────────────────────────────────────────────────
   chips.addEventListener('click', function (e) {
@@ -730,11 +1235,23 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
   presets.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('.chip') : null;
     if (!b) return;
-    ta.value = b.getAttribute('data-text') || '';
+    var txt = b.getAttribute('data-text') || '';
     ty.value = b.getAttribute('data-type') || '';
     applyClue(b.getAttribute('data-clue') || '');
-    cnt.textContent = String(ta.value.length);
     setMode('text');
+    if (textMode === 'batch') {
+      if (batchLines().length >= MAXLINES) {
+        setStatus('', '이미 ' + MAXLINES + '문장입니다 — 한 줄을 지우고 다시 눌러 주세요.');
+        return;
+      }
+      var cur = ta.value.replace(/\s+$/, '');
+      ta.value = (cur ? cur + '\n' : '') + txt;
+      refreshCount();
+      ta.focus();
+      return;
+    }
+    ta.value = txt;
+    refreshCount();
     runText();
   });
   clues.addEventListener('click', function (e) {
@@ -749,8 +1266,18 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       b.setAttribute('aria-pressed', b.getAttribute('data-clue') === '' ? 'true' : 'false');
     });
   });
+  oneMode.addEventListener('click', function () {
+    if (busy) return;
+    setTextMode('one');
+    ta.focus();
+  });
+  batchMode.addEventListener('click', function () {
+    if (busy) return;
+    setTextMode('batch');
+    ta.focus();
+  });
   goText.addEventListener('click', runText);
-  ta.addEventListener('input', function () { cnt.textContent = String(ta.value.length); });
+  ta.addEventListener('input', refreshCount);
   ta.addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runText(); }
   });
@@ -779,7 +1306,8 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     ta.value = dl.text.slice(0, MAXLEN);
     if (dl.type) ty.value = dl.type;
     applyClue(dl.clue || '');
-    cnt.textContent = String(ta.value.length);
+    setTextMode(/[\r\n]/.test(dl.text) && batchLines().length > 1 ? 'batch' : 'one');
+    refreshCount();
     runText();
   } else if (dl.id) {
     runDoc(dl.id);

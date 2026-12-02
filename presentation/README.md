@@ -4,7 +4,7 @@
 
 | 파일 | 내용 |
 |---|---|
-| [`index.html`](index.html) | 발표 허브 — 모든 자료로 가는 입구 |
+| [`index.html`](index.html) | 발표 허브 — 모든 자료로 가는 입구 ＋ **MCP 클라이언트 연결 카드**(Claude Desktop·Cursor·범용 HTTP JSON 탭·원클릭 복사·`curl` 헬스체크) |
 | [`3d.html`](3d.html) | **명동 아나모픽 3D 파사드** 발표 — 곡면 LED 33.0 m × 18.4 m · R 44 m, 휘도 기반 깊이 변위 2.55 m, 실사 아트워크 6종(인라인 WebP), 장면별 3D 돌출 조형(두루마리·문갑·인장·근대 전등·전보·문서 폭포·홀로그램 아크), 페일 로즈 피날레. 7장면 · **anime.js 타임라인**(커튼 개폐·스윕 광선·HUD 스태거·실측 카운트업) · **proton-engine 3D 파티클**(개막 금빛·반딧불·전등 스파크·황금 폭포·로즈골드 피날레) · **ola 보간**(패럴랙스·카메라 앵글·휘도 변위) |
 | [`archive_tools_3d_presentation.html`](archive_tools_3d_presentation.html) | `3d.html` 로 바로 이동하는 리다이렉트 스텁 — 예전에 배포한 주소를 살려 두기 위한 1 KB 파일(내용은 `3d.html` 하나만 정본) |
 | [`gallery-3d.html`](gallery-3d.html) | **203편 3D 가상 전시관** — 한옥 서원 복도·홀에 203점의 액자, WASD 이동·액자 클릭으로 전시·활동지 연결 |
@@ -28,13 +28,13 @@ python3 tools/web-ui-audit.py                     # 기본 4곳(운영)
 python3 tools/web-ui-audit.py --width 360 --height 800
 ```
 
-2026-12-01 운영 실측 — 4/4곳 PASS.
+2026-12-01 운영 실측 — 4/4곳 PASS. 2026-12-02 v1.2.1(일괄 분석·내보내기·연결 카드) 로컬 3/3 PASS.
 
 | 페이지 | 390×844 | 비고 |
 |---|---|---|
 | `presentation/index.html` | PASS | 8~10px 라벨을 11~12px로, 문장 속 링크에 누를 높이 |
 | `presentation/deck.html` | PASS | 16:9 슬라이드를 통째로 줄여 보여 주는 문서 — 화면에 꽉 맞게 줄이고(`#stage` fixed · visualViewport 기준) 손 화면에는 "두 손가락으로 확대 · 기획서 PDF" 안내 |
-| `presentation/lacuna.html` | PASS | 문서·편·직접 입력 세 모드 — 딥링크 `?id=`·`?ep=`, 넘침·겹침 0 |
+| `presentation/lacuna.html` | PASS | 문서·편·직접 입력 세 모드 ＋ **일괄 분석**(줄바꿈 10문장)·**Markdown 복사·JSON 내보내기** — 딥링크 `?id=`·`?ep=`·`?text=`(여러 줄이면 일괄), 넘침·겹침 0 |
 | `examples/museum.html#ep17` | PASS | 좁은 화면에서 안내 문구 두 줄 허용 |
 | `archive-tools-mcp.vercel.app` | PASS | 바닥 출처 링크에 누를 높이 |
 

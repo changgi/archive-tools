@@ -24,7 +24,7 @@ Claude 플러그인(`plugins/aks-archive-harvester`)은 그대로입니다.
 | | `curation_timeline` | 726건 연표(1403–2000) |
 | | `curation_quotes` | 문서 위 문장 763곳 — "현대어(原文)" 쌍 |
 | | `doc_type` | 문서 유형 사전(79항목) + 유형별 실제 문서 |
-| | `curation_lacuna` | 훼손 빈칸(□) **추정 후보** — 근거 5종 · 신뢰도 · 출처(EP.xx#y) · 원문 이미지. 원문은 고치지 않음 |
+| | `curation_lacuna` | 훼손 빈칸(□) **추정 후보** — 근거 6종 · 신뢰도 · 출처(EP.xx#y) · 원문 이미지. 원문은 고치지 않음 |
 | | `curation_stats` | 규모 · 분포 · 데이터 지문 |
 | 실시간 | `aks_catalog` | 한국고문서자료관 소장처 173곳 |
 | | `aks_find` | 이름으로 소장처 찾기 |
@@ -35,7 +35,7 @@ Claude 플러그인(`plugins/aks-archive-harvester`)은 그대로입니다.
 
 훼손·마모로 읽지 못한 `□`에 대해 **원문은 그대로 두고** 근거·신뢰도·출처·원문 이미지가 붙은
 가설만 냅니다. 근거는 ① 관용구·서간 투식 ② 날짜·간지·관직·수량 정형 ③ 전거 ④ 같은 데이터셋
-다른 문서와의 문맥 교차 ⑤ 원문 이미지(사람이 확인) 다섯 가지입니다.
+다른 문서와의 문맥 교차 ⑤ 원문 이미지(사람이 확인) ⑥ 잔획·부수 단서(`partial_clue`) 여섯 가지입니다.
 
 - 엔진: `lib/lacuna.js` (파이썬 `plugins/lacuna-inference/…/scripts/lacuna_infer.py` 를 그대로 옮긴 것 — 748문서 808자리 실측 대조 0건 불일치)
 - 규칙 사전의 단일 출처: `plugins/lacuna-inference/skills/lacuna-inference/references/patterns.md`

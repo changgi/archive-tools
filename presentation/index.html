@@ -148,6 +148,36 @@ footer a{color:var(--paper-2)}
 footer a:hover{color:var(--gold-l)}
 .sep{color:rgba(224,180,120,.3)}
 
+/* MCP 연결 설정 */
+.connect{border:1px solid rgba(224,180,120,.18);border-radius:4px;background:rgba(20,18,14,.5);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:clamp(16px,3vw,24px)}
+.connect .ep{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:0 0 14px;
+  border-bottom:1px solid rgba(224,180,120,.14);margin:0 0 14px}
+.connect .ep .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.connect .ep code{font-size:12.5px;word-break:break-all;padding:4px 7px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.tabs button{appearance:none;cursor:pointer;font:inherit;font-size:12.5px;color:var(--paper-2);
+  background:rgba(255,255,255,.02);border:1px solid rgba(224,180,120,.2);border-radius:999px;
+  padding:8px 13px;min-height:38px;transition:background .2s,border-color .2s,color .2s}
+.tabs button:hover{color:var(--gold-l);border-color:rgba(224,180,120,.5)}
+.tabs button[aria-selected="true"]{background:rgba(224,180,120,.18);border-color:rgba(224,180,120,.62);
+  color:#fff;font-weight:600}
+.snippet .cap,.curlrow .cap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 8px}
+.snippet .cap span,.curlrow .cap span{font-size:12.5px;color:var(--muted);line-height:1.6}
+.snippet pre,.curlrow pre{margin:0;padding:14px;border-radius:6px;background:#0B0A08;
+  border:1px solid rgba(224,180,120,.18);overflow-x:auto;font-family:var(--mono);font-size:12.5px;
+  line-height:1.8;color:var(--paper-2);white-space:pre;tab-size:2}
+.curlrow pre{white-space:pre-wrap;word-break:break-all}
+.copy{appearance:none;cursor:pointer;font:inherit;font-size:12px;color:var(--paper);
+  background:rgba(224,180,120,.1);border:1px solid rgba(224,180,120,.42);border-radius:999px;
+  padding:7px 13px;min-height:34px;margin-left:auto;transition:background .2s,border-color .2s,color .2s}
+.copy:hover{background:rgba(224,180,120,.2);border-color:rgba(224,180,120,.7)}
+.copy.done{color:#8FE0B4;border-color:rgba(143,224,180,.55);border-style:solid}
+.curlrow{margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(224,180,120,.14)}
+.connect .tip{margin:14px 0 0;font-size:12.5px;color:var(--muted);line-height:1.85}
+.connect .tip b{color:var(--paper-2);font-weight:600}
+.connect .tip code{font-size:12px}
+
 /* 히어로 오른쪽 장식 — 겹친 한지와 금테 */
 .hero{min-height:0}
 .hero-art{position:absolute;right:clamp(18px,4vw,54px);top:50%;transform:translateY(-50%);
@@ -178,6 +208,9 @@ footer a:hover{color:var(--gold-l)}
   .eyebrow,.hero .tag,.sec-head span,.card .kind{font-size:11.5px;letter-spacing:.14em}
   .chapters li span{font-size:11.5px}
   .card .meta{font-size:12px}
+  .connect .ep .lbl{font-size:11.5px}
+  .snippet pre,.curlrow pre{font-size:12px;padding:12px}
+  .copy{margin-left:0;min-height:40px}
   .hero p{font-size:15px;line-height:1.85}
   .card p{font-size:14px}
   .note{font-size:14.5px;line-height:1.9}
@@ -257,8 +290,9 @@ footer a:hover{color:var(--gold-l)}
         심사위원이 이 자리에서 바로 눌러 보고, 운영 중인 MCP 서버(<code>curation_lacuna</code>)가
         실제로 답하는 것을 확인할 수 있습니다. 코퍼스에 없는 한문은 <b>「직접 한문 입력 테스트」</b>에
         <code>□</code>를 넣어 바로 추론할 수 있고, 흐릿하게 남은 부수·총획(<code>氵</code>·<code>亻</code>·<code>艹</code>·<code>10획</code>)을
-        <b>⑥ 잔획·부수 단서</b>로 주면 보이는 획과 어긋나는 후보를 뒤로 보냅니다. <code>?id=EP.145#1</code>·<code>?ep=2</code>·<code>?text=…&amp;clue=氵</code> 주소로
-        그 문서·편·입력이 바로 열립니다. 원문의 □는 한 글자도 고치지 않습니다.</p>
+        <b>⑥ 잔획·부수 단서</b>로 주면 보이는 획과 어긋나는 후보를 뒤로 보냅니다. 여러 문장은 줄바꿈으로 붙여 넣어
+        <b>일괄 분석</b>(최대 10문장)하고, 결과는 <b>Markdown 보고서</b>로 복사하거나 <b>JSON</b>으로 내려받아 논문·노트에 바로 씁니다.
+        <code>?id=EP.145#1</code>·<code>?ep=2</code>·<code>?text=…&amp;clue=氵</code> 주소로 그 문서·편·입력이 바로 열립니다. 원문의 □는 한 글자도 고치지 않습니다.</p>
       <ol class="chapters">
         <li><span>01</span>기일 날짜 · 陰曆八月二十⟦□⟧行</li>
         <li><span>02</span>겸임 관직 · 兼⟦□□⟧使</li>
@@ -266,10 +300,48 @@ footer a:hover{color:var(--gold-l)}
         <li><span>04</span>191건 문서 선택기 · ?id= 딥링크</li>
         <li><span>05</span>직접 한문 입력 테스트 — 임의 텍스트 즉시 추론</li>
         <li><span>06</span>잔획·부수 단서 — 氵·亻·艹·1획으로 후보 좁히기</li>
-        <li><span>07</span>실시간 MCP 응답</li>
+        <li><span>07</span>일괄 분석 — 줄바꿈 최대 10문장을 한 화면에</li>
+        <li><span>08</span>Markdown 보고서 · JSON 내보내기</li>
+        <li><span>09</span>실시간 MCP 응답</li>
       </ol>
       <span class="go">체험관 열기</span>
     </a>
+
+    <div class="sec-head"><h2>MCP 클라이언트 연결</h2><span>CONNECT</span></div>
+    <p class="sec-note">심사위원·실사용자가 지금 자기 에이전트에 이 서버를 붙여 13종 도구를 직접 시험할 수 있습니다. 가입·키·설치 없이 아래 설정을 복사해 붙여 넣으면 되고(공개 HTTPS · 인증 없음 · 읽기 전용), 붙인 뒤 “EP.145#1의 빈칸을 추정해 줘”라고 한 번 물어 보면 됩니다.</p>
+
+    <section class="connect" aria-label="MCP 클라이언트 연결 설정">
+      <div class="ep">
+        <span class="lbl">Endpoint</span>
+        <code id="epUrl">https://archive-tools-mcp.vercel.app/api/mcp</code>
+        <button type="button" class="copy" id="copyEp">URL 복사</button>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="클라이언트별 설정">
+        <button type="button" role="tab" id="tabClaude" aria-selected="true" data-pane="claude">Claude Desktop</button>
+        <button type="button" role="tab" id="tabCursor" aria-selected="false" data-pane="cursor">Cursor</button>
+        <button type="button" role="tab" id="tabHttp" aria-selected="false" data-pane="http">범용 HTTP MCP (JSON)</button>
+      </div>
+
+      <div class="snippet">
+        <div class="cap">
+          <span id="paneCap"></span>
+          <button type="button" class="copy" id="copyPane">설정 복사</button>
+        </div>
+        <pre id="paneCode" tabindex="0" aria-labelledby="paneCap"></pre>
+      </div>
+
+      <div class="curlrow">
+        <div class="cap">
+          <span>헬스체크 — 도구 13종·데이터 지문이 한 번에 돌아옵니다</span>
+          <button type="button" class="copy" id="copyCurl">명령 복사</button>
+        </div>
+        <pre id="curlCode" tabindex="0"></pre>
+      </div>
+
+      <p class="tip" id="connectTip"></p>
+      <p class="tip"><b>붙인 뒤 바로 해 볼 것</b> — “archive-tools로 EP.02#2의 陰曆八月二十□行 빈칸을 추정해 줘” · “兼□□使爲差定事를 전령으로 보고 후보를 줘” · “빈칸 추정 결과를 Markdown으로 정리해 줘”</p>
+    </section>
 
     <div class="sec-head"><h2>발표 · 제출 서류</h2><span>FILES</span></div>
     <p class="sec-note">웹으로 보는 판과 내려받는 판이 같은 내용입니다. 발표장 네트워크가 불안하거나 행사장 PC를 쓰신다면 PPTX·PDF를 미리 내려받아 두세요.</p>
@@ -320,7 +392,7 @@ footer a:hover{color:var(--gold-l)}
       <a class="card" href="lacuna.html">
         <span class="kind">신규 · 13번째 도구 체험</span>
         <h3>빈칸(□) 추정 체험관</h3>
-        <p>대표 사례를 누르면 운영 서버의 <code>curation_lacuna</code>를 브라우저에서 바로 호출해 문맥·후보·신뢰도·근거·원문 IIIF 이미지를 보여 줍니다. 191건 문서 선택기, <b>직접 한문 입력 테스트</b>(임의 텍스트·최대 2,000자), <b>⑥ 잔획·부수 단서</b> 선택 칩(氵·亻·訁·辶·日·木·艹·忄)과 직접 입력(예: 石·삼수변·8획), ?id=·?ep=·?text=·?clue= 딥링크, 3D 전시관 각 편에서 이어지는 「빈칸 근거」, 오프라인 대체 안내 포함.</p>
+        <p>대표 사례를 누르면 운영 서버의 <code>curation_lacuna</code>를 브라우저에서 바로 호출해 문맥·후보·신뢰도·근거·원문 IIIF 이미지를 보여 줍니다. 191건 문서 선택기, <b>직접 한문 입력 테스트</b>(임의 텍스트·최대 2,000자), <b>일괄 분석</b>(줄바꿈 최대 10문장을 순서대로 한 화면에), <b>⑥ 잔획·부수 단서</b> 선택 칩(氵·亻·訁·辶·日·木·艹·忄)과 직접 입력(예: 石·삼수변·8획), <b>Markdown 보고서 복사·JSON 내보내기</b>(미확정 가설(원문 □ 불변)과 적용된 근거 ①~⑥ 포함), ?id=·?ep=·?text=·?clue= 딥링크, 3D 전시관 각 편에서 이어지는 「빈칸 근거」, 오프라인 대체 안내 포함.</p>
         <span class="meta"><span>라이브 MCP 호출</span><span class="dl">체험</span></span>
       </a>
 
@@ -389,5 +461,96 @@ footer a:hover{color:var(--gold-l)}
     <span>문의 chgsong@naver.com</span>
   </footer>
 </div>
+
+<script>
+(function () {
+  'use strict';
+  var ENDPOINT = 'https://archive-tools-mcp.vercel.app/api/mcp';
+  var CONFIG = {
+    claude: { mcpServers: { 'archive-tools': { command: 'npx', args: ['-y', 'mcp-remote', ENDPOINT] } } },
+    cursor: { mcpServers: { 'archive-tools': { url: ENDPOINT } } },
+    http: { mcpServers: { 'archive-tools': { type: 'http', url: ENDPOINT } } }
+  };
+  var PANES = {
+    claude: {
+      cap: 'claude_desktop_config.json — 설정 → 개발자 → 설정 편집 (또는 커넥터 → 사용자 지정 커넥터에 URL만)',
+      tip: 'Claude Desktop은 <b>설정 → 커넥터 → 사용자 지정 커넥터 추가</b>에 위 Endpoint URL만 넣어도 바로 붙습니다(인증 없음). 설정 파일 쪽은 <code>type: http</code>를 읽지 않아 <code>mcp-remote</code> 다리를 씁니다 — Node.js 18 이상 필요. macOS <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> · Windows <code>%APPDATA%\\Claude\\claude_desktop_config.json</code>. 바꾼 뒤에는 앱을 완전히 끄고 다시 열어야 도구 목록에 나타납니다.'
+    },
+    cursor: {
+      cap: '.cursor/mcp.json — 프로젝트에 두거나 Cursor Settings → MCP',
+      tip: 'Cursor는 원격 서버를 <code>url</code>로 바로 붙입니다. 저장한 뒤 Settings → MCP에서 <b>archive-tools</b>가 초록불인지 확인하고, 채팅에서 “빈칸을 추정해 줘”라고 물으면 됩니다.'
+    },
+    http: {
+      cap: '범용 — Claude Code .mcp.json · VS Code · Streamable HTTP를 받는 모든 클라이언트',
+      tip: '한 줄로 붙이려면 <code>claude mcp add --transport http archive-tools https://archive-tools-mcp.vercel.app/api/mcp</code>. 서버는 stateless라 세션·키가 필요 없고, 같은 요청에는 언제나 같은 바이트로 답합니다.'
+    }
+  };
+  var CURL = [
+    'curl -sS ' + ENDPOINT + ' \\',
+    "  -H 'Content-Type: application/json' \\",
+    "  -H 'Accept: application/json, text/event-stream' \\",
+    '  -d \'{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"health","arguments":{}}}\''
+  ].join('\n');
+
+  var paneCode = document.getElementById('paneCode');
+  var paneCap = document.getElementById('paneCap');
+  var connectTip = document.getElementById('connectTip');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs button'));
+  var current = 'claude';
+
+  function render(key) {
+    current = key;
+    tabs.forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-pane') === key ? 'true' : 'false'); });
+    paneCap.textContent = PANES[key].cap;
+    paneCode.textContent = JSON.stringify(CONFIG[key], null, 2);
+    connectTip.innerHTML = PANES[key].tip;
+  }
+
+  function flash(btn, back) {
+    btn.textContent = '복사됨 ✓';
+    btn.classList.add('done');
+    setTimeout(function () { btn.textContent = back; btn.classList.remove('done'); }, 2200);
+  }
+
+  function fallbackCopy(text, btn, back) {
+    try {
+      var t = document.createElement('textarea');
+      t.value = text;
+      t.style.position = 'fixed';
+      t.style.left = '-9999px';
+      document.body.appendChild(t);
+      t.select();
+      var ok = document.execCommand('copy');
+      t.remove();
+      if (ok) flash(btn, back); else btn.textContent = '복사가 막혔습니다';
+    } catch (err) { btn.textContent = '복사가 막혔습니다'; }
+  }
+
+  function copy(text, btn, back) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { flash(btn, back); },
+        function () { fallbackCopy(text, btn, back); });
+    } else {
+      fallbackCopy(text, btn, back);
+    }
+  }
+
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () { render(b.getAttribute('data-pane')); });
+  });
+  document.getElementById('copyPane').addEventListener('click', function () {
+    copy(JSON.stringify(CONFIG[current], null, 2), this, '설정 복사');
+  });
+  document.getElementById('copyCurl').addEventListener('click', function () {
+    copy(CURL, this, '명령 복사');
+  });
+  document.getElementById('copyEp').addEventListener('click', function () {
+    copy(ENDPOINT, this, 'URL 복사');
+  });
+
+  document.getElementById('curlCode').textContent = CURL;
+  render('claude');
+})();
+</script>
 </body>
 </html>
