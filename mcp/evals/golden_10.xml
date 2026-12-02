@@ -1,5 +1,5 @@
 <evaluation>
-  <!-- archive-tools MCP · 골든 10문항 · mcp-builder 규격(독립·읽기 전용·다단계·단일 정답·시간 불변) -->
+  <!-- archive-tools MCP · 골든 15문항 · mcp-builder 규격(독립·읽기 전용·다단계·단일 정답·시간 불변) -->
   <qa_pair>
     <question>1800년 이전에 발급된 홍패 가운데 가장 이른 문서는 몇 번째 편의 몇 번째 문서인가?</question>
     <answer>EP.62#1</answer>
@@ -39,5 +39,25 @@
   <qa_pair>
     <question>curation_stats와 health가 말하는 데이터 지문(SHA-256)은 같은가? 그리고 자료관 실시간 접속은?</question>
     <answer>5fe988d21f83</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>흐릿하게 '1획'만 남은 자리 — 崇禎紀元後四乙卯三月□日에서 엔진은 어떤 글자를 앞에 놓고, 그 근거를 ⑥으로 표시하는가?</question>
+    <answer>一 · 중간</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>보이는 흔적이 氵(물수변)인데 陰曆八月二十□行의 후보가 日이라면, 엔진은 단서를 어떻게 다루는가?</question>
+    <answer>日 · 끼워 맞추지 않음</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>코퍼스에 없는 兼□□使爲差定事를 '전령'으로 넣으면 어떤 후보가 나오고, ④ 코퍼스 교차는 어느 문서를 가리키는가?</question>
+    <answer>防禦 · EP.145#3</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>EP.145에서 □가 있는 문서는 모두 몇 건이며, 그 첫 문서의 최우선 후보는 무엇인가?</question>
+    <answer>3건 · 防禦</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>코퍼스 전체(원문+판독문)에서 본문 빈칸은 모두 몇 자리·몇 글자이며, 해설·범례 기호만 있는 문서는 따로 어떻게 알리는가?</question>
+    <answer>756자리 · 1059자</answer>
   </qa_pair>
 </evaluation>
