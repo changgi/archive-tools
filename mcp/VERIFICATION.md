@@ -1392,6 +1392,9 @@ $ python3 mcp/scripts/sync_lacuna_rules.py --check    → 규칙 77개 · 전거
 | deploy-prebuilt | [46820563611](https://github.com/changgi/archive-tools/actions/runs/46820563611) | success |
 | pages | [46820562188](https://github.com/changgi/archive-tools/actions/runs/46820562188) | success |
 | selftest(수동 실행) | [46821373201](https://github.com/changgi/archive-tools/actions/runs/46821373201) | success |
+| `58d27136` 19절 문서 — mcp | [46821512248](https://github.com/changgi/archive-tools/actions/runs/46821512248) | success |
+| | deploy-prebuilt | [46821512287](https://github.com/changgi/archive-tools/actions/runs/46821512287) | success |
+| | pages | [46821510930](https://github.com/changgi/archive-tools/actions/runs/46821510930) | success |
 
 실패한 두 커밋과 고친 내용(기록으로 남깁니다) — `c72bcdc6` mcp: `ci-verify.mjs`가 `core.js`를 import해
 `process.cwd()/data/curation.json`(저장소 루트)을 읽어 ENOENT. → `data.episodes`를 직접 씁다. `b484d988` mcp:
