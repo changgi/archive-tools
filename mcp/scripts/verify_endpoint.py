@@ -69,6 +69,19 @@ class Probe:
         raw = json.dumps(res, ensure_ascii=False, sort_keys=True).encode()
         return txt, dt, hashlib.sha256(raw).hexdigest()[:12], bool(res.get('isError'))
 
+    def prompt(self, name, args=None):
+        res, dt, _ = self.rpc('prompts/get', {'name': name, 'arguments': args or {}})
+        txt = '\n'.join(m.get('content', {}).get('text', '') for m in res.get('messages', [])
+                        if (m.get('content') or {}).get('type') == 'text')
+        raw = json.dumps(res, ensure_ascii=False, sort_keys=True).encode()
+        return txt, dt, hashlib.sha256(raw).hexdigest()[:12], not txt
+
+    def resource(self, uri):
+        res, dt, _ = self.rpc('resources/read', {'uri': uri})
+        txt = '\n'.join(c.get('text', '') for c in res.get('contents', []))
+        raw = json.dumps(res, ensure_ascii=False, sort_keys=True).encode()
+        return txt, dt, hashlib.sha256(raw).hexdigest()[:12], not txt
+
     def check(self, label, fn, repeat=1, expect=None, stable=True):
         texts, times, hashes = [], [], []
         err = ''
@@ -128,6 +141,28 @@ def main():
             bad.append(t['name'] + '(설명 1024자 초과)')
     p.results.append(('tools/list (13종 · readOnly/idempotent · openWorld=aks_* 3종 · 설명 ≤1024자)', len(tools) == 13 and not bad, 0, dt, 1, ','.join(bad)))
 
+    # 2-b) prompts/list — 도구 계약과 별개로, 프롬프트는 "안내문"만 준다(자동 실행 없음)
+    res, dt, _ = p.rpc('prompts/list', {})
+    prompts = res.get('prompts') or []
+    want_prompts = {'lacuna-verify', 'episode-curation', 'lineage-trace', 'archive-cross-check'}
+    got_prompts = {q.get('name') for q in prompts}
+    print(f'prompts/list: {len(prompts)}종 — {sorted(got_prompts)}')
+    p.results.append(('prompts/list (4종 · 이름 일치 · 설명 있음 · 인자 스키마)',
+                      len(prompts) == 4 and got_prompts == want_prompts
+                      and all(q.get('description') and isinstance(q.get('arguments', []), list) for q in prompts),
+                      0, dt, 1, ','.join(sorted(want_prompts - got_prompts))))
+
+    # 2-c) resources/list — 정적 안내문 2종
+    res, dt, _ = p.rpc('resources/list', {})
+    resources = res.get('resources') or []
+    want_res = {'archive://corpus/overview', 'archive://lacuna/methodology'}
+    got_res = {r.get('uri') for r in resources}
+    print(f'resources/list: {len(resources)}종 — {sorted(got_res)}')
+    p.results.append(('resources/list (2종 · uri 일치 · mimeType text/markdown)',
+                      len(resources) == 2 and got_res == want_res
+                      and all(r.get('mimeType') == 'text/markdown' for r in resources),
+                      0, dt, 1, ','.join(sorted(want_res - got_res))))
+
     N = a.repeat
     p.check('curation_search("유관순") — 데이터에 없을 때 정직한 0건 안내', lambda: p.tool('curation_search', {'query': '유관순'}), N, expect='맞는 문서가 없습니다')
     p.check('curation_search("송준길") — 번호 전 예시로 자동 확장', lambda: p.tool('curation_search', {'query': '송준길'}), N, expect='번호 전 기획 예시')
@@ -162,6 +197,26 @@ def main():
     p.check('aks_catalog(group="문중", region="경주")', lambda: p.tool('aks_catalog', {'group': '문중', 'region': '경주'}), N, expect='소장처')
     p.check('aks_find("독락당")', lambda: p.tool('aks_find', {'query': '독락당'}), N, expect='독락당')
     p.check('health()', lambda: p.tool('health'), N, expect='데이터 지문')
+
+    # 3) 프롬프트·리소스 — 도구 13종과 별개 경로(prompts/get · resources/read)도 실제로 응답하는지
+    p.check('prompts/get lacuna-verify(doc=EP.145#1) — 4단계 검증 워크플로',
+            lambda: p.prompt('lacuna-verify', {'doc': 'EP.145#1'}), N,
+            expect=('curation_lacuna', 'curation_item', 'aks_manifest', '미확정 참고용'))
+    p.check('prompts/get episode-curation(query=임진왜란) — 전시·3D까지 연결',
+            lambda: p.prompt('episode-curation', {'query': '임진왜란'}), N,
+            expect=('curation_episode', 'curation_timeline', 'museum.html'))
+    p.check('prompts/get lineage-trace(person=최진립) — 세대별 추적',
+            lambda: p.prompt('lineage-trace', {'person': '최진립'}), N,
+            expect=('curation_people', 'curation_quotes', '동명이인'))
+    p.check('prompts/get archive-cross-check(doc=EP.31#5) — 자료관 원문 대조',
+            lambda: p.prompt('archive-cross-check', {'doc': 'EP.31#5'}), N,
+            expect=('aks_find', 'aks_manifest', 'archive.aks.ac.kr'))
+    p.check('resources/read archive://corpus/overview',
+            lambda: p.resource('archive://corpus/overview'), N,
+            expect=('코퍼스 개요', '도구 13종', '24KB'))
+    p.check('resources/read archive://lacuna/methodology',
+            lambda: p.resource('archive://lacuna/methodology'), N,
+            expect=('여섯 가지 근거', '원문 불변', '신뢰도'))
     if not a.skip_live:
         p.check('aks_manifest("경주 옥산 여주이씨 독락당", limit=10, pages=3)',
                 lambda: p.tool('aks_manifest', {'name': '경주 옥산 여주이씨 독락당', 'limit': 10, 'pages': 3}), 1, expect='문서')

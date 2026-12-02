@@ -180,6 +180,29 @@ CASES = [
      ['직접 입력'], 'all'),
 ]
 
+# (이름, method, params, 기대 — 본문/오류에서 찾을 조각들, 'all'|'any')
+# 프롬프트·리소스도 도구와 같은 HTTP 경로를 타지만 실패 방식이 다르다 — 없는 이름·필수 인자 누락이
+# 서버 오류(500)가 아니라 JSON-RPC 오류/한국어 안내로 끝나야 한다.
+METHOD_CASES = [
+    ('prompts/list 인자 없이', 'prompts/list', {}, ['lacuna-verify', 'archive-cross-check'], 'all'),
+    ('prompts/get 설정한 프롬프트 4종', 'prompts/get', {'name': 'lacuna-verify', 'arguments': {}},
+     ['curation_lacuna', '미확정 참고용'], 'all'),
+    ('prompts/get episode-curation 인자 없음', 'prompts/get', {'name': 'episode-curation', 'arguments': {}},
+     ['아직 주제가 없습니다', 'curation_search'], 'all'),
+    ('prompts/get 없는 프롬프트', 'prompts/get', {'name': '없는프롬프트', 'arguments': {}},
+     ['not found', 'Unknown', 'Invalid', '-32602'], 'any'),
+    ('prompts/get 필수 인자 누락(lineage-trace)', 'prompts/get', {'name': 'lineage-trace', 'arguments': {}},
+     ['Invalid', 'required', 'person', '-32602'], 'any'),
+    ('prompts/get 잘못된 인자 형식', 'prompts/get', {'name': 'archive-cross-check', 'arguments': {'doc': 123}},
+     ['Invalid', 'expected', 'EP.', '-32602'], 'any'),
+    ('resources/list 인자 없이', 'resources/list', {}, ['archive://corpus/overview', 'archive://lacuna/methodology'], 'all'),
+    ('resources/read 없는 uri', 'resources/read', {'uri': 'archive://nope/none'},
+     ['not found', 'Resource', '-32002'], 'any'),
+    # SDK는 uri를 소문자로 맞춰 찾는다 — 통신 규약상 오류가 아니라 정상 응답이 오는 것이 맞다
+    ('resources/read uri 대소문자 섞임', 'resources/read', {'uri': 'ARCHIVE://corpus/overview'},
+     ['코퍼스 개요', '도구 13종'], 'all'),
+]
+
 
 def latency_runs(c, per_tool, n, skip_live):
     reps = {
@@ -252,6 +275,34 @@ def main():
         if not ok:
             bad += 1
         print(f'{"PASS" if ok else "FAIL"}  {label:34s} {r["ms"]:>5}ms {r["bytes"]:>6}B  {show(r, 120)}')
+
+    # 프롬프트·리소스 — prompts/list·get, resources/list·read 도 같은 방식으로 엣지를 본다
+    for label, method, params, wants, mode in METHOD_CASES:
+        st, msg, dt = c.rpc(method, params)
+        if 'error' in msg:
+            hay = f'{msg["error"].get("code")} {msg["error"].get("message")}'
+            status = 'rpc-error'
+        elif method == 'prompts/get':
+            res = msg.get('result') or {}
+            hay = '\n'.join(m.get('content', {}).get('text', '') for m in res.get('messages', []))
+            status = 'ok'
+        elif method == 'resources/read':
+            res = msg.get('result') or {}
+            hay = '\n'.join(cn.get('text', '') for cn in res.get('contents', []))
+            status = 'ok'
+        else:
+            res = msg.get('result') or {}
+            hay = json.dumps(res, ensure_ascii=False)
+            status = 'ok'
+        hit = all(w in hay for w in wants) if mode == 'all' else any(w in hay for w in wants)
+        ok = hit and st == 200
+        rows.append({'label': label, 'tool': method, 'args': params, 'ok': ok, 'http': st,
+                     'status': status, 'ms': round(dt * 1000), 'bytes': len(hay.encode()),
+                     'sample': ' '.join(hay.split())[:170]})
+        if not ok:
+            bad += 1
+        print(f'{"PASS" if ok else "FAIL"}  {label:34s} {round(dt * 1000):>5}ms {len(hay.encode()):>6}B  '
+              f'{" ".join(hay.split())[:120]}')
 
     print(f'\n— 응답 시간 (도구별 {a.repeat}회 · ms)')
     lat = latency_runs(c, None, a.repeat, a.skip_live)

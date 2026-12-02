@@ -16,7 +16,8 @@ await client.connect(transport);
 const sv = client.getServerVersion();
 ok(`initialize — ${sv?.name}/${sv?.version}`);
 const caps = client.getServerCapabilities();
-ok(`capabilities — tools=${!!caps?.tools}`);
+ok(`capabilities — tools=${!!caps?.tools} prompts=${!!caps?.prompts} resources=${!!caps?.resources}`);
+(!caps?.prompts || !caps?.resources) && bad('capabilities에 prompts·resources가 없습니다');
 
 const { tools } = await client.listTools();
 tools.length === 13 ? ok(`tools/list ${tools.length}종`) : bad(`tools/list ${tools.length}종`);
@@ -44,6 +45,24 @@ for (const [name, args, must] of calls) {
   else if (bytes > 23800) bad(`${name} — ${bytes}B (24KB 초과)`);
   else ok(`${name} ${bytes}B · ${Date.now() - t0}ms`);
 }
+
+// 프롬프트 · 리소스 — 도구와 별개 경로도 실제 SDK 클라이언트로 확인
+const { prompts } = await client.listPrompts();
+prompts.length === 4 ? ok(`prompts/list ${prompts.length}종 — ${prompts.map((p) => p.name).join(', ')}`)
+  : bad(`prompts/list ${prompts.length}종`);
+const pg = await client.getPrompt({ name: 'lacuna-verify', arguments: { doc: 'EP.145#1' } });
+const pgText = (pg.messages || []).map((m) => m.content?.text || '').join('\n');
+pgText.includes('curation_lacuna') && pgText.includes('aks_manifest')
+  ? ok(`prompts/get lacuna-verify ${Buffer.byteLength(pgText)}B`)
+  : bad('prompts/get lacuna-verify 본문이 예상과 다름');
+const { resources } = await client.listResources();
+resources.length === 2 ? ok(`resources/list ${resources.length}종 — ${resources.map((r) => r.uri).join(', ')}`)
+  : bad(`resources/list ${resources.length}종`);
+const rr = await client.readResource({ uri: 'archive://corpus/overview' });
+const rrText = (rr.contents || []).map((c) => c.text || '').join('\n');
+rrText.includes('756자리') && rrText.includes('도구 13종')
+  ? ok(`resources/read corpus/overview ${Buffer.byteLength(rrText)}B`)
+  : bad('resources/read corpus/overview 본문이 예상과 다름');
 
 // 같은 호출 두 번 → 같은 텍스트
 const a = (await client.callTool({ name: 'curation_search', arguments: { query: '혼인', limit: 5 } })).content[0].text;

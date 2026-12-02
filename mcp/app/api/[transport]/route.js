@@ -3,6 +3,8 @@
 //             curation_lacuna — 훼손 빈칸(□) 추정 후보(관용구·정형·전거·코퍼스 교차·원문 이미지)
 //   실시간  : aks_*       — 한국고문서자료관(archive.aks.ac.kr) 소장처·문서 트리 읽기
 //   도구 13종 · 전 도구 readOnly / idempotent · openWorld는 aks_*(실시간 자료관 조회) 3종만 · 응답 24KB 한도 · 같은 입력 → 같은 바이트
+//   프롬프트 4종(lacuna-verify · episode-curation · lineage-trace · archive-cross-check) ·
+//   리소스 2종(archive://corpus/overview · archive://lacuna/methodology) — 둘 다 정적 안내문이고 도구를 대신 실행하지 않는다.
 import { z } from 'zod';
 import { createMcpHandler } from 'mcp-handler';
 import {
@@ -12,7 +14,7 @@ import {
 } from '../../../lib/core.js';
 import { text, clamp, cut, oneLine, excerpt } from '../../../lib/text.js';
 import {
-  buildCorpus, buildCitationCorpus, lacunaToolText,
+  buildCorpus, buildCitationCorpus, lacunaToolText, lacunaPositions, isLegend, BOXES,
 } from '../../../lib/lacuna.js';
 import * as aks from '../../../lib/aks.js';
 
@@ -138,6 +140,123 @@ const pickField = (v) => {
   if (['original', 'read', 'all'].includes(s)) return { value: s };
   return { error: `${LACUNA_FIELD_HELP}(받은 값 '${v}').` };
 };
+
+// ── 프롬프트·리소스 — MCP 풀스펙(prompts/list · prompts/get · resources/list · resources/read) ──
+// mcp-handler 1.1.0은 @modelcontextprotocol/sdk 1.26.0의 McpServer를 그대로 넘겨 주므로
+// server.prompt(name, description, argsSchema, cb) · server.resource(name, uri, metadata, cb) 를
+// 쓸 수 있다(초기화 응답의 capabilities 에 prompts·resources 가 자동으로 붙는다).
+// 도구 13종의 계약(24KB 한도·바이트 결정성·readOnly/idempotent/openWorld)은 건드리지 않고,
+// 프롬프트는 "어떤 순서로 도구를 부르면 되는가"를 알려 주는 안내문만 돌려 준다(자동 실행 없음).
+const PROMPTS = ['lacuna-verify', 'episode-curation', 'lineage-trace', 'archive-cross-check'];
+const RESOURCES = ['archive://corpus/overview', 'archive://lacuna/methodology'];
+
+// 빈칸 현황은 데이터셋을 한 번만 훑어 센다(엔진 분석 없이 자리·글자만 세므로 차갑게 시작해도 빠르다)
+let _overview = null;
+function lacunaOverview() {
+  if (_overview) return _overview;
+  let docs = 0;
+  let slots = 0;
+  let boxes = 0;
+  let legend = 0;
+  for (const d of DOCS) {
+    let n = 0;
+    let b = 0;
+    for (const f of ['original', 'read']) {
+      const t = d[f] || '';
+      if (!t || !/[□▢]/.test(t)) continue;
+      for (const pos of lacunaPositions(t, BOXES)) {
+        if (isLegend(t, pos)) { legend += 1; continue; }
+        n += 1;
+        b += pos.run;
+      }
+    }
+    if (n) {
+      docs += 1;
+      slots += n;
+      boxes += b;
+    }
+  }
+  _overview = { docs, slots, boxes, legend };
+  return _overview;
+}
+
+const promptsFor = (lines) => ({
+  messages: [{ role: 'user', content: { type: 'text', text: lines.filter((x) => x !== '').join('\n') } }],
+});
+
+const RESOURCE_OVERVIEW = () => {
+  const ov = lacunaOverview();
+  return [
+    '# 「고문서 한 장」 코퍼스 개요 — archive-tools MCP',
+    '',
+    `- 편 ${C.episodes}편 · 문서 ${C.docs}건(번호 전 기획 예시 ${C.episodes_pre_series}편 ${C.docs_pre_series}건 별도) · 소장처 ${C.collections}곳 · 연대 ${C.span[0]}–${C.span[1]}년`,
+    `- 판독 한자 ${C.hanja.toLocaleString('en-US')}자 · 원문 인용 ${C.quotes_series}곳 · 인물 ${C.people}명 · 문서 유형 ${C.types}개`,
+    `- 읽지 못한 글자(□)가 있는 문서 ${ov.docs}건 · 본문 빈칸 ${ov.slots}자리(${ov.boxes}자) · 해설·범례 문구 속 기호 ${ov.legend}자리(추정 대상 아님)`,
+    `- 데이터 지문 sha256 ${DATASET_SHA256}`,
+    `- 출처: ${DATA.source.archive} · 갤러리 ${GALLERY} · 이용: ${DATA.source.license}`,
+    '',
+    '## 도구 13종',
+    '- `curation_search` — 낱말·한자·인물·유형·연도·편으로 문서 찾기(첫 관문)',
+    '- `curation_item` — 문서 한 건의 판독·원문·번역·해제·이야기·링크(part=reading|story|meta)',
+    '- `curation_episode` — 한 편의 구성·기획 의도·문서 목록·산출물 링크',
+    '- `curation_people` — 문서에 적힌 인물 258명',
+    '- `curation_timeline` — 연도 범위로 시간순 보기',
+    '- `curation_quotes` — 문서 위 문장 763곳(현대어 풀이 + 原文)',
+    '- `doc_type` — 고문서 유형 사전(고신·교지·홍패·호구단자·분재기…)',
+    '- `curation_lacuna` — 훼손 빈칸(□) 추정 후보(근거·신뢰도·출처·원문 이미지)',
+    '- `curation_stats` — 규모·분포·데이터 지문',
+    '- `aks_catalog` · `aks_find` · `aks_manifest` — 한국고문서자료관 소장처·문서 목록 실시간 조회',
+    '- `health` — 서버 상태(도구·프롬프트·리소스·지문)',
+    '',
+    '## 부르는 순서',
+    '1. 찾기: `curation_search` → 결과의 id로 `curation_item`(전문) / `curation_episode`(편 단위).',
+    '2. 빈칸: `curation_lacuna`(id·ep·text) → 같은 문서의 `curation_item`(원문 문맥) → 소장처 원본(`curation_item`의 뷰어·IIIF 링크, 자료관이면 `aks_manifest`).',
+    '3. 원본 대조: 소장처를 모르면 `aks_find` → `aks_manifest`(match로 문서명 좁히기).',
+    '',
+    '## 지켜야 할 것',
+    '- 판독·번역·해제는 데이터에 있는 문자열만 인용한다. 새 한자를 지어내지 않는다.',
+    '- 원문의 `□`는 지우거나 덮어쓰지 않는다. `curation_lacuna`의 후보는 늘 “미확정 참고용 가설”이다.',
+    '- 검토 칸이 빈 문서는 “사람 대조 전 초안”이라고 밝힌다.',
+    '- 응답은 한 번에 24KB까지다 — `limit`·`max_chars`·`part`로 나눠 받는다.',
+    '- 고문서 이미지의 이용·재배포는 소장처 동의가 필요하다(응답의 링크 안내).',
+    '',
+    '## 프롬프트',
+    `- ${PROMPTS.join(' · ')} — 위 순서를 상황별 워크플로로 묶은 안내문(도구를 대신 실행하지 않음)`,
+  ].join('\n');
+};
+
+const RESOURCE_METHODOLOGY = () => [
+  '# 빈칸(□) 추정 방법론 — archive-tools `curation_lacuna` v1.3.0',
+  '',
+  '## 절대 원칙',
+  '1. **원문 불변** — `original`·`read`의 `□`는 지우지도 덮어쓰지도 않는다. 서버는 읽기 전용이고 되쓰기 경로가 없다.',
+  '2. **항상 경고와 함께** — 후보에는 근거 유형·신뢰도·출처(편#순서)·원문 이미지 주소가 붙고, “미확정 참고용 가설” 문구가 따라간다.',
+  '3. **높음도 확정이 아니다** — 전시·간행·연구 인용 전에는 원문 이미지 대조와 사람 검토가 필요하다.',
+  '4. **모르면 비워 둔다** — 근거가 없으면 `자동 후보 없음`으로 남긴다. 그럴듯한 글자를 지어내지 않는다.',
+  '',
+  '## 여섯 가지 근거',
+  '- ① 관용구·서간 투식 — 伏惟·謹拜·右謹言·兒郞偉拋樑東 같은 정형구',
+  '- ② 날짜·간지·관직·수량·문서 정형 — 연호·간지·육조·품계·단위·“依法典追贈”·“先破□方” 같은 서식',
+  '- ③ 경전·고전 인용 — 中庸·論語·大學·千字文 등 인용문 안의 글자(전거 사전 13구절)',
+  '- ④ 코퍼스 교차 — 같은 코퍼스 748건에서 앞뒤 문맥이 일치하는 구절(2-gram 색인)',
+  '- ⑤ 원문 이미지 — 사람이 IIIF 캔버스·자료관 뷰어에서 남은 필획을 본다(스크립트는 대신하지 않는다)',
+  '- ⑥ 잔획·부수 단서 — 보이는 부수·변방(氵·亻·訁·辶)이나 총획으로 후보를 재정렬(부수 사전 20,990자). 맞는 후보가 없으면 끼워 맞추지 않고 불일치를 알린다.',
+  '',
+  '## 신뢰도',
+  '- `높음`(점수 0.62 이상) — 정형(high) 하나 또는 문맥 근거가 겹칠 때. 그래도 가설이다.',
+  '- `중간`(0.38 이상) — 폐쇄집합(육조·12지·품계 등)이나 코퍼스 일치 1건.',
+  '- `낮음`(0 이상) — 한쪽 문맥만 맞거나 어휘·투식 하나에만 기댈 때.',
+  '- `없음` — 근거 없음. 사람이 원문 이미지를 보고 판독해야 한다.',
+  '',
+  '## 규칙 사전(단일 출처)',
+  '- 규칙 77종·전거 13구절은 저장소 `plugins/lacuna-inference/skills/lacuna-inference/references/patterns.md` 한 곳에 있고, 서버의 `mcp/lib/lacuna_rules.js`는 그 사본이다(CI가 동기화를 검사).',
+  '- 파이썬 판(`lacuna_infer.py`)과 자바스크립트 판이 같은 코퍼스 748건 전 자리에서 같은 결과를 낸다(불일치 0건).',
+  '',
+  '## 알려진 한계',
+  '- 초서·흘림이 심한 언간, 인명, 지번, 가림(마스킹) 자리는 후보가 잡히지 않는다. 비워 두는 것이 정답이다.',
+  '- 연호 연수(`康熙□年`)는 후보가 많다. 문서의 다른 날짜로 범위를 좁힌 뒤 판단한다.',
+  '- `(?)`가 붙은 자리는 판독자도 확신하지 못한 글자다 — 후보를 그대로 확정하지 않는다.',
+].join('\n');
 
 const handler = createMcpHandler(
   (server) => {
@@ -588,17 +707,21 @@ const handler = createMcpHandler(
 
     // ── 13. 헬스체크 ───────────────────────────────────────────────
     server.tool('health',
-      '이 서버의 상태 — 버전 · 도구 목록 · 데이터셋 지문과 규모 · 자료관 실시간 접속(probe=true일 때). 심사·점검용이며, probe 없이 부르면 언제나 같은 값이 나온다.',
+      '이 서버의 상태 — 버전 · 도구 목록 · 데이터셋 지문과 규모 · 프롬프트·리소스 · 자료관 실시간 접속(probe=true일 때). 심사·점검용이며, probe 없이 부르면 언제나 같은 값이 나온다.',
       {
         probe: z.boolean().default(false).describe('true면 archive.aks.ac.kr에 실제로 한 번 접속해 결과를 덧붙인다(값이 매번 달라짐)'),
       },
       async ({ probe }) => {
+        const ov = lacunaOverview();
         const lines = [
           `archive-tools MCP v${VERSION} — Streamable HTTP(stateless) · protocol 2025-06-18 · region icn1`,
           `도구 ${TOOLS.length}종(readOnly · idempotent · openWorld): ${TOOLS.join(', ')}`,
+          `프롬프트 ${PROMPTS.length}종: ${PROMPTS.join(', ')}`,
+          `리소스 ${RESOURCES.length}종: ${RESOURCES.join(', ')}`,
           `데이터셋: 편 ${C.episodes} · 문서 ${C.docs} · 소장처 ${C.collections} · 인용 ${C.quotes_series} · 인물 ${C.people} · 판독 한자 ${C.hanja}`,
           `데이터 지문 sha256 ${DATASET_SHA256}`,
           `소장처 목록: ${CATALOG_COLLECTIONS.length}곳(archive.aks.ac.kr 실시간 트리에서 ${CATALOG.fetched} 받은 스냅숏)`,
+          `빈칸(□): 본문 문서 ${ov.docs}건 · ${ov.slots}자리(${ov.boxes}자) · 해설·범례 기호 ${ov.legend}자리`,
           '데이터 상태: 큐레이션 도구는 정적 데이터만 읽어 네트워크 없이 같은 응답을 냅니다. aks_* 도구만 실시간입니다.',
         ];
         if (probe) {
@@ -607,9 +730,124 @@ const handler = createMcpHandler(
         }
         return text(lines.join('\n'));
       });
+    // ── 프롬프트 4종 — 도구를 부르는 순서를 상황별로 묶은 안내문 ─────────
+    // 프롬프트는 안내문만 돌려 준다(자동 실행·외부 호출 없음). 클라이언트가 이 글을 받아
+    // 스스로 도구를 부르므로, 읽기 전용·정적 계약은 그대로다.
+    server.prompt('lacuna-verify',
+      '훼손 빈칸(□) 추정을 기록학적으로 검증하는 4단계 — curation_lacuna → curation_item(원문 문맥) → aks_manifest(소장처 원문 대조) → 검토 표. 후보를 확정으로 쓰지 않는 규칙을 함께 준다.',
+      {
+        doc: z.string().optional().describe('문서 id (예: "EP.145#1", "EP.02#2") — 비우면 text로'),
+        text: z.string().optional().describe('임의 한문(□ 포함, 2,000자 이하) — 문서 없이 바로 추정할 때'),
+      },
+      async ({ doc, text: qtext }) => promptsFor([
+        '고문서의 훼손 빈칸(□) 추정을 기록학적으로 검증해 주세요. 원문의 □는 그대로 두고, 결과는 “미확정 참고용 가설”로만 다룹니다.',
+        '',
+        '## 대상',
+        doc ? `- 문서: ${doc}` : '',
+        qtext ? `- 임의 한문: ${qtext}` : '',
+        !doc && !qtext ? '- 아직 지정하지 않았습니다. curation_search(type=…) 또는 사용자가 말한 편 번호로 문서를 먼저 찾아 주세요.' : '',
+        '',
+        '## 순서',
+        '1. `curation_lacuna` — ' + (doc ? `id="${doc}"` : `text="${qtext || '□를 넣은 한문'}"`) + ' 로 후보·근거(①②③④⑥)·신뢰도·원문 이미지 주소를 받습니다. 한 문서에 빈칸이 여러 개면 part별로 나눠 받으세요(응답 24KB 한도).',
+        '2. `curation_item` — 같은 문서의 원문·판독·해제를 part="reading"으로 받아 빈칸 앞뒤의 실제 문맥과 문서 성격(유형·연도)을 확인합니다.',
+        '3. `aks_manifest` — 응답의 소장처를 name으로 넘겨 자료관 문서 목록을 실시간으로 읽고, 원본 뷰어 주소로 ⑤ 이미지 대조 자리를 확인합니다. 소장처 이름이 불확실하면 `aks_find`를 먼저 부릅니다.',
+        '4. 정리 — 자리(줄·열)·문맥·후보·근거 번호·신뢰도·이미지 확인 여부를 표로 만들고, 확정하지 못한 자리는 "후보 없음 — 사람 판독 필요"로 남깁니다.',
+        '',
+        '## 규칙',
+        '- 데이터에 없는 한자를 지어내지 않습니다. 후보는 도구가 준 글자만 옮겨 적습니다.',
+        '- 신뢰도 `높음`도 확정이 아닙니다 — 이미지 대조와 사람 검토 없이 인용·전시·간행에 쓰지 않습니다.',
+        '- 해제·번역에 반영할 때는 `[추정]` 표시와 검토자·날짜를 남깁니다.',
+        '- 근거가 없으면 비워 둡니다. 그럴듯한 글자를 채우는 것이 가장 나쁩니다.',
+      ]));
+
+    server.prompt('episode-curation',
+      '시대·키워드로 「고문서 한 장」 한 편을 골라 전시 페이지·3D 전시관·수업 활동지·카드뉴스까지 엮어 소개하는 큐레이션 가이드를 만든다.',
+      {
+        query: z.string().optional().describe('시대·주제·낱말 (예: "임진왜란", "제주", "노비", "1800년대 혼인")'),
+        episode: z.string().optional().describe('편 번호 (예: "31", "EP.31") — 이미 정해져 있을 때'),
+      },
+      async ({ query, episode }) => promptsFor([
+        '「고문서 한 장」 한 편을 골라 소개하는 큐레이션 가이드를 만들어 주세요.',
+        '',
+        '## 대상',
+        episode ? `- 편: ${episode}` : '',
+        query ? `- 주제·시대·낱말: ${query}` : '',
+        !episode && !query ? '- 아직 주제가 없습니다. curation_search로 후보 문서를 먼저 훑어 주세요.' : '',
+        '',
+        '## 순서',
+        '1. `curation_search` — ' + (query ? `query="${query}"` : 'type·person·연도 필터') + ' 로 문서를 찾고, 여러 편에 걸치면 편별로 묶어 봅니다.',
+        '2. `curation_episode` — 편의 제목·소장처·기획 의도·전하고 싶은 것·문서 목록·산출물 링크를 받습니다(part="meta"로 먼저).',
+        '3. `curation_timeline` — 그 시대의 다른 문서를 시간순으로 늘어놓아 맥락을 잡습니다(연대 범위 지정).',
+        '4. `curation_item` — 대표 문서 1~3건의 판독·번역·해제를 받아 인용문을 고릅니다.',
+        '5. `curation_quotes` — 인용할 문장을 원문과 뜻으로 확인합니다.',
+        '',
+        '## 결과물',
+        '- 소개문(300~500자) — 왜 이 문서인가, 누가 언제 무엇을 위해 썼는가, 오늘의 독자에게 무엇을 말하는가.',
+        '- 함께 볼 링크 — 전시 웹페이지, 3D 전시관(`museum.html#ep…`), 수업 활동지(handout.html), 카드뉴스(cards/), 기록 꾸러미(record.json).',
+        '- 확인 표시 — 검토 칸이 빈 문서는 "사람 대조 전 초안"이라고 밝히고, 인용 출처는 문서명과 한국학중앙연구원 한국고문서자료관으로 적습니다.',
+      ]));
+
+    server.prompt('lineage-trace',
+      '한 인물·가문의 고문서 흐름을 세대별로 추적한다 — curation_people로 문서를 모으고 curation_quotes·curation_search·curation_timeline으로 이어 붙인다.',
+      {
+        person: z.string().describe('인물 이름 (예: "이언적", "최진립", "안정복")'),
+      },
+      async ({ person }) => promptsFor([
+        `'${person}' 한 사람(또는 그 가문)의 고문서 흐름을 세대별로 추적해 주세요.`,
+        '',
+        '## 순서',
+        `1. \`curation_people\` — query="${person}" 으로 그 이름이 적힌 문서와 편을 모읍니다(문서에 적힌 이름 기준 — 같은 이름이 같은 사람이라는 보장은 없습니다).`,
+        `2. \`curation_search\` — person="${person}" 으로 본문에 이름이 나오는 문서까지 넓히고, type·연도로 시기를 좁힙니다.`,
+        `3. \`curation_timeline\` — 모인 문서를 시간순으로 늘어놓아 세대(증조–조–부–본인–자손)를 나눕니다.`,
+        `4. \`curation_quotes\` — 이름·호·관직으로 그 사람을 지칭하는 문장을 찾아 근거로 붙입니다.`,
+        `5. \`curation_item\` — 각 문서의 판독·해제로 관직·추증·혼인·분재 관계를 확인합니다.`,
+        '',
+        '## 정리 형식',
+        '- 세대별 표 — 인물 / 관계 / 문서(편#순서) / 연도 / 문서 유형 / 한 줄 해설.',
+        '- 같은 이름의 다른 사람이 섞이지 않았는지 표시합니다(동명이인 주의 문구).',
+        '- 문서에 적혀 있지 않은 가계 관계는 추정임을 밝히고, 확인되지 않으면 "문서로 확인하지 않음"으로 남깁니다.',
+        '- 원문 인용은 데이터에 있는 문장만 그대로 옮깁니다.',
+      ]));
+
+    server.prompt('archive-cross-check',
+      '큐레이션 문서와 한국고문서자료관 원문 소장처를 대조한다 — curation_item의 소장처·IIIF·뷰어를 aks_find/aks_manifest로 확인하고 차이를 기록한다.',
+      {
+        doc: z.string().describe('문서 id (예: "EP.31#5", "EP.145#1") 또는 자료ID'),
+      },
+      async ({ doc }) => promptsFor([
+        `문서 ${doc} 를 한국고문서자료관(archive.aks.ac.kr) 원문과 대조해 주세요.`,
+        '',
+        '## 순서',
+        `1. \`curation_item\` — id="${doc}", part="meta" 로 제목·소장처·유형·연도·자료ID·링크(뷰어·IIIIF 캔버스·매니페스트)를 받습니다.`,
+        '2. `aks_find` — 소장처 이름(문중·서원·박물관·개인)으로 자료관 후보와 data_url을 찾습니다. 애매하면 `aks_catalog`로 지역·분류를 좁힙니다.',
+        '3. `aks_manifest` — name(또는 data_url)으로 문서 목록을 실시간으로 읽고, match에 문서명 일부(예: "유서|유지|상량문")를 넣어 대조할 문서를 찾습니다. 페이지 수가 필요하면 pages=8~20.',
+        '4. 대조표 — 큐레이션 쪽 제목·연도·유형·자료ID와 자료관 쪽 문서명·자료ID·장수를 나란히 적고, 같음/다름/확인 불가를 표시합니다.',
+        '',
+        '## 주의',
+        '- 자료관은 실시간 조회라 응답이 느리거나 실패할 수 있습니다. 실패하면 "조회 실패"로 남기고 추측하지 않습니다.',
+        '- data_url은 archive.aks.ac.kr 주소만 받습니다(서버가 다른 주소를 대신 열지 않습니다).',
+        '- 원문 이미지의 이용·재배포는 소장처 동의가 필요합니다.',
+      ]));
+
+    // ── 리소스 2종 — 도구를 부르기 전에 읽는 안내문(정적·결정적) ──────
+    server.resource('corpus-overview', 'archive://corpus/overview',
+      {
+        title: '「고문서 한 장」 코퍼스 개요와 도구 사용 지침',
+        description: '편 200 · 문서 726건 · 소장처 131곳 · 인용 763곳 · 빈칸(□) 현황과 13개 도구의 부르는 순서. 응답은 늘 같은 값이다.',
+        mimeType: 'text/markdown',
+      },
+      async (uri) => ({ contents: [{ uri: String(uri), mimeType: 'text/markdown', text: RESOURCE_OVERVIEW() }] }));
+
+    server.resource('lacuna-methodology', 'archive://lacuna/methodology',
+      {
+        title: '빈칸(□) 추정 방법론 — 여섯 근거와 미확정 원칙',
+        description: '원문 불변·미확정 가설 원칙, 근거 ①~⑥, 신뢰도 등급, 규칙 사전의 단일 출처와 알려진 한계.',
+        mimeType: 'text/markdown',
+      },
+      async (uri) => ({ contents: [{ uri: String(uri), mimeType: 'text/markdown', text: RESOURCE_METHODOLOGY() }] }));
   },
   {
-    instructions: '한국 기록·고문서 조사용 커넥터입니다. (1) 「고문서 한 장」 200편 · 문서 726건의 판독·번역·해제·이야기를 찾을 때는 curation_search → curation_item 순서로 부르고, 원문 인용은 curation_quotes를 쓰세요. (2) 훼손·마모로 읽지 못한 □(빈칸)은 curation_lacuna로 근거·신뢰도·출처·원문 이미지가 붙은 추정 후보를 받으세요 — 원문의 □는 그대로 두고, 후보는 “미확정 참고용 가설”로만 쓰세요. (3) 한국고문서자료관(archive.aks.ac.kr) 원본을 직접 훑을 때는 aks_find/aks_catalog로 소장처를 찾고 aks_manifest로 문서 목록을 읽으세요. (4) 판독·번역·해제는 데이터에 있는 문자열만 인용하고 새로 지어내지 마세요. 특히 한자 원문은 데이터에 있는 것만 옮기세요. (5) 검토 칸이 비어 있는 문서는 "사람 대조 전 초안"이라고 밝히세요. (6) 고문서 이미지의 이용·재배포는 소장처 동의가 필요합니다(응답의 링크 안내). (7) 응답은 24KB 한도라 limit·max_chars·part로 나눠 받으세요.',
+    instructions: '한국 기록·고문서 조사용 커넥터입니다. (1) 「고문서 한 장」 200편 · 문서 726건의 판독·번역·해제·이야기를 찾을 때는 curation_search → curation_item 순서로 부르고, 원문 인용은 curation_quotes를 쓰세요. (2) 훼손·마모로 읽지 못한 □(빈칸)은 curation_lacuna로 근거·신뢰도·출처·원문 이미지가 붙은 추정 후보를 받으세요 — 원문의 □는 그대로 두고, 후보는 “미확정 참고용 가설”로만 쓰세요. (3) 한국고문서자료관(archive.aks.ac.kr) 원본을 직접 훑을 때는 aks_find/aks_catalog로 소장처를 찾고 aks_manifest로 문서 목록을 읽으세요. (4) 판독·번역·해제는 데이터에 있는 문자열만 인용하고 새로 지어내지 마세요. 특히 한자 원문은 데이터에 있는 것만 옮기세요. (5) 검토 칸이 비어 있는 문서는 "사람 대조 전 초안"이라고 밝히세요. (6) 고문서 이미지의 이용·재배포는 소장처 동의가 필요합니다(응답의 링크 안내). (7) 응답은 24KB 한도라 limit·max_chars·part로 나눠 받으세요. (8) 같은 순서를 프롬프트(lacuna-verify · episode-curation · lineage-trace · archive-cross-check)와 리소스(archive://corpus/overview · archive://lacuna/methodology)로도 안내받을 수 있습니다 — 둘 다 안내문이며 도구를 대신 실행하지 않습니다.',
   },
   { basePath: '/api' },
 );

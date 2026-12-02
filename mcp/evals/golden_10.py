@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""골든 평가셋 15문항 — archive-tools MCP가 실제로 답할 수 있는가를 라이브로 확인한다.
+"""골든 평가셋 18문항 — archive-tools MCP가 실제로 답할 수 있는가를 라이브로 확인한다.
 
-(v1.2.2) 빈칸 추정 도구의 ⑥ 잔획·부수 단서(일치·불일치) · 임의 텍스트 · 편 조회 · 코퍼스 개요
-네 갈래를 더해 10문항 → 15문항으로 넓혔습니다. 파일 이름과 실행 명령은 그대로입니다.
+(v1.3.0) 빈칸 추정 ⑥ 잔획·부수 단서(일치·불일치) · 임의 텍스트 · 편 조회 · 코퍼스 개요에 이어
+프롬프트 4종(prompts/list · prompts/get)과 리소스 2종(resources/read)을 더해 15문항 → 18문항.
+파일 이름과 실행 명령은 그대로입니다.
 
 Microsoft `mcp-builder` 규격(Phase 4)의 조건을 따릅니다:
   독립 · 읽기 전용 · 다단계(여러 도구 호출) · 현실적인 질문 · 단일 정답(문자열 비교) · 시간 불변.
@@ -11,14 +12,14 @@ Microsoft `mcp-builder` 규격(Phase 4)의 조건을 따릅니다:
 스크립트가 그 경로를 그대로 실행해 응답에서 답을 뽑아 골든과 비교합니다. 사람이 손으로 답을
 확인한 뒤 `mcp/data/curation.json`(정적 데이터)과 대조해 정답을 고정했습니다.
 
-15문항 뒤에 도구 계약 점검(13종 · curation_lacuna 빈칸 추정 실측 2건)을 덧붙입니다 —
+18문항 뒤에 도구 계약 점검(13종 · curation_lacuna 빈칸 추정 실측 2건)을 덧붙입니다 —
 계약 점검은 도구가 실제로 그렇게 답하는지만 봅니다.
 
   python3 mcp/evals/golden_10.py                                   # 운영(기본)
   python3 mcp/evals/golden_10.py --url http://127.0.0.1:3111/api/mcp
-  python3 mcp/evals/golden_10.py --emit-xml                        # 15문항 XML 다시 쓰기
+  python3 mcp/evals/golden_10.py --emit-xml                        # 18문항 XML 다시 쓰기
 
-종료 코드: 15/15 통과면 0, 아니면 1.
+종료 코드: 18/18 통과면 0, 아니면 1.
 """
 from __future__ import annotations
 
@@ -103,6 +104,25 @@ class Client:
     def tools(self):
         res, _ = self.rpc("tools/list", {})
         return res.get("tools", [])
+
+    def prompts(self):
+        res, _ = self.rpc("prompts/list", {})
+        return res.get("prompts", [])
+
+    def prompt(self, name: str, args: dict | None = None):
+        res, dt = self.rpc("prompts/get", {"name": name, "arguments": args or {}})
+        text = "\n".join(m.get("content", {}).get("text", "") for m in res.get("messages", [])
+                         if (m.get("content") or {}).get("type") == "text")
+        return {"text": text, "bytes": len(text.encode()), "ms": dt * 1000, "error": not text}
+
+    def resources(self):
+        res, _ = self.rpc("resources/list", {})
+        return res.get("resources", [])
+
+    def read_resource(self, uri: str):
+        res, dt = self.rpc("resources/read", {"uri": uri})
+        text = "\n".join(c.get("text", "") for c in res.get("contents", []))
+        return {"text": text, "bytes": len(text.encode()), "ms": dt * 1000, "error": not text}
 
 
 # ── 문항 ────────────────────────────────────────────────────────────────────────
@@ -384,10 +404,58 @@ def q15(c: Client):
     }
 
 
+
+def q16(c: Client):
+    """프롬프트 목록 — prompts/list가 4종을 내고 이름이 정확한가."""
+    names = sorted(p.get("name", "") for p in c.prompts())
+    want = ["archive-cross-check", "episode-curation", "lacuna-verify", "lineage-trace"]
+    if names != want:
+        raise AssertionError(f"프롬프트 목록이 다릅니다: {names}")
+    return {
+        "answer": f"{len(names)}종 · {', '.join(names)}",
+        "expected": "4종 · archive-cross-check, episode-curation, lacuna-verify, lineage-trace",
+        "evidence": "prompts/list → " + ", ".join(names),
+    }
+
+
+def q17(c: Client):
+    """프롬프트 본문 — lacuna-verify가 4단계와 도구 이름을 실제로 안내하는가."""
+    r = c.prompt("lacuna-verify", {"doc": "EP.145#1"})
+    if r["error"]:
+        raise AssertionError("lacuna-verify 프롬프트 본문이 비었습니다")
+    steps = re.findall(r"^(\d)\. `?(\w+)", r["text"], re.M)
+    order = [name for _, name in steps]
+    if order[:1] != ["curation_lacuna"] or "aks_manifest" not in order or "curation_item" not in order:
+        raise AssertionError(f"안내 순서가 예상과 다릅니다: {order}")
+    rawl = "aks_manifest" if "aks_manifest" in order else "—"
+    return {
+        "answer": f"{len(steps)}단계 · 첫 {order[0]} · 원문 대조 {rawl}",
+        "expected": "4단계 · 첫 curation_lacuna · 원문 대조 aks_manifest",
+        "evidence": "prompts/get(lacuna-verify) → " + " → ".join(order),
+    }
+
+
+def q18(c: Client):
+    """리소스 본문 — 방법론에 근거 ⑥과 ‘끼워 맞추지 않는다’ 원칙이 적혀 있는가."""
+    r = c.read_resource("archive://lacuna/methodology")
+    if r["error"]:
+        raise AssertionError("방법론 리소스가 비었습니다")
+    if "⑥ 잔획·부수 단서" not in r["text"]:
+        raise AssertionError("근거 ⑥ 설명이 없습니다")
+    if "끼워 맞추지 않고" not in r["text"]:
+        raise AssertionError("단서 불일치 처리 원칙이 없습니다")
+    if "원문 불변" not in r["text"]:
+        raise AssertionError("원문 불변 원칙이 없습니다")
+    return {
+        "answer": "⑥ · 단서에 맞는 후보가 없으면 끼워 맞추지 않고 불일치를 알린다",
+        "expected": "⑥ · 단서에 맞는 후보가 없으면 끼워 맞추지 않고 불일치를 알린다",
+        "evidence": f"resources/read(archive://lacuna/methodology) {r['bytes']}B · 근거 ⑥ + 원문 불변 + 불일치 원칙 확인",
+    }
+
+
 QUESTIONS = [
     ("1800년 이전에 발급된 홍패 가운데 가장 이른 문서는 몇 번째 편의 몇 번째 문서인가?",
-     "curation_search(type=홍패, year_to=1799) → 가장 이른 해", q1),
-    ("EP.17(임금이 부르고, 아들이 지킨 선비)의 문서 여섯 가운데 네 번째 문서는 몇 년도 어떤 유형이며, "
+     "curation_search(type=홍패, year_to=1799) → 가장 이른 해", q1),    ("EP.17(임금이 부르고, 아들이 지킨 선비)의 문서 여섯 가운데 네 번째 문서는 몇 년도 어떤 유형이며, "
      "그 문서의 한국고문서자료관 자료ID는?",
      "curation_episode(EP.17, part=list) → 4번째 → curation_item(part=meta)", q2),
     ("문서 유형 '완문'은 무엇이고, 이 데이터셋에는 그 유형의 문서가 어떤 것이 있나?",
@@ -421,6 +489,14 @@ QUESTIONS = [
     ("코퍼스 전체(원문+판독문)에서 본문 빈칸은 모두 몇 자리·몇 글자이며, 해설·범례 기호만 있는 문서는 "
      "따로 어떻게 알리는가?",
      "curation_lacuna(field=all) → 필드별 수치 합계 + 범례 전용 문서", q15),
+    ("이 서버가 제공하는 프롬프트는 모두 몇 종이며, 그 이름은 무엇인가?",
+     "prompts/list → 4종 이름", q16),
+    ("EP.145#1의 빈칸을 기록학적으로 검증하려 할 때, 프롬프트 lacuna-verify는 어떤 순서로 도구를 부르라고 "
+     "안내하며, 첫 단계와 원문 대조 단계에서 쓰는 도구는 각각 무엇인가?",
+     "prompts/get(lacuna-verify, doc=EP.145#1) → 단계별 도구", q17),
+    ("리소스 archive://lacuna/methodology에서 일곱 번째가 아닌 여섯 근거 중 ‘잔획·부수 단서’는 몇 번이며, "
+     "그 단서에 맞는 후보가 없을 때 엔진은 어떻게 하는가?",
+     "resources/read(archive://lacuna/methodology) → ⑥ + 불일치 처리", q18),
 ]
 
 
@@ -454,7 +530,7 @@ def contract_checks(c: Client):
 
 def emit_xml(path: str, answers: dict[int, str]) -> None:
     out = ["<evaluation>",
-           "  <!-- archive-tools MCP · 골든 15문항 · mcp-builder 규격(독립·읽기 전용·다단계·단일 정답·시간 불변) -->"]
+           "  <!-- archive-tools MCP · 골든 18문항 · mcp-builder 규격(독립·읽기 전용·다단계·단일 정답·시간 불변) -->"]
     for i, (q, _, _) in enumerate(QUESTIONS, 1):
         out.append("  <qa_pair>")
         out.append(f"    <question>{escape(q)}</question>")

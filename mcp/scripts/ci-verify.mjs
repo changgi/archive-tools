@@ -155,6 +155,26 @@ LACUNA_PATTERNS.rules.length >= 50
   ? ok(`빈칸 규칙 ${LACUNA_PATTERNS.rules.length}종(50 이상)`)
   : bad(`빈칸 규칙 ${LACUNA_PATTERNS.rules.length}종(50 미만)`);
 
+// 5-c) 프롬프트·리소스 — 정적 선언(route.js)이 서버 계약과 같고, 도구 13종은 그대로인지
+const promptDecl = [...route.matchAll(/server\.prompt\('([^']+)'/g)].map((m) => m[1]);
+const resourceDecl = [...route.matchAll(/server\.resource\('[^']+',\s*'(archive:\/\/[^']+)'/g)].map((m) => m[1]);
+const wantPrompts = ['lacuna-verify', 'episode-curation', 'lineage-trace', 'archive-cross-check'];
+const wantResources = ['archive://corpus/overview', 'archive://lacuna/methodology'];
+JSON.stringify(promptDecl) === JSON.stringify(wantPrompts)
+  ? ok(`MCP 프롬프트 ${promptDecl.length}종 선언(${promptDecl.join(', ')})`)
+  : bad(`프롬프트 선언 불일치: ${JSON.stringify(promptDecl)}`);
+JSON.stringify(resourceDecl) === JSON.stringify(wantResources)
+  ? ok(`MCP 리소스 ${resourceDecl.length}종 선언(${resourceDecl.join(', ')})`)
+  : bad(`리소스 선언 불일치: ${JSON.stringify(resourceDecl)}`);
+const PROMPTS_DECL = (route.match(/const PROMPTS = \[([^\]]+)\]/) || [])[1] || '';
+const RESOURCES_DECL = (route.match(/const RESOURCES = \[([^\]]+)\]/) || [])[1] || '';
+wantPrompts.every((n) => PROMPTS_DECL.includes(`'${n}'`)) && wantResources.every((u) => RESOURCES_DECL.includes(`'${u}'`))
+  ? ok('health가 알리는 프롬프트·리소스 목록이 실제 선언과 같음')
+  : bad('PROMPTS / RESOURCES 상수가 실제 등록과 어긋남');
+/server\.prompt\(/.test(route) && !/server\.resourceTemplate\(/.test(route)
+  ? ok('프롬프트·리소스는 정적 안내문만(리소스 템플릿 없음)')
+  : bad('리소스 템플릿 또는 프롬프트 경로 점검 필요');
+
 // 6) 예절 — 브라우저 위장 UA 금지(정직 UA)
 const walk = (dir) => readdirSync(dir).flatMap((f) => {
   const p = join(dir, f);

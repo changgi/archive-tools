@@ -9,9 +9,10 @@ Claude 플러그인(`plugins/aks-archive-harvester`)은 그대로입니다.
 | 엔드포인트 | `https://archive-tools-mcp.vercel.app/api/mcp` |
 | 프로토콜 | MCP **2025-06-18** · Streamable HTTP · **stateless**(세션 없이 매 요청 독립) |
 | 도구 | **13종** — 전부 `readOnlyHint` · `idempotentHint` · `openWorldHint`는 `aks_*` 3종만 true |
+| 프롬프트 · 리소스 | **프롬프트 4종**(`prompts/list`·`prompts/get`) · **리소스 2종**(`resources/list`·`resources/read`) — 둘 다 정적 안내문이며 도구를 대신 실행하지 않음 |
 | 응답 | 24KB 이내 · 같은 입력 → 같은 바이트(정렬 고정 · 시각 값 없음) |
 | 실행 리전 | 서울(icn1) — 국내 공공 사이트 정상 접근용 |
-| 실측 기록 | [VERIFICATION.md](VERIFICATION.md) — 데이터 재생성 바이트 일치 · 정적 26건 · 엔드포인트 23건 · MCP 클라이언트 13종 · **골든 평가 15문항 15/15 + 도구 계약 3/3** · **엣지케이스 54건 54/54** · **동시 부하 45/45 · 퍼징 19/19** |
+| 실측 기록 | [VERIFICATION.md](VERIFICATION.md) — 데이터 재생성 바이트 일치 · 정적 26건 · 엔드포인트 23건 · MCP 클라이언트 13종 · **프롬프트 4종·리소스 2종** · **골든 평가 18문항 18/18 + 도구 계약 3/3** · **엣지케이스 71건 71/71** · **동시 부하 45/45 · 퍼징 19/19** |
 
 ## 도구
 
@@ -30,6 +31,28 @@ Claude 플러그인(`plugins/aks-archive-harvester`)은 그대로입니다.
 | | `aks_find` | 이름으로 소장처 찾기 |
 | | `aks_manifest` | 소장처 안의 문서 목록(자료ID · 문서명 · 페이지 수 · 원본 뷰어) — 실시간 |
 | 상태 | `health` | 버전 · 도구 목록 · 데이터 지문 · (선택) 자료관 접속 |
+
+## 프롬프트 · 리소스 (MCP 풀스펙)
+
+도구 13종의 계약은 그대로 두고, "어떤 순서로 부르면 되는가"를 프롬프트와 리소스로도 안내합니다.
+`mcp-handler` 1.1.0이 넘겨 주는 `@modelcontextprotocol/sdk` 1.26.0의 `McpServer`가
+`server.prompt()`·`server.resource()`를 지원하므로, 초기화 응답의 `capabilities`에
+`prompts`·`resources`가 함께 실립니다.
+
+| 프롬프트 | 인자 | 안내하는 일 |
+|---|---|---|
+| `lacuna-verify` | `doc` · `text` | `curation_lacuna` → `curation_item`(원문 문맥) → `aks_manifest`(소장처 원문 대조) → 검토 표 4단계 |
+| `episode-curation` | `query` · `episode` | `curation_search` → `curation_episode` → `curation_timeline` → 전시 페이지 · 3D 전시관(`museum.html#ep…`) · 활동지 · 카드뉴스 |
+| `lineage-trace` | `person` | `curation_people` · `curation_quotes` · `curation_search` · `curation_timeline`으로 세대별 흐름 |
+| `archive-cross-check` | `doc` | `curation_item`(meta) → `aks_find` → `aks_manifest`로 한국고문서자료관 원문 소장처 대조 |
+
+| 리소스 | 내용 |
+|---|---|
+| `archive://corpus/overview` | 코퍼스 규모(편 200 · 문서 726 · 소장처 131 · 인용 763) · 빈칸 현황(문서 179 · 756자리/1,059자) · 13도구 사용 지침 · 24KB 한도 |
+| `archive://lacuna/methodology` | 원문 불변 · 미확정 가설 원칙 · 근거 ①~⑥ · 신뢰도 등급 · 규칙 사전의 단일 출처 · 알려진 한계 |
+
+- 프롬프트 본문은 상황에 맞춰 인자를 끼워 넣은 한국어 안내문이고, 리소스 본문은 데이터셋에서 계산한 수치를 담은 Markdown입니다(같은 요청 → 같은 바이트).
+- 없는 프롬프트·리소스 이름은 서버 오류가 아니라 JSON-RPC `-32602 not found`로, 필수 인자 누락은 스키마 오류로 돌아옵니다.
 
 ## 빈칸(□) 추정 — `curation_lacuna`
 
@@ -69,7 +92,7 @@ python3 scripts/build_dataset.py     # 데이터셋 재생성(같은 저장소 �
 node scripts/ci-verify.mjs           # 정적 검증 26건
 npx next build && npx next start -p 3111
 python3 scripts/verify_endpoint.py --url http://127.0.0.1:3111/api/mcp --repeat 3
-node scripts/client-check.mjs         # 실제 MCP 클라이언트(SDK)로 붙어 도구 13종 호출
+node scripts/client-check.mjs         # 실제 MCP 클라이언트(SDK)로 붙어 도구 13종 + 프롬프트·리소스 호출
 python3 scripts/stress_edge.py        # 엣지케이스 54건 + 도구별 min/median/p95 (운영 기본)
 python3 evals/golden_10.py            # 골든 평가 15문항(운영 기본)
 ```
