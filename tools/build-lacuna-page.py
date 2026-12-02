@@ -54,6 +54,7 @@ def corpus_index():
         'cands': summary['with_candidate'], 'rules': len(pats.get('rules') or []),
         'cites': len(pats.get('citations') or []),
         'cand_docs': summary['docs_with_candidate'],
+        'high_slots': summary['confidence']['높음'],
     })
     by_key = {}
     for it in res.get('items') or []:
@@ -392,11 +393,11 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       <b>⑥ 잔획·부수 단서</b>로 후보를 좁혀, 보이는 흔적과 어긋나는 후보를 뒤로 보냅니다.
     </p>
     <ul class="facts">
-      <li>빈칸 <b>756</b>자리</li>
+      <li>빈칸 <b>__N_POS__</b>자리</li>
       <li>빈칸 문서 <b>__N_DOCS__</b>건</li>
-      <li>자동 후보 <b>339</b>자리</li>
-      <li>신뢰도 높음 <b>12</b></li>
-      <li>규칙 <b>64</b>종</li>
+      <li>자동 후보 <b>__N_CAND__</b>자리</li>
+      <li>신뢰도 높음 <b>__N_HIGH__</b></li>
+      <li>규칙 <b>__N_RULES__</b>종</li>
       <li>잔획 단서 <b>⑥</b></li>
       <li>임의 텍스트 <b>즉시</b></li>
       <li>원문 변경 <b>0</b>건</li>
@@ -1614,7 +1615,8 @@ def main():
     for key, val in (('__N_DOCS__', STATS['docs']), ('__N_EPS__', STATS['eps']),
                      ('__N_POS__', STATS['pos']), ('__N_BOX__', STATS['boxes']),
                      ('__N_TYPES__', STATS['types']), ('__N_CAND__', CORPUS['cands']),
-                     ('__N_RULES__', CORPUS['rules']), ('__N_CITES__', CORPUS['cites'])):
+                     ('__N_RULES__', CORPUS['rules']), ('__N_CITES__', CORPUS['cites']),
+                     ('__N_HIGH__', CORPUS['high_slots'])):
         html = html.replace(key, str(val))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:

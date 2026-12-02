@@ -1057,3 +1057,115 @@ stress_edge.py                    RESULT: PASS — 엣지케이스 66/66건 · �
 - 편 배정이 없는 9건은 3D 전시관에 자리가 없어 「3D 박물관에서 보기」 버튼을 두지 않았습니다(카드·라이브 호출은 그대로).
 - 검색은 내장 인덱스의 **부분 문자열 일치**입니다(형태소 분석·초성 검색 없음). 후보 글자로 찾을 때는 `兼□`처럼
   `□`를 넣어도 됩니다(스니펫의 `⟦⟧` 표시를 걷어 내고 비교).
+
+## 17. v1.3.0 — 미해결 문서 59→46건 · MCP 프롬프트 4종·리소스 2종 — 2026-12-02 (운영)
+
+빈칸 추정의 **남은 구멍**과 MCP **풀스펙(prompts/list · resources/list)** 두 가지를 함께 닫았습니다.
+후보 없음 문서 59건·낮음 102건의 원문·판독문 앞뒤 문맥을 **전부 출력해** 하나씩 판정하고, 그 자리에서
+근거를 댈 수 있는 13종만 규칙으로 더했습니다(규칙 64 → **77종**). 근거를 댈 수 없는 자리는 그대로
+비웠습니다 — 초서 언간·인명·지번·가림(마스킹)은 추측하지 않는 것이 이 스킬의 원칙입니다.
+같은 커밋에서 MCP 서버에 프롬프트 4종과 리소스 2종을 더해, 도구 13종의 계약은 그대로 두고
+"어떤 순서로 부르면 되는가"를 서버가 직접 안내합니다. 커밋 `cfbfe750`(규칙·체험관) · `67c8f26e`(MCP).
+
+### 17-1. 더한 것
+
+| 곳 | 더한 것 | 지키는 것 |
+|---|---|---|
+| `references/patterns.md` §8-3 + `RULES-JSON` | **규칙 13종**: `seong-gyeong`(聖經賢傳 → 聖, 표준국어대사전·한국민족문화대백과) · `mak-ga`(莫□支 → 可) · `jin-mil`(縝密) · `su-sang`(鬚雪鬢霜) · `yanggi-sang`(같은 답안 '或傷' 반복) · `wi-jang-hu`(哀候) · `gomoek-deung`(白乎等·白乎亦) · `usaeng`(愚生·愚弟) · `gosin-beopjeon`(依法□臣追贈 → 典, 코퍼스 10곳) · `seungcha`(陞差) · `hyojeong-huwanghu`(孝定□ … 祔太廟 → 王, 1906년 문서 — 皇后 추존은 1908년) · `andong-gim`(□동김씨 → 安, 安東金氏) · `jangsa-bangwi`(先破□方 → 12지 폐쇄집합) | 억지 추측 없음 · 원문 `□` 불변 · 낮은 근거는 `low`로만 · 聖經賢傳만 전거로 `medium` |
+| `mcp/lib/lacuna_rules.js` | 사전에서 생성(`sync_lacuna_rules.py`) — 규칙 77 · 전거 13 | CI가 `--check`로 동기화 대조 |
+| `mcp/app/api/[transport]/route.js` | **프롬프트 4종**(`lacuna-verify` · `episode-curation` · `lineage-trace` · `archive-cross-check`)·**리소스 2종**(`archive://corpus/overview` · `archive://lacuna/methodology`) — `mcp-handler` 1.1.0이 넘기는 SDK 1.26.0 `McpServer`의 `server.prompt()`·`server.resource()` | 도구 13종 계약(24KB · 바이트 결정성 · readOnly/idempotent/openWorld) 그대로 · 프롬프트는 안내문만(자동 실행 없음) · `health`에 프롬프트·리소스 목록과 빈칸 현황 한 줄 추가 |
+| `mcp/scripts/verify_endpoint.py` | `prompts/list`(4종 이름) · `prompts/get` 4종 · `resources/list`(2종 uri) · `resources/read` 2종 점검 → 28 → **34건** | 기존 도구 점검 그대로 |
+| `mcp/scripts/stress_edge.py` | 프롬프트 없는 이름 · 필수 인자 누락 · 인자 형식 오류 · 없는 리소스 URI · uri 대소문자 섞임 9건 → 66 → **71건** | 실패가 500이 아니라 JSON-RPC `-32602`/한국어 안내로 끝나는지 |
+| `mcp/evals/golden_10.py` | ⑯ 프롬프트 목록 4종 ⑰ `lacuna-verify` 4단계·도구 이름 ⑱ 방법론 리소스의 ⑥·불일치 원칙 — 15 → **18문항**(파일 이름·실행 명령 그대로) | ①~⑮ 정답·계약 점검 3건 그대로 |
+| `mcp/scripts/client-check.mjs` · `ci-verify.mjs` | SDK 클라이언트로 `prompts/list`·`get`·`resources/list`·`read` 확인 / 선언 4+2종·`health` 목록 일치·리소스 템플릿 없음 정적 검사 | 정직 UA·데이터 지문 검사 그대로 |
+| `tools/lacuna_doc_coverage.py` 등 4종(신규) | 문서 단위 커버리지 집계·문맥 덤프·틀 빈도·틀 조회 — 분석 근거를 재현할 수 있게 저장소에 함께 둠 | 배포 산출물에 포함되지 않음(`tools/`) |
+| `tools/build-lacuna-page.py` | 페이지의 수치(자동 후보·규칙 수·높음·자리)를 **손으로 적지 않고 엔진에서 계산**해 넣음 | 결정적 출력 |
+
+### 17-2. 실측 — 전후
+
+| 항목 | v1.2.2 | v1.3.0 |
+|---|---:|---:|
+| 후보 없음(문서 179건 기준) | 59 | **46** |
+| 낮음 | 102 | **113** |
+| 중간 | 11 | **13** |
+| 높음 | 7 | 7 |
+| 자동 후보가 잡힌 빈칸(756자리) | 339 | **358** |
+| 신뢰도 높음 / 중간 / 낮음(빈칸) | 12 / 17 / 310 | 12 / **20** / **326** |
+| 규칙 / 전거 | 64 / 13 | **77** / 13 |
+| Python↔JS 불일치(808자리) | 0 | **0** |
+
+```
+$ python3 tools/lacuna_doc_coverage.py --stats
+{"docs_body_lacuna": 179, "slots": 756, "boxes": 1059,
+ "doc_confidence": {"높음": 7, "중간": 13, "낮음": 113, "없음": 46},
+ "slot_confidence": {"높음": 12, "중간": 20, "낮음": 326, "없음": 398}}
+
+$ python3 plugins/lacuna-inference/…/lacuna_infer.py --curation mcp/data/curation.json --field both --out work/lac_v130 --json-only
+문서 191/748건, 빈칸 1,059자(756자리), 후보 358개 (높음 12, 중간 20, 낮음 326)
+$ node mcp/scripts/lacuna_parity.mjs --python work/lac_v130/lacuna_results.json
+대조 808건 · 불일치 0건
+$ node mcp/scripts/lacuna_text_parity.mjs
+임의 텍스트 10종 · 빈칸 11자리(13자) · 대조 10건 · 불일치 0건
+$ python3 …/lacuna_infer.py --selftest            → SELFTEST OK
+$ python3 mcp/scripts/sync_lacuna_rules.py --check → 규칙 77개 · 전거 13개 동기화 정상
+```
+
+- 남긴 46건의 성격: 초서·흘림이 심한 언간·소지(예: EP.06#6 · EP.100#1) · 인명(金□彬 · 崔□□山林) ·
+  지번·가림(EP.10#6 · yuhoedang-land#3) — 근거를 댈 수 없어 **비워 두는 것이 정답**입니다.
+- 새 규칙은 모두 **겨냥한 자리에서만** 걸립니다(감사: 13종의 발동 자리 = 해당 문서 슬롯, 부작용 0).
+- `health`의 빈칸 현황도 같은 셈법으로 계산합니다(문서 179 · 756자리(1,059자) · 범례 52자리).
+
+### 17-3. 라이브 검증 — 2026-12-02 13:1x (KST)
+
+```
+verify_endpoint.py --url https://archive-tools-mcp.vercel.app/api/mcp --repeat 5
+                                RESULT: PASS — 36/36건 · 같은 질의 5회 바이트 일치(해시 1개)
+  prompts/get 4종 1,223~1,535B · resources/read 2,778~2,918B · aks_manifest 3.7초(실시간)
+golden_10.py                    RESULT: PASS — 18/18문항 · 도구 계약 3/3 · 33회 호출
+  ⑯ 4종 · archive-cross-check, episode-curation, lacuna-verify, lineage-trace
+  ⑰ 4단계 · 첫 curation_lacuna · 원문 대조 aks_manifest
+  ⑱ ⑥ · 단서에 맞는 후보가 없으면 끼워 맞추지 않고 불일치를 알린다
+stress_edge.py --repeat 10      RESULT: PASS — 엣지케이스 75/75건 · 모호한 안내 0건
+  curation_search median 194ms · curation_lacuna 192ms · p95 217/200ms · aks_manifest 3,791ms(실시간)
+  prompts/get 없는 프롬프트 → -32602 not found · 필수 인자 누락 → -32602 Invalid arguments
+  resources/read 없는 uri → -32602 Resource not found
+curl prompts/list · prompts/get · resources/list · resources/read  — 위 4개 method 모두 JSON-RPC 정상 응답
+```
+
+새 규칙 라이브 확인(운영 서버 `curation_lacuna`):
+
+```
+EP.03#1  以至於⟦□⟧經賢傳       → 聖 (중간 0.44)
+EP.149#4 先破⟦□⟧方            → 子 (중간 0.44) · 대안 丑(0.393) 寅(0.355)
+EP.97#1  鬚雪鬢⟦□⟧扶携處      → 霜 (낮음 0.26)
+yuhoedang-land#8 敎是白乎⟦□⟧ 今日 → 等 (낮음 0.26) · 대안 亦(0.232)
+```
+
+### 17-4. 화면 (390×844 실렌더)
+
+```
+로컬  lacuna.html / ?tab=index / index.html        RESULT: PASS — 3/3곳
+라이브 changgi.github.io 동일 3곳(문서 폭 390)     RESULT: PASS — 3/3곳
+```
+
+- `work/lac_audit/v130/live/changgi.github.io-archive-tools-presentation-lacuna.html-tab=index-390x844.png` — 「코퍼스 빈칸 탐색 179」 탭
+- `work/lac_audit/v130/live/changgi.github.io-archive-tools-presentation-lacuna.html-390x844.png` — 문서 탭
+- `work/lac_audit/v130/live/changgi.github.io-archive-tools-presentation-index.html-390x844.png` — 발표 허브(수치 358자리·규칙 77종)
+- `work/lac_audit/v130/local/…` — 같은 세 곳의 로컬 렌더 · 감사 원자료 `audit-local.json` · `audit-live.json`
+- 화면의 수치 칩(자동 후보·규칙·높음)도 엔진 계산값으로 바뀌어 339/64 → **358/77**로 표시됩니다.
+
+### 17-5. CI — 커밋 `cfbfe750`(규칙·체험관) · `67c8f26e`(MCP 프롬프트·리소스)
+
+| 워크플로 | 실행 | 결과 |
+|---|---|---|
+| mcp | [46807524221](https://github.com/changgi/archive-tools/actions/runs/46807524221) | success |
+| deploy-prebuilt | [46807524188](https://github.com/changgi/archive-tools/actions/runs/46807524188) | success |
+| pages build and deployment | [46807521484](https://github.com/changgi/archive-tools/actions/runs/46807521484) | success |
+| selftest | [46807524220](https://github.com/changgi/archive-tools/actions/runs/46807524220) | success |
+
+### 17-6. 이번에 하지 않은 것 / 남은 것
+
+- 아레나 제출 PDF(#1·#4) 교체는 하지 않았습니다(지시대로). 기획서·증빙 PDF의 수치(339자리·규칙 64종)는
+  그대로이며, 교체가 필요하면 이 절의 수치로 다시 조판하면 됩니다.
+- 프롬프트는 **안내문**입니다 — 서버가 도구를 대신 실행하지 않습니다(읽기 전용·정적 계약 유지).
+- 남은 46건 가운데 상당수는 원문 이미지(⑤) 판독이 있어야만 풀립니다. 스크립트는 이미지 판독을 대신하지 않습니다.
