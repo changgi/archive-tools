@@ -1665,7 +1665,11 @@ function lacunaBatchText({ idList, docs, docRef, findDoc, field, fieldNote, othe
         if (it.candidates[0]) {
           tally.withCand += 1;
           tally[it.candidates[0].confidence] += 1;
-        } else tally.none += 1;
+        } else {
+          tally.none += 1;
+          const rc = (it.unresolved_reason || {}).code || 'sparse';
+          tally.reason[rc] = (tally.reason[rc] || 0) + 1;
+        }
       }
       lines.push(`   …빈칸 ${real.length - 3}자리 더 있음 — 상세: curation_lacuna(id="${key}")`);
     }
