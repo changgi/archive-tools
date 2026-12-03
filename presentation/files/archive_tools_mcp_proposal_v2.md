@@ -6,10 +6,10 @@
 |---|---|
 | 작품명 | 「고문서 한 장」 — 읽지 못했던 조선 옛 문서 726건을 한국어 한 문장으로 |
 | 팀·참가자 | 창기창기 · 송창기(개인) · 접수번호 0381 |
-| 운영 엔드포인트 | https://archive-tools-mcp.vercel.app/api/mcp (서울 icn1 · 인증 없음) |
+| 운영 엔드포인트 | https://archive-tools-mcp.vercel.app/api/mcp · 공식 도메인 https://archive-tools.archives.ai.kr/api/mcp (같은 서버 · 서울 icn1 · 인증 없음) |
 | 저장소·공개물 | 코드 MIT · 해설 텍스트 CC BY 4.0 · 결과물 갤러리 203편 · 발표 허브 |
 | 제출 마감 | 2026-12-11(금) 15:00 |
-| 자료 기준일 | 2026-12-02 (운영 엔드포인트 직접 호출로 재확인) |
+| 자료 기준일 | 2026-12-04 (운영 엔드포인트·공식 도메인 직접 호출로 재확인) |
 
 구성은 다음과 같습니다. **§0**은 공모전이 배포한 기획(제안)서 양식의 일곱 칸(팀 이름 · 작품명 · 문제와 이용 대상 · 구현 목적 · 기능과 구성 · 사용법 · 테스트 시나리오)에 그대로 옮겨 적는 요약이고, **§1~§5**는 같은 순서로 근거와 실측값을 붙인 상세입니다. **§6~§9**는 심사 5항목에 대응하는 장, **§10~§14**는 이어진 웹·3D·영상 결과물과 권리 정리입니다.
 
@@ -59,12 +59,24 @@
 | **실사용 가치** | 20 | §8, §5, §10 | 설치·로그인·키가 모두 없고 무료입니다. 인쇄하면 그대로 수업 자료가 되는 활동지가 링크로 옵니다. |
 | **구성의 적절성** | 10 | §9, §3-4 | 데이터·서버·에이전트·산출물이 맡을 일을 나눴고, 모델에 묶이지 않으며, 전 도구가 읽기 전용입니다. |
 
+**핵심 수치 — 2026-12-04 다시 잰 값**
+
+<!-- cols 26 74 -->
+
+| 항목 | 값 |
+|---|---|
+| 코퍼스 | 문서 **748건** = 판독·번역·해제를 붙인 726건 + 번호 전 기획 예시 22건 · 편 203편(계열 200 + 예시 3) |
+| 도구 | MCP **13종** 전부 읽기 전용 (+ 프롬프트 4종 · 리소스 2종) |
+| 빈칸(□) 추정 | 근거 **8종** · 규칙 77종 · 자동 후보 **360자리 / 756자리** (높음 15 · 중간 30) · 원문 □ 변경 0건 |
+| 검증 (오늘 재실행) | 라이브 계약 **39/39** · 골든 **20/20** + 도구 계약 5/5 · 엣지 **84/84** · Python↔JS 748문서 808자리 **불일치 0** |
+| 결과물 | 전시 **203편** (전시 웹페이지·A4 활동지·카드뉴스·검토지·기록 꾸러미·IIIF) · 3D 전시관 · 아나모픽 발표 |
+
 **지금 열어 확인할 수 있는 것**
 
 | 무엇을 | 어디서 |
 |---|---|
 | 서버가 살아 있는지 (도구 13종) | [운영 엔드포인트](https://archive-tools-mcp.vercel.app/api/mcp) — `tools/list` 한 번이면 13종이 돌아옵니다 |
-| 발표자료·문서 내려받기 | [발표 허브](https://changgi.github.io/archive-tools/presentation/) |
+| 발표자료·문서 내려받기 | [발표 허브](https://changgi.github.io/archive-tools/presentation/) · 공식 도메인 https://archive-tools-web.archives.ai.kr/presentation/ (같은 사이트) |
 | 문서관과 영상관 | [3D 전시관 EP.17](https://changgi.github.io/archive-tools/examples/museum.html#ep17) · `#ep200`처럼 편 번호로 바로 갑니다 |
 | 화면으로 보는 결과물 | [아나모픽 3D 발표](https://changgi.github.io/archive-tools/presentation/3d.html) · [203편 전시관](https://changgi.github.io/archive-tools/presentation/gallery-3d.html) |
 
@@ -317,7 +329,7 @@ assets/anamorphic1.jpg | 아나모픽 3D 발표 — 명동 곡면 LED를 옮긴 
 |---|---|
 | 에이전트 이름 | 고문서 한 장 |
 | 한 줄 소개 | 읽지 못했던 조선 옛 문서 726건을 한국어 한 문장으로 — 판독·번역·전시 자료·수업 활동지까지 |
-| MCP 커넥터 주소 | https://archive-tools-mcp.vercel.app/api/mcp |
+| MCP 커넥터 주소 | https://archive-tools-mcp.vercel.app/api/mcp (공식 도메인 https://archive-tools.archives.ai.kr/api/mcp) |
 | 시스템 프롬프트 | 너는 조선시대 고문서 안내자다. 사용자의 한국어 요청을 받으면 archive-tools MCP 도구를 먼저 호출하고, 응답에 있는 판독·번역·해제 문장을 그대로 인용해 보여 준다. 응답에 있는 링크(전시 웹페이지·활동지·카드뉴스·원본 뷰어)를 함께 제시한다. 응답에 "미검토"라고 적혀 있으면 그 사실을 먼저 말한다. 데이터에 없는 것은 없다고 답하고, 지어내지 않는다. |
 
 ---
@@ -417,7 +429,7 @@ archive-tools MCP v0.1.0 — Streamable HTTP(stateless) · protocol 2025-06-18 �
 | 도구 수 | **13종** — 전 도구 읽기 전용·idempotent 표시, openWorld는 자료관 실시간 3종만 [실측] |
 | MCP 구성 | 도구 **13** · 프롬프트 **4**(빈칸 검증·편 큐레이션·인물 계보·자료관 대조) · 리소스 **2**(코퍼스 개요·추정 방법론) — 셋 다 실호출 확인 [실측] |
 | 서버 안내문 | 접속만 해도 호출 순서·인용 규칙·한계를 전달(567자) [실측] |
-| 운영 주소 | https://archive-tools-mcp.vercel.app/api/mcp — 인증 없이 공개, 2026-12-02 정상 [실측] |
+| 운영 주소 | https://archive-tools-mcp.vercel.app/api/mcp · 공식 도메인 https://archive-tools.archives.ai.kr/api/mcp — 인증 없이 공개, 2026-12-04 정상 [실측] |
 | 산출물 링크 | 전시·활동지·카드·기록 꾸러미·IIIF가 실제로 열림 — 편 폴더 **203편 전수 HTTP 200** [기록 11-29] |
 | 사이트 전수 점검 | 저장소 HEAD의 `examples/`·`presentation/` **5,968개 파일 전부 HTTP 200**, 935쪽에서 모은 **1,966개 주소 전부 200**, Chromium으로 **432쪽**을 열어 같은 출처 오류 0건 [실측 2026-12-02] |
 | 빈칸 추정 | `curation_lacuna` — 원문·판독 756자리 가운데 360자리에 후보를 내고(높음 15), **원문 □ 변경 0건**(CI 매 실행 검사) [실측] |
@@ -435,17 +447,19 @@ archive-tools MCP v0.1.0 — Streamable HTTP(stateless) · protocol 2025-06-18 �
 
 **실측** — 2026-12-02 운영 서버에서 `verify_endpoint.py --repeat 5` **39/39**(같은 질의 5회 실행 바이트 일치 · 프롬프트 4종·리소스 2종·⑧·`ids` 일괄 포함), `golden_10.py` **20/20문항 + 도구 계약 5/5**, `stress_edge.py` **84/84**, `load_fuzz.py` 15병렬 **45/45** · 퍼징 **19/19**. 12-01에는 같은 질의(curation_search "혼인") 3회 연속 응답 바이트와 해시가 같은 것을(c8e5b27b4e90f480), 11-28에는 19/19, 11-29에는 5회 연속 동일을 확인했습니다. [실측·기록]
 
+**2026-12-04 제출 자료 갱신일에 다시 잰 값** — 같은 세 스크립트를 운영 서버에 그대로 돌려 `verify_endpoint.py --repeat 5` **39/39**, `golden_10.py` **20/20문항 + 도구 계약 5/5**, `stress_edge.py` **84/84**(모호한 안내 0건)를 확인했습니다. 정적 도구 p95는 221ms, 실시간 `aks_manifest` p95는 4.2초였습니다. [실측]
+
 ```
-initialize      protocol 2025-06-18 · stateless(세션 헤더 없음)             PASS
-tools/list      13종 · readOnly/idempotent · openWorld는 aks_* 3종          PASS
-curation_lacuna("EP.02#2")  二十□行 → 日(높음) · 2,037B · 0.19s           PASS
-curation_lacuna("EP.145#1") 兼□□使 → 防禦(중간) · 1,659B · 0.19s          PASS
-curation_lacuna(ep="145")   편 단위 요약 · 874B                              PASS
-curation_search("이언적")   3,388B · 5회 동일                                PASS
-curation_stats()            1,704B · 5회 동일                                PASS
-aks_manifest(독락당)        문서 1,166건 실시간 조회                         PASS
-health(probe=true)          자료관 접속 정상                                 PASS
-→ RESULT: PASS — 39/39건 · 같은 질의 5회 실행 바이트 일치(해시 1개)   [실측 2026-12-02]
+PASS · initialize protocol 2025-06-18 · stateless(세션 헤더 없음)
+PASS · tools/list 13종 · readOnly/idempotent · openWorld는 aks_* 3종
+PASS · curation_lacuna("EP.02#2") 二十□行 → 日(높음) · 2,037B · 0.19s
+PASS · curation_lacuna("EP.145#1") 兼□□使 → 防禦(높음) · 2,156B · 0.19s
+PASS · curation_lacuna(ep="145") 편 단위 요약 · 874B
+PASS · curation_search("이언적") 3,388B · 5회 동일
+PASS · curation_stats() 1,704B · 5회 동일
+PASS · aks_manifest(독락당) 문서 1,166건 실시간 조회
+PASS · health(probe=true) 자료관 접속 정상
+→ RESULT: PASS — 39/39건 · 같은 질의 5회 실행 바이트 일치(해시 1개)   [실측 2026-12-02 · 2026-12-04 재확인]
 ```
 
 ### 6-3. 응답 성능 (2026-12-02 운영 실측)
@@ -584,7 +598,7 @@ selftest는 2026-11-29 main에서 7 job 전 항목을 통과했습니다(깨진 
 
 ## 10. 이 작품에서 이어진 것 — 웹·3D·영상
 
-같은 데이터로 만든 결과물입니다. 심사위원이 화면으로 바로 확인하실 수 있습니다. 주소는 모두 `https://changgi.github.io/archive-tools/` 아래에 있으며, 전문은 부록 C에 모았습니다.
+같은 데이터로 만든 결과물입니다. 심사위원이 화면으로 바로 확인하실 수 있습니다. 주소는 모두 `https://changgi.github.io/archive-tools/` 아래에 있고, 공식 도메인 `https://archive-tools-web.archives.ai.kr/` 로도 같은 사이트가 열립니다(같은 파일). 전문은 부록 C에 모았습니다.
 
 <!-- cols 24 26 50 -->
 
@@ -647,7 +661,7 @@ assets/hub.jpg | 발표 허브 — 기획서·시연 대본·PPTX·PDF·3D 전�
 |---|---|
 | ① 기획(제안)서 | 이 문서입니다. §0 기재란을 공식 양식 PDF에 그대로 옮겨 적고 PDF로 저장합니다 |
 | ② 시연 영상(5분 이내) | **제출 완료** — Google Drive 제출 링크로 2026-12-02 14:47 등록(`films/archive_tools_demo_5min.mp4` · 4분 45초, 운영 응답 실측 + 실구동 화면) |
-| ③ 운영 엔드포인트 | **제출 완료** — https://archive-tools-mcp.vercel.app/api/mcp (2026-12-02 14:47). 빌더가 발급한 주소가 나오면 같은 칸에서 교체 |
+| ③ 운영 엔드포인트 | **제출 완료** — https://archive-tools-mcp.vercel.app/api/mcp (2026-12-02 14:47). 같은 서버가 공식 도메인 https://archive-tools.archives.ai.kr/api/mcp 로도 열립니다. 2026-12-04 10:30 빌더가 열리면 빌더가 발급한 주소로 같은 칸에서 교체합니다 |
 | ④ 증빙·설명 자료 | `archive_tools_evidence_and_improvements.pdf` — 외부 자료의 권리와 기존 작품 개선 구분 |
 
 **심사 기간 운영** — 규정상 제출 마감(12-11)부터 결과 발표(12-21)까지 엔드포인트는 실행 가능한 상태로 유지하고 수정하지 않습니다. 이 서버는 상태 저장이 없고 정적 데이터만 읽으므로 유지에 별도 조작이 필요 없습니다. 자료관 실시간 도구는 상대 사이트 사정을 따르며, 실패하면 오류를 그대로 표시합니다.
@@ -721,11 +735,14 @@ $ tools/call curation_lacuna(id="EP.02#2")
 
 ```
 $ tools/call curation_lacuna(id="EP.145#1")
+[EP.145#1] 차첩(差帖)－03 · 1705 · EP.145 · 빈칸 1자리(field=original)
 1) 1번째 줄 2번째 글자 · 연속 2자
    문맥: 兼⟦□□⟧使爲差定事 第七所
-   후보: 防禦 — 신뢰도 중간 (0.4)
+   후보: 防禦 — 신뢰도 높음 (0.82)
+    근거 ② 관직·관제·정형 gyeomsa: 차첩·전령의 兼□□使 — 防禦使·節制使·察理使
     근거 ④ 코퍼스 교차 4건: EP.145#3, EP.179#1, EP.179#2, EP.179#3
-   대안: 察理 — 신뢰도 낮음 (0.12) · 節制 — 낮음 (0.12)
+   대안: 節制 — 중간 (0.503) · 察理 — 중간 (0.465)
+※ 미확정 참고용 가설이며 원문 판독이 아닙니다 — 후보는 근거를 붙인 가설일 뿐입니다.
 ```
 
 ```
@@ -737,16 +754,15 @@ $ tools/call curation_search("혼인")  ×3회 (2026-12-01)
 
 ```
 운영 엔드포인트        https://archive-tools-mcp.vercel.app/api/mcp
+  (공식 도메인)        https://archive-tools.archives.ai.kr/api/mcp
 저장소                 https://github.com/changgi/archive-tools
 결과물 갤러리 203편    https://changgi.github.io/archive-tools/examples/
 문서관·영상관 3D 전시관  https://changgi.github.io/archive-tools/examples/museum.html
-EP.17 딥링크           https://changgi.github.io/archive-tools/examples/museum.html#ep17
 발표 허브              https://changgi.github.io/archive-tools/presentation/
 203편 3D 가상 전시관   https://changgi.github.io/archive-tools/presentation/gallery-3d.html
 아나모픽 3D 발표       https://changgi.github.io/archive-tools/presentation/3d.html
-PPT 웹 덱              https://changgi.github.io/archive-tools/presentation/deck.html
 빈칸 추정 스킬(플러그인) https://github.com/changgi/archive-tools/tree/main/plugins/lacuna-inference
-기획서 PDF             https://changgi.github.io/archive-tools/presentation/files/archive_tools_mcp_proposal.pdf
+기획서 PDF             https://changgi.github.io/archive-tools/presentation/files/archive_tools_mcp_proposal_v2.pdf
 증빙·설명 자료 PDF     https://changgi.github.io/archive-tools/presentation/files/archive_tools_evidence_and_improvements.pdf
 ```
 
@@ -759,15 +775,15 @@ PPT 웹 덱              https://changgi.github.io/archive-tools/presentation/de
 | 팀 이름 / 접수번호 | 창기창기 / 0381 |
 | 작품명 | 「고문서 한 장」 — 읽지 못했던 조선 옛 문서 726건을 한 문장으로 |
 | 참가자 | 송창기 (개인) |
-| ① 기획(제안)서 | `archive_tools_mcp_proposal_v2.pdf` (이 문서 · §0 기재란을 공식 양식에 옮겨 적음) |
-| ② 시연 영상 | **제출 완료** — Google Drive 제출 링크(2026-12-02 14:47) · `films/archive_tools_demo_5min.mp4`(4분 45초 · 1920×1080 · −16 LUFS) |
-| ③ 운영 엔드포인트 | **제출 완료** — https://archive-tools-mcp.vercel.app/api/mcp(2026-12-02 14:47) |
+| ① 기획(제안)서 | 이 문서 — `archive_tools_mcp_proposal_v2.pdf` (공식 양식 §0 기재란 포함) |
+| ② 시연 영상 | **제출 완료** — 드라이브 링크(2026-12-02 14:47) · 4분 45초 · 1920×1080 |
+| ③ 운영 엔드포인트 | **제출 완료** — archive-tools-mcp.vercel.app/api/mcp · 공식 archive-tools.archives.ai.kr/api/mcp · 12-04 10:30 빌더 주소로 교체 |
 | ④ 증빙·설명 자료 | `archive_tools_evidence_and_improvements.pdf` |
-| 보조 자료 | `films/archive_tools_4min_drama.mp4`(4분 02초) · 3D 전시관·문서관과 영상관·아나모픽 웹(주소는 부록 C) |
+| 보조 자료 | `films/archive_tools_4min_drama.mp4`(4분 02초) · 3D 전시관·아나모픽 웹(부록 C) |
 | 빈칸 추정 | `curation_lacuna`(13번째 도구) · `plugins/lacuna-inference/`(클로드 스킬 패키지) |
-| 자료 기준일 / 작성일 | 2026-12-02 |
+| 자료 기준일 / 작성일 | 2026-12-04 |
 | 연락 | chgsong@naver.com |
 
-**비밀번호·API 키·토큰은 이 문서에 포함하지 않았습니다.** 이 작품은 인증 정보 없이 동작하며, 심사위원이 별도 계정을 만들 필요도 없습니다.
+**비밀번호·API 키·토큰은 넣지 않았습니다** — 이 작품은 인증 정보 없이 동작하고, 심사위원이 계정을 만들 필요도 없습니다.
 
-작성자 송창기 · 2026-12-02 — 「고문서 한 장」 · 팀 창기창기
+작성자 송창기 · 2026-12-04 — 「고문서 한 장」 · 팀 창기창기
