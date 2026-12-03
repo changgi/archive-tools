@@ -1747,7 +1747,7 @@ def unresolved_reason(doc: dict, field: str, text: str, pos: dict, run: int,
         return {"code": "anchor", "label": REASON_LABEL["anchor"],
                 "basis": f"남은 한자 앞 {len(la)}자 · 뒤 {len(ra)}자"}
     return {"code": "sparse", "label": REASON_LABEL["sparse"],
-            "basis": f"앞 '{la[-6:]}' · 뒤 '{ra[:6]}' — 어떤 근거도 임계에 못 미쳤다"}
+            "basis": f"앞 '{la[-6:]}' · 뒤 '{ra[:6]}'"}
 
 
 def _clue_hints(corpus, left: str, right: str, clue: dict, radicals: dict, max_gap: int) -> list[tuple]:

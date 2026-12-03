@@ -1428,7 +1428,7 @@ export function unresolvedReason(doc, field, text, pos, run, boxes = BOXES) {
   if (la.length + ra.length <= 1) {
     return { code: 'anchor', label: REASON_LABEL.anchor, basis: `남은 한자 앞 ${la.length}자 · 뒤 ${ra.length}자` };
   }
-  return { code: 'sparse', label: REASON_LABEL.sparse, basis: `앞 '${la.slice(-6)}' · 뒤 '${ra.slice(0, 6)}' — 어떤 근거도 임계에 못 미쳤다` };
+  return { code: 'sparse', label: REASON_LABEL.sparse, basis: `앞 '${la.slice(-6)}' · 뒤 '${ra.slice(0, 6)}'` };
 }
 
 // 한쪽 문맥만 맞는 후보 가운데 ⑥ 단서(부수·총획)에 맞는 글자만 골라 낸다.
@@ -1543,7 +1543,7 @@ export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3
     const cands = it.candidates.slice(0, maxCandidates);
     if (!cands.length) {
       const why = it.unresolved_reason;
-      body.push(`   후보: 없음 — ${why ? `${why.label}. ${why.basis}` : '근거를 찾지 못했습니다.'} 원문 이미지를 보고 사람이 판독해야 합니다.`);
+      body.push(`   후보: 없음 — ${why ? `${why.label.split(' — ')[0]} · ${why.basis}` : '근거를 찾지 못했습니다'} — 원문 이미지를 보고 사람이 판독해야 합니다.`);
     } else {
       cands.forEach((c, k) => {
         body.push(`   ${k === 0 ? '후보' : '대안'}: ${c.text} — 신뢰도 ${c.confidence} (${c.score})`);
