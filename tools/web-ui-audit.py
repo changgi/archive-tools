@@ -22,6 +22,7 @@ import sys
 DEFAULT_URLS = [
     "https://changgi.github.io/archive-tools/presentation/index.html",
     "https://changgi.github.io/archive-tools/presentation/deck.html",
+    "https://changgi.github.io/archive-tools/presentation/lacuna.html",
     "https://changgi.github.io/archive-tools/examples/museum.html#ep17",
     "https://archive-tools-mcp.vercel.app/",
 ]
@@ -69,20 +70,42 @@ PROBE = r"""
   }
 
   // 1b) 넘치는 내용을 잘라 숨긴 곳(overflow) — 넘침이 없어도 화면 밖으로 잘린 글자가 있는지
+  //     이미지·장식의 의도적 삐침(scale 1.02 포스터 등)은 글이 아니므로 빼고, 글자가 잘린 곳만 센다.
+  const textClipped = (el) => {
+    const r = rect(el);
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (!(n.textContent || '').trim()) continue;
+      const p = n.parentElement;
+      if (!p || !visible(p)) continue;
+      const pr = rect(p);
+      if (pr.width === 0) continue;
+      if (pr.right > r.right + 2 || pr.left < r.left - 2) return true;
+    }
+    return false;
+  };
   const clipped = [];
   for (const el of document.querySelectorAll('body *')) {
     if (!visible(el)) continue;
     const st = getComputedStyle(el);
     if (!['hidden', 'clip'].includes(st.overflowX)) continue;
-    if (el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 40) {
+    if (el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 40 && textClipped(el)) {
       clipped.push({ el: label(el), scroll: el.scrollWidth, client: el.clientWidth });
       if (clipped.length > 8) break;
     }
   }
 
-  // 2) 누를 수 있는 것들의 겹침
+  // 2) 누를 수 있는 것들의 겹침 — 다른 판(오버레이)에 가려진 요소는 빼고, 실제로 눌리는 것만 비교한다
+  const hitSelf = (el) => {
+    const r = rect(el);
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    if (cx < 0 || cy < 0 || cx >= vw || cy >= vh) return true;  // 화면 밖 — 가려졌는지 판정하지 않는다
+    const hit = document.elementFromPoint(cx, cy);
+    return !!hit && (hit === el || el.contains(hit));
+  };
   const clickable = [...document.querySelectorAll('a[href], button, [role=button], input, select, summary')]
-    .filter(visible).filter((el) => { const r = rect(el); return r.width >= 8 && r.height >= 8; });
+    .filter(visible).filter((el) => { const r = rect(el); return r.width >= 8 && r.height >= 8; })
+    .filter(hitSelf);
   const overlaps = [];
   for (let i = 0; i < clickable.length; i++) {
     for (let j = i + 1; j < clickable.length; j++) {
@@ -101,6 +124,8 @@ PROBE = r"""
 
   // 3) 작은 글씨 — 실제로 그려지는 크기(조상 transform 배율 반영)로 잰다.
   //    슬라이드처럼 통째로 축소해 보여 주는 문서(#stage)는 따로 세어 '확대해서 보는 문서'로 알린다.
+  //    반대로 통째로 키워 보여 주는 문서(1920px 화면의 13.333in 덱)는 배율을 곱한 값을 쓴다 —
+  //    8pt 라도 화면에 16px로 그려지면 사람이 읽는 크기는 충분하므로 통과로 본다.
   const scaleOf = (el) => {
     let s = 1;
     for (let n = el; n; n = n.parentElement) {
@@ -123,7 +148,8 @@ PROBE = r"""
     const fs = parseFloat(getComputedStyle(el).fontSize);
     if (fs >= 11) continue;
     const eff = fs * scaleOf(el);
-    if (eff < 11 && eff < fs * 0.85) { scaledCount++; continue; }  // 축소 렌더링 — 확대해서 보는 문서
+    if (eff >= 11) continue;                                        // 통째로 키워 보여 주는 문서 — 화면에 그려지는 크기로 통과
+    if (eff < fs * 0.85) { scaledCount++; continue; }                // 축소 렌더링 — 확대해서 보는 문서
     smallCount++;
     if (small.length < 8) small.push({ el: label(el), size: Math.round(fs * 10) / 10, text: t.slice(0, 24) });
   }
@@ -143,7 +169,7 @@ PROBE = r"""
 """
 
 
-async def audit(url: str, width: int, height: int, shot_dir: str, wait_ms: int) -> dict:
+async def audit(url: str, width: int, height: int, shot_dir: str, wait_ms: int, shot_timeout: int = 90000) -> dict:
     from playwright.async_api import async_playwright
 
     errors: list[str] = []
@@ -161,7 +187,7 @@ async def audit(url: str, width: int, height: int, shot_dir: str, wait_ms: int) 
         data = await page.evaluate(PROBE)
         name = (url.split("//")[-1].replace("/", "-").replace("#", "-").replace("?", "-"))[:80]
         shot = os.path.join(shot_dir, f"{name}-{width}x{height}.png")
-        await page.screenshot(path=shot, full_page=False)
+        await page.screenshot(path=shot, full_page=False, timeout=shot_timeout)
         data["shot"] = shot
         data["errors"] = errors[:6]
         await browser.close()
@@ -195,6 +221,7 @@ async def main() -> None:
     ap.add_argument("--height", type=int, default=844)
     ap.add_argument("--shot-dir", default="browser/audit")
     ap.add_argument("--wait", type=int, default=3500, help="로드 뒤 기다리는 ms(3D·애니메이션)")
+    ap.add_argument("--shot-timeout", type=int, default=90000, help="스크린샷 한 장의 제한 ms(3D 페이지)")
     ap.add_argument("--json-out", default="")
     a = ap.parse_args()
 
@@ -203,7 +230,7 @@ async def main() -> None:
     results, any_bad = [], False
     for u in urls:
         try:
-            d = await audit(u, a.width, a.height, a.shot_dir, a.wait)
+            d = await audit(u, a.width, a.height, a.shot_dir, a.wait, a.shot_timeout)
         except Exception as e:  # noqa: BLE001 — 점검은 실패도 보고한다
             print(f"\n[!] {u}\n    열지 못했습니다: {type(e).__name__}: {str(e)[:200]}")
             any_bad = True

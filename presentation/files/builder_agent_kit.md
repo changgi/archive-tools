@@ -119,7 +119,9 @@ curl -sS https://archive-tools.archives.ai.kr/api/mcp \
 
 ### ③ 교사·전시 — "16세기 독락당 관련 자료와 3D 전시 링크"
 
-- 도구: `curation_search(query="독락당")` → `curation_episode(episode="17")`
+- 도구: `curation_episode(episode="17")` — 소장처 이름(독락당)은 문서 본문 검색 대상이 아니므로 편 번호로 엽니다.
+  (`curation_search(query="독락당")`은 해제에 그 이름이 나오는 `EP.33#1` 1건만 잡습니다 — 검색이 빗나가는 것이 아니라,
+  소장처는 문서 안의 문장이 아니기 때문입니다. 이럴 때 `curation_search(episode="17")` 또는 `curation_episode`를 씁니다.)
 - 실측: `EP.17` 「임금이 부르고, 아들이 지킨 선비」 — 경주 옥산 **여주이씨 독락당 · 문중**, 문서 **6건**, 연도 **1539~1599**
   - 문서: `EP.17#1` 1539 이언적 유지 · `EP.17#2` 1543 유서 · `EP.17#3` 1545 유지 …
   - 전시: `https://changgi.github.io/archive-tools/examples/dongnakdang/exhibit.html`
