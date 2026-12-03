@@ -99,7 +99,7 @@
 |---|---|
 | 예시 전시물 | **203편** — 전시 웹페이지·A4 활동지·카드뉴스·검토지·기록 꾸러미(출처·SHA-256). 11-25 커밋 `db9caaa`("예시 전시 203편에 원문 대조·공유판")에서 확인 |
 | 판독·번역·해제 데이터 | **726건** · 한자 44,093자 · 인물 258명 · 인용 763곳 · 유형 사전 79항목 (편별 `selection.csv` → `curation.json`) |
-| 수집·생성 도구 | `harvest.py`(수집) · `build_dataset.py`(데이터셋 생성) · `ci-verify.mjs`(정적 검증 34건) |
+| 수집·생성 도구 | `harvest.py`(수집) · `build_dataset.py`(데이터셋 생성) · `ci-verify.mjs`(정적 검증 41건) |
 | 자동 점검 | GitHub Actions — 데이터 재생성 대조, 셀프테스트(Windows·macOS·Linux) |
 | 플러그인 | `aks-archive-harvester` — 수집 → 큐레이션 → 문구·전달 에디팅 → 전시·카드뉴스·활동지 매개 |
 

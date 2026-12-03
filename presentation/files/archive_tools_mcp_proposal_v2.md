@@ -294,7 +294,7 @@ assets/anamorphic1.jpg | 아나모픽 3D 발표 — 명동 곡면 LED를 옮긴 
 | **모델** | **모델 고정 없음.** 사용자가 쓰는 에이전트의 모델을 그대로 씁니다 |
 | **데이터** | 커밋된 JSON(2.4MB) — 판독·원문·번역·해제·이야기 726건, 인물 258, 인용 763, 유형 사전, 소장처 스냅숏 173 |
 | **산출물** | GitHub Pages 203편 — 전시 웹페이지·A4 활동지·카드뉴스·검토지·기록 꾸러미(출처·SHA-256)·IIIF |
-| **자동 점검** | CI 3종 — 데이터 재생성 바이트 대조·정적 검증 34건·배포 후 엔드포인트 실측 |
+| **자동 점검** | CI 3종 — 데이터 재생성 바이트 대조·정적 검증 41건·배포 후 엔드포인트 실측 |
 
 ### 3-4. 설계 결정과 근거
 
@@ -490,7 +490,7 @@ PASS · health(probe=true) 자료관 접속 정상
 
 | 장치 | 주기 | 내용 |
 |---|---|---|
-| mcp CI | mcp 폴더 변경 시 | 데이터셋 재생성 **바이트 대조** · 정적 검증 34건 · 빌드 · 로컬 엔드포인트 실측 |
+| mcp CI | mcp 폴더 변경 시 | 데이터셋 재생성 **바이트 대조** · 정적 검증 41건 · 빌드 · 로컬 엔드포인트 실측 |
 | selftest CI | 플러그인 변경 시 | Windows·macOS·Linux × Python 3.10·3.13 전 과정 · 예시 사이트 링크 · 판독 점검 · 기록 꾸러미 SHA-256 대조 · 접근성 |
 | deploy-prebuilt | main push | 러너에서 빌드 → prebuilt 배포 → **배포 직후 운영 엔드포인트 실측** |
 | 전수 점검 | 제출 전 | 사이트 파일 5,968개·주소 1,966개·브라우저 432쪽 — 실패 0건 |
@@ -686,7 +686,7 @@ assets/hub.jpg | 발표 허브 — 기획서·시연 대본·PPTX·PDF·3D 전�
 
 - 서버: `mcp/app/api/[transport]/route.js`(도구 13종) · `mcp/lib/core.js`(데이터셋·결정론 검색) · `mcp/lib/lacuna.js`(빈칸 추정 엔진) · `mcp/lib/lacuna_rules.js`(규칙 사전 생성물) · `mcp/lib/aks.js`(자료관 실시간) · `mcp/lib/text.js`(24KB 가드)
 - 데이터: `mcp/data/curation.json`(2.4MB) · `glossary.json` · `aks_catalog.json`(173곳)
-- 생성·검증: `mcp/scripts/build_dataset.py` · `ci-verify.mjs`(정적 34건) · `verify_endpoint.py`(엔드포인트 23건) · `mcp/evals/golden_10.py` · `stress_edge.py` · `load_fuzz.py` · `sync_lacuna_rules.py` · `build_lacuna_radicals.py`
+- 생성·검증: `mcp/scripts/build_dataset.py` · `ci-verify.mjs`(정적 41건) · `verify_endpoint.py`(엔드포인트 39건) · `mcp/evals/golden_10.py` · `stress_edge.py` · `load_fuzz.py` · `sync_lacuna_rules.py` · `build_lacuna_radicals.py`
 - 빈칸 추정 스킬: `plugins/lacuna-inference/`(`SKILL.md` · `references/patterns.md` · `scripts/lacuna_infer.py`) · 실측 요약 `references/corpus-results.md`
 - 결과물: `examples/`(203편 · record.json · checksums.sha256) · `examples/analysis-data.json`
 - 워크플로: `.github/workflows/mcp-verify.yml` · `deploy-prebuilt.yml` · `selftest.yml`
