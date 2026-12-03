@@ -154,6 +154,8 @@ footer a:hover{color:var(--gold-l)}
 .connect .ep{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:0 0 14px;
   border-bottom:1px solid rgba(224,180,120,.14);margin:0 0 14px}
 .connect .ep .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.connect .ep-note{margin:-6px 0 14px;font-size:12.5px;line-height:1.6;color:var(--ink2,#5A5448)}
+.connect .ep-note code{font-size:11.5px;word-break:break-all}
 .connect .ep code{font-size:12.5px;word-break:break-all;padding:4px 7px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
 .tabs button{appearance:none;cursor:pointer;font:inherit;font-size:12.5px;color:var(--paper-2);
@@ -248,7 +250,7 @@ footer a:hover{color:var(--gold-l)}
       <li><b>131</b>곳 소장 문서</li>
       <li><b>173</b>곳 자료관 전체</li>
       <li>도구 <b>13</b>종 · 읽기 전용</li>
-      <li>빈칸(□) 추정 <b>360</b>자리 · 체험관</li>
+      <li>빈칸(□) 추정 <b>363</b>자리 · 체험관</li>
       <li>MCP <b>2025-06-18</b></li>
     </ul>
   </header>
@@ -313,9 +315,10 @@ footer a:hover{color:var(--gold-l)}
     <section class="connect" aria-label="MCP 클라이언트 연결 설정">
       <div class="ep">
         <span class="lbl">Endpoint</span>
-        <code id="epUrl">https://archive-tools-mcp.vercel.app/api/mcp</code>
+        <code id="epUrl">https://archive-tools.archives.ai.kr/api/mcp</code>
         <button type="button" class="copy" id="copyEp">URL 복사</button>
       </div>
+      <p class="ep-note">공식 주소 <code>archive-tools.archives.ai.kr</code>(HTTPS 인증서 2026-12-04 발급) · 예비 주소 <code>https://archive-tools-mcp.vercel.app/api/mcp</code> — 둘 다 같은 서버(icn1)로 가며, 한쪽이 막히면 다른 쪽을 쓰세요.</p>
 
       <div class="tabs" role="tablist" aria-label="클라이언트별 설정">
         <button type="button" role="tab" id="tabClaude" aria-selected="true" data-pane="claude">Claude Desktop</button>
@@ -399,8 +402,8 @@ footer a:hover{color:var(--gold-l)}
       <a class="card" href="https://github.com/changgi/archive-tools/tree/main/plugins/lacuna-inference">
         <span class="kind">신규 · 13번째 도구</span>
         <h3>읽지 못한 글자(□) 추정</h3>
-        <p><code>curation_lacuna</code>가 훼손 빈칸에 후보 글자·신뢰도·근거·원문 이미지를 붙여 보여 줍니다. 원문의 □는 한 글자도 고치지 않고, 결과는 늘 “미확정 참고용 가설”로 밝힙니다. v1.5.0은 규칙 77종에 <b>⑦ 문서 내부 대조</b>(같은 문서의 판독문·국역 날짜·연호+문서 연도)와 <b>⑧ 동일 편·문서 교차</b>(빈칸을 품은 한자 덩어리가 같은 문서·같은 편에 글자 그대로 있는지)를 더했습니다. 여러 문서는 <code>ids="EP.02#2,EP.39#1"</code>로 한 번에 부르고 합계까지 받습니다. ⑥ 잔획·부수 단서(Unihan 부수·총획 20,990자)는 그대로입니다. 근거끼리 어긋나면 후보를 내지 않고, 국역이 스스로 비워 둔 자리는 채우지 않습니다. 같은 규칙과 스크립트를 클로드 스킬 패키지 <code>plugins/lacuna-inference/</code>로도 공개했습니다. 서버는 같은 내용을 <b>프롬프트 4종</b>(빈칸 검증 · 편 큐레이션 · 인물 계보 · 자료관 대조)과 <b>리소스 2종</b>(코퍼스 개요 · 추정 방법론)으로도 안내합니다 — MCP 풀스펙(<code>prompts/list</code>·<code>resources/list</code>).</p>
-        <span class="meta"><span>원문 756자리 중 360자리 · 높음 15 · 규칙 77종 · 잔획 단서 ⑥ · 내부 대조 ⑦ · 동일 편 ⑧</span><span class="dl">GitHub</span></span>
+        <p><code>curation_lacuna</code>가 훼손 빈칸에 후보 글자·신뢰도·근거·원문 이미지를 붙여 보여 줍니다. 원문의 □는 한 글자도 고치지 않고, 결과는 늘 “미확정 참고용 가설”로 밝힙니다. v1.6.0은 규칙 78종에 <b>⑦ 문서 내부 대조</b>(판독문·국역 날짜·연호+연도·빈칸 뒤 전사자 괄호 읽기)와 <b>⑧ 동일 편·문서 교차</b>(빈칸을 품은 한자 덩어리가 같은 문서·같은 편에 글자 그대로 있는지)를 더하고, <b>후보가 없는 자리에는 왜 비었는지</b>(훼손 과다 · 인명·지명 · 초서·한글 · 수량 서식 · 앵커 없음 · 근거 부족)를 붙여 사람이 이미지 한 장으로 확인할 자리와 기계가 넘길 자리를 나눕니다. 여러 문서는 <code>ids="EP.02#2,EP.39#1"</code>로 한 번에 부르고 합계까지 받습니다. ⑥ 잔획·부수 단서(Unihan 부수·총획 20,990자)는 그대로입니다. 근거끼리 어긋나면 후보를 내지 않고, 국역이 스스로 비워 둔 자리는 채우지 않습니다. 같은 규칙과 스크립트를 클로드 스킬 패키지 <code>plugins/lacuna-inference/</code>로도 공개했습니다. 서버는 같은 내용을 <b>프롬프트 4종</b>(빈칸 검증 · 편 큐레이션 · 인물 계보 · 자료관 대조)과 <b>리소스 2종</b>(코퍼스 개요 · 추정 방법론)으로도 안내합니다 — MCP 풀스펙(<code>prompts/list</code>·<code>resources/list</code>).</p>
+        <span class="meta"><span>원문 756자리 중 363자리 · 높음 15 · 규칙 78종 · 잔획 단서 ⑥ · 내부 대조 ⑦ · 동일 편 ⑧ · 미해결 이유 ⑨</span><span class="dl">GitHub</span></span>
       </a>
 
       <a class="card" href="files/archive_tools_mcp_proposal_v2.pdf" download>
@@ -424,6 +427,20 @@ footer a:hover{color:var(--gold-l)}
         <span class="meta"><span>10쪽 · PDF</span><span class="dl">내려받기</span></span>
       </a>
 
+      <a class="card" href="files/builder_agent_kit.md" download>
+        <span class="kind">빌더 · 설정 키트</span>
+        <h3>빌더 에이전트 설정 키트</h3>
+        <p>10:30 빌더에 그대로 붙여 넣는 시스템 프롬프트(원문 □ 비파괴·8대 근거·미확정 경고·출처 링크)와 <b>대표 질의 4종</b>(일반인·연구자·교사·기관)의 실호출 응답을 담았습니다. 복사해서 첫 질문 한 번으로 가치를 확인하는 용도입니다.</p>
+        <span class="meta"><span>MD</span><span class="dl">내려받기</span></span>
+      </a>
+
+      <a class="card" href="files/demo_4m30_reshoot_cutlist.md" download>
+        <span class="kind">시연 · 컷 리스트</span>
+        <h3>4분 30초 재촬영 컷 리스트</h3>
+        <p>콘솔 재연 구간을 빌더 실동작으로 갈아끼우는 타임코드별 촬영안. 컷마다 화면 구성·내레이션·전환과 실측값 대조 항목을 적었습니다.</p>
+        <span class="meta"><span>MD</span><span class="dl">내려받기</span></span>
+      </a>
+
       <a class="card" href="files/archive_tools_demo_5min_script.md" download>
         <span class="kind">시연 · 대본</span>
         <h3>5분 시연 대본</h3>
@@ -433,11 +450,11 @@ footer a:hover{color:var(--gold-l)}
     </section>
 
     <p class="note">
-      <b>자료 기준일</b> 2026-12-02 · 운영 주소 <code>https://archive-tools-mcp.vercel.app/api/mcp</code>(서울 icn1) ·
+      <b>자료 기준일</b> 2026-12-04 · 공식 운영 주소 <code>https://archive-tools.archives.ai.kr/api/mcp</code>(예비 <code>archive-tools-mcp.vercel.app</code>, 서울 icn1) ·
       수치(도구 13종 · 문서 726건 · 소장처 131곳 · 인용 763곳)는 실호출로 확인한 값입니다.
       같은 날 다시 잰 값 — 사이트 <b>5,968</b>개 파일·<b>1,966</b>개 주소 전부 HTTP 200(깨진 링크 0), 브라우저로 연 <b>432</b>쪽 오류 0건, 15병렬 45건 전부 200·p95 <b>264ms</b>,
       비정상 요청 19종 전부 4xx·JSON-RPC 오류로 응답(500 없음), 계약 39/39 · 골든 20/20 + 도구 계약 5/5 · 엣지 84/84.
-      13번째 도구 <code>curation_lacuna</code>는 원문·판독 빈칸 756자리 가운데 360자리에 근거 붙은 후보를 내고(신뢰도 높음 15 · 중간 30 · 낮음 315 · 문서 179건은 높음 10·중간 19·낮음 105·후보 없음 45, 규칙 77종 · 문서 내부 대조 ⑦ · 동일 편·문서 교차 ⑧, <code>ids</code>로 최대 20건 일괄), 원문 □ 변경 0건(CI 매 실행 검사)·자바스크립트 판과 파이썬 판 748건 전 문서 808자리 불일치 0건입니다. ⑥ 잔획·부수 단서는 부수 사전(단서 122종·한자 20,990자)으로 후보를 재정렬하고, 단서에 맞는 후보가 없으면 불일치를 그대로 알립니다(임의 텍스트 10종 대조 불일치 0건).
+      13번째 도구 <code>curation_lacuna</code>는 원문·판독 빈칸 756자리 가운데 <b>363자리</b>에 근거 붙은 후보를 내고(신뢰도 높음 15 · 중간 31 · 낮음 317 · 문서 179건 가운데 후보 있음 134·없음 45, 규칙 78종 · ⑦ 문서 내부 대조 · ⑧ 동일 편·문서 교차 · ⑨ 미해결 이유, <code>ids</code>로 최대 20건 일괄), 나머지 393자리는 이유를 붙여 공개합니다(훼손 과다 119 · 근거 부족 118 · 인명·지명 84 · 초서·한글 63 · 수량·서식 6 · 앵커 없음 3). 원문 □ 변경 0건(CI 매 실행 검사)·자바스크립트 판과 파이썬 판 748건 전 문서 808자리 불일치 0건입니다. ⑥ 잔획·부수 단서는 부수 사전(단서 122종·한자 20,990자)으로 후보를 재정렬하고, 단서에 맞는 후보가 없으면 불일치를 그대로 알립니다(임의 텍스트 10종 대조 불일치 0건).
       발표 허브의 <a href="lacuna.html">빈칸 추정 체험관</a>에서 그 답을 직접 불러 볼 수 있습니다.
       기존 전시 갤러리(<a href="https://changgi.github.io/archive-tools/examples/">결과물 203편</a>)와 문서관·영상관(<a href="../examples/museum.html">examples/museum.html</a>, 200편 · 6개 전시실)은 이 페이지와 별개로 그대로 운영됩니다.
     </p>
@@ -465,7 +482,8 @@ footer a:hover{color:var(--gold-l)}
 <script>
 (function () {
   'use strict';
-  var ENDPOINT = 'https://archive-tools-mcp.vercel.app/api/mcp';
+  var ENDPOINT = 'https://archive-tools.archives.ai.kr/api/mcp';
+  var ENDPOINT_BACKUP = 'https://archive-tools-mcp.vercel.app/api/mcp';
   var CONFIG = {
     claude: { mcpServers: { 'archive-tools': { command: 'npx', args: ['-y', 'mcp-remote', ENDPOINT] } } },
     cursor: { mcpServers: { 'archive-tools': { url: ENDPOINT } } },
@@ -482,7 +500,7 @@ footer a:hover{color:var(--gold-l)}
     },
     http: {
       cap: '범용 — Claude Code .mcp.json · VS Code · Streamable HTTP를 받는 모든 클라이언트',
-      tip: '한 줄로 붙이려면 <code>claude mcp add --transport http archive-tools https://archive-tools-mcp.vercel.app/api/mcp</code>. 서버는 stateless라 세션·키가 필요 없고, 같은 요청에는 언제나 같은 바이트로 답합니다.'
+      tip: '한 줄로 붙이려면 <code>claude mcp add --transport http archive-tools https://archive-tools.archives.ai.kr/api/mcp</code>. 서버는 stateless라 세션·키가 필요 없고, 같은 요청에는 언제나 같은 바이트로 답합니다. 공식 주소가 응답하지 않으면 예비 주소 <code>https://archive-tools-mcp.vercel.app/api/mcp</code>를 쓰세요.'
     }
   };
   var CURL = [

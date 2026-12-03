@@ -144,6 +144,29 @@ const tBad = [textArgProblem(''), textArgProblem('陰曆八月二十行'), textA
 tBad[0].includes('비었습니다') && tBad[1].includes('□(빈칸)가 없습니다') && tBad[2].includes('2,000자까지')
   ? ok('text 인자 안내(빈 값 · □ 없음 · 2,000자 초과)')
   : bad(`text 인자 안내 누락: ${tBad.map((x) => x.slice(0, 24)).join(' | ')}`);
+// 5-c-2) v1.6.0 — ⑦-d 괄호 판독 보조 · ⑨ 미해결 이유
+const l5 = (() => {
+  const d = docs.find((x) => lk(x) === 'EP.132#1');
+  if (!d) return null;
+  return analyzeDocument({ doc: d, key: 'EP.132#1', field: 'read', corpus: lacunaCorpus, cites: lacunaCites, iiif: '', pools: lacunaPools })[0];
+})();
+(l5 && l5.candidates[0] && l5.candidates[0].text === '三'
+  && (l5.candidates[0].internal || []).some((x) => x.source === '판독 보조'))
+  ? ok('⑦-d 괄호 판독 보조 — EP.132#1 판독문 康熙□(三)十八年 → 三')
+  : bad(`⑦-d 실측 불일치(${l5 && l5.candidates[0] ? l5.candidates[0].text : '없음'})`);
+const l6 = (() => {
+  const d = docs.find((x) => lk(x) === 'EP.100#1');
+  if (!d) return null;
+  return analyzeDocument({ doc: d, key: 'EP.100#1', field: 'original', corpus: lacunaCorpus, cites: lacunaCites, iiif: '', pools: lacunaPools })[0];
+})();
+const reasons = new Set(['hangul', 'name', 'form', 'damage', 'anchor', 'sparse']);
+(l6 && !l6.candidates.length && l6.unresolved_reason && reasons.has(l6.unresolved_reason.code))
+  ? ok(`⑨ 미해결 이유 — EP.100#1 → ${l6.unresolved_reason.code}`)
+  : bad(`⑨ 이유 분류 실패(${l6 ? JSON.stringify(l6.unresolved_reason) : '없음'})`);
+/⑨/.test(route) && /후보를 내지 않은 자리 — 이유/.test(route)
+  ? ok('방법론 리소스에 ⑨ 절이 있다')
+  : bad('방법론 리소스에 ⑨ 설명 없음');
+
 /text: z\.string\(\)/.test(route) && /doc_type: z\.string\(\)/.test(route)
   ? ok('curation_lacuna 입력에 text · doc_type 선언')
   : bad('curation_lacuna 스키마에 text · doc_type 없음');

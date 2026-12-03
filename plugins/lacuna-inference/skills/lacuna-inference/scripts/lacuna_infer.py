@@ -17,6 +17,8 @@ lacuna_infer.py — 고문서 훼손 빈칸(□) 근거 기반 추정 후보 생
 ⑦ 같은 문서 안 대조 (v1.4)  : 원문↔판독문이 같은 자리를 서로 보완하는지, 국역이 같은 날짜를
                                숫자로 적었는지, 연호 원년+문서 연도로 연수를 셀 수 있는지 본다.
                                근거끼리 어긋나면 후보를 내지 않는다(억지 추측 금지).
+⑦-d 괄호 판독 보조 (v1.6)  : 빈칸 곁에 전사자가 적어 둔 `(三)` 같은 한 글자 주석은 그의 읽기다.
+                               `(?)`·`(…)`는 읽기가 아니므로 쓰지 않는다. (v1.6.0)
 ⑧ 동일 편·문서 교차 (v1.5)  : 빈칸을 품은 한자 덩어리 전체(예: 養奴□□處)가 같은 문서의 다른 곳(⑧-c),
                                같은 편 다른 문서(⑧-a), 편 해제(⑧-b)에 글자 그대로 있는지 본다.
                                앵커가 짧거나 값이 갈리면 내지 않는다.
@@ -43,7 +45,7 @@ import re
 import sys
 from bisect import bisect_right
 
-VERSION = "1.5.0"
+VERSION = "1.6.0"
 DEFAULT_BOXES = "□▢"
 MAX_QUERY_TEXT = 2000          # 임의 텍스트(text=) 입력 상한 — 넘으면 한국어 안내로 거부
 CLUE_WEIGHT = 0.12             # ⑥ 잔획·부수 단서가 맞을 때 더하는 점수
@@ -56,6 +58,20 @@ CROSS_SAME_DOC_ONE = 0.30    # ⑧-c 한쪽 문맥만(2자 이상) 잡힐 때
 CROSS_SAME_EP = 0.32         # ⑧-a 같은 편 다른 문서 — 양쪽 문맥 + 문서 2건 이상 일치
 CROSS_EP_META = 0.28         # ⑧-b 편 해제·이야기 — 양쪽 문맥
 CROSS_AGREE = 0.06           # 서로 다른 출처 둘이 같은 글자를 가리킬 때
+INTERNAL_ANNOT = 0.44        # ⑦-d 괄호 판독 보조 `(三)` — 전사자가 스스로 적어 둔 읽기
+# 후보가 없는 자리의 이유 (v1.6.0) — "실패"와 "일부러 비워 둠"을 가른다
+REASON_LABEL = {
+    "hangul": "초서·한글 편지 — 한글 음절 자리라 한자 후보를 내지 않는다",
+    "name": "인명·지명 — 같은 사람·땅이 확인될 때만 채운다",
+    "form": "수량·서식 — 항목마다 값이 달라 다른 항목의 수를 가져오지 않는다",
+    "damage": "훼손 과다 — 같은 줄에 □·(?)가 몰려 앵커를 잡을 수 없다",
+    "anchor": "앵커 없음 — 빈칸 앞뒤에 남은 글자가 1자 이하다",
+    "sparse": "근거 부족 — 문맥은 있으나 어떤 근거도 임계에 못 미쳤다",
+}
+# 흔한 성씨 — 이름 자리를 알아보는 데만 쓴다(후보를 만들지 않는다)
+SURNAMES = set("김리이박최정강조윤장임한오서신권황안송유홍전고문양손배백허남심노하곽성차주우구민진지엄채원천방공현함변염여추도소석선설마길연위표명기반왕금옥육인맹제모탁국어은편용예경봉사부피"
+                "李金朴崔鄭姜趙尹張林韓吳徐申權黃安宋柳洪全高文梁孫裵白許南沈盧河郭成車朱禹具閔陳池嚴蔡元千方孔玄咸邊廉呂秋都蘇石宣薛馬吉延魏表明奇潘王琴玉陸印孟諸牟卓菊魚殷片龍芮慶奉史夫皮"
+                "黃甫南宮鮮于西門獨孤")
 # 수량·날짜 글자는 ⑧ 후보로 쓰지 않는다 — 서식(양안·배지)의 빈 자리는 항목마다 값이 다르다
 # (東西長□拾□尺 → 伍拾 은 우연히 남은 다른 항목의 값, 養奴□□處 → 海金 은 상전이 다른 다른 종).
 CROSS_NO_FILL = set("〇元一二三四五六七八九十百千萬億廿卅初壹貳參肆伍陸柒捌玖拾佰仟"
@@ -891,6 +907,13 @@ def internal_evidence(doc: dict, field: str, left: str, right: str, run: int,
             return
         found.setdefault(ch, []).append({"source": source, "basis": basis, "weight": weight})
 
+    # ⑦-d 전사자가 빈칸 바로 뒤에 적어 둔 괄호 읽기 `(三)` — 그 자체가 그의 판독이다.
+    # `(?)`·`(…)`는 읽기가 아니고, 앞 글자에 붙은 `幼(學)`은 빈칸의 읽기가 아니므로 쓰지 않는다.
+    m_ann = re.match(r"^\(([\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff])\)", clean_ctx(right) if right else "")
+    if m_ann:
+        ch = m_ann.group(1)
+        add(ch, "판독 보조", f"전사자가 빈칸 바로 뒤에 '({ch})'으로 읽기를 적어 두었다", INTERNAL_ANNOT)
+
     # ⑦-a 다른 필드(원문↔판독)가 같은 자리에 글자를 적었는가 — 날짜가 아닌 자리
     other = doc.get("read" if field == "original" else "original") or ""
     if other:
@@ -1319,11 +1342,15 @@ def analyze(docs: list[dict], episodes: dict, patterns: dict, fields: tuple[str,
                 if only and not _selected(key, only):
                     continue
                 run = pos["run"]
+                item = build_item(key, d, f, pos, run, corpus, cites, cite_source, rules,
+                                  text, boxes, max_gap, corpus_raw, clue=clue, radicals=radicals, pools=pools)
+                if item.get("legend"):
+                    # 해설·범례 문구 속 기호만 있는 문서는 '빈칸 문서'로 세지 않는다(v1.6.0)
+                    items.append(item)
+                    continue
                 if not doc_meta["lacunae"]:
                     documents[key] = doc_meta
                 doc_meta["lacunae"] += 1
-                item = build_item(key, d, f, pos, run, corpus, cites, cite_source, rules,
-                                  text, boxes, max_gap, corpus_raw, clue=clue, radicals=radicals, pools=pools)
                 items.append(item)
                 ids = {r["id"] for c in item["candidates"] for r in c["rules"]}
                 for rid in ids:
@@ -1627,6 +1654,7 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
             warnings.append(f"연속 빈칸 {run}자 — 후보를 붙여 읽기 전에 이미지로 자리 수를 확인한다.")
     if not scored:
         warnings.append("자동 후보 없음 — 이 빈칸은 사람이 원문 이미지를 보고 판독해야 한다.")
+    reason = unresolved_reason(d, field, text, pos, run, boxes) if not scored else None
     if pos["line_text"].count("(?)") or "(?)" in text[max(0, pos["offset"] - 3):pos["offset"] + run + 3]:
         warnings.append("원 판독에 (?) 표시가 붙은 자리다 — 판독자도 확신하지 못한 글자다.")
     clue_mismatch = False
@@ -1653,12 +1681,73 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
         "snippet": _snippet(text, pos, run),
         "doc_note_hint": note_hint(d.get("note") or "", pos["left"], pos["right"]),
         "candidates": scored[:5],
+        "unresolved_reason": reason,
         "warnings": warnings,
         "image": image_refs(d),
         "clue": {"asked": clue.get("asked", ""), "label": clue.get("label", ""),
                   "radical": clue.get("radical"), "strokes": clue.get("strokes")} if use_clue else None,
         "clue_mismatch": clue_mismatch,
     }
+
+
+def unresolved_reason(doc: dict, field: str, text: str, pos: dict, run: int,
+                      boxes: str = DEFAULT_BOXES) -> dict | None:
+    """후보가 하나도 없는 빈칸에 **왜 비었는지**를 붙인다 (v1.6.0).
+
+    억지 추측을 막는 것만으로는 사용자가 "실패"와 "일부러 비움"을 가를 수 없다.
+    같은 엔진의 판단 근거를 그대로 문장으로 돌려주어, 사람이 이미지 한 장만 보고
+    확인하면 되는 자리와 기계가 넘겨야 하는 자리를 나눈다.
+    """
+    off = pos["offset"]
+    line = pos.get("line_text") or ""
+    left = clean_ctx(pos.get("left") or "")
+    right = clean_ctx(pos.get("right") or "")
+    snip = (text[max(0, off - 12):off] + "□" * run + text[off + run:off + run + 12])
+    hang = sum(1 for c in snip if 0xAC00 <= ord(c) <= 0xD7A3)
+    han = sum(1 for c in snip if 0x3400 <= ord(c) <= 0x4DBF or 0x4E00 <= ord(c) <= 0x9FFF
+              or 0xF900 <= ord(c) <= 0xFAFF)
+    if hang >= 3 and hang >= han:
+        return {"code": "hangul", "label": REASON_LABEL["hangul"],
+                "basis": f"앞뒤 12자에 한글 {hang}자 · 한자 {han}자 — 한글 편지·초서 자리"}
+
+    def adj(s: str, side: str) -> str:
+        out = []
+        seq = s[::-1] if side == "left" else s
+        for c in seq:
+            if 0x3400 <= ord(c) <= 0x4DBF or 0x4E00 <= ord(c) <= 0x9FFF or 0xF900 <= ord(c) <= 0xFAFF:
+                out.append(c)
+            else:
+                break
+        return "".join(reversed(out)) if side == "left" else "".join(out)
+
+    la, ra = adj(left, "left"), adj(right, "right")
+    # 인명·지명 — 성씨 한 글자 + 이름, 또는 동·리·면·산 같은 땅이름 접미가 붙은 자리
+    if (la and la[-1] in SURNAMES and len(la) + run <= 4) or (ra and ra[0] in SURNAMES and len(ra) + run <= 3):
+        return {"code": "name", "label": REASON_LABEL["name"],
+                "basis": f"'{(la + '□' * run + ra)[-10:]}' — 성씨로 시작하는 이름 자리"}
+    if re.search(r"[氏奴婢員君公宅洞里面郡縣山江浦寺院村坊居]", right[:2] + left[-2:]):
+        return {"code": "name", "label": REASON_LABEL["name"],
+                "basis": f"'{(la + '□' * run + ra)[-10:]}' — 사람·땅 이름이 붙는 자리"}
+    # 수량·서식 — 날짜틀 안이거나 단위가 바로 뒤에 붙는 자리
+    line_start = pos.get("line_start", 0)
+    line_end = text.find("\n", off)
+    if line_end == -1:
+        line_end = len(text)
+    raw_line = text[line_start:line_end]
+    if frame_around(date_tokens(raw_line), off - line_start) or re.match(
+            r"^(束|負|結|斗|升|石|兩|錢|匹|凡事|間|尺|寸|口|里)", right):
+        return {"code": "form", "label": REASON_LABEL["form"],
+                "basis": f"'{(la + '□' * run + ra)[-10:]}' — 날짜·수량 서식의 빈 자리"}
+    # 훼손 과다 — 한 줄에 □·(?)가 몰린 자리
+    if line.count("□") + line.count("▢") >= 3 or line.count("(?)") >= 3:
+        return {"code": "damage", "label": REASON_LABEL["damage"],
+                "basis": f"한 줄에 □ {line.count('□') + line.count('▢')}자 · (?) {line.count('(?)')}곳"}
+    # 앵커 없음 — 빈칸 앞뒤에 남은 한자가 1자 이하
+    if len(la) + len(ra) <= 1:
+        return {"code": "anchor", "label": REASON_LABEL["anchor"],
+                "basis": f"남은 한자 앞 {len(la)}자 · 뒤 {len(ra)}자"}
+    return {"code": "sparse", "label": REASON_LABEL["sparse"],
+            "basis": f"앞 '{la[-6:]}' · 뒤 '{ra[:6]}' — 어떤 근거도 임계에 못 미쳤다"}
 
 
 def _clue_hints(corpus, left: str, right: str, clue: dict, radicals: dict, max_gap: int) -> list[tuple]:
@@ -1735,12 +1824,15 @@ def summarize(result: dict, meta: dict) -> dict:
         runs[it["run"]] = runs.get(it["run"], 0) + 1
     conf = {"높음": 0, "중간": 0, "낮음": 0, "없음": 0}
     with_candidate = 0
+    reasons: dict[str, int] = {}
     for it in real:
         if it["candidates"]:
             with_candidate += 1
             conf[it["candidates"][0]["confidence"]] += 1
         else:
             conf["없음"] += 1
+            code = (it.get("unresolved_reason") or {}).get("code") or "sparse"
+            reasons[code] = reasons.get(code, 0) + 1
     return {
         "docs_scanned": meta["docs_scanned"],
         "docs_with_lacunae": len(result["documents"]),
@@ -1753,6 +1845,8 @@ def summarize(result: dict, meta: dict) -> dict:
         "with_candidate": with_candidate,
         "without_candidate": len(real) - with_candidate,
         "confidence": conf,
+        "unresolved_reasons": dict(sorted(reasons.items(), key=lambda kv: (-kv[1], kv[0]))),
+        "unresolved_reason_labels": {k: REASON_LABEL[k] for k in reasons if k in REASON_LABEL},
         "evidence": result["evidence_slots"],
         "rule_usage": dict(sorted(result["rule_usage"].items(), key=lambda kv: -kv[1])),
     }
@@ -2377,6 +2471,53 @@ def selftest() -> int:
     check("⑧-a 서식만 같고 상전·사람이 다른 문서(배지 한 건)는 쓰지 않음",
           all(not x.get("cross") for x in c8e), str([(x.get("text"), x.get("cross")) for x in c8e][:3]))
     check("⑧ 원문 불변", d8[2]["original"].count("□□松楸") == 1 and d8[0]["original"].endswith("崔□□山林"))
+
+    # ── ⑦-d 괄호 판독 보조 · 미해결 이유 분류 · 택일 투식 (v1.6) ──
+    d9 = [{"ep": "EP.92", "o": 1, "title": "가상 고신", "type": "고신", "year": 1699,
+           "original": "敎旨 昑爲延礽君者 康熙□十八年十二月二十四日",
+           "read": "敎旨 昑爲延礽君者 康熙□(三)十八年十二月二十四日",
+           "translation": "교지. 금을 연잉군으로 삼는다. 강희 38년(1699) 12월 24일.",
+           "note": "", "viewer": "", "img": ""},
+          {"ep": "EP.92", "o": 2, "title": "가상 택일기", "type": "혼례택일기", "year": 1800,
+           "original": "涓吉 四月初三日 行禮 / □吉 十□月 二十□日 行禮",
+           "read": "涓吉 四月初三日 行禮 / □吉 十□月 二十□日 行禮",
+           "translation": "", "note": "", "viewer": "", "img": ""},
+          {"ep": "EP.92", "o": 3, "title": "가상 한글 편지", "type": "언간", "year": 1890,
+           "original": "오ᄂᆞᆯ 일긔ᄂᆞᆫ □□ᄒᆞ여 충졍이 □□",
+           "read": "오ᄂᆞᆯ 일긔ᄂᆞᆫ □□ᄒᆞ여 충졍이 □□",
+           "translation": "", "note": "", "viewer": "", "img": ""},
+          {"ep": "EP.92", "o": 4, "title": "가상 노비안", "type": "노비안", "year": 1700,
+           "original": "二所生 婢今今 年癸酉 居□□",
+           "read": "二所生 婢今今 年癸酉 居□□",
+           "translation": "", "note": "", "viewer": "", "img": ""}]
+    for x in d9:
+        x["_ep_iiif"] = ""
+    r9 = analyze(d9, {}, patterns, ("original", "read"), DEFAULT_BOXES, 3, None)
+    i9 = {(it["doc"], it["field"]): it for it in r9["items"]}
+    read_item = i9.get(("EP.92#1", "read"))
+    c9 = (read_item or {}).get("candidates") or [{}]
+    check("⑦-d 괄호 판독 보조 — 판독문 康熙□(三)十八年 → 三", c9[0].get("text") == "三",
+          f"{c9[0].get('text')} ({c9[0].get('confidence')})")
+    check("⑦-d 근거 출처를 남긴다", any(ev.get("source") == "판독 보조" for ev in c9[0].get("internal") or []),
+          str(c9[0].get("internal")))
+    orig_item = i9.get(("EP.92#1", "original"))
+    check("⑦-d 괄호가 없어도 ⑦-c 연호+연도로 三 — 두 필드 같은 답",
+          ((orig_item or {}).get("candidates") or [{}])[0].get("text") == "三",
+          str(((orig_item or {}).get("candidates") or [{}])[0].get("text")))
+    gy = [it for it in r9["items"] if it["doc"] == "EP.92#2" and "⟦□⟧吉" in it["snippet"]]
+    check("택일 투식 涓吉 — □吉 → 涓 (택일기에서만)",
+          bool(gy) and (gy[0].get("candidates") or [{}])[0].get("text") == "涓",
+          str([(x.get("col"), ((x.get('candidates') or [{}])[0].get('text'))) for x in gy][:2]))
+    hang = [it for it in r9["items"] if it["doc"] == "EP.92#3"][0]
+    check("미해결 이유 — 한글 편지는 hangul", (hang.get("unresolved_reason") or {}).get("code") == "hangul",
+          str(hang.get("unresolved_reason")))
+    nm = [it for it in r9["items"] if it["doc"] == "EP.92#4"][0]
+    check("미해결 이유 — 사람·땅 이름 자리는 name", (nm.get("unresolved_reason") or {}).get("code") == "name",
+          str(nm.get("unresolved_reason")))
+    s9 = summarize(r9, {"docs_scanned": len(d9)})
+    check("미해결 이유 집계가 합계에 남는다", (s9.get("unresolved_reasons") or {}).get("hangul", 0) >= 1
+          and (s9.get("unresolved_reasons") or {}).get("name", 0) >= 1, str(s9.get("unresolved_reasons")))
+    check("v1.6 원문 불변", d9[0]["original"] == "敎旨 昑爲延礽君者 康熙□十八年十二月二十四日")
 
     for name, passed, detail in checks:
         print(("PASS " if passed else "FAIL ") + name + (f"  [{detail}]" if detail else ""))

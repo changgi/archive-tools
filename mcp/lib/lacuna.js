@@ -674,6 +674,7 @@ const INTERNAL_FIELD = 0.44;
 const INTERNAL_TRANS = 0.38;
 const INTERNAL_META = 0.34;
 const INTERNAL_AGREE = 0.22;
+const INTERNAL_ANNOT = 0.44;   // ⑦-d 괄호 판독 보조 `(三)` — 전사자가 스스로 적어 둔 읽기
 
 // 1~999 → 한자 숫자(고문서 표기: 10=十, 21=二十一, 504=五百四).
 export function hanNum(n) {
@@ -896,6 +897,12 @@ export function internalEvidence(doc, field, left, right, run, rawLine, off, box
     if (!found.has(ch)) found.set(ch, []);
     found.get(ch).push({ source, basis, weight });
   };
+
+  // ⑦-d 전사자가 빈칸 바로 뒤에 적어 둔 괄호 읽기 — 그 자체가 그의 판독이다.
+  const mAnn = /^\(([\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff])\)/.exec(cleanCtx(right || ''));
+  if (mAnn) {
+    add(mAnn[1], '판독 보조', `전사자가 빈칸 바로 뒤에 '(${mAnn[1]})'으로 읽기를 적어 두었다`, INTERNAL_ANNOT);
+  }
 
   const other = doc[field === 'original' ? 'read' : 'original'] || '';
   if (other) {
@@ -1329,6 +1336,7 @@ function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif, rawCo
     }
   }
   if (!scored.length) warnings.push('자동 후보 없음 — 이 빈칸은 사람이 원문 이미지를 보고 판독해야 한다.');
+  const reason = scored.length ? null : unresolvedReason(doc, field, text, pos, run, BOXES);
   const near = text.slice(Math.max(0, pos.offset - 3), pos.offset + run + 3);
   if (pos.line_text.includes('(?)') || near.includes('(?)')) {
     warnings.push('원 판독에 (?) 표시가 붙은 자리다 — 판독자도 확신하지 못한 글자다.');
@@ -1349,15 +1357,82 @@ function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif, rawCo
     ...base,
     doc_note_hint: noteHint(doc.note || '', left, right),
     candidates: scored.slice(0, 5),
+    unresolved_reason: reason,
     warnings,
     clue: useClue ? { asked: clue.asked, label: clue.label, radical: clue.radical, strokes: clue.strokes } : null,
     clue_mismatch: clueMismatch,
   };
 }
 
+// 후보가 없는 자리에 **왜 비었는지**를 붙인다 (v1.6.0). 파이썬 판과 같은 규칙·같은 문구.
+const REASON_LABEL = {
+  hangul: '초서·한글 편지 — 한글 음절 자리라 한자 후보를 내지 않는다',
+  name: '인명·지명 — 같은 사람·땅이 확인될 때만 채운다',
+  form: '수량·서식 — 항목마다 값이 달라 다른 항목의 수를 가져오지 않는다',
+  damage: '훼손 과다 — 같은 줄에 □·(?)가 몰려 앵커를 잡을 수 없다',
+  anchor: '앵커 없음 — 빈칸 앞뒤에 남은 글자가 1자 이하다',
+  sparse: '근거 부족 — 문맥은 있으나 어떤 근거도 임계에 못 미쳤다',
+};
+const SURNAMES = new Set([...'김리이박최정강조윤장임한오서신권황안송유홍전고문양손배백허남심노하곽성차주우구민진지엄채원천방공현함변염여추도소석선설마길연위표명기반왕금옥육인맹제모탁국어은편용예경봉사부피'
+  + '李金朴崔鄭姜趙尹張林韓吳徐申權黃安宋柳洪全高文梁孫裵白許南沈盧河郭成車朱禹具閔陳池嚴蔡元千方孔玄咸邊廉呂秋都蘇石宣薛馬吉延魏表明奇潘王琴玉陸印孟諸牟卓菊魚殷片龍芮慶奉史夫皮'
+  + '黃甫南宮鮮于西門獨孤']);
+const HAN_CH = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
+
+export function unresolvedReason(doc, field, text, pos, run, boxes = BOXES) {
+  const off = pos.offset;
+  const line = pos.line_text || '';
+  const left = cleanCtx(pos.left || '');
+  const right = cleanCtx(pos.right || '');
+  const snip = text.slice(Math.max(0, off - 12), off) + '□'.repeat(run) + text.slice(off + run, off + run + 12);
+  let hang = 0;
+  let han = 0;
+  for (const c of snip) {
+    const o = c.codePointAt(0);
+    if (o >= 0xac00 && o <= 0xd7a3) hang += 1;
+    else if ((o >= 0x3400 && o <= 0x4dbf) || (o >= 0x4e00 && o <= 0x9fff) || (o >= 0xf900 && o <= 0xfaff)) han += 1;
+  }
+  if (hang >= 3 && hang >= han) {
+    return { code: 'hangul', label: REASON_LABEL.hangul, basis: `앞뒤 12자에 한글 ${hang}자 · 한자 ${han}자 — 한글 편지·초서 자리` };
+  }
+  const adj = (s, side) => {
+    const seq = side === 'left' ? [...s].reverse() : [...s];
+    const out = [];
+    for (const c of seq) {
+      if (HAN_CH.test(c)) out.push(c);
+      else break;
+    }
+    return side === 'left' ? out.reverse().join('') : out.join('');
+  };
+  const la = adj(left, 'left');
+  const ra = adj(right, 'right');
+  const around = `${la}${'□'.repeat(run)}${ra}`.slice(-10);
+  if ((la && SURNAMES.has(la.slice(-1)) && la.length + run <= 4)
+    || (ra && SURNAMES.has(ra[0]) && ra.length + run <= 3)) {
+    return { code: 'name', label: REASON_LABEL.name, basis: `'${around}' — 성씨로 시작하는 이름 자리` };
+  }
+  if (/[氏奴婢員君公宅洞里面郡縣山江浦寺院村坊居]/.test(right.slice(0, 2) + left.slice(-2))) {
+    return { code: 'name', label: REASON_LABEL.name, basis: `'${around}' — 사람·땅 이름이 붙는 자리` };
+  }
+  const lineStart = pos.line_start ?? 0;
+  let lineEnd = text.indexOf('\n', off);
+  if (lineEnd === -1) lineEnd = text.length;
+  const rawLine = text.slice(lineStart, lineEnd);
+  if (frameAround(dateTokens(rawLine), off - lineStart)
+    || /^(束|負|結|斗|升|石|兩|錢|匹|凡事|間|尺|寸|口|里)/.test(right)) {
+    return { code: 'form', label: REASON_LABEL.form, basis: `'${around}' — 날짜·수량 서식의 빈 자리` };
+  }
+  const boxesN = (line.match(/[□▢]/g) || []).length;
+  if (boxesN >= 3 || (line.match(/\(\?\)/g) || []).length >= 3) {
+    return { code: 'damage', label: REASON_LABEL.damage, basis: `한 줄에 □ ${boxesN}자 · (?) ${(line.match(/\(\?\)/g) || []).length}곳` };
+  }
+  if (la.length + ra.length <= 1) {
+    return { code: 'anchor', label: REASON_LABEL.anchor, basis: `남은 한자 앞 ${la.length}자 · 뒤 ${ra.length}자` };
+  }
+  return { code: 'sparse', label: REASON_LABEL.sparse, basis: `앞 '${la.slice(-6)}' · 뒤 '${ra.slice(0, 6)}' — 어떤 근거도 임계에 못 미쳤다` };
+}
+
 // 한쪽 문맥만 맞는 후보 가운데 ⑥ 단서(부수·총획)에 맞는 글자만 골라 낸다.
-function clueHints(corpus, left, right, clue) {
-  const wild = corpus.wildcard(left, right, 2, 40);
+function clueHints(corpus, left, right, clue) {  const wild = corpus.wildcard(left, right, 2, 40);
   return Object.entries(wild)
     .filter(([c]) => clueStatus(c, clue) === true)
     .sort((a, b) => Object.keys(b[1]).length - Object.keys(a[1]).length || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
@@ -1459,7 +1534,7 @@ export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3
     const detail = i < detailLimit;
     if (!detail) {
       const best = it.candidates[0];
-      body.push(`${n}) ${tag}${it.line}번째 줄 ${it.col}번째 글자 · ${it.run}자: ${best ? `${best.text}(${best.confidence})` : '후보 없음'}`);
+      body.push(`${n}) ${tag}${it.line}번째 줄 ${it.col}번째 글자 · ${it.run}자: ${best ? `${best.text}(${best.confidence})` : `후보 없음 — ${(it.unresolved_reason || {}).code ? (it.unresolved_reason.label || '').split(' — ')[0] : ''}`}`);
       return;
     }
     body.push(`${n}) ${tag}${it.line}번째 줄 ${it.col}번째 글자 · 연속 ${it.run}자`);
@@ -1467,7 +1542,8 @@ export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3
     if (it.doc_note_hint) body.push(`   해제 단서: ${shortDoc(it.doc_note_hint, 200)}`);
     const cands = it.candidates.slice(0, maxCandidates);
     if (!cands.length) {
-      body.push('   후보: 없음 — 근거를 찾지 못했습니다. 원문 이미지를 보고 사람이 판독해야 합니다.');
+      const why = it.unresolved_reason;
+      body.push(`   후보: 없음 — ${why ? `${why.label}. ${why.basis}` : '근거를 찾지 못했습니다.'} 원문 이미지를 보고 사람이 판독해야 합니다.`);
     } else {
       cands.forEach((c, k) => {
         body.push(`   ${k === 0 ? '후보' : '대안'}: ${c.text} — 신뢰도 ${c.confidence} (${c.score})`);
@@ -1546,7 +1622,7 @@ function lacunaBatchText({ idList, docs, docRef, findDoc, field, fieldNote, othe
   const want = uniq.slice(0, limit);
   const missing = [];
   const rows = [];
-  const tally = { docs: 0, docsNoBox: 0, slots: 0, withCand: 0, none: 0, 높음: 0, 중간: 0, 낮음: 0 };
+  const tally = { docs: 0, docsNoBox: 0, slots: 0, withCand: 0, none: 0, 높음: 0, 중간: 0, 낮음: 0, reason: {} };
   let firstKey = '';
   want.forEach((q, n) => {
     const i = findDoc(q);
@@ -1574,13 +1650,15 @@ function lacunaBatchText({ idList, docs, docRef, findDoc, field, fieldNote, othe
         tally[best.confidence] += 1;
       } else {
         tally.none += 1;
+        const rc = (it.unresolved_reason || {}).code || 'sparse';
+        tally.reason[rc] = (tally.reason[rc] || 0) + 1;
       }
       const ev = best ? (best.cross && best.cross.length ? ` · 근거 ⑧ ${best.cross[0].source}`
         : best.internal && best.internal.length ? ` · 근거 ⑦ ${best.internal[0].source}`
           : best.rules.length ? ` · 근거 ${best.rules[0].id}`
             : best.corpus.length ? ` · 근거 ④ 코퍼스 ${best.corpus.length}건` : '') : '';
       lines.push(`   - ${it.line}번째 줄 ${it.col}번째 글자(${it.run}자): ${it.snippet}`
-        + (best ? ` → ${best.text}(${best.confidence} ${best.score})${ev}` : ' → 후보 없음(사람이 원문 이미지로 판독)'));
+        + (best ? ` → ${best.text}(${best.confidence} ${best.score})${ev}` : ` → 후보 없음(${it.unresolved_reason ? it.unresolved_reason.label.split(' — ')[0] : '사람이 원문 이미지로 판독'})`));
     }
     if (real.length > 3) {
       for (const it of real.slice(3)) {
@@ -1598,7 +1676,8 @@ function lacunaBatchText({ idList, docs, docRef, findDoc, field, fieldNote, othe
   const head = `빈칸 일괄 조회 — 요청 ${uniq.length}건${uniq.length > want.length ? ` 중 ${want.length}건` : ''} · field=${fieldNote}`;
   const sum = `합계: □ 있는 문서 ${tally.docs}건 · 빈칸 ${tally.slots}자리 — 후보 있음 ${tally.withCand}`
     + `(높음 ${tally.높음}·중간 ${tally.중간}·낮음 ${tally.낮음}) · 후보 없음 ${tally.none}`
-    + (tally.docsNoBox ? ` · □ 없는 문서 ${tally.docsNoBox}건` : '');
+    + (tally.docsNoBox ? ` · □ 없는 문서 ${tally.docsNoBox}건` : '')
+    + (Object.keys(tally.reason).length ? `\n   후보 없음 이유: ${Object.entries(tally.reason).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${REASON_LABEL[k] ? REASON_LABEL[k].split(' — ')[0] : k} ${v}`).join(' · ')}` : '');
   const tail = [
     '', sum,
     missing.length ? `찾지 못한 ID: ${missing.slice(0, 6).join(', ')}${missing.length > 6 ? ` …${missing.length}건` : ''} — 자료ID 전체 또는 "EP.02#2" 형식으로 주세요.` : '',

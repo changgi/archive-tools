@@ -69,6 +69,7 @@ for (let i = 0; i < DOCS.length; i++) {
       run: it.run,
       snippet: it.snippet,
       legend: !!it.legend,
+      reason: (it.unresolved_reason || {}).code || '',
       cands: (it.candidates || []).map((c) => ({
         text: c.text,
         score: c.score,
@@ -113,6 +114,9 @@ for (const [k, py] of pyMap) {
   compared += 1;
   if (py.snippet !== js.snippet) problems.push(`${k} 문맥 다름: py=${py.snippet} js=${js.snippet}`);
   if (!!py.legend !== js.legend) problems.push(`${k} 범례 판정 다름`);
+  if (((py.unresolved_reason || {}).code || '') !== js.reason) {
+    problems.push(`${k} 후보 없음 이유 다름: py=${(py.unresolved_reason || {}).code || '-'} js=${js.reason || '-'}`);
+  }
   const pc = (py.candidates || []).map((c) => ({
     text: c.text,
     score: norm2(c.score),

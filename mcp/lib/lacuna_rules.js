@@ -2,7 +2,7 @@
 // 원본: plugins/lacuna-inference/skills/lacuna-inference/references/patterns.md (RULES-JSON 블록)
 // 다시 만들기: python3 mcp/scripts/sync_lacuna_rules.py   ·   대조만: --check
 export const LACUNA_PATTERNS = {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "rules": [
     {
       "id": "era-char",
@@ -1747,6 +1747,27 @@ export const LACUNA_PATTERNS = {
       ],
       "strength": "low",
       "basis": "효정왕후(孝定王后) — 1904년 서거 당시 시호. 1908년 순종 때 孝定成皇后로 추존되므로 1906년 문서는 孝定王后로 쓴다(한국민족문화대백과)."
+    },
+    {
+      "id": "gyeon-gil",
+      "slot": "택일 투식",
+      "evidence_type": "idiom",
+      "right": "^吉",
+      "run": [
+        1,
+        1
+      ],
+      "types": [
+        "혼례택일기",
+        "장사택일기",
+        "성조택일기",
+        "입댁택일기"
+      ],
+      "candidates": [
+        "涓"
+      ],
+      "strength": "low",
+      "basis": "擇日記의 투식 '涓吉'(날을 가려 길일을 정함) — 같은 문서 다른 줄에 涓吉이 완전한 형태로 적혀 있다(EP.148#2 四月初三日 行禮 涓吉 ↔ □吉). 택일기 4종 문서에서만 쓴다."
     }
   ],
   "citations": [

@@ -391,8 +391,10 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       코퍼스에 없는 한문도 <b>「직접 한문 입력 테스트」</b>에 넣으면 같은 엔진이 규칙 __N_RULES__종과 코퍼스 748건을 대조해 즉시 추론합니다.
       흐릿하게 남은 부수·필획(<code>氵</code>·<code>亻</code>·<code>艹</code>)이나 총획(<code>10획</code>)을 알려 주면
       <b>⑥ 잔획·부수 단서</b>로 후보를 좁혀, 보이는 흔적과 어긋나는 후보를 뒤로 보냅니다.
-      같은 문서의 판독문·국역·연호+문서 연도를 대조하는 <b>⑦ 문서 내부 대조</b>, 빈칸을 품은 구절이
-      같은 문서·같은 편에 글자 그대로 있는지 보는 <b>⑧ 동일 편·문서 교차</b>도 함께 씁니다.
+      같은 문서의 판독문·국역·연호+문서 연도, 빈칸 뒤에 전사자가 적어 둔 괄호 읽기(<code>(三)</code>)를 보는 <b>⑦ 문서 내부 대조</b>,
+      빈칸을 품은 구절이 같은 문서·같은 편에 글자 그대로 있는지 보는 <b>⑧ 동일 편·문서 교차</b>도 함께 씁니다.
+      후보를 내지 않은 <b>393자리</b>는 이유를 함께 적습니다 — <b>훼손 과다 119 · 근거 부족 118 · 인명·지명 84 · 초서·한글 63 · 수량·서식 6 · 앵커 없음 3</b>.
+      기계가 넘겨야 할 자리와 사람이 이미지 한 장으로 확인할 자리를 나눠, 억지 추측을 0건으로 둡니다.
     </p>
     <ul class="facts">
       <li>빈칸 <b>__N_POS__</b>자리</li>
@@ -403,6 +405,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       <li>잔획 단서 <b>⑥</b></li>
       <li>내부 대조 <b>⑦</b></li>
       <li>동일 편 <b>⑧</b></li>
+      <li>미해결 이유 <b>⑨</b></li>
       <li>임의 텍스트 <b>즉시</b></li>
       <li>원문 변경 <b>0</b>건</li>
       <li>라이브 <b>MCP</b></li>
@@ -690,7 +693,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       }
       if (!out.meta && !item && ln.indexOf('·') > 0 && /빈칸|□/.test(ln)) { out.meta = ln; continue; }
       if ((m = ln.match(/^\s*(\d+)\)\s*(.*)$/))) {
-        item = { where: m[2], context: '', note: '', clueNote: '', best: null, alts: [], links: [] };
+        item = { where: m[2], context: '', note: '', clueNote: '', best: null, alts: [], links: [], reason: '' };
         out.items.push(item); mode = 'best'; continue;
       }
       if (!item) {
@@ -710,6 +713,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
         item.best = { ch: m[1], conf: m[2], score: m[3], ev: [] };
         mode = 'best'; continue;
       }
+      if ((m = ln.match(/^\s*후보:\s*없음\s*—\s*(.*)$/))) { item.best = null; item.reason = m[1].replace(/\s*원문 이미지를 보고 사람이 판독해야 합니다\.?\s*$/, ''); continue; }
       if ((m = ln.match(/^\s*후보:\s*없음/))) { item.best = null; continue; }
       if ((m = ln.match(/^\s*근거\s+(.+)$/))) {
         if (mode === 'alt' && item.alts.length) item.alts[item.alts.length - 1].ev.push(m[1]);
@@ -781,7 +785,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
         html += '</div></li>';
       } else {
         html += '<li class="cand"><span class="ch">?</span><span class="conf none">후보 없음</span>';
-        html += '<div class="body"><p class="ev">자동 후보가 없습니다 — 원문 이미지를 보고 사람이 판독해야 하는 자리입니다.</p></div></li>';
+        html += '<div class="body"><p class="ev">' + (it.reason ? escapeHtml(it.reason) : '자동 후보가 없습니다 — 원문 이미지를 보고 사람이 판독해야 하는 자리입니다.') + '</p></div></li>';
       }
       html += '</ul>';
       if (it.alts.length) {
