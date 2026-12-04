@@ -127,6 +127,17 @@ code{font-family:var(--mono);font-size:.9em;color:var(--paper);background:rgba(2
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .chips.small-chips .chip{min-height:44px;padding:6px 12px}
 
+/* 대표 사례 3종 — 수업·전시에서 바로 쓰는 빠른 전환 */
+.quickrow{margin:0 0 14px;padding:10px 12px 2px;border-radius:4px;
+  border:1px dashed rgba(224,180,120,.38);background:rgba(224,180,120,.055)}
+.quickrow .qlabel{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.10em;
+  color:var(--gold);margin:0 0 8px}
+.quickrow .chips{margin:0 0 10px}
+.quickrow .chip{min-height:44px;padding:6px 13px;border-color:rgba(224,180,120,.42);background:rgba(224,180,120,.10)}
+.quickrow .chip b{font-size:13px}
+.quickrow .chip span{font-size:11.5px}
+@media (max-width:640px){.quickrow{padding:9px 10px 0}.quickrow .chips{grid-template-columns:minmax(0,1fr)}}
+
 .results{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
 .results li{margin:0}
 .hit{width:100%;appearance:none;font:inherit;text-align:left;cursor:pointer;display:block;min-height:44px;
@@ -434,7 +445,7 @@ footer a:hover{color:var(--gold-l)}
   <header class="noprint">
     <p class="eyebrow">2026 비 마이 에이전트 · 「고문서 한 장」</p>
     <h1>1분 실전 체험실
-      <small>한문을 몰라도 됩니다 — 문서 한 장을 고르면 원문·현대어·빈칸 복원 근거가 <b>지금 운영 중인 MCP 서버</b>에서 바로 내려오고, 끝에는 인쇄할 수 있는 해설 카드가 남습니다. <b>두 문서를 나란히</b> 놓고 읽거나, 카드를 <b>카톡용 JPEG</b>로 줄여 보내거나, 해설을 <b>소리로</b> 들을 수도 있습니다.</small>
+      <small>한문을 몰라도 됩니다 — 문서 한 장을 고르면 원문·현대어·빈칸 복원 근거가 <b>지금 운영 중인 MCP 서버</b>에서 바로 내려오고, 끝에는 인쇄할 수 있는 해설 카드와 <b>수업·전시 활동지(.doc)</b>가 남습니다. <b>두 문서를 나란히</b> 놓고 읽거나, 카드를 <b>카톡용 JPEG</b>로 줄여 보내거나, 해설을 <b>소리로</b> 들을 수도 있습니다.</small>
     </h1>
     <p class="lede">조선시대 고문서는 대개 <b>한문·초서·이두</b>로 적혀 있어, 박물관에 걸린 유물로만 남습니다. 이 체험실은 판독·번역·해제가 붙은 문서 <b>726건</b> 가운데 여섯 장을 골라, 읽는 순서(원문 → 현대어 → 빈칸 근거 → 카드)를 그대로 따라가게 만들었습니다. 설치·가입·키가 없고, 화면의 모든 수치는 이 순간 서버가 돌려준 실제 응답입니다.</p>
     <ul class="facts">
@@ -442,7 +453,7 @@ footer a:hover{color:var(--gold-l)}
       <li>도구 <b>13</b>종 · 읽기 전용</li>
       <li>문서 <b>726</b>건 · 소장처 <b>131</b>곳</li>
       <li>빈칸 <b>756</b>자리 중 <b>373</b>자리 근거 제시</li>
-      <li>끝에 <b>A4 카드</b> · <b>PNG 1080×1350</b> · <b>카톡 JPEG</b> · <b>QR</b></li>
+      <li>끝에 <b>A4 카드</b> · <b>PNG 1080×1350</b> · <b>카톡 JPEG</b> · <b>활동지 .doc</b> · <b>QR</b></li>
       <li>두 문서 <b>나란히 비교</b> · <b>해설 듣기</b>(브라우저 내장)</li>
     </ul>
     <ol class="steps" id="steps">
@@ -460,6 +471,10 @@ footer a:hover{color:var(--gold-l)}
       <section class="panel" id="pick" aria-labelledby="h-pick">
         <div class="phead"><h2 id="h-pick">① 고르기 — 어떤 고문서를 읽어 볼까요</h2><span class="note">CURATION_SEARCH</span></div>
         <p class="pnote">아래 여섯 장은 서로 다른 삶의 자리입니다. 누르면 <code>curation_item</code>과 <code>curation_lacuna</code>를 동시에 호출해 2단계·3단계를 채웁니다.</p>
+        <div class="quickrow" id="quickRow">
+          <span class="qlabel">대표 사례 3종 — 수업·전시에서 바로 쓰는 문서 (1클릭 전환)</span>
+          <ul class="chips small-chips" id="quickChips"></ul>
+        </div>
         <p class="epbar" id="epBar" hidden aria-live="polite"></p>
         <ul class="chips" id="docChips"></ul>
         <form class="search" id="searchForm" role="search">
@@ -550,8 +565,10 @@ Accept: application/json, text/event-stream
           <button class="btn" type="button" id="jpgBtn" disabled>카톡 공유용 JPEG</button>
           <button class="btn" type="button" id="sayBtn" disabled>해설 듣기</button>
           <button class="btn" type="button" id="printBtn" disabled>인쇄 · PDF로 저장</button>
+          <button class="btn" type="button" id="actBtn" disabled>활동지 저장 (.doc)</button>
           <button class="btn" type="button" id="copyBtn" disabled>Markdown 복사</button>
         </div>
+        <p class="pnote noprint" id="actNote" style="margin:9px 0 0">「활동지 저장」은 지금 문서로 <b>수업·전시 활동지 한 장</b>을 만들어 내려받습니다 — <b>원문 · 빈칸 추정표 · 현대어 해설 · 생각해 볼 질문 2개</b>가 한 파일에 담기고, 워드(Word)와 한글에서 바로 열어 고쳐 쓸 수 있는 <b>.doc 호환 HTML</b>입니다. 서버로 보내는 것은 없고, 파일 이름은 <code>고문서한장_활동지_EP1421_20261204.doc</code>처럼 붙습니다.</p>
         <p class="pnote noprint" id="pngNote" style="margin:9px 0 0">PNG는 <b>1080×1350</b>(카드뉴스 4:5) 한 장으로 브라우저 안에서만 그려 내려받습니다 — 서버로 보내는 것 없고, 카드 아래 <b>QR</b>을 찍으면 이 문서의 체험실 주소가 열립니다. <b>JPEG</b>는 같은 카드를 <b>250KB 안팎</b>으로 줄여 카톡·문자로 바로 보낼 수 있게 만듭니다.</p>
         <p class="pnote noprint speaknote" id="sayNote">해설 듣기는 브라우저에 내장된 음성 합성(Web Speech API · ko-KR)을 씁니다 — 별도 서버·API 키가 없고, 이 페이지가 음성을 만들려고 무언가를 보내지 않습니다. 음성이 없는 환경에서는 버튼이 잠기고 인쇄·PDF를 안내합니다.</p>
         <ul class="timeline noprint" id="timeline"></ul>
@@ -588,6 +605,12 @@ Accept: application/json, text/event-stream
   var LACUNA_CASES = [
     { id: 'EP.145#1', label: '차첩 · 兼□□使 → 防禦 (0.82)' },
     { id: 'EP.02#2',  label: '차첩 · 八月二十□行 → 日 (0.62)' }
+  ];
+  // 대표 사례 3종 — 수업·전시에서 가장 먼저 쓰는 세 가지 삶의 자리
+  var QUICK = [
+    { id: 'EP.21#1',  theme: '혼인',  hint: '1841 · 혼인 예물과 함께 오간 납폐서' },
+    { id: 'EP.24#2',  theme: '매매',  hint: '1698 · 흉년에 밭을 판 명문(□ 포함)' },
+    { id: 'EP.145#1', theme: '차첩',  hint: '1705 · 兼□□使 → 防禦 0.82' }
   ];
 
   var $ = function (id) { return document.getElementById(id); };
@@ -912,6 +935,25 @@ Accept: application/json, text/event-stream
     loadDoc(btn.getAttribute('data-id'), btn);
   });
 
+  // ── 대표 사례 3종 — 1클릭 전환 ───────────────────────────
+  var quickChips = $('quickChips');
+  QUICK.forEach(function (q) {
+    var li = el('li');
+    var b = el('button', 'chip');
+    b.type = 'button';
+    b.setAttribute('data-id', q.id);
+    b.setAttribute('aria-pressed', 'false');
+    b.appendChild(el('b', null, q.theme + ' — ' + q.id));
+    b.appendChild(el('span', null, q.hint));
+    li.appendChild(b);
+    quickChips.appendChild(li);
+  });
+  quickChips.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.chip') : null;
+    if (!btn) return;
+    loadDoc(btn.getAttribute('data-id'), btn);
+  });
+
   // ── 2단계: 전문 읽기 ──────────────────────────────────────
   var state = { id: null, item: null, lacuna: null, times: {}, md: '', episode: null, related: [], relMs: 0 };
 
@@ -986,6 +1028,7 @@ Accept: application/json, text/event-stream
     $('pngBtn').disabled = true;
     $('printBtn').disabled = true;
     $('copyBtn').disabled = true;
+    $('actBtn').disabled = true;
     $('jpgBtn').disabled = true;
     $('sayBtn').disabled = true;
     stopSpeak();
@@ -1424,6 +1467,7 @@ Accept: application/json, text/event-stream
     $('pngBtn').disabled = false;
     $('printBtn').disabled = false;
     $('copyBtn').disabled = false;
+    $('actBtn').disabled = false;
     $('cardMs').textContent = 'HANDOUT · ' + it.id;
   }
   function sblock(head, body) {
@@ -1472,6 +1516,150 @@ Accept: application/json, text/event-stream
     L.push('');
     L.push('_사람 대조 전 초안입니다. 인용 전 원문 이미지 검토가 필요합니다._');
     return L.join('\n');
+  }
+
+  // ── 수업·전시 활동지 (.doc 호환 HTML) ─────────────────────
+  //   원문 + 빈칸 추정표 + 현대어 해설 + 생각할 질문 2개를 한 파일로.
+  //   워드·한글에서 바로 열어 고쳐 쓸 수 있도록 오피스 네임스페이스와 A4 용지를 지정합니다.
+  function nl2br(s) { return esc(String(s == null ? '' : s)).replace(/\r?\n/g, '<br>'); }
+  function activityDoc(it, lac) {
+    var d = new Date();
+    var hhmm = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    var day = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    var link = deepLink(it.id);
+    var view = linkOf(it.links, '원본 뷰어');
+    var exhibit = linkOf(it.links, '전시 웹페이지');
+    var iiif = linkOf(it.links, 'IIIF 캔버스');
+    var img = imageFromLinks(it.links);
+
+    var rows = [];
+    if (lac && !lac.none && lac.items && lac.items.length) {
+      lac.items.forEach(function (x) {
+        var where = '<span class="hanja">' + esc(x.where || '—') + '</span>'
+          + (x.ctx ? '<br><span class="ctx">' + esc(x.ctx) + '</span>' : '');
+        if (!x.cands.length) {
+          rows.push('<tr><td class="where">' + where + '</td>'
+            + '<td colspan="2"><b>후보 없음</b>' + (x.none ? ' — ' + esc(x.none) : '') + '</td>'
+            + '<td>근거가 부족해 엔진이 비워 둔 자리입니다. 원문 이미지를 보고 사람이 판독합니다.</td>'
+            + '<td class="blank"></td></tr>');
+          return;
+        }
+        x.cands.forEach(function (c, ci) {
+          rows.push('<tr>'
+            + (ci === 0 ? '<td class="where" rowspan="' + x.cands.length + '">' + where + '</td>' : '')
+            + '<td class="cand"><span class="hanja">' + esc(c.alt ? '대안 ' : '') + esc(c.ch) + '</span></td>'
+            + '<td class="conf">' + esc(c.level) + ' ' + esc(c.score) + '</td>'
+            + '<td>' + esc(trimText((c.reasons[0] || ''), 150)) + '</td>'
+            + '<td class="blank"></td></tr>');
+        });
+      });
+    } else if (lac && lac.none) {
+      rows.push('<tr><td colspan="5"><b>이 문서에는 □(빈칸)가 없습니다.</b> 끝까지 읽힌 문서입니다 — 원문을 그대로 읽어 보세요.</td></tr>');
+    } else {
+      rows.push('<tr><td colspan="5">빈칸 정보를 불러오지 못했습니다. 1분 체험실에서 다시 확인해 주세요.</td></tr>');
+    }
+
+    var q1 = '이 문서를 쓴 사람은 누구이고, 무엇을 남기려 했을까요?';
+    var q2 = '이 문서가 없었다면 우리가 알 수 없었던 사실은 무엇일까요?';
+
+    var H = [];
+    H.push('<!DOCTYPE html>');
+    H.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" lang="ko">');
+    H.push('<head><meta charset="utf-8">');
+    H.push('<title>「고문서 한 장」 활동지 — ' + esc(it.name || it.id) + '</title>');
+    H.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->');
+    H.push('<style>');
+    H.push('@page{size:A4 portrait;margin:18mm 16mm}');
+    H.push('body{font-family:"맑은 고딕","Malgun Gothic","돋움",Dotum,sans-serif;font-size:10.5pt;color:#22201c;line-height:1.7;margin:0}');
+    H.push('.hanja{font-family:"새바탕","바탕",Batang,"Noto Serif KR",serif}');
+    H.push('.brand{font-size:8.5pt;letter-spacing:.14em;color:#8a6b3f;margin:0 0 4px}');
+    H.push('h1{font-size:19pt;line-height:1.35;margin:0 0 2px;font-weight:700}');
+    H.push('.sub{font-size:9.5pt;color:#6b6357;margin:0 0 12px}');
+    H.push('.meta{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:9pt}');
+    H.push('.meta th{background:#f3ede0;border:1px solid #c9c0ac;padding:5px 8px;text-align:left;white-space:nowrap;font-weight:600;width:78px}');
+    H.push('.meta td{border:1px solid #c9c0ac;padding:5px 8px}');
+    H.push('h2{font-size:12.5pt;margin:16px 0 7px;padding:0 0 4px;border-bottom:1.5px solid #8a6b3f;font-weight:700}');
+    H.push('h2 .n{color:#8a6b3f;margin-right:6px}');
+    H.push('p{margin:0 0 8px}');
+    H.push('.box{border:1px solid #b9ad95;background:#faf6ec;padding:9px 11px;margin:0 0 10px}');
+    H.push('.orig{font-family:"새바탕","바탕",Batang,"Noto Serif KR",serif;font-size:11.5pt;line-height:1.95;letter-spacing:.02em}');
+    H.push('.ctx{font-size:8.5pt;color:#7a7468}');
+    H.push('table.lac{width:100%;border-collapse:collapse;font-size:8.8pt;margin:0 0 8px}');
+    H.push('table.lac th{background:#8a6b3f;color:#fff;border:1px solid #7c5f36;padding:5px 6px;text-align:left;font-weight:600}');
+    H.push('table.lac td{border:1px solid #c9c0ac;padding:5px 6px;vertical-align:top}');
+    H.push('table.lac td.where{width:26%}');
+    H.push('table.lac td.cand{width:11%;text-align:center;font-size:12pt}');
+    H.push('table.lac td.conf{width:11%;text-align:center;white-space:nowrap}');
+    H.push('table.lac td.blank{width:12%;background:#fff}');
+    H.push('.q{margin:0 0 6px;padding-left:2px}');
+    H.push('.ans{border-bottom:1px dotted #8f8778;height:22px;margin:0 0 12px}');
+    H.push('.note{font-size:8.5pt;color:#6b6357;line-height:1.65}');
+    H.push('.foot{margin-top:16px;padding-top:7px;border-top:1px solid #c9c0ac;font-size:8pt;color:#6b6357;line-height:1.6}');
+    H.push('a{color:#7a4a12}');
+    H.push('</style></head><body>');
+
+    H.push('<p class="brand">2026 비 마이 에이전트 · 「고문서 한 장」 — 수업·전시 활동지</p>');
+    H.push('<h1>' + esc(it.name || it.id) + '</h1>');
+    H.push('<p class="sub">' + esc([it.year, it.type, it.place].filter(Boolean).join(' · ')) + (it.typeDesc ? ' — ' + esc(it.typeDesc) : '') + '</p>');
+    H.push('<table class="meta" cellspacing="0" cellpadding="5">');
+    H.push('<tr><th>자료ID</th><td>' + esc(it.id) + (it.episode ? ' (' + esc(it.episode) + ')' : '') + '</td><th>만든 날</th><td>' + esc(day + ' ' + hhmm) + '</td></tr>');
+    H.push('<tr><th>소장처</th><td>' + esc(it.place || '한국고문서자료관') + '</td><th>이름 / 학년</th><td>　　　　　　　　　　</td></tr>');
+    H.push('</table>');
+    H.push('<p class="note">이 활동지는 <b>archive-tools MCP 운영 서버</b>가 돌려준 응답으로 만들었습니다. 원문의 <b>□</b>는 읽지 못한 글자이며 <b>한 글자도 고치지 않았습니다</b>. 빈칸 후보는 근거와 신뢰도를 붙인 <b>미확정 가설</b>이므로, 원문 이미지와 대조하기 전에는 정답처럼 가르치지 마세요.</p>');
+
+    H.push('<h2><span class="n">1</span>원문 읽기 — 판독 그대로 (□ 포함)</h2>');
+    H.push('<div class="box orig">' + (it.original ? nl2br(it.original) : '원문을 불러오지 못했습니다.') + '</div>');
+    if (it.reading) H.push('<p class="note"><b>판독문</b> — ' + nl2br(it.reading) + '</p>');
+
+    H.push('<h2><span class="n">2</span>빈칸(□) 추정표 — 근거와 신뢰도</h2>');
+    H.push('<table class="lac" cellspacing="0" cellpadding="5">');
+    H.push('<tr><th>자리(문맥)</th><th>후보</th><th>신뢰도</th><th>근거</th><th>내가 고른 글자</th></tr>');
+    H.push(rows.join(''));
+    H.push('</table>');
+    H.push('<p class="note">신뢰도 <b>높음</b>도 확정이 아닙니다. 마지막 칸에 내가 고른 글자를 적고, 원문 이미지에서 필획을 확인해 보세요.' + (img ? ' 원문 이미지: <a href="' + esc(img) + '">' + esc(img) + '</a>' : '') + '</p>');
+
+    H.push('<h2><span class="n">3</span>현대어 해설</h2>');
+    if (it.translation) H.push('<p>' + nl2br(it.translation) + '</p>');
+    if (it.story) H.push('<p><b>이야기</b> — ' + nl2br(it.story) + '</p>');
+    if (it.summary) H.push('<p><b>이 문서가 보여주는 것</b> — ' + nl2br(it.summary) + '</p>');
+    if (it.note) H.push('<p class="note"><b>해제</b> — ' + nl2br(it.note) + '</p>');
+
+    H.push('<h2><span class="n">4</span>생각해 볼 질문</h2>');
+    H.push('<p class="q"><b>1.</b> ' + esc(q1) + '</p><div class="ans"></div>');
+    H.push('<p class="q"><b>2.</b> ' + esc(q2) + '</p><div class="ans"></div><div class="ans"></div>');
+
+    H.push('<h2><span class="n">5</span>더 찾아보기</h2>');
+    H.push('<p class="note">');
+    if (view) H.push('원본 뷰어: <a href="' + esc(view) + '">' + esc(view) + '</a><br>');
+    if (exhibit) H.push('전시 페이지: <a href="' + esc(exhibit) + '">' + esc(exhibit) + '</a><br>');
+    if (iiif) H.push('IIIF 원본: <a href="' + esc(iiif) + '">' + esc(iiif) + '</a><br>');
+    H.push('1분 체험실(원문·빈칸·카드): <a href="' + esc(link) + '">' + esc(link) + '</a>');
+    H.push('</p>');
+
+    H.push('<p class="foot"><b>출처</b> ' + esc(it.place || '') + ' · 자료ID ' + esc(it.id)
+      + ' · 판독·번역·해제: 「고문서 한 장」 큐레이션(한국고문서자료관 소장 원문 기반)<br>'
+      + '이 활동지는 archive-tools MCP 운영 서버 응답(' + esc(it.id) + ')으로 ' + esc(day + ' ' + hhmm) + '에 만들었습니다. 판독은 사람 대조 전 초안이며, 인용 전 원문 이미지 검토가 필요합니다. · MIT License · 참가 송창기</p>');
+    H.push('</body></html>');
+    return H.join('\n');
+  }
+
+  function downloadActivity() {
+    if (!state.item) return;
+    var btn = $('actBtn');
+    try {
+      var html = activityDoc(state.item, state.lacuna);
+      var blob = new Blob(['\ufeff' + html], { type: 'application/msword;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '고문서한장_활동지_' + String(state.item.id).replace(/[^0-9A-Za-z]/g, '') + '_' + ymd() + '.doc';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 8000);
+      btn.textContent = '활동지 저장됨 ✓';
+      setTimeout(function () { btn.textContent = '활동지 저장 (.doc)'; }, 2400);
+    } catch (e) {
+      alert('활동지를 만들지 못했습니다 — ' + (e && e.message ? e.message : '알 수 없는 이유'));
+    }
   }
 
   function paintTimeline() {
@@ -2315,6 +2503,7 @@ Accept: application/json, text/event-stream
   $('printBtn').addEventListener('click', function () { window.print(); });
   $('pngBtn').addEventListener('click', downloadPNG);
   $('jpgBtn').addEventListener('click', downloadJPEG);
+  $('actBtn').addEventListener('click', downloadActivity);
   $('sayBtn').addEventListener('click', speakCard);
   $('cmpCloseBtn').addEventListener('click', function () { closeCompare(); });
   $('cmpSwapBtn').addEventListener('click', function () { swapCompare(); });
