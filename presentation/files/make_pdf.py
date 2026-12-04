@@ -53,12 +53,12 @@ DOCS = {
         "kicker_right": "기획(제안)서",
         "title": "「고문서 한 장」",
         "subtitle": "읽지 못했던 조선 옛 문서 726건을, 한국어 한 문장으로",
-        "tech": "archive-tools 원격 MCP 서버 · 도구 13종 · 읽기 전용 · 인증 없음",
+        "tech": "archive-tools 원격 MCP 서버 · 도구 13종 · 읽기 전용 · 인증 없음 · 1분 체험실(활동지 .doc)",
         "lead": "판독·번역·해제가 붙은 조선시대 고문서 726건을 AI 비서가 한국어 한 문장으로\n꺼내 쓰게 하는 원격 MCP 서버입니다. 설치도 로그인도 없이 주소 하나로 동작하고,\n같은 질문에는 같은 답이 돌아옵니다.",
         "meta": [
             ("팀 이름", "창기창기 (참가자 송창기 · 개인)", "자료 기준일", "2026-12-04"),
             ("접수번호", "0381", "운영 엔드포인트", "https://archive-tools-mcp.vercel.app/api/mcp"),
-            ("제출 마감", "2026-12-11(금) 15:00", "문서 번호", "ATC-MCP-2026-02 · REV.06"),
+            ("제출 마감", "2026-12-11(금) 15:00", "문서 번호", "ATC-MCP-2026-02 · REV.07"),
         ],
         "header_left": "「고문서 한 장」 — 2026 비 마이 에이전트 기획(제안)서",
         "header_right": "기획(제안)서",
@@ -461,7 +461,9 @@ def build(md_path, cfg, out_path):
             buf.append(body_lines[j].strip())
             j += 1
         text = " ".join(buf)
-        emit(Paragraph(inline(text), sty["lead"] if len(story) < 3 else sty["body"]))
+        # 표·그림 앞의 짧은 굵은 라벨(**…**)은 다음 덩이와 함께 놓는다 — 라벨만 남는 쪽을 막는다
+        label = bool(re.fullmatch(r"\*\*[^*]{1,60}\*\*", text.strip()))
+        emit(Paragraph(inline(text), sty["lead"] if len(story) < 3 else sty["body"]), stay=label)
         i = j
 
     doc = BaseDocTemplate(out_path, pagesize=A4, leftMargin=LM, rightMargin=RM,

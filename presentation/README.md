@@ -11,7 +11,7 @@
 | [`gallery-3d.html`](gallery-3d.html) | **203편 3D 가상 전시관** — 한옥 서원 복도·홀에 203점의 액자, WASD 이동·액자 클릭으로 전시·활동지 연결. 상세 카드의 **「1분 체험실에서 바로 읽기」**가 그 편을 `studio.html?ep=`로 열어 판독·빈칸·카드로 이어 줍니다 |
 | [`deck.html`](deck.html) | PPT 웹 덱 14장 |
 | [`files/archive_tools_presentation.pptx`](files/archive_tools_presentation.pptx) | 발표 원본 PPTX (도구 13종 · 빈칸 추정 포함) |
-| [`files/archive_tools_mcp_proposal_v2.pdf`](files/archive_tools_mcp_proposal_v2.pdf) | 기획(제안)서 PDF — 2026-12-02판 22쪽 1.9MB(에디토리얼 조판 · 구동 화면 수록 · 13도구 · 8대 근거 ⑧) |
+| [`files/archive_tools_mcp_proposal_v2.pdf`](files/archive_tools_mcp_proposal_v2.pdf) | 기획(제안)서 PDF — 2026-12-04판 25쪽 1.9MB(에디토리얼 조판 · 구동 화면 수록 · 13도구 · 9대 근거 ⑩) |
 | [`files/archive_tools_mcp_proposal.pdf`](files/archive_tools_mcp_proposal.pdf) | 이전 판(23쪽) — 허브는 v2를 씁니다 |
 | [`files/archive_tools_mcp_proposal_v2.pdf`](files/archive_tools_mcp_proposal_v2.pdf) | 같은 내용의 파일명 별본(v2) |
 | [`files/archive_tools_mcp_proposal.md`](files/archive_tools_mcp_proposal.md) | 기획서 원문 (Markdown · 2026-12-02판) |
