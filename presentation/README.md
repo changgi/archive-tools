@@ -4,7 +4,7 @@
 
 | 파일 | 내용 |
 |---|---|
-| [`index.html`](index.html) | 발표 허브 — 모든 자료로 가는 입구 ＋ **MCP 클라이언트 연결 카드**(Claude Desktop·Cursor·범용 HTTP JSON 탭·원클릭 복사·`curl` 헬스체크) |
+| [`index.html`](index.html) | 발표 허브 — 모든 자료로 가는 입구 ＋ **심사위원·이용자 1클릭 대표 체험 4종**(① 일반인 혼인 ② 연구자 빈칸 防禦 ③ 교사 독락당 ④ 기관 한계 — 프롬프트 복사 · 「지금 서버에서 불러오기」(운영 MCP 직접 호출) · 바로 보기 · API 호출 예시) ＋ **MCP 클라이언트 연결 카드**(Claude Desktop·Cursor·범용 HTTP JSON 탭·원클릭 복사·`curl` 헬스체크) |
 | [`3d.html`](3d.html) | **명동 아나모픽 3D 파사드** 발표 — 곡면 LED 33.0 m × 18.4 m · R 44 m, 휘도 기반 깊이 변위 2.55 m, 실사 아트워크 6종(인라인 WebP), 장면별 3D 돌출 조형(두루마리·문갑·인장·근대 전등·전보·문서 폭포·홀로그램 아크), 페일 로즈 피날레. 7장면 · **anime.js 타임라인**(커튼 개폐·스윕 광선·HUD 스태거·실측 카운트업) · **proton-engine 3D 파티클**(개막 금빛·반딧불·전등 스파크·황금 폭포·로즈골드 피날레) · **ola 보간**(패럴랙스·카메라 앵글·휘도 변위) |
 | [`archive_tools_3d_presentation.html`](archive_tools_3d_presentation.html) | `3d.html` 로 바로 이동하는 리다이렉트 스텁 — 예전에 배포한 주소를 살려 두기 위한 1 KB 파일(내용은 `3d.html` 하나만 정본) |
 | [`gallery-3d.html`](gallery-3d.html) | **203편 3D 가상 전시관** — 한옥 서원 복도·홀에 203점의 액자, WASD 이동·액자 클릭으로 전시·활동지 연결 |
@@ -25,9 +25,12 @@
 `tools/web-ui-audit.py`로 390×844(360×800)에서 실제로 열어 넘침 · 겹침 · 작은 글씨 · 누름 크기를 잽니다.
 
 ```
-python3 tools/web-ui-audit.py                     # 기본 4곳(운영)
+python3 tools/web-ui-audit.py                     # 기본 5곳(운영) — 허브·덱·체험관·문서관·MCP 랜딩
+python3 tools/web-ui-audit.py --width 1920 --height 1080
 python3 tools/web-ui-audit.py --width 360 --height 800
 ```
+
+2026-12-04 — **1920×1080·390×844 모두 5/5 PASS**(경고 0). 통째로 키워 보여 주는 문서(덱)는 화면에 그려지는 크기로 재고, 오버레이에 가린 버튼은 겹침에서 빼며, `overflow:hidden` 잘림은 글자가 잘린 경우만 보고합니다. 3D 페이지는 `--shot-timeout 90000`.
 
 2026-12-01 운영 실측 — 4/4곳 PASS. 2026-12-02 v1.2.1(일괄 분석·내보내기·연결 카드) 로컬 3/3 PASS.
 
