@@ -1973,41 +1973,31 @@ Accept: application/json, text/event-stream
     }
     block('이야기', trimText(it.story, 170), 2);
 
-    // 빈칸 복원 — 자리를 먼저 재 두고, 모자라면 아래 '보여주는 것'을 덜어 낸다
-    // (이 카드의 값어치는 빈칸 후보에 있으므로 요약보다 빈칸을 남긴다)
+    // 빈칸 복원 — 이 카드의 값어치이므로 이야기 다음에 먼저 놓고, 자리가 모자라면 요약·질문을 덜어 낸다
     var lacInfo = null;
     if (lac && !lac.none && lac.items.length) {
       lac.items.forEach(function (x) { if (!lacInfo && x.cands.length) lacInfo = x; });
       if (!lacInfo) lacInfo = { none: '이 문서의 □ 자리는 근거가 부족해 후보를 내지 않았습니다 — 원문 이미지를 보고 사람이 판독할 자리입니다.' };
     }
-    var ltxt = '';
-    var lh = 0;
     if (lacInfo) {
-      ltxt = lacInfo.cands
-        ? (lacInfo.ctx || lacInfo.where || '') + ' → ' + lacInfo.cands[0].ch
+      var ltxt = lacInfo.cands
+        ? trimText(lacInfo.ctx || lacInfo.where || '', 42) + ' → ' + lacInfo.cands[0].ch
           + ' (신뢰도 ' + lacInfo.cands[0].level + ' ' + lacInfo.cands[0].score + ') · '
-          + trimText(lacInfo.cands[0].reasons[0] || '', 90)
+          + trimText(lacInfo.cands[0].reasons[0] || '', 70)
         : lacInfo.none;
       setFont(g, 22, 400, F_SANS);
-      lh = 24 + paraH(g, ltxt, W - 46, 32, 3) + 20;
-    }
-    var sumTxt = trimText(it.summary || firstSentences(it.note, 1), 220);
-    setFont(g, 25, 400, F_SANS);
-    var sumH = sumTxt ? 21 + paraH(g, sumTxt, W, 38, 2) + 13 : 0;
-    if (sumH && lh && y + sumH + lh > limit) sumH = 0;   // 빈칸 상자를 위해 요약을 덜어 낸다
-    if (sumH) block('이 문서가 보여주는 것', sumTxt, 2);
-
-    if (lacInfo) {
-      if (y + lh > limit) { /* 자리가 모자라면 빈칸 상자를 다음 카드로 */ } else {
+      var lh = 24 + paraH(g, ltxt, W - 46, 32, 2) + 20;
+      if (y + lh <= limit) {
         g.fillStyle = 'rgba(255,255,255,.42)'; g.fillRect(M, y, W, lh);
         g.setLineDash([8, 6]); g.strokeStyle = 'rgba(120,96,60,.55)'; g.lineWidth = 2;
         g.strokeRect(M, y, W, lh); g.setLineDash([]);
         setFont(g, 15, 600, F_MONO); g.fillStyle = '#7d5f37';
         g.fillText('빈칸 복원 — 미확정 가설', M + 22, y + 25);
-        drawPara(g, ltxt, M + 22, y + 34, W - 46, 22, 32, '#3a3022', 3);
+        drawPara(g, ltxt, M + 22, y + 34, W - 46, 22, 32, '#3a3022', 2);
         y += lh + 20;
       }
     }
+    block('이 문서가 보여주는 것', trimText(it.summary || firstSentences(it.note, 1), 220), 2);
 
     // 생각해 볼 질문
     var q1 = '이 문서를 쓴 사람은 누구이고, 무엇을 남기려 했을까요?';
