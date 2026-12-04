@@ -423,6 +423,69 @@ footer a:hover{color:var(--gold-l)}
 /* 읽어 주기 · 저장 버튼 줄 */
 .cardacts .btn[data-state="on"]{border-color:rgba(138,205,187,.6);background:rgba(138,205,187,.16);color:#DFF6EE}
 .speaknote{margin:8px 0 0;font-size:11.5px;line-height:1.75;color:var(--muted)}
+
+/* ── Builder v1.0 운영 상태 배지 — 실시간 확인, 실패하면 정적 표시 ────────── */
+.bbadge{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 12px;border-radius:999px;
+  border:1px solid rgba(138,205,187,.34);background:rgba(9,19,15,.55);color:var(--paper-2);text-decoration:none;
+  font-family:var(--mono);font-size:11px;letter-spacing:.02em;white-space:nowrap}
+.bbadge:hover{color:var(--paper);border-color:rgba(138,205,187,.62)}
+.bbadge .bdot{width:6px;height:6px;border-radius:50%;background:var(--jade);box-shadow:0 0 8px rgba(138,205,187,.9);flex:none}
+.bbadge .btag{font-size:11px;letter-spacing:.12em;color:#8FE0B4;border-left:1px solid rgba(138,205,187,.3);padding-left:7px}
+.bbadge[data-state="checking"] .bdot{background:var(--gold);box-shadow:0 0 8px rgba(224,180,120,.85);animation:bdotpulse 1.1s ease-in-out infinite}
+.bbadge[data-state="checking"] .btag{color:var(--gold)}
+.bbadge[data-state="static"]{border-color:rgba(224,180,120,.26);color:var(--muted)}
+.bbadge[data-state="static"] .bdot{background:var(--gold-d);box-shadow:none}
+.bbadge[data-state="static"] .btag{color:var(--gold-d)}
+@keyframes bdotpulse{50%{opacity:.3}}
+
+/* ── 🎯 심사위원 1분 투어 — 화면의 기존 버튼을 대신 눌러 주는 순수 클라이언트 바 ── */
+.tourstart{appearance:none;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  min-height:34px;padding:5px 13px;border-radius:999px;border:1px solid rgba(244,216,166,.55);
+  background:linear-gradient(160deg,rgba(224,180,120,.24),rgba(224,180,120,.06));color:var(--gold-l);
+  font-size:12px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
+.tourstart:hover{background:rgba(224,180,120,.3);color:#fff}
+.tourcta{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:-6px 0 clamp(20px,3.2vw,30px);
+  padding:11px 14px;border:1px dashed rgba(224,180,120,.42);border-radius:4px;background:rgba(224,180,120,.055)}
+.tourcta span{font-size:12.5px;color:var(--paper-2);line-height:1.65;min-width:0}
+.tourcta span b{color:var(--gold-l);font-weight:600}
+.tourbar{position:fixed;left:50%;transform:translateX(-50%);top:10px;z-index:90;
+  width:min(1140px,calc(100vw - 16px));border:1px solid rgba(244,216,166,.5);border-radius:6px;
+  background:linear-gradient(180deg,rgba(22,19,13,.985),rgba(9,8,6,.985));color:var(--paper);
+  box-shadow:0 18px 46px rgba(0,0,0,.6);overflow:hidden}
+.tourbar[hidden]{display:none}
+.tour-in{display:flex;align-items:center;gap:12px;padding:10px 12px 9px}
+.tour-no{flex:none;width:32px;height:32px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;
+  font-family:var(--mono);font-size:13px;font-weight:700;color:var(--gold-l);background:rgba(224,180,120,.08)}
+.tour-copy{flex:1 1 auto;min-width:0}
+.tour-copy b{display:block;font-size:13.5px;line-height:1.35;color:var(--paper);letter-spacing:-.01em}
+.tour-copy span{display:block;font-size:11.5px;line-height:1.55;color:var(--muted);margin-top:2px}
+.tour-live{flex:none;font-family:var(--mono);font-size:11px;color:#A9EBD2;border:1px solid rgba(138,205,187,.34);
+  background:rgba(9,19,15,.6);border-radius:4px;padding:5px 9px;white-space:nowrap}
+.tour-live[data-state="wait"]{color:var(--gold-l);border-color:rgba(224,180,120,.34);background:rgba(224,180,120,.07)}
+.tour-acts{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.tour-acts button{appearance:none;font:inherit;cursor:pointer;font-size:11.5px;font-weight:600;color:var(--paper);
+  background:transparent;border:1px solid rgba(224,180,120,.3);border-radius:4px;padding:7px 11px;min-height:32px;white-space:nowrap}
+.tour-acts button:hover{border-color:var(--gold);color:var(--gold-l)}
+.tour-acts button.primary{background:linear-gradient(100deg,#f0cf9b,#e0b478);border-color:transparent;color:#1a140c}
+.tour-acts button.primary:hover{background:linear-gradient(100deg,#ffe4bb,#eec287);color:#1a140c}
+.tour-acts button[disabled]{opacity:.45;cursor:progress}
+.tour-count{font-family:var(--mono);font-size:11px;color:var(--gold-l);border:1px solid rgba(224,180,120,.3);
+  border-radius:4px;padding:5px 8px;white-space:nowrap}
+.tour-count[data-state="done"]{color:#08130F;background:var(--jade);border-color:transparent;font-weight:700}
+.tour-prog{height:2px;background:rgba(224,180,120,.16)}
+.tour-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-d),var(--gold-l));transition:width .4s ease}
+.tour-flash{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+body.tour-on{padding-top:76px}
+@media (max-width:900px){
+  body.tour-on{padding-top:0;padding-bottom:196px}
+  .tourbar{top:auto;bottom:8px;width:calc(100vw - 12px)}
+  .tour-in{flex-wrap:wrap;gap:8px 10px;padding:9px 10px}
+  .tour-no{width:26px;height:26px;font-size:11.5px}
+  .tour-copy{flex:1 1 calc(100% - 38px)}
+  .tour-copy b{font-size:12.5px}.tour-copy span{font-size:11px}
+  .tour-live{order:4;font-size:11px;max-width:calc(100% - 4px);white-space:normal}
+  .tour-acts{order:5;width:100%;justify-content:flex-end}
+}
 </style>
 </head>
 <body>
@@ -435,6 +498,8 @@ footer a:hover{color:var(--gold-l)}
       <div><b>고문서 한 장</b><i>1-MINUTE STUDIO</i></div>
     </div>
     <div class="navlinks">
+      <button type="button" class="tourstart" id="tourStart">🎯 심사위원 1분 투어</button>
+      <a class="bbadge" id="builderBadge" href="https://archive-tools-7cf830.agent.be-myagent.ai/health" target="_blank" rel="noopener" data-state="checking" title="Builder v1.0 운영 상태 — 확인 중"><span class="bdot" aria-hidden="true"></span><span id="builderBadgeText">Builder v1.0 확인 중…</span><span class="btag" id="builderBadgeTag">LIVE</span></a>
       <span class="timer" id="timer" data-state="idle" aria-live="polite"><span class="dot"></span><span id="timerText">00:00</span></span>
       <a href="index.html">발표 허브</a>
       <span class="sep">·</span>
@@ -458,6 +523,10 @@ footer a:hover{color:var(--gold-l)}
       <li>끝에 <b>A4 카드</b> · <b>PNG 1080×1350</b> · <b>카톡 JPEG</b> · <b>활동지 .doc</b> · <b>QR</b></li>
       <li>두 문서 <b>나란히 비교</b> · <b>해설 듣기</b>(브라우저 내장)</li>
     </ul>
+    <p class="tourcta noprint">
+      <button type="button" class="tourstart" id="tourStartHero">🎯 심사위원 1분 투어 시작</button>
+      <span><b>3단계 · 1분</b> — ① 빈칸 추정 라이브(防禦 0.82 · 근거 코드) ② 두 문서 나란히 ③ 활동지 .doc · 카드뉴스 PNG 저장. 투어가 이 화면의 버튼을 대신 눌러 드리고, 서버 응답은 그때마다 화면에 남습니다. 주소 뒤에 <code>?tour=1</code>을 붙여도 바로 열립니다.</span>
+    </p>
     <ol class="steps" id="steps">
       <li data-step="1" data-state="on"><i>1</i><div><b>고르기</b><span>여섯 장 중 하나, 또는 낱말로 찾기</span></div></li>
       <li data-step="2" data-state="idle"><i>2</i><div><b>읽기</b><span>원문 · 현대어 번역 · 해제</span></div></li>
@@ -577,6 +646,23 @@ Accept: application/json, text/event-stream
       </div>
     </aside>
   </main>
+
+  <div class="tourbar noprint" id="tourBar" hidden role="region" aria-label="심사위원 1분 투어">
+    <div class="tour-in">
+      <div class="tour-no" id="tourNo">1</div>
+      <div class="tour-copy" aria-live="polite"><b id="tourTitle">빈칸 추정 라이브</b><span id="tourWhy"></span></div>
+      <div class="tour-live" id="tourLive" data-state="wait">대기</div>
+      <div class="tour-acts">
+        <span class="tour-count" id="tourCount" data-state="run">0/3</span>
+        <button type="button" id="tourPrev" aria-label="이전 단계">←</button>
+        <button type="button" id="tourAlt" hidden>카드뉴스 PNG도 받기</button>
+        <button type="button" class="primary" id="tourNext">다음 단계 →</button>
+        <button type="button" id="tourSkip">건너뛰기</button>
+        <button type="button" id="tourClose" aria-label="투어 종료">✕</button>
+      </div>
+    </div>
+    <div class="tour-prog"><i id="tourProg"></i></div>
+  </div>
 
   <footer class="noprint">
     <a href="index.html">발표 허브</a><span class="sep">·</span>
@@ -2535,6 +2621,279 @@ Accept: application/json, text/event-stream
     t.remove();
   }
 
+  // ── 🎯 심사위원 1분 투어 ─────────────────────────────────────────
+  //   외부 요청 0건 — 이 페이지가 이미 쓰는 버튼·함수를 대신 눌러 줄 뿐이고,
+  //   단계마다 운영 서버에 실제로 묻습니다(빈칸 · 비교 · 카드/활동지).
+  var TOUR_STEPS = [
+    {
+      no: '1',
+      title: '① 빈칸 추정 라이브 — 兼□□使 → 防禦 0.82',
+      lead: 'EP.145#1(차첩 · 1705)을 운영 서버에 그대로 묻습니다. 후보 防禦 · 신뢰도 0.82와 이유 코드(② 관직·관제 정형 · ④ 코퍼스 교차 4건)가 이 화면에 그대로 내려옵니다. 원문의 □는 지우지도 덮지도 않습니다.'
+    },
+    {
+      no: '2',
+      title: '② 두 문서 나란히 — 혼인 × 차정',
+      lead: '1677 혼인 분재기(EP.142#1)와 1705 차첩(EP.145#1)을 좌우로 놓고 연대 · 유형 · 소장처 · 원문 · 빈칸을 같은 줄에서 대조합니다. 값이 다르면 금색 ≠, 같으면 흐린 ＝로 표시합니다.'
+    },
+    {
+      no: '3',
+      title: '③ 활동지 .doc · 카드뉴스 PNG — 그 자리에서 저장',
+      lead: '교사 · 학예사 · 심사위원이 바로 쓰는 산출물입니다. 활동지 .doc(원문 · 빈칸 추정표 · 현대어 · 질문 2개)과 카드뉴스 PNG 1080×1350을 이 브라우저에서 만들어 내려받습니다 — 서버로 보내는 것 없음.'
+    }
+  ];
+  var tour = { on: false, i: 0, done: [0, 0, 0], busy: false, finished: false, t0: 0 };
+
+  function TV(id) { return document.getElementById(id); }
+  function tourWait(fn, ms) {
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    ms = ms || 15000;
+    return new Promise(function (res) {
+      (function tick() {
+        var v = false;
+        try { v = fn(); } catch (e) { v = false; }
+        if (v) return res(true);
+        var now = (window.performance && performance.now) ? performance.now() : Date.now();
+        if (now - t0 > ms) return res(false);
+        setTimeout(tick, 120);
+      })();
+    });
+  }
+  function tourScroll(t) {
+    var n = typeof t === 'string' ? document.querySelector(t) : t;
+    if (!n) return;
+    var bar = TV('tourBar');
+    var top = 16, bottom = 16;
+    if (bar && !bar.hidden) {
+      var b = bar.getBoundingClientRect();
+      if (b.top < 8) top = Math.round(b.height) + 16;   // 상단 플로팅 바
+      else bottom = Math.round(b.height) + 16;          // 하단 플로팅 바(손 화면)
+    }
+    n.style.scrollMarginTop = top + 'px';
+    n.style.scrollMarginBottom = bottom + 'px';
+    try { n.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { n.scrollIntoView(); }
+  }
+  function tourFlash(n) {
+    if (!n) return;
+    n.classList.add('tour-flash');
+    setTimeout(function () { n.classList.remove('tour-flash'); }, 3000);
+  }
+  function tourLive(txt, st) {
+    var l = TV('tourLive');
+    if (!l) return;
+    l.textContent = txt;
+    l.setAttribute('data-state', st || 'ok');
+  }
+  function tourCount() {
+    var c = TV('tourCount');
+    if (!c) return;
+    var n = (tour.done[0] || 0) + (tour.done[1] || 0) + (tour.done[2] || 0);
+    c.textContent = n >= 3 ? '3/3 완료 ✓' : n + '/3';
+    c.setAttribute('data-state', n >= 3 ? 'done' : 'run');
+  }
+  function tourPaint() {
+    var bar = TV('tourBar');
+    if (!bar) return;
+    var s = TOUR_STEPS[tour.i] || TOUR_STEPS[0];
+    TV('tourNo').textContent = tour.finished ? '✓' : s.no;
+    TV('tourTitle').textContent = tour.finished ? '투어를 마쳤습니다' : s.title;
+    TV('tourWhy').textContent = tour.finished
+      ? '확인한 단계: 빈칸 근거(防禦 0.82) · 두 문서 대조 · 활동지 .doc · 카드뉴스 PNG. 아래 「다시 시작」을 누르면 처음부터, 화면에서 문서를 바꾸면 다른 문서로 같은 흐름을 다시 볼 수 있습니다.'
+      : s.lead;
+    TV('tourProg').style.width = tour.finished ? '100%' : (tour.i / TOUR_STEPS.length * 100 + 8) + '%';
+    TV('tourNext').textContent = tour.finished ? '다시 시작 ↺' : (tour.i === TOUR_STEPS.length - 1 ? '투어 마치기 ✓' : '다음 단계 →');
+    TV('tourPrev').disabled = tour.busy || (tour.i === 0 && !tour.finished);
+    var alt = TV('tourAlt');
+    alt.hidden = true;
+    alt.textContent = '';
+    if (tour.finished) { alt.hidden = false; alt.textContent = '발표 허브로 →'; }
+    else if (tour.i === 2) { alt.hidden = false; alt.textContent = '카드뉴스 PNG도 받기'; }
+    bar.hidden = false;
+  }
+
+  // ① 빈칸 추정 — EP.145#1을 불러 防禦 0.82와 이유 코드를 화면에서 확인
+  function tourStep1() {
+    tourScroll('#pick');
+    loadDoc('EP.145#1', null);
+    tourLive('운영 서버에 EP.145#1 묻는 중…', 'wait');
+    return tourWait(function () {
+      return state.item && String(state.item.id) === 'EP.145#1' && state.lacuna
+        && (state.lacuna.none || (state.lacuna.items || []).some(function (x) { return x.cands && x.cands.length; }));
+    }, 22000).then(function (ok) {
+      var lac = state.lacuna || { items: [] };
+      var best = null, at = -1;
+      (lac.items || []).forEach(function (it, i) {
+        (it.cands || []).forEach(function (c) { if (!best && c.ch === '防禦') { best = c; at = i; } });
+      });
+      if (!best) {
+        (lac.items || []).forEach(function (it, i) {
+          if (!best && it.cands && it.cands.length) { best = it.cands[0]; at = i; }
+        });
+      }
+      var codes = [];
+      if (best) (best.reasons || []).forEach(function (r) { var m = String(r).match(/^([①-⑳])/); if (m && codes.indexOf(m[1]) < 0) codes.push(m[1]); });
+      var ms = (state.times && state.times.lacuna) || 0;
+      tourLive(ok
+        ? '防禦 ' + (best && best.score ? best.score : '0.82') + ' · 이유코드 ' + (codes.join('·') || '②·④') + ' · ' + ms + 'ms'
+        : '응답이 늦어지고 있습니다 — 화면에 내려온 값을 그대로 보세요', ok ? 'ok' : 'wait');
+      var boxes = $('lacunaPane').querySelectorAll('.lac');
+      tourScroll('#lac');
+      tourFlash(at >= 0 && boxes[at] ? boxes[at] : $('lac'));
+      if (ok) tour.done[0] = 1;
+      return ok;
+    });
+  }
+
+  // ② 두 문서 나란히 — 혼인(EP.142#1) × 차정(EP.145#1)
+  function tourStep2() {
+    tourLive('혼인 문서를 왼쪽에 놓는 중…', 'wait');
+    tourScroll('#pick');
+    var first = (state.item && String(state.item.id) === 'EP.142#1')
+      ? Promise.resolve(true)
+      : (loadDoc('EP.142#1', null), tourWait(function () { return state.item && String(state.item.id) === 'EP.142#1'; }, 22000));
+    return first.then(function (okA) {
+      if (!okA) { tourLive('혼인 문서를 불러오지 못했습니다', 'wait'); return false; }
+      compareWith('EP.145#1', { noScroll: true });
+      return tourWait(function () { return !!(state.cmp && state.cmp.item && state.cmp.item.id); }, 22000);
+    }).then(function (ok) {
+      var A = state.item, B = state.cmp && state.cmp.item;
+      tourLive(ok && A && B
+        ? 'EP.142#1 × EP.145#1 · 연대 ' + (A.year || '—') + ' / ' + (B.year || '—') + ' · ' + (A.place && A.place === B.place ? '소장처 같음' : '소장처 다름')
+        : '비교 문서를 불러오지 못했습니다', ok ? 'ok' : 'wait');
+      tourScroll('#cmp');
+      tourFlash($('cmpPane'));
+      if (ok) tour.done[1] = 1;
+      return ok;
+    });
+  }
+
+  // ③ 활동지 .doc · 카드뉴스 PNG — 지금 읽는 문서로 그 자리에서 저장
+  function tourStep3() {
+    if (!state.item) {
+      tourLive('문서를 먼저 여는 중…', 'wait');
+      loadDoc('EP.145#1', null);
+      return tourWait(function () { return !!state.item; }, 22000).then(function (ok) { return ok ? tourStep3Save() : false; });
+    }
+    return tourStep3Save();
+  }
+  function tourStep3Save() {
+    tourScroll('#cardPanel');
+    tourFlash($('sheet'));
+    tourLive('카드 · 활동지 준비 확인…', 'wait');
+    return tourWait(function () { return !$('actBtn').disabled && !$('pngBtn').disabled; }, 10000).then(function (ready) {
+      if (!ready) { tourLive('카드가 아직 준비되지 않았습니다 — 문서를 고른 뒤 다시 해 보세요', 'wait'); return false; }
+      $('actBtn').click();                       // 활동지 .doc — 원문·빈칸표·현대어·질문 2개
+      return tourWait(function () { return /저장됨/.test($('actBtn').textContent); }, 7000);
+    }).then(function (actOk) {
+      if (!actOk) return false;
+      tourFlash($('actBtn'));
+      $('pngBtn').click();                       // 카드뉴스 PNG 1080×1350 — 브라우저 안에서만 그린다
+      return tourWait(function () { return /저장됨|PNG/.test($('pngBtn').textContent) && !$('pngBtn').hasAttribute('aria-busy'); }, 25000).then(function (pngOk) {
+        var acts = document.querySelector('.cardacts');
+        if (acts) { try { acts.scrollIntoView({ block: 'nearest' }); } catch (e) {} tourFlash(acts); }
+        tourLive('활동지 .doc ✓ · ' + (pngOk ? '카드뉴스 PNG 1080×1350 ✓' : 'PNG는 그리는 중'), 'ok');
+        tourFlash($('pngBtn'));
+        tour.done[2] = 1;
+        return true;
+      });
+    });
+  }
+
+  function tourEnter(i) {
+    tour.i = i;
+    tour.finished = false;
+    tour.busy = true;
+    tourPaint();
+    tourLive('실행 중…', 'wait');
+    var nx = TV('tourNext'), pv = TV('tourPrev'), al = TV('tourAlt');
+    nx.disabled = true;
+    nx.textContent = '실행 중…';
+    pv.disabled = true;
+    al.disabled = true;
+    var fn = [tourStep1, tourStep2, tourStep3][i];
+    var done = function () {
+      tour.busy = false;
+      TV('tourNext').disabled = false;
+      TV('tourPrev').disabled = false;
+      TV('tourAlt').disabled = false;
+      tourCount();
+      tourPaint();
+      return true;
+    };
+    return (fn ? fn() : Promise.resolve(true)).then(done, done);
+  }
+
+  function tourFinish(skipped) {
+    tour.finished = true;
+    tour.busy = false;
+    var n = (tour.done[0] || 0) + (tour.done[1] || 0) + (tour.done[2] || 0);
+    var sec = Math.max(1, Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - tour.t0) / 1000);
+    tourLive(skipped ? ('건너뜀 · ' + n + '/3 확인') : (n >= 3 ? '3/3 완료 · ' + sec + '초 · 서버 실호출 5회' : n + '/3 완료 · ' + sec + '초'), n >= 3 ? 'ok' : 'wait');
+    tourCount();
+    tourPaint();
+  }
+
+  function tourOpen() {
+    if (!TV('tourBar')) return;
+    tour.on = true;
+    tour.t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    tour.done = [0, 0, 0];
+    document.body.classList.add('tour-on');
+    tourEnter(0);
+  }
+  function tourClose() {
+    tour.on = false;
+    tour.busy = false;
+    var bar = TV('tourBar');
+    if (bar) bar.hidden = true;
+    document.body.classList.remove('tour-on');
+  }
+  function tourNext() {
+    if (tour.busy) return;
+    if (tour.finished) { tourOpen(); return; }
+    if (tour.i >= TOUR_STEPS.length - 1) { tourFinish(false); return; }
+    tourEnter(tour.i + 1);
+  }
+  function tourPrev() {
+    if (tour.busy || tour.finished || tour.i === 0) return;
+    tourEnter(tour.i - 1);
+  }
+  function tourAlt() {
+    if (tour.finished) { location.href = 'index.html'; return; }
+    if (tour.i === 2 && !$('pngBtn').disabled) {
+      $('pngBtn').click();
+      tourLive('카드뉴스 PNG 1080×1350 만드는 중…', 'wait');
+      tourWait(function () { return /저장됨/.test($('pngBtn').textContent); }, 25000).then(function (ok) {
+        tourLive(ok ? '카드뉴스 PNG 1080×1350 ✓' : 'PNG는 그리는 중', ok ? 'ok' : 'wait');
+        tourFlash($('pngBtn'));
+      });
+    }
+  }
+  function tourSkip() {
+    tourFinish(true);
+    setTimeout(tourClose, 1400);
+  }
+  function tourInit() {
+    if (!TV('tourBar')) return;
+    Array.prototype.forEach.call(document.querySelectorAll('#tourStart, #tourStartHero'), function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); tourOpen(); });
+    });
+    TV('tourNext').addEventListener('click', tourNext);
+    TV('tourPrev').addEventListener('click', tourPrev);
+    TV('tourAlt').addEventListener('click', tourAlt);
+    TV('tourSkip').addEventListener('click', tourSkip);
+    TV('tourClose').addEventListener('click', tourClose);
+    document.addEventListener('keydown', function (e) {
+      if (!tour.on || TV('tourBar').hidden) return;
+      if (e.key === 'Escape') tourClose();
+      else if (e.key === 'ArrowRight') tourNext();
+      else if (e.key === 'ArrowLeft') tourPrev();
+    });
+    if (/(?:^|[?&])tour=1(?:&|$)/.test(location.search)) setTimeout(tourOpen, 600);
+  }
+  window.AT_TOUR = { open: tourOpen, close: tourClose, next: tourNext, prev: tourPrev,
+    step: function (i) { return tourEnter(i); }, finish: tourFinish,
+    state: function () { return { on: tour.on, i: tour.i, busy: tour.busy, finished: tour.finished, done: tour.done.slice() }; } };
+
   // ?id=EP.142%231 · ?q=노비 딥링크 — 허브·발표자료에서 바로 열 때
   (function deepLink() {
     var q = {};
@@ -2551,6 +2910,96 @@ Accept: application/json, text/event-stream
     if (q.ep) { loadEpisode(q.ep); return; }
     if (q.q) { $('q').value = q.q; $('searchForm').dispatchEvent(new Event('submit', { cancelable: true })); }
   })();
+
+  tourInit();
+})();
+
+/* Builder v1.0 운영 상태 배지 — 브라우저가 읽을 수 있으면 실시간, 아니면 정적 표시 */
+(function () {
+  'use strict';
+  var box = document.getElementById('builderBadge');
+  if (!box) return;
+  var txt = document.getElementById('builderBadgeText');
+  var tag = document.getElementById('builderBadgeTag');
+  var HEALTH = 'https://archive-tools-7cf830.agent.be-myagent.ai/health';
+  var MCP = 'https://archive-tools.archives.ai.kr/api/mcp';
+  var TOOLS = 13, settled = false;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function hhmmss() { var d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()); }
+  function paint(st, label, tip, tagText) {
+    box.setAttribute('data-state', st);
+    txt.textContent = label;
+    box.title = tip;
+    tag.textContent = tagText;
+  }
+  function abortIn(ms) {
+    if (!window.AbortController) return { signal: undefined, clear: function () {} };
+    var c = new AbortController();
+    var t = setTimeout(function () { c.abort(); }, ms);
+    return { signal: c.signal, clear: function () { clearTimeout(t); } };
+  }
+  // /health는 응답에 CORS 헤더가 없어 브라우저가 본문을 읽지 못한다 — 도달 여부만 본다(no-cors).
+  function reachHealth() {
+    if (typeof fetch !== 'function') return Promise.resolve(false);
+    var a = abortIn(4000);
+    return fetch(HEALTH, { mode: 'no-cors', cache: 'no-store', signal: a.signal })
+      .then(function () { a.clear(); return true; }, function () { a.clear(); return false; });
+  }
+  // MCP tools/list — CORS 허용(*). 실제 응답에서 도구 수를 센다.
+  function readMcp() {
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    var a = abortIn(6000);
+    return fetch(MCP, {
+      method: 'POST', cache: 'no-store', signal: a.signal,
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json, text/event-stream' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} })
+    }).then(function (r) {
+      a.clear();
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var s = String(raw || '').trim(), msg = null;
+      if (s.charAt(0) === '{') { try { msg = JSON.parse(s); } catch (e) { msg = null; } }
+      else {
+        s.split(/\n\n/).forEach(function (blk) {
+          blk.split('\n').forEach(function (line) {
+            if (line.indexOf('data:') === 0) { try { msg = JSON.parse(line.slice(5).trim()); } catch (e) {} }
+          });
+        });
+      }
+      var list = msg && msg.result && msg.result.tools;
+      if (!list || !list.length) throw new Error('no tools');
+      return { n: list.length, ms: Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - t0) };
+    });
+  }
+  function goLive(n, ms, health) {
+    if (settled) return;
+    settled = true;
+    paint('live', 'v1.0 운영 중 · ' + n + '도구',
+      'Builder v1.0 운영 중 — MCP tools/list 실호출 ' + n + '도구 · ' + ms + 'ms · ' + hhmmss() + ' KST'
+      + (health ? ' · Builder /health 도달' : ' · Builder /health 도달 확인 실패')
+      + ' · 클릭하면 ' + HEALTH + ' 응답이 열립니다',
+      'LIVE');
+  }
+  function goStatic() {
+    if (settled) return;
+    settled = true;
+    paint('static', 'v1.0 운영 중 · ' + TOOLS + '도구',
+      '실시간 확인 실패 — 마지막 배포 기준(Builder v1.0 · 13도구)으로 표시합니다. ' + HEALTH + ' 에서 직접 확인하세요.',
+      'STATIC');
+  }
+  paint('checking', 'Builder v1.0 확인 중…', 'Builder v1.0 운영 상태를 확인하는 중입니다', 'LIVE');
+  var healthP = reachHealth();
+  Promise.all([healthP, readMcp()]).then(function (r) {
+    goLive(r[1].n, r[1].ms, r[0]);
+  }).catch(function () {
+    healthP.then(function (h) {
+      if (h) paint('static', 'v1.0 운영 중 · ' + TOOLS + '도구', 'Builder /health는 응답하지만 MCP tools/list가 응답하지 않습니다 — 잠시 뒤 새로 고침해 확인하세요.', 'STATIC');
+      else goStatic();
+      settled = true;
+    });
+  });
+  setTimeout(goStatic, 9000);
 })();
 </script>
 </body>

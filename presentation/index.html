@@ -323,6 +323,30 @@ footer a:hover,a.note-link:hover{color:var(--gold-l)}
   footer{line-height:2.1}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}}
+
+/* ── Builder v1.0 운영 상태 배지 — 실시간 확인, 실패하면 정적 표시 ──────── */
+.topright{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.bbadge{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 12px;border-radius:999px;
+  border:1px solid rgba(138,205,187,.34);background:rgba(9,19,15,.55);color:var(--paper-2);text-decoration:none;
+  font-family:var(--mono);font-size:11px;letter-spacing:.02em;white-space:nowrap}
+.bbadge:hover{color:var(--paper);border-color:rgba(138,205,187,.62)}
+.bbadge .bdot{width:6px;height:6px;border-radius:50%;background:var(--jade);box-shadow:0 0 8px rgba(138,205,187,.9);flex:none}
+.bbadge .btag{font-size:11px;letter-spacing:.12em;color:#8FE0B4;border-left:1px solid rgba(138,205,187,.3);padding-left:7px}
+.bbadge[data-state="checking"] .bdot{background:var(--gold);box-shadow:0 0 8px rgba(224,180,120,.85);animation:bdotpulse 1.1s ease-in-out infinite}
+.bbadge[data-state="checking"] .btag{color:var(--gold)}
+.bbadge[data-state="static"]{border-color:rgba(224,180,120,.26);color:var(--muted)}
+.bbadge[data-state="static"] .bdot{background:var(--gold-d);box-shadow:none}
+.bbadge[data-state="static"] .btag{color:var(--gold-d)}
+@keyframes bdotpulse{50%{opacity:.3}}
+.tourtry{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:-6px 0 18px;padding:11px 14px;
+  border:1px dashed rgba(224,180,120,.42);border-radius:4px;background:rgba(224,180,120,.055)}
+.tourtry a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 15px;border-radius:999px;
+  border:1px solid rgba(244,216,166,.55);background:linear-gradient(160deg,rgba(224,180,120,.24),rgba(224,180,120,.06));
+  color:var(--gold-l);font-size:12.5px;font-weight:600;white-space:nowrap;text-decoration:none}
+.tourtry a:hover{background:rgba(224,180,120,.3);color:#fff}
+.tourtry span{font-size:12.5px;color:var(--paper-2);line-height:1.65;min-width:0}
+.tourtry span b{color:var(--gold-l);font-weight:600}
+@media (max-width:560px){.top{flex-wrap:wrap;gap:10px}.brand b,.brand i{white-space:nowrap}.topright{width:100%;justify-content:flex-start;gap:8px}.tourtry a{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -334,7 +358,10 @@ footer a:hover,a.note-link:hover{color:var(--gold-l)}
       <div class="seal">古</div>
       <div><b>고문서 한 장</b><i>ARCHIVE-TOOLS MCP</i></div>
     </div>
-    <a class="back" href="https://github.com/changgi/archive-tools">GITHUB · CHANGGI/ARCHIVE-TOOLS</a>
+    <div class="topright">
+      <a class="bbadge" id="builderBadge" href="https://archive-tools-7cf830.agent.be-myagent.ai/health" target="_blank" rel="noopener" data-state="checking" title="Builder v1.0 운영 상태 — 확인 중"><span class="bdot" aria-hidden="true"></span><span id="builderBadgeText">Builder v1.0 확인 중…</span><span class="btag" id="builderBadgeTag">LIVE</span></a>
+      <a class="back" href="https://github.com/changgi/archive-tools">GITHUB · CHANGGI/ARCHIVE-TOOLS</a>
+    </div>
   </div>
 
   <header>
@@ -356,6 +383,8 @@ footer a:hover,a.note-link:hover{color:var(--gold-l)}
       <li>MCP <b>2025-06-18</b></li>
     </ul>
     <p class="qlinks">
+      <a href="studio.html?tour=1">🎯 심사위원 1분 투어 (?tour=1)</a>
+      <span class="sep">·</span>
       <a href="studio.html">1분 실전 체험실 — 문서 한 장 → 해설 카드</a>
       <span class="sep">·</span>
       <a href="#try">심사위원 1클릭 대표 체험 4종 ↓</a>
@@ -447,6 +476,10 @@ footer a:hover,a.note-link:hover{color:var(--gold-l)}
     </a>
 
     <div class="sec-head" id="try"><h2>심사위원·이용자 1클릭 대표 체험 4종</h2><span>TRY IN 10 SEC</span></div>
+    <div class="tourtry">
+      <a href="studio.html?tour=1">🎯 심사위원 1분 투어 시작</a>
+      <span><b>3단계 · 1분</b> — ① 빈칸 추정 라이브(防禦 0.82 · 이유 코드) ② 두 문서 나란히 ③ 활동지 .doc · 카드뉴스 PNG 저장. 체험실이 버튼을 대신 눌러 주고, 서버 응답이 화면에 남습니다.</span>
+    </div>
     <p class="sec-note">아래 네 질문은 <b>2026-12-04 운영 서버(<code>archive-tools.archives.ai.kr</code>)에 그대로 던져 받은 응답</b>을 요약한 것입니다. ① 프롬프트를 복사해 내 에이전트에 붙이거나, ② 카드의 <b>「지금 서버에서 불러오기」</b>를 누르면 이 페이지가 운영 서버를 직접 호출해 실제 응답을 그 자리에 보여 줍니다(가입·키·설치 없음, 읽기 전용).</p>
     <div class="trynote">
       <span class="step"><i>①</i> 프롬프트 복사</span>
@@ -1128,6 +1161,94 @@ Accept: application/json, text/event-stream
 
   document.getElementById('curlCode').textContent = CURL;
   render('claude');
+})();
+</script>
+<script>
+/* Builder v1.0 운영 상태 배지 — 브라우저가 읽을 수 있으면 실시간, 아니면 정적 표시 */
+(function () {
+  'use strict';
+  var box = document.getElementById('builderBadge');
+  if (!box) return;
+  var txt = document.getElementById('builderBadgeText');
+  var tag = document.getElementById('builderBadgeTag');
+  var HEALTH = 'https://archive-tools-7cf830.agent.be-myagent.ai/health';
+  var MCP = 'https://archive-tools.archives.ai.kr/api/mcp';
+  var TOOLS = 13, settled = false;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function hhmmss() { var d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()); }
+  function paint(st, label, tip, tagText) {
+    box.setAttribute('data-state', st);
+    txt.textContent = label;
+    box.title = tip;
+    tag.textContent = tagText;
+  }
+  function abortIn(ms) {
+    if (!window.AbortController) return { signal: undefined, clear: function () {} };
+    var c = new AbortController();
+    var t = setTimeout(function () { c.abort(); }, ms);
+    return { signal: c.signal, clear: function () { clearTimeout(t); } };
+  }
+  // /health 응답에는 CORS 헤더가 없어 브라우저가 본문을 읽지 못한다 — 도달 여부만 본다(no-cors).
+  function reachHealth() {
+    if (typeof fetch !== 'function') return Promise.resolve(false);
+    var a = abortIn(4000);
+    return fetch(HEALTH, { mode: 'no-cors', cache: 'no-store', signal: a.signal })
+      .then(function () { a.clear(); return true; }, function () { a.clear(); return false; });
+  }
+  // MCP tools/list — CORS 허용(*). 실제 응답에서 도구 수를 센다.
+  function readMcp() {
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    var a = abortIn(6000);
+    return fetch(MCP, {
+      method: 'POST', cache: 'no-store', signal: a.signal,
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json, text/event-stream' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} })
+    }).then(function (r) {
+      a.clear();
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var s = String(raw || '').trim(), msg = null;
+      if (s.charAt(0) === '{') { try { msg = JSON.parse(s); } catch (e) { msg = null; } }
+      else {
+        s.split(/\n\n/).forEach(function (blk) {
+          blk.split('\n').forEach(function (line) {
+            if (line.indexOf('data:') === 0) { try { msg = JSON.parse(line.slice(5).trim()); } catch (e) {} }
+          });
+        });
+      }
+      var list = msg && msg.result && msg.result.tools;
+      if (!list || !list.length) throw new Error('no tools');
+      return { n: list.length, ms: Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - t0) };
+    });
+  }
+  function goLive(n, ms, health) {
+    if (settled) return;
+    settled = true;
+    paint('live', 'v1.0 운영 중 · ' + n + '도구',
+      'Builder v1.0 운영 중 — MCP tools/list 실호출 ' + n + '도구 · ' + ms + 'ms · ' + hhmmss() + ' KST'
+      + (health ? ' · Builder /health 도달' : ' · Builder /health 도달 확인 실패')
+      + ' · 클릭하면 ' + HEALTH + ' 응답이 열립니다',
+      'LIVE');
+  }
+  function goStatic() {
+    if (settled) return;
+    settled = true;
+    paint('static', 'v1.0 운영 중 · ' + TOOLS + '도구',
+      '실시간 확인 실패 — 마지막 배포 기준(Builder v1.0 · 13도구)으로 표시합니다. ' + HEALTH + ' 에서 직접 확인하세요.',
+      'STATIC');
+  }
+  paint('checking', 'Builder v1.0 확인 중…', 'Builder v1.0 운영 상태를 확인하는 중입니다', 'LIVE');
+  var healthP = reachHealth();
+  Promise.all([healthP, readMcp()]).then(function (r) {
+    goLive(r[1].n, r[1].ms, r[0]);
+  }).catch(function () {
+    healthP.then(function (h) {
+      if (h) { settled = true; paint('static', 'v1.0 운영 중 · ' + TOOLS + '도구', 'Builder /health는 응답하지만 MCP tools/list가 응답하지 않습니다 — 잠시 뒤 새로 고침해 확인하세요.', 'STATIC'); }
+      else goStatic();
+    });
+  });
+  setTimeout(goStatic, 9000);
 })();
 </script>
 </body>
