@@ -390,13 +390,13 @@ footer a:hover{color:var(--gold-l)}
 .cmpgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .cmpcol{border:1px solid rgba(224,180,120,.2);border-radius:3px;background:rgba(224,180,120,.03);padding:12px 13px;min-width:0}
 .cmpcol[data-side="b"]{background:rgba(110,170,186,.05);border-color:rgba(138,205,187,.24)}
-.cmpcol h3{font-family:var(--serif);font-size:clamp(14px,1.6vw,16px);font-weight:600;line-height:1.5;margin:0 0 4px}
-.cmpcol .cid{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--gold);display:block;margin:0 0 8px}
+.cmpcol h3{font-family:var(--serif);font-size:clamp(14px,1.6vw,16px);font-weight:600;line-height:1.5;margin:0 0 4px;overflow-wrap:anywhere}
+.cmpcol .cid{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--gold);display:block;margin:0 0 8px;overflow-wrap:anywhere}
 .cmpcol[data-side="b"] .cid{color:var(--jade)}
 .cmprow{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid rgba(224,180,120,.12);font-size:12.5px;line-height:1.75}
 .cmprow .k{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--gold);padding-top:2px}
 .cmpcol[data-side="b"] .cmprow .k{color:var(--jade)}
-.cmprow .v{color:var(--paper-2);min-width:0}
+.cmprow .v{color:var(--paper-2);min-width:0;overflow-wrap:anywhere;word-break:break-word}
 .cmprow .v.hanja{font-family:var(--serif);font-size:13.5px;line-height:1.95;color:var(--paper)}
 .cmprow .v.same{color:var(--muted)}
 .cmprow .v.diff{color:var(--gold-l);font-weight:600}
