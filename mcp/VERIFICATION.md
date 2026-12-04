@@ -1601,3 +1601,58 @@ CI: `b9d2719`·`28be9a1`·`95a0487` 모두 `mcp` · `deploy-prebuilt` · `pages`
 
 - `archive-tools-web.archives.ai.kr`(GitHub Pages): 2026-12-04 06:41 도메인 등록, DNS는 GitHub Pages A/AAAA(185.199.108~111.153)로 정상. **08:5x 기준 인증서 미발급** — `https_enforced=false`, Pages API 응답에 `https_certificate` 없음. 그래서 `https://changgi.github.io/archive-tools/presentation/`이 **`http://archive-tools-web…`으로 301** 됩니다.
 - 다음 단계: 발급 후 저장소 Settings → Pages → **Enforce HTTPS** 체크(또는 `PUT /repos/changgi/archive-tools/pages`로 `cname` 재설정해 재요청). 발급 전에는 https로 열면 인증서 불일치가 나므로, 제출·안내 링크는 당분간 `changgi.github.io`(http 리다이렉트) 또는 인증서가 살아 있는 `archive-tools.archives.ai.kr`(MCP) 쪽을 쓰는 편이 안전합니다.
+
+---
+
+## 22. 「1분 실전 체험실」·「5대 심사기준 라이브 자가검증」 — 2026-12-04 (운영)
+
+서버 도구는 그대로 두고(데이터 지문 `5fe988d2…` 불변) **발표 표면**을 하나 더 넓힌 판입니다. ① 한문을 모르는 사람이 문서 한 장을 골라 **해설 카드**를 손에 쥐는 화면(`presentation/studio.html`), ② 심사 항목마다 버튼 하나로 **실호출 수치**를 띄우는 패널(허브 `#livecheck`)입니다.
+
+### 22-1. `studio.html` — 여섯 장 · 두 번의 호출 · 카드 한 장
+
+- 구조: ① 고르기(여섯 장 + 낱말 검색) → ② 읽기(`curation_item`) → ③ 빈칸 복원(`curation_lacuna`) → ④ 해설 카드. ①②③은 화면을 떠나지 않고, 카드는 오른쪽 sticky 열에서 실시간으로 완성됩니다.
+- 여섯 장: `EP.142#1` 1677 분재기(혼인) · `EP.132#4` 1717 노비사패교지 · `EP.19#4` 1636 시권(과거 답안) · `EP.17#1` 1539 이언적 유지(有旨) · `EP.157#1` 1858 호구단자 · `EP.21#1` 1841 납폐서. 모두 **소장처 원문 이미지(IIIF jpg)** 가 함께 옵니다.
+- 호출 수: 문서 한 장당 **2회**(`curation_item` + `curation_lacuna`) — 서버 응답 합계 실측 **812ms(1920×1080) · 702ms(390×844)**, 화면이 카드까지 도달하는 시간 **1초 이내**. 화면 왼쪽 아래 타임라인이 이 값을 그대로 표시합니다.
+- 빈칸 처리 세 갈래를 모두 화면에서 확인했습니다.
+  1. **후보 있음** — `EP.142#1` `財主 妻父 梁□(수결)` → 使(낮음 0.2)·姜·尹, 근거 ④-b 8·5·5건(보조).
+  2. **□ 없음** — `EP.19#4`·`EP.157#1`·`EP.21#1`·`EP.17#1`은 “원문에 □가 없습니다”라고 답하고, 대신 대표 사례 두 건 버튼(`EP.145#1` 防禦 0.82 · `EP.02#2` 日 0.62)을 띄웁니다. 누르면 `curation_lacuna`를 추가 호출하고 “← 돌아가기”로 원문서로 복귀합니다.
+  3. **후보 없음** — 사유(훼손 과다 등)를 붙여 사람이 볼 자리로 넘깁니다.
+- 카드: 제목·연대·유형·소장처 / 현대어 2문장 / 원문 한 줄 / 이야기 / 이 문서가 보여주는 것 / (있으면) 빈칸 복원 근거 / 생각해 볼 질문 3개 / 출처(자료ID·원본 뷰어·전시·IIIF) + “미검토 초안” 도장. 인쇄 CSS는 **A4 1쪽**(Chromium PDF 1쪽 확인, `work/shots/studio-card-a4.pdf`), 화면 카드에서 `window.print()` → PDF 저장, Markdown 복사 지원.
+- 딥링크: `studio.html?id=EP.142%231`(자동 로드) · `?q=노비`(자동 검색). 허브·기획서 링크가 이 주소를 씁니다.
+- 실패 시: 8~12초 타임아웃 후 예비 주소(`archive-tools-mcp.vercel.app`)로 1회 자동 재시도, 그래도 실패하면 안내 문구와 허브 라이브 검증 링크를 보여 줍니다(콘솔 오류 0).
+
+### 22-2. 「5대 심사기준 라이브 자가검증」 — 실측 5/5
+
+| # | 기준 | 버튼이 서버에 보내는 것 | 실측(2026-12-04 12:3x) |
+|---|---|---|---|
+| ① | 실행 완성도 30 | `initialize` → `tools/list` | 590ms · protocol 2025-06-18 · 서버 `mcp-typescript server on vercel 0.1.0` · 도구 **13/13** · capabilities tools·prompts·resources (429 + 161ms) |
+| ② | 문제 정의 20 | `curation_search(query="노비", limit=5)` | 171ms · “노비” **65건 중 5건** · 첫 결과 `EP.15#3` 1663 병산서원노비안 · 소장처 안동 병산서원 |
+| ③ | 기획–실행 일치 20 | `curation_episode(episode="17")` | 158ms · 문서 **6건 · 1539~1599** + 전시·활동지·카드뉴스·IIIF 4종 링크 동봉 |
+| ④ | 실사용 가치 20 | `curation_lacuna(id="EP.145#1")` | 155ms · 兼□□使 → **防禦(높음 0.82)** · 대안 2개 · 코퍼스 교차 4건 · 원문 □ 불변 선언 확인 |
+| ⑤ | 구성 적절성 10 | `tools/list` → `prompts/list` → `resources/list` | 492ms · readOnly **13/13** · destructive **0** · 프롬프트 **4종** · 리소스 **2종** |
+
+- 「5개 항목 한 번에 실행」 버튼으로 **5/5 통과** 확인(합계 문구까지 표시). 실패 시 “확인 필요”로 남고 예비 주소로 재시도합니다.
+- ④에는 결과 카드에서 `studio.html?id=EP.142%231`로 이어지는 링크가 붙습니다.
+
+### 22-3. 웹 UI 감사 — `tools/web-ui-audit.py` (로컬 4/4) + 동적 상태
+
+| 화면 | 1920×1080 | 390×844 |
+|---|---|---|
+| `presentation/studio.html` | PASS (누를 것 19) | PASS (19) |
+| `presentation/index.html` | PASS (65) | PASS (64) |
+
+- 문서를 고른 뒤(31개), 낱말 검색 뒤 두 뷰포트에서 다시 재 **결함 0**, 허브 라이브 패널 5개를 모두 실행한 390 화면도 **결함 0**(가로 넘침 0 · 겹침 0 · 11px 미만 0 · 24px 미만 0 · 콘솔 오류 0).
+- 새로 잡아 고친 것: 카드·본문 속 인라인 링크 13곳의 누를 높이 16→25px, 모바일 원문 이미지 `loading="lazy"` → `eager`, 빈칸 근거 문장에서 규칙 ID(`gyeomsa`)·중첩 괄호가 남던 표기.
+
+### 22-4. 회귀 — 같은 날 다시 돌린 검증
+
+| 항목 | 결과 |
+|---|---|
+| `verify_endpoint.py --repeat 5` (운영 도메인) | **PASS 39/39** · 같은 질의 5회 바이트 일치(해시 1개) |
+| `golden_10.py` | **PASS 20/20문항 · 도구 계약 5/5** · 37회 호출 |
+| `stress_edge.py` | **PASS 84/84** · 모호한 안내 0 · p95 curation_lacuna 412ms · aks_manifest 5,456ms |
+
+### 22-5. 남은 것
+
+- `archive-tools-web.archives.ai.kr`(GitHub Pages 커스텀 도메인) **HTTPS 인증서가 아직 발급되지 않았습니다.** `https_enforced=false` · Pages API에 `https_certificate` 없음. 그래서 `https://changgi.github.io/archive-tools/presentation/...` 는 지금 **`http://archive-tools-web.archives.ai.kr/...` 로 301** 됩니다(http는 200 정상). 발급 뒤 Settings → Pages → Enforce HTTPS를 켜면 https로 바로 열립니다. 안내 링크는 그때까지 `changgi.github.io`(http 리다이렉트) 또는 MCP 도메인을 쓰는 편이 안전합니다.
+- 스크린샷: `work/shots/studio-*.png` · `work/audit1920/` · `work/audit390/` · `work/shots/studio-card-a4.pdf`

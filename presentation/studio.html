@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>고문서 한 장 · 1분 실전 체험실 — archive-tools MCP</title>
+<meta name="description" content="한문을 몰라도 됩니다. 조선시대 고문서 한 장을 고르면 원문·현대어 번역·훼손 빈칸(□) 복원 근거가 운영 중인 archive-tools MCP 서버에서 바로 내려오고, 끝에는 인쇄할 수 있는 전시 해설 카드 한 장이 남습니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="고문서 한 장">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://changgi.github.io/archive-tools/presentation/studio.html">
+<meta property="og:title" content="고문서 한 장 · 1분 실전 체험실">
+<meta property="og:description" content="문서 한 장 → 원문·현대어·빈칸 복원 근거 → 인쇄 가능한 해설 카드. 운영 MCP 서버 실호출.">
+<meta name="theme-color" content="#07080B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307080B'/%3E%3Crect x='13' y='9' width='38' height='46' rx='2' fill='%23EFE3C8'/%3E%3Cpath d='M20 19h24M20 27h24M20 35h17' stroke='%23C08B4C' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:dark;
+  --ink:#07080B; --ink-2:#0C0E13; --paper:#F3EBDB; --paper-2:rgba(243,235,219,.74);
+  --muted:rgba(243,235,219,.62); --gold:#E0B478; --gold-l:#F4D8A6; --gold-d:#A87C46;
+  --jade:#8ACDBB; --line:rgba(224,180,120,.20);
+  --serif:'Noto Serif KR','Nanum Myeongjo','Apple SD Gothic Neo','Malgun Gothic',serif;
+  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,'Plex Mono',monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--paper);background:var(--ink);font-family:var(--sans);line-height:1.7;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(58% 40% at 82% -8%, rgba(224,176,110,.15), rgba(224,176,110,0) 62%),
+    radial-gradient(46% 40% at 4% 16%, rgba(110,170,186,.07), rgba(110,170,186,0) 66%),
+    radial-gradient(92% 70% at 50% 108%, rgba(160,110,60,.10), rgba(160,110,60,0) 60%),
+    linear-gradient(180deg,#05060A 0%,#07080B 42%,#050508 100%)}
+a{color:var(--gold-l);text-decoration:none}
+a:hover{color:#ffedc8}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;
+  padding:clamp(20px,3.4vw,40px) max(clamp(16px,3.4vw,34px),env(safe-area-inset-right)) 64px max(clamp(16px,3.4vw,34px),env(safe-area-inset-left))}
+.skip{position:absolute;left:-9999px;top:0;padding:10px 14px;background:#15120e;color:var(--paper);border:1px solid var(--gold);border-radius:3px;z-index:9}
+.skip:focus{left:12px;top:12px}
+
+/* 상단 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:clamp(22px,4vw,40px)}
+.brand{display:flex;align-items:center;gap:12px}
+.seal{width:32px;height:32px;border:1px solid rgba(224,180,120,.55);display:grid;place-items:center;flex:none;
+  background:linear-gradient(150deg,rgba(224,180,120,.18),rgba(224,180,120,.02));
+  box-shadow:inset 0 1px 0 rgba(255,238,208,.16);font-family:var(--serif);font-size:15px;color:var(--gold-l)}
+.brand b{display:block;font-family:var(--serif);font-weight:600;font-size:14px;letter-spacing:.03em}
+.brand i{display:block;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:rgba(224,180,120,.7)}
+.navlinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12.5px}
+.navlinks a{display:inline-flex;align-items:center;min-height:34px;color:var(--paper-2)}
+.navlinks a:hover{color:var(--gold-l)}
+.navlinks .sep{color:rgba(224,180,120,.3)}
+.timer{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(224,180,120,.3);border-radius:999px;
+  padding:5px 13px;font-family:var(--mono);font-size:12px;color:var(--gold-l);background:rgba(224,180,120,.06)}
+.timer .dot{width:6px;height:6px;border-radius:50%;background:var(--jade);box-shadow:0 0 8px rgba(138,205,187,.9)}
+.timer[data-state="done"] .dot{background:var(--gold-l);box-shadow:0 0 8px rgba(244,216,166,.9)}
+
+/* 히어로 */
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
+.eyebrow:before{content:"";width:28px;height:1px;background:linear-gradient(90deg,rgba(224,180,120,0),var(--gold))}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5.6vw,58px);line-height:1.06;
+  letter-spacing:-.03em;margin:0 0 14px}
+h1 small{display:block;margin-top:12px;font-family:var(--sans);font-weight:400;font-size:clamp(13px,1.7vw,16px);
+  letter-spacing:0;color:var(--paper-2);line-height:1.65}
+.lede{max-width:64ch;color:var(--paper-2);font-size:clamp(13.5px,1.7vw,15.5px);margin:0 0 18px}
+.lede b{color:var(--paper);font-weight:600}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0 0 clamp(22px,3.4vw,34px)}
+.facts li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;
+  color:var(--paper-2);background:rgba(224,180,120,.04)}
+.facts b{color:var(--gold-l);font-weight:600}
+
+/* 단계 안내 */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.steps li{display:flex;align-items:flex-start;gap:9px;padding:11px 13px;border-radius:3px;
+  border:1px solid rgba(224,180,120,.16);background:rgba(20,18,14,.46);transition:border-color .3s,background .3s}
+.steps li[data-state="on"]{border-color:rgba(244,216,166,.55);background:rgba(224,180,120,.10)}
+.steps li[data-state="done"]{border-color:rgba(138,205,187,.4);background:rgba(9,19,15,.5)}
+.steps li i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--gold);flex:none;
+  width:22px;height:22px;border-radius:50%;border:1px solid rgba(224,180,120,.36);display:grid;place-items:center}
+.steps li[data-state="done"] i{color:#0a1512;background:var(--jade);border-color:transparent}
+.steps li b{display:block;font-size:12.5px;font-weight:600;color:var(--paper);line-height:1.4}
+.steps li span{display:block;font-size:11.5px;color:var(--muted);line-height:1.45}
+
+/* 공통 패널 */
+.panel{border:1px solid rgba(224,180,120,.18);border-radius:4px;background:rgba(18,16,13,.52);
+  padding:clamp(15px,2.4vw,22px)}
+.panel + .panel{margin-top:14px}
+.phead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.phead h2{font-family:var(--serif);font-weight:600;font-size:16.5px;margin:0;letter-spacing:-.01em}
+.phead .note{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.10em}
+.pnote{margin:-4px 0 12px;font-size:12.5px;color:var(--muted);line-height:1.75}
+.pnote b{color:var(--paper-2);font-weight:600}
+code{font-family:var(--mono);font-size:.9em;color:var(--paper);background:rgba(224,180,120,.10);border-radius:3px;padding:1px 5px}
+
+/* 1단계 — 고르기 */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.chip{appearance:none;font:inherit;cursor:pointer;text-align:left;display:inline-flex;flex-direction:column;gap:1px;
+  min-height:52px;padding:8px 14px;border-radius:4px;border:1px solid rgba(224,180,120,.24);
+  background:rgba(224,180,120,.05);color:var(--paper);transition:background .2s,border-color .2s,transform .2s}
+.chip:hover{background:rgba(224,180,120,.14);border-color:rgba(224,180,120,.6);transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:linear-gradient(160deg,rgba(224,180,120,.26),rgba(224,180,120,.10));
+  border-color:rgba(244,216,166,.75)}
+.chip b{font-size:13px;font-weight:600}
+.chip span{font-size:11.5px;color:var(--muted);font-family:var(--mono);letter-spacing:.02em}
+.chip[aria-pressed="true"] span{color:var(--paper-2)}
+
+.search{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search label{font-size:12.5px;color:var(--muted);flex:none}
+.search input{flex:1 1 200px;min-width:0;min-height:44px;padding:10px 13px;border-radius:3px;
+  border:1px solid rgba(224,180,120,.28);background:#0B0A08;color:var(--paper);font:inherit;font-size:14px}
+.search input::placeholder{color:rgba(243,235,219,.38)}
+.btn{appearance:none;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;padding:10px 17px;border-radius:999px;border:1px solid rgba(224,180,120,.38);
+  background:rgba(224,180,120,.08);color:var(--paper);font-size:13px;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{background:rgba(224,180,120,.18);border-color:rgba(224,180,120,.7);color:#fff}
+.btn.primary{background:linear-gradient(100deg,#f0cf9b,#e0b478);border-color:transparent;color:#1a140c;font-weight:700}
+.btn.primary:hover{background:linear-gradient(100deg,#ffe4bb,#eec287);color:#1a140c}
+.btn[aria-busy="true"]{opacity:.68;cursor:progress}
+.btn.small{min-height:36px;padding:7px 12px;font-size:12px}
+.btn.ghost{background:transparent;border-color:rgba(224,180,120,.24);color:var(--paper-2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips.small-chips .chip{min-height:44px;padding:6px 12px}
+
+.results{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.results li{margin:0}
+.hit{width:100%;appearance:none;font:inherit;text-align:left;cursor:pointer;display:block;min-height:44px;
+  padding:11px 13px;border-radius:3px;border:1px solid rgba(224,180,120,.18);background:rgba(224,180,120,.03);
+  color:var(--paper);transition:background .2s,border-color .2s}
+.hit:hover{background:rgba(224,180,120,.12);border-color:rgba(224,180,120,.55)}
+.hit b{display:block;font-size:13px;font-weight:600;line-height:1.5}
+.hit span{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}
+.hit em{display:block;margin-top:4px;font-style:normal;font-size:11.5px;color:var(--paper-2);line-height:1.6}
+
+/* 진행 표시 */
+.runline{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--paper-2);
+  padding:10px 0 0;border-top:1px solid rgba(224,180,120,.12);margin-top:14px;flex-wrap:wrap}
+.runline .spin{width:12px;height:12px;border-radius:50%;border:2px solid rgba(224,180,120,.3);border-top-color:var(--gold-l);
+  animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.runline b{color:var(--gold-l);font-family:var(--mono);font-weight:600}
+.msbadge{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:#8FE0B4;border:1px solid rgba(143,224,180,.35);
+  border-radius:999px;padding:2px 9px;background:rgba(9,19,15,.5);white-space:nowrap}
+.msbadge.bad{color:#F3C7BB;border-color:rgba(240,150,130,.4);background:rgba(30,14,11,.5)}
+
+/* 2단계 — 읽기 */
+.docwrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:start}
+.docimg{position:relative;border:1px solid rgba(224,180,120,.24);border-radius:3px;background:#0B0A08;overflow:visible}
+.docimg img{display:block;width:100%;height:auto;border-radius:2px}
+.docimg figcaption{font-size:11.5px;color:var(--muted);padding:8px 10px;line-height:1.6;border-top:1px solid rgba(224,180,120,.14)}
+.docimg figcaption a,.alts a,.lim a,.sheet .s-foot a{display:inline-block;line-height:1.5;padding:4px 5px}
+.docimg .ph{display:grid;place-items:center;aspect-ratio:3/4;color:var(--muted);font-size:12px;text-align:center;padding:16px}
+.docmeta{margin:0 0 12px}
+.docmeta h3{font-family:var(--serif);font-weight:600;font-size:clamp(17px,2.2vw,21px);line-height:1.45;margin:0 0 8px;letter-spacing:-.01em}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
+.kv li{font-size:11.5px;color:var(--paper-2);border:1px solid rgba(224,180,120,.2);border-radius:999px;padding:3px 10px;background:rgba(224,180,120,.05)}
+.kv b{color:var(--gold-l);font-weight:600}
+.hook{margin:0 0 14px;padding:10px 0 10px 13px;border-left:1px solid rgba(224,180,120,.4);font-size:13.5px;line-height:1.85;color:var(--paper)}
+.block{margin:0 0 12px}
+.block h4{margin:0 0 5px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.block p{margin:0;font-size:13.5px;line-height:1.9;color:var(--paper-2)}
+.block.hanja p{font-family:var(--serif);font-size:14.5px;line-height:2;color:var(--paper);letter-spacing:.01em}
+.block.trans p{font-size:14px;color:var(--paper)}
+.block .lim{font-size:11.5px;color:var(--muted);margin-top:6px}
+details.more{margin-top:6px;border-top:1px solid rgba(224,180,120,.12);padding-top:8px}
+details.more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;min-height:32px;
+  font-size:12.5px;color:var(--paper-2)}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary:before{content:"＋";font-family:var(--mono);color:var(--gold)}
+details.more[open] summary:before{content:"−"}
+details.more p{font-size:12.5px;line-height:1.9;color:var(--paper-2);margin:6px 0 0}
+
+/* 3단계 — 빈칸 복원 */
+.lacuna{display:grid;gap:9px}
+.lac{border:1px solid rgba(224,180,120,.18);border-radius:3px;padding:12px 13px;background:rgba(224,180,120,.03)}
+.lac .where{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin:0 0 6px}
+.lac .ctx{font-family:var(--serif);font-size:15px;line-height:1.9;color:var(--paper);margin:0 0 8px;letter-spacing:.02em}
+.lac .ctx mark{background:rgba(224,180,120,.30);color:#fff;border-bottom:1px solid var(--gold-l);padding:0 1px}
+.cand{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:0 0 4px}
+.cand b{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--gold-l);letter-spacing:.06em}
+.conf{font-family:var(--mono);font-size:11px;letter-spacing:.04em;border-radius:999px;padding:2px 9px;
+  border:1px solid rgba(143,224,180,.4);color:#A9EBD2;background:rgba(9,19,15,.55)}
+.conf.mid{border-color:rgba(224,180,120,.45);color:#F0D3A6;background:rgba(224,180,120,.10)}
+.conf.low{border-color:rgba(240,150,130,.36);color:#F3C7BB;background:rgba(30,14,11,.45)}
+.conf.no{border-color:rgba(240,150,130,.5);color:#F3C7BB;background:rgba(30,14,11,.5)}
+.why{margin:0;padding:0;list-style:none}
+.why li{font-size:12px;line-height:1.75;color:var(--paper-2);padding-left:12px;position:relative;margin-bottom:3px}
+.why li:before{content:"·";position:absolute;left:2px;color:var(--gold)}
+.why li b{color:var(--gold-l);font-weight:600}
+.alts{font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.7}
+.warn{margin:10px 0 0;font-size:11.5px;line-height:1.75;color:rgba(243,199,187,.86);
+  border-left:1px solid rgba(240,150,130,.4);padding-left:10px}
+.empty{font-size:12.5px;line-height:1.85;color:var(--paper-2);border:1px dashed rgba(224,180,120,.28);
+  border-radius:3px;padding:13px;background:rgba(224,180,120,.02)}
+.empty b{color:var(--gold-l)}
+
+/* 오른쪽 — 카드 */
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:18px;align-items:start}
+.cardcol{position:sticky;top:16px}
+.cardcol .phead h2{font-size:16px}
+.cardacts{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+.sheet{position:relative;background:linear-gradient(168deg,#FBF5E7,#F1E6D0 58%,#EADCC2);
+  color:#221c14;border-radius:2px;padding:22px 22px 18px;box-shadow:0 26px 60px -34px rgba(0,0,0,.95),0 0 0 1px rgba(120,96,60,.25)}
+.sheet:before{content:"";position:absolute;inset:7px;border:1px solid rgba(150,118,70,.32);pointer-events:none;border-radius:1px}
+.sheet:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='0.14'/></svg>")}
+.sheet>*{position:relative}
+.sheet .s-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:9px;
+  border-bottom:1px solid rgba(150,118,70,.34);margin-bottom:13px}
+.sheet .s-brand{font-family:var(--serif);font-size:12px;letter-spacing:.16em;color:#6b5230}
+.sheet .s-id{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#8a6b3f}
+.sheet h3{font-family:var(--serif);font-size:clamp(17px,2.4vw,20px);line-height:1.42;margin:0 0 7px;color:#1b1610;letter-spacing:-.01em;font-weight:600}
+.sheet .s-sub{font-size:11.5px;color:#6a5637;margin:0 0 13px;line-height:1.65}
+.sheet figure{margin:0 0 12px;display:grid;grid-template-columns:minmax(0,112px) minmax(0,1fr);gap:12px;align-items:start}
+.sheet figure img{width:100%;height:auto;display:block;border:1px solid rgba(120,96,60,.4);border-radius:1px;background:#E8DCC4}
+.sheet figure .s-note{font-size:11.5px;line-height:1.8;color:#3d3225}
+.sheet figure .s-note b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#8a6b3f;margin-bottom:3px}
+.sheet .s-q{font-family:var(--serif);font-size:13.5px;line-height:1.95;color:#1f1913;margin:0 0 11px;
+  padding:8px 10px;background:rgba(224,180,120,.16);border-left:2px solid #B8873F}
+.sheet .s-blk{margin:0 0 10px}
+.sheet .s-blk h4{margin:0 0 3px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#8a6b3f;text-transform:uppercase}
+.sheet .s-blk p{margin:0;font-size:12px;line-height:1.85;color:#2c241a}
+.sheet .s-blk.s-hanja p{font-family:var(--serif);font-size:12.5px;line-height:1.95;letter-spacing:.01em;color:#1f1913}
+.sheet .s-print-only{display:none}
+.sheet .s-lac{margin:0 0 10px;padding:8px 10px;border:1px dashed rgba(120,96,60,.45);border-radius:2px;background:rgba(255,255,255,.32)}
+.sheet .s-lac h4{margin:0 0 3px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#7d5f37}
+.sheet .s-lac p{margin:0;font-size:11.5px;line-height:1.8;color:#3a3022}
+.sheet .s-foot{border-top:1px solid rgba(150,118,70,.34);margin-top:12px;padding-top:9px;font-size:11px;line-height:1.7;color:#6a5637}
+.sheet .s-ask{margin:0 0 10px;padding:8px 10px 8px 30px;border-radius:2px;background:rgba(255,255,255,.30);border:1px solid rgba(150,118,70,.28)}
+.sheet .s-ask h4{margin:0 0 4px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#8a6b3f;text-transform:uppercase}
+.sheet .s-ask ol{margin:0;padding:0;list-style:none}
+.sheet .s-ask li{font-size:11.5px;line-height:1.8;color:#3a3022;position:relative;margin-bottom:2px}
+.sheet .s-ask li:before{content:"?";position:absolute;left:-14px;color:#a97c3c;font-family:var(--mono);font-size:11px}
+.sheet .s-foot b{color:#4c3c24;font-weight:600}
+.sheet .s-foot .dis{display:block;margin-top:4px;color:#8a6b3f}
+.sheet .stamp{position:absolute;right:18px;bottom:14px;width:40px;height:40px;border:2px solid rgba(178,64,44,.62);
+  border-radius:2px;display:grid;place-items:center;font-family:var(--serif);font-size:11px;color:rgba(178,64,44,.8);
+  letter-spacing:.02em;line-height:1.15;text-align:center;transform:rotate(-7deg);pointer-events:none}
+.sheet.empty-sheet .s-empty{padding:36px 6px;text-align:center;color:#6a5637;font-size:12.5px;line-height:1.9}
+
+/* 실측 타임라인 */
+.timeline{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.timeline li{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--paper-2);
+  border:1px solid rgba(224,180,120,.2);border-radius:999px;padding:4px 10px;background:rgba(224,180,120,.04)}
+.timeline li b{color:#8FE0B4;font-weight:600}
+.timeline li.total{border-color:rgba(244,216,166,.5);color:var(--gold-l);background:rgba(224,180,120,.10)}
+
+/* 오류 */
+.err{border:1px solid rgba(240,150,130,.42);background:rgba(30,14,11,.6);color:#F3C7BB;border-radius:3px;
+  padding:12px 14px;font-size:12.5px;line-height:1.8;margin:0}
+.err b{color:#FFD9CE}
+
+footer{margin-top:clamp(30px,5vw,48px);border-top:1px solid rgba(224,180,120,.14);padding-top:18px;
+  font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;line-height:1.9}
+footer a{color:var(--paper-2);display:inline-block;min-height:28px;line-height:28px}
+footer a:hover{color:var(--gold-l)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:1080px){
+  .studio{grid-template-columns:1fr}
+  .cardcol{position:static;order:2}
+  .docwrap{grid-template-columns:1fr}
+  .docimg{max-width:340px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:1fr}
+  .steps li{padding:9px 11px}
+  .chip{width:100%}
+  .search input{flex:1 1 100%}
+  .search .btn{flex:1 1 auto}
+  .results{grid-template-columns:1fr}
+  .sheet{padding:18px 16px 16px}
+  .sheet figure{grid-template-columns:minmax(0,94px) minmax(0,1fr)}
+  .navlinks{font-size:12px;gap:4px 10px}
+  .navlinks a{min-height:32px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* 인쇄 — 카드 한 장만 A4로 */
+@media print{
+  @page{size:A4 portrait;margin:13mm}
+  html,body{background:#fff !important;color:#111}
+  body:before{display:none}
+  .noprint,.wrap>.top,.wrap>header,.wrap>.steps,.wrap>footer,.wrap>.noprint,footer{display:none !important}
+  .wrap{max-width:none;padding:0;margin:0}
+  .studio{display:block;gap:0}
+  .flowcol{display:none !important}
+  .cardcol{position:static;border:0;background:none;padding:0;margin:0;border-radius:0}
+  .cardcol>.panel{border:0;background:none;padding:0}
+  .cardcol .phead,.cardacts,.timeline,.cardcol .pnote{display:none !important}
+  .sheet{display:flex;flex-direction:column;box-shadow:none;background:#fff !important;border:1px solid #9a9a9a;
+    padding:9mm 10mm;break-inside:avoid}
+  .sheet:before{inset:4mm;border-color:#c9c9c9}
+  .sheet:after{display:none}
+  .sheet .s-top{padding-bottom:3mm;margin-bottom:5mm}
+  .sheet .s-brand,.sheet .s-id{font-size:9pt;letter-spacing:.14em}
+  .sheet h3{font-size:19pt;line-height:1.32;margin-bottom:2mm}
+  .sheet .s-sub{font-size:9.5pt;margin-bottom:5mm}
+  .sheet figure{grid-template-columns:44mm minmax(0,1fr);gap:5mm;margin-bottom:4mm}
+  .sheet figure img{max-height:58mm;object-fit:contain;object-position:top}
+  .sheet figure .s-note{font-size:9.5pt;line-height:1.8}
+  .sheet figure .s-note b{font-size:8pt}
+  .sheet .s-q{font-size:11pt;line-height:1.8;padding:2.5mm 3.5mm;background:#f5f0e2 !important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet .s-blk{margin-bottom:3mm}
+  .sheet .s-blk h4{font-size:8pt;letter-spacing:.16em}
+  .sheet .s-blk p{font-size:9.8pt;line-height:1.75}
+  .sheet .s-blk.s-hanja p{font-size:9.4pt;line-height:1.85}
+  .sheet .s-print-only{display:block}
+  .sheet .s-lac{padding:3mm 4mm;background:#faf7ef !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet .s-lac h4{font-size:8pt}
+  .sheet .s-lac p{font-size:9.5pt;line-height:1.8}
+  .sheet .s-foot{margin-top:auto;padding-top:4mm;font-size:8.5pt;line-height:1.7;padding-right:26mm}
+  .sheet .s-ask{padding:3mm 4mm 3mm 9mm;margin-bottom:4mm;background:#faf7ef !important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet .s-ask h4{font-size:8pt}
+  .sheet .s-ask li{font-size:9.2pt;line-height:1.7}
+  .sheet .s-ask li:before{font-size:9pt;left:-5mm}
+  .sheet .stamp{width:15mm;height:15mm;font-size:8pt;right:12mm;bottom:12mm}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#pick">문서 고르기로 건너뛰기</a>
+<div class="wrap">
+
+  <div class="top noprint">
+    <div class="brand">
+      <div class="seal">古</div>
+      <div><b>고문서 한 장</b><i>1-MINUTE STUDIO</i></div>
+    </div>
+    <div class="navlinks">
+      <span class="timer" id="timer" data-state="idle" aria-live="polite"><span class="dot"></span><span id="timerText">00:00</span></span>
+      <a href="index.html">발표 허브</a>
+      <span class="sep">·</span>
+      <a href="lacuna.html">빈칸 체험관</a>
+      <span class="sep">·</span>
+      <a href="gallery-3d.html">203편 3D 전시관</a>
+    </div>
+  </div>
+
+  <header class="noprint">
+    <p class="eyebrow">2026 비 마이 에이전트 · 「고문서 한 장」</p>
+    <h1>1분 실전 체험실
+      <small>한문을 몰라도 됩니다 — 문서 한 장을 고르면 원문·현대어·빈칸 복원 근거가 <b>지금 운영 중인 MCP 서버</b>에서 바로 내려오고, 끝에는 인쇄할 수 있는 해설 카드가 남습니다.</small>
+    </h1>
+    <p class="lede">조선시대 고문서는 대개 <b>한문·초서·이두</b>로 적혀 있어, 박물관에 걸린 유물로만 남습니다. 이 체험실은 판독·번역·해제가 붙은 문서 <b>726건</b> 가운데 여섯 장을 골라, 읽는 순서(원문 → 현대어 → 빈칸 근거 → 카드)를 그대로 따라가게 만들었습니다. 설치·가입·키가 없고, 화면의 모든 수치는 이 순간 서버가 돌려준 실제 응답입니다.</p>
+    <ul class="facts">
+      <li>운영 엔드포인트 <b>archive-tools.archives.ai.kr</b></li>
+      <li>도구 <b>13</b>종 · 읽기 전용</li>
+      <li>문서 <b>726</b>건 · 소장처 <b>131</b>곳</li>
+      <li>빈칸 <b>756</b>자리 중 <b>363</b>자리 근거 제시</li>
+      <li>끝에 <b>A4 카드</b> 한 장</li>
+    </ul>
+    <ol class="steps" id="steps">
+      <li data-step="1" data-state="on"><i>1</i><div><b>고르기</b><span>여섯 장 중 하나, 또는 낱말로 찾기</span></div></li>
+      <li data-step="2" data-state="idle"><i>2</i><div><b>읽기</b><span>원문 · 현대어 번역 · 해제</span></div></li>
+      <li data-step="3" data-state="idle"><i>3</i><div><b>빈칸 복원</b><span>□에 붙은 근거와 신뢰도</span></div></li>
+      <li data-step="4" data-state="idle"><i>4</i><div><b>해설 카드</b><span>인쇄·PDF·Markdown으로</span></div></li>
+    </ol>
+  </header>
+
+  <main class="studio">
+    <div class="flowcol">
+
+      <section class="panel" id="pick" aria-labelledby="h-pick">
+        <div class="phead"><h2 id="h-pick">① 고르기 — 어떤 고문서를 읽어 볼까요</h2><span class="note">CURATION_SEARCH</span></div>
+        <p class="pnote">아래 여섯 장은 서로 다른 삶의 자리입니다. 누르면 <code>curation_item</code>과 <code>curation_lacuna</code>를 동시에 호출해 2단계·3단계를 채웁니다.</p>
+        <ul class="chips" id="docChips"></ul>
+        <form class="search" id="searchForm" role="search">
+          <label for="q">낱말로 찾기</label>
+          <input id="q" name="q" type="search" placeholder="예: 노비 · 혼인 · 이언적 · 1636 · 호구단자" autocomplete="off" enterkeyhint="search">
+          <button class="btn primary" type="submit" id="searchBtn">찾기</button>
+        </form>
+        <ul class="results" id="results" aria-live="polite"></ul>
+        <p class="runline" id="runline" hidden><span class="spin" aria-hidden="true"></span><span id="runlineText">서버에 묻는 중…</span></p>
+      </section>
+
+      <section class="panel" id="read" aria-labelledby="h-read">
+        <div class="phead"><h2 id="h-read">② 읽기 — 원문과 현대어</h2><span class="note" id="readMs">CURATION_ITEM</span></div>
+        <div id="docPane">
+          <p class="empty">아직 고른 문서가 없습니다. 위에서 <b>여섯 장 중 하나</b>를 누르거나 낱말로 찾아보세요 — 고르는 순간 이 자리에 원문 이미지와 번역이 내려옵니다.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="lac" aria-labelledby="h-lac">
+        <div class="phead"><h2 id="h-lac">③ 빈칸 복원 — □에 붙은 근거</h2><span class="note" id="lacMs">CURATION_LACUNA</span></div>
+        <p class="pnote">먹 얼룩과 마모로 읽지 못한 자리는 <b>원문에서 지우지 않고</b> 그대로 둡니다. 대신 후보 글자·신뢰도·근거 규칙·출처를 붙여 “미확정 참고용 가설”로 내려 줍니다. 사람이 원문 이미지를 보고 확정할 자리와, 기계가 넘겨도 되는 자리를 나누는 것이 이 도구의 목적입니다.</p>
+        <div class="lacuna" id="lacunaPane">
+          <p class="empty">문서를 고르면 <b>그 문서의 □</b>를 먼저 찾습니다. □가 없으면 “없다”고 그대로 알리고, 대표 빈칸 사례 두 건을 함께 보여 줍니다.</p>
+        </div>
+      </section>
+
+      <section class="panel noprint" id="how" aria-labelledby="h-how">
+        <div class="phead"><h2 id="h-how">이 화면이 서버에 보내는 것</h2><span class="note">JSON-RPC</span></div>
+        <p class="pnote">가입·키·설치 없이 누구나 같은 응답을 받습니다. 서버는 stateless라 세션이 없고, 같은 요청에는 늘 같은 바이트로 답합니다.</p>
+        <pre id="curlSample" style="margin:0;padding:13px;border-radius:4px;background:#0B0A08;border:1px solid rgba(224,180,120,.18);overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.8;color:var(--paper-2);white-space:pre;tab-size:2">POST https://archive-tools.archives.ai.kr/api/mcp
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{"jsonrpc":"2.0","id":1,"method":"tools/call",
+ "params":{"name":"curation_item","arguments":{"id":"EP.142#1"}}}</pre>
+      </section>
+    </div>
+
+    <aside class="cardcol" aria-labelledby="h-card">
+      <div class="panel" id="cardPanel">
+        <div class="phead"><h2 id="h-card">④ 해설 카드 — A4 한 장</h2><span class="note" id="cardMs">HANDOUT</span></div>
+        <p class="pnote noprint">전시 해설 카드이자 1쪽 교육 핸드아웃입니다. 서버가 준 문장만으로 만들고, 원문의 □는 그대로 둡니다.</p>
+
+        <article class="sheet empty-sheet" id="sheet" aria-live="polite">
+          <p class="s-empty">문서를 고르면<br>여기에 카드가 만들어집니다.</p>
+        </article>
+
+        <div class="cardacts noprint">
+          <button class="btn primary" type="button" id="printBtn" disabled>인쇄 · PDF로 저장</button>
+          <button class="btn" type="button" id="copyBtn" disabled>Markdown 복사</button>
+        </div>
+        <ul class="timeline noprint" id="timeline"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="noprint">
+    <a href="index.html">발표 허브</a><span class="sep">·</span>
+    <a href="lacuna.html">빈칸(□) 추정 체험관</a><span class="sep">·</span>
+    <a href="gallery-3d.html">203편 3D 전시관</a><span class="sep">·</span>
+    <a href="../examples/museum.html#ep17">문서관 ↔ 영상관</a><span class="sep">·</span>
+    <a href="files/archive_tools_mcp_proposal_v2.pdf">기획서 PDF</a>
+    <span class="sep">·</span><span>MIT License · 참가 송창기</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var EP = 'https://archive-tools.archives.ai.kr/api/mcp';
+  var EP_BACKUP = 'https://archive-tools-mcp.vercel.app/api/mcp';
+
+  // 여섯 장 — 주제 이름과, 서버가 준 '이야기'의 첫 문장을 줄인 안내문
+  var DOCS = [
+    { theme: '혼인',     id: 'EP.142#1', hint: '1677 · 맏사위에게 논밭과 암말을' },
+    { theme: '노비',     id: 'EP.132#4', hint: '1717 · 왕자에게 사람이 내려지던 날' },
+    { theme: '과거 답안', id: 'EP.19#4',  hint: '1636 · 병자호란 그해의 시험지' },
+    { theme: '임금의 명령', id: 'EP.17#1', hint: '1539 · “서둘러 역마를 타고 올라오라”' },
+    { theme: '호구단자',  id: 'EP.157#1', hint: '1858 · 아들보다 네 살 많은 어머니' },
+    { theme: '납폐서',    id: 'EP.21#1',  hint: '1841 · 혼인 예물과 함께 오간 편지' }
+  ];
+  // □가 있는 대표 사례 — 고른 문서에 빈칸이 없을 때 함께 보여 준다
+  var LACUNA_CASES = [
+    { id: 'EP.145#1', label: '차첩 · 兼□□使 → 防禦 (0.82)' },
+    { id: 'EP.02#2',  label: '차첩 · 八月二十□行 → 日 (0.62)' }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  // ── MCP 호출 ─────────────────────────────────────────────
+  function parseRpc(body) {
+    var s = (body || '').trim(), last = null;
+    if (s.charAt(0) === '{') { try { last = JSON.parse(s); } catch (e) { last = null; } }
+    else {
+      s.split(/\n\n/).forEach(function (blk) {
+        blk.split('\n').forEach(function (line) {
+          if (line.indexOf('data:') === 0) { try { last = JSON.parse(line.slice(5).trim()); } catch (e) {} }
+        });
+      });
+    }
+    if (!last) throw new Error('응답을 읽지 못했습니다');
+    if (last.error) throw new Error('JSON-RPC ' + (last.error.code || '') + ' ' + (last.error.message || ''));
+    return last.result || last;
+  }
+  function callTool(name, args, url) {
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    var body = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: name, arguments: args } });
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 12000) : null;
+    return fetch(url || EP, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json, text/event-stream', 'MCP-Protocol-Version': '2025-06-18' },
+      body: body,
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var res = parseRpc(raw);
+      var txt = '';
+      (res.content || []).forEach(function (c) { if (c.type === 'text') txt += c.text || ''; });
+      return { text: txt, ms: Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - t0) };
+    }).catch(function (err) {
+      if (timer) clearTimeout(timer);
+      if (url === EP_BACKUP) throw err;
+      return callTool(name, args, EP_BACKUP);
+    }).then(function (r) { if (timer) clearTimeout(timer); return r; });
+  }
+
+  // ── 타이머 ───────────────────────────────────────────────
+  var started = null, tick = null, timerDone = false;
+  function startTimer() {
+    if (started) return;
+    started = Date.now();
+    tick = setInterval(paintTimer, 1000);
+    paintTimer();
+  }
+  function paintTimer() {
+    var s = Math.floor((Date.now() - started) / 1000);
+    $('timerText').textContent = '00:' + (s < 10 ? '0' + s : s);
+  }
+  function stopTimer() {
+    if (!started || timerDone) return;
+    timerDone = true;
+    if (tick) clearInterval(tick);
+    paintTimer();
+    $('timer').setAttribute('data-state', 'done');
+  }
+
+  // ── 단계 표시 ─────────────────────────────────────────────
+  function step(n, state) {
+    var li = document.querySelector('.steps li[data-step="' + n + '"]');
+    if (li) li.setAttribute('data-state', state);
+  }
+  function runline(on, txt) {
+    var p = $('runline');
+    p.hidden = !on;
+    if (txt) $('runlineText').textContent = txt;
+  }
+
+  // ── 1단계: 문서 칩 그리기 ─────────────────────────────────
+  var chips = $('docChips');
+  DOCS.forEach(function (d) {
+    var li = el('li');
+    var b = el('button', 'chip');
+    b.type = 'button';
+    b.setAttribute('data-id', d.id);
+    b.setAttribute('aria-pressed', 'false');
+    b.appendChild(el('b', null, d.theme + ' — ' + d.id));
+    b.appendChild(el('span', null, d.hint));
+    li.appendChild(b);
+    chips.appendChild(li);
+  });
+  chips.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.chip') : null;
+    if (!btn) return;
+    loadDoc(btn.getAttribute('data-id'), btn);
+  });
+
+  // ── 2단계: 전문 읽기 ──────────────────────────────────────
+  var state = { id: null, item: null, lacuna: null, times: {}, md: '' };
+
+  function parseItem(txt, fallbackId) {
+    var lines = txt.split('\n');
+    var head = lines.shift() || '';
+    var m = head.match(/^\[([^\]]+)\]\s*(.*)$/);
+    var id = m ? m[1] : fallbackId;
+    var rest = (m ? m[2] : head).split('·').map(function (s) { return s.trim(); });
+    var fields = {}, sec = {}, cur = null;
+    lines.forEach(function (line) {
+      if (/^■\s/.test(line)) { cur = line.replace(/^■\s*/, '').trim(); sec[cur] = ''; return; }
+      if (cur) { sec[cur] += (sec[cur] ? '\n' : '') + line; return; }
+      var f = line.match(/^([가-힣A-Za-z·()\u4e00-\u9fff ]{2,12}?):\s*(.*)$/);
+      if (f) fields[f[1].trim()] = f[2].trim();
+    });
+    function get(prefix) {
+      for (var k in sec) if (k.indexOf(prefix) === 0) return sec[k].trim();
+      return '';
+    }
+    var links = [];
+    get('링크').split('\n').forEach(function (ln) {
+      var mm = ln.match(/^-\s*([^:]+):\s*(https?:\S+)/);
+      if (mm) links.push({ name: mm[1].trim(), url: mm[2].trim() });
+    });
+    return {
+      id: id, episode: rest[0] || '', year: rest[1] || '', type: rest[2] || '',
+      name: fields['문서명'] || '', place: fields['소장처'] || '', people: fields['인물'] || '',
+      typeDesc: fields['유형 설명'] || '', review: fields['검토'] || '',
+      story: get('이야기'), note: get('해제'), summary: get('내용 요약'),
+      reading: get('판독'), original: get('원문'), translation: get('번역'), caption: get('캡션'),
+      links: links
+    };
+  }
+
+  function imageFromLinks(links) {
+    var canvas = null, cards = null;
+    (links || []).forEach(function (l) {
+      if (!canvas && /IIIF 캔버스/.test(l.name)) canvas = l.url;
+      if (!cards && /카드뉴스/.test(l.name)) cards = l.url;
+    });
+    if (canvas) {
+      var m = canvas.match(/^(.*\/iiif\/[^/]+)\/canvas\/(\d+)$/);
+      if (m) return m[1] + '/' + (m[2].length < 2 ? '0' + m[2] : m[2]) + '.jpg';
+    }
+    return cards || '';
+  }
+  function linkOf(links, word) {
+    var out = '';
+    (links || []).forEach(function (l) { if (!out && l.name.indexOf(word) >= 0) out = l.url; });
+    return out;
+  }
+
+  function loadDoc(id, btn) {
+    if (!id) return;
+    startTimer();
+    state.id = id;
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (c) {
+      c.setAttribute('aria-pressed', c.getAttribute('data-id') === id ? 'true' : 'false');
+    });
+    step(1, 'done'); step(2, 'on'); step(3, 'idle'); step(4, 'idle');
+    runline(true, '운영 서버에 ' + id + ' 전문을 묻는 중…');
+    $('docPane').innerHTML = '<p class="empty">불러오는 중… (운영 서버 <code>' + id + '</code>)</p>';
+    $('lacunaPane').innerHTML = '<p class="empty">빈칸을 함께 확인하는 중…</p>';
+    $('readMs').textContent = 'CURATION_ITEM';
+    $('lacMs').textContent = 'CURATION_LACUNA';
+    state.times = {};
+    state.md = '';
+    $('printBtn').disabled = true;
+    $('copyBtn').disabled = true;
+
+    var tItem = callTool('curation_item', { id: id, max_chars: 3200 });
+    var tLac = callTool('curation_lacuna', { id: id, max_candidates: 3 });
+
+    Promise.all([tItem, tLac]).then(function (r) {
+      state.times.item = r[0].ms; state.times.lacuna = r[1].ms;
+      $('readMs').textContent = 'CURATION_ITEM · ' + r[0].ms + 'ms';
+      $('lacMs').textContent = 'CURATION_LACUNA · ' + r[1].ms + 'ms';
+      state.item = parseItem(r[0].text, id);
+      state.lacuna = parseLacuna(r[1].text);
+      renderDoc(state.item, state.lacuna);
+      renderLacuna(state.lacuna, state.item.id);
+      renderCard(state.item, state.lacuna);
+      step(2, 'done'); step(3, 'done'); step(4, 'done');
+      runline(false);
+      stopTimer();
+      paintTimeline();
+    }).catch(function (err) {
+      runline(false);
+      var msg = err && err.message ? err.message : 'network';
+      $('docPane').innerHTML = '<p class="err"><b>지금은 서버에 닿지 못했습니다</b> (' + esc(msg) + ')<br>'
+        + '네트워크를 확인한 뒤 다시 눌러 주세요. 예비 주소(<code>archive-tools-mcp.vercel.app</code>)로 자동 재시도했습니다.<br>'
+        + '서버 상태는 <a href="index.html#livecheck">5대 심사기준 라이브 검증</a>에서 확인할 수 있고, '
+        + '같은 문서의 전시 페이지는 <a href="../examples/eodo-kang-ij-bunjae/exhibit.html">드라이브 없이 열립니다</a>.</p>';
+      $('lacunaPane').innerHTML = '<p class="empty">서버에 닿지 못해 빈칸도 확인하지 못했습니다.</p>';
+    });
+  }
+
+  function renderDoc(it, lac) {
+    var wrap = el('div', 'docwrap');
+    var img = imageFromLinks(it.links);
+    var fig = el('figure', 'docimg');
+    if (img) {
+      var im = document.createElement('img');
+      im.src = img; im.alt = (it.name || '고문서') + ' 원문 이미지';
+      im.loading = 'eager'; im.decoding = 'async';
+      im.addEventListener('error', function () {
+        fig.innerHTML = '<div class="ph">원문 이미지를 불러오지 못했습니다<br>(원본 뷰어에서 확인)</div>';
+      });
+      fig.appendChild(im);
+    } else {
+      fig.innerHTML = '<div class="ph">원문 이미지 없음<br>(원본 뷰어에서 확인)</div>';
+    }
+    var view = linkOf(it.links, '원본 뷰어');
+    var cap = el('figcaption');
+    cap.innerHTML = '원문 이미지 · IIIF' + (view ? ' · <a href="' + esc(view) + '" target="_blank" rel="noopener">자료관 원본 뷰어</a>' : '');
+    fig.appendChild(cap);
+
+    var right = el('div');
+    var meta = el('div', 'docmeta');
+    meta.appendChild(el('h3', null, it.name || it.id));
+    var kv = el('ul', 'kv');
+    [[it.year, '연대'], [it.type, ''], [it.place, '소장처'], [it.id, '자료ID']].forEach(function (p) {
+      if (!p[0]) return;
+      var li = el('li');
+      li.innerHTML = (p[1] ? esc(p[1]) + ' ' : '') + esc(p[0]);
+      kv.appendChild(li);
+    });
+    meta.appendChild(kv);
+    right.appendChild(meta);
+
+    if (it.story) right.appendChild(pblock('이야기 — 왜 이 문서인가', it.story, 'hook'));
+    if (it.original) right.appendChild(pblock('원문 — 판독한 그대로 (□ 포함)', it.original, 'hanja'));
+    if (it.translation) right.appendChild(pblock('현대어 — 번역', it.translation, 'trans'));
+    if (it.summary) right.appendChild(pblock('한 줄 요약', it.summary, ''));
+
+    if (it.reading && it.reading !== it.original) {
+      var m2 = document.createElement('details'); m2.className = 'more';
+      var s2 = document.createElement('summary'); s2.textContent = '판독 메모 — 이미지에서 읽은 글자·기재 순서';
+      var p2 = el('p', null, it.reading);
+      m2.appendChild(s2); m2.appendChild(p2); right.appendChild(m2);
+    }
+    if (it.note) {
+      var m3 = document.createElement('details'); m3.className = 'more';
+      var s3 = document.createElement('summary'); s3.textContent = '해제 — 어떤 문서인가 (전문)';
+      var p3 = el('p', null, it.note);
+      m3.appendChild(s3); m3.appendChild(p3); right.appendChild(m3);
+    }
+    if (it.review) {
+      var lim = el('p', 'lim', it.review + ' · 원문 대조 전 초안이므로 인용 전 검토가 필요합니다.');
+      lim.style.cssText = 'font-size:11.5px;color:var(--muted);margin:10px 0 0;line-height:1.7';
+      right.appendChild(lim);
+    }
+    var links = el('p', 'lim');
+    var parts = [];
+    ['전시 웹페이지', '수업 활동지', '카드뉴스', 'IIIF 캔버스'].forEach(function (nm) {
+      var u = linkOf(it.links, nm);
+      if (u) parts.push('<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(nm) + '</a>');
+    });
+    if (parts.length) {
+      links.innerHTML = '함께 딸려오는 것: ' + parts.join(' · ');
+      links.style.cssText = 'font-size:11.5px;color:var(--muted);margin:8px 0 0;line-height:1.8';
+      right.appendChild(links);
+    }
+
+    wrap.appendChild(fig);
+    wrap.appendChild(right);
+    var pane = $('docPane');
+    pane.innerHTML = '';
+    pane.appendChild(wrap);
+  }
+  function pblock(head, body, cls) {
+    var d = el('div', 'block' + (cls ? ' ' + cls : ''));
+    d.appendChild(el('h4', null, head));
+    var p = el('p');
+    p.textContent = body;
+    d.appendChild(p);
+    return d;
+  }
+
+  // ── 3단계: 빈칸 파싱 ──────────────────────────────────────
+  function parseLacuna(txt) {
+    var out = { raw: txt, count: 0, image: '', items: [], none: /□\(빈칸\)가 없습니다/.test(txt), head: '', warn: [] };
+    var lines = txt.split('\n');
+    out.head = lines[0] || '';
+    var mCount = txt.match(/빈칸\s*(\d+)\s*자리/);
+    if (mCount) out.count = parseInt(mCount[1], 10);
+    var mImg = txt.match(/원문 이미지:\s*(https?:\/\/\S+)/);
+    if (mImg) out.image = mImg[1];
+
+    var cur = null;
+    lines.forEach(function (line) {
+      if (/^\d+\)\s/.test(line)) {
+        cur = { where: line.replace(/^\d+\)\s*/, '').trim(), ctx: '', hint: '', cands: [], none: '' };
+        out.items.push(cur);
+        return;
+      }
+      if (line.indexOf('※') === 0) { out.warn.push(line.replace(/^※\s*/, '').trim()); return; }
+      if (!cur) return;
+      var t = line.trim();
+      var m;
+      if ((m = t.match(/^문맥:\s*(.*)$/))) { cur.ctx = m[1]; return; }
+      if ((m = t.match(/^해제 단서:\s*(.*)$/))) { cur.hint = m[1]; return; }
+      if ((m = t.match(/^후보:\s*(.*)$/))) {
+        if (/^없음/.test(m[1])) { cur.none = m[1].replace(/^없음\s*[—–-]?\s*/, ''); return; }
+        var c = m[1].match(/^(\S+)\s*[—–-]\s*신뢰도\s*(\S+)\s*\(([\d.]+)\)/);
+        if (c) cur.cands.push({ ch: c[1], level: c[2], score: c[3], reasons: [], alt: false });
+        else cur.cands.push({ ch: m[1], level: '', score: '', reasons: [], alt: false });
+        return;
+      }
+      if ((m = t.match(/^대안:\s*(.*)$/))) {
+        var c2 = m[1].match(/^(\S+)\s*[—–-]\s*신뢰도\s*(\S+)\s*\(([\d.]+)\)/);
+        if (c2) cur.cands.push({ ch: c2[1], level: c2[2], score: c2[3], reasons: [], alt: true });
+        return;
+      }
+      if ((m = t.match(/^근거\s*(.*)$/))) {
+        var target = cur.cands.length ? cur.cands[cur.cands.length - 1] : null;
+        if (target) target.reasons.push(m[1]);
+      }
+    });
+    return out;
+  }
+
+  function cleanHead(h) {
+    var prev = null;
+    while (prev !== h) { prev = h; h = h.replace(/\([^()]*\)/g, ' '); }
+    h = h.replace(/\b[a-z][a-z0-9-]{2,}\b/g, ' ').replace(/[()]/g, ' ')
+         .replace(/\s*·\s*/g, '·').replace(/\s+/g, ' ').replace(/^[·\s]+|[·\s]+$/g, '').trim();
+    return h || '문맥 규칙';
+  }
+
+  function confClass(level) {
+    if (/높음/.test(level)) return 'conf';
+    if (/중간/.test(level)) return 'conf mid';
+    return 'conf low';
+  }
+
+  function renderLacuna(lac, id) {
+    var pane = $('lacunaPane');
+    pane.innerHTML = '';
+    if (lac.none) {
+      var box = el('div', 'empty');
+      box.innerHTML = '<b>' + esc(id) + '의 원문에는 □(빈칸)가 없습니다.</b><br>'
+        + '이 문서는 처음부터 끝까지 읽혔습니다 — 이럴 때는 후보를 만들어 내지 않는 것이 맞습니다. '
+        + '도구도 “없다”고 그대로 답합니다.<br><br>빈칸 복원이 어떤 식으로 동작하는지 보시려면 아래 두 사례를 눌러 보세요.';
+      pane.appendChild(box);
+      var wrap = el('div', 'chips small-chips');
+      var ul = el('ul', 'chips small-chips');
+      ul.style.margin = '0';
+      LACUNA_CASES.forEach(function (c) {
+        var li = el('li');
+        var b = el('button', 'chip');
+        b.type = 'button';
+        b.appendChild(el('b', null, c.id));
+        b.appendChild(el('span', null, c.label));
+        b.addEventListener('click', function () { showLacunaCase(c.id); });
+        li.appendChild(b); ul.appendChild(li);
+      });
+      pane.appendChild(ul);
+      return;
+    }
+
+    var head = el('p', 'pnote');
+    head.style.margin = '0 0 8px';
+    head.innerHTML = '<b>' + esc(id) + '의 □ ' + lac.count + '자리</b> — 아래는 서버가 붙인 후보입니다. 신뢰도가 낮거나 비어 있는 자리는 사람이 원문을 볼 자리입니다.';
+    pane.appendChild(head);
+
+    if (!lac.items.length) {
+      var p0 = el('p', 'empty', '해설 문구 속 기호 등 본문이 아닌 □만 있어 추정 대상이 없습니다.');
+      pane.appendChild(p0);
+    }
+
+    lac.items.forEach(function (it, idx) {
+      var box = el('div', 'lac');
+      var w = el('p', 'where');
+      w.innerHTML = '<span class="msbadge">' + (idx + 1) + '</span> ' + esc(it.where);
+      box.appendChild(w);
+      if (it.ctx) {
+        var ctx = el('p', 'ctx');
+        ctx.innerHTML = esc(it.ctx).replace(/⟦([^⟧]*)⟧/g, '<mark>$1</mark>');
+        box.appendChild(ctx);
+      }
+      if (it.hint) {
+        var hh = el('p', 'alts');
+        hh.innerHTML = '<b>해제 단서</b> · ' + esc(it.hint);
+        box.appendChild(hh);
+      }
+      if (it.none) {
+        var nb = el('p', 'cand');
+        nb.innerHTML = '<span class="conf no">후보 없음</span> <span style="font-size:12px;color:var(--paper-2)">' + esc(it.none) + '</span>';
+        box.appendChild(nb);
+        var why0 = el('p', 'alts', '→ 후보를 지어내지 않고, 사람이 원문 이미지를 볼 자리로 넘깁니다.');
+        box.appendChild(why0);
+      }
+      it.cands.forEach(function (c, ci) {
+        var row = el('p', 'cand');
+        row.innerHTML = '<span style="font-size:11.5px;color:var(--gold);font-family:var(--mono)">' + (c.alt ? '대안' : '후보') + '</span>'
+          + '<b>' + esc(c.ch) + '</b>'
+          + '<span class="' + confClass(c.level) + '">' + esc(c.level || '신뢰도') + (c.score ? ' ' + esc(c.score) : '') + '</span>';
+        box.appendChild(row);
+        if (c.reasons.length) {
+          var ul2 = el('ul', 'why');
+          c.reasons.forEach(function (r) {
+            var li = el('li');
+            var mm = r.match(/^([①-⑨][-a-z]?)\s*([^:]{0,40}):?\s*(.*)$/);
+            if (mm) {
+              li.innerHTML = '<b>근거 ' + esc(mm[1]) + '</b> ' + esc(cleanHead(mm[2])) + (mm[3] ? ' · ' + esc(mm[3]) : '');
+            } else li.textContent = '근거 ' + r;
+            ul2.appendChild(li);
+          });
+          box.appendChild(ul2);
+        }
+        if (!c.alt && ci < it.cands.length - 1) {
+          var al = el('p', 'alts', '↓ 아래는 대안 — 점수가 낮은 순서대로 참고.');
+          box.appendChild(al);
+        }
+      });
+      pane.appendChild(box);
+    });
+
+    var warn = el('p', 'warn');
+    warn.textContent = '미확정 참고용 가설입니다 — 원문 판독이 아니며, 원문 이미지 대조와 사람 검토 없이 인용·전시·간행에 쓰지 않습니다. 원문의 □는 한 글자도 지우거나 덮어쓰지 않았습니다.';
+    pane.appendChild(warn);
+
+    var more = el('p', 'alts');
+    more.innerHTML = '원문 이미지에서 필획을 직접 확인하세요 — <a href="' + esc(lac.image || imageFromLinks((state.item || {}).links || [])) + '" target="_blank" rel="noopener">이 문서의 원문 이미지</a> · '
+      + '<a href="lacuna.html?id=' + encodeURIComponent(id) + '">빈칸 체험관에서 더 보기</a>';
+    pane.appendChild(more);
+  }
+
+  function showLacunaCase(cid) {
+    // 고른 문서는 그대로 두고, 오른쪽 패널에서 사례만 추가로 불러온다
+    var pane = $('lacunaPane');
+    var old = pane.innerHTML;
+    pane.innerHTML = '<p class="empty">' + esc(cid) + ' 빈칸을 불러오는 중…</p>';
+    callTool('curation_lacuna', { id: cid, max_candidates: 3 }).then(function (r) {
+      state.times.case = r.ms;
+      $('lacMs').textContent = 'CURATION_LACUNA · ' + r.ms + 'ms';
+      var lac = parseLacuna(r.text);
+      var keep = state.item, klac = state.lacuna;
+      state.lacuna = lac;
+      renderLacuna(lac, cid);
+      state.item = keep; state.lacuna = klac;
+      var back = el('p', 'alts');
+      back.style.marginTop = '8px';
+      back.innerHTML = '<a href="#" id="backToDoc">← ' + esc(state.id) + '로 돌아가기</a>';
+      pane.appendChild(back);
+      $('backToDoc').addEventListener('click', function (e) {
+        e.preventDefault();
+        pane.innerHTML = old;
+        renderLacuna(klac, state.id);
+        bindCaseButtons();
+      });
+      bindCaseButtons();
+    }).catch(function (err) {
+      pane.innerHTML = '<p class="err">사례를 불러오지 못했습니다 (' + esc(err && err.message || 'network') + ')</p>';
+    });
+  }
+  function bindCaseButtons() {
+    Array.prototype.forEach.call($('lacunaPane').querySelectorAll('button.chip'), function (b) {
+      var strong = b.querySelector('b');
+      if (strong && /^EP\./.test(strong.textContent)) {
+        b.addEventListener('click', function () { showLacunaCase(strong.textContent); });
+      }
+    });
+  }
+
+  // ── 4단계: 카드 ──────────────────────────────────────────
+  function firstSentences(t, n) {
+    if (!t) return '';
+    var flat = t.replace(/\s+/g, ' ').trim();
+    var parts = flat.split(/(?<=[.!?])\s/);
+    var out = '';
+    for (var i = 0; i < parts.length && i < n; i++) {
+      if (out && (out.length + parts[i].length) > 170) break;
+      out = (out ? out + ' ' : '') + parts[i];
+    }
+    return out || parts[0] || '';
+  }
+  function trimText(t, n) {
+    t = (t || '').trim();
+    if (t.length <= n) return t;
+    return t.slice(0, n).replace(/\s+\S*$/, '') + '…';
+  }
+
+  function renderCard(it, lac) {
+    var sheet = $('sheet');
+    sheet.className = 'sheet';
+    sheet.innerHTML = '';
+    var img = imageFromLinks(it.links);
+    var view = linkOf(it.links, '원본 뷰어');
+    var exhibit = linkOf(it.links, '전시 웹페이지');
+    var iiif = linkOf(it.links, 'IIIF 캔버스');
+    var now = new Date();
+    var hhmm = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+
+    var top = el('div', 's-top');
+    top.innerHTML = '<span class="s-brand">「고문서 한 장」 · 전시 해설 카드</span><span class="s-id">' + esc(it.id) + '</span>';
+    sheet.appendChild(top);
+
+    var h = el('h3', null, it.name || it.id);
+    sheet.appendChild(h);
+    var sub = el('p', 's-sub');
+    sub.textContent = [it.year, it.type, it.place].filter(Boolean).join(' · ') + (it.typeDesc ? ' — ' + it.typeDesc : '');
+    sheet.appendChild(sub);
+
+    var fig = document.createElement('figure');
+    if (img) {
+      var im = document.createElement('img');
+      im.src = img; im.alt = (it.name || '고문서') + ' 원문';
+      im.decoding = 'async';
+      im.addEventListener('error', function () {
+        im.replaceWith(el('div', 's-note', '원문 이미지는 자료관 원본 뷰어에서 확인하세요.'));
+      });
+      fig.appendChild(im);
+    } else {
+      fig.appendChild(el('div', 's-note', '원문 이미지는 자료관 원본 뷰어에서 확인하세요.'));
+    }
+    var note = el('div', 's-note');
+    note.innerHTML = '<b>현대어로는</b>' + esc(firstSentences(it.translation, 2) || it.summary || '');
+    fig.appendChild(note);
+    sheet.appendChild(fig);
+
+    if (it.original) {
+      var q = el('p', 's-q', '“' + trimText(it.original.split('\n')[0], 74) + '”');
+      sheet.appendChild(q);
+      var firstLine = (it.original.split('\n')[0] || '').trim();
+      if (it.original.length > firstLine.length + 24) {
+        var orig = sblock('원문 — 판독 그대로 (□ 포함)', trimText(it.original, 360));
+        orig.className = 's-blk s-hanja s-print-only';
+        sheet.appendChild(orig);
+      }
+    }
+    if (it.story) sheet.appendChild(sblock('이야기', trimText(it.story, 200)));
+    sheet.appendChild(sblock('이 문서가 보여주는 것', trimText(it.summary || firstSentences(it.note, 1), 190)));
+    if (it.note) {
+      var noteBlock = sblock('해제 — 어떤 문서인가', trimText(firstSentences(it.note, 1), 190));
+      noteBlock.className = 's-blk s-note-blk s-print-only';
+      sheet.appendChild(noteBlock);
+    }
+
+    var lacHas = lac && !lac.none && lac.items.some(function (x) { return x.cands.length || x.none; });
+    if (lacHas) {
+      var asked = 0, cands = null, where = '';
+      lac.items.forEach(function (x) {
+        if (asked || !x.cands.length) return;
+        asked = 1; cands = x.cands[0]; where = x.ctx || x.where;
+      });
+      var box = el('div', 's-lac');
+      if (cands) {
+        box.innerHTML = '<h4>빈칸 복원 — 미확정 가설</h4><p>'
+          + esc(where) + ' → <b>' + esc(cands.ch) + '</b> (신뢰도 ' + esc(cands.level) + ' ' + esc(cands.score) + ')<br>'
+          + esc(trimText((cands.reasons[0] || ''), 150)) + '<br>원문의 □는 그대로 두었고, 사람 검토 전에는 인용하지 않습니다.</p>';
+      } else {
+        box.innerHTML = '<h4>빈칸 복원 — 후보 없음</h4><p>이 자리는 근거가 부족해 후보를 내지 않았습니다. 원문 이미지를 보고 사람이 판독할 자리입니다.</p>';
+      }
+      sheet.appendChild(box);
+    }
+
+    var ask = el('div', 's-ask');
+    ask.innerHTML = '<h4>생각해 볼 질문</h4><ol>'
+      + '<li>이 문서를 쓴 사람은 누구이고, 무엇을 남기려 했을까요?</li>'
+      + '<li>이 문서가 없었다면 우리가 알 수 없었던 사실은 무엇일까요?</li>'
+      + '<li>원문의 □ 자리에 들어갈 글자를, 이미지를 보고 먼저 추측해 보세요.</li>'
+      + '</ol>';
+    sheet.appendChild(ask);
+
+    var foot = el('div', 's-foot');    foot.innerHTML = '<b>출처</b> ' + esc(it.place || '') + ' · 자료ID <b>' + esc(it.id) + '</b> · 판독·번역·해제: 「고문서 한 장」 큐레이션(한국고문서자료관 소장 원문 기반)'
+      + (view ? ' · <a href="' + esc(view) + '" target="_blank" rel="noopener">원본 뷰어</a>' : '')
+      + (exhibit ? ' · <a href="' + esc(exhibit) + '" target="_blank" rel="noopener">전시 페이지</a>' : '')
+      + (iiif ? ' · <a href="' + esc(iiif) + '" target="_blank" rel="noopener">IIIF</a>' : '')
+      + '<span class="dis">이 카드는 archive-tools MCP 운영 서버 응답(' + esc(it.id) + ')으로 ' + hhmm + '에 생성했습니다. 판독은 사람 대조 전 초안이며, 인용 전 원문 이미지 검토가 필요합니다.</span>';
+    sheet.appendChild(foot);
+
+    var stamp = el('span', 'stamp');
+    stamp.innerHTML = '미검토<br>초안';
+    sheet.appendChild(stamp);
+
+    state.md = toMarkdown(it, lac, img, view, exhibit, hhmm);
+    $('printBtn').disabled = false;
+    $('copyBtn').disabled = false;
+    $('cardMs').textContent = 'HANDOUT · ' + it.id;
+  }
+  function sblock(head, body) {
+    var d = el('div', 's-blk');
+    d.appendChild(el('h4', null, head));
+    d.appendChild(el('p', null, body || ''));
+    return d;
+  }
+
+  function toMarkdown(it, lac, img, view, exhibit, hhmm) {
+    var L = [];
+    L.push('# ' + (it.name || it.id));
+    L.push('');
+    L.push('- 연대·유형: ' + [it.year, it.type].filter(Boolean).join(' · '));
+    L.push('- 소장처: ' + (it.place || ''));
+    L.push('- 자료ID: ' + it.id + (it.episode ? ' (' + it.episode + ')' : ''));
+    L.push('');
+    if (it.story) { L.push('## 이야기'); L.push(it.story); L.push(''); }
+    if (it.original) { L.push('## 원문 (판독 그대로 — □ 포함)'); L.push('```'); L.push(it.original); L.push('```'); L.push(''); }
+    if (it.translation) { L.push('## 현대어 번역'); L.push(it.translation); L.push(''); }
+    if (it.summary) { L.push('## 이 문서가 보여주는 것'); L.push(it.summary); L.push(''); }
+    if (lac && !lac.none && lac.items.length) {
+      L.push('## 빈칸(□) 복원 근거 — 미확정 가설');
+      lac.items.forEach(function (x) {
+        if (!x.cands.length) {
+          L.push('- ' + (x.where || '') + ' — 후보 없음' + (x.none ? ': ' + x.none : ''));
+          return;
+        }
+        L.push('- ' + (x.where || '') + (x.ctx ? ' · ' + x.ctx : ''));
+        x.cands.forEach(function (c) {
+          L.push('  - ' + (c.alt ? '대안 ' : '후보 ') + c.ch + ' — 신뢰도 ' + c.level + ' (' + c.score + ')');
+          c.reasons.forEach(function (r) { L.push('    - 근거 ' + r); });
+        });
+      });
+      L.push('');
+      L.push('> 원문의 □는 그대로 두었습니다. 위 후보는 근거와 신뢰도를 붙인 가설이며, 원문 이미지 대조와 사람 검토 없이 인용·전시·간행에 쓰지 않습니다.');
+      L.push('');
+    }
+    L.push('## 출처');
+    L.push('- 소장처: ' + (it.place || ''));
+    if (view) L.push('- 원본 뷰어: ' + view);
+    if (exhibit) L.push('- 전시 페이지: ' + exhibit);
+    if (img) L.push('- 원문 이미지(IIIF): ' + img);
+    L.push('- 판독·번역·해제: 「고문서 한 장」 큐레이션 (archive-tools MCP)');
+    L.push('- 생성: ' + new Date().toISOString().slice(0, 10) + ' ' + hhmm + ' · archive-tools.archives.ai.kr');
+    L.push('');
+    L.push('_사람 대조 전 초안입니다. 인용 전 원문 이미지 검토가 필요합니다._');
+    return L.join('\n');
+  }
+
+  function paintTimeline() {
+    var t = state.times;
+    var ul = $('timeline');
+    ul.innerHTML = '';
+    var add = function (label, ms, total) {
+      if (!ms) return;
+      var li = el('li', total ? 'total' : null);
+      li.innerHTML = esc(label) + ' <b>' + ms + 'ms</b>';
+      ul.appendChild(li);
+    };
+    add('전문', t.item);
+    add('빈칸', t.lacuna);
+    if (t.case) add('사례', t.case);
+    var sum = (t.item || 0) + (t.lacuna || 0);
+    if (sum) add('서버 응답 합계', sum, true);
+    if (started && timerDone) {
+      var sec = Math.round((Date.now() - started) / 1000);
+      var li = el('li');
+      li.innerHTML = '카드 완성까지 <b>' + (sec <= 1 ? '1초 이내' : sec + '초') + '</b>';
+      ul.appendChild(li);
+    }
+  }
+
+  // ── 버튼 ─────────────────────────────────────────────────
+  $('searchForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = $('q').value.trim();
+    if (!q) { $('q').focus(); return; }
+    startTimer();
+    var btn = $('searchBtn');
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = '찾는 중…';
+    runline(true, '운영 서버에서 “' + q + '”를 찾는 중…');
+    callTool('curation_search', { query: q, limit: 6 }).then(function (r) {
+      state.times.search = r.ms;
+      renderHits(r.text, q);
+      runline(false);
+      btn.removeAttribute('aria-busy');
+      btn.textContent = '찾기';
+    }).catch(function (err) {
+      runline(false);
+      $('results').innerHTML = '<li><p class="err">검색하지 못했습니다 (' + esc(err && err.message || 'network') + ')</p></li>';
+      btn.removeAttribute('aria-busy');
+      btn.textContent = '찾기';
+    });
+  });
+
+  function renderHits(txt, q) {
+    var ul = $('results');
+    ul.innerHTML = '';
+    var head = txt.split('\n')[0] || '';
+    var lines = txt.split('\n');
+    var hits = [];
+    var cur = null;
+    lines.forEach(function (line) {
+      var m = line.match(/^(\d+)\.\s*\[([^\]]+)\]\s*(.*)$/);
+      if (m) {
+        cur = { id: m[2], title: m[3] || '', meta: '', body: '' };
+        hits.push(cur);
+        return;
+      }
+      if (!cur) return;
+      var t = line.trim();
+      if (!t) return;
+      if (/^소장처:/.test(t) || /^[가-힣]+:\s/.test(t) && !cur.meta) { cur.meta = t; return; }
+      if (t.indexOf('→') === 0) return;
+      if (!cur.body) cur.body = t;
+    });
+    if (!hits.length) {
+      ul.innerHTML = '<li><p class="empty">‘' + esc(q) + '’로 찾은 문서가 없습니다. 다른 낱말로 해 보세요 — 예: 노비 · 혼인 · 시권 · 유지 · 안동.</p></li>';
+      return;
+    }
+    var lead = el('li');
+    lead.style.cssText = 'grid-column:1/-1;font-size:12px;color:var(--muted);line-height:1.7';
+    lead.innerHTML = esc(head) + ' <span class="msbadge">' + (state.times.search || 0) + 'ms</span>';
+    ul.appendChild(lead);
+    hits.forEach(function (h) {
+      var li = el('li');
+      var b = el('button', 'hit');
+      b.type = 'button';
+      var title = el('b', null, h.id + ' — ' + trimText(h.title, 56));
+      var meta = el('span', null, h.meta.replace(/^소장처:\s*/, '소장처 · '));
+      b.appendChild(title);
+      if (h.meta) b.appendChild(meta);
+      if (h.body) b.appendChild(el('em', null, trimText(h.body, 120)));
+      b.addEventListener('click', function () {
+        loadDoc(h.id, null);
+        $('read').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+  }
+
+  $('printBtn').addEventListener('click', function () { window.print(); });
+  $('copyBtn').addEventListener('click', function () {
+    var btn = this;
+    var txt = state.md || '';
+    var done = function () { btn.textContent = '복사됨 ✓'; setTimeout(function () { btn.textContent = 'Markdown 복사'; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt, done); });
+    } else fallbackCopy(txt, done);
+  });
+  function fallbackCopy(text, done) {
+    var t = document.createElement('textarea');
+    t.value = text; t.style.position = 'fixed'; t.style.left = '-9999px';
+    document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); done(); } catch (e) { alert('복사가 막혔습니다 — 카드의 문장을 직접 선택해 복사해 주세요.'); }
+    t.remove();
+  }
+
+  // ?id=EP.142%231 · ?q=노비 딥링크 — 허브·발표자료에서 바로 열 때
+  (function deepLink() {
+    var q = {};
+    (location.search || '').replace(/^\?/, '').split('&').forEach(function (kv) {
+      if (!kv) return;
+      var i = kv.indexOf('=');
+      q[decodeURIComponent(i < 0 ? kv : kv.slice(0, i))] = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
+    });
+    if (q.id) { loadDoc(q.id, null); return; }
+    if (q.q) { $('q').value = q.q; $('searchForm').dispatchEvent(new Event('submit', { cancelable: true })); }
+  })();
+})();
+</script>
+</body>
+</html>
