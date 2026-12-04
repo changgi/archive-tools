@@ -1552,3 +1552,52 @@ CI: `b9d2719`·`28be9a1`·`95a0487` 모두 `mcp` · `deploy-prebuilt` · `pages`
 - 증빙: 9-4 표에 ⑦-d·⑨ 행과 판 이력 v1.6.0 열 추가. 10쪽 유지.
 - 육안 검수: 기획서 1·5·7·9쪽, 증빙 1·9·10쪽 110dpi 렌더 확인(고아 제목·표 분할·URL 끊김 없음).
 - 아레나(팀 창기창기 · 0381 · `team?tab=submission`): ① **12월 4일 07:53 · 1.9MB · 기록 13** · ④ **07:54 · 227KB · 기록 13** 로 교체. **내려받기로 되받아 sha256 대조 일치**(① `aa1676e2…` · ④ `88da2428…`). 필수 3/3 유지, ② 시연 영상·③ 엔드포인트는 건드리지 않음. 스크린샷 `browser/arena_v160_item1-2026-12-04-075528.png` · `browser/arena_v160_submission-2026-12-04-075521.png`.
+
+## 21. 발표 허브 「1클릭 대표 체험 4종」 · 웹 UI 감사 0결함 — 2026-12-04 (운영)
+
+커밋 `e676bc1`. 이 판은 서버 도구를 바꾸지 않고(=데이터 지문 `5fe988d2…` 그대로) **발표 표면**을 심사위원 첫 10초 기준으로 다시 잰 것입니다.
+
+### 21-1. 대표 체험 4종 — 실호출 값
+
+| # | 이용자 | 질문 | 도구 호출 | 실측 결과 | 바로 보기 |
+|---|---|---|---|---|---|
+| ① | 일반인·가족사 | 조선시대 혼인 풍속 3줄 요약 | `curation_search(query="혼인", limit=5)` | **27건** 중 EP.162#2·EP.142#1·EP.57#1·EP.142#3·EP.142#4 — “맏사위 강세건에게, 혼인하며 따로 준다(長女婿姜世建 成婚別給)” | `museum.html#ep142` |
+| ② | 연구자 | EP.145#1 빈칸 □ 판독 근거 | `curation_lacuna(id="EP.145#1")` | `兼□□使爲差定事` → **防禦**(높음 **0.82**) · 근거 ④ 교차 4건(EP.145#3·EP.179#1·EP.179#2·EP.179#3) · 대안 節制 0.503 · 察理 0.465 | `lacuna.html?id=EP.145#1` |
+| ③ | 교사·전시 | 16세기 독락당 자료와 3D 전시 | `curation_episode(episode="17")` | EP.17 「임금이 부르고, 아들이 지킨 선비」 · 경주 옥산 여주이씨 독락당 · **문서 6건 · 1539~1599** + exhibit·handout·cards·IIIF·museum#ep17 | `museum.html#ep17` · `gallery-3d.html` |
+| ④ | 기관·한계 | 소장처 분포와 한계 | `curation_stats()` | 편 200 · 문서 726 · 소장처 **131곳** · 1403–2000 · 인용 763(불일치 0) · □154 · ?226 · 검토 **0/726** · 빈칸 후보 363/756 · 후보 없음 이유 393자리 | `lacuna.html` · `3d.html` |
+
+- ③의 정정: 소장처 이름(독락당)은 문서 본문이 아니므로 `curation_search(query="독락당")`은 **EP.33#1 1건**만 잡습니다. 편 번호로 여는 것이 정확한 경로입니다(`builder_agent_kit.md` ③도 같은 문장으로 고쳤습니다).
+- 카드의 「지금 서버에서 불러오기」는 **배포된 페이지에서 4/4 실동작** 확인(2026-12-04 08:5x, http 커스텀 도메인 경유): ① 921ms ② 175ms ③ 210ms ④ 195ms · `pageerror` 0. 실패 시 예비 주소(`archive-tools-mcp.vercel.app`)로 한 번 더 시도합니다.
+
+### 21-2. 웹 UI 감사 `tools/web-ui-audit.py` — 라이브 5/5 × 2 뷰포트 = 10/10 PASS
+
+| 화면 | 1920×1080 | 390×844 |
+|---|---|---|
+| `presentation/index.html` | PASS (누를 것 55) | PASS |
+| `presentation/deck.html` | PASS | PASS (축소 렌더링 9곳 — 확대해 보는 문서) |
+| `presentation/lacuna.html` | PASS (19) | PASS (18) |
+| `examples/museum.html#ep17` | PASS (13) | PASS (12) |
+| `archive-tools-mcp.vercel.app/` | PASS | PASS |
+
+추가(기본 목록 밖, 카드에서 이어지는 화면): `gallery-3d.html` 1920/390 PASS · `3d.html` 1920/390 PASS.
+
+- 상향한 것: 허브 11px 미만 캡션 **65곳**(브랜드 8px·뒤로가기 10px·eyebrow 10px·태그 9px·챕터번호 10px·섹션 라벨 9px·카드 kind 9px·카드 meta 10px)과 24px 미만 링크 **10개**(푸터 7 · 본문 3 · 상단 GitHub) — 11px 이상·24px 이상으로. 덱 HUD 10→11px·노트 라벨 10→11px, 체험관 푸터 링크 28px, 전시관 지도·인트로 라벨 10/10.5→11px, 파사드 REC·챕터바 9.5~10→11px(챕터 버튼 높이 15→24px, 모바일 13→24px 폭).
+- 감사기 정밀화 3건: (a) 통째로 **키워** 보여 주는 문서(1920의 13.333in 덱, 배율 1.44)는 **화면에 그려지는 크기**로 판정 — 8pt가 15.4px로 그려지면 통과 (b) 오버레이에 **가려진** 버튼은 `elementFromPoint`로 걸러 겹침 계산에서 제외 (c) `overflow:hidden`은 **글자가 잘린 경우만** 보고(포스터 scale 1.02 장식 삐침 제외). 기본 점검 목록에 체험관 추가, 3D 페이지 스크린샷 제한 `--shot-timeout 90s`.
+- 육안 검수: `work/auditlive/` · `work/auditlive390/` · `work/shots/hub-try-*.png` · `work/shots/card1-api.png` — read_file로 직접 확인.
+
+### 21-3. 검증·배포
+
+| 항목 | 결과 |
+|---|---|
+| selftest (plugin 3 OS × 2 판) | **33/33** (로컬) · CI `selftest` success |
+| ci-verify | **44건 전부 통과** |
+| CI 4종 | `mcp` success · `deploy-prebuilt` success · `pages` success · `selftest` success (커밋 `e676bc1`) |
+| 라이브 `verify_endpoint --repeat 5` | **PASS 39/39** · 같은 질의 5회 바이트 일치(해시 1개) |
+| 라이브 `golden_10` | **20/20문항 · 도구 계약 5/5** · 37회 호출 |
+| 라이브 `stress_edge` | **84/84** · 모호한 안내 0 |
+| API 도메인 인증서 | `archive-tools.archives.ai.kr` — Let's Encrypt, 2026-12-03 20:54Z 발급, **2027-03-03** 만료 |
+
+### 21-4. 아직 남은 것 — 웹 커스텀 도메인 인증서
+
+- `archive-tools-web.archives.ai.kr`(GitHub Pages): 2026-12-04 06:41 도메인 등록, DNS는 GitHub Pages A/AAAA(185.199.108~111.153)로 정상. **08:5x 기준 인증서 미발급** — `https_enforced=false`, Pages API 응답에 `https_certificate` 없음. 그래서 `https://changgi.github.io/archive-tools/presentation/`이 **`http://archive-tools-web…`으로 301** 됩니다.
+- 다음 단계: 발급 후 저장소 Settings → Pages → **Enforce HTTPS** 체크(또는 `PUT /repos/changgi/archive-tools/pages`로 `cname` 재설정해 재요청). 발급 전에는 https로 열면 인증서 불일치가 나므로, 제출·안내 링크는 당분간 `changgi.github.io`(http 리다이렉트) 또는 인증서가 살아 있는 `archive-tools.archives.ai.kr`(MCP) 쪽을 쓰는 편이 안전합니다.
