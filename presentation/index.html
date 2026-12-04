@@ -1227,7 +1227,7 @@ Accept: application/json, text/event-stream
     settled = true;
     paint('live', 'v1.0 운영 중 · ' + n + '도구',
       'Builder v1.0 운영 중 — MCP tools/list 실호출 ' + n + '도구 · ' + ms + 'ms · ' + hhmmss() + ' KST'
-      + (health ? ' · Builder /health 도달' : ' · Builder /health 도달 확인 실패')
+      + (health ? ' · Builder /health 응답' : ' · Builder /health 무응답')
       + ' · 클릭하면 ' + HEALTH + ' 응답이 열립니다',
       'LIVE');
   }
@@ -1243,10 +1243,7 @@ Accept: application/json, text/event-stream
   Promise.all([healthP, readMcp()]).then(function (r) {
     goLive(r[1].n, r[1].ms, r[0]);
   }).catch(function () {
-    healthP.then(function (h) {
-      if (h) { settled = true; paint('static', 'v1.0 운영 중 · ' + TOOLS + '도구', 'Builder /health는 응답하지만 MCP tools/list가 응답하지 않습니다 — 잠시 뒤 새로 고침해 확인하세요.', 'STATIC'); }
-      else goStatic();
-    });
+    healthP.then(function () { goStatic(); });   // 확인 결과와 무관하게 정적 폴백
   });
   setTimeout(goStatic, 9000);
 })();
