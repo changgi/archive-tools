@@ -133,10 +133,12 @@ code{font-family:var(--mono);font-size:.9em;color:var(--paper);background:rgba(2
 .quickrow .qlabel{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.10em;
   color:var(--gold);margin:0 0 8px}
 .quickrow .chips{margin:0 0 10px}
+.quickrow ul#quickChips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .quickrow .chip{min-height:44px;padding:6px 13px;border-color:rgba(224,180,120,.42);background:rgba(224,180,120,.10)}
 .quickrow .chip b{font-size:13px}
 .quickrow .chip span{font-size:11.5px}
-@media (max-width:640px){.quickrow{padding:9px 10px 0}.quickrow .chips{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.quickrow ul#quickChips{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
+@media (max-width:640px){.quickrow{padding:9px 10px 0}.quickrow ul#quickChips{grid-template-columns:minmax(0,1fr)}}
 
 .results{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
 .results li{margin:0}
