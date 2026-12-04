@@ -143,6 +143,9 @@ a{color:var(--gold2);text-decoration:none}
 #card .q{margin:16px 0 4px;padding:12px 14px;border-left:2px solid rgba(201,164,90,.5);
   background:rgba(201,164,90,.05);font-size:12px;line-height:1.8;color:#c9bda5;font-style:italic}
 #card .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 20px 8px}
+#card .acts a.studio{grid-column:1/-1;background:linear-gradient(100deg,#f0cf9b,#e0b478);border-color:transparent;
+  color:#1a140c;font-weight:700;letter-spacing:-.01em}
+#card .acts a.studio:hover{background:linear-gradient(100deg,#ffe4bb,#eec287);border-color:transparent;color:#1a140c}
 #card .acts a{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;
   padding:11px 8px;border-radius:10px;border:1px solid rgba(201,164,90,.34);color:#efe2c6;
   background:rgba(201,164,90,.08);transition:all .2s;text-align:center}
@@ -317,6 +320,7 @@ body.touch #hint{bottom:150px;left:50%;transform:translateX(-50%)}
       <div class="q" id="cQ"></div>
     </div>
     <div class="acts">
+      <a class="studio" id="cStudio">1분 체험실에서 바로 읽기 — 원문 · 빈칸 · 카드 →</a>
       <a class="pri" id="cExhibit" target="_blank" rel="noopener">전시 열기 ↗</a>
       <a id="cHandout" target="_blank" rel="noopener">활동지 열기 ↗</a>
       <a id="cIndex" target="_blank" rel="noopener">원문 읽기 ↗</a>
@@ -2513,6 +2517,8 @@ function openCard(it) {
   $('cHandout').href = base + it.handout;
   $('cIndex').href = base + it.index;
   $('cFolder').href = 'https://github.com/changgi/archive-tools/tree/main/examples/' + it.folder;
+  // 3D 감상 → 1분 체험실 직결(이 편의 문서를 그래로 열어 준다)
+  $('cStudio').href = 'studio.html?ep=' + encodeURIComponent(it.ep != null ? it.ep : it.folder) + '&from=gallery-3d';
   const img = $('cImg');
   img.classList.remove('on');
   $('cPh').style.display = 'flex';

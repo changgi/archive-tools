@@ -5,10 +5,10 @@
 | 파일 | 내용 |
 |---|---|
 | [`index.html`](index.html) | 발표 허브 — 모든 자료로 가는 입구 ＋ **심사위원·이용자 1클릭 대표 체험 4종**(① 일반인 혼인 ② 연구자 빈칸 防禦 ③ 교사 독락당 ④ 기관 한계 — 프롬프트 복사 · 「지금 서버에서 불러오기」(운영 MCP 직접 호출) · 바로 보기 · API 호출 예시) ＋ **1분 실전 체험실** 히어로 ＋ **5대 심사기준 라이브 자가검증**(① 실행 완성도 initialize·tools/list ② 문제 정의 curation_search ③ 기획–실행 일치 curation_episode ④ 실사용 가치 curation_lacuna ⑤ 구성 적절성 readOnly·프롬프트·리소스 — 버튼 하나로 실호출, 응답 ms·검증 수치 표시, 「5개 한 번에 실행」 → 5/5) ＋ **MCP 클라이언트 연결 카드**(Claude Desktop·Cursor·범용 HTTP JSON 탭·원클릭 복사·`curl` 헬스체크) |
-| [`studio.html`](studio.html) | **1분 실전 체험실**(신규) — 일반인·심사위원용. 여섯 장(혼인·노비·과거 답안·임금의 명령·호구단자·납폐서) 또는 낱말 검색 → `curation_item`·`curation_lacuna` 동시 호출 → 원문 이미지·현대어 번역·빈칸(□) 후보·근거·신뢰도 → 인쇄 가능한 **A4 전시 해설 카드**(Card/PDF/Markdown, `?id=`·`?q=` 딥링크, 실측 응답 ms 타임라인) |
+| [`studio.html`](studio.html) | **1분 실전 체험실** — 일반인·심사위원용. 여섯 장(혼인·노비·과거 답안·임금의 명령·호구단자·납폐서) 또는 낱말 검색 → `curation_item`·`curation_lacuna` 동시 호출 → 원문 이미지·현대어 번역·빈칸(□) 후보·근거·신뢰도 → 인쇄 가능한 **A4 전시 해설 카드**. **v2** — 3D 전시관에서 `?ep=142`로 바로 이어지고(편 문서 목록·칩 전환), 카드를 **PNG 1080×1350**로 저장하며(Canvas · 외부 전송 0), 카드 아래 **딥링크 QR**(0바이트 순수 JS)을 찍어 다시 열 수 있습니다. 같은 유형·시대·소장처의 **함께 읽을 3선**과 **빌더 연결 1분 안내**(엔드포인트 1클릭 복사) 포함. 딥링크 `?id=`·`?ep=`·`?q=` |
 | [`3d.html`](3d.html) | **명동 아나모픽 3D 파사드** 발표 — 곡면 LED 33.0 m × 18.4 m · R 44 m, 휘도 기반 깊이 변위 2.55 m, 실사 아트워크 6종(인라인 WebP), 장면별 3D 돌출 조형(두루마리·문갑·인장·근대 전등·전보·문서 폭포·홀로그램 아크), 페일 로즈 피날레. 7장면 · **anime.js 타임라인**(커튼 개폐·스윕 광선·HUD 스태거·실측 카운트업) · **proton-engine 3D 파티클**(개막 금빛·반딧불·전등 스파크·황금 폭포·로즈골드 피날레) · **ola 보간**(패럴랙스·카메라 앵글·휘도 변위) |
 | [`archive_tools_3d_presentation.html`](archive_tools_3d_presentation.html) | `3d.html` 로 바로 이동하는 리다이렉트 스텁 — 예전에 배포한 주소를 살려 두기 위한 1 KB 파일(내용은 `3d.html` 하나만 정본) |
-| [`gallery-3d.html`](gallery-3d.html) | **203편 3D 가상 전시관** — 한옥 서원 복도·홀에 203점의 액자, WASD 이동·액자 클릭으로 전시·활동지 연결 |
+| [`gallery-3d.html`](gallery-3d.html) | **203편 3D 가상 전시관** — 한옥 서원 복도·홀에 203점의 액자, WASD 이동·액자 클릭으로 전시·활동지 연결. 상세 카드의 **「1분 체험실에서 바로 읽기」**가 그 편을 `studio.html?ep=`로 열어 판독·빈칸·카드로 이어 줍니다 |
 | [`deck.html`](deck.html) | PPT 웹 덱 14장 |
 | [`files/archive_tools_presentation.pptx`](files/archive_tools_presentation.pptx) | 발표 원본 PPTX (도구 13종 · 빈칸 추정 포함) |
 | [`files/archive_tools_mcp_proposal_v2.pdf`](files/archive_tools_mcp_proposal_v2.pdf) | 기획(제안)서 PDF — 2026-12-02판 22쪽 1.9MB(에디토리얼 조판 · 구동 화면 수록 · 13도구 · 8대 근거 ⑧) |
@@ -31,7 +31,7 @@ python3 tools/web-ui-audit.py --width 1920 --height 1080
 python3 tools/web-ui-audit.py --width 360 --height 800
 ```
 
-2026-12-04 — **1920×1080·390×844 모두 5/5 PASS**(경고 0). 같은 날 `studio.html`·`index.html`을 두 뷰포트에서 다시 재 **4/4 PASS**, 문서를 고르고 검색한 뒤(동적 상태)와 라이브 검증 패널 실행 뒤도 결함 0. 통째로 키워 보여 주는 문서(덱)는 화면에 그려지는 크기로 재고, 오버레이에 가린 버튼은 겹침에서 빼며, `overflow:hidden` 잘림은 글자가 잘린 경우만 보고합니다. 3D 페이지는 `--shot-timeout 90000`.
+2026-12-04 — **1920×1080·390×844 모두 5/5 PASS**(경고 0). 같은 날 `studio.html`·`index.html`을 두 뷰포트에서 다시 재 **4/4 PASS**, 문서를 고르고 검색한 뒤(동적 상태)와 라이브 검증 패널 실행 뒤도 결함 0. **v2 재측정** — 로컬 1920·390에서 `studio.html`·`studio.html?ep=142`·`index.html` **3/3 PASS ×2**, 동적 상태 8/8(문서 선택 · 연관 문서 전환 · 연결 안내 펼침 · `?ep=` 딥링크 · 3D 상세 카드) PASS, 콘솔 오류 0. 인쇄는 8문서 전부 A4 1쪽. 통째로 키워 보여 주는 문서(덱)는 화면에 그려지는 크기로 재고, 오버레이에 가린 버튼은 겹침에서 빼며, `overflow:hidden` 잘림은 글자가 잘린 경우만 보고합니다. 3D 페이지는 `--shot-timeout 90000`.
 
 2026-12-01 운영 실측 — 4/4곳 PASS. 2026-12-02 v1.2.1(일괄 분석·내보내기·연결 카드) 로컬 3/3 PASS.
 

@@ -87,7 +87,9 @@ h1 small{display:block;margin-top:12px;font-family:var(--sans);font-weight:400;f
 
 /* 공통 패널 */
 .panel{border:1px solid rgba(224,180,120,.18);border-radius:4px;background:rgba(18,16,13,.52);
-  padding:clamp(15px,2.4vw,22px)}
+  padding:clamp(15px,2.4vw,22px);min-width:0}
+.flowcol,.cardcol{min-width:0}
+.chips[hidden],#epChips[hidden],#epBar[hidden]{display:none}
 .panel + .panel{margin-top:14px}
 .phead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px}
 .phead h2{font-family:var(--serif);font-weight:600;font-size:16.5px;margin:0;letter-spacing:-.01em}
@@ -228,7 +230,7 @@ details.more p{font-size:12.5px;line-height:1.9;color:var(--paper-2);margin:6px 
 .sheet .s-lac{margin:0 0 10px;padding:8px 10px;border:1px dashed rgba(120,96,60,.45);border-radius:2px;background:rgba(255,255,255,.32)}
 .sheet .s-lac h4{margin:0 0 3px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#7d5f37}
 .sheet .s-lac p{margin:0;font-size:11.5px;line-height:1.8;color:#3a3022}
-.sheet .s-foot{border-top:1px solid rgba(150,118,70,.34);margin-top:12px;padding-top:9px;font-size:11px;line-height:1.7;color:#6a5637}
+.sheet .s-foot{border-top:1px solid rgba(150,118,70,.34);margin-top:12px;padding-top:9px;padding-right:56px;font-size:11px;line-height:1.7;color:#6a5637}
 .sheet .s-ask{margin:0 0 10px;padding:8px 10px 8px 30px;border-radius:2px;background:rgba(255,255,255,.30);border:1px solid rgba(150,118,70,.28)}
 .sheet .s-ask h4{margin:0 0 4px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#8a6b3f;text-transform:uppercase}
 .sheet .s-ask ol{margin:0;padding:0;list-style:none}
@@ -240,6 +242,50 @@ details.more p{font-size:12.5px;line-height:1.9;color:var(--paper-2);margin:6px 
   border-radius:2px;display:grid;place-items:center;font-family:var(--serif);font-size:11px;color:rgba(178,64,44,.8);
   letter-spacing:.02em;line-height:1.15;text-align:center;transform:rotate(-7deg);pointer-events:none}
 .sheet.empty-sheet .s-empty{padding:36px 6px;text-align:center;color:#6a5637;font-size:12.5px;line-height:1.9}
+
+/* 이어 읽기 — 함께 읽을 문서 */
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.rel li{margin:0;min-width:0}
+.rel button{appearance:none;font:inherit;text-align:left;cursor:pointer;width:100%;min-height:104px;padding:11px 12px;
+  border-radius:3px;border:1px solid rgba(224,180,120,.2);background:rgba(224,180,120,.04);color:var(--paper);
+  display:flex;flex-direction:column;gap:3px;transition:background .2s,border-color .2s}
+.rel button:hover{background:rgba(224,180,120,.13);border-color:rgba(224,180,120,.6)}
+.rel .why{align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--gold-l);
+  border:1px solid rgba(224,180,120,.32);border-radius:999px;padding:1px 8px;margin-bottom:3px}
+.rel b{display:block;font-size:12.5px;font-weight:600;line-height:1.5}
+.rel span{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}
+@media (max-width:820px){.rel{grid-template-columns:1fr}}
+
+/* 딥링크(편) 안내 */
+.epbar{margin:0 0 13px;padding:11px 13px;border:1px solid rgba(224,180,120,.28);border-radius:3px;
+  background:rgba(224,180,120,.06);font-size:12.5px;line-height:1.7;color:var(--paper-2)}
+.epbar b{color:var(--gold-l);font-weight:600}
+.epbar .chips{margin:9px 0 0}
+
+/* 연결 안내 — 접힌 패널 */
+details.guide{border:1px solid rgba(224,180,120,.18);border-radius:4px;background:rgba(18,16,13,.52);
+  padding:0;margin-top:14px}
+details.guide>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;min-height:48px;
+  padding:12px clamp(15px,2.4vw,22px);font-family:var(--serif);font-size:15.5px;font-weight:600}
+details.guide>summary::-webkit-details-marker{display:none}
+details.guide>summary:before{content:"+\0020";font-family:var(--mono);color:var(--gold);font-size:15px}
+details.guide[open]>summary:before{content:"\2212\0020"}
+details.guide .gin{padding:0 clamp(15px,2.4vw,22px) clamp(15px,2.4vw,20px)}
+details.guide .endpoint{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;padding:9px 11px;
+  border:1px solid rgba(224,180,120,.26);border-radius:3px;background:#0B0A08;font-size:12.5px}
+details.guide .endpoint code{background:none;padding:0;font-size:12.5px;color:var(--gold-l);overflow-wrap:anywhere}
+details.guide ol{margin:0;padding-left:18px;font-size:12.5px;line-height:1.85;color:var(--paper-2)}
+details.guide ol li{margin-bottom:7px}
+details.guide ol li b{color:var(--paper);font-weight:600}
+details.guide pre{margin:6px 0 0;padding:9px 11px;border-radius:3px;background:#0B0A08;border:1px solid rgba(224,180,120,.16);
+  overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:var(--paper-2);white-space:pre}
+
+/* 카드 안 QR */
+.sheet .s-qr{display:flex;align-items:center;gap:11px;margin:12px 0 0;padding-top:10px;border-top:1px dashed rgba(150,118,70,.42)}
+.sheet .s-qr svg{width:76px;height:76px;flex:none;background:#fff;padding:2px;border:1px solid rgba(120,96,60,.32)}
+.sheet .s-qr .qt{font-size:11px;line-height:1.6;color:#6a5637;min-width:0}
+.sheet .s-qr .qt b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.09em;color:#8a6b3f;margin-bottom:2px}
+.sheet .s-qr .qt code{background:none;padding:0;font-size:11px;color:#8a6b3f;overflow-wrap:anywhere}
 
 /* 실측 타임라인 */
 .timeline{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
@@ -260,15 +306,16 @@ footer a:hover{color:var(--gold-l)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 @media (max-width:1080px){
-  .studio{grid-template-columns:1fr}
+  .studio{grid-template-columns:minmax(0,1fr)}
   .cardcol{position:static;order:2}
-  .docwrap{grid-template-columns:1fr}
+  .docwrap{grid-template-columns:minmax(0,1fr)}
   .docimg{max-width:340px}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:560px){
   .steps{grid-template-columns:1fr}
   .steps li{padding:9px 11px}
+  .chips{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
   .chip{width:100%}
   .search input{flex:1 1 100%}
   .search .btn{flex:1 1 auto}
@@ -320,7 +367,12 @@ footer a:hover{color:var(--gold-l)}
   .sheet .s-ask h4{font-size:8pt}
   .sheet .s-ask li{font-size:9.2pt;line-height:1.7}
   .sheet .s-ask li:before{font-size:9pt;left:-5mm}
-  .sheet .stamp{width:15mm;height:15mm;font-size:8pt;right:12mm;bottom:12mm}
+  .sheet .stamp{display:none}
+  /* QR은 종이 카드에도 찍힌다 — 꼬리말 오른쪽 빈자리에 겹쳐 놓아 A4 1쪽을 지킨다 */
+  .sheet .s-qr{position:absolute;right:9mm;bottom:8mm;width:19mm;height:19mm;margin:0;padding:0;border:0;display:block}
+  .sheet .s-qr svg{width:19mm;height:19mm;padding:0;border:0;background:#fff}
+  .sheet .s-qr .qt{display:none}
+  .sheet .s-foot{padding-right:33mm}
   .sheet.dense .s-blk p{font-size:9pt;line-height:1.65}
   .sheet.dense .s-blk.s-hanja p{font-size:8.6pt;line-height:1.7}
   .sheet.dense .s-q{font-size:10pt}
@@ -361,13 +413,13 @@ footer a:hover{color:var(--gold-l)}
       <li>도구 <b>13</b>종 · 읽기 전용</li>
       <li>문서 <b>726</b>건 · 소장처 <b>131</b>곳</li>
       <li>빈칸 <b>756</b>자리 중 <b>363</b>자리 근거 제시</li>
-      <li>끝에 <b>A4 카드</b> 한 장</li>
+      <li>끝에 <b>A4 카드</b> · <b>PNG</b> · <b>QR</b></li>
     </ul>
     <ol class="steps" id="steps">
       <li data-step="1" data-state="on"><i>1</i><div><b>고르기</b><span>여섯 장 중 하나, 또는 낱말로 찾기</span></div></li>
       <li data-step="2" data-state="idle"><i>2</i><div><b>읽기</b><span>원문 · 현대어 번역 · 해제</span></div></li>
       <li data-step="3" data-state="idle"><i>3</i><div><b>빈칸 복원</b><span>□에 붙은 근거와 신뢰도</span></div></li>
-      <li data-step="4" data-state="idle"><i>4</i><div><b>해설 카드</b><span>인쇄·PDF·Markdown으로</span></div></li>
+      <li data-step="4" data-state="idle"><i>4</i><div><b>해설 카드</b><span>인쇄 · PNG · QR · Markdown</span></div></li>
     </ol>
   </header>
 
@@ -377,6 +429,7 @@ footer a:hover{color:var(--gold-l)}
       <section class="panel" id="pick" aria-labelledby="h-pick">
         <div class="phead"><h2 id="h-pick">① 고르기 — 어떤 고문서를 읽어 볼까요</h2><span class="note">CURATION_SEARCH</span></div>
         <p class="pnote">아래 여섯 장은 서로 다른 삶의 자리입니다. 누르면 <code>curation_item</code>과 <code>curation_lacuna</code>를 동시에 호출해 2단계·3단계를 채웁니다.</p>
+        <p class="epbar" id="epBar" hidden aria-live="polite"></p>
         <ul class="chips" id="docChips"></ul>
         <form class="search" id="searchForm" role="search">
           <label for="q">낱말로 찾기</label>
@@ -384,6 +437,7 @@ footer a:hover{color:var(--gold-l)}
           <button class="btn primary" type="submit" id="searchBtn">찾기</button>
         </form>
         <ul class="results" id="results" aria-live="polite"></ul>
+        <div class="chips small-chips" id="epChips" hidden style="margin:14px 0 0"></div>
         <p class="runline" id="runline" hidden><span class="spin" aria-hidden="true"></span><span id="runlineText">서버에 묻는 중…</span></p>
       </section>
 
@@ -402,6 +456,14 @@ footer a:hover{color:var(--gold-l)}
         </div>
       </section>
 
+      <section class="panel" id="related" aria-labelledby="h-related">
+        <div class="phead"><h2 id="h-related">이어 읽기 — 함께 읽을 문서 3선</h2><span class="note">CURATION_SEARCH</span></div>
+        <p class="pnote">지금 읽는 문서와 <b>같은 유형 · 같은 시대 · 같은 소장처</b>의 문서를 운영 서버의 <code>curation_search</code>로 실시간으로 찾아 셋만 고릅니다. 누르면 그 문서로 바로 넘어가고, 카드도 새로 만들어집니다.</p>
+        <ul class="rel" id="relPane">
+          <li><p class="empty" style="grid-column:1/-1;margin:0">문서를 고르면 <b>함께 읽을 세 편</b>이 여기에 채워집니다.</p></li>
+        </ul>
+      </section>
+
       <section class="panel noprint" id="how" aria-labelledby="h-how">
         <div class="phead"><h2 id="h-how">이 화면이 서버에 보내는 것</h2><span class="note">JSON-RPC</span></div>
         <p class="pnote">가입·키·설치 없이 누구나 같은 응답을 받습니다. 서버는 stateless라 세션이 없고, 같은 요청에는 늘 같은 바이트로 답합니다.</p>
@@ -412,6 +474,24 @@ Accept: application/json, text/event-stream
 {"jsonrpc":"2.0","id":1,"method":"tools/call",
  "params":{"name":"curation_item","arguments":{"id":"EP.142#1"}}}</pre>
       </section>
+
+      <details class="guide noprint" id="guide">
+        <summary>빌더·에이전트에 1분 만에 붙이기 — MCP 엔드포인트</summary>
+        <div class="gin">
+          <p class="endpoint"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--gold)">ENDPOINT</span>
+            <code id="epUrl">https://archive-tools.archives.ai.kr/api/mcp</code>
+            <button class="btn small ghost" type="button" id="copyEpBtn">주소 복사</button>
+          </p>
+          <ol>
+            <li><b>Claude Desktop</b> — 설정 → 커넥터 → 사용자 지정 커넥터 추가에 위 주소만 붙여 넣으면 끝. 인증·키가 없습니다.</li>
+            <li><b>Claude Code · 범용 HTTP</b> — <code>claude mcp add --transport http archive-tools https://archive-tools.archives.ai.kr/api/mcp</code></li>
+            <li><b>ChatGPT · 직접 만든 빌더</b> — JSON-RPC 한 번이면 됩니다.
+              <pre>{"jsonrpc":"2.0","id":1,"method":"tools/call",
+ "params":{"name":"curation_item","arguments":{"id":"EP.142#1"}}}</pre></li>
+          </ol>
+          <p class="pnote" style="margin:10px 0 0">도구 <b>13종 · 읽기 전용</b>(쓰기·삭제 0) · 같은 요청에는 같은 바이트로 답합니다. 공식 주소가 막히면 예비 주소 <code>archive-tools-mcp.vercel.app/api/mcp</code>를 쓰세요.</p>
+        </div>
+      </details>
     </div>
 
     <aside class="cardcol" aria-labelledby="h-card">
@@ -424,9 +504,11 @@ Accept: application/json, text/event-stream
         </article>
 
         <div class="cardacts noprint">
-          <button class="btn primary" type="button" id="printBtn" disabled>인쇄 · PDF로 저장</button>
+          <button class="btn primary" type="button" id="pngBtn" disabled>카드 이미지 저장 (PNG)</button>
+          <button class="btn" type="button" id="printBtn" disabled>인쇄 · PDF로 저장</button>
           <button class="btn" type="button" id="copyBtn" disabled>Markdown 복사</button>
         </div>
+        <p class="pnote noprint" id="pngNote" style="margin:9px 0 0">PNG는 <b>1080×1350</b>(카드뉴스 4:5) 한 장으로 브라우저 안에서만 그려 내려받습니다 — 서버로 보내는 것 없고, 카드 아래 <b>QR</b>을 찍으면 이 문서의 체험실 주소가 열립니다.</p>
         <ul class="timeline noprint" id="timeline"></ul>
       </div>
     </aside>
@@ -474,6 +556,224 @@ Accept: application/json, text/event-stream
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
+  }
+
+  // ── QR 코드 — 0바이트 순수 JS(바이트 모드 · 오류정정 M · 버전 1~10) ─────
+  //    외부 서비스·이미지 요청 0건. 표준(ISO/IEC 18004) 알고리즘을 그대로 구현했습니다.
+  var QR = (function () {
+    var ECC = { M: [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26], L: [0, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18] };
+    var BLK = { M: [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5], L: [0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4] };
+    var FB = { L: 1, M: 0, Q: 3, H: 2 };
+    function utf8(s) {
+      var o = [];
+      for (var i = 0; i < s.length; i++) {
+        var c = s.charCodeAt(i);
+        if (c < 0x80) o.push(c);
+        else if (c < 0x800) o.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+        else if (c >= 0xd800 && c <= 0xdbff && i + 1 < s.length) {
+          var c2 = s.charCodeAt(++i), cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+          o.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+        } else o.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+      }
+      return o;
+    }
+    function rawMod(ver) {
+      var r = (16 * ver + 128) * ver + 64;
+      if (ver >= 2) { var n = Math.floor(ver / 7) + 2; r -= (25 * n - 10) * n - 55; if (ver >= 7) r -= 36; }
+      return r;
+    }
+    function dataWords(ver, ecl) { return Math.floor(rawMod(ver) / 8) - ECC[ecl][ver] * BLK[ecl][ver]; }
+    function alignPos(ver) {
+      if (ver === 1) return [];
+      var n = Math.floor(ver / 7) + 2, step = Math.ceil((ver * 4 + 4) / (n * 2 - 2)) * 2, r = [6];
+      for (var p = ver * 4 + 10; r.length < n; p -= step) r.splice(1, 0, p);
+      return r;
+    }
+    function mul(x, y) { var z = 0; for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11d); z ^= ((y >>> i) & 1) * x; } return z & 255; }
+    function divisor(deg) {
+      var r = [], i;
+      for (i = 0; i < deg; i++) r.push(0);
+      r[deg - 1] = 1;
+      var root = 1;
+      for (var k = 0; k < deg; k++) {
+        for (var j = 0; j < r.length; j++) { r[j] = mul(r[j], root); if (j + 1 < r.length) r[j] ^= r[j + 1]; }
+        root = mul(root, 2);
+      }
+      return r;
+    }
+    function remainder(data, div) {
+      var r = div.map(function () { return 0; });
+      for (var i = 0; i < data.length; i++) {
+        var f = data[i] ^ r.shift(); r.push(0);
+        for (var j = 0; j < div.length; j++) r[j] ^= mul(div[j], f);
+      }
+      return r;
+    }
+    function interleave(data, ver, ecl) {
+      var nb = BLK[ecl][ver], ec = ECC[ecl][ver], raw = Math.floor(rawMod(ver) / 8);
+      var short = nb - raw % nb, len = Math.floor(raw / nb), dv = divisor(ec), blocks = [], k = 0;
+      for (var i = 0; i < nb; i++) {
+        var n = len - ec + (i < short ? 0 : 1), d = data.slice(k, k + n);
+        k += n;
+        var e = remainder(d, dv);
+        if (i < short) d.push(0);
+        blocks.push(d.concat(e));
+      }
+      var out = [];
+      for (var c = 0; c < blocks[0].length; c++) for (var b = 0; b < blocks.length; b++) {
+        if (c !== len - ec || b >= short) out.push(blocks[b][c]);
+      }
+      return out;
+    }
+    function encode(text, eclName) {
+      var ecl = eclName || 'M', bytes = utf8(String(text)), ver = 0, v;
+      for (v = 1; v <= 10; v++) if (4 + (v <= 9 ? 8 : 16) + bytes.length * 8 <= dataWords(v, ecl) * 8) { ver = v; break; }
+      if (!ver) throw new Error('QR 데이터가 너무 깁니다');
+      var bits = [];
+      function push(val, len2) { for (var i = len2 - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+      push(4, 4); push(bytes.length, ver <= 9 ? 8 : 16);
+      for (var i = 0; i < bytes.length; i++) push(bytes[i], 8);
+      var cap = dataWords(ver, ecl) * 8;
+      for (var t = 0; t < 4 && bits.length < cap; t++) bits.push(0);
+      while (bits.length % 8) bits.push(0);
+      for (var pad = 0xec; bits.length < cap; pad ^= 0xec ^ 0x11) push(pad, 8);
+      var words = [];
+      for (var b2 = 0; b2 < bits.length; b2 += 8) { var by = 0; for (var k2 = 0; k2 < 8; k2++) by = (by << 1) | bits[b2 + k2]; words.push(by); }
+      var all = interleave(words, ver, ecl);
+      var size = ver * 4 + 17, m = [], fn = [], x, y;
+      for (y = 0; y < size; y++) { m.push([]); fn.push([]); for (x = 0; x < size; x++) { m[y].push(false); fn[y].push(false); } }
+      function set(xx, yy, d) { if (xx < 0 || yy < 0 || xx >= size || yy >= size) return; m[yy][xx] = !!d; fn[yy][xx] = true; }
+      for (var p = 0; p < size; p++) { set(6, p, p % 2 === 0); set(p, 6, p % 2 === 0); }
+      [[3, 3], [size - 4, 3], [3, size - 4]].forEach(function (c) {
+        for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+          var dd = Math.max(Math.abs(dx), Math.abs(dy)); set(c[0] + dx, c[1] + dy, dd !== 2 && dd !== 4);
+        }
+      });
+      var ap = alignPos(ver);
+      for (var ai = 0; ai < ap.length; ai++) for (var aj = 0; aj < ap.length; aj++) {
+        if ((ai === 0 && aj === 0) || (ai === 0 && aj === ap.length - 1) || (ai === ap.length - 1 && aj === 0)) continue;
+        for (var ey = -2; ey <= 2; ey++) for (var ex = -2; ex <= 2; ex++) {
+          set(ap[ai] + ex, ap[aj] + ey, Math.max(Math.abs(ex), Math.abs(ey)) !== 1);
+        }
+      }
+      function formatBits(mask) {
+        var d = (FB[ecl] << 3) | mask, rem = d;
+        for (var i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+        return ((d << 10) | rem) ^ 0x5412;
+      }
+      function putFormat(g, mask) {
+        var f = formatBits(mask);
+        function bit(n) { return ((f >>> n) & 1) !== 0; }
+        for (var i = 0; i <= 5; i++) g[i][8] = bit(i);
+        g[7][8] = bit(6); g[8][8] = bit(7); g[8][7] = bit(8);
+        for (var j = 9; j < 15; j++) g[8][14 - j] = bit(j);
+        for (var k = 0; k < 8; k++) g[8][size - 1 - k] = bit(k);
+        for (var n = 8; n < 15; n++) g[size - 15 + n][8] = bit(n);
+        g[size - 8][8] = true;
+      }
+      putFormat(m, 0);
+      // 형식 정보가 놓이는 자리는 기능 영역 — 데이터 배치에서 건너뛴다
+      for (var fy = 0; fy < 9; fy++) { fn[fy][8] = true; fn[8][fy] = true; }
+      for (var fk = 0; fk < 8; fk++) { fn[8][size - 1 - fk] = true; fn[size - 8 + fk][8] = true; }
+      if (ver >= 7) {
+        var rem = ver;
+        for (var q = 0; q < 12; q++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1f25);
+        var vb = (ver << 12) | rem;
+        for (var i2 = 0; i2 < 18; i2++) {
+          var bv = ((vb >>> i2) & 1) !== 0, a = size - 11 + i2 % 3, b3 = Math.floor(i2 / 3);
+          set(a, b3, bv); set(b3, a, bv);
+        }
+      }
+      var idx = 0;
+      for (var right = size - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (var vert = 0; vert < size; vert++) for (var jj = 0; jj < 2; jj++) {
+          var xx = right - jj, up = ((right + 1) & 2) === 0, yy = up ? size - 1 - vert : vert;
+          if (!fn[yy][xx] && idx < all.length * 8) { m[yy][xx] = ((all[idx >>> 3] >>> (7 - (idx & 7))) & 1) !== 0; idx++; }
+        }
+      }
+      function maskAt(mk, x2, y2) {
+        switch (mk) {
+          case 0: return (x2 + y2) % 2 === 0;
+          case 1: return y2 % 2 === 0;
+          case 2: return x2 % 3 === 0;
+          case 3: return (x2 + y2) % 3 === 0;
+          case 4: return (Math.floor(x2 / 3) + Math.floor(y2 / 2)) % 2 === 0;
+          case 5: return x2 * y2 % 2 + x2 * y2 % 3 === 0;
+          case 6: return (x2 * y2 % 2 + x2 * y2 % 3) % 2 === 0;
+          default: return ((x2 + y2) % 2 + x2 * y2 % 3) % 2 === 0;
+        }
+      }
+      function penalty(g) {
+        var s = 0, i, j, run, dark = 0;
+        for (i = 0; i < size; i++) {
+          run = 1;
+          for (j = 1; j < size; j++) { if (g[i][j] === g[i][j - 1]) { run++; if (run === 5) s += 3; else if (run > 5) s++; } else run = 1; }
+        }
+        for (j = 0; j < size; j++) {
+          run = 1;
+          for (i = 1; i < size; i++) { if (g[i][j] === g[i - 1][j]) { run++; if (run === 5) s += 3; else if (run > 5) s++; } else run = 1; }
+        }
+        for (i = 0; i < size - 1; i++) for (j = 0; j < size - 1; j++) {
+          var c = g[i][j];
+          if (c === g[i][j + 1] && c === g[i + 1][j] && c === g[i + 1][j + 1]) s += 3;
+        }
+        var pat = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0], rpat = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+        function hit(get, i0) {
+          for (var k = 0; k < 11; k++) if (get(i0 + k) !== !!pat[k]) return false;
+          return true;
+        }
+        function hitR(get, i0) {
+          for (var k = 0; k < 11; k++) if (get(i0 + k) !== !!rpat[k]) return false;
+          return true;
+        }
+        for (i = 0; i < size; i++) for (j = 0; j + 11 <= size; j++) {
+          /*jshint loopfunc:true */
+          var row = g[i];
+          if (hit(function (k) { return row[k]; }, j) || hitR(function (k) { return row[k]; }, j)) s += 40;
+        }
+        for (j = 0; j < size; j++) for (i = 0; i + 11 <= size; i++) {
+          var col = j;
+          if (hit(function (k) { return g[k][col]; }, i) || hitR(function (k) { return g[k][col]; }, i)) s += 40;
+        }
+        for (i = 0; i < size; i++) for (j = 0; j < size; j++) if (g[i][j]) dark++;
+        s += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+        return s;
+      }
+      var best = 0, bestScore = null, bestGrid = null;
+      for (var mk = 0; mk < 8; mk++) {
+        var g = m.map(function (row) { return row.slice(); });
+        for (y = 0; y < size; y++) for (x = 0; x < size; x++) if (!fn[y][x] && maskAt(mk, x, y)) g[y][x] = !g[y][x];
+        putFormat(g, mk);
+        var sc = penalty(g);
+        if (bestScore === null || sc < bestScore) { bestScore = sc; best = mk; bestGrid = g; }
+      }
+      return { size: size, version: ver, mask: best, grid: bestGrid };
+    }
+    return { encode: encode };
+  })();
+
+  // QR을 SVG로 — 외부 라이브러리·이미지 0바이트
+  function qrSvg(text, title) {
+    try {
+      var q = QR.encode(text);
+      var n = q.size, pad = 2, d = '';
+      for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+        if (q.grid[y][x]) d += 'M' + (x + pad) + ' ' + (y + pad) + 'h1v1h-1z';
+      }
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (n + pad * 2) + ' ' + (n + pad * 2) + '"'
+        + ' shape-rendering="crispEdges" role="img" aria-label="' + esc(title || '이 문서의 체험실 주소 QR 코드') + '">'
+        + '<rect width="' + (n + pad * 2) + '" height="' + (n + pad * 2) + '" fill="#fff"/>'
+        + '<path d="' + d + '" fill="#1a140c"/></svg>';
+    } catch (e) { return ''; }
+  }
+
+  // 이 문서의 딥링크 — 지금 열린 주소를 그대로 씨서 QR·공유에 쓴다
+  function deepLink(id) {
+    var base = /^https?:/.test(location.protocol)
+      ? location.origin + location.pathname
+      : 'https://changgi.github.io/archive-tools/presentation/studio.html';
+    return base + '?id=' + encodeURIComponent(id);
   }
 
   // ── MCP 호출 ─────────────────────────────────────────────
@@ -567,7 +867,7 @@ Accept: application/json, text/event-stream
   });
 
   // ── 2단계: 전문 읽기 ──────────────────────────────────────
-  var state = { id: null, item: null, lacuna: null, times: {}, md: '' };
+  var state = { id: null, item: null, lacuna: null, times: {}, md: '', episode: null, related: [], relMs: 0 };
 
   function parseItem(txt, fallbackId) {
     var lines = txt.split('\n');
@@ -634,6 +934,8 @@ Accept: application/json, text/event-stream
     $('lacMs').textContent = 'CURATION_LACUNA';
     state.times = {};
     state.md = '';
+    state.related = [];
+    $('pngBtn').disabled = true;
     $('printBtn').disabled = true;
     $('copyBtn').disabled = true;
 
@@ -649,6 +951,8 @@ Accept: application/json, text/event-stream
       renderDoc(state.item, state.lacuna);
       renderLacuna(state.lacuna, state.item.id);
       renderCard(state.item, state.lacuna);
+      if (state.episode) renderEpisodeStrip();
+      loadRelated(state.item);
       step(2, 'done'); step(3, 'done'); step(4, 'done');
       runline(false);
       stopTimer();
@@ -978,7 +1282,7 @@ Accept: application/json, text/event-stream
     if (img) {
       var im = document.createElement('img');
       im.src = img; im.alt = (it.name || '고문서') + ' 원문';
-      im.decoding = 'async';
+      im.decoding = 'sync'; im.loading = 'eager';
       im.addEventListener('error', function () {
         im.replaceWith(el('div', 's-note', '원문 이미지는 자료관 원본 뷰어에서 확인하세요.'));
       });
@@ -1034,6 +1338,15 @@ Accept: application/json, text/event-stream
       + '</ol>';
     sheet.appendChild(ask);
 
+    // QR — 이 카드가 가리키는 체험실 주소(순수 JS SVG, 외부 요청 0)
+    var link = deepLink(it.id);
+    state.link = link;
+    var qrBox = el('div', 's-qr');
+    qrBox.innerHTML = qrSvg(link, it.id + ' 1분 체험실 주소') +
+      '<div class="qt"><b>휴대폰으로 찍어 이어 읽기</b>이 카드의 원문·번역·빈칸 해설을 그 자리에서 다시 엽니다.<br><code>'
+      + esc(link.replace(/^https?:\/\//, '')) + '</code></div>';
+    sheet.appendChild(qrBox);
+
     var foot = el('div', 's-foot');    foot.innerHTML = '<b>출처</b> ' + esc(it.place || '') + ' · 자료ID <b>' + esc(it.id) + '</b> · 판독·번역·해제: 「고문서 한 장」 큐레이션(한국고문서자료관 소장 원문 기반)'
       + (view ? ' · <a href="' + esc(view) + '" target="_blank" rel="noopener">원본 뷰어</a>' : '')
       + (exhibit ? ' · <a href="' + esc(exhibit) + '" target="_blank" rel="noopener">전시 페이지</a>' : '')
@@ -1046,6 +1359,7 @@ Accept: application/json, text/event-stream
     sheet.appendChild(stamp);
 
     state.md = toMarkdown(it, lac, img, view, exhibit, hhmm);
+    $('pngBtn').disabled = false;
     $('printBtn').disabled = false;
     $('copyBtn').disabled = false;
     $('cardMs').textContent = 'HANDOUT · ' + it.id;
@@ -1121,6 +1435,429 @@ Accept: application/json, text/event-stream
     }
   }
 
+  // ── 함께 읽을 문서 3선 — 같은 유형 · 시대 · 소장처 ─────────────
+  function parseHits(txt) {
+    var out = [], cur = null;
+    String(txt || '').split('\n').forEach(function (line) {
+      var m = line.match(/^\s*(\d+)\.\s*\[([^\]]+)\]\s*([^·]*?)·\s*([^·]*?)·\s*(.*)$/);
+      if (m) {
+        cur = { id: m[2], year: m[3].trim(), type: m[4].trim(), title: m[5].trim(), holder: '' };
+        out.push(cur);
+        return;
+      }
+      if (!cur) return;
+      var h = line.match(/^\s+소장처:\s*(.+)$/);
+      if (h) cur.holder = h[1].trim();
+    });
+    return out;
+  }
+  function yearOf(s) { var m = String(s || '').match(/\d{4}/); return m ? parseInt(m[0], 10) : 0; }
+
+  function loadRelated(it) {
+    var pane = $('relPane');
+    if (!pane) return;
+    pane.innerHTML = '<li style="grid-column:1/-1"><p class="empty" style="margin:0">같은 유형·시대·소장처의 문서를 운영 서버에서 찾는 중…</p></li>';
+    var y = yearOf(it.year);
+    var epNum = (String(it.episode || '').match(/\d+/) || [])[0];
+    var jobs = [];
+    if (it.type) jobs.push(callTool('curation_search', { type: it.type, limit: 12 }));
+    if (y) jobs.push(callTool('curation_search', { year_from: Math.max(1000, y - 12), year_to: y + 12, limit: 12 }));
+    if (epNum) jobs.push(callTool('curation_search', { episode: epNum, limit: 12 }));
+    if (!jobs.length) {
+      pane.innerHTML = '<li style="grid-column:1/-1"><p class="empty" style="margin:0">이 문서에는 유형·연대가 적혀 있지 않아 추천 기준을 세우지 못했습니다. 위에서 다른 문서를 골라 보세요.</p></li>';
+      return;
+    }
+    Promise.all(jobs).then(function (res) {
+      var pool = {};
+      res.forEach(function (r) {
+        parseHits(r.text).forEach(function (h) { if (h.id !== it.id && !pool[h.id]) pool[h.id] = h; });
+      });
+      var list = Object.keys(pool).map(function (k) {
+        var h = pool[k], why = [], score = 0;
+        if (h.holder && it.place && h.holder === it.place) { why.push('같은 소장처'); score += 4; }
+        if (h.type && it.type && h.type === it.type) { why.push('같은 유형 · ' + h.type); score += 3; }
+        var hy = yearOf(h.year);
+        if (y && hy && Math.abs(hy - y) <= 12) { why.push('같은 시대 · ' + h.year); score += 2; }
+        if (epNum && (String(h.id).match(/^EP\.?(\d+)/) || [])[1] === String(parseInt(epNum, 10))) { why.push('같은 편'); score += 1; }
+        h.why = why.length ? why.join(' · ') : '함께 읽기';
+        h.score = score;
+        h.gap = y && hy ? Math.abs(hy - y) : 9999;
+        return h;
+      }).sort(function (a, b) { return (b.score - a.score) || (a.gap - b.gap); });
+      // 한 편(같은 소장처) 문서만 셋으로 채우지 않는다 — 다른 집안·시대로 넓혀 읽게
+      var curEp = epNum ? String(parseInt(epNum, 10)) : '';
+      function epOf(id) { var m = String(id).match(/^EP\.?(\d+)/); return m ? m[1] : ''; }
+      var picked = [], sameCount = 0;
+      list.forEach(function (h) {
+        if (picked.length >= 3) return;
+        var same = curEp && epOf(h.id) === curEp;
+        if (same && sameCount >= 1) return;
+        picked.push(h);
+        if (same) sameCount++;
+      });
+      if (picked.length < 3) list.forEach(function (h) { if (picked.length < 3 && picked.indexOf(h) < 0) picked.push(h); });
+      list = picked;
+      state.related = list;
+      if (!list.length) {
+        pane.innerHTML = '<li style="grid-column:1/-1"><p class="empty" style="margin:0">함께 읽을 만한 다른 문서를 찾지 못했습니다 — 이 문서가 유형·연대에서 드문 사례입니다.</p></li>';
+        return;
+      }
+      pane.innerHTML = '';
+      list.forEach(function (h) {
+        var li = document.createElement('li');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('data-id', h.id);
+        var why = el('span', 'why', h.why);
+        var t = el('b', null, h.id + ' — ' + trimText(h.title, 46));
+        var meta = el('span', null, [h.year, h.type, h.holder].filter(Boolean).join(' · '));
+        b.appendChild(why); b.appendChild(t); b.appendChild(meta);
+        b.addEventListener('click', function () {
+          loadDoc(h.id, null);
+          $('read').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        li.appendChild(b);
+        pane.appendChild(li);
+      });
+    }).catch(function (err) {
+      pane.innerHTML = '<li style="grid-column:1/-1"><p class="err">추천을 불러오지 못했습니다 ('
+        + esc(err && err.message || 'network') + ')</p></li>';
+    });
+  }
+
+  // ── 3D 전시관에서 온 딥링크(?ep=142) — 편의 문서 목록을 먼저 받는다 ──
+  function episodeBar(txt, on) {
+    var bar = $('epBar');
+    if (!bar) return;
+    bar.hidden = !on;
+    if (on) bar.innerHTML = txt;
+  }
+  function loadEpisode(key) {
+    episodeBar('<b>' + esc(key) + '</b> 편의 문서 목록을 운영 서버에 묻는 중…', true);
+    startTimer();
+    runline(true, '편 구성을 불러오는 중… (' + key + ')');
+    callTool('curation_episode', { episode: key, part: 'list' }).then(function (r) {
+      var lines = r.text.split('\n');
+      var head = (lines[0] || '').replace(/^\[[^\]]+\]\s*/, '');
+      var holder = (lines[1] || '').replace(/^소장처:\s*/, '').split('·')[0].trim();
+      var docs = [];
+      lines.forEach(function (line) {
+        var m = line.match(/^\s*(\d+)\.\s*\[([^\]]+)\]\s*([^·]*?)·\s*([^·]*?)·\s*(.*)$/);
+        if (m) docs.push({ n: parseInt(m[1], 10), id: m[2], year: m[3].trim(), type: m[4].trim(), title: m[5].trim() });
+      });
+      state.episode = { key: key, title: head, holder: holder, docs: docs };
+      if (!docs.length) throw new Error('이 편에서 문서를 찾지 못했습니다');
+      episodeBar('<b>' + esc(head) + '</b><br>3D 전시관에서 이어졌습니다 — 이 편의 문서 <b>' + docs.length
+        + '건</b> 가운데 첫 장을 열었습니다. 아래에서 다른 장으로 바꿀 수 있고, ④카드 아래 <b>QR</b>을 찍으면 이 자리로 다시 돌아옵니다.', true);
+      runline(false);
+      loadDoc(docs[0].id, null);
+    }).catch(function (err) {
+      runline(false);
+      episodeBar('편 정보를 불러오지 못했습니다 (' + esc(err && err.message || 'network') + ') — 위 여섯 장에서 골라 주세요.', true);
+    });
+  }
+  function renderEpisodeStrip() {
+    var box = $('epChips');
+    var ep = state.episode;
+    if (!box || !ep || !ep.docs.length) return;
+    var here = ep.docs.some(function (d) { return d.id === state.id; });
+    if (!here) { box.hidden = true; box.innerHTML = ''; return; }
+    box.innerHTML = '';
+    ep.docs.forEach(function (d) {
+      var b = el('button', 'chip');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', d.id === state.id ? 'true' : 'false');
+      b.appendChild(el('b', null, '#' + d.n + ' · ' + d.year + ' ' + d.type));
+      b.appendChild(el('span', null, trimText(d.title, 30)));
+      b.addEventListener('click', function () { loadDoc(d.id, null); });
+      box.appendChild(b);
+    });
+    box.hidden = false;
+  }
+
+  // ── 카드뉴스 PNG — 브라우저 Canvas 1080×1350 (외부 전송 0) ────
+  var CW = 1080, CH = 1350;
+  var F_SERIF = '"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif';
+  var F_SANS = '"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif';
+  var F_MONO = 'ui-monospace,SFMono-Regular,Menlo,monospace';
+  function setFont(g, size, weight, fam) { g.font = (weight || 500) + ' ' + Math.round(size) + 'px ' + (fam || F_SANS); }
+  function breakLong(g, word, maxW) {
+    var out = [], cur = '';
+    for (var i = 0; i < word.length; i++) {
+      var t = cur + word.charAt(i);
+      if (cur && g.measureText(t).width > maxW) { out.push(cur); cur = word.charAt(i); } else cur = t;
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+  function wrapLines(g, text, maxW) {
+    var out = [];
+    String(text == null ? '' : text).split('\n').forEach(function (para) {
+      para = para.replace(/\s+/g, ' ').trim();
+      if (!para) return;
+      var cur = '';
+      para.split(' ').forEach(function (w) {
+        var t = cur ? cur + ' ' + w : w;
+        if (g.measureText(t).width <= maxW) { cur = t; return; }
+        if (cur) { out.push(cur); cur = ''; }
+        if (g.measureText(w).width <= maxW) { cur = w; return; }
+        var parts = breakLong(g, w, maxW);
+        for (var i = 0; i < parts.length - 1; i++) out.push(parts[i]);
+        cur = parts[parts.length - 1] || '';
+      });
+      if (cur) out.push(cur);
+    });
+    return out;
+  }
+  function paraH(g, text, maxW, lh, maxLines) {
+    return Math.min(maxLines, wrapLines(g, text, maxW).length) * lh;
+  }
+  function drawPara(g, text, x, y, maxW, size, lh, color, maxLines, fam, weight) {
+    setFont(g, size, weight, fam);
+    g.fillStyle = color; g.textAlign = 'left';
+    var lines = wrapLines(g, text, maxW), cut = lines.length > maxLines;
+    if (cut) lines = lines.slice(0, maxLines);
+    for (var i = 0; i < lines.length; i++) {
+      var s = lines[i];
+      if (cut && i === lines.length - 1) {
+        while (s.length > 1 && g.measureText(s + '…').width > maxW) s = s.slice(0, -1);
+        s += '…';
+      }
+      g.fillText(s, x, y + size * 0.86 + i * lh);
+    }
+    return y + lines.length * lh;
+  }
+  function loadImgCORS(url) {
+    return new Promise(function (res) {
+      if (!url) return res(null);
+      var im = new Image(), done = false;
+      var to = setTimeout(function () { if (!done) { done = true; res(null); } }, 9000);
+      im.crossOrigin = 'anonymous';
+      im.onload = function () { if (done) return; done = true; clearTimeout(to); res(im); };
+      im.onerror = function () { if (done) return; done = true; clearTimeout(to); res(null); };
+      im.src = url;
+    });
+  }
+  function ymd() { var d = new Date(); return d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2); }
+
+  function renderCardCanvas(it, lac, img) {
+    var cv = document.createElement('canvas');
+    cv.width = CW; cv.height = CH;
+    var g = cv.getContext('2d');
+    var M = 82, W = CW - M * 2, y = 118;
+    var grd = g.createLinearGradient(0, 0, CW, CH);
+    grd.addColorStop(0, '#FCF7EC'); grd.addColorStop(.55, '#F3E8D4'); grd.addColorStop(1, '#E9DABE');
+    g.fillStyle = grd; g.fillRect(0, 0, CW, CH);
+    var seed = 20261204;
+    function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    g.fillStyle = 'rgba(120,96,60,.05)';
+    for (var i = 0; i < 4200; i++) g.fillRect(rnd() * CW, rnd() * CH, 2, 2);
+    g.strokeStyle = 'rgba(150,118,70,.5)'; g.lineWidth = 3; g.strokeRect(30, 30, CW - 60, CH - 60);
+    g.strokeStyle = 'rgba(150,118,70,.28)'; g.lineWidth = 1; g.strokeRect(46, 46, CW - 92, CH - 92);
+
+    // 미검토 초안 도장 — 臒은 워터마크로 먼저 찍고 글자를 그 위에 올린다
+    g.save();
+    g.translate(CW - M - 88, CH - 292);
+    g.rotate(-8 * Math.PI / 180);
+    g.globalAlpha = 0.19;
+    g.strokeStyle = '#B2402C'; g.lineWidth = 4;
+    g.strokeRect(-58, -58, 116, 116);
+    setFont(g, 23, 600, F_SERIF); g.fillStyle = '#B2402C'; g.textAlign = 'center';
+    g.fillText('미검토', 0, -4); g.fillText('초안', 0, 30);
+    g.restore();
+    g.globalAlpha = 1;
+    g.textAlign = 'left';
+
+    // 머리
+    setFont(g, 21, 500, F_SERIF); g.fillStyle = '#6b5230'; g.textAlign = 'left';
+    g.fillText('「고문서 한 장」 · 전시 해설 카드', M, y);
+    setFont(g, 20, 500, F_MONO); g.fillStyle = '#8a6b3f'; g.textAlign = 'right';
+    g.fillText(it.id, CW - M, y);
+    y += 20;
+    g.strokeStyle = 'rgba(150,118,70,.45)'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(M, y); g.lineTo(CW - M, y); g.stroke();
+    y += 66;
+
+    // 제목 · 부제
+    setFont(g, 46, 600, F_SERIF);
+    y = drawPara(g, it.name || it.id, M, y, W, 46, 62, '#1b1610', 2, F_SERIF, 600);
+    var sub = [it.year, it.type, it.place].filter(Boolean).join(' · ') + (it.typeDesc ? ' — ' + it.typeDesc : '');
+    y = drawPara(g, sub, M, y + 4, W, 23, 34, '#6a5637', 2) + 16;
+
+    // 사진 + 현대어
+    var imgW = 300, imgH = 342, rightX = M + imgW + 34, rightW = W - imgW - 34, rowY = y;
+    if (img) {
+      g.fillStyle = '#EADDC6'; g.fillRect(M, rowY, imgW, imgH);
+      var r = Math.min(imgW / img.width, imgH / img.height);
+      var dw = img.width * r, dh = img.height * r;
+      g.drawImage(img, M + (imgW - dw) / 2, rowY + (imgH - dh) / 2, dw, dh);
+    } else {
+      g.fillStyle = '#EFE4CE'; g.fillRect(M, rowY, imgW, imgH);
+      setFont(g, 20, 400, F_SANS); g.fillStyle = '#8a7350'; g.textAlign = 'center';
+      g.fillText('원문 이미지', M + imgW / 2, rowY + imgH / 2 - 8);
+      g.fillText('(원본 뷰어에서)', M + imgW / 2, rowY + imgH / 2 + 26);
+      g.textAlign = 'left';
+    }
+    g.strokeStyle = 'rgba(120,96,60,.45)'; g.lineWidth = 2; g.strokeRect(M, rowY, imgW, imgH);
+    setFont(g, 16, 600, F_MONO); g.fillStyle = '#8a6b3f';
+    g.fillText('현대어로는', rightX, rowY + 18);
+    drawPara(g, firstSentences(it.translation, 2) || it.summary || '', rightX, rowY + 32, rightW, 25, 38, '#2c241a', 7);
+    y = rowY + imgH + 24;
+
+    // 원문 한 줄 인용
+    var quote = trimText((it.original || '').split('\n')[0] || '', 100);
+    if (quote) {
+      setFont(g, 27, 500, F_SERIF);
+      var ql = wrapLines(g, '“' + quote + '”', W - 64);
+      var shown = Math.min(ql.length, 3);
+      var qh = shown * 38 + 24;
+      g.fillStyle = 'rgba(224,180,120,.22)'; g.fillRect(M, y, W, qh);
+      g.fillStyle = '#B8873F'; g.fillRect(M, y, 6, qh);
+      g.fillStyle = '#1f1913'; g.textAlign = 'left';
+      for (var k = 0; k < shown; k++) {
+        var s = ql[k];
+        if (k === shown - 1 && ql.length > shown) s = s.slice(0, -1) + '…';
+        g.fillText(s, M + 28, y + 20 + 27 * 0.86 + k * 38);
+      }
+      y += qh + 22;
+    }
+
+    var fTop = CH - 216, limit = fTop - 18;
+    function block(label, text, maxLines, size, lh) {
+      if (!text) return;
+      size = size || 25; lh = lh || 38;
+      setFont(g, size, 400, F_SANS);
+      var h = 21 + paraH(g, text, W, lh, maxLines) + 13;
+      if (y + h > limit) return;
+      setFont(g, 16, 600, F_MONO); g.fillStyle = '#8a6b3f'; g.textAlign = 'left';
+      g.fillText(label, M, y + 13);
+      y += 21;
+      y = drawPara(g, text, M, y, W, size, lh, '#2c241a', maxLines) + 13;
+    }
+    block('이야기', trimText(it.story, 170), 2);
+    block('이 문서가 보여주는 것', trimText(it.summary || firstSentences(it.note, 1), 220), 2);
+
+    // 빈칸 복원
+    var lacInfo = null;
+    if (lac && !lac.none && lac.items.length) {
+      lac.items.forEach(function (x) { if (!lacInfo && x.cands.length) lacInfo = x; });
+      if (!lacInfo) lacInfo = { none: '이 문서의 □ 자리는 근거가 부족해 후보를 내지 않았습니다 — 원문 이미지를 보고 사람이 판독할 자리입니다.' };
+    }
+    if (lacInfo) {
+      var ltxt = lacInfo.cands
+        ? (lacInfo.ctx || lacInfo.where || '') + ' → ' + lacInfo.cands[0].ch
+          + ' (신뢰도 ' + lacInfo.cands[0].level + ' ' + lacInfo.cands[0].score + ') · '
+          + trimText(lacInfo.cands[0].reasons[0] || '', 90)
+        : lacInfo.none;
+      setFont(g, 22, 400, F_SANS);
+      var lh = 24 + paraH(g, ltxt, W - 46, 32, 3) + 20;
+      if (y + lh > limit) { /* 자리가 모자라면 빈칸 상자를 다음 카드로 */ } else {
+        g.fillStyle = 'rgba(255,255,255,.42)'; g.fillRect(M, y, W, lh);
+        g.setLineDash([8, 6]); g.strokeStyle = 'rgba(120,96,60,.55)'; g.lineWidth = 2;
+        g.strokeRect(M, y, W, lh); g.setLineDash([]);
+        setFont(g, 15, 600, F_MONO); g.fillStyle = '#7d5f37';
+        g.fillText('빈칸 복원 — 미확정 가설', M + 22, y + 25);
+        drawPara(g, ltxt, M + 22, y + 34, W - 46, 22, 32, '#3a3022', 3);
+        y += lh + 20;
+      }
+    }
+
+    // 생각해 볼 질문
+    var q1 = '이 문서를 쓴 사람은 누구이고, 무엇을 남기려 했을까요?';
+    var q2 = '이 문서가 없었다면 우리가 알 수 없었던 사실은 무엇일까요?';
+    setFont(g, 22, 400, F_SANS);
+    var qh = 34 + paraH(g, q1, W - 62, 32, 2) + paraH(g, q2, W - 62, 32, 2) + 12;
+    if (y + qh <= limit) {
+      g.fillStyle = 'rgba(255,255,255,.34)'; g.fillRect(M, y, W, qh);
+      g.strokeStyle = 'rgba(150,118,70,.34)'; g.lineWidth = 1.5; g.strokeRect(M, y, W, qh);
+      setFont(g, 15, 600, F_MONO); g.fillStyle = '#8a6b3f';
+      g.fillText('생각해 볼 질문', M + 24, y + 24);
+      setFont(g, 22, 400, F_SANS); g.fillStyle = '#a97c3c';
+      g.fillText('?', M + 24, y + 58);
+      g.fillText('?', M + 24, y + 58 + 32);
+      var yy = drawPara(g, q1, M + 44, y + 34, W - 62, 22, 32, '#3a3022', 2);
+      drawPara(g, q2, M + 44, yy, W - 62, 22, 32, '#3a3022', 2);
+      y += qh;
+    }
+
+    // 꼬리말 + QR
+    g.strokeStyle = 'rgba(150,118,70,.45)'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(M, fTop); g.lineTo(CW - M, fTop); g.stroke();
+    var qrBoxPx = 132, qx = CW - M - qrBoxPx, qy = fTop + 26, qm = null;
+    try { qm = QR.encode(state.link || deepLink(it.id)); } catch (e) { qm = null; }
+    if (qm) {
+      setFont(g, 14, 600, F_MONO); g.fillStyle = '#8a6b3f'; g.textAlign = 'center';
+      g.fillText('찍으면 이 문서의 체험실', qx + qrBoxPx / 2, qy - 10);
+      var n = qm.size;
+      var cell = Math.max(2, Math.floor(qrBoxPx / (n + 4)));
+      var real = cell * (n + 4), ox = qx + Math.floor((qrBoxPx - real) / 2), oy = qy + Math.floor((qrBoxPx - real) / 2);
+      g.fillStyle = '#fff'; g.fillRect(ox, oy, real, real);
+      g.fillStyle = '#1a140c';
+      for (var ry = 0; ry < n; ry++) for (var rx = 0; rx < n; rx++) {
+        if (qm.grid[ry][rx]) g.fillRect(ox + cell * (rx + 2), oy + cell * (ry + 2), cell, cell);
+      }
+      g.strokeStyle = 'rgba(120,96,60,.35)'; g.lineWidth = 1; g.strokeRect(ox - 0.5, oy - 0.5, real + 1, real + 1);
+      g.textAlign = 'left';
+    }
+    var footW = qm ? W - qrBoxPx - 34 : W;
+    setFont(g, 15, 600, F_MONO); g.fillStyle = '#8a6b3f';
+    g.fillText('출처', M, fTop + 32);
+    drawPara(g, (it.place || '') + ' · 자료ID ' + it.id
+      + ' · 판독 · 번역 · 해제: 「고문서 한 장」 큐레이션(한국고문서자료관 소장 원문 기반)',
+      M, fTop + 40, footW, 18, 27, '#4c3c24', 2);
+    var now = new Date();
+    drawPara(g, '이 카드는 archive-tools MCP 운영 서버 응답(' + it.id + ')으로 '
+      + now.getFullYear() + '.' + ('0' + (now.getMonth() + 1)).slice(-2) + '.' + ('0' + now.getDate()).slice(-2)
+      + ' ' + ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2)
+      + '에 생성했습니다. 판독은 사람 대조 전 초안이며, 인용 전 원문 이미지 검토가 필요합니다.',
+      M, fTop + 108, footW, 17, 25, '#8a6b3f', 3);
+    return cv;
+  }
+
+  var pngBusy = false;
+  function downloadPNG() {
+    if (!state.item || pngBusy) return;
+    pngBusy = true;
+    var btn = $('pngBtn'), it = state.item, lac = state.lacuna;
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = '카드를 그리는 중…';
+    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    ready.then(function () { return loadImgCORS(imageFromLinks(it.links || [])); }).then(function (img) {
+      var cv = null, err = null;
+      try { cv = renderCardCanvas(it, lac, img); } catch (e) { err = e; }
+      if (!cv && img) { try { cv = renderCardCanvas(it, lac, null); } catch (e2) { err = e2; } }
+      if (!cv) throw err || new Error('카드 그리기 실패');
+      return new Promise(function (res, rej) {
+        function save(url) {
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = '고문서한장_' + String(it.id).replace(/[^0-9A-Za-z]/g, '') + '_' + ymd() + '.png';
+          document.body.appendChild(a); a.click(); a.remove();
+          res(url);
+        }
+        try {
+          if (cv.toBlob) {
+            cv.toBlob(function (b) {
+              if (!b) { try { save(cv.toDataURL('image/png')); } catch (e) { rej(e); } return; }
+              save(URL.createObjectURL(b));
+            }, 'image/png');
+          } else save(cv.toDataURL('image/png'));
+        } catch (e) { rej(e); }
+      });
+    }).then(function (url) {
+      btn.textContent = 'PNG 저장됨 ✓';
+      setTimeout(function () { btn.textContent = '카드 이미지 저장 (PNG)'; }, 2400);
+      if (url && /^blob:/.test(url)) setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 8000);
+    }).catch(function (e) {
+      btn.textContent = '카드 이미지 저장 (PNG)';
+      alert('PNG를 만들지 못했습니다 — ' + (e && e.message ? e.message : '알 수 없는 이유')
+        + '\n「인쇄 · PDF로 저장」으로도 같은 카드를 A4 한 장으로 받을 수 있습니다.');
+    }).then(function () {
+      pngBusy = false;
+      btn.removeAttribute('aria-busy');
+    });
+  }
+
   // ── 버튼 ─────────────────────────────────────────────────
   $('searchForm').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -1193,6 +1930,17 @@ Accept: application/json, text/event-stream
   }
 
   $('printBtn').addEventListener('click', function () { window.print(); });
+  $('pngBtn').addEventListener('click', downloadPNG);
+  (function copyEndpoint() {
+    var btn = $('copyEpBtn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var txt = ($('epUrl').textContent || '').trim();
+      var done = function () { btn.textContent = '복사됨 ✓'; setTimeout(function () { btn.textContent = '주소 복사'; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt, done); });
+      else fallbackCopy(txt, done);
+    });
+  })();
   $('copyBtn').addEventListener('click', function () {
     var btn = this;
     var txt = state.md || '';
@@ -1218,6 +1966,7 @@ Accept: application/json, text/event-stream
       q[decodeURIComponent(i < 0 ? kv : kv.slice(0, i))] = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
     });
     if (q.id) { loadDoc(q.id, null); return; }
+    if (q.ep) { loadEpisode(q.ep); return; }
     if (q.q) { $('q').value = q.q; $('searchForm').dispatchEvent(new Event('submit', { cancelable: true })); }
   })();
 })();
