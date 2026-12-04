@@ -773,7 +773,7 @@ Accept: application/json, text/event-stream
 
   <section class="panel quizpanel noprint" id="quiz" aria-labelledby="h-quiz">
     <div class="phead"><h2 id="h-quiz">＋ 빈칸 추론 퀴즈 — 내가 먼저 맞혀 보기</h2><span class="note" id="quizMs">CURATION_LACUNA · v1.7.0</span></div>
-    <p class="pnote">고문서의 <b>□ 자리</b>에 들어갈 글자를 먼저 골라 보세요. 답을 내는 순간 운영 서버의 <code>curation_lacuna</code>(v1.7.0)가 같은 자리에 붙인 <b>1순위 후보·신뢰도·근거 채널(①~⑩)</b>과 대조하고, 왜 그 글자인지 보여 줍니다. 여덟 문서 모두 실제 응답에서 가져왔고, <b>정답은 코드에 박아 두지 않고</b> 퀴즈를 시작할 때 서버에 다시 물어 정합니다. 입력한 글자는 브라우저를 떠나지 않으며, 서버로 가는 것은 이 문서들의 ID뿐입니다.</p>
+    <p class="pnote">고문서의 <b>□ 자리</b>에 들어갈 글자를 먼저 골라 보세요. 답을 내는 순간 운영 서버의 <code>curation_lacuna</code>(v1.7.0)가 같은 자리에 붙인 <b>1순위 후보·신뢰도·10채널 근거(①~⑩)</b>와 대조하고, 왜 그 글자인지 보여 줍니다. 여덟 문서 모두 실제 응답에서 가져왔고, <b>정답은 코드에 박아 두지 않고</b> 퀴즈를 시작할 때 서버에 다시 물어 정합니다. 입력한 글자는 브라우저를 떠나지 않으며, 서버로 가는 것은 이 문서들의 ID뿐입니다.</p>
 
     <div id="quizIntro" class="qintro">
       <div class="qmodes">
@@ -3413,7 +3413,12 @@ Accept: application/json, text/event-stream
       + '<button class="btn" type="button" id="qCopy">결과 복사</button>'
       + '<button class="btn ghost" type="button" id="qQuit2">퀴즈 접기</button>';
     done.appendChild(acts);
-    $('qAgain').addEventListener('click', qStart);
+    $('qAgain').addEventListener('click', function () {
+      quiz.fetched = false;
+      quiz.data = {};
+      qStart();
+      tourScroll('#quiz');
+    });
     $('qCopy').addEventListener('click', function () {
       var btn = this;
       var lines = ['「고문서 한 장」 빈칸 추론 퀴즈 — ' + c.ok + '/' + n + ' 정답 (정답률 ' + acc + '% · ' + score + '/' + max + '점)'];
