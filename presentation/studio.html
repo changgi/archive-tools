@@ -770,7 +770,8 @@ Accept: application/json, text/event-stream
 
   // 이 문서의 딥링크 — 지금 열린 주소를 그대로 씨서 QR·공유에 쓴다
   function deepLink(id) {
-    var base = /^https?:/.test(location.protocol)
+    // 인쇄·QR에는 https 주소를 쓴다 — 배포 호스트가 http로 열려도 스캔한 기기가 경고 없이 열리도록
+    var base = location.protocol === 'https:'
       ? location.origin + location.pathname
       : 'https://changgi.github.io/archive-tools/presentation/studio.html';
     return base + '?id=' + encodeURIComponent(id);
