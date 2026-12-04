@@ -201,7 +201,7 @@ details.more p{font-size:12.5px;line-height:1.9;color:var(--paper-2);margin:6px 
 
 /* 오른쪽 — 카드 */
 .studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:18px;align-items:start}
-.cardcol{position:sticky;top:16px}
+.cardcol{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
 .cardcol .phead h2{font-size:16px}
 .cardacts{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
 .sheet{position:relative;background:linear-gradient(168deg,#FBF5E7,#F1E6D0 58%,#EADCC2);
