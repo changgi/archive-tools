@@ -920,8 +920,10 @@ Accept: application/json, text/event-stream
     return out;
   }
 
+  var loadSeq = 0;
   function loadDoc(id, btn) {
     if (!id) return;
+    var mySeq = ++loadSeq;   // 빠르게 여러 장을 눌러도 늦게 온 응답이 화면을 덮지 않게
     startTimer();
     state.id = id;
     Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (c) {
@@ -944,6 +946,7 @@ Accept: application/json, text/event-stream
     var tLac = callTool('curation_lacuna', { id: id, max_candidates: 3 });
 
     Promise.all([tItem, tLac]).then(function (r) {
+      if (mySeq !== loadSeq) return;
       state.times.item = r[0].ms; state.times.lacuna = r[1].ms;
       $('readMs').textContent = 'CURATION_ITEM · ' + r[0].ms + 'ms';
       $('lacMs').textContent = 'CURATION_LACUNA · ' + r[1].ms + 'ms';
@@ -959,6 +962,7 @@ Accept: application/json, text/event-stream
       stopTimer();
       paintTimeline();
     }).catch(function (err) {
+      if (mySeq !== loadSeq) return;
       runline(false);
       var msg = err && err.message ? err.message : 'network';
       $('docPane').innerHTML = '<p class="err"><b>지금은 서버에 닿지 못했습니다</b> (' + esc(msg) + ')<br>'
@@ -1468,7 +1472,9 @@ Accept: application/json, text/event-stream
       pane.innerHTML = '<li style="grid-column:1/-1"><p class="empty" style="margin:0">이 문서에는 유형·연대가 적혀 있지 않아 추천 기준을 세우지 못했습니다. 위에서 다른 문서를 골라 보세요.</p></li>';
       return;
     }
+    var myId = it.id;
     Promise.all(jobs).then(function (res) {
+      if (state.id !== myId) return;   // 그새 다른 문서로 넘어갔으면 버린다
       var pool = {};
       res.forEach(function (r) {
         parseHits(r.text).forEach(function (h) { if (h.id !== it.id && !pool[h.id]) pool[h.id] = h; });
