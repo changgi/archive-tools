@@ -78,10 +78,24 @@ const linkBlock = (d, ep) => {
   return rows.filter(Boolean).join('\n');
 };
 
+// 소장처 — 문서의 편 메타데이터에서 그대로 가져온다(지어내지 않는다). 빠지면 첫 줄에도 함께 실어,
+// 도구 응답을 짧게 줄여 읽어도 소장처가 사라지지 않게 한다.
+const placeOf = (d, ep) => {
+  const e = ep || episodeOf(d);
+  const parts = [];
+  if (e && e.collection) parts.push(e.collection);
+  if (e && e.kind) parts.push(e.kind);
+  if (e && e.region) parts.push(e.region);
+  if (parts.length) return parts.join(' · ');
+  if (d.place) return d.place;
+  return '한국고문서자료관(한국학중앙연구원) 수집 자료 — 세부 소장 문중 미기재';
+};
+
 const head = (d) => {
   const ep = episodeOf(d);
   const where = ep ? ep.ep : `${d.slug}(번호 전 예시)`;
-  return `[${docRef(d)}] ${where} · ${d.year || '연도 미상'} · ${d.type || '유형 미상'}${d.persons.length ? ' · ' + d.persons.join(', ') : ''}`;
+  return `[${docRef(d)}] ${where} · ${d.year || '연도 미상'} · ${d.type || '유형 미상'}${d.persons.length ? ' · ' + d.persons.join(', ') : ''}`
+    + (ep && ep.collection ? ` · 소장처 ${ep.collection}` : '');
 };
 
 function itemBody(d, part, maxChars) {
@@ -89,7 +103,7 @@ function itemBody(d, part, maxChars) {
   const rows = [];
   rows.push(head(d));
   rows.push(`문서명: ${d.title}`);
-  if (ep) rows.push(`소장처: ${ep.collection}${ep.kind ? ` · ${ep.kind}` : ''}${ep.region ? ` · ${ep.region}` : ''}`);
+  rows.push(`소장처: ${placeOf(d, ep)}`);
   if (d.persons.length) rows.push(`인물: ${d.persons.join('; ')}`);
   if (d.tdesc) rows.push(`유형 설명: ${d.tdesc}`);
   if (d.shared) rows.push(`※ ${d.shared}`);
@@ -342,7 +356,7 @@ const handler = createMcpHandler(
           const ep = episodeOf(d);
           const ex = excerpt(d.story || d.summary || d.translation, toks[0] || '', 150);
           return `${k + 1}. [${docRef(d)}] ${d.year || '연도 미상'} · ${d.type || '유형 미상'} · ${d.title}`
-            + (ep ? `\n   소장처: ${ep.collection}` : '')
+            + (ep && ep.collection ? `\n   소장처: ${ep.collection}` : `\n   소장처: ${placeOf(d, ep)}`)
             + (ex ? `\n   ${ex}` : '');
         });
         const modeNote = (r.mode === 'any' ? '\n※ 모든 낱말이 함께 든 문서가 없어, 하나라도 든 문서를 보여 줍니다.' : '')
@@ -355,7 +369,7 @@ const handler = createMcpHandler(
 
     // ── 2. 문서 상세 ─────────────────────────────────────────────────
     server.tool('curation_item',
-      '큐레이션 문서 한 건의 전문 — 판독(이미지에서 읽은 글자) · 원문 · 번역 · 해제 · 요약 · 이야기와 전시 웹페이지 · 수업 활동지 · 카드뉴스 · IIIF · 원본 뷰어 링크까지. id는 자료ID 또는 "EP.17#3"(편#순서). part로 읽기/이야기/메타만 골라 받을 수 있다.',
+      '큐레이션 문서 한 건의 전문 — 소장처(문중·기관 · 유형 · 지역) · 판독(이미지에서 읽은 글자) · 원문 · 번역 · 해제 · 요약 · 이야기와 전시 웹페이지 · 수업 활동지 · 카드뉴스 · IIIF · 원본 뷰어 링크까지. id는 자료ID 또는 "EP.17#3"(편#순서). part로 읽기/이야기/메타만 골라 받을 수 있다.',
       {
         id: z.string().describe('자료ID(G002+AKS+…) 또는 "EP.17#3" · "dongnakdang#2"'),
         part: looseSchema('all=전문 · reading=판독·원문·번역·해제 · story=이야기·캡션 · meta=머리 정보와 링크만', 'all'),
@@ -510,7 +524,7 @@ const handler = createMcpHandler(
 
     // ── 8. 빈칸(□) 추정 후보 ───────────────────────────────────────
     server.tool('curation_lacuna',
-      '고문서 훼손 빈칸(□)의 추정 후보 — 원문은 그대로 두고 근거 · 신뢰도 · 출처(EP.xx#y) · 원문 이미지 주소를 함께 낸다. 근거는 ① 관용구·서간 투식 ② 날짜·간지·관직·수량 정형 ③ 경전 인용 ④ 같은 데이터셋 다른 문서와의 문맥 교차 ⑤ 원문 이미지(사람 확인) ⑥ 잔획·부수 단서(partial_clue) ⑦ 문서 내부 대조(같은 문서의 판독문·국역·연호+문서 연도) ⑧ 동일 편·문서 교차(같은 문서·같은 편에 그 글자가 든 구절이 글자 그대로 있는지) ⑩ 국역·해제 대조(문서의 국역·해제가 그 자리를 어떤 말로 옮겼는지 — 그 말에 맞는 한자 정형이 있을 때만, 국역이 비면 내지 않는다). id로 문서 하나("EP.02#2"), ids로 여러 문서를 한 번에("EP.02#2,EP.39#1"), ep로 편 하나("145")의 □ 있는 문서 요약, text로 임의의 한문(□ 포함, 2,000자 이하)을 즉시 추론한다 — text는 코퍼스 748건을 기준으로 대조하고 doc_type(선택)으로 규칙을 좁혀다. partial_clue로 보이는 부수·변방(氵·亻·訁·辶·日·木·心·艹 등)이나 이름(삼수변·사람인변), 총획(10획)을 주면 그 단서에 맞는 글자를 후보 앞에 놓는다 — 맞는 후보가 없으면 끼워 맞추지 않고 단서 불일치를 밝힌다. 후보를 내지 않은 자리에는 이유(⑨ 훼손 과다·인명·지명·초서·한글·수량·서식·앵커 없음·근거 부족)를 붙인다. 결과는 “미확정 참고용 가설”이며 원문 판독이 아니다. 예: curation_lacuna(id="EP.02#2") → 二十□行 의 후보 日(높음). curation_lacuna(ids="EP.02#2,EP.39#1") → 문서마다 최우선 후보와 합계. curation_lacuna(text="兼□□使爲差定事") → 防禦(높음). curation_lacuna(text="承□院", partial_clue="氵") → 단서 불일치 안내.',
+      '고문서 훼손 빈칸(□)의 추정 후보 — 원문은 그대로 두고 근거 · 신뢰도 · 출처(EP.xx#y) · 원문 이미지 주소를 함께 낸다. 근거는 ① 관용구·서간 투식 ② 날짜·간지·관직·수량 정형 ③ 경전 인용 ④ 같은 데이터셋 다른 문서와의 문맥 교차 ⑤ 원문 이미지(사람 확인) ⑥ 잔획·부수 단서(partial_clue) ⑦ 문서 내부 대조(같은 문서의 판독문·국역·연호+문서 연도) ⑧ 동일 편·문서 교차(같은 문서·같은 편에 그 글자가 든 구절이 글자 그대로 있는지) ⑩ 국역·해제 대조(문서의 국역·해제가 그 자리를 어떤 말로 옮겼는지 — 그 말에 맞는 한자 정형이 있을 때만, 국역이 비면 내지 않는다). id로 문서 하나("EP.02#2"), ids로 여러 문서를 한 번에("EP.02#2,EP.39#1"), ep로 편 하나("145")의 □ 있는 문서 요약, text로 임의의 한문(□ 포함, 2,000자 이하)을 즉시 추론한다 — text는 코퍼스 748건을 기준으로 대조하고 doc_type(선택)으로 규칙을 좁혀다. partial_clue로 보이는 부수·변방(氵·亻·訁·辶·日·木·心·艹 등)이나 이름(삼수변·사람인변), 총획(10획)을 주면 그 단서에 맞는 글자를 후보 앞에 놓는다 — 맞는 후보가 없으면 끼워 맞추지 않고 단서 불일치를 밝힌다. 후보를 내지 않은 자리에는 이유(⑨ 훼손 과다·인명·지명·초서·한글·수량·서식·앵커 없음·근거 부족)를 붙인다. 결과는 “미확정 참고용 가설”이며 원문 판독이 아니다. 빈칸마다 위치를 한 가지 문장으로 고정해 낸다 — `위치: 원문 31번째 글자부터 1글자 · slot_index_1based=1 (총 2자리)`(판독문이면 ‘판독문 N번째 글자부터’). 같은 자리를 다시 불러도 이 문구는 달라지지 않으니, 답에는 이 문장을 그대로 옮겨 쓴다. 예: curation_lacuna(id="EP.02#2") → 二十□行 의 후보 日(높음). curation_lacuna(ids="EP.02#2,EP.39#1") → 문서마다 최우선 후보와 합계. curation_lacuna(text="兼□□使爲差定事") → 防禦(높음). curation_lacuna(text="承□院", partial_clue="氵") → 단서 불일치 안내.',
       {
         id: z.string().default('').describe('문서 ID — 자료ID 또는 "EP.02#2"(편#순서). 비우면 ids·ep·text로 넘어간다'),
         ids: listSchema('여러 문서를 한 번에 — 쉼표로 나열("EP.02#2,EP.39#1") 또는 문자열 배열. 문서마다 빈칸·최우선 후보를 한 줄로 주고 끝에 합계(후보 있음/없음·신뢰도 분포)를 낸다. 최대 20건(max_docs)'),

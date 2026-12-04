@@ -17,6 +17,13 @@ import { oneLine } from './text.js';
 
 export const LACUNA_WARNING = '※ 미확정 참고용 가설이며 원문 판독이 아닙니다 — 원문 이미지 대조와 사람 검토 없이 인용·전시·간행에 쓰지 않는다.';
 export const LACUNA_FOOTNOTE = '※ 원문의 □는 지우거나 덮어쓰지 않았습니다. 후보는 근거와 신뢰도를 붙인 가설일 뿐이며, ⑤ 원문 이미지에서 필획을 확인하기 전에는 확정으로 쓰지 마세요.';
+
+// ── 빈칸 자리의 정본 표기 ────────────────────────────────────────────────
+//   같은 자리를 부를 때마다 말이 달라지지 않도록, 글자 오프셋(1부터)과 자리 번호를
+//   한 가지 문장으로 고정한다. 예: '원문 31번째 글자부터 1글자 · slot_index_1based=1 (총 2자리)'
+const fieldLabel = (f) => (f === 'read' ? '판독문' : '원문');
+export const charSpan = (it) => `${fieldLabel(it.field)} ${it.offset + 1}번째 글자부터 ${it.run}글자`;
+export const slotPos = (it, no, total) => `${charSpan(it)} · slot_index_1based=${no} (총 ${total}자리)`;
 export const BOXES = '□▢';
 export const LACUNA_FIELDS = ['original', 'read', 'all'];
 export const MAX_QUERY_TEXT = 2000;   // 임의 텍스트(text=) 입력 상한 — 넘으면 한국어 안내로 거부
@@ -1530,6 +1537,7 @@ export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3
   if (first && first.image.viewer) head.push(`⑤ 자료관 뷰어: ${first.image.viewer}`);
   head.push('');
   const body = [];
+  let slotNo = 0;
   items.forEach((it, i) => {
     const n = i + 1;
     const tag = field.includes('+') ? `[${it.field}] ` : '';
@@ -1537,13 +1545,16 @@ export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3
       body.push(`${n}) ${tag}${it.line}번째 줄 ${it.col}번째 글자 · 연속 ${it.run}자 — ${it.warnings[0]}`);
       return;
     }
+    slotNo += 1;
     const detail = i < detailLimit;
     if (!detail) {
       const best = it.candidates[0];
-      body.push(`${n}) ${tag}${it.line}번째 줄 ${it.col}번째 글자 · ${it.run}자: ${best ? `${best.text}(${best.confidence})` : `후보 없음 — ${(it.unresolved_reason || {}).code ? (it.unresolved_reason.label || '').split(' — ')[0] : ''}`}`);
+      body.push(`${n}) ${tag}${it.line}번째 줄 ${it.col}번째 글자 · ${it.run}자: ${best ? `${best.text}(${best.confidence})` : `후보 없음 — ${(it.unresolved_reason || {}).code ? (it.unresolved_reason.label || '').split(' — ')[0] : ''}`}`
+        + ` · ${charSpan(it)}`);
       return;
     }
     body.push(`${n}) ${tag}${it.line}번째 줄 ${it.col}번째 글자 · 연속 ${it.run}자`);
+    body.push(`   위치: ${slotPos(it, slotNo, real)}`);
     body.push(`   문맥: ${it.snippet}`);
     if (it.doc_note_hint) body.push(`   해제 단서: ${shortDoc(it.doc_note_hint, 200)}`);
     const cands = it.candidates.slice(0, maxCandidates);
@@ -1663,7 +1674,7 @@ function lacunaBatchText({ idList, docs, docRef, findDoc, field, fieldNote, othe
         : best.internal && best.internal.length ? ` · 근거 ⑦ ${best.internal[0].source}`
           : best.rules.length ? ` · 근거 ${best.rules[0].id}`
             : best.corpus.length ? ` · 근거 ④ 코퍼스 ${best.corpus.length}건` : '') : '';
-      lines.push(`   - ${it.line}번째 줄 ${it.col}번째 글자(${it.run}자): ${it.snippet}`
+      lines.push(`   - ${it.line}번째 줄 ${it.col}번째 글자(${it.run}자) · ${charSpan(it)}: ${it.snippet}`
         + (best ? ` → ${best.text}(${best.confidence} ${best.score})${ev}` : ` → 후보 없음(${it.unresolved_reason ? it.unresolved_reason.label.split(' — ')[0] : '사람이 원문 이미지로 판독'})`));
     }
     if (real.length > 3) {

@@ -1966,7 +1966,8 @@ def render_markdown(result: dict, summary: dict, meta: dict, md_limit: int, md_a
         w(f"### {i}. `{it['doc']}` — {d.get('title', '')}")
         w("")
         w(f"- 유형 {d.get('type', '') or '—'} · 연도 {d.get('year', '—')} · 빈칸 {it['run']}자 "
-          f"(`{it['field']}` {it['line']}번째 줄 {it['col']}번째 글자)")
+          f"(`{it['field']}` {it['line']}번째 줄 {it['col']}번째 글자 · "
+          f"{'판독문' if it['field'] == 'read' else '원문'} {it['offset'] + 1}번째 글자부터 {it['run']}글자)")
         w(f"- 문맥: `{it['snippet']}`")
         if it.get("doc_note_hint"):
             w(f"- 해제에 적힌 단서: {it['doc_note_hint']}")
