@@ -607,6 +607,52 @@ body.tour-on{padding-top:76px}
   .tour-live{order:4;font-size:11px;max-width:calc(100% - 4px);white-space:normal}
   .tour-acts{order:5;width:100%;justify-content:flex-end}
 }
+
+/* ── 🤖 Claude Opus 5.5 심층 해설 ───────────────────────────── */
+#opus{border-color:rgba(138,205,187,.28);background:linear-gradient(180deg,rgba(13,26,24,.72),rgba(16,15,13,.55))}
+.ox-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.ox-bar label{font-size:11px;color:var(--muted);font-family:var(--mono);letter-spacing:.08em}
+.ox-sel{appearance:none;font:inherit;font-size:12.5px;color:var(--paper);background:rgba(10,12,11,.92);border:1px solid rgba(224,180,120,.32);
+  border-radius:3px;padding:7px 10px;max-width:100%;min-height:34px}
+.ox-nav{appearance:none;font:inherit;cursor:pointer;font-size:12.5px;color:var(--paper);background:rgba(224,180,120,.08);border:1px solid rgba(224,180,120,.3);
+  border-radius:3px;padding:5px 11px;min-height:34px}
+.ox-nav:hover{border-color:var(--gold);color:var(--gold-l)}
+.ox-meta{font-family:var(--mono);font-size:10.5px;color:var(--jade);letter-spacing:.06em;margin-left:auto;border:1px solid rgba(138,205,187,.3);
+  border-radius:999px;padding:3px 9px;background:rgba(138,205,187,.07)}
+.ox-title{font-family:var(--serif);font-size:14.5px;line-height:1.6;color:var(--paper);margin:0 0 10px}
+.ox-title span{color:var(--gold-l);font-family:var(--mono);font-size:11.5px;margin-right:8px;letter-spacing:.04em}
+.ox-lines{list-style:none;counter-reset:ox;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.ox-lines li{position:relative;padding-left:27px;font-size:13px;line-height:1.82;color:var(--paper-2)}
+.ox-lines li:before{counter-increment:ox;content:counter(ox);position:absolute;left:0;top:3px;width:18px;height:18px;border:1px solid rgba(138,205,187,.42);
+  border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:10px;color:var(--jade)}
+.ox-qs{display:grid;gap:8px;margin:0 0 12px}
+.ox-q{border-left:2px solid rgba(224,180,120,.45);padding:1px 0 1px 11px;font-size:12.5px;line-height:1.78;color:var(--paper-2)}
+.ox-q b{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--gold);margin-bottom:3px;font-weight:600}
+.ox-quote{margin:0 0 12px;padding:11px 14px;border:1px solid rgba(224,180,120,.22);border-radius:3px;background:rgba(224,180,120,.05)}
+.ox-quote .hz{font-family:var(--serif);font-size:16px;line-height:1.85;color:#F7EBD3;letter-spacing:.02em}
+.ox-quote .mo{margin-top:5px;font-size:12px;color:var(--muted);line-height:1.7}
+.ox-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ox-btn{appearance:none;font:inherit;cursor:pointer;font-size:12px;font-weight:600;color:#1a140c;background:linear-gradient(100deg,#f0cf9b,#e0b478);
+  border:1px solid transparent;border-radius:3px;padding:7px 12px;min-height:34px}
+.ox-btn.ghost{background:rgba(224,180,120,.08);color:var(--paper);border-color:rgba(224,180,120,.32);font-weight:500}
+.ox-btn:hover{filter:brightness(1.06)}
+.ox-detail{margin-top:12px;border-top:1px dashed rgba(224,180,120,.22);padding-top:10px}
+.ox-detail summary{cursor:pointer;font-size:12px;color:var(--gold-l);font-family:var(--mono);letter-spacing:.03em;min-height:30px;display:flex;align-items:center;gap:6px}
+.ox-doc{margin-top:8px;font-size:12.5px;line-height:1.78;color:var(--paper-2)}
+.ox-doc h4{margin:12px 0 4px;font-size:11px;font-family:var(--mono);color:var(--jade);letter-spacing:.08em;font-weight:600}
+.ox-doc p{margin:0 0 6px}
+.ox-rd{border:1px solid rgba(138,205,187,.2);border-radius:3px;padding:9px 11px;margin:6px 0;background:rgba(138,205,187,.045)}
+.ox-rd .lac{font-family:var(--serif);font-size:15px;color:#F7EBD3;letter-spacing:.03em}
+.ox-rd .cand{font-size:12px;color:var(--paper-2);margin-top:2px}
+.ox-rd .conf{font-family:var(--mono);font-size:10.5px;color:var(--gold);margin-top:3px;display:block}
+.ox-rd ul{margin:4px 0 0;padding-left:16px;font-size:11.5px;color:var(--muted);line-height:1.65}
+.ox-cc{margin:0 0 6px;padding-left:15px;font-size:12px;line-height:1.75;color:var(--paper-2)}
+.ox-cc li{margin:0 0 4px}
+.ox-cav{font-size:11.5px;color:rgba(224,180,120,.86);line-height:1.7;border-top:1px dotted rgba(224,180,120,.25);padding-top:6px;margin-top:8px}
+.ox-jump{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--jade);border:1px solid rgba(138,205,187,.32);
+  border-radius:999px;padding:3px 9px;background:rgba(138,205,187,.07);margin-left:auto}
+.ox-jump:hover{color:#C7F3E6;border-color:var(--jade)}
+@media(max-width:720px){.ox-meta{margin-left:0}.ox-quote .hz{font-size:15px}.ox-lines li{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -620,6 +666,7 @@ body.tour-on{padding-top:76px}
     </div>
     <div class="navlinks">
       <button type="button" class="tourstart" id="tourStart">🎯 심사위원 1분 투어</button>
+      <a href="#opus">🤖 Opus 5.5 해설</a>
       <a class="bbadge" id="builderBadge" href="https://archive-tools-7cf830.agent.be-myagent.ai/health" target="_blank" rel="noopener" data-state="checking" title="Builder v1.0 운영 상태 — 확인 중"><span class="bdot" aria-hidden="true"></span><span id="builderBadgeText">Builder v1.0 확인 중…</span><span class="btag" id="builderBadgeTag">LIVE</span></a>
       <span class="timer" id="timer" data-state="idle" aria-live="polite"><span class="dot"></span><span id="timerText">00:00</span></span>
       <a href="index.html">발표 허브</a>
@@ -642,6 +689,7 @@ body.tour-on{padding-top:76px}
       <li>운영 엔드포인트 <b>archive-tools.archives.ai.kr</b></li>
       <li>도구 <b>13</b>종 · 읽기 전용</li>
       <li>문서 <b>726</b>건 · 소장처 <b>131</b>곳</li>
+      <li>Opus 5.5 <b>200</b>편 전수 해설 · 교차검증 <b>270</b>건</li>
       <li>빈칸 <b>756</b>자리 중 <b>373</b>자리 근거 제시</li>
       <li>끝에 <b>A4 카드</b> · <b>PNG 1080×1350</b> · <b>카톡 JPEG</b> · <b>활동지 .doc</b> · <b>QR</b></li>
       <li>두 문서 <b>나란히 비교</b> · <b>해설 듣기</b>(브라우저 내장)</li>
@@ -661,6 +709,19 @@ body.tour-on{padding-top:76px}
 
   <main class="studio">
     <div class="flowcol">
+
+      <section class="panel" id="opus" aria-labelledby="h-opus">
+        <div class="phead"><h2 id="h-opus">🤖 Claude Opus 5.5 심층 해설 · 수업 발문</h2><span class="note" id="opusNote">OPUS 5.5 · 200편 전수</span></div>
+        <p class="pnote">최고 성능 모델 <b>claude-opus-5-5</b>가 이 코퍼스 <b>200편을 한 편씩 다시 읽고</b> 쓴 <b>3줄 심층 해설 · 수업·전시 발문 2개 · 대표 원문(漢字)과 현대어 1쌍</b>입니다. 문서마다 <b>□ 빈칸·코퍼스 교차 검증</b>도 함께 붙였습니다. 서버 응답을 기다리지 않고 바로 뜨며, 편을 바꾸면 그 자리에서 바뀝니다.</p>
+        <div class="ox-bar">
+          <label for="opusEp">편 고르기</label>
+          <select class="ox-sel" id="opusEp" aria-label="Opus 5.5 해설을 볼 편 고르기"></select>
+          <button class="ox-nav" type="button" id="opusPrev" aria-label="이전 편 보기">←</button>
+          <button class="ox-nav" type="button" id="opusNext" aria-label="다음 편 보기">→</button>
+          <span class="ox-meta" id="opusTag">EP.01</span>
+        </div>
+        <div id="opusBody"><p class="empty">Opus 5.5 해설을 불러오는 중…</p></div>
+      </section>
 
       <section class="panel" id="pick" aria-labelledby="h-pick">
         <div class="phead"><h2 id="h-pick">① 고르기 — 어떤 고문서를 읽어 볼까요</h2><span class="note">CURATION_SEARCH</span></div>
@@ -682,7 +743,7 @@ body.tour-on{padding-top:76px}
       </section>
 
       <section class="panel" id="read" aria-labelledby="h-read">
-        <div class="phead"><h2 id="h-read">② 읽기 — 원문과 현대어</h2><span class="note" id="readMs">CURATION_ITEM</span></div>
+        <div class="phead"><h2 id="h-read">② 읽기 — 원문과 현대어</h2><a class="ox-jump" id="opusJump" href="#opus">🤖 Opus 5.5 심층 해설 보기</a><span class="note" id="readMs">CURATION_ITEM</span></div>
         <div id="docPane">
           <p class="empty">아직 고른 문서가 없습니다. 위에서 <b>여섯 장 중 하나</b>를 누르거나 낱말로 찾아보세요 — 고르는 순간 이 자리에 원문 이미지와 번역이 내려옵니다.</p>
         </div>
@@ -1285,6 +1346,8 @@ Accept: application/json, text/event-stream
     state.times = {};
     state.md = '';
     state.related = [];
+    var _opEp = opusEpOf(id);
+    if (_opEp) renderOpus(_opEp, id);
     $('pngBtn').disabled = true;
     $('printBtn').disabled = true;
     $('copyBtn').disabled = true;
@@ -2231,6 +2294,7 @@ Accept: application/json, text/event-stream
         if (m) docs.push({ n: parseInt(m[1], 10), id: m[2], year: m[3].trim(), type: m[4].trim(), title: m[5].trim() });
       });
       state.episode = { key: key, title: head, holder: holder, docs: docs };
+      renderOpus(key, null);
       if (!docs.length) throw new Error('이 편에서 문서를 찾지 못했습니다');
       episodeBar('<b>' + esc(head) + '</b><br>3D 전시관에서 이어졌습니다 — 이 편의 문서 <b>' + docs.length
         + '건</b> 가운데 첫 장을 열었습니다. 아래에서 다른 장으로 바꿀 수 있고, ④카드 아래 <b>QR</b>을 찍으면 이 자리로 다시 돌아옵니다.', true);
@@ -3485,6 +3549,103 @@ Accept: application/json, text/event-stream
     state: function () { return { i: quiz.i, n: QUIZ.length, mode: quiz.mode, answered: quiz.answered, res: quiz.res.slice(), fetched: quiz.fetched }; }
   };
 
+  // ── 🤖 Claude Opus 5.5 심층 해설 — presentation/data/opus55_*.json (정적, 서버 대기 0) ──
+  var OPUSDATA = null, OPUSDOCS = null, opusDocReq = null, opusSorted = [];
+  function opusOrd(k) { var m = /(\d+)/.exec(k || ''); return m ? parseInt(m[1], 10) : 0; }
+  function opusEpOf(id) { var m = /^(EP\.\d+)#/.exec(id || ''); return m ? m[1] : ''; }
+  function opusGetJSON(url) {
+    if (!window.fetch) return Promise.resolve(null);
+    return fetch(url, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  function opusInit() {
+    opusGetJSON('data/opus55_curations.json').then(function (j) {
+      OPUSDATA = j;
+      var body = $('opusBody'), sel = $('opusEp');
+      if (!j || !j.episodes) {
+        if (body) body.innerHTML = '<p class="empty">Opus 5.5 해설 데이터를 불러오지 못했습니다 — <a href="data/opus55_curations.json">JSON으로 보기</a></p>';
+        return;
+      }
+      opusSorted = Object.keys(j.episodes).sort(function (a, b) { return opusOrd(a) - opusOrd(b); });
+      if (sel) {
+        opusSorted.forEach(function (k) {
+          var o = document.createElement('option'); o.value = k;
+          o.textContent = k + ' · ' + trimText(j.episodes[k].title || '', 44);
+          sel.appendChild(o);
+        });
+        sel.addEventListener('change', function () { renderOpus(sel.value, null); });
+      }
+      if ($('opusPrev')) $('opusPrev').addEventListener('click', function () { opusStep(-1); });
+      if ($('opusNext')) $('opusNext').addEventListener('click', function () { opusStep(1); });
+      if ($('opusNote') && j.meta) $('opusNote').textContent = 'OPUS 5.5 · ' + opusSorted.length + '편 전수 · ' + (j.meta.calls || opusSorted.length) + '회 실호출';
+      renderOpus(state.opusEp || opusEpOf(state.id) || 'EP.01', state.id || null);
+    });
+  }
+  function opusStep(d) {
+    if (!opusSorted.length) return;
+    var i = opusSorted.indexOf(state.opusEp); if (i < 0) i = 0;
+    i = (i + d + opusSorted.length) % opusSorted.length;
+    renderOpus(opusSorted[i], null);
+  }
+  function renderOpus(epKey, docId) {
+    if (!OPUSDATA || !OPUSDATA.episodes) { state.opusEp = epKey; return; }
+    var e = OPUSDATA.episodes[epKey]; if (!e) return;
+    state.opusEp = epKey;
+    var sel = $('opusEp'); if (sel && sel.value !== epKey) sel.value = epKey;
+    var ys = e.years || [], yr = ys.length ? (ys[0] + (ys[ys.length - 1] !== ys[0] ? '–' + ys[ys.length - 1] : '')) : '';
+    if ($('opusTag')) $('opusTag').textContent = epKey + (yr ? ' · ' + yr : '');
+    var h = '';
+    h += '<p class="ox-title"><span>' + esc(epKey) + '</span>' + esc(e.title || '') + '</p>';
+    h += '<ol class="ox-lines">';
+    (e.lines || []).forEach(function (l) { h += '<li>' + esc(l) + '</li>'; });
+    h += '</ol><div class="ox-qs">';
+    (e.questions || []).forEach(function (q, i) { h += '<div class="ox-q"><b>수업·전시 발문 ' + (i + 1) + '</b>' + esc(q) + '</div>'; });
+    h += '</div>';
+    if (e.quote && e.quote.hanja) h += '<blockquote class="ox-quote"><div class="hz">' + esc(e.quote.hanja) + '</div><div class="mo">' + esc(e.quote.modern || '') + '</div></blockquote>';
+    var did = docId || e.doc_id || '';
+    h += '<div class="ox-acts">';
+    if (did) h += '<button class="ox-btn" type="button" id="opusOpenDoc" data-id="' + esc(did) + '">' + esc(did) + ' 문서 읽기 →</button>';
+    h += '</div>';
+    if (did) h += '<details class="ox-detail" id="opusDocBox"><summary>□ 이 문서의 빈칸·코퍼스 교차 검증 — Opus 5.5</summary><div class="ox-doc" id="opusDocBody"><p class="empty">펄치는 순간 불러옵니다…</p></div></details>';
+    $('opusBody').innerHTML = h;
+    var open = $('opusOpenDoc');
+    if (open) open.addEventListener('click', function () {
+      loadDoc(open.getAttribute('data-id'), null);
+      var r = $('read'); if (r && r.scrollIntoView) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    var det = $('opusDocBox');
+    if (det) det.addEventListener('toggle', function () { if (det.open) opusDocDetail(did); });
+  }
+  function opusDocDetail(did) {
+    var body = $('opusDocBody'); if (!body || !did) return;
+    if (OPUSDOCS) { body.innerHTML = opusDocHtml(did); return; }
+    body.innerHTML = '<p class="empty">Opus 5.5 교차 검증 270건을 불러오는 중…</p>';
+    if (!opusDocReq) opusDocReq = opusGetJSON('data/opus55_documents.json').then(function (j) { OPUSDOCS = j; });
+    opusDocReq.then(function () { body.innerHTML = opusDocHtml(did); });
+  }
+  function opusDocHtml(did) {
+    if (!OPUSDOCS || !OPUSDOCS.documents) return '<p class="empty">교차 검증 데이터를 불러오지 못했습니다 — <a href="data/opus55_documents.json">JSON으로 보기</a></p>';
+    var x = OPUSDOCS.documents[did];
+    if (!x) return '<p class="empty">이 문서(<b>' + esc(did) + '</b>)는 Opus 5.5 교차 검증 270건에 들지 않습니다 — 대상은 □가 있는 문서 188건과 편별 대표 문서 82건입니다. 위 3줄 해설은 이 문서가 든 편의 것입니다.</p>';
+    var h = '';
+    if (x.title) h += '<p><b>' + esc(x.title) + '</b>' + (x.year ? ' · ' + esc(String(x.year)) : '') + (x.type ? ' · ' + esc(x.type) : '') + '</p>';
+    if (x.context) h += '<h4>문맥</h4><p>' + esc(x.context) + '</p>';
+    if (x.kind === 'lacuna' && x.readings && x.readings.length) {
+      h += '<h4>□ 빈칸별 후보 · 근거</h4>';
+      x.readings.forEach(function (r) {
+        h += '<div class="ox-rd"><div class="lac">' + esc(r.lacuna || '□') + '</div>';
+        if (r.candidates && r.candidates.length) h += '<div class="cand">후보 ' + esc(r.candidates.join(' · ')) + '</div>';
+        if (r.confidence) h += '<span class="conf">신뢰도 ' + esc(r.confidence) + '</span>';
+        if (r.basis && r.basis.length) h += '<ul>' + r.basis.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>';
+        h += '</div>';
+      });
+    }
+    if (x.cross_checks && x.cross_checks.length) h += '<h4>코퍼스 교차 확인</h4><ul class="ox-cc">' + x.cross_checks.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>';
+    if (x.modern) h += '<h4>현대어</h4><p>' + esc(x.modern) + '</p>';
+    if (x.caveat) h += '<div class="ox-cav">' + esc(x.caveat) + '</div>';
+    return h;
+  }
+  window.AT_OPUS = { render: renderOpus, data: function () { return OPUSDATA; } };
+
   // ?id=EP.142%231 · ?q=노비 딥링크 — 허브·발표자료에서 바로 열 때
   (function deepLink() {
     var q = {};
@@ -3503,6 +3664,7 @@ Accept: application/json, text/event-stream
   })();
 
   tourInit();
+  opusInit();
   quizInit();
 })();
 
