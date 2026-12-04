@@ -1971,22 +1971,32 @@ Accept: application/json, text/event-stream
       y = drawPara(g, text, M, y, W, size, lh, '#2c241a', maxLines) + 13;
     }
     block('이야기', trimText(it.story, 170), 2);
-    block('이 문서가 보여주는 것', trimText(it.summary || firstSentences(it.note, 1), 220), 2);
 
-    // 빈칸 복원
+    // 빈칸 복원 — 자리를 먼저 재 두고, 모자라면 아래 '보여주는 것'을 덜어 낸다
+    // (이 카드의 값어치는 빈칸 후보에 있으므로 요약보다 빈칸을 남긴다)
     var lacInfo = null;
     if (lac && !lac.none && lac.items.length) {
       lac.items.forEach(function (x) { if (!lacInfo && x.cands.length) lacInfo = x; });
       if (!lacInfo) lacInfo = { none: '이 문서의 □ 자리는 근거가 부족해 후보를 내지 않았습니다 — 원문 이미지를 보고 사람이 판독할 자리입니다.' };
     }
+    var ltxt = '';
+    var lh = 0;
     if (lacInfo) {
-      var ltxt = lacInfo.cands
+      ltxt = lacInfo.cands
         ? (lacInfo.ctx || lacInfo.where || '') + ' → ' + lacInfo.cands[0].ch
           + ' (신뢰도 ' + lacInfo.cands[0].level + ' ' + lacInfo.cands[0].score + ') · '
           + trimText(lacInfo.cands[0].reasons[0] || '', 90)
         : lacInfo.none;
       setFont(g, 22, 400, F_SANS);
-      var lh = 24 + paraH(g, ltxt, W - 46, 32, 3) + 20;
+      lh = 24 + paraH(g, ltxt, W - 46, 32, 3) + 20;
+    }
+    var sumTxt = trimText(it.summary || firstSentences(it.note, 1), 220);
+    setFont(g, 25, 400, F_SANS);
+    var sumH = sumTxt ? 21 + paraH(g, sumTxt, W, 38, 2) + 13 : 0;
+    if (sumH && lh && y + sumH + lh > limit) sumH = 0;   // 빈칸 상자를 위해 요약을 덜어 낸다
+    if (sumH) block('이 문서가 보여주는 것', sumTxt, 2);
+
+    if (lacInfo) {
       if (y + lh > limit) { /* 자리가 모자라면 빈칸 상자를 다음 카드로 */ } else {
         g.fillStyle = 'rgba(255,255,255,.42)'; g.fillRect(M, y, W, lh);
         g.setLineDash([8, 6]); g.strokeStyle = 'rgba(120,96,60,.55)'; g.lineWidth = 2;
