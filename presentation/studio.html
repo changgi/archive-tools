@@ -74,7 +74,7 @@ h1 small{display:block;margin-top:12px;font-family:var(--sans);font-weight:400;f
 .facts b{color:var(--gold-l);font-weight:600}
 
 /* 단계 안내 */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 18px;padding:0;list-style:none}
 .steps li{display:flex;align-items:flex-start;gap:9px;padding:11px 13px;border-radius:3px;
   border:1px solid rgba(224,180,120,.16);background:rgba(20,18,14,.46);transition:border-color .3s,background .3s}
 .steps li[data-state="on"]{border-color:rgba(244,216,166,.55);background:rgba(224,180,120,.10)}
@@ -250,11 +250,13 @@ details.more p{font-size:12.5px;line-height:1.9;color:var(--paper-2);margin:6px 
   border-radius:3px;border:1px solid rgba(224,180,120,.2);background:rgba(224,180,120,.04);color:var(--paper);
   display:flex;flex-direction:column;gap:3px;transition:background .2s,border-color .2s}
 .rel button:hover{background:rgba(224,180,120,.13);border-color:rgba(224,180,120,.6)}
+.rel .relacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rel .relacts .btn{min-height:36px;width:auto;display:inline-flex;padding:7px 12px}
 .rel .why{align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--gold-l);
   border:1px solid rgba(224,180,120,.32);border-radius:999px;padding:1px 8px;margin-bottom:3px}
 .rel b{display:block;font-size:12.5px;font-weight:600;line-height:1.5}
 .rel span{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}
-@media (max-width:820px){.rel{grid-template-columns:1fr}}
+@media (max-width:820px){.rel{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* 딥링크(편) 안내 */
 .epbar{margin:0 0 13px;padding:11px 13px;border:1px solid rgba(224,180,120,.28);border-radius:3px;
@@ -381,6 +383,33 @@ footer a:hover{color:var(--gold-l)}
   .sheet.dense .s-foot{font-size:8pt}
   .sheet.dense .s-note-blk{display:none}
 }
+
+/* ── 나란히 비교 (v3) ──────────────────────────────────── */
+.cmp .cmpbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;font-size:12px;color:var(--muted)}
+.cmp .cmpbar b{color:var(--gold-l);font-weight:600}
+.cmpgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.cmpcol{border:1px solid rgba(224,180,120,.2);border-radius:3px;background:rgba(224,180,120,.03);padding:12px 13px;min-width:0}
+.cmpcol[data-side="b"]{background:rgba(110,170,186,.05);border-color:rgba(138,205,187,.24)}
+.cmpcol h3{font-family:var(--serif);font-size:clamp(14px,1.6vw,16px);font-weight:600;line-height:1.5;margin:0 0 4px}
+.cmpcol .cid{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--gold);display:block;margin:0 0 8px}
+.cmpcol[data-side="b"] .cid{color:var(--jade)}
+.cmprow{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid rgba(224,180,120,.12);font-size:12.5px;line-height:1.75}
+.cmprow .k{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--gold);padding-top:2px}
+.cmpcol[data-side="b"] .cmprow .k{color:var(--jade)}
+.cmprow .v{color:var(--paper-2);min-width:0}
+.cmprow .v.hanja{font-family:var(--serif);font-size:13.5px;line-height:1.95;color:var(--paper)}
+.cmprow .v.same{color:var(--muted)}
+.cmprow .v.diff{color:var(--gold-l);font-weight:600}
+.cmpcol .pick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.cmpsame{margin:12px 0 0;font-size:12px;line-height:1.8;color:var(--paper-2);border-left:1px solid rgba(224,180,120,.4);padding-left:11px}
+.cmpsame b{color:var(--gold-l)}
+@media (max-width:760px){
+  .cmpgrid{grid-template-columns:minmax(0,1fr)}
+  .cmprow{grid-template-columns:56px minmax(0,1fr)}
+}
+/* 읽어 주기 · 저장 버튼 줄 */
+.cardacts .btn[data-state="on"]{border-color:rgba(138,205,187,.6);background:rgba(138,205,187,.16);color:#DFF6EE}
+.speaknote{margin:8px 0 0;font-size:11.5px;line-height:1.75;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -405,21 +434,23 @@ footer a:hover{color:var(--gold-l)}
   <header class="noprint">
     <p class="eyebrow">2026 비 마이 에이전트 · 「고문서 한 장」</p>
     <h1>1분 실전 체험실
-      <small>한문을 몰라도 됩니다 — 문서 한 장을 고르면 원문·현대어·빈칸 복원 근거가 <b>지금 운영 중인 MCP 서버</b>에서 바로 내려오고, 끝에는 인쇄할 수 있는 해설 카드가 남습니다.</small>
+      <small>한문을 몰라도 됩니다 — 문서 한 장을 고르면 원문·현대어·빈칸 복원 근거가 <b>지금 운영 중인 MCP 서버</b>에서 바로 내려오고, 끝에는 인쇄할 수 있는 해설 카드가 남습니다. <b>두 문서를 나란히</b> 놓고 읽거나, 카드를 <b>카톡용 JPEG</b>로 줄여 보내거나, 해설을 <b>소리로</b> 들을 수도 있습니다.</small>
     </h1>
     <p class="lede">조선시대 고문서는 대개 <b>한문·초서·이두</b>로 적혀 있어, 박물관에 걸린 유물로만 남습니다. 이 체험실은 판독·번역·해제가 붙은 문서 <b>726건</b> 가운데 여섯 장을 골라, 읽는 순서(원문 → 현대어 → 빈칸 근거 → 카드)를 그대로 따라가게 만들었습니다. 설치·가입·키가 없고, 화면의 모든 수치는 이 순간 서버가 돌려준 실제 응답입니다.</p>
     <ul class="facts">
       <li>운영 엔드포인트 <b>archive-tools.archives.ai.kr</b></li>
       <li>도구 <b>13</b>종 · 읽기 전용</li>
       <li>문서 <b>726</b>건 · 소장처 <b>131</b>곳</li>
-      <li>빈칸 <b>756</b>자리 중 <b>363</b>자리 근거 제시</li>
-      <li>끝에 <b>A4 카드</b> · <b>PNG</b> · <b>QR</b></li>
+      <li>빈칸 <b>756</b>자리 중 <b>373</b>자리 근거 제시</li>
+      <li>끝에 <b>A4 카드</b> · <b>PNG 1080×1350</b> · <b>카톡 JPEG</b> · <b>QR</b></li>
+      <li>두 문서 <b>나란히 비교</b> · <b>해설 듣기</b>(브라우저 내장)</li>
     </ul>
     <ol class="steps" id="steps">
       <li data-step="1" data-state="on"><i>1</i><div><b>고르기</b><span>여섯 장 중 하나, 또는 낱말로 찾기</span></div></li>
       <li data-step="2" data-state="idle"><i>2</i><div><b>읽기</b><span>원문 · 현대어 번역 · 해제</span></div></li>
       <li data-step="3" data-state="idle"><i>3</i><div><b>빈칸 복원</b><span>□에 붙은 근거와 신뢰도</span></div></li>
-      <li data-step="4" data-state="idle"><i>4</i><div><b>해설 카드</b><span>인쇄 · PNG · QR · Markdown</span></div></li>
+      <li data-step="4" data-state="idle"><i>4</i><div><b>해설 카드</b><span>인쇄 · PNG · JPEG · QR · 듣기</span></div></li>
+      <li data-step="0" data-state="idle"><i>⇄</i><div><b>나란히 비교</b><span>두 문서를 한 화면에</span></div></li>
     </ol>
   </header>
 
@@ -454,6 +485,17 @@ footer a:hover{color:var(--gold-l)}
         <div class="lacuna" id="lacunaPane">
           <p class="empty">문서를 고르면 <b>그 문서의 □</b>를 먼저 찾습니다. □가 없으면 “없다”고 그대로 알리고, 대표 빈칸 사례 두 건을 함께 보여 줍니다.</p>
         </div>
+      </section>
+
+      <section class="panel noprint cmp" id="cmp" aria-labelledby="h-cmp" hidden>
+        <div class="phead"><h2 id="h-cmp">나란히 비교 — 두 문서를 한 화면에</h2><span class="note" id="cmpMs">CURATION_ITEM ×2</span></div>
+        <p class="pnote">지금 읽는 문서와 <b>다른 문서 한 장</b>을 좌우로 놓고 연대·유형·소장처·현대어·원문 인용·빈칸 추정을 같은 줄에서 대조합니다. 두 문서의 값이 같으면 흐리게, 다르면 금색으로 표시합니다. 주소창에 <code>?id=…&amp;compare=…</code>가 남아 그대로 복사해 보낼 수 있습니다.</p>
+        <div class="cmpbar">
+          <span>왼쪽 <b id="cmpLeftName">—</b></span><span>오른쪽 <b id="cmpRightName">—</b></span>
+          <button class="btn small ghost" type="button" id="cmpSwapBtn">좌우 바꾸기</button>
+          <button class="btn small ghost" type="button" id="cmpCloseBtn">비교 그만두기</button>
+        </div>
+        <div id="cmpPane"><p class="empty">「함께 읽을 문서 3선」이나 검색 결과에서 <b>⇄ 비교</b>를 누르면 여기에 두 문서가 나란히 놓입니다.</p></div>
       </section>
 
       <section class="panel" id="related" aria-labelledby="h-related">
@@ -505,10 +547,13 @@ Accept: application/json, text/event-stream
 
         <div class="cardacts noprint">
           <button class="btn primary" type="button" id="pngBtn" disabled>카드 이미지 저장 (PNG)</button>
+          <button class="btn" type="button" id="jpgBtn" disabled>카톡 공유용 JPEG</button>
+          <button class="btn" type="button" id="sayBtn" disabled>해설 듣기</button>
           <button class="btn" type="button" id="printBtn" disabled>인쇄 · PDF로 저장</button>
           <button class="btn" type="button" id="copyBtn" disabled>Markdown 복사</button>
         </div>
-        <p class="pnote noprint" id="pngNote" style="margin:9px 0 0">PNG는 <b>1080×1350</b>(카드뉴스 4:5) 한 장으로 브라우저 안에서만 그려 내려받습니다 — 서버로 보내는 것 없고, 카드 아래 <b>QR</b>을 찍으면 이 문서의 체험실 주소가 열립니다.</p>
+        <p class="pnote noprint" id="pngNote" style="margin:9px 0 0">PNG는 <b>1080×1350</b>(카드뉴스 4:5) 한 장으로 브라우저 안에서만 그려 내려받습니다 — 서버로 보내는 것 없고, 카드 아래 <b>QR</b>을 찍으면 이 문서의 체험실 주소가 열립니다. <b>JPEG</b>는 같은 카드를 <b>250KB 안팎</b>으로 줄여 카톡·문자로 바로 보낼 수 있게 만듭니다.</p>
+        <p class="pnote noprint speaknote" id="sayNote">해설 듣기는 브라우저에 내장된 음성 합성(Web Speech API · ko-KR)을 씁니다 — 별도 서버·API 키가 없고, 이 페이지가 음성을 만들려고 무언가를 보내지 않습니다. 음성이 없는 환경에서는 버튼이 잠기고 인쇄·PDF를 안내합니다.</p>
         <ul class="timeline noprint" id="timeline"></ul>
       </div>
     </aside>
@@ -941,6 +986,9 @@ Accept: application/json, text/event-stream
     $('pngBtn').disabled = true;
     $('printBtn').disabled = true;
     $('copyBtn').disabled = true;
+    $('jpgBtn').disabled = true;
+    $('sayBtn').disabled = true;
+    stopSpeak();
 
     var tItem = callTool('curation_item', { id: id, max_chars: 3200 });
     var tLac = callTool('curation_lacuna', { id: id, max_candidates: 3 });
@@ -955,8 +1003,17 @@ Accept: application/json, text/event-stream
       renderDoc(state.item, state.lacuna);
       renderLacuna(state.lacuna, state.item.id);
       renderCard(state.item, state.lacuna);
+      $('jpgBtn').disabled = false;
+      $('sayBtn').disabled = !canSpeak();
       if (state.episode) renderEpisodeStrip();
       loadRelated(state.item);
+      if (pendingCompare) {
+        var pc = pendingCompare; pendingCompare = '';
+        compareWith(pc, { noScroll: true });
+      } else if (state.cmp) {
+        renderCompare();
+      }
+      syncUrl();
       step(2, 'done'); step(3, 'done'); step(4, 'done');
       runline(false);
       stopTimer();
@@ -1524,12 +1581,184 @@ Accept: application/json, text/event-stream
           $('read').scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
         li.appendChild(b);
+        var relacts = el('div', 'relacts noprint');
+        var cmpBtn = el('button', 'btn small ghost', '⇄ 비교');
+        cmpBtn.type = 'button';
+        cmpBtn.setAttribute('aria-label', h.id + '를 지금 문서와 나란히 비교');
+        cmpBtn.addEventListener('click', function () { compareWith(h.id); });
+        relacts.appendChild(cmpBtn);
+        li.appendChild(relacts);
         pane.appendChild(li);
       });
     }).catch(function (err) {
       pane.innerHTML = '<li style="grid-column:1/-1"><p class="err">추천을 불러오지 못했습니다 ('
         + esc(err && err.message || 'network') + ')</p></li>';
     });
+  }
+
+
+  // ── 나란히 비교 (v3) — 두 문서를 한 화면에서 대조 ─────────────────
+  var cmpSeq = 0;
+
+  function syncUrl() {
+    try {
+      var q = [];
+      if (state.id) q.push('id=' + encodeURIComponent(state.id));
+      if (state.cmp) q.push('compare=' + encodeURIComponent(state.cmp.id));
+      if (state.episode && !state.cmp) q.push('ep=' + encodeURIComponent(state.episode.key));
+      history.replaceState(null, '', location.pathname + (q.length ? '?' + q.join('&') : ''));
+    } catch (e) { /* file:// 등에서 막히면 그대로 둔다 */ }
+  }
+
+  function lacunaBrief(lac) {
+    if (!lac) return { text: '—', detail: '' };
+    if (lac.none) return { text: '□ 없음 — 끝까지 읽힌 문서', detail: '' };
+    var best = null;
+    (lac.items || []).forEach(function (x) {
+      if (!best && x.cands.length) best = x;
+    });
+    if (!best) return { text: (lac.count || 0) + '자리 · 자동 후보 없음(사람 판독)', detail: '' };
+    var c = best.cands[0];
+    return {
+      text: (lac.count || lac.items.length) + '자리 · 최우선 ' + c.ch + ' (' + c.level + ' ' + c.score + ')',
+      detail: best.ctx ? best.ctx.replace(/\s+/g, ' ').slice(0, 70) : ''
+    };
+  }
+
+  function firstLine(t, n) {
+    var s = String(t || '').replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    return s.length > n ? s.slice(0, n - 1) + '…' : s;
+  }
+
+  function renderCompare() {
+    var pane = $('cmpPane');
+    var A = state.item, LA = state.lacuna, B = state.cmp && state.cmp.item, LB = state.cmp && state.cmp.lacuna;
+    if (!A || !B) return;
+    $('cmp').hidden = false;
+    $('cmpLeftName').textContent = A.id;
+    $('cmpRightName').textContent = B.id;
+
+    var lbA = lacunaBrief(LA), lbB = lacunaBrief(LB);
+    var rows = [
+      ['연대', A.year || '', B.year || '', {}],
+      ['유형', A.type || '', B.type || '', {}],
+      ['소장처', A.place || '', B.place || '', {}],
+      ['인물', firstLine(A.people, 40), firstLine(B.people, 40), { quiet: true }],
+      ['원문', firstLine(A.original, 90), firstLine(B.original, 90), { hanja: true }],
+      ['현대어', firstSentences(A.translation, 2).slice(0, 170), firstSentences(B.translation, 2).slice(0, 170), {}],
+      ['빈칸', lbA.text, lbB.text, {}]
+    ];
+
+    function col(side, it, lac, lb) {
+      var c = el('div', 'cmpcol');
+      c.setAttribute('data-side', side);
+      c.appendChild(el('span', 'cid', it.id + (it.episode ? ' · ' + it.episode : '')));
+      c.appendChild(el('h3', null, it.name || it.title || it.id));
+      rows.forEach(function (r) {
+        var v = side === 'a' ? r[1] : r[2];
+        var o = side === 'a' ? r[2] : r[1];
+        var row = el('div', 'cmprow');
+        var same = r[1] && r[2] && r[1] === r[2];
+        var k = el('div', 'k', r[0] + (same ? ' ＝' : (r[1] && r[2] ? ' ≠' : '')));
+        var val = el('div', 'v' + (r[3].hanja ? ' hanja' : ''), v || '—');
+        if (same) val.className += ' same';
+        else if (r[1] && r[2] && !r[3].quiet) val.className += ' diff';
+        row.appendChild(k); row.appendChild(val);
+        c.appendChild(row);
+      });
+      if (lb.detail) {
+        var d = el('p', 'alts', '최우선 후보가 나온 자리: ' + lb.detail);
+        c.appendChild(d);
+      }
+      var acts = el('div', 'pick noprint');
+      if (side === 'b') {
+        var openBtn = el('button', 'btn small', '이 문서를 왼쪽에 열기');
+        openBtn.type = 'button';
+        openBtn.addEventListener('click', function () {
+          var keep = state.cmp && state.cmp.id;
+          loadDoc(it.id, null);
+          if (keep) setTimeout(function () { compareWith(keep, { noScroll: true }); }, 0);
+        });
+        acts.appendChild(openBtn);
+      }
+      var link = linkOf(it.links || [], '원본 뷰어');
+      if (link) {
+        var a = el('a', 'btn small ghost', '원본 뷰어');
+        a.href = link; a.target = '_blank'; a.rel = 'noopener';
+        acts.appendChild(a);
+      }
+      if (acts.childNodes.length) c.appendChild(acts);
+      return c;
+    }
+
+    pane.innerHTML = '';
+    var grid = el('div', 'cmpgrid');
+    grid.appendChild(col('a', A, LA, lbA));
+    grid.appendChild(col('b', B, LB, lbB));
+    pane.appendChild(grid);
+
+    // 무엇이 같고 무엇이 다른가 — 한 줄 정리
+    var same = [], diff = [];
+    rows.forEach(function (r) {
+      if (!r[1] || !r[2]) return;
+      if (r[1] === r[2]) same.push(r[0] + ' ' + r[1]);
+      else diff.push(r[0]);
+    });
+    var tail = el('p', 'cmpsame');
+    tail.innerHTML = '<b>' + esc(same.length ? same.join(' · ') : '같은 값 없음') + '</b>'
+      + (diff.length ? ' — 다른 곳: ' + esc(diff.join(' · ')) : '')
+      + '<br>두 문서의 빈칸 후보는 각자 그 문서의 근거로만 냅니다 — 옆 문서의 후보를 이쪽 원문에 옮겨 적지 않습니다.';
+    pane.appendChild(tail);
+  }
+
+  function compareWith(id, opts) {
+    if (!id || !state.item || !state.id) return;
+    if (String(id) === String(state.id)) {
+      $('cmpPane').innerHTML = '<p class="empty">지금 읽는 문서와 같은 문서입니다 — 「함께 읽을 문서 3선」에서 다른 문서를 골라 주세요.</p>';
+      $('cmp').hidden = false;
+      return;
+    }
+    var mySeq = ++cmpSeq;
+    $('cmp').hidden = false;
+    $('cmpMs').textContent = 'CURATION_ITEM ×2';
+    $('cmpPane').innerHTML = '<p class="empty">' + esc(id) + '를 불러와 나란히 놓는 중…</p>';
+    runline(true, '비교할 문서 ' + id + '를 묻는 중…');
+    Promise.all([
+      callTool('curation_item', { id: id, max_chars: 3200 }),
+      callTool('curation_lacuna', { id: id, max_candidates: 3 })
+    ]).then(function (r) {
+      if (mySeq !== cmpSeq) return;
+      runline(false);
+      var it = parseItem(r[0].text, id), lac = parseLacuna(r[1].text);
+      state.cmp = { id: it.id || id, item: it, lacuna: lac, ms: (r[0].ms || 0) + (r[1].ms || 0) };
+      $('cmpMs').textContent = 'CURATION_ITEM ×2 · ' + state.cmp.ms + 'ms';
+      renderCompare();
+      syncUrl();
+      if (!opts || !opts.noScroll) $('cmp').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }).catch(function (err) {
+      if (mySeq !== cmpSeq) return;
+      runline(false);
+      state.cmp = null;
+      $('cmpPane').innerHTML = '<p class="err">비교할 문서를 불러오지 못했습니다 ('
+        + esc(err && err.message || 'network') + ') — 잠시 뒤 다시 눌러 주세요.</p>';
+    });
+  }
+
+  function closeCompare() {
+    cmpSeq++;
+    state.cmp = null;
+    $('cmp').hidden = true;
+    $('cmpPane').innerHTML = '<p class="empty">「함께 읽을 문서 3선」이나 검색 결과에서 <b>⇄ 비교</b>를 누르면 여기에 두 문서가 나란히 놓입니다.</p>';
+    syncUrl();
+  }
+
+  var pendingCompare = '';
+  function swapCompare() {
+    if (!state.cmp || !state.id) return;
+    var right = state.cmp.id;
+    pendingCompare = state.id;
+    loadDoc(right, null);
   }
 
   // ── 3D 전시관에서 온 딥링크(?ep=142) — 편의 문서 목록을 먼저 받는다 ──
@@ -1865,6 +2094,144 @@ Accept: application/json, text/event-stream
     });
   }
 
+
+  // ── 카톡 공유용 JPEG (≈250KB) — 같은 카드를 작은 파일로 ────────────
+  var jpgBusy = false;
+  function downloadJPEG() {
+    if (!state.item || jpgBusy) return;
+    jpgBusy = true;
+    var btn = $('jpgBtn'), it = state.item, lac = state.lacuna;
+    var label = '카톡 공유용 JPEG';
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = '줄이는 중…';
+    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    ready.then(function () { return loadImgCORS(imageFromLinks(it.links || [])); }).then(function (img) {
+      var cv = null;
+      try { cv = renderCardCanvas(it, lac, img); } catch (e) { cv = null; }
+      if (!cv && img) { try { cv = renderCardCanvas(it, lac, null); } catch (e2) { cv = null; } }
+      if (!cv) throw new Error('카드 그리기 실패');
+      if (!cv.toBlob) throw new Error('이 브라우저는 JPEG 저장을 지원하지 않습니다');
+      var target = 250 * 1024;
+      var qs = [0.82, 0.74, 0.66, 0.58, 0.5, 0.42, 0.36];
+      return new Promise(function (res, rej) {
+        var i = 0;
+        function step() {
+          var q = qs[Math.min(i, qs.length - 1)];
+          cv.toBlob(function (b) {
+            if (!b) { rej(new Error('JPEG 생성 실패')); return; }
+            if (b.size > target && i < qs.length - 1) { i++; step(); return; }
+            res({ blob: b, q: q });
+          }, 'image/jpeg', q);
+        }
+        step();
+      });
+    }).then(function (o) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(o.blob);
+      a.download = '고문서한장_' + String(it.id).replace(/[^0-9A-Za-z]/g, '') + '_' + ymd() + '_카톡.jpg';
+      document.body.appendChild(a); a.click(); a.remove();
+      var kb = Math.round(o.blob.size / 1024);
+      btn.textContent = kb + 'KB ✓';
+      $('pngNote').innerHTML = '<b>JPEG ' + kb + 'KB</b>(화질 ' + o.q + ' · 1080×1350)로 저장했습니다 — 카톡·문자에 그대로 붙여 넣으면 됩니다. '
+        + 'PNG는 <b>1080×1350</b>(카드뉴스 4:5) 원본이고, 카드 아래 <b>QR</b>을 찍으면 이 문서의 체험실 주소가 열립니다.';
+      setTimeout(function () { btn.textContent = label; }, 2600);
+    }).catch(function (e) {
+      btn.textContent = label;
+      alert('JPEG를 만들지 못했습니다 — ' + (e && e.message ? e.message : '알 수 없는 이유')
+        + '\n「카드 이미지 저장 (PNG)」나 「인쇄 · PDF로 저장」을 써 주세요.');
+    }).then(function () {
+      jpgBusy = false;
+      btn.removeAttribute('aria-busy');
+    });
+  }
+
+  // ── 해설 듣기 (Web Speech API · ko-KR · 브라우저 내장) ─────────────
+  var speaking = false;
+  var sayChunks = [], sayIdx = 0;
+
+  function canSpeak() {
+    return !!(window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function');
+  }
+
+  function speechChunks(it, lac) {
+    var parts = [];
+    parts.push((it.name || it.id) + ' 해설입니다.');
+    var meta = [it.year, it.type, it.place].filter(Boolean).join(', ');
+    if (meta) parts.push(meta + '.');
+    var hook = firstSentences(it.summary || it.caption || it.story, 1);
+    if (hook) parts.push(hook);
+    if (it.translation) parts.push('현대어. ' + firstSentences(it.translation, 2));
+    if (lac && !lac.none) {
+      var best = null;
+      (lac.items || []).forEach(function (x) { if (!best && x.cands.length) best = x; });
+      if (best) {
+        parts.push('읽지 못한 자리 ' + (lac.count || lac.items.length) + '곳 가운데 한 곳의 후보는 '
+          + best.cands[0].ch + '이며 신뢰도는 ' + best.cands[0].level + '입니다. 이 후보는 확정이 아니라 참고용 가설입니다.');
+      } else if (lac.count) {
+        parts.push('읽지 못한 자리 ' + lac.count + '곳은 근거가 모자라 후보를 내지 않았습니다. 원문 이미지를 봐야 합니다.');
+      }
+    } else if (lac && lac.none) {
+      parts.push('이 문서는 원문이 끝까지 읽혔습니다.');
+    }
+    var out = [];
+    parts.forEach(function (p) {
+      String(p || '').split(/(?<=[.!?。])\s+/).forEach(function (s) {
+        s = s.trim();
+        if (!s) return;
+        while (s.length > 220) { out.push(s.slice(0, 220)); s = s.slice(220); }
+        out.push(s);
+      });
+    });
+    return out;
+  }
+
+  function paintSay() {
+    var btn = $('sayBtn');
+    if (!btn) return;
+    btn.textContent = speaking ? '■ 멈추기' : '해설 듣기';
+    if (speaking) btn.setAttribute('data-state', 'on');
+    else btn.removeAttribute('data-state');
+  }
+
+  function stopSpeak() {
+    speaking = false;
+    sayIdx = 0;
+    if (canSpeak()) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    paintSay();
+  }
+
+  function speakCard() {
+    if (!state.item) return;
+    if (speaking) { stopSpeak(); return; }
+    if (!canSpeak()) {
+      $('sayNote').textContent = '이 브라우저에는 음성 합성 기능이 없습니다 — 「인쇄 · PDF로 저장」으로 종이 해설을 쓰거나, 화면의 카드 본문을 그대로 읽어 주세요.';
+      return;
+    }
+    sayChunks = speechChunks(state.item, state.lacuna);
+    if (!sayChunks.length) return;
+    sayIdx = 0;
+    speaking = true;
+    paintSay();
+    var voices = [];
+    try { voices = window.speechSynthesis.getVoices() || []; } catch (e) { voices = []; }
+    var ko = null;
+    voices.forEach(function (v) { if (!ko && /^ko/i.test(v.lang || '')) ko = v; });
+    function next() {
+      if (!speaking) return;
+      if (sayIdx >= sayChunks.length) { stopSpeak(); return; }
+      var u = new SpeechSynthesisUtterance(sayChunks[sayIdx++]);
+      u.lang = ko ? ko.lang : 'ko-KR';
+      if (ko) u.voice = ko;
+      u.rate = 0.98; u.pitch = 1;
+      u.onend = function () { next(); };
+      u.onerror = function () { stopSpeak(); };
+      try { window.speechSynthesis.speak(u); } catch (e) { stopSpeak(); }
+    }
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    next();
+    $('sayNote').innerHTML = '읽는 중 — <b>■ 멈추기</b>를 누르면 바로 그칩니다. 브라우저에 내장된 음성 합성(Web Speech API · ko-KR)을 쓰고, 별도 서버·API 키가 없습니다.';
+  }
+
   // ── 버튼 ─────────────────────────────────────────────────
   $('searchForm').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -1932,12 +2299,24 @@ Accept: application/json, text/event-stream
         $('read').scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
       li.appendChild(b);
+      if (state.item) {
+        var acts = el('div', 'relacts noprint');
+        var cb = el('button', 'btn small ghost', '⇄ 비교');
+        cb.type = 'button';
+        cb.addEventListener('click', function () { compareWith(h.id); });
+        acts.appendChild(cb);
+        li.appendChild(acts);
+      }
       ul.appendChild(li);
     });
   }
 
   $('printBtn').addEventListener('click', function () { window.print(); });
   $('pngBtn').addEventListener('click', downloadPNG);
+  $('jpgBtn').addEventListener('click', downloadJPEG);
+  $('sayBtn').addEventListener('click', speakCard);
+  $('cmpCloseBtn').addEventListener('click', function () { closeCompare(); });
+  $('cmpSwapBtn').addEventListener('click', function () { swapCompare(); });
   (function copyEndpoint() {
     var btn = $('copyEpBtn');
     if (!btn) return;
@@ -1972,7 +2351,11 @@ Accept: application/json, text/event-stream
       var i = kv.indexOf('=');
       q[decodeURIComponent(i < 0 ? kv : kv.slice(0, i))] = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
     });
-    if (q.id) { loadDoc(q.id, null); return; }
+    if (q.id) {
+      if (q.compare) pendingCompare = q.compare;
+      loadDoc(q.id, null);
+      return;
+    }
     if (q.ep) { loadEpisode(q.ep); return; }
     if (q.q) { $('q').value = q.q; $('searchForm').dispatchEvent(new Event('submit', { cancelable: true })); }
   })();

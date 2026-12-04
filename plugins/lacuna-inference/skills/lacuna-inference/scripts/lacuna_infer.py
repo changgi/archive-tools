@@ -22,6 +22,9 @@ lacuna_infer.py — 고문서 훼손 빈칸(□) 근거 기반 추정 후보 생
 ⑧ 동일 편·문서 교차 (v1.5)  : 빈칸을 품은 한자 덩어리 전체(예: 養奴□□處)가 같은 문서의 다른 곳(⑧-c),
                                같은 편 다른 문서(⑧-a), 편 해제(⑧-b)에 글자 그대로 있는지 본다.
                                앵커가 짧거나 값이 갈리면 내지 않는다.
+⑩ 국역·해제 대조 (v1.7)  : 문서의 국역·해제가 그 자리를 어떤 말로 옮겼는지 보고, 그 말에 해당하는
+                               한자 정형이 있을 때만 후보를 낸다. 국역이 `…`로 비워 둔 자리에는 내지 않는다
+                               (규칙의 `ko_contains` — 국역·해제 문구가 문서에 있을 때만 규칙이 걸린다).
 
 사용 예
   python3 lacuna_infer.py --curation curation.json --out out
@@ -45,7 +48,7 @@ import re
 import sys
 from bisect import bisect_right
 
-VERSION = "1.6.0"
+VERSION = "1.7.0"
 DEFAULT_BOXES = "□▢"
 MAX_QUERY_TEXT = 2000          # 임의 텍스트(text=) 입력 상한 — 넘으면 한국어 안내로 거부
 CLUE_WEIGHT = 0.12             # ⑥ 잔획·부수 단서가 맞을 때 더하는 점수
@@ -327,17 +330,22 @@ def clue_evidence(text: str, clue: dict, radicals: dict | None = None) -> str:
 
 
 def rule_candidates(rule: dict, left: str, right: str, run: int,
-                    doc_type: str = "") -> tuple[list[str], str | None]:
+                    doc_type: str = "", ko_text: str = "") -> tuple[list[str], str | None]:
     """규칙이 이 빈칸에 적용되면 후보 목록을, 아니면 (빈 목록, None)을 준다.
 
     `types`가 적힌 규칙은 그 문서 유형에서만 적용한다(v1.1 — 유형 정합 필터).
     유형을 모르는 문서(빈 값)에는 적용한다 — 근거를 모른다고 버리지 않는다.
+    `ko_contains`가 적힌 규칙은 문서의 국역·해제에 그 문구가 있을 때만 적용한다(v1.7 ⑩).
+    국역이 없거나 그 자리를 `…`로 비워 둔 문서에는 걸리지 않는다.
     """
     lo, hi = rule.get("run", [1, 3])
     if not (lo <= run <= hi):
         return [], None
     if rule.get("types") and doc_type and doc_type not in rule["types"]:
         return [], None
+    if rule.get("ko_contains"):
+        if not ko_text or not any(s in ko_text for s in rule["ko_contains"]):
+            return [], None
     if rule.get("left"):
         if not re.search(r"(?:" + rule["left"] + r")$", left):
             return [], None
@@ -1091,6 +1099,8 @@ _CROSS_HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
 _CROSS_TERM = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]{2,}")
 CROSS_FIELDS = ("read", "original", "title", "caption", "story", "summary", "note", "translation", "tdesc")
 CROSS_EP_FIELDS = ("title", "purpose", "message", "question", "wish", "backstage", "collection", "holder")
+# ⑩ 국역·해제 대조 (v1.7.0) — 규칙의 `ko_contains`를 확인할 문서 필드(한국어 서술)
+KO_FIELDS = ("translation", "note", "story", "summary", "caption")
 
 
 def _han_terms(s) -> set:
@@ -1316,7 +1326,7 @@ def analyze(docs: list[dict], episodes: dict, patterns: dict, fields: tuple[str,
     items: list[dict] = []
     rule_usage: dict[str, int] = {}
     evidence_slots = {"idiom": 0, "structural": 0, "citation": 0, "corpus": 0, "parallel": 0,
-                      "image": 0, "internal": 0, "cross": 0}
+                      "image": 0, "internal": 0, "cross": 0, "translation": 0}
 
     for i, d in enumerate(docs):
         key = keys[i]
@@ -1357,8 +1367,11 @@ def analyze(docs: list[dict], episodes: dict, patterns: dict, fields: tuple[str,
                     rule_usage[rid] = rule_usage.get(rid, 0) + 1
                 if any(r.get("evidence_type") == "idiom" for c in item["candidates"] for r in c["rules"]):
                     evidence_slots["idiom"] += 1
-                if any(r.get("evidence_type") != "idiom" for c in item["candidates"] for r in c["rules"]):
+                if any(r.get("evidence_type") not in ("idiom", "translation")
+                       for c in item["candidates"] for r in c["rules"]):
                     evidence_slots["structural"] += 1
+                if any(r.get("evidence_type") == "translation" for c in item["candidates"] for r in c["rules"]):
+                    evidence_slots["translation"] += 1
                 if any(c["corpus"] for c in item["candidates"]):
                     evidence_slots["corpus"] += 1
                 if any(c["citations"] for c in item["candidates"]):
@@ -1503,8 +1516,9 @@ def build_item(key, d, field, pos, run, corpus, cites, cite_source, rules,
 
     # ① ② 패턴 규칙
     doc_type = str(d.get("type") or "")
+    ko_text = " ".join(str(d.get(f) or "") for f in KO_FIELDS)
     for rule in rules:
-        cands, _ = rule_candidates(rule, left, right, run, doc_type)
+        cands, _ = rule_candidates(rule, left, right, run, doc_type, ko_text)
         if not cands:
             continue
         for rank, c in enumerate(cands):
@@ -1858,6 +1872,8 @@ def ev_label(ev: dict) -> str:
     slot = ev.get("slot", "") or ""
     if et == "internal":
         return "⑦ 문서 내부 대조"
+    if et == "translation":
+        return "⑩ 국역·해제 대조"
     if any(k in slot for k in ("날짜", "간지", "수량")):
         return "② 날짜·간지·수량"
     if any(k in slot for k in ("관직", "관제", "관청", "품계", "서식")):
@@ -2518,6 +2534,46 @@ def selftest() -> int:
     check("미해결 이유 집계가 합계에 남는다", (s9.get("unresolved_reasons") or {}).get("hangul", 0) >= 1
           and (s9.get("unresolved_reasons") or {}).get("name", 0) >= 1, str(s9.get("unresolved_reasons")))
     check("v1.6 원문 불변", d9[0]["original"] == "敎旨 昑爲延礽君者 康熙□十八年十二月二十四日")
+
+    # ── ⑩ 국역·해제 대조 (v1.7) ──
+    d10 = [{"ep": "EP.93", "o": 1, "title": "가상 산송 소지", "type": "소지", "year": 1841,
+            "original": "故 同八起之葬 … 許植松□界是乎乃 年久之後",
+            "read": "故 同八起之葬 … 許植松□界是乎乃 年久之後",
+            "translation": "팔기의 무덤 … 소나무를 심어 경계로 삼게 했으나, 해가 오래 지나면",
+            "note": "", "viewer": "", "img": ""},
+           {"ep": "EP.93", "o": 2, "title": "가상 소지(국역 비어 있음)", "type": "소지", "year": 1841,
+            "original": "許植松□界是乎乃 年久之後",
+            "read": "許植松□界是乎乃 年久之後",
+            "translation": "… 소나무를 심어 … 했으나",
+            "note": "", "viewer": "", "img": ""},
+           {"ep": "EP.93", "o": 3, "title": "가상 정사", "type": "정사", "year": 1775,
+            "original": "素患宿疾猝然□發留治達夜",
+            "read": "素患宿疾猝然□發留治達夜",
+            "translation": "본래 앓던 오랜 병이 갑자기 도져 밤새 치료했으나",
+            "note": "", "viewer": "", "img": ""},
+           {"ep": "EP.93", "o": 4, "title": "가상 유서", "type": "유서", "year": 1612,
+            "original": "惟式有予與卿獨斷處□□[置之事 …]",
+            "read": "惟式有予與卿獨斷處□□ …",
+            "translation": "", "note": "왼쪽 아래가 찢겨 끝부분은 서식으로 보충해 [ ]로 표시했습니다.", "viewer": "", "img": ""}]
+    for x in d10:
+        x["_ep_iiif"] = ""
+    r10 = analyze(d10, {}, patterns, ("original",), DEFAULT_BOXES, 3, None)
+    j10 = {(it["doc"], it["field"]): it for it in r10["items"]}
+    k10 = (j10.get(("EP.93#1", "original")) or {}).get("candidates") or [{}]
+    check("⑩ 국역 대조 — '경계로 삼' → 植松□界 = 爲", k10[0].get("text") == "爲",
+          f"{k10[0].get('text')} ({k10[0].get('confidence')})")
+    check("⑩ 근거 이름을 ⑩으로 단다", ev_label((k10[0].get("rules") or [{}])[0]) == "⑩ 국역·해제 대조",
+          ev_label((k10[0].get("rules") or [{}])[0]))
+    check("⑩ 국역이 비면 후보를 내지 않는다",
+          not ((j10.get(("EP.93#2", "original")) or {}).get("candidates")),
+          str((j10.get(("EP.93#2", "original")) or {}).get("candidates")))
+    k10c = (j10.get(("EP.93#3", "original")) or {}).get("candidates") or [{}]
+    check("⑩ 국역 대조 — '갑자기 도져' → 猝然□發 = 復", k10c[0].get("text") == "復",
+          f"{k10c[0].get('text')} ({k10c[0].get('confidence')})")
+    check("⑩ 원문 불변", d10[0]["original"].endswith("許植松□界是乎乃 年久之後"))
+    k10d = (j10.get(("EP.93#4", "original")) or {}).get("candidates") or [{}]
+    check("⑩ 유서 서식 보충 — [置之事] 앞 □□ = 置之", k10d[0].get("text") == "置之",
+          f"{k10d[0].get('text')} ({k10d[0].get('confidence')})")
 
     for name, passed, detail in checks:
         print(("PASS " if passed else "FAIL ") + name + (f"  [{detail}]" if detail else ""))

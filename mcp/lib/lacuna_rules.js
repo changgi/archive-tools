@@ -2,7 +2,7 @@
 // 원본: plugins/lacuna-inference/skills/lacuna-inference/references/patterns.md (RULES-JSON 블록)
 // 다시 만들기: python3 mcp/scripts/sync_lacuna_rules.py   ·   대조만: --check
 export const LACUNA_PATTERNS = {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "rules": [
     {
       "id": "era-char",
@@ -1768,6 +1768,185 @@ export const LACUNA_PATTERNS = {
       ],
       "strength": "low",
       "basis": "擇日記의 투식 '涓吉'(날을 가려 길일을 정함) — 같은 문서 다른 줄에 涓吉이 완전한 형태로 적혀 있다(EP.148#2 四月初三日 行禮 涓吉 ↔ □吉). 택일기 4종 문서에서만 쓴다."
+    },
+    {
+      "id": "trans-gye",
+      "slot": "경계",
+      "evidence_type": "translation",
+      "left": "植松$",
+      "right": "界",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "爲"
+      ],
+      "types": [
+        "소지"
+      ],
+      "ko_contains": [
+        "경계로 삼"
+      ],
+      "strength": "low",
+      "basis": "국역이 '소나무를 심어 경계로 삼게 했으나'로 옮긴 자리 — 이두 '爲界'(경계로 삼다). 같은 문서에서 '경계를 정하자'고 한 定界 쪽 말과 갈린다."
+    },
+    {
+      "id": "trans-relapse",
+      "slot": "서식",
+      "evidence_type": "translation",
+      "left": "猝然$",
+      "right": "發",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "復"
+      ],
+      "types": [
+        "정사"
+      ],
+      "ko_contains": [
+        "도져"
+      ],
+      "strength": "low",
+      "basis": "국역이 '본래 앓던 오랜 병이 갑자기 도져'로 옮긴 자리 — 병이 다시 일어남은 '復發'(도지다). 원문 이미지로 확인하기 전에는 확정하지 않는다."
+    },
+    {
+      "id": "trans-grain",
+      "slot": "서식",
+      "evidence_type": "translation",
+      "left": "流離$",
+      "right": "粮",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "絶"
+      ],
+      "types": [
+        "소지"
+      ],
+      "ko_contains": [
+        "양식이 떨어",
+        "양식이 끊"
+      ],
+      "strength": "low",
+      "basis": "국역 '달아나 떠돌다가 양식이 떨어져', 해제 '양식이 끊어져' — '絶粮'(양식이 끊김)의 정형."
+    },
+    {
+      "id": "trans-review",
+      "slot": "서식",
+      "evidence_type": "translation",
+      "left": "推考$",
+      "right": "還給",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "後"
+      ],
+      "types": [
+        "소지"
+      ],
+      "ko_contains": [
+        "돌려주"
+      ],
+      "strength": "low",
+      "basis": "입안 처분의 이두 '推考後還給'(조사한 뒤 돌려줌) — 국역도 '살펴 돌려주고'로 옮겼다."
+    },
+    {
+      "id": "trans-conduct",
+      "slot": "서식",
+      "evidence_type": "translation",
+      "left": "忠孝之$",
+      "right": "行",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "實",
+        "德"
+      ],
+      "types": [
+        "계초"
+      ],
+      "ko_contains": [
+        "행실"
+      ],
+      "strength": "low",
+      "basis": "국역이 '충효의 행실에 통달하여'로 옮긴 자리 — '實行'(행실) 또는 '德行'. 둘을 함께 내고 어느 쪽도 확정하지 않는다."
+    },
+    {
+      "id": "trans-yuseo",
+      "slot": "서식",
+      "evidence_type": "translation",
+      "left": "獨斷處$",
+      "right": "\\[置之事",
+      "run": [
+        1,
+        2
+      ],
+      "candidates": [
+        "置之"
+      ],
+      "types": [
+        "유서"
+      ],
+      "ko_contains": [
+        "서식으로 보충"
+      ],
+      "strength": "low",
+      "basis": "유서 정형 '予與卿獨斷處置之事' — 해제가 '끝부분은 서식으로 보충해 [ ]로 표시'라 밝혔고, 빈칸 바로 뒤 보충이 置之事다."
+    },
+    {
+      "id": "trans-pursue",
+      "slot": "서식",
+      "evidence_type": "translation",
+      "left": "奴婢乙良$",
+      "right": "捉者",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "現"
+      ],
+      "types": [
+        "화회문기"
+      ],
+      "ko_contains": [
+        "찾아낸"
+      ],
+      "strength": "low",
+      "basis": "국역 '노비는 찾아낸 사람이 먼저 한 명을' — '現捉'(그 자리에서 찾아냄)의 現. 분재기 이두의 정형."
+    },
+    {
+      "id": "trans-truth",
+      "slot": "서식",
+      "evidence_type": "translation",
+      "left": "爲白去乎$",
+      "right": "死眞僞",
+      "run": [
+        1,
+        1
+      ],
+      "candidates": [
+        "其",
+        "幾"
+      ],
+      "types": [
+        "소지"
+      ],
+      "ko_contains": [
+        "진위"
+      ],
+      "strength": "low",
+      "basis": "국역이 '[죽게 되었던 사정의] 진위는'으로 옮긴 자리 — '其死眞僞'(그 죽음의 진위) 또는 '幾死'(거의 죽음). 둘을 내고 확정하지 않는다."
     }
   ],
   "citations": [

@@ -42,6 +42,8 @@ const CROSS_NO_FILL = new Set([...'〇元一二三四五六七八九十百千萬
   + '年月日時分寸尺斗升石束負結卜畝反步里間']);
 const CROSS_FIELDS = ['read', 'original', 'title', 'caption', 'story', 'summary', 'note', 'translation', 'tdesc'];
 const CROSS_EP_FIELDS = ['title', 'purpose', 'message', 'question', 'wish', 'backstage', 'collection', 'holder'];
+// ⑩ 국역·해제 대조 (v1.7.0) — 규칙의 `ko_contains`를 확인할 한국어 서술 필드
+const KO_FIELDS = ['translation', 'note', 'story', 'summary', 'caption'];
 const CROSS_HAN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
 const CROSS_TERM = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]{2,}/g;
 
@@ -202,10 +204,12 @@ export function stripAnnot(s) {
 const sameChar = (a, b) => a === b;
 
 // 규칙 하나가 이 빈칸에 걸리는가 — 걸리면 후보 목록, 아니면 [].
-function ruleCandidates(rule, left, right, run, docType = '') {
+// `ko_contains`(v1.7 ⑩)가 적힌 규칙은 문서의 국역·해제에 그 문구가 있을 때만 걸린다.
+function ruleCandidates(rule, left, right, run, docType = '', koText = '') {
   const [lo, hi] = rule.run || [1, 3];
   if (!(lo <= run && run <= hi)) return [];
   if (rule.types && docType && !rule.types.includes(docType)) return [];
+  if (rule.ko_contains && !(koText && rule.ko_contains.some((s) => koText.includes(s)))) return [];
   if (rule.left && !new RegExp('(?:' + rule.left + ')$').test(left)) return [];
   if (rule.right && !new RegExp('^(?:' + rule.right + ')').test(right)) return [];
   if (rule.right_contains && !rule.right_contains.some((s) => right.slice(0, 8).includes(s))) return [];
@@ -1195,8 +1199,9 @@ function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif, rawCo
 
   // ① ② 패턴 규칙 (유형 정합 — types 가 적힌 규칙은 그 문서 유형에서만)
   const docType = String(doc.type || '');
+  const koText = KO_FIELDS.map((f) => String(doc[f] || '')).join(' ');
   for (const rule of RULES) {
-    const list = ruleCandidates(rule, left, right, run, docType);
+    const list = ruleCandidates(rule, left, right, run, docType, koText);
     list.forEach((c, rank) => slot(c).rules.push({ rule, rank }));
   }
 
@@ -1465,7 +1470,8 @@ const OFFICE_SLOT = /관직|관제|관청|품계|서식/;
 
 // 근거 번호 — 규칙의 evidence_type 보다 slot 이 더 정확한 경우가 있다(예: day-haeng 은 idiom 표시지만 날짜 정형).
 const evLabel = (ev) => (ev.evidence_type === 'internal' ? '⑦ 문서 내부 대조'
-  : STRUCTURAL_SLOT.test(ev.slot || '') ? EV.structural
+  : ev.evidence_type === 'translation' ? '⑩ 국역·해제 대조'
+    : STRUCTURAL_SLOT.test(ev.slot || '') ? EV.structural
     : OFFICE_SLOT.test(ev.slot || '') ? '② 관직·관제·정형'
       : ev.evidence_type === 'citation' ? EV.citation
         : ev.evidence_type === 'idiom' ? EV.idiom : '② 날짜·간지·관직·수량');

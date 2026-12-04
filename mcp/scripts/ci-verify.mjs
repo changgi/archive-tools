@@ -167,6 +167,38 @@ const reasons = new Set(['hangul', 'name', 'form', 'damage', 'anchor', 'sparse']
   ? ok('방법론 리소스에 ⑨ 절이 있다')
   : bad('방법론 리소스에 ⑨ 설명 없음');
 
+// 5-c-3) v1.7.0 — ⑩ 국역·해제 대조 (문서의 국역 문구가 있을 때만 걸린다)
+const l7 = (() => {
+  const d = docs.find((x) => lk(x) === 'EP.144#4');
+  if (!d) return null;
+  return analyzeDocument({ doc: d, key: 'EP.144#4', field: 'original', corpus: lacunaCorpus, cites: lacunaCites, iiif: '', pools: lacunaPools })[0];
+})();
+const l7c = l7 && l7.candidates[0];
+l7c && l7c.text === '爲' && (l7c.rules || []).some((r) => r.evidence_type === 'translation' && r.id === 'trans-gye')
+  ? ok('⑩ 국역 대조 — EP.144#4 植松□界 → 爲 (낮음)')
+  : bad(`⑩ 실측 불일치(${l7c ? `${l7c.text}/${JSON.stringify(l7c.rules)}` : '없음'})`);
+const l8 = (() => {
+  const d = docs.find((x) => lk(x) === 'EP.16#4');
+  if (!d) return null;
+  const it = analyzeDocument({ doc: d, key: 'EP.16#4', field: 'read', corpus: lacunaCorpus, cites: lacunaCites, iiif: '', pools: lacunaPools });
+  return it.find((x) => (x.snippet || '').includes('猝然⟦□⟧發')) || null;
+})();
+const l8c = l8 && l8.candidates[0];
+l8c && l8c.text === '復' ? ok('⑩ 국역 대조 — EP.16#4 판독문 猝然□發 → 復') : bad(`⑩ 판독문 실측 불일치(${l8c ? l8c.text : '없음'})`);
+const l9 = (() => {
+  const d = docs.find((x) => lk(x) === 'EP.31#2');
+  if (!d) return null;
+  return analyzeDocument({ doc: d, key: 'EP.31#2', field: 'original', corpus: lacunaCorpus, cites: lacunaCites, iiif: '', pools: lacunaPools })
+    .find((x) => (x.snippet || '').includes('⟦□⟧死眞僞')) || null;
+})();
+const l9c = l9 && l9.candidates[0];
+l9c && l9c.text === '其' && l9.candidates.length === 2
+  ? ok('⑩ 국역 대조 — EP.31#2 □死眞僞 → 其·幾 (둘을 내고 확정하지 않음)')
+  : bad(`⑩ 2후보 실측 불일치(${l9 ? JSON.stringify((l9.candidates || []).map((c) => c.text)) : '없음'})`);
+/⑩ 국역·해제 대조/.test(route)
+  ? ok('방법론 리소스에 ⑩ 절이 있다')
+  : bad('방법론 리소스에 ⑩ 설명 없음');
+
 /text: z\.string\(\)/.test(route) && /doc_type: z\.string\(\)/.test(route)
   ? ok('curation_lacuna 입력에 text · doc_type 선언')
   : bad('curation_lacuna 스키마에 text · doc_type 없음');
