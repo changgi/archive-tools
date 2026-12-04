@@ -1,7 +1,3 @@
-__pycache__/
-*.pyc
-.DS_Store
-work/
-node_modules/
-browser/
-mcp/.next/
+
+# 빌더 API 키 등 비밀 파일 — 공개 Pages에 절대 올리지 않는다
+presentation/files/private/
