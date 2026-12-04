@@ -1748,6 +1748,7 @@ Accept: application/json, text/event-stream
   function closeCompare() {
     cmpSeq++;
     state.cmp = null;
+    runline(false);   // 진행 중이던 비교 요청을 버렸으니 진행줄도 닫는다
     $('cmp').hidden = true;
     $('cmpPane').innerHTML = '<p class="empty">「함께 읽을 문서 3선」이나 검색 결과에서 <b>⇄ 비교</b>를 누르면 여기에 두 문서가 나란히 놓입니다.</p>';
     syncUrl();
