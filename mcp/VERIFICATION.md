@@ -1654,5 +1654,6 @@ CI: `b9d2719`·`28be9a1`·`95a0487` 모두 `mcp` · `deploy-prebuilt` · `pages`
 
 ### 22-5. 남은 것
 
-- `archive-tools-web.archives.ai.kr`(GitHub Pages 커스텀 도메인) **HTTPS 인증서가 아직 발급되지 않았습니다.** `https_enforced=false` · Pages API에 `https_certificate` 없음. 그래서 `https://changgi.github.io/archive-tools/presentation/...` 는 지금 **`http://archive-tools-web.archives.ai.kr/...` 로 301** 됩니다(http는 200 정상). 발급 뒤 Settings → Pages → Enforce HTTPS를 켜면 https로 바로 열립니다. 안내 링크는 그때까지 `changgi.github.io`(http 리다이렉트) 또는 MCP 도메인을 쓰는 편이 안전합니다.
+- `archive-tools-web.archives.ai.kr`(GitHub Pages 커스텀 도메인) **HTTPS 인증서가 아직 발급되지 않았습니다.** `https_enforced=false` · Pages API에 `https_certificate` 없음 · 443에서 내려오는 인증서는 `CN=*.github.io`(도메인 불일치). 그래서 `https://changgi.github.io/archive-tools/presentation/...` 는 **`http://archive-tools-web.archives.ai.kr/...` 로 301** 됩니다(최종 200 · 실브라우저 확인). 커스텀 도메인을 **https로 직접 치면 인증서 경고**가 뜨므로, 그 주소는 스킴 없이(`archive-tools-web.archives.ai.kr/presentation/`) 적고 지금은 http로 여는 것이 안전합니다 — 기획서 0-B 표도 그렇게 고쳤습니다.
+- 설정 변경은 **이 연결(GitHub App) 권한 밖**입니다: `PUT /repos/changgi/archive-tools/pages` → `403 Resource not accessible by integration`. 그래서 저장소 Settings → Pages에서 사람이 해야 합니다. 순서: ① Custom domain에 `archive-tools-web.archives.ai.kr`를 **한 번 지웠다가 다시 저장**(인증서 재발급 요청) ② 몇 분~수십 분 뒤 `https://archive-tools-web.archives.ai.kr/` 가 열리면 ③ **Enforce HTTPS** 체크. 인증서가 나오기 전에 Enforce HTTPS를 켜면 사이트가 열리지 않으니 순서를 지켜야 합니다.
 - 스크린샷: `work/shots/studio-*.png` · `work/audit1920/` · `work/audit390/` · `work/shots/studio-card-a4.pdf`

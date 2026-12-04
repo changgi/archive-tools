@@ -77,7 +77,7 @@
 |---|---|
 | 서버가 살아 있는지 (도구 13종) | [운영 엔드포인트](https://archive-tools-mcp.vercel.app/api/mcp) — `tools/list` 한 번이면 13종이 돌아옵니다 |
 | **1분 실전 체험실** — 문서 한 장 → 해설 카드 | [studio.html](https://changgi.github.io/archive-tools/presentation/studio.html?id=EP.142%231) — 여섯 장(혼인·노비·과거 답안·임금의 명령·호구단자·납폐서) 중 하나를 누르면 원문·번역·빈칸 근거가 내려오고 A4 카드가 만들어집니다 |
-| 발표자료·문서 내려받기 | [발표 허브](https://changgi.github.io/archive-tools/presentation/) · 공식 도메인 https://archive-tools-web.archives.ai.kr/presentation/ (같은 사이트) |
+| 발표자료·문서 내려받기 | [발표 허브](https://changgi.github.io/archive-tools/presentation/) · 공식 도메인 `archive-tools-web.archives.ai.kr/presentation/` (같은 사이트 · Pages HTTPS 인증서 발급 전이라 지금은 http로 열립니다) |
 | 문서관과 영상관 | [3D 전시관 EP.17](https://changgi.github.io/archive-tools/examples/museum.html#ep17) · `#ep200`처럼 편 번호로 바로 갑니다 |
 | 화면으로 보는 결과물 | [아나모픽 3D 발표](https://changgi.github.io/archive-tools/presentation/3d.html) · [203편 전시관](https://changgi.github.io/archive-tools/presentation/gallery-3d.html) |
 
