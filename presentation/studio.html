@@ -342,6 +342,127 @@ footer a:hover{color:var(--gold-l)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
+/* ＋ 빈칸 추론 퀴즈 — 4지선다·직접 입력, 서버 추정과 즉시 대조 */
+.quizpanel{margin-top:16px}
+.qintro{display:grid;gap:12px}
+.qmodes{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.qmodes .lab{font-size:12.5px;color:var(--muted);flex:none}
+.qmode{display:inline-flex;border:1px solid rgba(224,180,120,.28);border-radius:999px;padding:3px;background:rgba(224,180,120,.05)}
+.qmode button{appearance:none;font:inherit;cursor:pointer;border:0;background:transparent;color:var(--paper-2);
+  font-size:12.5px;padding:7px 15px;border-radius:999px;min-height:36px;transition:background .2s,color .2s}
+.qmode button:hover{color:var(--gold-l)}
+.qmode button[aria-pressed="true"]{background:linear-gradient(100deg,#f0cf9b,#e0b478);color:#1a140c;font-weight:700}
+.qchan{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
+.qchan li{font-size:11px;color:var(--paper-2);border:1px solid rgba(224,180,120,.16);border-radius:999px;
+  padding:3px 9px;background:rgba(224,180,120,.04);line-height:1.6}
+.qchan li b{color:var(--gold-l);font-weight:600;font-family:var(--mono);margin-right:3px}
+.qcta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.qcta .qnote{font-size:12px;color:var(--muted);line-height:1.7;flex:1 1 260px;min-width:0}
+.qcta .qnote b{color:var(--paper-2);font-weight:600}
+.qtop{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 11px}
+.qtop .qcount{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.qtop .qcount b{font-size:16px;color:var(--gold-l)}
+.qtop .qscore{font-size:12px;color:var(--paper-2)}
+.qtop .qscore b{color:#A9EBD2;font-family:var(--mono);font-weight:600}
+.qtop .qscore b.part{color:var(--gold-l)}
+.qtop .qscore b.no{color:#F3C7BB}
+.qbar{flex:1 1 120px;height:3px;border-radius:999px;background:rgba(224,180,120,.16);overflow:hidden}
+.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-d),var(--gold-l));transition:width .35s ease}
+.qcard{border:1px solid rgba(224,180,120,.24);border-radius:4px;padding:clamp(14px,2.2vw,20px);background:rgba(224,180,120,.035)}
+.qmeta{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--gold);margin:0 0 7px;
+  display:flex;flex-wrap:wrap;gap:4px 9px;line-height:1.6}
+.qmeta .sep{color:rgba(224,180,120,.4)}
+.qdoc{font-family:var(--serif);font-weight:600;font-size:clamp(15px,1.9vw,18px);margin:0 0 7px;line-height:1.45;letter-spacing:-.01em}
+.qstory{font-size:12.5px;line-height:1.85;color:var(--paper-2);margin:0 0 12px}
+.qctx{font-family:var(--serif);font-size:clamp(17px,2.3vw,22px);line-height:2;letter-spacing:.06em;color:var(--paper);
+  margin:0 0 6px;padding:9px 13px;border-left:2px solid var(--gold);background:rgba(224,180,120,.07);overflow-wrap:anywhere}
+.qctx mark{background:rgba(224,180,120,.30);color:#fff;border-bottom:1px solid var(--gold-l);padding:0 3px}
+.qpos{font-size:11px;color:var(--muted);margin:0 0 12px;line-height:1.6}
+.qpos b{color:var(--paper-2);font-weight:600}
+.qask{font-size:13.5px;font-weight:600;margin:0 0 10px;line-height:1.6}
+.qask b{color:var(--gold-l);font-family:var(--serif);font-size:15px}
+.qopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qopt{appearance:none;font:inherit;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;
+  min-height:64px;padding:10px 12px;border-radius:4px;border:1px solid rgba(224,180,120,.26);
+  background:rgba(224,180,120,.05);color:var(--paper);transition:background .2s,border-color .2s,transform .2s}
+.qopt:hover:not(:disabled){background:rgba(224,180,120,.15);border-color:rgba(224,180,120,.65);transform:translateY(-1px)}
+.qopt .k{font-family:var(--mono);font-size:11px;color:var(--gold);width:21px;height:21px;flex:none;
+  border:1px solid rgba(224,180,120,.42);border-radius:50%;display:grid;place-items:center}
+.qopt .ch{font-family:var(--serif);font-size:22px;line-height:1.2;letter-spacing:.06em;overflow-wrap:anywhere}
+.qopt.right{border-color:rgba(138,205,187,.75);background:rgba(9,19,15,.6)}
+.qopt.right .k{background:var(--jade);color:#08130F;border-color:transparent}
+.qopt.wrong{border-color:rgba(240,150,130,.62);background:rgba(30,14,11,.6)}
+.qopt.pick{outline:2px solid rgba(244,216,166,.72);outline-offset:2px}
+.qopt.dim{opacity:.46}
+.qopt:disabled{cursor:default}
+.qtype{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.qtype label{font-size:12.5px;color:var(--muted);flex:none}
+.qtype input{flex:1 1 150px;min-width:0;min-height:50px;padding:9px 14px;border-radius:3px;border:1px solid rgba(224,180,120,.3);
+  background:#0B0A08;color:var(--paper);font-family:var(--serif);font-size:19px;letter-spacing:.08em}
+.qtype input::placeholder{color:rgba(243,235,219,.34);letter-spacing:.02em}
+.qtype input.right{border-color:rgba(138,205,187,.75)}
+.qtype input.wrong{border-color:rgba(240,150,130,.7)}
+.qtype .hint{flex:1 1 100%;font-size:11.5px;color:var(--muted);margin:0;line-height:1.65}
+.qresult{margin:14px 0 0;border-top:1px solid rgba(224,180,120,.16);padding-top:13px}
+.qverd{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin:0 0 10px;line-height:1.6}
+.qverd .v{font-family:var(--mono);font-size:11.5px;font-weight:700;border:1px solid;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.qverd .v.ok{color:#A9EBD2;border-color:rgba(138,205,187,.55);background:rgba(9,19,15,.55)}
+.qverd .v.part{color:var(--gold-l);border-color:rgba(224,180,120,.55);background:rgba(224,180,120,.10)}
+.qverd .v.no{color:#F3C7BB;border-color:rgba(240,150,130,.5);background:rgba(30,14,11,.5)}
+.qverd .qmypick{font-size:12px;color:var(--paper-2)}
+.qverd .qmypick b{font-family:var(--serif);font-size:15px;color:var(--paper);margin-left:4px;letter-spacing:.04em}
+.qverd .sep{color:rgba(224,180,120,.42);font-family:var(--mono)}
+.qverd .ans{font-family:var(--serif);font-size:24px;color:var(--gold-l);letter-spacing:.08em;line-height:1.1}
+.qverd .conf{font-family:var(--mono);font-size:11px;border-radius:999px;padding:2px 9px;
+  border:1px solid rgba(143,224,180,.4);color:#A9EBD2;background:rgba(9,19,15,.55)}
+.qverd .conf.mid{border-color:rgba(224,180,120,.45);color:#F0D3A6;background:rgba(224,180,120,.10)}
+.qverd .conf.low{border-color:rgba(240,150,130,.36);color:#F3C7BB;background:rgba(30,14,11,.45)}
+.qwhy{font-size:12.5px;line-height:1.9;color:var(--paper-2);margin:0 0 10px}
+.qwhy b{color:var(--paper);font-weight:600}
+.qpart{font-size:12px;line-height:1.8;color:var(--gold-l);margin:0 0 10px;padding:9px 11px;
+  border:1px dashed rgba(224,180,120,.4);border-radius:3px;background:rgba(224,180,120,.06)}
+.qpart b{color:#fff}
+.qsub{margin:0 0 6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+.qchan2{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.qchan2 li{font-size:11px;color:var(--paper-2);border:1px solid rgba(224,180,120,.24);border-radius:999px;
+  padding:3px 9px;background:rgba(224,180,120,.05);line-height:1.6}
+.qchan2 li b{color:var(--gold-l);font-family:var(--mono);margin-right:3px}
+.qalts{font-size:11.5px;color:var(--muted);line-height:1.8;margin:0 0 8px}
+.qalts code{font-size:11.5px;color:var(--paper-2)}
+.qsrc{font-size:11.5px;color:var(--muted);line-height:1.7;margin:8px 0 0}
+.qsrc b{color:var(--paper-2);font-weight:600}
+.qlinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:12px;margin:10px 0 0}
+.qlinks .btn{min-height:36px;padding:7px 12px;font-size:12px}
+.qwarn{margin:10px 0 0;font-size:11px;line-height:1.7;color:rgba(243,199,187,.8);
+  border-left:1px solid rgba(240,150,130,.36);padding-left:9px}
+.qacts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;align-items:center}
+.qdone{display:grid;gap:12px;min-width:0}
+.qdone>*{min-width:0}
+.qbig{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:15px 16px;border:1px solid rgba(224,180,120,.3);
+  border-radius:4px;background:rgba(224,180,120,.06)}
+.qbig .n{font-family:var(--serif);font-size:clamp(34px,5.2vw,46px);color:var(--gold-l);line-height:1}
+.qbig .n small{font-family:var(--mono);font-size:13px;color:var(--muted);margin-left:4px}
+.qbig .t{font-size:12.5px;color:var(--paper-2);line-height:1.8;flex:1 1 240px;min-width:0}
+.qbig .t b{color:var(--paper);font-weight:600}
+.qtblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0;max-width:100%}
+.qtbl{width:100%;border-collapse:collapse;font-size:12px;min-width:480px}
+.qtbl th,.qtbl td{text-align:left;padding:7px 9px;border-bottom:1px solid rgba(224,180,120,.12);vertical-align:top;line-height:1.6}
+.qtbl th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--gold);font-weight:600;white-space:nowrap}
+.qtbl td .ch{font-family:var(--serif);font-size:16px;letter-spacing:.05em}
+.qtbl td.doc b{font-weight:600;color:var(--paper)}
+.qtbl td.doc span{display:block;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.qtbl .ok{color:#A9EBD2}.qtbl .part{color:var(--gold-l)}.qtbl .no{color:#F3C7BB}
+@media (max-width:720px){
+  .qopts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qctx{font-size:16px;letter-spacing:.03em;line-height:1.95}
+  .qcard{padding:13px}
+  .qverd .ans{font-size:22px}
+}
+@media (max-width:420px){
+  .qopt{min-height:56px;padding:8px 10px;gap:8px}
+  .qopt .ch{font-size:19px}
+}
+
 /* 인쇄 — 카드 한 장만 A4로 */
 @media print{
   @page{size:A4 portrait;margin:11mm}
@@ -503,6 +624,8 @@ body.tour-on{padding-top:76px}
       <span class="timer" id="timer" data-state="idle" aria-live="polite"><span class="dot"></span><span id="timerText">00:00</span></span>
       <a href="index.html">발표 허브</a>
       <span class="sep">·</span>
+      <a href="#quiz">빈칸 추론 퀴즈</a>
+      <span class="sep">·</span>
       <a href="lacuna.html">빈칸 체험관</a>
       <span class="sep">·</span>
       <a href="gallery-3d.html">203편 3D 전시관</a>
@@ -568,6 +691,7 @@ body.tour-on{padding-top:76px}
       <section class="panel" id="lac" aria-labelledby="h-lac">
         <div class="phead"><h2 id="h-lac">③ 빈칸 복원 — □에 붙은 근거</h2><span class="note" id="lacMs">CURATION_LACUNA</span></div>
         <p class="pnote">먹 얼룩과 마모로 읽지 못한 자리는 <b>원문에서 지우지 않고</b> 그대로 둡니다. 대신 후보 글자·신뢰도·근거 규칙·출처를 붙여 “미확정 참고용 가설”로 내려 줍니다. 사람이 원문 이미지를 보고 확정할 자리와, 기계가 넘겨도 되는 자리를 나누는 것이 이 도구의 목적입니다.</p>
+        <p class="pnote">이 후보들을 <b>먼저 직접 맞혀 보시려면</b> — <a href="#quiz">＋ 빈칸 추론 퀴즈 · 내가 먼저 맞혀 보기 →</a></p>
         <div class="lacuna" id="lacunaPane">
           <p class="empty">문서를 고르면 <b>그 문서의 □</b>를 먼저 찾습니다. □가 없으면 “없다”고 그대로 알리고, 대표 빈칸 사례 두 건을 함께 보여 줍니다.</p>
         </div>
@@ -647,6 +771,53 @@ Accept: application/json, text/event-stream
     </aside>
   </main>
 
+  <section class="panel quizpanel noprint" id="quiz" aria-labelledby="h-quiz">
+    <div class="phead"><h2 id="h-quiz">＋ 빈칸 추론 퀴즈 — 내가 먼저 맞혀 보기</h2><span class="note" id="quizMs">CURATION_LACUNA · v1.7.0</span></div>
+    <p class="pnote">고문서의 <b>□ 자리</b>에 들어갈 글자를 먼저 골라 보세요. 답을 내는 순간 운영 서버의 <code>curation_lacuna</code>(v1.7.0)가 같은 자리에 붙인 <b>1순위 후보·신뢰도·근거 채널(①~⑩)</b>과 대조하고, 왜 그 글자인지 보여 줍니다. 여덟 문서 모두 실제 응답에서 가져왔고, <b>정답은 코드에 박아 두지 않고</b> 퀴즈를 시작할 때 서버에 다시 물어 정합니다. 입력한 글자는 브라우저를 떠나지 않으며, 서버로 가는 것은 이 문서들의 ID뿐입니다.</p>
+
+    <div id="quizIntro" class="qintro">
+      <div class="qmodes">
+        <span class="lab">답하는 방식</span>
+        <div class="qmode" role="group" aria-label="답하는 방식">
+          <button type="button" data-mode="choice" aria-pressed="true">4지선다</button>
+          <button type="button" data-mode="type" aria-pressed="false">직접 입력</button>
+        </div>
+      </div>
+      <div class="qcta">
+        <button class="btn primary" type="button" id="quizStart">퀴즈 시작 — 8문제 · 약 3분</button>
+        <span class="qnote">정답은 <b>AI 1순위 후보</b>입니다. 2순위 이하는 <b>부분 정답</b>으로 세고, 왜 점수가 낮은지 함께 보여 줍니다 — 이 자리의 후보는 확정이 아니라 <b>근거를 붙인 가설</b>이기 때문입니다.</span>
+      </div>
+      <ul class="qchan" aria-label="v1.7.0 근거 채널 10종">
+        <li><b>①</b>관용구·서간 투식</li>
+        <li><b>②</b>날짜·간지·관직·수량 정형</li>
+        <li><b>③</b>경전·고전 인용</li>
+        <li><b>④</b>코퍼스 교차</li>
+        <li><b>⑤</b>원문 이미지</li>
+        <li><b>⑥</b>잔획·부수 단서</li>
+        <li><b>⑦</b>문서 내부 대조</li>
+        <li><b>⑧</b>동일 편·문서 교차</li>
+        <li><b>⑨</b>후보 없음 판정</li>
+        <li><b>⑩</b>국역·해제 대조</li>
+      </ul>
+    </div>
+
+    <div id="quizBody" hidden>
+      <div class="qtop">
+        <span class="qcount"><b id="qNo">1</b> / <span id="qTotal">8</span></span>
+        <span class="qscore">정답 <b id="qRight">0</b> · 부분 <b class="part" id="qPart">0</b> · 오답 <b class="no" id="qWrong">0</b></span>
+        <span class="qbar" aria-hidden="true"><i id="qBar"></i></span>
+      </div>
+      <div id="qCard" class="qcard"><p class="empty">퀴즈를 준비하고 있습니다.</p></div>
+      <div id="qResult" class="qresult" hidden aria-live="polite"></div>
+      <div class="qacts">
+        <button class="btn primary" type="button" id="qNext" hidden>다음 문제 →</button>
+        <button class="btn ghost" type="button" id="qQuit">그만두기</button>
+      </div>
+    </div>
+
+    <div id="quizDone" class="qdone" hidden></div>
+  </section>
+
   <div class="tourbar noprint" id="tourBar" hidden role="region" aria-label="심사위원 1분 투어">
     <div class="tour-in">
       <div class="tour-no" id="tourNo">1</div>
@@ -666,6 +837,7 @@ Accept: application/json, text/event-stream
 
   <footer class="noprint">
     <a href="index.html">발표 허브</a><span class="sep">·</span>
+    <a href="#quiz">빈칸 추론 퀴즈</a><span class="sep">·</span>
     <a href="lacuna.html">빈칸(□) 추정 체험관</a><span class="sep">·</span>
     <a href="gallery-3d.html">203편 3D 전시관</a><span class="sep">·</span>
     <a href="../examples/museum.html#ep17">문서관 ↔ 영상관</a><span class="sep">·</span>
@@ -2894,6 +3066,420 @@ Accept: application/json, text/event-stream
     step: function (i) { return tourEnter(i); }, finish: tourFinish,
     state: function () { return { on: tour.on, i: tour.i, busy: tour.busy, finished: tour.finished, done: tour.done.slice() }; } };
 
+  // ── ＋ 빈칸 추론 퀴즈 — 「내가 먼저 맞혀 보기」 ───────────────────────
+  //   정답을 코드에 박아 두지 않는다. 시작할 때 운영 서버 curation_lacuna(v1.7.0)에
+  //   문서마다 한 번씩 묻고, 응답의 1순위 후보를 그대로 정답으로 쓴다. 서버에 닿지 못하면
+  //   마지막 확인값(2026-12-04 · v1.7.0)으로 대조하고, 그 사실을 화면에 밝힌다.
+  var QCHAN = {
+    '①': '관용구·서간 투식', '②': '날짜·간지·관직·수량 정형', '③': '경전·고전 인용',
+    '④': '코퍼스 교차', '⑤': '원문 이미지', '⑥': '잔획·부수 단서',
+    '⑦': '문서 내부 대조', '⑧': '동일 편·문서 교차', '⑨': '후보 없음 판정', '⑩': '국역·해제 대조'
+  };
+  var QUIZ = [
+    { id: 'EP.145#1', title: '차첩(差帖)－03', meta: '1705 · 차첩 · 제주 어도 진주강씨 강익진 후손가',
+      story: '1705년, 제주 말목장 일곱째 소(第七所)를 맡긴다는 종이 한 장. 맨 윗줄 첫머리 두 글자가 먹으로 지워졌습니다.',
+      pre: '兼', box: '□□', post: '使爲差定事 第七所', key: '使爲差定事',
+      ask: '□에 들어갈 관직 이름 두 글자는?',
+      fb: { ch: '防禦', ko: '방어', level: '높음', score: '0.82' }, dist: ['節制', '察理', '觀察'], chans: ['②', '④'],
+      why: '차첩·전령에서 “兼○○使爲差定事”는 임명장의 정형입니다. ○○에는 防禦使·節制使·察理使 같은 관직 이름이 들어가고, 같은 코퍼스의 차첩 4건이 모두 “兼防禦使爲差定事”로 이어집니다. 節制·察理도 같은 틀에 들어가므로 2·3순위로 남습니다 — 1순위와의 점수 차이가 곧 이 자리의 확실함입니다.' },
+    { id: 'EP.132#1', title: '1699년 연잉군(延礽君) 이금 봉작 고신', meta: '1699 · 고신 · 한국학중앙연구원 장서각',
+      story: '1699년 겨울, 여섯 살 왕자에게 내려온 교지. 이 아이가 훗날 52년을 다스린 영조입니다. 날짜의 “康熙□十八年” — 어보에 눌린 한 글자.',
+      pre: '康熙', box: '□', post: '十八年十二月二十四日', key: '十八年十二月',
+      ask: '연호 康熙 뒤에 들어갈 연수 한 글자는?',
+      fb: { ch: '三', ko: '삼', level: '높음', score: '0.95' }, dist: ['二', '四', '元'], chans: ['②', '④', '⑦'],
+      why: '강희 원년은 1662년, 이 문서는 1699년이니 1699−1662+1 = 38년 → 三十八年입니다. 보이는 “二”를 그대로 읽으면 1689년이 되어 이금이 태어나기 전이 되고, 국역도 “38년”으로 적었습니다. ⑦ 문서 내부 대조(연호 원년+문서 연도)와 ④ 코퍼스 교차가 같은 답을 가리켜 0.95로 가장 높습니다.' },
+    { id: 'EP.39#1', title: '1756년 예조(禮曹) 입안(立案)', meta: '1756 · 입안 · 군포 속달 동래정씨 종가',
+      story: '대가 끊길 위기의 종가. 예조가 “족형의 셋째 아들을 양자로”라는 결재 문서를 내줍니다. 끝줄 날짜의 달 이름이 한 글자 지워졌습니다.',
+      pre: '乾隆二十一年', box: '□', post: '月二十八日 行', key: '月二十八日',
+      ask: '□에 들어갈 달(월) 한 글자는?',
+      fb: { ch: '八', ko: '팔', level: '높음', score: '0.95' }, dist: ['二', '三', '五'], chans: ['②', '⑦'],
+      why: '“□月”은 1~12의 닫힌 집합이라 후보가 열두 개로 좁혀집니다. 같은 문서의 판독문과 국역이 모두 “8월”로 적었습니다(⑦). 두 근거가 같은 답을 가리켜 0.95입니다. 2순위 二(0.59)는 코퍼스에 2월 날짜가 많아서 올라온 것이지, 이 문서의 근거는 아닙니다.' },
+    { id: 'EP.02#2', title: '1901년 유원성(柳遠聲) 차첩', meta: '1901 · 차첩 · 안산 부곡 진주류씨 경성당',
+      story: '명성황후의 기일. 황제가 경효전 제사를 몸소 지내고, 유원성은 손 씻는 물을 받드는 관세위를 맡습니다. 날짜 “二十□行”의 한 글자가 먹 얼룩에 가렸습니다.',
+      pre: '陰曆八月二十', box: '□', post: '行', key: '二十',
+      ask: '□에 들어갈 한 글자는?',
+      fb: { ch: '日', ko: '일', level: '높음', score: '0.62' }, dist: ['一', '二', '三'], chans: ['②'],
+      why: '“日行”은 “그날 거행한다”는 정형입니다. 숫자가 와서는 行과 이어지지 않으므로 一·二 같은 날짜 숫자는 후보에서 밀립니다(②). 해제도 명성황후의 기일인 음력 8월 20일로 봅니다.' },
+    { id: 'EP.08#7', title: '1784년 유이주(柳爾胄) 고신', meta: '1784 · 고신 · 구례 오미 문화류씨 운조루',
+      story: '무과 급제 30여 년 만에 국경 고을 용천의 수령이 된 유이주. “그대로 유임시키라”는 임금의 명이 작은 글씨로 덧붙은 교지입니다. 날짜 “十二月二十□日”.',
+      pre: '乾隆四十九年十二月二十', box: '□', post: '日 (도장)', key: '十二月二十',
+      ask: '□에 들어갈 날짜 한 글자는?',
+      fb: { ch: '一', ko: '일', level: '높음', score: '0.64' }, dist: ['二', '三', '八'], chans: ['②', '④'],
+      why: '“二十” 뒤 한 글자는 一~九만 올 수 있습니다(十을 넣으면 二十十이 되어 날짜가 되지 않습니다). 코퍼스에서 “十二月二十一日”이 8건, “二十二日”이 5건으로 一이 앞섭니다(④). 다만 二(0.612)와 차이가 작아, 원문 이미지로 확인해야 하는 대표적인 자리입니다.' },
+    { id: 'EP.172#1', title: '1705년 임욱(任勗) 무과 홍패', meta: '1705 · 홍패 · 아산 선교 장흥임씨 종가',
+      story: '붉은 종이에 “무과 병과 제29인”. 스물아홉 번째로 무관의 길에 든 임욱. “康熙四十四年十□月十六日”의 달이 상했습니다.',
+      pre: '康熙四十四年十', box: '□', post: '月十六日', key: '月十六日',
+      ask: '□에 들어갈 달(월) 한 글자는?',
+      fb: { ch: '二', ko: '이', level: '높음', score: '0.64' }, dist: ['一', '正', '三'], chans: ['②', '④'],
+      why: '“十□月”은 10·11·12월 중 하나로 좁혀집니다. 코퍼스에서 “十二月”이 8건, “十一月”이 2건으로 二가 앞서 0.64(④). 一(0.432)도 가능성이 남아 있어, “十” 다음 한 글자는 이미지 확인이 필요한 자리입니다.' },
+    { id: 'EP.128#2', title: '1681년 강세건(姜世建) 준호구', meta: '1681 · 준호구 · 제주 어도 진주강씨 강익진 후손가',
+      story: '스물다섯 살 무관 지망생 강세건의 집. 아내와 외삼촌, 외사촌 누이 둘까지 거둔 살림이 호적에 적힙니다. “道內山里□第一統第□戶”의 첫 빈칸.',
+      pre: '…道內山里', box: '□', post: '第一統第□戶', key: '山里',
+      ask: '첫 번째 □에 들어갈 한 글자는?',
+      fb: { ch: '住', ko: '주', level: '중간', score: '0.39' }, dist: ['在', '居', '接'], chans: ['④'],
+      why: '호적·준호구의 주소는 “⋯里住第一統第○戶”로 적는 것이 서식입니다. 같은 코퍼스의 준호구 2건이 “里住第一統”으로 이어집니다(④). 在·居도 뜻은 통하지만 이 서식의 정형은 住입니다. 근거가 2건뿐이라 신뢰도는 “중간” 0.39 — 정형을 안다고 확정은 아닙니다.' },
+    { id: 'EP.97#1', title: '농암양세시첩(聾巖兩世詩帖)－01', meta: '1519 · 시첩 · 대구 영천이씨 세효당 후손가',
+      story: '1519년 가을 안동 양로연에서 지은 시. “흰 수염 흰 귀밑머리 서로 붙들고 오는 곳” — 대구의 마지막 글자가 지워졌습니다.',
+      pre: '年 鬚雪鬢', box: '□', post: '扶携處 赤花黃葉爛熳邊', key: '扶携處',
+      ask: '□에 들어갈 한 글자는?',
+      fb: { ch: '霜', ko: '상', level: '낮음', score: '0.26' }, dist: ['雪', '露', '髮'], chans: ['③'],
+      why: '“鬚雪”(수염은 눈)과 짝을 이루는 말이 “鬢霜”(귀밑머리는 서리)입니다. 雪/霜은 노년을 이르는 대구이고, 다음 구 “赤花黃葉”의 색 대구와도 짜입니다(③ 경전·고전 인용). 근거가 어휘 하나뿐이라 신뢰도는 “낮음” 0.26 — 시를 아는 사람이 원문 이미지를 보고 확정할 자리입니다.' }
+  ];
+  var quiz = { i: 0, mode: 'choice', data: {}, res: [], fetched: false, answered: false, cur: null, opts: [], t0: 0 };
+
+  function qnorm(s) { return String(s == null ? '' : s).replace(/[\s()?.·,:]/g, ''); }
+  function qLink() {
+    var base = location.protocol === 'https:'
+      ? location.origin + location.pathname
+      : 'https://changgi.github.io/archive-tools/presentation/studio.html';
+    return base + '?quiz=1';
+  }
+  function qShuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function qCount() {
+    var ok = 0, part = 0, no = 0;
+    quiz.res.forEach(function (r) { if (r.verdict === 'ok') ok++; else if (r.verdict === 'part') part++; else no++; });
+    return { ok: ok, part: part, no: no, n: quiz.res.length };
+  }
+  function qPaint() {
+    var c = qCount();
+    $('qNo').textContent = Math.min(quiz.i + 1, QUIZ.length);
+    $('qTotal').textContent = QUIZ.length;
+    $('qRight').textContent = c.ok;
+    $('qPart').textContent = c.part;
+    $('qWrong').textContent = c.no;
+    $('qBar').style.width = (c.n / QUIZ.length * 100) + '%';
+  }
+  function qFetch() {
+    var done = 0;
+    $('quizMs').textContent = 'CURATION_LACUNA · v1.7.0 · 묻는 중 0/' + QUIZ.length;
+    return Promise.all(QUIZ.map(function (q) {
+      return callTool('curation_lacuna', { id: q.id, max_candidates: 5 }).then(function (r) {
+        done++;
+        $('quizMs').textContent = 'CURATION_LACUNA · v1.7.0 · LIVE ' + done + '/' + QUIZ.length;
+        var lac = parseLacuna(r.text), slot = null;
+        (lac.items || []).forEach(function (it) {
+          if (!slot && String(it.ctx || '').replace(/[⟦⟧]/g, '').indexOf(q.key) >= 0) slot = it;
+        });
+        if (!slot) slot = (lac.items || [])[0] || null;
+        var cands = (slot && slot.cands && slot.cands.length) ? slot.cands : null;
+        if (!cands) return {
+          nocand: true, ch: q.fb.ch, level: q.fb.level, score: q.fb.score, ko: q.fb.ko,
+          cands: null, where: (slot && slot.where) || '', img: lac.image || '', source: 'none', ms: r.ms
+        };
+        var top = cands[0];
+        return {
+          ch: top.ch, level: top.level, score: top.score,
+          ko: (qnorm(top.ch) === qnorm(q.fb.ch) ? q.fb.ko : ''),
+          cands: cands, where: slot.where || '', img: lac.image || '',
+          source: 'live', ms: r.ms
+        };
+      }).catch(function () { return null; });
+    }));
+  }
+  function qOptions(q, d) {
+    var out = [], len = String(d.ch || '').length;
+    function add(ch) {
+      ch = String(ch == null ? '' : ch).trim();
+      if (!ch || ch.length !== len || out.indexOf(ch) >= 0) return;
+      out.push(ch);
+    }
+    add(d.ch);
+    (d.cands || []).slice(1).forEach(function (c) { add(c.ch); });
+    (q.dist || []).forEach(add);
+    var pool = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '元', '正', '大', '上', '下'];
+    for (var i = 0; out.length < 4 && i < pool.length; i++) if (String(pool[i]).length === len) add(pool[i]);
+    return qShuffle(out.slice(0, 4));
+  }
+  function qStart() {
+    quiz.i = 0; quiz.res = []; quiz.answered = false;
+    quiz.t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    $('quizIntro').hidden = true; $('quizDone').hidden = true; $('quizBody').hidden = false;
+    $('qNext').hidden = true;
+    $('qResult').hidden = true; $('qResult').innerHTML = '';
+    qPaint();
+    if (quiz.fetched) { qShow(); return; }
+    $('qCard').innerHTML = '<p class="empty">운영 서버에 여덟 문서의 빈칸을 묻는 중입니다 — <b>curation_lacuna</b>(v1.7.0)에 문서마다 한 번씩 요청하고, 돌아온 1순위 후보를 정답으로 씁니다.</p>';
+    qFetch().then(function (arr) {
+      arr.forEach(function (d, i) { if (d) quiz.data[QUIZ[i].id] = d; });
+      quiz.fetched = true;
+      var live = arr.filter(Boolean).length;
+      $('quizMs').textContent = 'CURATION_LACUNA · v1.7.0 · LIVE ' + live + '/' + QUIZ.length;
+      qShow();
+    });
+  }
+  function qShow() {
+    var q = QUIZ[quiz.i];
+    var d = quiz.data[q.id] || {
+      ch: q.fb.ch, ko: q.fb.ko, level: q.fb.level, score: q.fb.score,
+      cands: null, where: '', img: '', source: 'static', ms: 0
+    };
+    quiz.cur = d;
+    quiz.answered = false;
+    quiz.opts = qOptions(q, d);
+    var card = $('qCard');
+    card.innerHTML = '';
+    var meta = el('p', 'qmeta');
+    meta.innerHTML = '<span>' + esc(q.id) + '</span><span class="sep">·</span><span>' + esc(q.meta) + '</span>';
+    card.appendChild(meta);
+    card.appendChild(el('h3', 'qdoc', q.title));
+    card.appendChild(el('p', 'qstory', q.story));
+    var ctx = el('p', 'qctx');
+    ctx.innerHTML = esc(q.pre) + '<mark>' + esc(q.box) + '</mark>' + esc(q.post);
+    card.appendChild(ctx);
+    var pos = el('p', 'qpos');
+    pos.innerHTML = '서버가 짚은 자리 — <b>' + esc(d.where || '원문 안 □') + '</b> · 신뢰도 <b>' + esc(d.level || '—') + '</b> ' + esc(d.score || '');
+    card.appendChild(pos);
+    var ask = el('p', 'qask');
+    ask.innerHTML = esc(q.ask).replace('□', '<b>□</b>');
+    card.appendChild(ask);
+    if (quiz.mode === 'choice') {
+      var box = el('div', 'qopts');
+      box.setAttribute('role', 'group');
+      box.setAttribute('aria-label', '보기 — 하나를 고르세요');
+      var keys = ['가', '나', '다', '라'];
+      quiz.opts.forEach(function (ch, i) {
+        var b = el('button', 'qopt');
+        b.type = 'button';
+        b.setAttribute('data-ch', ch);
+        b.appendChild(el('span', 'k', keys[i] || String(i + 1)));
+        b.appendChild(el('span', 'ch', ch));
+        box.appendChild(b);
+      });
+      card.appendChild(box);
+    } else {
+      var f = document.createElement('form');
+      f.className = 'qtype'; f.id = 'qTypeForm';
+      f.innerHTML = '<label for="qType">글자를 입력하세요</label>'
+        + '<input id="qType" name="qType" type="text" maxlength="4" autocomplete="off" autocapitalize="off" enterkeyhint="done" aria-describedby="qTypeHint" placeholder="예: 防禦">'
+        + '<button class="btn primary" type="submit" id="qTypeBtn">확인</button>'
+        + '<p class="hint" id="qTypeHint">한자 1~2글자 — 한글 발음(예: 방어)으로 써도 됩니다. 입력한 글자는 브라우저를 떠나지 않습니다.</p>';
+      card.appendChild(f);
+    }
+    $('qResult').hidden = true; $('qResult').innerHTML = '';
+    $('qNext').hidden = true;
+    qPaint();
+    var inp = $('qType');
+    if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); } }
+  }
+  function qPick(val) {
+    if (quiz.answered) return;
+    var q = QUIZ[quiz.i], d = quiz.cur;
+    var u = qnorm(val);
+    if (!u) return;
+    var top = qnorm(d.ch), ko = qnorm(d.ko);
+    var alts = (d.cands || []).slice(1).map(function (c) { return qnorm(c.ch); });
+    var verdict = (u === top || (ko && u === ko)) ? 'ok' : (alts.indexOf(u) >= 0 ? 'part' : 'no');
+    quiz.answered = true;
+    quiz.res.push({ id: q.id, title: q.title, pick: String(val).trim(), verdict: verdict, ans: d.ch, level: d.level, score: d.score });
+    Array.prototype.forEach.call($('qCard').querySelectorAll('.qopt'), function (b) {
+      var ch = qnorm(b.getAttribute('data-ch'));
+      b.disabled = true;
+      if (ch === top) b.classList.add('right');
+      else if (ch === u) b.classList.add('wrong', 'pick');
+      else b.classList.add('dim');
+    });
+    var typed = $('qType');
+    if (typed) {
+      typed.value = String(val).trim(); typed.disabled = true;
+      var tb = $('qTypeBtn'); if (tb) tb.disabled = true;
+      typed.classList.add(verdict === 'ok' ? 'right' : 'wrong');
+    }
+    qReveal(String(val).trim(), verdict, d, q);
+    qPaint();
+  }
+  function qReveal(pick, verdict, d, q) {
+    var box = $('qResult');
+    box.hidden = false;
+    box.innerHTML = '';
+    var v = el('div', 'qverd');
+    var lab = verdict === 'ok' ? '✓ 정답' : verdict === 'part' ? '◐ 부분 정답' : '✕ 오답';
+    v.innerHTML = '<span class="v ' + verdict + '">' + lab + '</span>'
+      + '<span class="qmypick">내 답<b>' + esc(pick) + '</b></span>'
+      + '<span class="sep">→</span>'
+      + '<span style="font-size:12px;color:var(--paper-2)">AI 1순위</span>'
+      + '<span class="ans">' + esc(d.ch) + '</span>'
+      + '<span class="conf' + (d.level === '중간' ? ' mid' : d.level === '낮음' ? ' low' : '') + '">신뢰도 ' + esc(d.level || '') + ' ' + esc(d.score || '') + '</span>';
+    box.appendChild(v);
+    if (verdict === 'part') {
+      var p = el('p', 'qpart');
+      p.innerHTML = '고른 글자는 AI의 <b>2순위 이하 후보</b>입니다 — 틀린 답은 아니지만 근거의 무게가 1순위보다 가볍습니다. 아래 “AI가 본 다른 후보”의 점수와 근거를 비교해 보세요.';
+      box.appendChild(p);
+    }
+    box.appendChild(el('p', 'qwhy', qnorm(d.ch) === qnorm(q.fb.ch) || d.source === 'static'
+      ? q.why
+      : '서버가 돌려준 1순위 후보가 기록된 값(' + q.fb.ch + ')과 다릅니다 — 아래 AI 후보와 근거를 기준으로 보세요. 규칙이 바뀌면 같은 자리의 후보도 달라질 수 있습니다.'));
+    var topCand = (d.cands || []).filter(function (c) { return qnorm(c.ch) === qnorm(d.ch); })[0] || (d.cands || [])[0];
+    var codes = [];
+    if (topCand) (topCand.reasons || []).forEach(function (r) {
+      var m = String(r).match(/^([①-⑩])/);
+      if (m && codes.indexOf(m[1]) < 0) codes.push(m[1]);
+    });
+    if (!codes.length) codes = (q.chans || []).slice();
+    if (codes.length) {
+      box.appendChild(el('p', 'qsub', '이 자리에서 작동한 근거 채널'));
+      var ul = el('ul', 'qchan2');
+      codes.forEach(function (c) {
+        var li = el('li');
+        li.innerHTML = '<b>' + esc(c) + '</b>' + esc(QCHAN[c] || '');
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    }
+    var alts = (d.cands || []).slice(1, 4);
+    if (alts.length) {
+      var a = el('p', 'qalts');
+      a.innerHTML = 'AI가 본 다른 후보 — ' + alts.map(function (c) {
+        return '<code>' + esc(c.ch) + '</code> ' + esc(c.level) + ' ' + esc(c.score);
+      }).join(' · ');
+      box.appendChild(a);
+    }
+    if (topCand && topCand.reasons && topCand.reasons.length) {
+      var ul2 = el('ul', 'why');
+      topCand.reasons.slice(0, 4).forEach(function (r) {
+        var mm = String(r).match(/^([①-⑩][-a-z]?)\s*([^:]{0,44}):?\s*(.*)$/);
+        var li = el('li');
+        if (mm) li.innerHTML = '<b>근거 ' + esc(mm[1]) + '</b> ' + esc(cleanHead(mm[2])) + (mm[3] ? ' · ' + esc(mm[3]) : '');
+        else li.textContent = '근거 ' + r;
+        ul2.appendChild(li);
+      });
+      box.appendChild(ul2);
+    }
+    var src = el('p', 'qsrc');
+    src.innerHTML = d.source === 'live'
+      ? 'LIVE — 운영 서버 <b>curation_lacuna v1.7.0</b> 응답(' + (d.ms || 0) + 'ms)을 그대로 대조했습니다.'
+      : d.source === 'none'
+        ? '서버가 이 자리에 <b>후보를 내지 않았습니다</b>(근거 부족·인명·훼손) — 위 신뢰도는 마지막 확인값(2026-12-04 · v1.7.0)입니다.'
+        : '서버에 닿지 못해 <b>마지막 확인값</b>(2026-12-04 · v1.7.0)으로 대조했습니다 — 위 신뢰도는 그때의 값입니다.';
+    box.appendChild(src);
+    var links = el('p', 'qlinks');
+    links.innerHTML = (d.img ? '<a href="' + esc(d.img) + '" target="_blank" rel="noopener">원문 이미지 열기</a>' : '')
+      + '<button class="btn small ghost" type="button" id="qOpenDoc">이 문서 체험실에서 읽기</button>'
+      + '<a href="lacuna.html?id=' + encodeURIComponent(q.id) + '">빈칸 체험관에서 더 보기</a>';
+    box.appendChild(links);
+    var open = $('qOpenDoc');
+    if (open) open.addEventListener('click', function () { loadDoc(q.id, null); tourScroll('#read'); });
+    box.appendChild(el('p', 'qwarn', '후보는 미확정 참고용 가설입니다 — 원문 이미지 대조와 사람 검토 없이 인용·전시·간행에 쓰지 않습니다. 원문의 □는 지우거나 덮어쓰지 않았습니다.'));
+    var nx = $('qNext');
+    nx.hidden = false;
+    nx.textContent = (quiz.i >= QUIZ.length - 1) ? '결과 보기 →' : '다음 문제 →';
+    // 답을 고르면 해설이 화면 밖에 생길 수 있다 — 가장 가까운 위치로만 부드럽게 보여 준다
+    setTimeout(function () {
+      try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+    }, 60);
+  }
+  function qFinish() {
+    $('quizBody').hidden = true;
+    var done = $('quizDone');
+    done.hidden = false;
+    var c = qCount(), n = QUIZ.length;
+    var score = c.ok * 100 + c.part * 50, max = n * 100;
+    var acc = Math.round((c.ok + c.part * 0.5) / n * 100);
+    var sec = Math.max(1, Math.round((((window.performance && performance.now) ? performance.now() : Date.now()) - quiz.t0) / 1000));
+    var live = QUIZ.filter(function (q) { return quiz.data[q.id] && quiz.data[q.id].source === 'live'; }).length;
+    var msg = c.ok === n
+      ? '여덟 문제 전부 정답 — 10채널 근거와 같은 결론에 닿았습니다.'
+      : acc >= 75 ? '훌륭합니다. 틀린 문제의 근거만 다시 보면 충분합니다.'
+      : acc >= 50 ? '절반을 넘겼습니다. 아래 표에서 “왜 그 글자인지”를 확인해 보세요.'
+      : '괜찮습니다. 아래 표의 AI 근거가 그대로 오늘의 복습입니다.';
+    done.innerHTML = '';
+    var big = el('div', 'qbig');
+    big.innerHTML = '<div class="n">' + c.ok + '<small> / ' + n + ' 정답</small></div>'
+      + '<div class="t"><b>정답률 ' + acc + '%</b> · 점수 ' + score + ' / ' + max + '점<br>부분 정답 ' + c.part + ' · 오답 ' + c.no + ' · ' + sec + '초 · 서버 실호출 ' + live + '/' + n + '건<br>' + msg + '</div>';
+    done.appendChild(big);
+    var wrap = el('div', 'qtblwrap');
+    var tb = document.createElement('table');
+    tb.className = 'qtbl';
+    tb.innerHTML = '<thead><tr><th>#</th><th>문서</th><th>내 답</th><th>AI 1순위</th><th>신뢰도</th><th>판정</th></tr></thead>';
+    var tbody = document.createElement('tbody');
+    quiz.res.forEach(function (r, i) {
+      var tr = document.createElement('tr');
+      var vd = r.verdict === 'ok' ? '<span class="ok">정답</span>' : r.verdict === 'part' ? '<span class="part">부분 정답</span>' : '<span class="no">오답</span>';
+      tr.innerHTML = '<td>' + (i + 1) + '</td>'
+        + '<td class="doc"><b>' + esc(r.title) + '</b><span>' + esc(r.id) + '</span></td>'
+        + '<td class="ch">' + esc(r.pick) + '</td>'
+        + '<td class="ch">' + esc(r.ans) + '</td>'
+        + '<td>' + esc(r.level || '') + ' ' + esc(r.score || '') + '</td>'
+        + '<td>' + vd + '</td>';
+      tbody.appendChild(tr);
+    });
+    tb.appendChild(tbody);
+    wrap.appendChild(tb);
+    done.appendChild(wrap);
+    var acts = el('div', 'qacts');
+    acts.innerHTML = '<button class="btn primary" type="button" id="qAgain">다시 풀기</button>'
+      + '<button class="btn" type="button" id="qCopy">결과 복사</button>'
+      + '<button class="btn ghost" type="button" id="qQuit2">퀴즈 접기</button>';
+    done.appendChild(acts);
+    $('qAgain').addEventListener('click', qStart);
+    $('qCopy').addEventListener('click', function () {
+      var btn = this;
+      var lines = ['「고문서 한 장」 빈칸 추론 퀴즈 — ' + c.ok + '/' + n + ' 정답 (정답률 ' + acc + '% · ' + score + '/' + max + '점)'];
+      quiz.res.forEach(function (r) {
+        lines.push('- ' + r.id + ' ' + r.ans + ' ' + (r.verdict === 'ok' ? '정답' : r.verdict === 'part' ? '부분 정답' : '오답') + ' (내 답 ' + r.pick + ')');
+      });
+      lines.push(qLink());
+      var txt = lines.join('\n');
+      var done = function () {
+        btn.textContent = '복사됨 ✓';
+        setTimeout(function () { btn.textContent = '결과 복사'; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt, done); });
+      } else fallbackCopy(txt, done);
+    });
+    $('qQuit2').addEventListener('click', qReset);
+  }
+  function qReset() {
+    $('quizBody').hidden = true;
+    $('quizDone').hidden = true;
+    $('quizIntro').hidden = false;
+    $('quizMs').textContent = 'CURATION_LACUNA · v1.7.0';
+  }
+  function quizInit() {
+    if (!$('quiz') || !$('quizStart')) return;
+    var modes = $('quiz').querySelectorAll('.qmode button');
+    Array.prototype.forEach.call(modes, function (b) {
+      b.addEventListener('click', function () {
+        quiz.mode = b.getAttribute('data-mode') === 'type' ? 'type' : 'choice';
+        Array.prototype.forEach.call(modes, function (x) {
+          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        });
+        if (!$('quizBody').hidden && !quiz.answered) qShow();
+        else if (!$('quizBody').hidden && quiz.answered) { /* 답한 뒤에는 다음 문제부터 적용 */ }
+      });
+    });
+    $('quizStart').addEventListener('click', function () { qStart(); tourScroll('#quiz'); });
+    $('qNext').addEventListener('click', function () {
+      if (quiz.i >= QUIZ.length - 1) { qFinish(); return; }
+      quiz.i++;
+      qShow();
+      tourScroll('#quiz');
+    });
+    $('qQuit').addEventListener('click', qReset);
+    $('qCard').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.qopt') : null;
+      if (!b || b.disabled) return;
+      qPick(b.getAttribute('data-ch'));
+    });
+    $('qCard').addEventListener('submit', function (e) {
+      if (!e.target || e.target.id !== 'qTypeForm') return;
+      e.preventDefault();
+      var inp = $('qType');
+      if (!inp) return;
+      var v = inp.value.trim();
+      if (!v) { inp.focus(); return; }
+      qPick(v);
+    });
+    if (/(?:^|[?&])quiz=1(?:&|$)/.test(location.search)) setTimeout(function () { qStart(); tourScroll('#quiz'); }, 700);
+  }
+  window.AT_QUIZ = {
+    start: qStart, reset: qReset, pick: qPick,
+    state: function () { return { i: quiz.i, n: QUIZ.length, mode: quiz.mode, answered: quiz.answered, res: quiz.res.slice(), fetched: quiz.fetched }; }
+  };
+
   // ?id=EP.142%231 · ?q=노비 딥링크 — 허브·발표자료에서 바로 열 때
   (function deepLink() {
     var q = {};
@@ -2912,6 +3498,7 @@ Accept: application/json, text/event-stream
   })();
 
   tourInit();
+  quizInit();
 })();
 
 /* Builder v1.0 운영 상태 배지 — 브라우저가 읽을 수 있으면 실시간, 아니면 정적 표시 */
