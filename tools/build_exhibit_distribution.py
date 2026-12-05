@@ -209,7 +209,7 @@ def main() -> int:
     print("계열  " + " · ".join(f"{g['label']} {g['count']}" for g in out["groups"]))
     other = [t["n"] for t in out["types"] if t["g"] == len(out["groups"]) - 1]
     print(f"기타 유형 {len(other)}종 {sum(t['c'] for t in out['types'] if t['g'] == len(out['groups']) - 1)}건: " + ", ".join(other))
-    print(f"최다 소장처 " + ", ".join(f"{h['n']} {h['c']}" for h in out["holders"][:5]))
+    print("최다 소장처 " + ", ".join(f"{h['n']} {h['c']}" for h in out["holders"][:5]))
 
     if problems:
         for p in problems:

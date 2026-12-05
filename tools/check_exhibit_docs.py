@@ -115,7 +115,6 @@ def main() -> int:
         page.wait_for_selector("#distCard .dbar", timeout=30000)
         page.wait_for_function("() => document.querySelectorAll('#distCard .dbar').length === 3", timeout=30000)
         now = page.inner_text("#distCard .dnow")
-        res = page.evaluate("() => [...document.querySelectorAll('#distCard .dbar')].map(b => b.children.length)")
         (("지금 화면" in now) and (f"{dist['holders'][0]['c']}건" in now)) and ok(f"필터 분포: {now.splitlines()[0][:48]}") or bad(f"필터 분포 표시 오류 — {now!r}")
         page.is_visible("#dReset") and ok("「전체 726건으로」 버튼 표시") or bad("초기화 버튼이 없습니다")
         fsum = page.evaluate("() => [...document.querySelectorAll('#distCard .dbar')].map(b => [...b.children].reduce((s, e) => s + parseFloat(e.style.flex), 0))")
