@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>도슨트 전시관 — 고문서 726건, 1분 해설 · 교사·학생 모드 · 고문서 한 장</title>
+<title>도슨트 전시관 — 고문서 726건, 1분 해설 · 교사·학생 모드 · 1,256어휘 돋보기 · 수업용 활동지(.doc)</title>
 <meta name="description" content="한문을 몰라도 1분이면 읽히는 고문서 726건의 쉬운 해설. 교사·학생 모드(학생 눈높이 설명·4지선다 퀴즈·교사 발문), 소장처 131곳 브리핑, 문서마다 어휘·제도 돋보기, 일상 키워드(혼인·세금·계약·유배·제주)로 찾고, 테마 관람 코스 20선으로 걷고, 한/영으로 전환합니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="도슨트 전시관 — 고문서 726건, 1분 해설">
@@ -59,7 +59,7 @@ main{padding:18px 20px 80px;min-width:0}
 .ec .who{font-size:12px;color:var(--dim);margin-left:auto}
 .ec h3{font-family:'Noto Serif KR',serif;font-size:17.5px;line-height:1.45;margin:0}
 .ec .tg{display:flex;gap:5px;flex-wrap:wrap}
-.ec .tg button{font-size:11.5px;padding:2px 8px;border-radius:11px}
+.ec .tg button{font-size:11.5px;padding:3px 9px;min-height:24px;border-radius:11px}
 .doc{border-top:1px dashed #352c1f;padding-top:9px;margin-top:2px}
 .doc .dt{font-size:13px;color:var(--gold2);font-weight:600;line-height:1.5}
 .doc p{font-size:14px;line-height:1.78;color:#ded3bd;margin:5px 0}
@@ -119,6 +119,48 @@ main{padding:18px 20px 80px;min-width:0}
 #repoCard .en{color:#cfc9ba}
 .modeBtn{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:16px;padding:5px 11px;cursor:pointer;white-space:nowrap}
 .modeBtn[aria-pressed=true]{background:#7faa63;border-color:#7faa63;color:#12180f;font-weight:700}
+.modeBtn.ws{border-color:#4b7a63;color:#bfe3cf}
+.modeBtn.ws[aria-pressed=true]{background:#7fbf9a;border-color:#7fbf9a;color:#0f1a14}
+/* 🔍 어휘·한자 돋보기 */
+#gq{width:100%;font:inherit;font-size:14px;background:var(--card2);border:1px solid #4a3c22;color:var(--ink);border-radius:19px;padding:8px 13px}
+#gq::placeholder{color:#7d7462}
+#gkinds{margin:7px 0 0}
+.gmeta{font-size:11.5px;color:var(--dim);margin:6px 2px 0;line-height:1.5}
+.glist{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.gmore{font:inherit;font-size:12px;color:#b9ae95;background:#241d13;border:1px dashed #4a3c22;border-radius:9px;padding:6px 10px;cursor:pointer;margin-top:3px;min-height:26px}
+.gmore:hover{color:var(--gold2);border-color:var(--gold)}
+.grow{display:flex;align-items:stretch;flex:0 0 auto;border:1px solid #332a1c;border-radius:9px;background:#1e1911;overflow:hidden}
+.grow a{flex:1;min-width:0;text-decoration:none;padding:6px 9px;display:block}
+.grow a:hover{background:#241d13}
+.grow b{font-size:13px;color:var(--gold2)}
+.grow .hz{font-family:'Noto Serif KR',serif;font-size:12px;color:#cdbfa2;margin-left:4px}
+.grow .kd{font-size:11px;color:#1a150e;background:#c4964a;border-radius:8px;padding:0 5px;margin-left:4px}
+.grow .gd{display:block;font-size:11px;color:#8d8471;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grow .gm{font:inherit;font-size:11.5px;color:#b9ae95;background:#241d13;border:0;border-left:1px solid #332a1c;padding:0 9px;min-height:26px;cursor:pointer;white-space:nowrap}
+.grow .gm:hover{color:var(--gold2)}
+/* 📚 수업용 활동지 */
+#wsCard{display:none;margin:0 0 22px;border:1px solid #4b7a63;border-radius:16px;background:linear-gradient(180deg,#12211b,#141a15);padding:18px 18px 15px}
+#wsCard.on{display:block}
+#wsCard .chead{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+#wsCard .no{font-size:12px;color:#0f1a14;background:#7fbf9a;border-radius:12px;padding:2px 9px;font-weight:700}
+#wsCard h2{font-family:'Noto Serif KR',serif;font-size:22px;margin:4px 0 2px}
+#wsCard .sub{color:#a8cbb8;font-size:13.5px;margin:0 0 12px;line-height:1.68;max-width:74em}
+#wsCard .x{margin-left:auto;background:none;border:1px solid var(--line);color:var(--dim);border-radius:16px;padding:4px 11px;cursor:pointer;font:inherit;font-size:12.5px}
+.wsrow{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}
+.wsrow button{font:inherit;font-size:13px;border:1px solid #3f5f4d;background:#18251d;color:#cfe3d6;border-radius:14px;padding:6px 12px;cursor:pointer}
+.wsrow button[aria-pressed=true]{background:#7fbf9a;border-color:#7fbf9a;color:#0f1a14;font-weight:700}
+.wsline{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:13px;color:#bcd2c3;margin:0 0 11px}
+.wsline select{font:inherit;font-size:13px;background:#18251d;color:#e2ece5;border:1px solid #3f5f4d;border-radius:10px;padding:5px 8px;max-width:100%}
+.wslist{display:flex;flex-direction:column;border:1px solid #2f4438;border-radius:10px;overflow:hidden;margin:0 0 13px}
+.wslist .it{padding:8px 11px;border-top:1px dashed #2f4438;font-size:13px;line-height:1.55;color:#dbe7de;overflow-wrap:anywhere}
+.wslist .it:first-child{border-top:0}
+.wslist .it b{color:#a8d9bd}
+.wslist .it em{font-style:normal;color:#8aa795;font-size:12px}
+.wsbtns{display:flex;gap:9px;flex-wrap:wrap}
+.wsbtns button{font:inherit;font-size:13.5px;font-weight:600;border-radius:12px;padding:10px 15px;cursor:pointer;border:1px solid #7fbf9a;background:#20372c;color:#d8f0e2}
+.wsbtns button:hover{background:#284636}
+.wsbtns button[disabled]{opacity:.45;cursor:not-allowed}
+.wshint{font-size:12px;color:#8aa795;line-height:1.65;margin:10px 0 0}
 /* 코스 */
 #course{display:none;margin:0 0 22px;border:1px solid var(--gold);border-radius:16px;background:linear-gradient(180deg,#241d13,#1b1610);padding:20px 20px 16px}
 #course.on{display:block}
@@ -145,10 +187,17 @@ footer b{color:var(--dim)}
   #rail .clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px;max-height:172px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px}
   #rail .chips{max-height:118px;overflow:auto;padding-bottom:2px}
   .bar h1{font-size:15.5px}
+  .bar{gap:6px;padding:8px 12px}
+  .bar .links a,.bar .links button{font-size:12px;padding:4px 9px}
+  .bar .lang button,.bar .modeBtn{font-size:12px;padding:4px 9px}
+  #rail .glist{max-height:none}
   main{padding:14px 12px 60px}
   .ec h3{font-size:16.5px}
   #course h2{font-size:20px}
   #course li{padding-left:34px}
+  #wsCard{padding:15px 13px 13px}
+  #wsCard h2{font-size:19px}
+  .wsbtns button{font-size:13px;padding:9px 12px;flex:1 1 100%}
 }
 @media print{.bar,#rail,#course .x,.ec .acts,.more{display:none}.wrap{display:block}.ec{break-inside:avoid}}
 </style>
@@ -162,6 +211,7 @@ footer b{color:var(--dim)}
     <button type="button" id="btnKo" aria-pressed="true">한국어</button>
     <button type="button" id="btnEn" aria-pressed="false">English</button>
   </div>
+  <button type="button" class="modeBtn ws" id="btnWs" aria-pressed="false" title="고른 편이나 테마 코스로 학생용 활동지·교사용 해설 정답지(.doc)를 만듭니다">📚 활동지</button>
   <button type="button" class="modeBtn" id="btnMode" aria-pressed="false" title="학생 눈높이 설명·4지선다 퀴즈·교사 발문을 카드에 켭니다">🎓 교사·학생 모드</button>
   <nav class="links">
     <a href="gallery-3d.html">3D 전시관</a>
@@ -175,6 +225,11 @@ footer b{color:var(--dim)}
   <aside id="rail">
     <h2>찾기</h2>
     <input id="q" type="search" placeholder="인물 · 지역 · 문서 종류 (예: 제주, 혼서)" autocomplete="off" aria-label="문서 검색">
+    <h2 id="glH">🔍 어휘·한자 돋보기 <span id="glCount" style="color:var(--dim);font-weight:400">1,256</span></h2>
+    <input id="gq" type="search" placeholder="한글 · 漢字 · 뜻풀이 (예: 판임관, 官誥)" autocomplete="off" aria-label="고문서 어휘·한자 통합 검색">
+    <div class="chips" id="gkinds"></div>
+    <p class="gmeta" id="glMeta">1,256개 어휘 · 420문서</p>
+    <div class="glist" id="gres"></div>
     <h2 id="tagH">일상 키워드</h2>
     <div class="chips" id="tags"></div>
     <h2>테마 관람 코스 20선</h2>
@@ -189,10 +244,14 @@ footer b{color:var(--dim)}
       관람객에게 던지는 <b>질문 하나</b>가 붙어 있습니다. 혼인·세금·계약·유배처럼 내 일상의 말로 찾아보세요.
       위의 <b>🎓 교사·학생 모드</b>를 켜면 편마다 <b>학생 눈높이 설명 · 4지선다 퀴즈 · 교사 발문</b>이 열리고,
       왼쪽 <b>소장처 131곳</b>을 고르면 그 집안이 간직해 온 문서와 <b>관람 포인트</b>를 먼저 보여 줍니다.
+      왼쪽 <b>🔍 어휘·한자 돋보기</b>에서는 고문서 <b>1,256개 어휘</b>를 한글·漢字·뜻풀이로 한 번에 찾고, 그 자리에서 그 편의
+      <b>1분 체험실</b>로 갑니다. 위의 <b>📚 활동지</b>를 누르면 고른 편·테마 코스로 <b>학생용 활동지</b>와 <b>교사용 해설·정답지</b>
+      (<code>.doc</code> · A4 공문서형)를 그 자리에서 내려받습니다.
     </p>
     <div class="meta" id="meta"></div>
     <section id="repoCard" aria-live="polite"></section>
     <section id="course" aria-live="polite"></section>
+    <section id="wsCard" aria-live="polite"></section>
     <section class="grid" id="grid" aria-label="편별 도슨트"></section>
     <p class="empty" id="empty" hidden>맞는 편이 없습니다. 다른 키워드로 찾아보세요.</p>
   </main>
@@ -210,7 +269,8 @@ footer b{color:var(--dim)}
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var DOC = null, EN = null, CO = null, docIdx = {}, enIdx = {};
   var EDU = null, GLOS = null, REPO = null;
-  var state = { lang: 'ko', tag: null, q: '', course: null, open: {}, mode: 'visit', holder: null };
+  var state = { lang: 'ko', tag: null, q: '', course: null, open: {}, mode: 'visit', holder: null, gq: '', gkind: null,
+    ws: { open: false, scope: 'view', n: 3, course: null } };
 
   function getJSON(u) {
     if (!window.fetch) return Promise.resolve(null);
@@ -345,6 +405,7 @@ footer b{color:var(--dim)}
       '수업 패키지 <b>' + (EDU ? Object.keys(EDU.episodes || {}).length : 0) + '</b>편',
       '소장처 브리핑 <b>' + (REPO ? Object.keys(REPO.collections || {}).length : 0) + '</b>곳',
       '어휘·제도 <b>' + (GLOS ? Object.keys(GLOS.documents || {}).length : 0) + '</b>건',
+      '어휘 <b>' + (GIDX ? String(GIDX.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '1,256') + '</b>개 통합 검색 · 활동지 <b>.doc</b>',
       state.lang === 'en' ? 'English exhibit text <b>200</b>편' : (state.mode === 'class' ? '🎓 교사·학생 모드 <b>켜짐</b>' : 'KO/EN 전환')
     ].map(function (s) { return '<span>' + s + '</span>'; }).join('');
     bind();
@@ -535,6 +596,548 @@ footer b{color:var(--dim)}
     }
   }
 
+  // ── 🔍 1,256개 고문서 어휘·한자 통합 돋보기 ─────────────────────────────
+  //    opus55_glossary.json(420문서 · 1,256어휘)을 한글·漢字·뜻풀이·원문 구절로
+  //    한 번에 찾고, 누르면 그 편의 1분 체험실(studio.html?ep=…)로 갑니다.
+  var GIDX = null;
+  function nfmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  var GL_TOP = ['판임관', '개국', '혼서', '납폐', '준호구', '고신', '차첩', '입안', '명문', '수결', '별급', '전령', '완문', '소지', '사패'];
+  function glBuild() {
+    if (GIDX || !GLOS || !GLOS.documents) return;
+    GIDX = [];
+    Object.keys(GLOS.documents).forEach(function (id) {
+      var d = GLOS.documents[id] || {};
+      var ep = d.ep || String(id).split('#')[0];
+      (d.terms || []).forEach(function (t) {
+        var hz = t.hanja || '';
+        GIDX.push({
+          t: t.term || '', h: hz, hn: hz.replace(/\s+/g, ''), k: t.kind || '',
+          e: t.easy || '', w: t.where || '', id: id, ep: ep,
+          ti: d.title || '', ty: d.type || '',
+          hay: ((t.term || '') + ' ' + hz + ' ' + hz.replace(/\s+/g, '') + ' ' + (t.easy || '') + ' ' + (t.where || '') + ' ' + (d.title || '') + ' ' + ep).toLowerCase()
+        });
+      });
+    });
+    if ($('glCount')) $('glCount').textContent = String(GIDX.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function paintGlKinds() {
+    var box = $('gkinds'); if (!box || !GIDX) return;
+    var order = ['관직', '제도', '문서', '호칭', '생활'], cnt = {};
+    GIDX.forEach(function (x) { if (x.k) cnt[x.k] = (cnt[x.k] || 0) + 1; });
+    var h = '<button type="button" class="chip" data-gk="" aria-pressed="' + (!state.gkind) + '">전체<i>' + GIDX.length + '</i></button>';
+    order.forEach(function (k) {
+      if (cnt[k]) h += '<button type="button" class="chip" data-gk="' + esc(k) + '" aria-pressed="' + (state.gkind === k) + '">' + esc(k) + '<i>' + cnt[k] + '</i></button>';
+    });
+    box.innerHTML = h;
+    box.querySelectorAll('[data-gk]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.gkind = b.getAttribute('data-gk') || null;
+        state.glRows = 6;
+        paintGlKinds(); renderGl();
+      });
+    });
+  }
+  function renderGl() {
+    var box = $('gres'); if (!box) return;
+    if (!GIDX) { box.innerHTML = '<p class="gmeta" style="padding:6px 2px">어휘를 불러오는 중…</p>'; return; }
+    var q = String(state.gq || '').trim(), ql = q.toLowerCase(), qn = ql.replace(/\s+/g, '');
+    var toks = ql ? ql.split(/\s+/) : [];
+    var hits = [];
+    for (var i = 0; i < GIDX.length; i++) {
+      var x = GIDX[i];
+      if (state.gkind && x.k !== state.gkind) continue;
+      var ok = true;
+      for (var j = 0; j < toks.length; j++) { if (x.hay.indexOf(toks[j]) < 0) { ok = false; break; } }
+      if (ok) hits.push(x);
+    }
+    function rank(x) {
+      if (!q) return 9;
+      if (x.t.toLowerCase() === ql) return 0;
+      if (x.t.toLowerCase().indexOf(ql) === 0) return 1;
+      if (qn && x.hn.indexOf(qn) >= 0) return 2;
+      if (x.t.toLowerCase().indexOf(ql) > 0) return 3;
+      return 4;
+    }
+    var show, more = 0;
+    var cap = state.glRows || 6;
+    if (!q && !state.gkind) {
+      var top = [];
+      GL_TOP.forEach(function (nm) {
+        for (var k = 0; k < hits.length; k++) { if (hits[k].t === nm) { top.push(hits[k]); break; } }
+      });
+      var pool = (top.length ? top : hits);
+      show = pool.slice(0, cap); more = Math.max(0, pool.length - show.length);
+    } else {
+      hits.sort(function (a, b) { var d = rank(a) - rank(b); return d || a.t.localeCompare(b.t, 'ko'); });
+      show = hits.slice(0, cap); more = Math.max(0, hits.length - show.length);
+    }
+    var meta = (q || state.gkind)
+      ? ('찾은 어휘 ' + nfmt(hits.length) + '건' + (more ? ' · ' + show.length + '건 먼저' : ''))
+      : ('전체 ' + nfmt(GIDX.length) + '개 가운데 대표 어휘 ' + show.length + '개 — 위에 한글·漢字·뜻을 넣어 보세요');
+    if ($('glMeta')) $('glMeta').textContent = meta;
+    if (!show.length) {
+      box.innerHTML = '<p class="gmeta" style="padding:6px 2px">맞는 어휘가 없습니다. 「판임관」·「官誥」·「세금」처럼 넣어 보세요.</p>';
+      return;
+    }
+    box.innerHTML = show.map(function (x) {
+      return '<div class="grow"><a href="studio.html?ep=' + encodeURIComponent(String(x.ep).replace(/^EP\./, '')) + '" title="' + esc(x.ep + ' 「' + x.ti + '」 — 1분 체험실에서 이 편 열기') + '">' +
+        '<b>' + esc(x.t) + '</b>' + (x.h ? '<span class="hz">' + esc(x.h) + '</span>' : '') + (x.k ? '<span class="kd">' + esc(x.k) + '</span>' : '') +
+        '<span class="gd">' + esc(x.ep + ' · ' + x.ti) + '</span></a>' +
+        '<button type="button" class="gm" data-gdoc="' + esc(x.id) + '" title="이 전시관에서 그 문서로 이동">이 전시</button></div>';
+    }).join('') + (more ? '<button type="button" class="gmore" id="glMore">더 보기 ＋' + Math.min(more, 12) + ' <span style="color:#8d8471">(' + more + '건 남음)</span></button>' : '');
+    box.querySelectorAll('[data-gdoc]').forEach(function (b) {
+      b.addEventListener('click', function () { gotoDoc(b.getAttribute('data-gdoc')); });
+    });
+    var gm = $('glMore');
+    if (gm) gm.addEventListener('click', function () { state.glRows = (state.glRows || 6) + 12; renderGl(); });
+  }
+
+  // ── 📚 수업용 활동지 · 정답지 (.doc · WordprocessingML 2003) ─────────────
+  //    학생용: 원문 + 어휘 빈칸 + 4지선다 (정답 숨김)
+  //    교사용: 같은 순서로 해설 + 발문 + 모범답안
+  //    A4 공문서형 · UTF-8 BOM · 브라우저 안에서만 만듭니다(서버 전송 0).
+  var WSD = { docs: null, cur: null, req: null };
+  var OPT = ['①', '②', '③', '④'];
+  function loadWsData() {
+    if (WSD.req) return WSD.req;
+    WSD.req = Promise.all([
+      getJSON('data/opus55_documents.json?v=20261205c'),
+      getJSON('data/opus55_curations.json?v=20261205c')
+    ]).then(function (r) {
+      WSD.docs = (r[0] && r[0].documents) || {};
+      WSD.cur = (r[1] && r[1].episodes) || {};
+    }).catch(function () { WSD.docs = WSD.docs || {}; WSD.cur = WSD.cur || {}; });
+    return WSD.req;
+  }
+  function wsVisible() { return visibleEps(); }
+  function wsCourse() {
+    var list = (CO && CO.courses) || [];
+    for (var i = 0; i < list.length; i++) { if (list[i].slug === state.ws.course) return list[i]; }
+    return list[0] || null;
+  }
+  function wsItems() {
+    if (state.ws.scope === 'course') {
+      var c = wsCourse(); if (!c) return [];
+      var seen = {}, out = [];
+      (c.stops || []).forEach(function (s) {
+        var ep = String(s.did || '').split('#')[0];
+        if (!ep || seen[ep] || !DOC.episodes[ep]) return;
+        seen[ep] = 1;
+        out.push({ ep: ep, did: s.did, label: s.label || '', why: s.why || '' });
+      });
+      return out.slice(0, 10);
+    }
+    var eps = wsVisible();
+    var n = Math.max(1, Math.min(state.ws.n || 3, Math.min(10, eps.length || 1)));
+    return eps.slice(0, n).map(function (ep) {
+      var it = DOC.episodes[ep] || {};
+      return { ep: ep, did: (it.docs || [])[0] || '', label: '', why: '' };
+    });
+  }
+  function wsScopeName() {
+    if (state.ws.scope === 'course') {
+      var c = wsCourse();
+      return c ? ('테마 코스 ' + c.no + '. ' + c.title) : '테마 코스';
+    }
+    var bits = [];
+    if (state.holder) bits.push('소장처 ' + state.holder);
+    if (state.tag) bits.push('일상 키워드 ' + state.tag);
+    if (state.q) bits.push('검색어 “' + state.q + '”');
+    return bits.length ? ('지금 화면 — ' + bits.join(' · ')) : '지금 화면 — 전체 200편';
+  }
+  function wsItemData(item) {
+    var ep = item.ep, it = DOC.episodes[ep] || {}, docs = (it.docs || []).slice();
+    var rep = (item.did && docs.indexOf(item.did) >= 0) ? item.did : (docs[0] || '');
+    var d = docIdx[rep] || {};
+    var ex = (WSD.docs && WSD.docs[rep]) || null;
+    var cu = (WSD.cur && WSD.cur[ep]) || null;
+    var ge = (GLOS && GLOS.documents) || null;
+    // 원문 — 자료(편) 안에서 판독문이 있는 문서를 최대 2건 싣고, 없으면 편 대표 구절 → 어휘 원문 구절 순서로.
+    var blocks = [];
+    function isWonmun(s) {
+      var t = String(s == null ? '' : s).trim();
+      if (!t) return false;
+      if (/^[□\s…·.,]+$/.test(t)) return false;          // '□' 하나 같은 빈칸 자리만 있는 행
+      if (/\(\s*\d+\s*번째\s*줄/.test(t)) return false; // '(9번째 줄 1번째 글자)' 위치 설명
+      if (/\([^)]*글자\)\s*$/.test(t)) return false;
+      return /[一-龥가-힣]/.test(t);
+    }
+    docs.forEach(function (id) {
+      var dd = WSD.docs && WSD.docs[id];
+      if (!dd || !dd.readings) return;
+      var ls = [];
+      dd.readings.forEach(function (r) { if (r && r.lacuna && isWonmun(r.lacuna)) ls.push(String(r.lacuna)); });
+      if (ls.length) blocks.push({ doc: id, title: (docIdx[id] || {}).t || '', lines: ls.slice(0, 8) });
+    });
+    blocks.sort(function (a, b) { return (a.doc === rep ? 0 : 1) - (b.doc === rep ? 0 : 1); });
+    blocks = blocks.slice(0, 2);
+    if (!blocks.length && cu && cu.quote && cu.quote.hanja) {
+      blocks.push({ doc: rep, title: (docIdx[rep] || {}).t || '', lines: [String(cu.quote.hanja)], quote: 1 });
+    }
+    if (!blocks.length && ge) {
+      var wl = [];
+      docs.forEach(function (id) {
+        var g = ge[id]; if (!g) return;
+        (g.terms || []).slice(0, 3).forEach(function (t) { if (t.where && wl.indexOf(t.where) < 0) wl.push(String(t.where)); });
+      });
+      if (wl.length) blocks.push({ doc: '', title: '', lines: wl.slice(0, 3) });
+    }
+    var lines = [];
+    blocks.forEach(function (blk) { lines = lines.concat(blk.lines); });
+    var cand = [], seen = {};
+    docs.forEach(function (id) {
+      var g = ge && ge[id]; if (!g) return;
+      (g.terms || []).forEach(function (t) {
+        var hz = t.hanja || '', wh = t.where || '';
+        if (!hz || !wh || hz.length > 6 || wh.indexOf(hz) < 0 || seen[t.term]) return;
+        seen[t.term] = 1;
+        cand.push({ term: t.term, hanja: hz, kind: t.kind || '', easy: t.easy || '', where: wh, blank: wh.replace(hz, new Array(hz.length + 1).join('□')), id: id });
+      });
+    });
+    var mine = cand.filter(function (c) { return c.id === rep; });
+    var terms = mine.concat(cand.filter(function (c) { return c.id !== rep; })).slice(0, 3);
+    var e = (EDU && EDU.episodes && EDU.episodes[ep]) || {};
+    return {
+      ep: ep, it: it, rep: rep, d: d, ex: ex, cu: cu, lines: lines, blocks: blocks, terms: terms,
+      quiz: e.quiz || null, hook: e.teacher_hook || null, students: e.students || [],
+      label: item.label || '', why: item.why || ''
+    };
+  }
+  function paintWs() {
+    var box = $('wsCard'); if (!box) return;
+    var items = wsItems(), vis = wsVisible().length;
+    var h = '<div class="chead"><span class="no">수업용</span><button type="button" class="x" id="wsClose">닫기 ✕</button></div>';
+    h += '<h2>📚 수업용 활동지 · 정답지 (.doc)</h2>';
+    h += '<p class="sub">학생용은 <b>원문 · 어휘 빈칸 · 4지선다</b>만 담고 정답을 숨깁니다. 교사용은 같은 순서로 <b>해설 · 발문 · 모범답안</b>을 담습니다. A4 공문서형 워드 파일(WordprocessingML · UTF-8)이라 워드·한글에서 열어 학교 이름만 고쳐 배포할 수 있고, 서버로 보내는 것은 없습니다.</p>';
+    h += '<div class="wsrow" role="group" aria-label="활동지 범위">' +
+      '<button type="button" data-wscope="view" aria-pressed="' + (state.ws.scope === 'view') + '">지금 화면 ' + vis + '편</button>' +
+      '<button type="button" data-wscope="course" aria-pressed="' + (state.ws.scope === 'course') + '">테마 코스 20선</button></div>';
+    if (state.ws.scope === 'course') {
+      var cs = (CO && CO.courses) || [], cur = wsCourse();
+      h += '<div class="wsline"><label for="wsCourse">코스</label><select id="wsCourse">' + cs.map(function (c) {
+        return '<option value="' + esc(c.slug) + '"' + (cur && cur.slug === c.slug ? ' selected' : '') + '>' + c.no + '. ' + esc(c.title) + ' — ' + esc(c.subtitle || c.desc || '') + '</option>';
+      }).join('') + '</select></div>';
+    } else {
+      var max = Math.min(10, vis);
+      var opts = '';
+      for (var i = 1; i <= Math.max(1, max); i++) opts += '<option value="' + i + '"' + (Math.min(state.ws.n, max) === i ? ' selected' : '') + '>' + i + '편</option>';
+      h += '<div class="wsline"><label for="wsN">편 수</label><select id="wsN"' + (max ? '' : ' disabled') + '>' + opts + '</select>' +
+        '<span style="color:#8aa795">지금 화면 목록에서 위에서부터 담습니다 (최대 10편)</span></div>';
+    }
+    if (!items.length) {
+      h += '<p class="wslist" style="padding:12px 13px;color:#d8b0a2;font-size:13px">담을 자료가 없습니다 — 왼쪽 필터를 풀거나 「테마 코스 20선」을 고르세요.</p>';
+    } else {
+      h += '<div class="wslist" id="wsList">' + items.map(function (item, i) {
+        var X = wsItemData(item);
+        return '<div class="it"><b>자료 ' + (i + 1) + '</b> ' + esc(X.ep) + ' 「' + esc(X.it.title || '') + '」' +
+          (X.label ? ' <em>' + esc(X.label) + '</em>' : '') +
+          '<br><em>' + esc((X.d.t || X.rep || '')) + ' · 원문 ' + X.lines.length + '줄 · 빈칸 ' + X.terms.length + '개 · 퀴즈 ' + (X.quiz ? '1' : '0') + '</em></div>';
+      }).join('') + '</div>';
+    }
+    h += '<div class="wsbtns"><button type="button" id="wsStudent"' + (items.length ? '' : ' disabled') + '>🎒 학생용 활동지 내려받기 (.doc)</button>' +
+      '<button type="button" id="wsTeacher"' + (items.length ? '' : ' disabled') + '>🧑‍🏫 교사용 해설·정답지 내려받기 (.doc)</button></div>';
+    h += '<p class="wshint">원문의 <b>□</b>는 훼손되어 읽지 못한 글자이며 추정해 채우지 않았습니다. 해설·퀴즈는 Claude Opus 5.5가 도구를 실제 호출해 쓴 초안으로, 사람이 원문과 대조하기 전입니다 — 인용 전 원문 이미지를 확인하세요.</p>';
+    box.innerHTML = h;
+    box.querySelectorAll('[data-wscope]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.ws.scope = b.getAttribute('data-wscope');
+        if (state.ws.scope === 'course' && !state.ws.course) {
+          var c0 = wsCourse(); state.ws.course = c0 ? c0.slug : null;
+        }
+        paintWs();
+      });
+    });
+    var sel = $('wsCourse');
+    if (sel) sel.addEventListener('change', function () { state.ws.course = sel.value; paintWs(); });
+    var sn = $('wsN');
+    if (sn) sn.addEventListener('change', function () { state.ws.n = parseInt(sn.value, 10) || 1; paintWs(); });
+    var x = $('wsClose'); if (x) x.addEventListener('click', closeWs);
+    var st = $('wsStudent'); if (st) st.addEventListener('click', function () { downloadWs('student'); });
+    var te = $('wsTeacher'); if (te) te.addEventListener('click', function () { downloadWs('teacher'); });
+  }
+  function openWs() {
+    state.ws.open = true;
+    $('btnWs').setAttribute('aria-pressed', 'true');
+    $('wsCard').classList.add('on');
+    loadWsData().then(paintWs);
+    paintWs();
+    if ($('wsCard').scrollIntoView) $('wsCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function closeWs() {
+    state.ws.open = false;
+    $('btnWs').setAttribute('aria-pressed', 'false');
+    var box = $('wsCard'); box.classList.remove('on'); box.innerHTML = '';
+  }
+  function wsDate() {
+    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return {
+      ymd: '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()),
+      ko: d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.',
+      hm: p(d.getHours()) + ':' + p(d.getMinutes())
+    };
+  }
+  function wsFileName(kind) {
+    var d = wsDate();
+    var tag = state.ws.scope === 'course' ? (function () {
+      var c = wsCourse(); return c ? ('코스' + (c.no < 10 ? '0' : '') + c.no + c.title) : '코스';
+    })() : (function () {
+      var it = wsItems(), a = it[0] ? it[0].ep.replace(/[^0-9]/g, '') : '00', b = it.length ? it[it.length - 1].ep.replace(/[^0-9]/g, '') : a;
+      return 'EP' + a + (b !== a ? '-EP' + b : '');
+    })();
+    return ('고문서한장_' + (kind === 'teacher' ? '교사용정답지' : '수업활동지') + '_' + tag + '_' + d.ymd + '.doc').replace(/[\\/:*?"<>|]/g, '');
+  }
+
+  // ── WordprocessingML 2003 조판 도우미 (A4 · 바탕체) ────────────────────
+  var WFONT = '바탕';
+  function xesc(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ' ')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function wr(text, o) {
+    o = o || {};
+    var f = o.font || WFONT, sz = o.sz || 20, col = o.color || '000000';
+    var rPr = '<w:rPr><w:rFonts w:ascii="' + f + '" w:h-ansi="' + f + '" w:eastAsia="' + f + '" w:cs="' + f + '"/>';
+    if (o.b) rPr += '<w:b/><w:b-cs/>';
+    if (o.i) rPr += '<w:i/><w:i-cs/>';
+    rPr += '<w:color w:val="' + col + '"/>';
+    rPr += '<w:sz w:val="' + sz + '"/><w:sz-cs w:val="' + sz + '"/>';
+    if (o.u) rPr += '<w:u w:val="single"/>';
+    rPr += '</w:rPr>';
+    return '<w:r>' + rPr + (text === '' || text == null ? '' : '<w:t>' + xesc(text) + '</w:t>') + '</w:r>';
+  }
+  function wp(runs, o) {
+    o = o || {};
+    var pPr = '<w:pPr>';
+    if (o.keep) pPr += '<w:keepNext/>';
+    if (o.page) pPr += '<w:pageBreakBefore/>';
+    if (o.border) pPr += '<w:pBdr><w:' + o.border + ' w:val="single" w:sz="' + (o.bsz || 6) + '" w:space="1" w:color="' + (o.bcolor || '808080') + '"/></w:pBdr>';
+    if (o.shade) pPr += '<w:shd w:val="clear" w:color="auto" w:fill="' + o.shade + '"/>';
+    pPr += '<w:spacing w:before="' + (o.before || 0) + '" w:after="' + (o.after == null ? 70 : o.after) + '" w:line="' + (o.line || 280) + '" w:lineRule="auto"/>';
+    if (o.left || o.first) pPr += '<w:ind' + (o.left ? ' w:left="' + o.left + '"' : '') + (o.first ? ' w:first-line="' + o.first + '"' : '') + '/>';
+    if (o.align) pPr += '<w:jc w:val="' + o.align + '"/>';
+    pPr += '</w:pPr>';
+    return '<w:p>' + pPr + (runs || '') + '</w:p>';
+  }
+  function wcell(c, w, o) {
+    o = o || {};
+    var paras = Object.prototype.toString.call(c) === '[object Array]' ? c : [c];
+    var h = '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' +
+      (o.shade ? '<w:shd w:val="clear" w:color="auto" w:fill="' + o.shade + '"/>' : '') +
+      '<w:vAlign w:val="center"/></w:tcPr>';
+    paras.forEach(function (t) {
+      h += wp(wr(t == null ? '' : t, { b: o.b, sz: o.sz || 18, color: o.color, font: o.font }), { align: o.align, after: 15, line: 250 });
+    });
+    return h + '</w:tc>';
+  }
+  function wtbl(rows, widths) {
+    var total = 0;
+    widths.forEach(function (w) { total += w; });
+    var h = '<w:tbl><w:tblPr><w:tblW w:w="' + total + '" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>' +
+      ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(function (s) {
+        return '<w:' + s + ' w:val="single" w:sz="4" w:space="0" w:color="595959"/>';
+      }).join('') +
+      '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' +
+      widths.map(function (w) { return '<w:gridCol w:w="' + w + '"/>'; }).join('') + '</w:tblGrid>';
+    rows.forEach(function (r) {
+      h += '<w:tr>';
+      for (var i = 0; i < widths.length; i++) {
+        var c = r[i];
+        if (c === undefined || c === null) { h += wcell('', widths[i]); continue; }
+        if (typeof c === 'object' && (c.text !== undefined || c.shade || c.b)) h += wcell(c.text === undefined ? '' : c.text, widths[i], c);
+        else h += wcell(c, widths[i]);
+      }
+      h += '</w:tr>';
+    });
+    return h + '</w:tbl>';
+  }
+  function wline(after) {
+    return wp(wr('', { sz: 20 }), { border: 'bottom', bcolor: 'A6A6A6', after: after == null ? 260 : after, line: 240 });
+  }
+  function cut(s, n) {
+    s = String(s || '');
+    return s.length > n ? s.slice(0, n - 1) + '…' : s;
+  }
+  function buildWml(kind) {
+    var isT = kind === 'teacher';
+    var items = wsItems(), D = wsDate();
+    var scope = wsScopeName();
+    var b = [];
+    var hdr = [
+      [{ text: '문서번호', b: 1, align: 'center', shade: 'F2F2F2', sz: 18 },
+       { text: '고문서한장-' + (isT ? '해설정답지' : '활동지') + '-' + D.ymd + '-' + items.length }],
+      [{ text: '시행일', b: 1, align: 'center', shade: 'F2F2F2', sz: 18 }, { text: D.ko + ' (생성 ' + D.hm + ' KST)' }],
+      [{ text: '제목', b: 1, align: 'center', shade: 'F2F2F2', sz: 18 }, { text: (isT ? '수업용 해설·정답지' : '수업용 활동지') + ' — ' + scope, b: 1 }],
+      [{ text: '범위', b: 1, align: 'center', shade: 'F2F2F2', sz: 18 }, { text: '자료 ' + items.length + '편 · 고문서 한 장 코퍼스(726건) 가운데 ' + scope }]
+    ];
+    if (!isT) {
+      hdr.push([{ text: '대상', b: 1, align: 'center', shade: 'F2F2F2', sz: 18 },
+        { text: '______학교     ______학년     ______반     ______번     이름 ________________' }]);
+    } else {
+      hdr.push([{ text: '대상', b: 1, align: 'center', shade: 'F2F2F2', sz: 18 },
+        { text: '교사용 — 학생용 활동지와 같은 자료 순서입니다' }]);
+    }
+    hdr.push([{ text: '안내', b: 1, align: 'center', shade: 'F2F2F2', sz: 18 },
+      { text: '원문의 □는 훼손되어 읽지 못한 글자입니다(추정해 채우지 않았습니다). 해설·퀴즈는 사람이 원문과 대조하기 전 초안입니다.', sz: 16 }]);
+
+    b.push(wp(wr('고문서 한 장 · archive-tools', { sz: 17, color: '5A5A5A' }), { align: 'center', after: 30, line: 240 }));
+    b.push(wp(wr(isT ? '수업용 해설 · 정답지' : '수업용 활동지', { b: 1, sz: 36 }), { align: 'center', after: 20, line: 300 }));
+    b.push(wp(wr(scope + ' · 자료 ' + items.length + '편', { sz: 19, color: '404040' }), { align: 'center', after: 130, line: 260 }));
+    b.push(wtbl(hdr, [1500, 8138]));
+    b.push(wp(wr('', { sz: 16 }), { after: 60 }));
+
+    b.push(wp(wr(isT ? '이 정답지는 학생용 활동지와 같은 자료 순서로 ① 원문 ② 어휘·빈칸 정답 ③ 퀴즈 정답과 해설 ④ 해설·관람 포인트 ⑤ 발문과 모범답안 방향을 담았습니다. 판독·번역은 사람이 원문과 대조하기 전 초안이므로 인용 전 원문 이미지를 확인하세요.'
+      : '① 원문을 소리 내어 읽고 ② 원문 구절의 □에 들어갈 한자를 찾아 쓰고 ③ 4지선다 문제를 풀어 보세요. ④ 생각해 보기는 정답이 하나가 아닙니다. 모르는 어휘는 2번 표의 힌트와 전시관의 「📖 어휘·제도 돋보기」에서 확인할 수 있습니다.', { sz: 18 }), { line: 290, after: 120, first: 200 }));
+
+    items.forEach(function (item, i) {
+      var X = wsItemData(item);
+      // 자료 머리
+      b.push(wp(wr('자료 ' + (i + 1) + '   ' + X.ep + '  「' + (X.it.title || '') + '」', { b: 1, sz: 24 }),
+        { shade: 'EDEDED', before: 120, after: 90, line: 290, keep: 1, page: i > 0 }));
+      b.push(wp(wr('문서  ', { b: 1, sz: 17, color: '404040' }) + wr((X.d.t || X.rep || '') + '  (' + (X.rep || '') + ')', { sz: 18 }), { after: 20, line: 250 }));
+      var meta = [];
+      if (X.ex && X.ex.year) meta.push(String(X.ex.year) + '년');
+      if (X.ex && X.ex.type) meta.push(String(X.ex.type));
+      if (X.it.holder) meta.push('소장처 ' + X.it.holder);
+      if (isT && X.label) meta.push('정거장 ' + X.label);
+      if (meta.length) b.push(wp(wr(meta.join(' · '), { sz: 16, color: '595959' }), { after: 70, line: 240 }));
+
+      // ① 원문
+      b.push(wp(wr('1. 원문 읽기', { b: 1, sz: 20 }), { before: 80, after: 40, line: 260, keep: 1 }));
+      if (X.blocks.length) {
+        X.blocks.forEach(function (blk, bi) {
+          if (X.blocks.length > 1 || (blk.doc && blk.doc !== X.rep)) b.push(wp(wr('▸ ' + (blk.doc || '') + (blk.title ? '  「' + blk.title + '」' : ''), { sz: 15, color: '595959' }), { before: bi ? 60 : 0, after: 20, line: 230 }));
+          b.push(wtbl([[{ text: blk.lines, sz: 22, shade: 'FBFBFB' }]], [9638]));
+          if (bi < X.blocks.length - 1) b.push(wp(wr(' ', { sz: 12 }), { after: 30 }));
+        });
+        var hasBox = X.lines.join('').indexOf('□') >= 0;
+        b.push(wp(wr(hasBox ? '□는 종이가 훼손되어 읽지 못한 글자입니다.' : ' ', { sz: 15, color: '707070' }), { before: 30, after: 60, line: 230 }));
+      } else {
+        b.push(wp(wr('원문 판독문이 이 자료에는 실려 있지 않습니다 — 전시관의 문서 이미지를 함께 보세요.', { sz: 16, color: '707070' }), { after: 60 }));
+      }
+      if (isT && X.cu && X.cu.quote) {
+        if (X.cu.quote.modern) b.push(wp(wr('현대어  ', { b: 1, sz: 16, color: '404040' }) + wr(X.cu.quote.modern, { sz: 18 }), { after: 40, line: 270, left: 120 }));
+        if (X.cu.quote.hanja && X.lines.join(' ').indexOf(String(X.cu.quote.hanja)) < 0) b.push(wp(wr('인용 구절  ', { b: 1, sz: 16, color: '404040' }) + wr(X.cu.quote.hanja, { sz: 20 }), { after: 60, line: 260, left: 120 }));
+      }
+
+      // ② 어휘 빈칸
+      if (isT) {
+        b.push(wp(wr('2. 어휘 · 빈칸 정답', { b: 1, sz: 20 }), { before: 110, after: 40, line: 260, keep: 1 }));
+        if (X.terms.length) {
+          var rt = [[{ text: '번호', b: 1, align: 'center', shade: 'F2F2F2', sz: 16 }, { text: '원문·해제 구절', b: 1, align: 'center', shade: 'F2F2F2', sz: 16 }, { text: '답 (한자 · 한글)', b: 1, align: 'center', shade: 'F2F2F2', sz: 16 }, { text: '뜻풀이', b: 1, align: 'center', shade: 'F2F2F2', sz: 16 }]];
+          X.terms.forEach(function (t, ti) {
+            rt.push([{ text: String(ti + 1), align: 'center', sz: 16 },
+              { text: t.where, sz: 20 },
+              { text: t.hanja + ' · ' + t.term + (t.kind ? ' (' + t.kind + ')' : ''), b: 1, sz: 17 },
+              { text: t.easy, sz: 16 }]);
+          });
+          b.push(wtbl(rt, [640, 2760, 2000, 4238]));
+          b.push(wp(wr(' ', { sz: 14 }), { after: 50 }));
+        } else {
+          b.push(wp(wr('이 자료에는 어휘·빈칸 항목이 없습니다. 원문에서 한자 어구를 3개 골라 학생과 함께 국역과 견주어 보세요.', { sz: 17, color: '595959' }), { after: 60 }));
+        }
+      } else {
+        b.push(wp(wr('2. 어휘 빈칸 채우기', { b: 1, sz: 20 }), { before: 110, after: 40, line: 260, keep: 1 }));
+        if (X.terms.length) {
+          b.push(wp(wr('원문·해제 구절의 □에 들어갈 한자를 찾아 쓰세요. (힌트: 괄호 안은 그 말의 뜻입니다)', { sz: 16, color: '505050' }), { after: 50, line: 240 }));
+          var rs = [[{ text: '번호', b: 1, align: 'center', shade: 'F2F2F2', sz: 16 }, { text: '원문·해제 구절', b: 1, align: 'center', shade: 'F2F2F2', sz: 16 }, { text: '힌트', b: 1, align: 'center', shade: 'F2F2F2', sz: 16 }, { text: '답 쓰기', b: 1, align: 'center', shade: 'F2F2F2', sz: 16 }]];
+          X.terms.forEach(function (t, ti) {
+            rs.push([{ text: String(ti + 1), align: 'center', sz: 16 },
+              { text: t.blank, sz: 22 },
+              { text: t.term + ' — ' + cut(t.easy, 42), sz: 15 },
+              { text: ' ', sz: 20 }]);
+          });
+          b.push(wtbl(rs, [640, 2760, 4238, 2000]));
+          b.push(wp(wr(' ', { sz: 14 }), { after: 50 }));
+        } else {
+          b.push(wp(wr('이 자료에는 어휘 빈칸이 없습니다. 대신 원문에서 한자 어구 3개를 그대로 옮겨 쓰고, 그 뜻을 국역과 견주어 적어 보세요.', { sz: 17 }), { after: 50, line: 280 }));
+          b.push(wtbl([[{ text: '한자 어구', b: 1, align: 'center', shade: 'F2F2F2', sz: 16 }, { text: '뜻 (국역과 견주어)', b: 1, align: 'center', shade: 'F2F2F2', sz: 16 }],
+            [{ text: ' ', sz: 20 }, { text: ' ', sz: 20 }], [{ text: ' ', sz: 20 }, { text: ' ', sz: 20 }], [{ text: ' ', sz: 20 }, { text: ' ', sz: 20 }]], [3600, 6038]));
+          b.push(wp(wr(' ', { sz: 14 }), { after: 50 }));
+        }
+      }
+
+      // ③ 퀴즈
+      var q = X.quiz || {};
+      b.push(wp(wr(isT ? '3. 퀴즈 정답 · 해설' : '3. 4지선다 문제', { b: 1, sz: 20 }), { before: 110, after: 50, line: 260, keep: 1 }));
+      if (q.question) {
+        b.push(wp(wr('Q. ', { b: 1, sz: 19 }) + wr(q.question, { sz: 19 }), { after: 60, line: 285 }));
+        (q.options || []).forEach(function (o, oi) {
+          var right = isT && q.answer === oi + 1;
+          b.push(wp(wr(OPT[oi] + ' ' + o, { sz: 18, b: right ? 1 : 0, color: right ? '1F4E79' : '000000' }), { left: 260, after: 20, line: 265 }));
+        });
+        if (isT) {
+          b.push(wp(wr('정답  ' + (OPT[q.answer - 1] || '') + '  ' + ((q.options || [])[q.answer - 1] || ''), { b: 1, sz: 19, color: '1F4E79' }), { before: 70, after: 30, line: 270, shade: 'EAF1F7' }));
+          if (q.explanation) b.push(wp(wr('해설  ', { b: 1, sz: 17, color: '404040' }) + wr(q.explanation, { sz: 18 }), { after: 50, line: 285, left: 120 }));
+        } else {
+          b.push(wp(wr('답: (        )        이유도 한 줄로 써 보세요: ____________________________________', { sz: 18 }), { before: 80, after: 40, line: 270 }));
+        }
+      } else {
+        b.push(wp(wr('이 편에는 4지선다 문제가 없습니다.', { sz: 17, color: '595959' }), { after: 40 }));
+      }
+
+      // ④ 생각해 보기 / 해설·발문
+      if (isT) {
+        b.push(wp(wr('4. 해설 · 관람 포인트', { b: 1, sz: 20 }), { before: 120, after: 50, line: 260, keep: 1 }));
+        var ex = (X.d.e || []);
+        if (ex.length) b.push(wp(wr('해설  ', { b: 1, sz: 17, color: '404040' }) + wr(ex.join(' '), { sz: 18 }), { after: 50, line: 285, left: 120 }));
+        if (X.d.p) b.push(wp(wr('관람 포인트  ', { b: 1, sz: 17, color: '404040' }) + wr(X.d.p, { sz: 18 }), { after: 50, line: 285, left: 120 }));
+        if (X.students.length) b.push(wp(wr('학생 눈높이 설명  ', { b: 1, sz: 17, color: '404040' }) + wr(X.students.join(' '), { sz: 17, color: '404040' }), { after: 60, line: 275, left: 120 }));
+        b.push(wp(wr('5. 발문과 모범답안', { b: 1, sz: 20 }), { before: 120, after: 50, line: 260, keep: 1 }));
+        var hk = X.hook || {};
+        if (hk.question) b.push(wp(wr('수업 도입 발문  ', { b: 1, sz: 17, color: '404040' }) + wr(hk.question, { sz: 18 }), { after: 40, line: 285, left: 120 }));
+        if (hk.context) b.push(wp(wr('문맥  ', { b: 1, sz: 16, color: '404040' }) + wr(hk.context, { sz: 16, color: '505050' }), { after: 50, line: 265, left: 120 }));
+        if (X.d.q) b.push(wp(wr('생각해 보기 질문  ', { b: 1, sz: 17, color: '404040' }) + wr(X.d.q, { sz: 18 }), { after: 40, line: 285, left: 120 }));
+        if (q.explanation) b.push(wp(wr('모범답안 (퀴즈)  ', { b: 1, sz: 17, color: '404040' }) + wr((OPT[q.answer - 1] || '') + ' ' + ((q.options || [])[q.answer - 1] || '') + ' — 해설은 위 3번을 함께 보세요. 학생이 다른 보기를 골랐다면 원문의 해당 글자와 견주게 하세요.', { sz: 18 }), { after: 40, line: 285, left: 120 }));
+        b.push(wp(wr('지도 포인트  ', { b: 1, sz: 17, color: '404040' }) + wr('생각해 보기 답은 하나가 아닙니다. 다음을 짚어 주세요 — ' + (X.d.p || X.it.title || ''), { sz: 18 }), { after: 60, line: 285, left: 120, shade: 'F7F7F2' }));
+      } else {
+        b.push(wp(wr('4. 생각해 보기', { b: 1, sz: 20 }), { before: 120, after: 50, line: 260, keep: 1 }));
+        if (X.d.q) b.push(wp(wr('Q. ' + X.d.q, { sz: 19 }), { after: 90, line: 285 }));
+        b.push(wline(240)); b.push(wline(240)); b.push(wline(300));
+      }
+    });
+
+    // 꼬리
+    b.push(wp(wr('', { sz: 14 }), { border: 'top', bcolor: '808080', before: 200, after: 50 }));
+    b.push(wp(wr('출처 · 고문서 이미지와 원문: 한국학중앙연구원 한국고문서자료관 소장·제공. 해설·퀴즈: Claude Opus 5.5가 archive-tools 도구를 실제 호출해 쓴 초안(2026-12-05)이며 사람이 원문과 대조하기 전입니다. 원문의 □는 고치지 않았습니다.', { sz: 14, color: '595959' }), { line: 225, after: 25 }));
+    b.push(wp(wr('이 파일은 브라우저 안에서 만들어졌습니다(서버 전송 없음) · archive-tools-web.archives.ai.kr/presentation/exhibit.html · 엮은이 Song Chang-gi · ' + D.ko + ' ' + D.hm + ' KST', { sz: 14, color: '808080' }), { line: 225 }));
+
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n' +
+      '<?mso-application progid="Word.Document"?>\r\n' +
+      '<w:wordDocument xmlns:w="http://schemas.microsoft.com/office/word/2003/wordml" xmlns:wx="http://schemas.microsoft.com/office/word/2003/auxHint" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:aml="http://schemas.microsoft.com/aml/2001/core" xml:space="preserve" w:macrosPresent="no" w:embeddedObjPresent="no" w:ocxPresent="no">' +
+      '<o:DocumentProperties><o:Title>' + xesc((isT ? '수업용 해설·정답지' : '수업용 활동지') + ' — ' + scope) + '</o:Title><o:Author>고문서 한 장 · archive-tools</o:Author><o:Company>archive-tools</o:Company><o:Description>archive-tools 수업용 활동지 · ' + xesc(D.ko) + '</o:Description></o:DocumentProperties>' +
+      '<w:fonts><w:defaultFonts w:ascii="' + WFONT + '" w:h-ansi="' + WFONT + '" w:cs="' + WFONT + '" w:eastAsia="' + WFONT + '"/></w:fonts>' +
+      '<w:styles><w:style w:type="paragraph" w:default="on" w:styleId="Normal"><w:name w:val="Normal"/><w:pPr><w:widowControl w:val="off"/><w:spacing w:after="0" w:line="280" w:lineRule="auto"/><w:jc w:val="both"/></w:pPr><w:rPr><w:rFonts w:ascii="' + WFONT + '" w:h-ansi="' + WFONT + '" w:eastAsia="' + WFONT + '" w:cs="' + WFONT + '"/><w:sz w:val="20"/><w:sz-cs w:val="20"/></w:rPr></w:style></w:styles>' +
+      '<w:docPr><w:view w:val="print"/><w:zoom w:percent="100"/><w:doNotOptimizeForBrowser/></w:docPr>' +
+      '<w:body><wx:sect>' + b.join('') +
+      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/>' +
+      '<w:cols w:space="425"/><w:docGrid w:type="lines" w:linePitch="312"/></w:sectPr>' +
+      '</wx:sect></w:body></w:wordDocument>';
+  }
+  function downloadWs(kind) {
+    var btn = $(kind === 'teacher' ? 'wsTeacher' : 'wsStudent');
+    if (!btn) return;
+    var old = btn.textContent;
+    btn.disabled = true; btn.textContent = '문서를 만드는 중…';
+    loadWsData().then(function () {
+      try {
+        var xml = buildWml(kind);
+        var blob = new Blob(['\ufeff' + xml], { type: 'application/msword;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = wsFileName(kind);
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
+        btn.textContent = kind === 'teacher' ? '교사용 정답지 저장됨 ✓' : '학생용 활동지 저장됨 ✓';
+      } catch (e) {
+        btn.disabled = false; btn.textContent = old;
+        alert('활동지를 만들지 못했습니다 — ' + (e && e.message ? e.message : '알 수 없는 이유'));
+        return;
+      }
+      setTimeout(function () { btn.disabled = false; btn.textContent = old; }, 2600);
+    });
+  }
+
   function boot() {
     var params = new URLSearchParams(location.search);
     var hash = (location.hash || '').replace(/^#/, '');
@@ -559,12 +1162,15 @@ footer b{color:var(--dim)}
       paintTags();
       renderCourses();
       paintRepos();
+      glBuild(); paintGlKinds(); renderGl();
       if (params.get('mode') === 'class') { state.mode = 'class'; $('btnMode').setAttribute('aria-pressed', 'true'); }
       if (params.get('holder')) state.holder = params.get('holder');
       if (params.get('tag')) state.tag = params.get('tag');
       if (params.get('q')) { state.q = params.get('q'); $('q').value = state.q; }
+      if (params.get('gq')) { state.gq = params.get('gq'); $('gq').value = state.gq; renderGl(); }
       setLang(state.lang);
       if (params.get('course')) openCourse(params.get('course'));
+      if (params.get('ws') === '1') openWs();
       if (params.get('ep')) {
         var ep = 'EP.' + String(params.get('ep')).padStart(2, '0');
         state.open[ep] = true; render();
@@ -575,6 +1181,12 @@ footer b{color:var(--dim)}
     $('btnKo').addEventListener('click', function () { setLang('ko'); });
     $('btnEn').addEventListener('click', function () { setLang('en'); });
     $('btnMode').addEventListener('click', function () { setMode(state.mode !== 'class'); });
+    $('btnWs').addEventListener('click', function () { if (state.ws.open) closeWs(); else openWs(); });
+    var tg = null;
+    $('gq').addEventListener('input', function (e) {
+      clearTimeout(tg);
+      tg = setTimeout(function () { state.gq = e.target.value; state.glRows = 6; renderGl(); }, 120);
+    });
     var t = null;
     $('q').addEventListener('input', function (e) {
       clearTimeout(t);
