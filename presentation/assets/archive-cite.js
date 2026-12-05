@@ -56,7 +56,7 @@
   function loadIndex() {
     if (_index) return Promise.resolve(_index);
     if (!_indexReq) {
-      _indexReq = getJSON('data/cite_index.json').then(function (j) {
+      _indexReq = getJSON('data/cite_index.json?v=20261206').then(function (j) {
         _index = j;
         return j;
       }).catch(function (e) {
@@ -70,7 +70,7 @@
     if (!bucket) return Promise.resolve(null);
     if (_shards[bucket]) return Promise.resolve(_shards[bucket]);
     if (!_shardReq[bucket]) {
-      _shardReq[bucket] = getJSON('data/research/EP' + bucket + '.json').then(function (j) {
+      _shardReq[bucket] = getJSON('data/research/EP' + bucket + '.json?v=20261206').then(function (j) {
         _shards[bucket] = j;
         return j;
       }).catch(function () {
