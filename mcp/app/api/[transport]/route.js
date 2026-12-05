@@ -71,7 +71,7 @@ const linkBlock = (d, ep) => {
     `- 카드뉴스: ${L.cards}`,
     `- 검토지(원문 대조): ${L.proof}`,
     `- 기록 꾸러미(출처·고정값): ${L.record}`,
-    L.iiif ? `- IIIF 캔버스: ${L.iiif}` : '',
+    L.iiif ? `- IIIF 캔버스 원문 이미지(캔버스 ${d.o}): ${L.iiif}` : '',
     L.iiifManifest ? `- 편 매니페스트(IIIF Presentation 3): ${L.iiifManifest}` : '',
     ep ? `- 편 전체: ${GALLERY}/${ep.slug}/ · 소장처: ${ep.collection}` : '',
   ];

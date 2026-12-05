@@ -12,7 +12,9 @@ const CURATION = readData('curation.json');
 const GLOSSARY = readData('glossary.json');
 const CATALOG = readData('aks_catalog.json');
 
-export const GALLERY = 'https://changgi.github.io/archive-tools/examples';
+// 산출물 링크는 공식 도메인(archive-tools-web.archives.ai.kr)으로 통일한다 — 같은 GitHub Pages 파일.
+// IIIF 이미지 저장소만 용량(163MB) 때문에 별도 Pages(archive-tools-next)에 두고, 링크는 실제로 열리는 파일로 준다.
+export const GALLERY = 'https://archive-tools-web.archives.ai.kr/examples';
 
 export const DATA = CURATION;
 export const DOCS = CURATION.docs;
@@ -185,7 +187,8 @@ export function linksOf(d) {
     cards: `${base}/cards/${String(d.o).padStart(2, '0')}.jpg`, // 카드뉴스
     proof: `${base}/proof.html`, // 검토지(원문 대조)
     record: `${base}/record.json`, // 기록 꾸러미(출처·고정값)
-    iiif: ep?.iiif ? `${ep.iiif}canvas/${d.o}` : '', // IIIF 캔버스
+    // IIIF 캔버스 = 그 문서의 원문 이미지 파일(01.jpg…). `canvas/N`은 매니페스트 안의 식별자라 정적 파일이 없다(404).
+    iiif: ep?.iiif ? `${ep.iiif}${String(d.o).padStart(2, '0')}.jpg` : '', // IIIF 캔버스 원문 이미지
     iiifManifest: ep?.iiif ? `${ep.iiif}manifest.json` : '',
     viewer: d.viewer || '', // 한국고문서자료관 원본 뷰어
   };

@@ -1104,9 +1104,10 @@ export function noteHint(note, left, right, limit = 220) {
 
 export function imageRefs(doc, iiif) {
   const img = doc.img || '';
-  const refs = { viewer: doc.viewer || '', canvas: '', image: '' };
+  const refs = { viewer: doc.viewer || '', canvas: '', canvasIndex: doc.o, image: '' };
   if (iiif) {
-    refs.canvas = `${iiif}canvas/${doc.o}`;
+    // 정적 Pages에 실제로 있는 파일 = 캔버스의 원문 이미지(01.jpg…). canvas/N 식별자는 파일이 없다(404).
+    refs.canvas = `${iiif}${String(doc.o).padStart(2, '0')}.jpg`;
     if (img) refs.image = iiif + img.replace(/^\.?\//, '').replace(/^\/?images?\//, '');
   }
   return refs;
@@ -1533,7 +1534,7 @@ export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3
       ? `⑥ 잔획·부수 단서: ${clue.label} — 단서에 맞는 글자를 후보 앞에 두었습니다(맞는 후보가 없으면 끼워 맞추지 않음).`
       : `⑥ 잔획·부수 단서: ${clue.label} — 단서에 맞는 후보가 없어 끼워 맞추지 않았습니다. 단서(부수·총획)를 다시 확인하세요.`);
   } else if (clueNote) head.push(`⑥ 잔획·부수 단서: ${clueNote}`);
-  if (first && first.image.image) head.push(`⑤ 원문 이미지: ${first.image.image}${first.image.canvas ? ` · 캔버스 ${first.image.canvas}` : ''}`);
+  if (first && first.image.image) head.push(`⑤ 원문 이미지: ${first.image.image}${first.image.canvasIndex ? ` · 캔버스 ${first.image.canvasIndex}` : ''}`);
   if (first && first.image.viewer) head.push(`⑤ 자료관 뷰어: ${first.image.viewer}`);
   head.push('');
   const body = [];
