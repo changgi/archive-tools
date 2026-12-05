@@ -82,7 +82,7 @@ h1 small{display:block;margin-top:16px;font-family:var(--sans);font-weight:400;
 .facts li{border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:12.5px;
   color:var(--paper-2);background:rgba(224,180,120,.04);backdrop-filter:blur(8px)}
 .facts b{color:var(--gold-l);font-weight:600}
-.qlinks{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:-26px 0 clamp(26px,5vw,40px);font-size:12.5px}
+.qlinks{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 clamp(26px,5vw,40px);font-size:12.5px}
 .qlinks a{display:inline-flex;align-items:center;min-height:30px;color:var(--gold-l);text-underline-offset:3px;text-decoration:underline}
 .qlinks a:hover{color:#ffedc8}
 .qlinks .sep{color:rgba(224,180,120,.3)}
@@ -346,7 +346,20 @@ footer a:hover,a.note-link:hover{color:var(--gold-l)}
 .tourtry a:hover{background:rgba(224,180,120,.3);color:#fff}
 .tourtry span{font-size:12.5px;color:var(--paper-2);line-height:1.65;min-width:0}
 .tourtry span b{color:var(--gold-l);font-weight:600}
-@media (max-width:560px){.top{flex-wrap:wrap;gap:10px}.brand b,.brand i{white-space:nowrap}.topright{width:100%;justify-content:flex-start;gap:8px}.tourtry a{width:100%;justify-content:center}}
+/* 🤖 Opus 5.5 — 히어로 성과 지표 배지 */
+.opuspill{display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px;margin:-26px 0 14px;padding:11px 14px;
+  border:1px solid rgba(138,205,187,.34);border-radius:10px;
+  background:linear-gradient(135deg,rgba(138,205,187,.10),rgba(224,180,120,.05))}
+.opuspill .obadge{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.13em;
+  color:#C7F3E6;border:1px solid rgba(138,205,187,.46);border-radius:999px;padding:5px 10px;
+  background:rgba(138,205,187,.10);white-space:nowrap}
+.opuspill .otxt{flex:1 1 300px;min-width:0;font-size:13px;line-height:1.6;color:var(--paper-2)}
+.opuspill .otxt b{color:var(--paper);font-weight:600}
+.opuspill .ogo{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 16px;border-radius:999px;
+  border:1px solid rgba(244,216,166,.55);background:linear-gradient(160deg,rgba(224,180,120,.22),rgba(224,180,120,.06));
+  color:var(--gold-l);font-size:12.5px;font-weight:600;white-space:nowrap}
+.opuspill .ogo:hover{background:rgba(224,180,120,.3);color:#fff}
+@media (max-width:560px){.top{flex-wrap:wrap;gap:10px}.brand b,.brand i{white-space:nowrap}.topright{width:100%;justify-content:flex-start;gap:8px}.tourtry a{width:100%;justify-content:center}.opuspill{margin-top:-18px}.opuspill .ogo{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -380,12 +393,20 @@ footer a:hover,a.note-link:hover{color:var(--gold-l)}
       <li><b>173</b>곳 자료관 전체</li>
       <li>도구 <b>13</b>종 · 읽기 전용</li>
       <li>빈칸(□) 추정 <b>373</b>자리 · 체험관</li>
+      <li>Opus 5.5 <b>200</b>편 전수 해설</li>
       <li>MCP <b>2025-06-18</b></li>
     </ul>
+    <div class="opuspill" id="opus55">
+      <span class="obadge">🤖 Opus 5.5</span>
+      <span class="otxt"><b>200편 전수 해설 · 270건 코퍼스 교차검증 완료</b> — 편마다 3줄 해설과 수업·전시 발문, 문서마다 문맥·교차 확인·주의문을 Claude Opus 5.5가 붙였습니다(470회 실호출).</span>
+      <a class="ogo" href="studio.html#opus">1분 체험실에서 보기 →</a>
+    </div>
     <p class="qlinks">
       <a href="studio.html?tour=1">🎯 심사위원 1분 투어 (?tour=1)</a>
       <span class="sep">·</span>
       <a href="studio.html">1분 실전 체험실 — 문서 한 장 → 해설 카드</a>
+      <span class="sep">·</span>
+      <a href="studio.html#opus">🤖 Opus 5.5 200편 해설 · 270건 교차검증</a>
       <span class="sep">·</span>
       <a href="#try">심사위원 1클릭 대표 체험 4종 ↓</a>
       <span class="sep">·</span>
@@ -654,7 +675,7 @@ Accept: application/json, text/event-stream
       <a class="card" href="studio.html">
         <span class="kind">처음 오신 분 · 1분</span>
         <h3>1분 실전 체험실</h3>
-        <p>문서 한 장을 고르면 원문 이미지·현대어 번역·빈칸(□) 복원 근거가 운영 서버에서 내려오고, 끝에 <b>A4 전시 해설 카드</b>가 만들어집니다. <b>대표 사례 3종(혼인·매매·차첩)</b> 또는 여섯 장·낱말 검색, 인쇄·PDF·Markdown·<b>수업·전시 활동지(.doc)</b>에 <b>카드뉴스 PNG(1080×1350)·카톡 공유용 JPEG(≈250KB)·딥링크 QR</b>. <b>두 문서를 나란히 비교</b>하고(<code>?id=…&amp;compare=…</code>), 해설을 <b>브라우저 내장 음성</b>으로 들을 수도 있습니다.</p>
+        <p>문서 한 장을 고르면 원문 이미지·현대어 번역·빈칸(□) 복원 근거가 운영 서버에서 내려오고, 끝에 <b>A4 전시 해설 카드</b>가 만들어집니다. <b>편마다 Claude Opus 5.5가 쓴 3줄 해설·수업 발문(200편)</b>과 <b>문서별 문맥·코퍼스 교차 검증(270건)</b>도 함께 펼쳐 볼 수 있습니다. <b>대표 사례 3종(혼인·매매·차첩)</b> 또는 여섯 장·낱말 검색, 인쇄·PDF·Markdown·<b>수업·전시 활동지(.doc)</b>에 <b>카드뉴스 PNG(1080×1350)·카톡 공유용 JPEG(≈250KB)·딥링크 QR</b>. <b>두 문서를 나란히 비교</b>하고(<code>?id=…&amp;compare=…</code>), 해설을 <b>브라우저 내장 음성</b>으로 들을 수도 있습니다.</p>
         <span class="meta"><span>라이브 MCP 호출 · 실측 1초</span><span class="dl">체험</span></span>
       </a>
 
@@ -703,7 +724,7 @@ Accept: application/json, text/event-stream
       <a class="card" href="lacuna.html">
         <span class="kind">신규 · 13번째 도구 체험</span>
         <h3>빈칸(□) 추정 체험관</h3>
-        <p>대표 사례를 누르면 운영 서버의 <code>curation_lacuna</code>를 브라우저에서 바로 호출해 문맥·후보·신뢰도·근거·원문 IIIF 이미지를 보여 줍니다. <b>코퍼스 빈칸 탐색</b> 탭(본문 □가 있는 <b>179건·91편</b> 인덱스 · 유형 85종·최고 신뢰도·검색어 필터 · 20건씩 더 보기 · 카드에서 라이브 추정과 3D 전시관으로), 179건 문서 선택기, <b>직접 한문 입력 테스트</b>(임의 텍스트·최대 2,000자), <b>일괄 분석</b>(줄바꿈 최대 10문장을 순서대로 한 화면에), <b>⑥ 잔획·부수 단서</b> 선택 칩(氵·亻·訁·辶·日·木·艹·忄)과 직접 입력(예: 石·삼수변·8획), <b>Markdown 보고서 복사·JSON 내보내기</b>(미확정 가설(원문 □ 불변)과 적용된 근거 ①~⑧ 포함), ?id=·?ep=·?text=·?clue= 딥링크, 3D 전시관 각 편에서 이어지는 「빈칸 근거」, 오프라인 대체 안내 포함.</p>
+        <p>대표 사례를 누르면 운영 서버의 <code>curation_lacuna</code>를 브라우저에서 바로 호출해 문맥·후보·신뢰도·근거·원문 IIIF 이미지를 보여 줍니다. <b>코퍼스 빈칸 탐색</b> 탭(본문 □가 있는 <b>179건·91편</b> 인덱스 · 유형 85종·최고 신뢰도·검색어 필터 · 20건씩 더 보기 · 카드에서 라이브 추정과 3D 전시관으로), 179건 문서 선택기, <b>직접 한문 입력 테스트</b>(임의 텍스트·최대 2,000자), <b>일괄 분석</b>(줄바꿈 최대 10문장을 순서대로 한 화면에), <b>⑥ 잔획·부수 단서</b> 선택 칩(氵·亻·訁·辶·日·木·艹·忄)과 직접 입력(예: 石·삼수변·8획), <b>Markdown 보고서 복사·JSON 내보내기</b>(미확정 가설(원문 □ 불변)과 적용된 근거 ①~⑧ 포함), ?id=·?ep=·?text=·?clue= 딥링크, 3D 전시관 각 편에서 이어지는 「빈칸 근거」, 오프라인 대체 안내 포함. 문서를 열거나 카드에서 <b>🤖 Opus 5.5 문맥·코퍼스 교차 검증</b>(270건 가운데 이 목록 170건)을 펼쳐 보고, <b>1분 체험실</b>로 한 번에 넘어갑니다.</p>
         <span class="meta"><span>라이브 MCP 호출</span><span class="dl">체험</span></span>
       </a>
 

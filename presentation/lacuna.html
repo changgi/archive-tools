@@ -223,6 +223,35 @@ details.raw pre{margin:10px 0 0;white-space:pre-wrap;word-break:break-all;font-f
   padding:8px 12px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .ixbtn:hover{background:rgba(224,180,120,.15);border-color:rgba(224,180,120,.7)}
 .ixbtn.pri{color:#1b1409;background:linear-gradient(180deg,#F0CE97,#D8A869);border-color:#E6BC82;font-weight:600}
+
+/* 🤖 Opus 5.5 — 문맥·코퍼스 교차 검증 */
+.opus{margin:12px 0 0;border:1px solid rgba(138,205,187,.3);border-radius:9px;background:rgba(138,205,187,.055);overflow:hidden}
+.opus>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;cursor:pointer;padding:10px 12px;min-height:46px;
+  list-style:none;font-size:12.5px;line-height:1.5;color:var(--paper)}
+.opus>summary::-webkit-details-marker{display:none}
+.opus>summary:after{content:"▾";margin-left:auto;color:var(--jade);font-size:11px}
+.opus[open]>summary:after{content:"▴"}
+.opus>summary:hover{background:rgba(138,205,187,.07)}
+.opus .obadge{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:#C7F3E6;
+  border:1px solid rgba(138,205,187,.44);border-radius:999px;padding:2px 8px;background:rgba(138,205,187,.10);white-space:nowrap}
+.opus>summary .ohint{font-size:11.5px;color:var(--jade)}
+.opus[open]>summary .ohint{display:none}
+.opus .opus-body{padding:2px 12px 12px;border-top:1px dashed rgba(138,205,187,.24);
+  font-size:13px;line-height:1.75;color:var(--paper-2)}
+.opus .opus-body h4{margin:10px 0 4px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--jade);font-weight:600}
+.opus .opus-body p{margin:0 0 6px}
+.opus .opus-meta{font-size:11.5px;color:var(--muted);line-height:1.6}
+.opus .opus-meta b{color:var(--paper);font-weight:600}
+.opus .opus-cc{margin:0 0 6px;padding-left:17px}
+.opus .opus-cc li{margin:0 0 5px}
+.opus .opus-cav{font-size:11.5px;line-height:1.7;color:rgba(224,180,120,.88);
+  border-top:1px dotted rgba(224,180,120,.3);padding-top:7px;margin-top:8px}
+.opus .opus-load,.opus .opus-miss{font-size:12px;color:var(--muted);margin:2px 0 0}
+.opus .opus-go{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:40px;padding:8px 13px;border-radius:8px;
+  border:1px solid rgba(244,216,166,.5);background:linear-gradient(160deg,rgba(224,180,120,.2),rgba(224,180,120,.05));
+  color:var(--gold-l);font-size:12.5px;font-weight:600}
+.opus .opus-go:hover{background:rgba(224,180,120,.28);color:#fff}
+.ixcard .opus{margin:10px 0 0}
 footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);
   display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;line-height:1.9}
 @media (max-width:560px){
@@ -289,6 +318,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       <li>동일 편 <b>⑧</b></li>
       <li>국역 대조 <b>⑩</b></li>
       <li>미해결 이유 <b>⑨</b></li>
+      <li>Opus 5.5 교차검증 <b>270</b>건</li>
       <li>임의 텍스트 <b>즉시</b></li>
       <li>원문 변경 <b>0</b>건</li>
       <li>라이브 <b>MCP</b></li>
@@ -304,7 +334,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
 
     <section class="panel" id="panelDoc" role="tabpanel" aria-labelledby="tabDoc">
       <h2 id="pick">어느 빈칸을 볼까요</h2>
-      <p class="sub">대표 사례를 누르거나, 본문에 <code>□</code>가 있는 문서 179건 가운데 하나를 고르세요. 주소에 <code>?id=EP.145#1</code>·<code>?ep=2</code>를 붙이면 그 문서·편이 바로 열립니다.</p>
+      <p class="sub">대표 사례를 누르거나, 본문에 <code>□</code>가 있는 문서 179건 가운데 하나를 고르세요. 주소에 <code>?id=EP.145#1</code>·<code>?ep=2</code>를 붙이면 그 문서·편이 바로 열립니다. 문서를 열면 그 문서의 <b>🤖 Opus 5.5 문맥·코퍼스 교차 검증</b>도 함께 펼쳐 볼 수 있습니다.</p>
 
       <ul class="chips" id="chips">
         <li><button class="chip" type="button" data-ref="EP.02#2" aria-pressed="false"><b>EP.02#2</b> 기일 날짜 · 日行</button></li>
@@ -324,7 +354,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
 
     <section class="panel" id="panelIndex" role="tabpanel" aria-labelledby="tabIndex" hidden>
       <h2 id="ixTitle">코퍼스 빈칸 탐색 — 179건</h2>
-      <p class="sub">본문(원문·판독문)에 실제 <code>□</code>가 있는 문서 <b>179건</b>·<b>91편</b>을 한자리에 모았습니다(해설·범례 문구 속 기호는 빼고 셉니다). 유형·최고 신뢰도로 좁히거나 편 번호·제목·원문 일부로 찾아보세요.</p>
+      <p class="sub">본문(원문·판독문)에 실제 <code>□</code>가 있는 문서 <b>179건</b>·<b>91편</b>을 한자리에 모았습니다(해설·범례 문구 속 기호는 빼고 셉니다). 유형·최고 신뢰도로 좁히거나 편 번호·제목·원문 일부로 찾아보세요. 이 가운데 <b id="opusMatch">170</b>건은 카드에서 <b>🤖 Opus 5.5 문맥·코퍼스 교차 검증</b>을 펼쳐 볼 수 있습니다.</p>
 
       <div class="filters">
         <div>
@@ -482,6 +512,88 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
+  }
+
+  // ── 🤖 Claude Opus 5.5 — 문맥·코퍼스 교차 검증(presentation/data/opus55_documents.json, 정적) ──
+  var OPUS = null, opusReq = null;
+  function opusGet() {
+    if (OPUS) return Promise.resolve(OPUS);
+    if (opusReq) return opusReq;
+    if (!window.fetch) { OPUS = { documents: {} }; return Promise.resolve(OPUS); }
+    opusReq = fetch('data/opus55_documents.json', { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { OPUS = (j && j.documents) ? j : { documents: {} }; return OPUS; })
+      .catch(function () { OPUS = { documents: {} }; return OPUS; });
+    return opusReq;
+  }
+  function opusEntry(id) { return (OPUS && OPUS.documents) ? OPUS.documents[id] : null; }
+  function opusTotal() { return (OPUS && OPUS.documents) ? Object.keys(OPUS.documents).length : 0; }
+  function opusMatched() { return INDEX.filter(function (d) { return !!opusEntry(d.r); }).length; }
+
+  function opusBodyHTML(id) {
+    var x = opusEntry(id);
+    if (!x) {
+      return '<p class="opus-miss">이 문서(<b>' + escapeHtml(id) + '</b>)는 Opus 5.5 교차 검증 ' + (opusTotal() || 270)
+        + '건에 들지 않습니다 — 대상은 본문에 □가 있는 문서 188건과 편별 대표 문서 82건입니다. 위의 빈칸 추정은 운영 서버 엔진의 응답입니다.</p>';
+    }
+    var h = '';
+    h += '<p class="opus-meta"><b>' + escapeHtml(x.title || id) + '</b>'
+      + (x.year ? ' · ' + escapeHtml(String(x.year)) : '')
+      + (x.type ? ' · ' + escapeHtml(x.type) : '')
+      + (x.kind === 'lacuna' && x.lacuna_count ? ' · □ ' + escapeHtml(String(x.lacuna_count)) + '자리' : '') + '</p>';
+    if (x.context) h += '<h4>문맥</h4><p>' + escapeHtml(x.context) + '</p>';
+    if (x.cross_checks && x.cross_checks.length) {
+      h += '<h4>코퍼스 교차 확인</h4><ul class="opus-cc">'
+        + x.cross_checks.map(function (c) { return '<li>' + escapeHtml(c) + '</li>'; }).join('') + '</ul>';
+    }
+    if (x.modern) h += '<h4>현대어</h4><p>' + escapeHtml(x.modern) + '</p>';
+    if (x.caveat) h += '<div class="opus-cav"><b>주의</b> · ' + escapeHtml(x.caveat) + '</div>';
+    h += '<a class="opus-go" href="studio.html?id=' + encodeURIComponent(id) + '">🤖 1분 체험실에서 이 문서 해설 보기 →</a>';
+    return h;
+  }
+
+  function opusBlockHTML(id, open) {
+    return '<details class="opus"' + (open ? ' open' : '') + ' data-opus="' + escapeHtml(id) + '">'
+      + '<summary><span class="obadge">🤖 Opus 5.5</span><span>문맥·코퍼스 교차 검증</span>'
+      + '<span class="ohint">' + (open ? '요약' : '펼쳐 보기') + '</span></summary>'
+      + '<div class="opus-body"><p class="opus-load">교차 검증을 불러오는 중…</p></div></details>';
+  }
+
+  // 펼치는 순간에만 본문을 채운다 — 카드 170개를 미리 그리지 않는다.
+  function bindOpus(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('details.opus'), function (d) {
+      if (d.getAttribute('data-bound') === '1') return;
+      d.setAttribute('data-bound', '1');
+      var fill = function () {
+        if (d.getAttribute('data-filled') === '1') return;
+        var body = d.querySelector('.opus-body');
+        if (!body) return;
+        opusGet().then(function () {
+          if (d.getAttribute('data-filled') === '1') return;
+          body.innerHTML = opusBodyHTML(d.getAttribute('data-opus'));
+          d.setAttribute('data-filled', '1');
+        });
+      };
+      d.addEventListener('toggle', function () { if (d.open) fill(); });
+      if (d.open) fill();
+    });
+  }
+
+  function fillDocSelect() {
+    var cur = sel.value;
+    sel.innerHTML = DOCS.map(function (d) {
+      var label = (opusEntry(d.r) ? '🤖 ' : '') + d.r + ' · ' + (d.t || '') + ' — □ ' + d.n + '자리';
+      return '<option value="' + d.r.replace(/"/g, '&quot;') + '">' + escapeHtml(label) + '</option>';
+    }).join('');
+    if (cur) sel.value = cur;
+  }
+
+  function opusDecorate() {
+    if (!OPUS || !opusTotal()) return;
+    fillDocSelect();
+    var note = $('opusMatch');
+    if (note) note.textContent = String(opusMatched());
+    if (ixHits.length) ixRender();
   }
 
   function setStatus(kind, text) {
@@ -780,6 +892,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       : '<span class="conf none">후보 없음</span>';
     var snip = escapeHtml(d.s).replace(/⟦|⟧/g, '');
     var mus = d.e ? '<a class="ixbtn" href="../examples/museum.html#ep' + d.e + '">3D 박물관에서 보기</a>' : '';
+    var ox = opusEntry(d.r) ? opusBlockHTML(d.r) : '';
     return '<article class="ixcard" data-ref="' + escapeHtml(d.r) + '">'
       + '<div class="ixhead"><span class="ref">' + escapeHtml(d.r) + '</span>'
       + '<span class="ixtype">' + escapeHtml(d.y) + '</span>'
@@ -789,6 +902,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       + '<div class="ixfoot"><span class="ixbest">대표 후보 ' + badge + '</span>'
       + '<span class="ixacts"><button type="button" class="ixbtn pri" data-act="open" data-ref="'
       + escapeHtml(d.r) + '">빈칸 추정 보기</button>' + mus + '</span></div>'
+      + ox
       + '</article>';
   }
 
@@ -807,6 +921,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       + ' — 지금 ' + cards.length + '건 보임';
     ixMore.hidden = ixShown >= ixHits.length;
     ixMore.textContent = '더 보기 (' + Math.min(IX_PAGE, Math.max(0, ixHits.length - ixShown)) + '건 · 20건씩)';
+    bindOpus(ixList);
   }
 
   function ixApply() {
@@ -868,6 +983,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     callLacuna({ id: ref, field: 'all', max_candidates: 3 }).then(function (txt) {
       var parsed = parseReport(txt);
       result.innerHTML = renderParsed(parsed, '');
+      addOpusToResult(ref);
       lastRun = { kind: 'doc', ref: ref, at: new Date(), docType: '', clue: '',
         entries: [{ no: 1, input: '', ok: true, ms: Date.now() - t0, parsed: parsed, raw: txt }] };
       showExport();
@@ -875,9 +991,22 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
       syncUrl('id', ref);
     }).catch(function (err) {
       result.innerHTML = renderFallback(ref);
+      addOpusToResult(ref);
       setStatus('fallback', '라이브 호출 실패(' + escapeHtml(err && err.message ? err.message : '알 수 없음') + ') — 실측 예시로 대신했습니다.');
     }).finally(function () {
       setBusy(false); go.textContent = label;
+    });
+  }
+
+  // 문서 결과 아래에 🤖 Opus 5.5 교차 검증을 펼친 채로 붙인다(같은 문서일 때만).
+  function addOpusToResult(ref) {
+    opusGet().then(function () {
+      if (current !== ref || !opusEntry(ref)) return;
+      if (result.querySelector('details.opus')) return;
+      var raw = result.querySelector('details.raw');
+      if (raw) raw.insertAdjacentHTML('beforebegin', opusBlockHTML(ref, true));
+      else result.insertAdjacentHTML('beforeend', opusBlockHTML(ref, true));
+      bindOpus(result);
     });
   }
 
@@ -1476,6 +1605,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
 
   fillIxTypes();
   ixApply();
+  opusGet().then(opusDecorate);
 
   var dl = deepLink();
   if (dl.tab === 'index') {
