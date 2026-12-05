@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Claude × Blender 라이브 · 헤드리스 — 프롬프트가 아니라 숫자 · 「고문서 한 장」</title>
+<meta name="description" content="Claude × Blender 라이브·헤드리스 3D 제작 소개 — 연결 두 갈래(라이브·헤드리스), 프롬프트가 아닌 숫자 5원칙(물건 구분·직무 기술서·직교뷰·parts.json·1프롬프트 1부품), 감독·일꾼 역할 분담과 처방전 4, 마지막 수치 검수.">
+<meta name="theme-color" content="#07080B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="고문서 한 장">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Claude × Blender 라이브 · 헤드리스 — 프롬프트가 아니라 숫자">
+<meta property="og:description" content="2026-04 블렌더 공식 커넥터 · 라이브 vs 헤드리스 · 숫자 5원칙 · 감독/일꾼 역할 분담 — 3D 제작 과정 소개">
+<meta property="og:image" content="https://archive-tools-web.archives.ai.kr/presentation/files/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude × Blender 라이브 · 헤드리스 — 프롬프트가 아니라 숫자">
+<meta name="twitter:description" content="2026-04 블렌더 공식 커넥터 · 라이브 vs 헤드리스 · 숫자 5원칙 · 감독/일꾼 역할 분담">
+<meta name="twitter:image" content="https://archive-tools-web.archives.ai.kr/presentation/files/og-card.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307080B'/%3E%3Crect x='13' y='9' width='38' height='46' rx='2' fill='%23EFE3C8'/%3E%3Cpath d='M20 19h24M20 27h24M20 35h17' stroke='%23C08B4C' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:dark;
+  --ink:#07080B; --paper:#F3EBDB; --paper-2:rgba(243,235,219,.78); --muted:rgba(243,235,219,.66);
+  --gold:#E0B478; --gold-l:#F4D8A6; --gold-d:#A87C46; --jade:#8ACDBB;
+  --line:rgba(224,180,120,.20); --card:rgba(20,18,14,.52);
+  --serif:'Noto Serif KR','Nanum Myeongjo','Apple SD Gothic Neo','Malgun Gothic',serif;
+  --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,'Plex Mono',monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--paper);background:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(58% 40% at 80% -8%, rgba(224,176,110,.13), rgba(224,176,110,0) 62%),
+    radial-gradient(46% 40% at 4% 14%, rgba(110,170,186,.07), rgba(110,170,186,0) 66%),
+    radial-gradient(90% 70% at 50% 108%, rgba(160,110,60,.11), rgba(160,110,60,0) 60%),
+    linear-gradient(180deg,#05060A 0%,#07080B 42%,#050508 100%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.5'/></svg>")}
+a{color:var(--gold-l);text-decoration:none}
+a:hover{color:#ffedc8}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;
+  padding:clamp(20px,4vw,44px) max(clamp(16px,4vw,36px),env(safe-area-inset-right)) 64px max(clamp(16px,4vw,36px),env(safe-area-inset-left))}
+.skip{position:absolute;left:-9999px;top:0;padding:10px 14px;background:#15120e;color:var(--paper);border:1px solid var(--gold);border-radius:3px;z-index:9}
+.skip:focus{left:12px;top:12px}
+
+/* 상단 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:clamp(22px,4vw,38px)}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .seal{width:32px;height:32px;display:grid;place-items:center;border:1px solid rgba(224,180,120,.6);
+  border-radius:2px;color:var(--gold-l);font-family:var(--serif);font-size:16px;background:rgba(224,180,120,.08)}
+.brand b{display:block;font-family:var(--serif);font-size:15px;letter-spacing:.02em}
+.brand i{display:block;font-style:normal;font-size:11.5px;letter-spacing:.18em;color:var(--muted)}
+.top nav{display:flex;flex-wrap:wrap;gap:8px}
+.top .back{font-size:12px;letter-spacing:.1em;color:var(--paper-2);border:1px solid var(--line);border-radius:999px;
+  padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.top .back:hover{color:var(--gold-l);border-color:rgba(224,180,120,.5)}
+
+/* 머리 */
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 20px}
+.eyebrow:before{content:"";width:30px;height:1px;background:linear-gradient(90deg,rgba(224,180,120,0),var(--gold))}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,6.4vw,52px);line-height:1.14;
+  letter-spacing:-.02em;margin:0 0 18px}
+h1 small{display:block;margin-top:14px;font-family:var(--sans);font-weight:400;font-size:clamp(14px,2.4vw,17px);
+  letter-spacing:.01em;color:var(--paper-2);line-height:1.65}
+.lede{max-width:66ch;color:var(--paper-2);font-size:clamp(15px,2.2vw,16.5px);line-height:1.82;margin:0 0 22px}
+.lede b{color:var(--paper);font-weight:600}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 22px}
+.facts li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13.5px;
+  color:var(--paper-2);background:rgba(224,180,120,.05);display:inline-flex;align-items:center;gap:5px}
+.facts b{color:var(--gold-l);font-weight:600}
+.qlinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 clamp(24px,4vw,36px);padding:0;list-style:none}
+.qlinks a{display:inline-flex;align-items:center;min-height:44px;padding:10px 15px;border-radius:999px;
+  border:1px solid rgba(224,180,120,.26);background:rgba(224,180,120,.05);color:var(--gold-l);font-size:14px}
+.qlinks a:hover{color:#ffedc8;background:rgba(224,180,120,.14);border-color:rgba(244,216,166,.5)}
+.qlinks .primary{border-color:rgba(244,216,166,.55);background:linear-gradient(160deg,rgba(224,180,120,.24),rgba(224,180,120,.06));font-weight:600}
+
+/* 섹션 */
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  margin:clamp(38px,6vw,58px) 0 8px;padding-top:clamp(18px,3vw,26px);border-top:1px solid rgba(224,180,120,.14)}
+.sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(20px,3.4vw,26px);margin:0;letter-spacing:-.01em}
+.sec-head .no{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.sec-note{color:var(--paper-2);font-size:15px;line-height:1.85;margin:0 0 18px;max-width:68ch}
+.sec-note b{color:var(--paper);font-weight:600}
+
+/* 카드 2열 */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:13px;margin:0 0 14px}
+.box{border:1px solid rgba(224,180,120,.2);border-radius:6px;padding:20px 19px 18px;
+  background:linear-gradient(160deg,rgba(30,25,19,.6),rgba(14,12,10,.55));
+  transition:border-color .28s,background .28s}
+.box:hover{border-color:rgba(244,216,166,.46)}
+.box .tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(224,180,120,.36);
+  border-radius:999px;padding:5px 11px;margin:0 0 14px}
+.box .tag:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none}
+.box h3{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.42;margin:0 0 9px;letter-spacing:-.01em}
+.box p{margin:0 0 12px;font-size:15px;line-height:1.8;color:var(--paper-2)}
+.box ul{margin:0;padding:0 0 0 2px;list-style:none;display:grid;gap:8px}
+.box ul li{font-size:14.5px;line-height:1.72;color:var(--paper-2);padding-left:20px;position:relative}
+.box ul li:before{content:"·";position:absolute;left:6px;top:-1px;color:var(--gold);font-size:18px;line-height:1.6}
+.box ul li b{color:var(--gold-l);font-weight:600}
+.box .fit{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(224,180,120,.14);
+  font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--muted);letter-spacing:.02em}
+.box .fit b{color:var(--paper-2);font-weight:600}
+
+/* 세팅 A/B/C */
+.setups{list-style:none;margin:0;padding:0;display:grid;gap:9px;counter-reset:su}
+.setups li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;
+  border:1px solid rgba(224,180,120,.16);border-radius:5px;background:rgba(255,255,255,.018);padding:14px 15px}
+.setups .k{width:28px;height:28px;border-radius:50%;border:1px solid rgba(224,180,120,.5);display:grid;place-items:center;
+  font-family:var(--serif);font-size:13.5px;color:var(--gold-l);flex:none}
+.setups b{display:block;font-family:var(--serif);font-size:15.5px;font-weight:600;line-height:1.5;color:var(--paper)}
+.setups p{margin:3px 0 0;font-size:14.5px;line-height:1.75;color:var(--paper-2)}
+.setups code{font-family:var(--mono);font-size:12.5px;color:var(--gold-l);background:rgba(224,180,120,.1);
+  border-radius:3px;padding:1px 5px;overflow-wrap:anywhere}
+
+/* 5원칙 */
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rule{border:1px solid rgba(224,180,120,.2);border-radius:6px;padding:20px 19px 18px;
+  background:linear-gradient(160deg,rgba(28,24,19,.58),rgba(13,12,10,.52));
+  transition:border-color .28s}
+.rule:hover{border-color:rgba(244,216,166,.4)}
+.rule .hd{display:flex;align-items:flex-start;gap:13px;margin:0 0 10px}
+.rule .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);font-size:16px;color:#1a140c;background:linear-gradient(160deg,#f0cf9b,#d8a869);font-weight:600}
+.rule h3{margin:0;font-family:var(--serif);font-weight:600;font-size:18.5px;line-height:1.45;letter-spacing:-.01em}
+.rule h3 em{display:block;font-style:normal;margin-top:5px;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.rule p{margin:0 0 12px;font-size:15px;line-height:1.82;color:var(--paper-2)}
+.rule p b{color:var(--paper);font-weight:600}
+.nums{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.nums li{font-family:var(--mono);font-size:12.5px;line-height:1.6;letter-spacing:.01em;color:var(--paper);
+  border:1px solid rgba(224,180,120,.24);border-radius:4px;padding:6px 10px;background:rgba(224,180,120,.06)}
+.nums li b{color:var(--gold-l)}
+.quote{margin:12px 0 0;padding:12px 14px;border-left:2px solid var(--gold);border-radius:0 4px 4px 0;
+  background:rgba(224,180,120,.08);font-family:var(--serif);font-size:15.5px;line-height:1.7;color:var(--paper)}
+.quote span{display:block;margin-top:4px;font-family:var(--sans);font-size:13px;color:var(--muted)}
+.ortho{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:4px 0 12px}
+.ortho svg{width:186px;height:76px;flex:none}
+.ortho ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.ortho li{font-size:14px;line-height:1.6;color:var(--paper-2)}
+.ortho li b{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--gold-l);margin-right:6px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:2px 0 12px;padding:0;list-style:none;
+  font-size:13.5px;color:var(--paper-2)}
+.flow li{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(224,180,120,.22);
+  border-radius:999px;padding:7px 12px;background:rgba(0,0,0,.24)}
+.flow li .s{font-family:var(--mono);font-size:11.5px;color:var(--gold)}
+.flow li.loop{border-color:rgba(138,205,187,.42);color:#CFEBDD;background:rgba(9,19,15,.5)}
+
+/* 처방전 */
+.rx{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.rx li{border:1px solid rgba(224,180,120,.16);border-radius:5px;padding:14px 15px;background:rgba(255,255,255,.018);
+  display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.rx .sym{font-family:var(--serif);font-size:15.5px;font-weight:600;color:var(--paper);line-height:1.5}
+.rx .cause,.rx .fix{font-size:14.5px;line-height:1.72;color:var(--paper-2)}
+.rx .lbl{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--gold);margin-right:7px;text-transform:uppercase}
+.rx .fix .lbl{color:var(--jade)}
+
+/* 검수 */
+.check{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:11px;margin:0 0 14px}
+.check div{border:1px solid rgba(138,205,187,.26);border-radius:5px;padding:15px 16px;background:rgba(9,19,15,.42)}
+.check .c{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:#B7EFD9;text-transform:uppercase}
+.check b{display:block;margin:6px 0 4px;font-family:var(--serif);font-size:16px;font-weight:600;line-height:1.45}
+.check span{font-size:14px;line-height:1.7;color:var(--paper-2)}
+
+/* 적용 */
+.apply{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:11px;margin:0 0 6px}
+.apply div{border:1px solid rgba(224,180,120,.18);border-radius:5px;padding:15px 16px;background:rgba(20,18,14,.5)}
+.apply b{display:block;font-family:var(--serif);font-size:15.5px;font-weight:600;margin:0 0 6px}
+.apply span{font-size:14.5px;line-height:1.72;color:var(--paper-2)}
+.apply span em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--gold-l)}
+
+/* 출처 */
+.src{border:1px solid rgba(224,180,120,.22);border-radius:6px;padding:clamp(16px,3vw,22px);
+  background:linear-gradient(160deg,rgba(30,25,19,.6),rgba(13,12,10,.55))}
+.src dl{margin:0;display:grid;gap:10px}
+.src dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.src dd{margin:2px 0 0;font-size:15px;line-height:1.75;color:var(--paper-2)}
+.src dd b{color:var(--paper);font-weight:600}
+.src .go{display:inline-flex;align-items:center;gap:8px;margin:16px 0 0;min-height:44px;padding:10px 18px;
+  border-radius:999px;border:1px solid rgba(244,216,166,.55);color:#1a140c;font-weight:600;font-size:14px;
+  background:linear-gradient(100deg,#f0cf9b,#e0b478)}
+.src .go:hover{background:linear-gradient(100deg,#ffe4bb,#eec287);color:#1a140c}
+.src .go:after{content:"↗"}
+.disclaim{margin:14px 0 0;font-size:13.5px;line-height:1.75;color:var(--muted)}
+
+.note{margin-top:clamp(30px,5vw,44px);border-left:1px solid var(--line);padding:2px 0 2px 18px;
+  color:var(--muted);font-size:15px;line-height:1.85}
+.note b{color:var(--paper-2);font-weight:600}
+code{font-family:var(--mono);font-size:.9em;color:var(--gold-l);background:rgba(224,180,120,.1);border-radius:3px;padding:1px 5px}
+
+/* 푸터 — 브랜드 · 바로가기 · 출처·버전·저작권 3열 */
+footer{margin-top:clamp(40px,7vw,64px);border-top:1px solid rgba(224,180,120,.14);
+  padding-top:clamp(22px,3.4vw,32px);display:grid;grid-template-columns:1.1fr .95fr 1.35fr;
+  gap:clamp(20px,3vw,38px);font-size:14px;color:var(--muted);line-height:1.75;text-align:left}
+footer b{display:block;font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.02em;
+  color:var(--paper-2);margin:0 0 10px}
+footer p{margin:0 0 8px;font-size:14px;line-height:1.8}
+footer .foot-brand p{max-width:34ch}
+footer .foot-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-content:start}
+footer .foot-links b{grid-column:1/-1}
+footer .foot-links a{display:flex;align-items:center;min-height:44px;color:var(--paper-2);line-height:1.35;overflow-wrap:anywhere}
+footer .foot-links a:hover,footer .foot-meta a:hover{color:var(--gold-l)}
+footer .foot-meta a{display:inline-flex;align-items:center;min-height:44px;line-height:1.6;color:var(--gold-l);
+  text-decoration:underline;text-underline-offset:2px}
+
+@media (max-width:820px){footer{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){
+  .top{gap:10px}
+  .top nav{width:100%}
+  .brand b,.brand i{white-space:nowrap}
+  .qlinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .qlinks a{justify-content:flex-start;padding:10px 12px;font-size:13px;line-height:1.45;white-space:normal}
+  .facts li{font-size:13px;padding:7px 12px}
+  .duo,.check,.apply{grid-template-columns:1fr}
+  .rule{padding:18px 16px 16px}
+  .ortho svg{width:100%;max-width:240px;height:auto}
+  .flow{font-size:12.5px}
+  .flow li{padding:6px 10px}
+  footer{grid-template-columns:1fr;gap:24px}
+  footer .foot-brand p,footer .foot-meta p{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}}
+@media print{
+  body{background:#fff;color:#111}
+  body:before,body:after,.top nav,.qlinks,.src .go{display:none}
+  .box,.rule,.src,.check div,.apply div,.setups li,.rx li{border-color:#bbb;background:#fff}
+  .lede,.sec-note,.box p,.rule p,.src dd,.rx .cause,.rx .fix{color:#222}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">
+      <div class="seal">古</div>
+      <div><b>고문서 한 장</b><i>MAKE WITH NUMBERS</i></div>
+    </div>
+    <nav aria-label="이동">
+      <a class="back" href="./index.html">← 발표 허브</a>
+      <a class="back" href="./3d.html">3D 파사드</a>
+    </nav>
+  </div>
+
+  <header>
+    <p class="eyebrow">제작 기법 · 3D — Claude × Blender</p>
+    <h1>프롬프트가 아니라 숫자
+      <small>Claude × Blender 라이브 · 헤드리스 3D 제작 소개 — 연결 두 갈래 · 숫자 5원칙 · 역할 분담</small>
+    </h1>
+    <p class="lede">
+      같은 AI에 같은 한 줄을 넣어도 결과는 갈립니다. “멋진 3D 만들어 줘”라고 하면 해보면 압니다 — 결과는 장난감 로봇입니다.
+      똑같은 AI로 누군가는 완성된 모형을 만듭니다. <b>차이는 프롬프트가 아니었습니다. 숫자였습니다.</b>
+      2026년 4월, 블렌더 개발진이 직접 만든 <b>공식 커넥터</b>가 Claude에 들어왔습니다. Claude가 파이썬 코드를 쓰고
+      블렌더가 그대로 실행합니다 — 신을 짓고, 물체를 만들고, 렌더까지. 이 페이지는 그 과정을
+      <b>라이브·헤드리스 두 갈래</b>와 <b>숫자 다섯 원칙</b>, <b>감독·일꾼 역할 분담</b>으로 정리한 소개입니다.
+    </p>
+    <ul class="facts">
+      <li><b>2026-04</b> 블렌더 공식 커넥터</li>
+      <li>연결 <b>2</b>갈래 — 라이브 · 헤드리스</li>
+      <li>숫자 <b>5</b>원칙</li>
+      <li><b>1</b>프롬프트 = <b>1</b>부품</li>
+      <li>최대 <b>3</b>바퀴</li>
+      <li><code>.blend</code> 손수정 금지</li>
+    </ul>
+    <ul class="qlinks">
+      <li><a class="primary" href="#connect">① 연결 두 갈래 ↓</a></li>
+      <li><a href="#rules">② 숫자 5원칙 ↓</a></li>
+      <li><a href="#roles">③ 역할 분담 ↓</a></li>
+      <li><a href="#check">④ 마지막 검수 ↓</a></li>
+      <li><a href="#source">출처 · 원문 영상 ↓</a></li>
+    </ul>
+  </header>
+
+  <main id="main">
+
+    <!-- 01 연결 -->
+    <div class="sec-head" id="connect"><h2>연결 두 갈래 — 라이브와 헤드리스</h2><span class="no">01 / CONNECT</span></div>
+    <p class="sec-note">
+      Claude와 블렌더를 잇는 길은 두 갈래입니다. 원리는 같습니다 — <b>Claude가 파이썬 코드를 쓰고, 블렌더가 그대로 실행합니다.</b>
+      신을 짓고, 물체를 만들고, 렌더까지. 어느 쪽이든 뷰포트에 손을 대지 않습니다. 다른 것은 <b>창을 띄우느냐</b>입니다.
+    </p>
+
+    <div class="duo">
+      <article class="box">
+        <span class="tag">Live · 창을 띄워 둔다</span>
+        <h3>라이브 — 실시간으로 조종한다</h3>
+        <p>블렌더 창을 띄워 둔 채, Claude가 열려 있는 신을 그 자리에서 움직입니다. 무엇이 만들어지는지 눈으로 보면서 대화로 방향을 바꿀 수 있습니다.</p>
+        <ul>
+          <li><b>즉시 확인</b> — 만든 것이 바로 뷰포트에 나타납니다.</li>
+          <li><b>대화로 수정</b> — “이 면을 조금 좁혀”, “재질을 바꿔”처럼 그 자리에서 고칩니다.</li>
+          <li><b>세션 한도 주의</b> — 결과가 이미지로 쌓여 대화가 길어지면 세션 한도에 빨리 닿습니다.</li>
+        </ul>
+        <p class="fit"><b>적합</b> — 처음 형태를 잡는 탐색, 소품 하나를 빠르게 시험할 때.</p>
+      </article>
+
+      <article class="box" id="headless">
+        <span class="tag">Headless · 창을 띄우지 않는다</span>
+        <h3>헤드리스 — 스크립트로 뒤에서 돌린다</h3>
+        <p>창도 없이, Claude가 쓴 스크립트를 블렌더가 백그라운드에서 조용히 실행합니다. 프로들이 쓰는 방식이고, 대신 <b>규칙 셋</b>을 지킵니다.</p>
+        <ul>
+          <li><b>① 단계마다 스크립트 파일</b>로 남깁니다 — 대화가 아니라 파일이 기록입니다.</li>
+          <li><b>② <code>.blend</code> 파일은 손으로 고치지 않습니다</b> — 고칠 것은 스크립트에서 고칩니다.</li>
+          <li><b>③ 빌드할 때마다 렌더 이미지로 눈으로 확인</b>합니다 — 안 보면 모릅니다.</li>
+        </ul>
+        <p class="fit"><b>적합</b> — 같은 규칙으로 여러 부품을 반복 빌드, 재현·검수가 필요한 작업.</p>
+      </article>
+    </div>
+
+    <p class="sec-note" style="margin-top:6px">
+      세팅은 세 가지입니다. <b>A</b>는 공식 커넥터, <b>B</b>는 커뮤니티 서버, <b>C</b>가 헤드리스입니다.
+    </p>
+    <ol class="setups">
+      <li>
+        <span class="k" aria-hidden="true">A</span>
+        <div><b>공식 커넥터 — Claude Desktop에 확장 파일을 끌어다 놓고 재시작하면 끝</b>
+          <p>연결됐는지 확인하는 방법도 간단합니다. “이 신의 오브젝트를 모두 나열해 줘”라고 시켜서 <b>기본 큐브가 불리면 성공</b>입니다.</p></div>
+      </li>
+      <li>
+        <span class="k" aria-hidden="true">B</span>
+        <div><b>커뮤니티 서버 — 다른 블렌더 버전이나 다른 코딩 도구에서는 명령 두 줄</b>
+          <p>공식 커넥터를 쓰기 어려운 환경에서 같은 일을 합니다. 붙인 뒤의 작업 방식은 A와 같습니다.</p></div>
+      </li>
+      <li>
+        <span class="k" aria-hidden="true">C</span>
+        <div><b>헤드리스 — 스크립트 · 손수정 금지 · 렌더 검수, 세 규칙을 지키는 길</b>
+          <p>창을 띄우지 않으므로 화면 없이도 돌고, 단계마다 파일이 남아 나중에 같은 결과를 다시 만들 수 있습니다.</p></div>
+      </li>
+    </ol>
+
+    <!-- 02 5원칙 -->
+    <div class="sec-head" id="rules"><h2>숫자 5원칙 — 프롬프트를 주지 않습니다</h2><span class="no">02 / FIVE RULES</span></div>
+    <p class="sec-note">
+      여기서부터가 진짜입니다. 다섯 원칙은 모두 <b>“무엇을 어떻게 재서 말할 것인가”</b>에 관한 것입니다.
+      감으로 시키면 장난감이 나오고, 숫자로 시키면 치수가 맞습니다.
+    </p>
+
+    <ol class="rules">
+      <li class="rule">
+        <div class="hd"><span class="n" aria-hidden="true">1</span>
+          <h3>만들 물건부터 구분한다<em>What — code or generator</em></h3></div>
+        <p><b>자로 잴 수 있는 것은 코드로</b> 짓습니다. 치수가 정확하고, 폴리곤이 가볍고, 부품 하나하나를 숫자로 고칠 수 있으니까요.
+          반대로 <b>조각해야 하는 것은 이미지를 3D로 바꿔 주는 생성기</b>에 맡기고, 블렌더는 그다음 — 정리, 리깅, 애니메이션 — 을 맡습니다.</p>
+        <ul class="nums">
+          <li>건축 · 가구 · 탈것 → <b>코드</b></li>
+          <li>캐릭터 · 동물 → <b>이미지 → 3D 생성기</b></li>
+          <li>생성기 다음 → <b>블렌더 정리 · 리깅</b></li>
+          <li>캐릭터를 코드로 짜면 → <b>장난감 로봇</b></li>
+        </ul>
+      </li>
+
+      <li class="rule">
+        <div class="hd"><span class="n" aria-hidden="true">2</span>
+          <h3>프롬프트 말고 직무 기술서를 준다<em>Job Spec — the file Claude reads every build</em></h3></div>
+        <p>클로드가 빌드 전에 <b>매번 읽는 파일 하나</b>를 둡니다. 여기에 해야 할 일을 숫자로 적습니다. 말로 길게 설명하는 대신, 매번 같은 기준을 읽게 하는 것입니다.</p>
+        <ul class="nums">
+          <li>단위는 <b>미터(m)</b></li>
+          <li>원점은 <b>바닥 중앙</b></li>
+          <li><b>삼각형 예산</b>을 정한다</li>
+          <li>재질은 <b>최대 3개</b></li>
+          <li>모서리엔 <b>베벨</b></li>
+          <li>바꿀 때마다 <b>레퍼런스와 같은 각도로 나란히 렌더</b></li>
+        </ul>
+        <p class="quote">“내가 OK하기 전에는 최종 렌더 금지.”<span>직무 기술서에서 가장 중요한 한 줄 — 검수 전에 완성본을 만들지 않습니다.</span></p>
+      </li>
+
+      <li class="rule">
+        <div class="hd"><span class="n" aria-hidden="true">3</span>
+          <h3>레퍼런스는 직교뷰로 준다<em>Orthographic — front · side · top</em></h3></div>
+        <p>원근감 넘치는 멋진 컨셉 아트는 <b>볼 수는 있어도 잴 수는 없습니다.</b> 눈대중으로 만들 수밖에 없고, 결과는 공중에 둥둥 뜬 부품들이죠.
+          해법은 <b>직교뷰</b>입니다 — 정면, 측면, 윗면을 원근 없이, 흰 배경에 그림자 없이, 전부 <b>같은 축척</b>으로.</p>
+        <div class="ortho">
+          <svg viewBox="0 0 186 76" role="img" aria-label="직교뷰 세 장 — 정면, 측면, 윗면이 원근 없이 같은 축척으로 나란히 놓인 모습">
+            <g fill="none" stroke="#E0B478" stroke-width="1.4" stroke-linejoin="round">
+              <rect x="6" y="30" width="34" height="34" rx="1"/>
+              <rect x="13" y="37" width="20" height="20" rx="1" stroke-opacity=".55"/>
+              <rect x="60" y="26" width="26" height="38" rx="1"/>
+              <rect x="106" y="14" width="42" height="26" rx="1"/>
+              <path d="M112 20h30M112 26h30" stroke-opacity=".5"/>
+              <path d="M156 44v18M148 62h16" stroke-opacity=".45"/>
+            </g>
+            <g fill="#F4D8A6" font-family="ui-monospace,monospace" font-size="8" letter-spacing="1">
+              <text x="6" y="24">FRONT</text>
+              <text x="60" y="20">SIDE</text>
+              <text x="106" y="10">TOP</text>
+            </g>
+          </svg>
+          <ul>
+            <li><b>정면</b> 폭과 높이를 잰다</li>
+            <li><b>측면</b> 깊이와 높이를 잰다</li>
+            <li><b>윗면</b> 평면 배치를 잰다</li>
+            <li><b>공통</b> 흰 배경 · 그림자 없음 · 같은 축척</li>
+          </ul>
+        </div>
+        <ul class="nums">
+          <li>컨셉 아트(원근) → <b>잴 수 없음</b></li>
+          <li>직교뷰 3면 → <b>숫자로 검토 가능</b></li>
+        </ul>
+      </li>
+
+      <li class="rule">
+        <div class="hd"><span class="n" aria-hidden="true">4</span>
+          <h3>부품 명세 <code>parts.json</code>을 먼저 검토한다<em>Parts list — numbers before meshes</em></h3></div>
+        <p>점 하나 찍기 전에 <b>부품 목록</b>을 받습니다. <code>parts.json</code>에 모든 부품을 적게 하고, 만들기 전에 목록부터 확인합니다.
+          이때부터 여러분이 검토하는 것은 <b>모양이 아니라 숫자</b>입니다.</p>
+        <ul class="nums">
+          <li>어디서 <b>시작</b>해</li>
+          <li>어디서 <b>끝</b>나는지</li>
+          <li><b>높이</b>와 <b>호(폭)</b></li>
+          <li><b>색</b></li>
+          <li>어느 부품에 <b>붙는지</b></li>
+        </ul>
+      </li>
+
+      <li class="rule">
+        <div class="hd"><span class="n" aria-hidden="true">5</span>
+          <h3>1프롬프트 = 1부품, 최대 3바퀴<em>One prompt, one part, three turns</em></h3></div>
+        <p>프롬프트 하나에 <b>부품 하나</b>만 맡깁니다. 부품을 만들고 → 레퍼런스 옆에 렌더하고 → 차이를 적고 → 고쳐 다시 렌더. <b>최대 세 바퀴</b>입니다.</p>
+        <ul class="flow">
+          <li><span class="s">01</span>부품 하나</li>
+          <li><span class="s">02</span>레퍼런스 옆에 렌더</li>
+          <li><span class="s">03</span>차이 기록</li>
+          <li><span class="s">04</span>고쳐 다시 렌더</li>
+          <li class="loop">↺ 최대 3바퀴</li>
+        </ul>
+        <p><b>통째로 시키면 왜 안 될까요?</b> 하나 고칠 때마다 전체를 다시 렌더해야 하고, 대화가 이미지로 가득 차서 금세 세션 한도에 걸립니다.
+          그래서 몸통 · 노즈콘 · 창문 · 날개 · 엔진처럼 나눠 조립합니다.</p>
+        <ul class="nums">
+          <li>1프롬프트 = <b>1부품</b></li>
+          <li>수정은 <b>최대 3바퀴</b></li>
+          <li>부품 예 — 몸통 · 노즈콘 · 창문 · 날개 · 엔진</li>
+        </ul>
+      </li>
+    </ol>
+
+    <!-- 03 역할 -->
+    <div class="sec-head" id="roles"><h2>누가 무엇을 — 감독과 일꾼</h2><span class="no">03 / ROLES</span></div>
+    <p class="sec-note">
+      그럼 모델은 무엇을 쓸까요. 답은 <b>역할 분담</b>입니다. 한 모델이 계획하고 검수하고, 다른 모델이 부품을 짓습니다.
+      한 줄로 줄이면 — <b>감독이 계획하고 검수하고, 일꾼이 짓습니다.</b>
+    </p>
+
+    <div class="duo">
+      <article class="box">
+        <span class="tag">감독 · 계획과 검수</span>
+        <h3>세션이 바뀌어도 살아남아야 하는 일</h3>
+        <p>부품 목록과 순서를 정하고, 렌더를 보고 판정합니다. 작업이 여러 세션에 걸쳐 이어지므로, <b>판단의 연속성</b>이 필요한 자리입니다.</p>
+        <ul>
+          <li><b>계획</b> — parts.json을 검토하고 순서를 정한다.</li>
+          <li><b>검수</b> — 간격 0 · 예산 · 크기를 보고 통과 여부를 정한다.</li>
+          <li><b>판정</b> — 3바퀴 안에 안 되면 원인을 짚어 처방을 바꾼다.</li>
+        </ul>
+        <p class="fit"><b>영상의 표기</b> — 페이블 5.2</p>
+      </article>
+
+      <article class="box">
+        <span class="tag">일꾼 · 단일 부품 구현</span>
+        <h3>프롬프트 하나로 끝나는 일</h3>
+        <p>정해진 부품 하나를, 정해진 숫자대로 짓습니다. 판단할 것이 적고, 결과가 파일과 렌더로 바로 남는 자리입니다.</p>
+        <ul>
+          <li><b>구현</b> — 부품 하나의 스크립트를 쓴다.</li>
+          <li><b>렌더</b> — 레퍼런스와 같은 각도로 뽑는다.</li>
+          <li><b>수정</b> — 차이를 반영해 최대 3바퀴.</li>
+        </ul>
+        <p class="fit"><b>영상의 표기</b> — 오퍼스 5.5</p>
+      </article>
+    </div>
+    <p class="disclaim" style="margin:0 0 18px">모델 이름은 영상 표기를 그대로 적었습니다. 중요한 것은 이름이 아니라 <b>역할을 나누는 방식</b>입니다.</p>
+
+    <p class="sec-note"><b>막혔을 때의 처방전 네 가지</b> — 증상은 늘 같습니다. 원인을 알면 고치는 방법도 한 줄입니다.</p>
+    <ol class="rx">
+      <li>
+        <span class="sym">부품이 공중에 뜬다</span>
+        <span class="cause"><span class="lbl">원인</span>레퍼런스가 원근 그림이었다</span>
+        <span class="fix"><span class="lbl">처방</span>정면 · 측면 · 윗면 직교뷰를 같은 축척으로 다시 준다</span>
+      </li>
+      <li>
+        <span class="sym">소품 하나에 세션 한도가 터진다</span>
+        <span class="cause"><span class="lbl">원인</span>한 번에 전부 시켰다</span>
+        <span class="fix"><span class="lbl">처방</span>부품 하나씩, 3바퀴 안에서 끊는다</span>
+      </li>
+      <li>
+        <span class="sym">캐릭터가 장난감 로봇이 됐다</span>
+        <span class="cause"><span class="lbl">원인</span>유기체를 코드로 짰다</span>
+        <span class="fix"><span class="lbl">처방</span>이미지 → 3D 생성기로 만들고 블렌더에서 정리 · 리깅한다</span>
+      </li>
+      <li>
+        <span class="sym">뒤통수에 얼굴이 하나 더 생겼다</span>
+        <span class="cause"><span class="lbl">원인</span>생성기에 넣은 옆모습이 엉뚱한 칸에 들어갔다</span>
+        <span class="fix"><span class="lbl">처방</span>입력 칸(정면 · 측면)을 맞춰 다시 넣는다</span>
+      </li>
+    </ol>
+
+    <!-- 04 검수 -->
+    <div class="sec-head" id="check"><h2>마지막 검수 — 역시 감이 아니라 숫자</h2><span class="no">04 / INSPECT</span></div>
+    <p class="sec-note">조립이 끝나면 마지막 검수입니다. 여기서도 감이 아니라 숫자를 봅니다. 네 가지를 통과하면 그때 최종 렌더 — <b>발사</b>입니다.</p>
+    <div class="check">
+      <div><span class="c">Gap</span><b>간격은 0인가</b><span>부품 사이 틈이 벌어지지 않았는지 본다.</span></div>
+      <div><span class="c">Budget</span><b>삼각형 수는 예산 안인가</b><span>정해 둔 폴리곤 예산을 넘지 않았는지 센다.</span></div>
+      <div><span class="c">Scale</span><b>전체 크기는 목록과 같은가</b><span><code>parts.json</code>의 수치와 실제 치수를 맞춰 본다.</span></div>
+      <div><span class="c">Views</span><b>세 각도에서 렌더했는가</b><span>정면 · 측면 · 비스듬한 각도에서 나란히 놓고 확인한다.</span></div>
+    </div>
+
+    <!-- 05 적용 -->
+    <div class="sec-head" id="apply"><h2>이 기록관 작업에 대는 법</h2><span class="no">05 / APPLY</span></div>
+    <p class="sec-note">
+      이 발표의 3D 파사드는 브라우저(three.js)에서 그립니다. 블렌더가 필요한 자리는 <b>유물·소품의 실물 3D 자산</b>입니다 —
+      전시장 소품, 활동지 삽화, 유물 조형물. 그때 같은 규율을 그대로 댑니다.
+    </p>
+    <div class="apply">
+      <div><b>문갑 · 인장 · 등잔 · 두루마리</b><span>잴 수 있는 것은 코드로 짓습니다. <em>parts.json</em>에 시작·끝·높이·색·접합을 먼저 적고 부품 하나씩.</span></div>
+      <div><b>사람 · 동물 형상</b><span>조각해야 하는 것은 이미지에서 3D로. 블렌더에서는 정리·리깅·애니메이션만 맡깁니다.</span></div>
+      <div><b>검수는 같은 각도로</b><span>부품마다 레퍼런스와 같은 각도로 렌더해 나란히 비교하고, OK 전에는 최종 렌더를 만들지 않습니다.</span></div>
+    </div>
+
+    <!-- 06 출처 -->
+    <div class="sec-head" id="source"><h2>출처 — 원문 영상</h2><span class="no">06 / SOURCE</span></div>
+    <div class="src">
+      <dl>
+        <div><dt>영상</dt><dd><b>「Claude x Blender 5분 해부」</b> — YouTube · Robin</dd></div>
+        <div><dt>담긴 것</dt><dd>2026년 4월 블렌더 공식 커넥터 · 라이브 vs 헤드리스 · 숫자 5원칙 · 감독/일꾼 역할 분담 · 처방전 4 · 마지막 수치 검수</dd></div>
+        <div><dt>링크</dt><dd><code>youtube.com/watch?v=YnCMkRlLko0</code></dd></div>
+      </dl>
+      <a class="go" href="https://www.youtube.com/watch?v=YnCMkRlLko0" target="_blank" rel="noopener">원문 영상 보기 (YouTube)</a>
+      <p class="disclaim">
+        이 페이지는 영상 내용을 발표·교육 목적으로 요약한 것입니다. 영상에 나온 모델 이름과 수치를 그대로 적었고,
+        어떠한 도구·수치도 추정으로 채우지 않았습니다. archive-tools 자체의 수치(도구 13종 · 문서 726건)와는 별개의 자료입니다.
+      </p>
+    </div>
+
+    <p class="note">
+      <b>자료 기준일</b> 2026-12-06 · 발표 허브 <code>archive-tools-web.archives.ai.kr/presentation/</code> ·
+      이 페이지는 외부 요청 없이 파일 하나로 동작합니다(서체는 시스템 대체 글꼴, 그림은 인라인 SVG).
+      화면 낭독·키보드 이동을 위해 머리와 본문의 제목 위계·초점 표시·건너뛰기 링크를 두었고,
+      <code>prefers-reduced-motion</code>에서는 전환을 모두 끕니다. 인쇄하면 배경 없이 A4로 정리됩니다.
+    </p>
+  </main>
+
+  <footer>
+    <div class="foot-brand">
+      <b>고문서 한 장 · 제작 기법</b>
+      <p>프롬프트가 아니라 숫자 — Claude × Blender 라이브 · 헤드리스로 3D를 짓는 다섯 원칙과 역할 분담.</p>
+    </div>
+    <nav class="foot-links" aria-label="주요 링크">
+      <b>바로가기</b>
+      <a href="./index.html">발표 허브</a>
+      <a href="./3d.html">3D 파사드</a>
+      <a href="./studio.html">1분 실전 체험실</a>
+      <a href="./lacuna.html">빈칸 추정 체험관</a>
+      <a href="./gallery-3d.html">203편 3D 전시관</a>
+      <a href="./credit-report.html">크레딧 활용 리포트</a>
+    </nav>
+    <div class="foot-meta">
+      <b>출처 · 버전 · 저작권</b>
+      <p>출처 — YouTube · Robin 「Claude x Blender 5분 해부」(<a href="https://www.youtube.com/watch?v=YnCMkRlLko0" target="_blank" rel="noopener">원문 영상</a>) 요약</p>
+      <p>「고문서 한 장」 archive-tools MCP v1.7.0 · 제작 기법 소개 v1.0 · 최종 갱신 2026-12-06</p>
+      <p>© 2026 송창기 · <a href="https://github.com/changgi/archive-tools/blob/main/LICENSE">MIT License</a> · 참가 국가기록원 기록관리교육센터</p>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

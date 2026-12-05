@@ -198,6 +198,31 @@ footer .foot-meta a{display:inline-block;min-height:26px;line-height:1.75;vertic
 .connect .tip b{color:var(--paper-2);font-weight:600}
 .connect .tip code{font-size:12px}
 
+/* 만든 방법 — Claude × Blender 라이브·헤드리스 */
+.cbgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:13px;margin:0 0 12px}
+.cbcard{display:flex;flex-direction:column;border-radius:4px;padding:20px 19px 18px;
+  border:1px solid rgba(224,180,120,.2);background:linear-gradient(160deg,rgba(30,25,19,.6),rgba(14,12,10,.55));
+  transition:border-color .28s,background .28s}
+.cbcard:hover{border-color:rgba(244,216,166,.5);background:rgba(32,27,20,.66)}
+.cbcard .kind{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:9px}
+.cbcard h3{font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.45;margin:0 0 8px;letter-spacing:-.01em}
+.cbcard p{margin:0 0 14px;font-size:15px;line-height:1.78;color:var(--paper-2)}
+.cbcard p code{font-size:12px}
+.cbcard .meta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--muted)}
+.cbcard .meta .dl{color:var(--gold-l);font-weight:600;white-space:nowrap}
+.cbcard .meta .dl:after{content:" →"}
+.cbrules{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0 0 14px;color:var(--paper-2)}
+.cbrules li{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;
+  border:1px solid rgba(224,180,120,.2);background:rgba(224,180,120,.05);font-size:13px;line-height:1.5}
+.cbrules li span{font-family:var(--mono);font-size:11.5px;color:var(--gold);letter-spacing:.04em}
+.cbrules li code{font-size:11.5px}
+.cbgo{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:11px 19px;border-radius:999px;
+  border:1px solid rgba(244,216,166,.5);color:#1a140c;font-weight:600;font-size:14px;
+  background:linear-gradient(100deg,#f0cf9b,#e0b478)}
+.cbgo:hover{background:linear-gradient(100deg,#ffe4bb,#eec287);color:#1a140c}
+.cbgo:after{content:"→"}
+
 /* 히어로 오른쪽 장식 — 겹친 한지와 금테 */
 .hero{min-height:0}
 .hero-art{position:absolute;right:clamp(18px,4vw,54px);top:50%;transform:translateY(-50%);
@@ -426,6 +451,7 @@ footer .foot-meta a{display:inline-block;min-height:26px;line-height:1.75;vertic
       <a href="#livecheck">5대 심사기준 라이브 검증 ↓</a>
       <a href="lacuna.html?id=EP.145#1">빈칸(□) 체험관</a>
       <a href="gallery-3d.html">203편 3D 전시관</a>
+      <a href="claude-blender.html">🛠 만든 방법 — Claude × Blender</a>
     </p>
   </header>
 
@@ -506,6 +532,31 @@ footer .foot-meta a{display:inline-block;min-height:26px;line-height:1.75;vertic
       </ol>
       <span class="go">체험관 열기</span>
     </a>
+
+    <div class="sec-head" id="blender"><h2>만든 방법 — Claude × Blender 라이브 · 헤드리스</h2><span>HOW MADE</span></div>
+    <p class="sec-note">AI에게 “멋지게 만들어 줘”라고 하면 해보면 압니다 — 결과는 장난감 로봇입니다. 똑같은 AI로 완성된 모형을 만드는 쪽은 <b>프롬프트 대신 숫자</b>를 줬습니다. 2026년 4월 블렌더 개발진이 만든 <b>공식 커넥터</b>로 Claude가 파이썬 코드를 쓰고 블렌더가 그대로 실행합니다 — 연결은 두 갈래, 규칙은 다섯 가지입니다.</p>
+    <section class="cbgrid" aria-label="Claude · Blender 연결 두 갈래">
+      <a class="cbcard" href="claude-blender.html">
+        <span class="kind">Live · 창을 띄워 두고</span>
+        <h3>라이브 — 실시간으로 조종</h3>
+        <p>블렌더 창을 띄운 채 Claude가 신을 그 자리에서 움직입니다. 무엇이 만들어지는지 바로 보며 대화로 고칩니다. <b>탐색·시안</b>에 맞습니다.</p>
+        <span class="meta"><span>2026-04 공식 커넥터</span><span class="dl">소개</span></span>
+      </a>
+      <a class="cbcard" href="claude-blender.html#headless">
+        <span class="kind">Headless · 창 없이</span>
+        <h3>헤드리스 — 스크립트로 뒤에서</h3>
+        <p>Claude가 쓴 스크립트를 블렌더가 백그라운드에서 조용히 실행합니다. <b>단계마다 파일 · <code>.blend</code> 손수정 금지 · 매 빌드 렌더 검수</b>, 세 규칙을 지킵니다.</p>
+        <span class="meta"><span>재현되는 빌드</span><span class="dl">소개</span></span>
+      </a>
+    </section>
+    <ul class="cbrules" aria-label="프롬프트가 아닌 숫자 5원칙">
+      <li><span>①</span> 만들 것 구분 — 건축·가구·탈것 = 코드 / 캐릭터 = 이미지→3D</li>
+      <li><span>②</span> 직무 기술서 — 단위 m · 원점 바닥 중앙 · 재질 3개 · 베벨</li>
+      <li><span>③</span> 직교뷰 — 정면·측면·윗면, 같은 축척</li>
+      <li><span>④</span> <code>parts.json</code> — 시작·끝·높이·색·접합을 숫자로</li>
+      <li><span>⑤</span> 1프롬프트 = 1부품, 최대 3바퀴</li>
+    </ul>
+    <a class="cbgo" href="claude-blender.html">전체 소개 — 연결 2갈래 · 숫자 5원칙 · 역할 분담 · 처방전 4</a>
 
     <div class="sec-head" id="try"><h2>심사위원·이용자 1클릭 대표 체험 4종</h2><span>TRY IN 10 SEC</span></div>
     <div class="tourtry">
@@ -683,6 +734,13 @@ Accept: application/json, text/event-stream
     <p class="sec-note">웹으로 보는 판과 내려받는 판이 같은 내용입니다. 발표장 네트워크가 불안하거나 행사장 PC를 쓰신다면 PPTX·PDF를 미리 내려받아 두세요.</p>
 
     <section class="grid">
+      <a class="card" href="claude-blender.html">
+        <span class="kind">제작 기법 · 5분</span>
+        <h3>Claude × Blender 라이브 · 헤드리스</h3>
+        <p>AI에게 “멋지게 만들어 줘”라고 하면 장난감 로봇이 나옵니다. 결과를 가른 것은 프롬프트가 아니라 <b>숫자</b>였습니다 — 연결 두 갈래(<b>라이브·헤드리스</b>)와 <b>숫자 5원칙</b>(직무 기술서·직교뷰·<code>parts.json</code>·1프롬프트 1부품), 감독·일꾼 역할 분담과 처방전 4, 마지막 수치 검수까지.</p>
+        <span class="meta"><span>2026-04 공식 커넥터 · 출처 YouTube</span><span class="dl">열기</span></span>
+      </a>
+
       <a class="card" href="exhibit.html">
         <span class="kind">신규 · 726건 전수 · 1분</span>
         <h3>도슨트 전시관 — 한문을 몰라도 읽히는 726장</h3>
@@ -829,12 +887,13 @@ Accept: application/json, text/event-stream
       <a href="https://changgi.github.io/archive-tools/examples/">결과물 갤러리</a>
       <a href="files/archive_tools_mcp_proposal_v2.pdf">기획서 PDF</a>
       <a href="credit-report.html">크레딧 활용 리포트</a>
+      <a href="claude-blender.html">제작 기법 — Claude × Blender</a>
       <a href="https://github.com/changgi/archive-tools">GitHub 저장소</a>
     </nav>
     <div class="foot-meta">
       <b>출처 · 버전 · 저작권</b>
       <p>데이터 출처 — 한국학중앙연구원 <a href="https://archive.aks.ac.kr">한국고문서자료관</a> 수집 고문서 726건 · 소장처 131곳(이미지 재배포는 소장처 동의 필요)</p>
-      <p>archive-tools MCP v1.7.0 · 도구 13종 · 최종 갱신 2026-12-05</p>
+      <p>archive-tools MCP v1.7.0 · 도구 13종 · 최종 갱신 2026-12-06</p>
       <p>© 2026 송창기 · <a href="https://github.com/changgi/archive-tools/blob/main/LICENSE">MIT License</a> · 참가 국가기록원 기록관리교육센터 · 문의 <a href="mailto:chgsong@naver.com">chgsong@naver.com</a></p>
     </div>
   </footer>
