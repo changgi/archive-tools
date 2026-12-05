@@ -637,6 +637,19 @@ body.tour-on{padding-top:76px}
 .ox-btn.ghost{background:rgba(224,180,120,.08);color:var(--paper);border-color:rgba(224,180,120,.32);font-weight:500}
 .ox-btn:hover{filter:brightness(1.06)}
 .ox-detail{margin-top:12px;border-top:1px dashed rgba(224,180,120,.22);padding-top:10px}
+/* ── 쉬운 1분 도슨트 · KO/EN ── */
+.ox-easy{margin:0 0 12px;padding:11px 13px;border:1px solid rgba(138,205,187,.24);border-radius:4px;background:rgba(138,205,187,.05)}
+.ox-easy .eh{display:flex;align-items:center;gap:8px;margin:0 0 7px}
+.ox-easy .eh b{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--jade);font-weight:700}
+.ox-easy .eh button{margin-left:auto;font:inherit;font-size:11px;background:rgba(255,255,255,.04);border:1px solid rgba(138,205,187,.3);color:var(--muted);border-radius:11px;padding:2px 9px;cursor:pointer;min-height:26px}
+.ox-easy .eh button[aria-pressed=true]{background:var(--jade);color:#0d1412;border-color:var(--jade);font-weight:700}
+.ox-easy p{margin:3px 0;font-size:12.5px;line-height:1.8;color:var(--paper-2)}
+.ox-easy .tg{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 7px}
+.ox-easy .tg a{font-size:11px;border:1px solid rgba(138,205,187,.28);border-radius:11px;padding:2px 8px;color:var(--jade);text-decoration:none}
+.ox-easy .pt{color:#cdbfa2;background:rgba(224,180,120,.07);border-left:2px solid rgba(224,180,120,.5);padding:5px 9px;border-radius:0 6px 6px 0}
+.ox-easy .qk{color:var(--muted);font-size:12px}.ox-easy .qk b{color:var(--gold)}
+.ox-easy .en p{font-size:12.5px;line-height:1.75;color:#e3d8c2}.ox-easy .cap{font-size:11.5px;color:var(--muted);font-style:italic}
+.ox-easy a.go{display:inline-block;margin-top:6px;font-size:11.5px;color:var(--gold-l);text-decoration:none}
 .ox-detail summary{cursor:pointer;font-size:12px;color:var(--gold-l);font-family:var(--mono);letter-spacing:.03em;min-height:30px;display:flex;align-items:center;gap:6px}
 .ox-doc{margin-top:8px;font-size:12.5px;line-height:1.78;color:var(--paper-2)}
 .ox-doc h4{margin:12px 0 4px;font-size:11px;font-family:var(--mono);color:var(--jade);letter-spacing:.08em;font-weight:600}
@@ -3601,12 +3614,14 @@ Accept: application/json, text/event-stream
     (e.questions || []).forEach(function (q, i) { h += '<div class="ox-q"><b>수업·전시 발문 ' + (i + 1) + '</b>' + esc(q) + '</div>'; });
     h += '</div>';
     if (e.quote && e.quote.hanja) h += '<blockquote class="ox-quote"><div class="hz">' + esc(e.quote.hanja) + '</div><div class="mo">' + esc(e.quote.modern || '') + '</div></blockquote>';
+    h += '<div class="ox-easy" id="oxEasy"></div>';
     var did = docId || e.doc_id || '';
     h += '<div class="ox-acts">';
     if (did) h += '<button class="ox-btn" type="button" id="opusOpenDoc" data-id="' + esc(did) + '">' + esc(did) + ' 문서 읽기 →</button>';
     h += '</div>';
     if (did) h += '<details class="ox-detail" id="opusDocBox"><summary>□ 이 문서의 빈칸·코퍼스 교차 검증 — Opus 5.5</summary><div class="ox-doc" id="opusDocBody"><p class="empty">펄치는 순간 불러옵니다…</p></div></details>';
     $('opusBody').innerHTML = h;
+    oxEasy(did || (e.doc_id || ''), epKey);
     var open = $('opusOpenDoc');
     if (open) open.addEventListener('click', function () {
       loadDoc(open.getAttribute('data-id'), null);
@@ -3645,6 +3660,37 @@ Accept: application/json, text/event-stream
     return h;
   }
   window.AT_OPUS = { render: renderOpus, data: function () { return OPUSDATA; } };
+
+  // ── 🎧 쉬운 1분 도슨트 · KO/EN — data/opus55_docent.json · data/opus55_en.json (정적) ──
+  var EASYD = null, EASYE = null, easyReq = null, easyLang = 'ko';
+  function oxEasy(did, ep) {
+    var box = $('oxEasy'); if (!box) return;
+    var id = did && /#/.test(did) ? did : (did ? did + '#1' : '');
+    if (!id) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="eh"><b>🎧 쉬운 1분 도슨트 · OPUS 5.5</b><button type="button" id="oxLg" aria-pressed="' + (easyLang === 'en') + '">' + (easyLang === 'en' ? '한국어' : 'EN') + '</button></div><p>불러오는 중…</p>';
+    var go = function () { oxEasyPaint(id, ep); };
+    $('oxLg').addEventListener('click', function () { easyLang = easyLang === 'en' ? 'ko' : 'en'; oxEasyPaint(id, ep); });
+    if (EASYD && EASYE) return go();
+    if (!easyReq) easyReq = Promise.all([opusGetJSON('data/opus55_docent.json'), opusGetJSON('data/opus55_en.json')]).then(function (a) { EASYD = a[0]; EASYE = a[1]; });
+    easyReq.then(go);
+  }
+  function oxEasyPaint(id, ep) {
+    var box = $('oxEasy'); if (!box) return;
+    var head = '<div class="eh"><b>🎧 쉬운 1분 도슨트 · OPUS 5.5</b><button type="button" id="oxLg" aria-pressed="' + (easyLang === 'en') + '">' + (easyLang === 'en' ? '한국어' : 'EN') + '</button></div>';
+    var info = EASYD && EASYD.episodes && EASYD.episodes[ep], d = EASYD && EASYD.documents && EASYD.documents[id];
+    var bind = function () { var b = $('oxLg'); if (b) b.addEventListener('click', function () { easyLang = easyLang === 'en' ? 'ko' : 'en'; oxEasyPaint(id, ep); }); };
+    if (!d) { box.innerHTML = head + '<p>이 문서의 쉬운 해설은 아직 없습니다 — <a class="go" href="exhibit.html?ep=' + encodeURIComponent(ep.slice(3)) + '">도슨트 전시관에서 이 편 보기 →</a></p>'; return bind(); }
+    var h = head;
+    if (info && info.tags && info.tags.length) h += '<div class="tg">' + info.tags.map(function (t) { return '<a href="exhibit.html?tag=' + encodeURIComponent(t) + '">#' + esc(t) + '</a>'; }).join('') + '</div>';
+    var en = EASYE && EASYE.episodes && EASYE.episodes[ep];
+    if (easyLang === 'en' && en) {
+      h += '<div class="en"><p>' + en.l.map(esc).join(' ') + '</p>' + (en.c ? '<p class="cap">' + esc(en.c) + '</p>' : '') + '</div>';
+    } else {
+      h += '<p>' + d.e.map(esc).join(' ') + '</p>' + (d.p ? '<p class="pt">👀 ' + esc(d.p) + '</p>' : '') + (d.q ? '<p class="qk"><b>Q.</b> ' + esc(d.q) + '</p>' : '');
+    }
+    h += '<a class="go" href="exhibit.html?id=' + encodeURIComponent(id) + '">도슨트 전시관에서 726건 전체 보기 →</a>';
+    box.innerHTML = h; bind();
+  }
 
   // ?id=EP.142%231 · ?q=노비 딥링크 — 허브·발표자료에서 바로 열 때
   (function deepLink() {

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>도슨트 전시관 — 고문서 726건, 1분 해설 · 고문서 한 장</title>
+<meta name="description" content="한문을 몰라도 1분이면 읽히는 고문서 726건의 쉬운 해설. 일상 키워드(혼인·세금·계약·유배·제주)로 찾고, 테마 관람 코스 20선으로 걷고, 한/영으로 전환합니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="도슨트 전시관 — 고문서 726건, 1분 해설">
+<meta property="og:description" content="726건 전수 쉬운 도슨트 · 일상 태그 22종 · 테마 코스 20선 · KO/EN — Claude Opus 5.5가 문서를 실제로 읽고 쓴 해설">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://archive-tools-web.archives.ai.kr/presentation/files/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316130f'/%3E%3Crect x='14' y='10' width='36' height='44' rx='3' fill='%23efe4cc'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#16130f;--ink:#efe4cc;--dim:#a99d86;--gold:#c4964a;--gold2:#e8c98a;--line:#3d3324;--card:#1d1812;--card2:#231d15}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+.bar{position:sticky;top:0;z-index:30;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 18px;background:#16130ff2;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.bar h1{font-size:17px;margin:0;font-family:'Noto Serif KR',serif;letter-spacing:.01em}
+.bar h1 em{color:var(--gold);font-style:normal}
+.bar .n{font-size:12.5px;color:var(--dim)}
+.bar .sp{flex:1}
+.bar .links{display:flex;gap:6px;flex-wrap:wrap}
+.bar .links a,.bar .links button{font:inherit;font-size:12.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card2);border-radius:16px;padding:5px 11px;cursor:pointer;white-space:nowrap}
+.bar .links a:hover,.bar .links button:hover{border-color:var(--gold);color:var(--gold2)}
+.lang{display:flex;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.lang button{font:inherit;font-size:12.5px;background:var(--card2);color:var(--dim);border:0;padding:5px 11px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);color:#1a150e;font-weight:700}
+.wrap{display:grid;grid-template-columns:296px minmax(0,1fr);gap:0;align-items:start}
+#rail{position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto;border-right:1px solid var(--line);padding:14px 14px 40px}
+#rail h2{font-size:12px;letter-spacing:.14em;color:var(--gold);margin:16px 2px 8px;font-weight:700}
+#rail h2:first-child{margin-top:0}
+#q{width:100%;font:inherit;font-size:14px;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:19px;padding:8px 13px}
+#q::placeholder{color:#7d7462}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:12.5px;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:4px 10px;cursor:pointer}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-pressed=true]{background:var(--gold);color:#1a150e;border-color:var(--gold);font-weight:700}
+.chip i{font-style:normal;color:var(--dim);margin-left:3px;font-size:11.5px}
+.chip[aria-pressed=true] i{color:#4a3a1c}
+.clist{display:flex;flex-direction:column;gap:2px}
+.clist button{text-align:left;font:inherit;background:none;border:0;border-left:2px solid transparent;color:var(--ink);padding:7px 8px;cursor:pointer;border-radius:0 8px 8px 0;line-height:1.35}
+.clist button:hover{background:#231d15}
+.clist button[aria-pressed=true]{border-left-color:var(--gold);background:#241d13}
+.clist b{display:block;font-size:13.5px;font-weight:600}
+.clist span{display:block;font-size:11.5px;color:var(--dim);margin-top:2px}
+main{padding:18px 20px 80px;min-width:0}
+.lead{max-width:70em;margin:0 0 16px;color:#cfc3ab;font-size:14.5px;line-height:1.75}
+.lead b{color:var(--gold2)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--dim);margin:0 0 18px}
+.meta span{border:1px solid var(--line);border-radius:13px;padding:3px 10px;background:#1b1710}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:14px}
+.ec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;display:flex;flex-direction:column;gap:9px;scroll-margin-top:70px}
+.ec:target,.ec.hl{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.ec .top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ec .ep{font-size:12px;color:var(--gold);letter-spacing:.06em;font-weight:700}
+.ec .who{font-size:12px;color:var(--dim);margin-left:auto}
+.ec h3{font-family:'Noto Serif KR',serif;font-size:17.5px;line-height:1.45;margin:0}
+.ec .tg{display:flex;gap:5px;flex-wrap:wrap}
+.ec .tg button{font-size:11.5px;padding:2px 8px;border-radius:11px}
+.doc{border-top:1px dashed #352c1f;padding-top:9px;margin-top:2px}
+.doc .dt{font-size:13px;color:var(--gold2);font-weight:600;line-height:1.5}
+.doc p{font-size:14px;line-height:1.78;color:#ded3bd;margin:5px 0}
+.doc .pt{color:#cdbfa2;font-size:13.5px;background:#221c13;border-left:2px solid var(--gold);padding:6px 10px;border-radius:0 8px 8px 0}
+.doc .qk{color:var(--dim);font-size:13px}
+.doc .qk b{color:var(--gold);font-weight:600}
+.en p{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:14.5px;line-height:1.7;color:#e3d8c2}
+.en .cap{font-size:12.5px;color:var(--dim);font-style:italic}
+.more{align-self:flex-start;font:inherit;font-size:12.5px;background:none;border:1px solid var(--line);color:var(--dim);border-radius:14px;padding:4px 11px;cursor:pointer}
+.more:hover{border-color:var(--gold);color:var(--gold2)}
+.docs{display:none;flex-direction:column;gap:2px}
+.ec.open .docs{display:flex}
+.ec .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.ec .acts a,.ec .acts button{font-size:12px;color:var(--dim);text-decoration:none;border:1px solid var(--line);border-radius:13px;padding:3px 9px;background:none;cursor:pointer;font-family:inherit}
+.ec .acts a:hover,.ec .acts button:hover{border-color:var(--gold);color:var(--gold2)}
+/* 코스 */
+#course{display:none;margin:0 0 22px;border:1px solid var(--gold);border-radius:16px;background:linear-gradient(180deg,#241d13,#1b1610);padding:20px 20px 16px}
+#course.on{display:block}
+#course .chead{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+#course .no{font-size:12px;color:#1a150e;background:var(--gold);border-radius:12px;padding:2px 9px;font-weight:700}
+#course h2{font-family:'Noto Serif KR',serif;font-size:24px;margin:4px 0 2px}
+#course .sub{color:var(--gold2);font-size:14px;margin:0 0 8px}
+#course .x{margin-left:auto;background:none;border:1px solid var(--line);color:var(--dim);border-radius:16px;padding:4px 11px;cursor:pointer;font:inherit;font-size:12.5px}
+#course ol{margin:14px 0 0;padding:0;list-style:none;counter-reset:s}
+#course li{position:relative;padding:10px 0 10px 40px;border-top:1px dashed #3a3020}
+#course li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:13px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:12.5px;font-weight:700}
+#course li b{display:block;font-size:14.5px;color:var(--gold2);line-height:1.4}
+#course li .did{font-size:11.5px;color:var(--dim);margin-left:6px;letter-spacing:.03em}
+#course li p{margin:4px 0 0;font-size:13.5px;line-height:1.7;color:#ded3bd}
+#course li .go{font-size:12px;color:var(--gold);background:none;border:0;padding:4px 0 0;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
+#course .cf{margin-top:12px;font-size:13.5px;color:#cfc3ab;line-height:1.7}
+#course .cf b{color:var(--gold)}
+.empty{padding:40px 10px;color:var(--dim);font-size:14px}
+footer{border-top:1px solid var(--line);padding:18px 20px 34px;color:#8d8471;font-size:12.5px;line-height:1.7}
+footer b{color:var(--dim)}
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  #rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding-bottom:16px}
+  #rail .clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px;max-height:172px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px}
+  #rail .chips{max-height:118px;overflow:auto;padding-bottom:2px}
+  .bar h1{font-size:15.5px}
+  main{padding:14px 12px 60px}
+  .ec h3{font-size:16.5px}
+  #course h2{font-size:20px}
+  #course li{padding-left:34px}
+}
+@media print{.bar,#rail,#course .x,.ec .acts,.more{display:none}.wrap{display:block}.ec{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>도슨트 전시관 <em>· 고문서 726건</em></h1>
+  <span class="n" id="counts">불러오는 중…</span>
+  <span class="sp"></span>
+  <div class="lang" role="group" aria-label="언어 전환">
+    <button type="button" id="btnKo" aria-pressed="true">한국어</button>
+    <button type="button" id="btnEn" aria-pressed="false">English</button>
+  </div>
+  <nav class="links">
+    <a href="gallery-3d.html">3D 전시관</a>
+    <a href="../examples/museum.html">가상 전시관</a>
+    <a href="studio.html">1분 체험실</a>
+    <a href="index.html">발표 허브</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <aside id="rail">
+    <h2>찾기</h2>
+    <input id="q" type="search" placeholder="인물 · 지역 · 문서 종류 (예: 제주, 혼서)" autocomplete="off" aria-label="문서 검색">
+    <h2 id="tagH">일상 키워드</h2>
+    <div class="chips" id="tags"></div>
+    <h2>테마 관람 코스 20선</h2>
+    <div class="clist" id="courses"></div>
+  </aside>
+
+  <main>
+    <p class="lead" id="lead">
+      한문을 몰라도 1분이면 읽히는 전시입니다. 문서마다 <b>세 문장 해설</b>과 <b>관람 포인트</b>,
+      관람객에게 던지는 <b>질문 하나</b>가 붙어 있습니다. 혼인·세금·계약·유배처럼 내 일상의 말로 찾아보세요.
+    </p>
+    <div class="meta" id="meta"></div>
+    <section id="course" aria-live="polite"></section>
+    <section class="grid" id="grid" aria-label="편별 도슨트"></section>
+    <p class="empty" id="empty" hidden>맞는 편이 없습니다. 다른 키워드로 찾아보세요.</p>
+  </main>
+</div>
+
+<footer>
+  <p><b>해설</b>은 Claude Opus 5.5가 빌더 v1.0 에이전트(<code>archive-tools-7cf830</code>)를 통해 <code>curation_item</code>·<code>curation_episode</code>를 실제로 호출하며 쓴 초안입니다(문서 726건 · 편 200건 · 코스 20선 = 실호출 946건, 실패 0). 판독·번역은 사람 대조 전 초안이며 훼손 글자(□)는 그대로 두었습니다.</p>
+  <p>고문서 이미지: 한국학중앙연구원 한국고문서자료관 소장·제공 — 다시 쓰려면 소장처의 동의가 필요하며, 문제가 있으면 내립니다. 엮은이 Song Chang-gi (chgsong@naver.com · github.com/changgi)</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var DOC = null, EN = null, CO = null, docIdx = {}, enIdx = {};
+  var state = { lang: 'ko', tag: null, q: '', course: null, open: {} };
+
+  function getJSON(u) {
+    if (!window.fetch) return Promise.resolve(null);
+    return fetch(u, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+
+  function tagsOf(ep) {
+    var it = DOC.episodes[ep]; return (it && it.tags) || [];
+  }
+
+  function docsOf(ep, tag) {
+    var it = DOC.episodes[ep] || { docs: [] };
+    return it.docs.filter(function (id) { return docIdx[id] && (!tag || docIdx[id].g.indexOf(tag) >= 0); });
+  }
+
+  function matches(ep, q) {
+    if (!q) return true;
+    var it = DOC.episodes[ep] || {};
+    var hay = [it.title, it.holder, ep, (EN.episodes[ep] || {}).t].join(' ').toLowerCase();
+    if (hay.indexOf(q) >= 0) return true;
+    return docsOf(ep).some(function (id) {
+      var d = docIdx[id];
+      return (d.t + ' ' + d.e.join(' ') + ' ' + d.g.join(' ')).toLowerCase().indexOf(q) >= 0;
+    });
+  }
+
+  function docHtml(id, n) {
+    var d = docIdx[id]; if (!d) return '';
+    var h = '<div class="doc" id="d-' + esc(id.replace(/[#.]/g, '-')) + '">';
+    h += '<div class="dt">' + (n ? n + '. ' : '') + esc(d.t || id) + ' <span style="color:#8d8471;font-weight:400;font-size:11.5px">' + esc(id) + '</span></div>';
+    h += '<p>' + d.e.map(function (s) { return esc(s); }).join(' ') + '</p>';
+    if (d.p) h += '<p class="pt">👀 ' + esc(d.p) + '</p>';
+    if (d.q) h += '<p class="qk"><b>Q.</b> ' + esc(d.q) + '</p>';
+    h += '</div>';
+    return h;
+  }
+
+  function cardHtml(ep) {
+    var it = DOC.episodes[ep] || {}, en = (EN.episodes || {})[ep];
+    var ds = docsOf(ep, state.tag);
+    if (!ds.length) return '';
+    var open = state.open[ep] || state.tag;
+    var h = '<article class="ec' + (open ? ' open' : '') + '" id="ep' + esc(ep.slice(3)) + '" data-ep="' + esc(ep) + '">';
+    h += '<div class="top"><span class="ep">' + esc(ep) + '</span><span class="who">' + esc(it.holder || '') + '</span></div>';
+    if (state.lang === 'en' && en) {
+      h += '<h3 lang="en">' + esc(en.t) + '</h3>';
+    } else {
+      h += '<h3>' + esc(it.title || '') + '</h3>';
+    }
+    var tg = tagsOf(ep);
+    if (tg.length) {
+      h += '<div class="tg">' + tg.map(function (t) {
+        return '<button type="button" class="chip" data-tag="' + esc(t) + '" aria-pressed="' + (state.tag === t) + '">' + esc(t) + '</button>';
+      }).join('') + '</div>';
+    }
+    if (state.lang === 'en' && en) {
+      h += '<div class="en"><p>' + en.l.map(function (s) { return esc(s); }).join(' ') + '</p>';
+      if (en.c) h += '<p class="cap">' + esc(en.c) + '</p>';
+      h += '<p class="cap" style="margin-top:6px">Document notes below stay in Korean (draft, unreviewed).</p></div>';
+    }
+    h += docHtml(ds[0], 1);
+    if (ds.length > 1) {
+      h += '<div class="docs">' + ds.slice(1).map(function (id, i) { return docHtml(id, i + 2); }).join('') + '</div>';
+      h += '<button type="button" class="more" data-more="' + esc(ep) + '">문서 ' + ds.length + '건 도슨트 모두 보기 ↓</button>';
+    }
+    h += '<div class="acts">';
+    h += '<a href="../examples/' + esc(it.slug || '') + '/exhibit.html">전시 웹페이지</a>';
+    h += '<a href="studio.html?ep=' + encodeURIComponent(ep.slice(3)) + '">1분 체험실</a>';
+    h += '<a href="gallery-3d.html?ep=' + encodeURIComponent(ep.slice(3)) + '">3D에서 보기</a>';
+    if (en) h += '<button type="button" data-lang="' + esc(ep) + '">' + (state.lang === 'en' ? '한국어 해설로' : 'English') + '</button>';
+    h += '</div></article>';
+    return h;
+  }
+
+  function visibleEps() {
+    var q = state.q.trim().toLowerCase();
+    return Object.keys(DOC.episodes).sort(function (a, b) { return (+a.slice(3)) - (+b.slice(3)); }).filter(function (ep) {
+      if (state.tag && tagsOf(ep).indexOf(state.tag) < 0) return false;
+      if (!matches(ep, q)) return false;
+      return docsOf(ep, state.tag).length > 0;
+    });
+  }
+
+  function render() {
+    var eps = visibleEps();
+    $('grid').innerHTML = eps.map(cardHtml).join('');
+    $('empty').hidden = eps.length > 0;
+    var docs = 0;
+    eps.forEach(function (ep) { docs += docsOf(ep, state.tag).length; });
+    $('counts').textContent = (state.tag ? '「' + state.tag + '」 ' : '') + eps.length + '편 · 문서 ' + docs + '건';
+    $('meta').innerHTML = [
+      '문서 <b>' + (DOC.meta.documents || 726) + '</b>건 전수 해설',
+      '편 <b>' + (typeof DOC.meta.episodes === 'object' ? Object.keys(DOC.meta.episodes).length : (DOC.meta.episodes || 200)) + '</b>',
+      '일상 태그 <b>22</b>종',
+      '테마 코스 <b>' + ((CO.courses || []).length) + '</b>선',
+      state.lang === 'en' ? 'English exhibit text <b>200</b>편' : 'KO/EN 전환'
+    ].map(function (s) { return '<span>' + s + '</span>'; }).join('');
+    bind();
+  }
+
+  function bind() {
+    $('grid').querySelectorAll('[data-tag]').forEach(function (b) {
+      b.addEventListener('click', function () { setTag(b.getAttribute('data-tag')); });
+    });
+    $('grid').querySelectorAll('[data-more]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var ep = b.getAttribute('data-more'), card = b.closest('.ec');
+        state.open[ep] = !card.classList.contains('open');
+        card.classList.toggle('open', state.open[ep]);
+        b.textContent = card.classList.contains('open') ? '접기 ↑' : '문서 ' + docsOf(ep, state.tag).length + '건 도슨트 모두 보기 ↓';
+      });
+    });
+    $('grid').querySelectorAll('[data-lang]').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(state.lang === 'en' ? 'ko' : 'en'); });
+    });
+  }
+
+  function setTag(t) {
+    state.tag = (state.tag === t) ? null : t;
+    paintTags();
+    render();
+    if (history.replaceState) history.replaceState(null, '', '?' + qs());
+  }
+
+  function paintTags() {
+    var c = DOC.meta.tag_counts || {};
+    $('tags').innerHTML = Object.keys(c).map(function (t) {
+      return '<button type="button" class="chip" data-tag="' + esc(t) + '" aria-pressed="' + (state.tag === t) + '">' + esc(t) + '<i>' + c[t] + '</i></button>';
+    }).join('');
+    $('tags').querySelectorAll('[data-tag]').forEach(function (b) {
+      b.addEventListener('click', function () { setTag(b.getAttribute('data-tag')); });
+    });
+  }
+
+  function setLang(l) {
+    state.lang = l;
+    $('btnKo').setAttribute('aria-pressed', String(l === 'ko'));
+    $('btnEn').setAttribute('aria-pressed', String(l === 'en'));
+    render();
+    if (history.replaceState) history.replaceState(null, '', '?' + qs());
+  }
+
+  function qs() {
+    var p = [];
+    if (state.tag) p.push('tag=' + encodeURIComponent(state.tag));
+    if (state.q) p.push('q=' + encodeURIComponent(state.q));
+    if (state.lang === 'en') p.push('lang=en');
+    if (state.course) p.push('course=' + encodeURIComponent(state.course.slug));
+    return p.join('&');
+  }
+
+  function renderCourses() {
+    var cs = (CO && CO.courses) || [];
+    $('courses').innerHTML = cs.map(function (c) {
+      return '<button type="button" data-course="' + esc(c.slug) + '" aria-pressed="' + (state.course && state.course.slug === c.slug) + '">' +
+        '<b>' + c.no + '. ' + esc(c.title) + '</b><span>' + esc(c.subtitle || c.desc || '') + '</span></button>';
+    }).join('');
+    $('courses').querySelectorAll('[data-course]').forEach(function (b) {
+      b.addEventListener('click', function () { openCourse(b.getAttribute('data-course')); });
+    });
+  }
+
+  function openCourse(slug) {
+    var c = ((CO && CO.courses) || []).filter(function (x) { return x.slug === slug; })[0];
+    if (!c) return;
+    if (state.course && state.course.slug === slug) return closeCourse();
+    state.course = c;
+    var box = $('course');
+    var h = '<div class="chead"><span class="no">코스 ' + c.no + '</span><button type="button" class="x" id="cClose">닫기 ✕</button></div>';
+    h += '<h2>' + esc(c.title) + '</h2><p class="sub">' + esc(c.subtitle || '') + '</p>';
+    h += (c.intro || []).map(function (s) { return '<p style="font-size:14px;line-height:1.75;color:#ded3bd;margin:6px 0">' + esc(s) + '</p>'; }).join('');
+    h += '<ol>' + (c.stops || []).map(function (s, i) {
+      var d = docIdx[s.did] || {};
+      return '<li><b>' + esc(s.label || (d.t || '')) + '<span class="did">' + esc(s.did) + '</span></b>' +
+        '<p>' + esc(s.why || '') + '</p>' +
+        '<button type="button" class="go" data-goto="' + esc(s.did) + '">이 문서 도슨트 보기 →</button></li>';
+    }).join('') + '</ol>';
+    if (c.ask) h += '<p class="cf"><b>마지막 질문.</b> ' + esc(c.ask) + '</p>';
+    if (c['for']) h += '<p class="cf"><b>이런 분께.</b> ' + esc(c['for']) + '</p>';
+    box.innerHTML = h; box.classList.add('on');
+    $('cClose').addEventListener('click', closeCourse);
+    box.querySelectorAll('[data-goto]').forEach(function (b) {
+      b.addEventListener('click', function () { gotoDoc(b.getAttribute('data-goto')); });
+    });
+    renderCourses();
+    if (history.replaceState) history.replaceState(null, '', '?' + qs());
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function closeCourse() {
+    state.course = null; $('course').classList.remove('on'); $('course').innerHTML = '';
+    renderCourses();
+    if (history.replaceState) history.replaceState(null, '', '?' + qs());
+  }
+
+  function gotoDoc(id) {
+    var ep = id.split('#')[0];
+    state.tag = null; state.q = ''; $('q').value = '';
+    paintTags();
+    state.open[ep] = true;
+    if (state.course) { $('course').classList.remove('on'); var c = state.course; state.course = null; renderCourses(); }
+    render();
+    var card = document.querySelector('.ec[data-ep="' + ep + '"]');
+    if (card) {
+      card.classList.add('hl');
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var d = document.getElementById('d-' + id.replace(/[#.]/g, '-'));
+      if (d) { d.scrollIntoView({ behavior: 'smooth', block: 'center' }); d.style.outline = '2px solid var(--gold)'; setTimeout(function () { d.style.outline = ''; }, 2200); }
+    }
+  }
+
+  function boot() {
+    var params = new URLSearchParams(location.search);
+    var hash = (location.hash || '').replace(/^#/, '');
+    if (hash.indexOf('=') > 0) { new URLSearchParams(hash).forEach(function (v, k) { if (!params.get(k)) params.set(k, v); }); }
+    if (params.get('lang') === 'en') state.lang = 'en';
+    Promise.all([
+      getJSON('data/opus55_docent.json'), getJSON('data/opus55_en.json'), getJSON('data/opus55_courses.json')
+    ]).then(function (res) {
+      DOC = res[0]; EN = res[1] || { episodes: {} }; CO = res[2] || { courses: [] };
+      if (!DOC || !DOC.documents) {
+        $('counts').textContent = '해설 데이터를 불러오지 못했습니다';
+        $('grid').innerHTML = '<p class="empty">data/opus55_docent.json을 불러오지 못했습니다. <a href="data/opus55_docent.json">JSON으로 보기</a></p>';
+        return;
+      }
+      Object.keys(DOC.documents).forEach(function (k) { docIdx[k] = DOC.documents[k]; });
+      var tc = {};
+      Object.keys(docIdx).forEach(function (k) { docIdx[k].g.forEach(function (t) { tc[t] = (tc[t] || 0) + 1; }); });
+      var order = '혼인 가족 상속 세금 계약 소송 관직 과거 유배 제주 여성 노비 토지 시장 편지 효도 나눔 재난 교육 의례 신앙 군사'.split(' ');
+      DOC.meta.tag_counts = {}; order.forEach(function (t) { if (tc[t]) DOC.meta.tag_counts[t] = tc[t]; });
+      paintTags();
+      renderCourses();
+      if (params.get('tag')) state.tag = params.get('tag');
+      if (params.get('q')) { state.q = params.get('q'); $('q').value = state.q; }
+      setLang(state.lang);
+      if (params.get('course')) openCourse(params.get('course'));
+      if (params.get('ep')) {
+        var ep = 'EP.' + String(params.get('ep')).padStart(2, '0');
+        state.open[ep] = true; render();
+        var c = document.querySelector('.ec[data-ep="' + ep + '"]'); if (c) c.scrollIntoView({ block: 'start' });
+      }
+      if (params.get('id')) gotoDoc(params.get('id'));
+    });
+    $('btnKo').addEventListener('click', function () { setLang('ko'); });
+    $('btnEn').addEventListener('click', function () { setLang('en'); });
+    var t = null;
+    $('q').addEventListener('input', function (e) {
+      clearTimeout(t);
+      t = setTimeout(function () { state.q = e.target.value; render(); }, 160);
+    });
+  }
+  window.AT_DOCENT = { state: state, docs: function () { return DOC; } };
+  boot();
+})();
+</script>
+</body>
+</html>
