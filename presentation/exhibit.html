@@ -590,7 +590,7 @@ footer b{color:var(--dim)}
       state.holder = null; state.tag = null; state.q = '';
       if ($('q')) $('q').value = '';
       paintTags(); paintRepos(); render();
-      if (history.replaceState) history.replaceState(null, '', location.pathname);
+      if (history.replaceState) history.replaceState(null, '', qs() ? '?' + qs() : location.pathname);
     });
   }
 
