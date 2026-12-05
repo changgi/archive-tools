@@ -2606,7 +2606,7 @@ function search(v) {
 function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
 /* ── Opus 5.5 · 726건 쉬운 1분 도슨트 · KO/EN · 테마 코스 ─────────────── */
-const DC = { data: null, en: null, co: null, lang: 'ko' };
+const DC = { data: null, en: null, co: null, ex: null, lang: 'ko' };
 const DCP = {};
 function dcGet(u) {
   if (!DCP[u]) DCP[u] = fetch(u, { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -2614,14 +2614,22 @@ function dcGet(u) {
 }
 function dcReady() {
   if (DC.data) return Promise.resolve(true);
-  return Promise.all([dcGet('data/opus55_docent.json?v=20261205b'), dcGet('data/opus55_en.json?v=20261205b'), dcGet('data/opus55_courses.json?v=20261205b')])
-    .then((a) => { DC.data = a[0]; DC.en = a[1]; DC.co = a[2]; return !!(a[0] && a[0].documents); });
+  return Promise.all([dcGet('data/opus55_docent.json?v=20261205b'), dcGet('data/opus55_en.json?v=20261205b'), dcGet('data/opus55_courses.json?v=20261205b'), dcGet('data/opus55_exhibits.json?v=20261205c')])
+    .then((a) => { DC.data = a[0]; DC.en = a[1]; DC.co = a[2]; DC.ex = a[3]; return !!(a[0] && a[0].documents); });
 }
 function dcEp(it) { return it && it.ep != null ? 'EP.' + String(it.ep).padStart(2, '0') : ''; }
+/* 번호 전 기획 예시 전시 3편(726건 본편 코퍼스 밖) — 따로 만든 전시 단위 도슨트 */
+function dcExKey(it) {
+  if (!it || it.ep != null || !DC.ex || !DC.ex.exhibits) return '';
+  if (DC.ex.exhibits[it.id]) return it.id;
+  if (it.folder && DC.ex.exhibits[it.folder]) return it.folder;
+  return '';
+}
 function dcRender(it) {
   const box = $('cDocent'); if (!box) return;
   const ep = dcEp(it);
-  if (!ep) { box.hidden = true; box.innerHTML = ''; return; }
+  const exKnown = !!(DC.ex && DC.ex.exhibits && (DC.ex.exhibits[it.id] || (it.folder && DC.ex.exhibits[it.folder])));
+  if (!ep && DC.ex && !exKnown) { box.hidden = true; box.innerHTML = ''; return; }
   box.hidden = false;
   box.innerHTML = '<div class="dch"><h4>🎧 쉬운 1분 도슨트 · Opus 5.5</h4>' +
     '<button class="lg" type="button" id="dcLang" aria-pressed="' + (DC.lang === 'en') + '">' + (DC.lang === 'en' ? '한국어' : 'EN') + '</button></div>' +
@@ -2638,6 +2646,20 @@ function dcPaint(it) {
   const ep = dcEp(it), info = DC.data && DC.data.episodes && DC.data.episodes[ep];
   const btn = '<div class="dch"><h4>🎧 쉬운 1분 도슨트 · Opus 5.5</h4>' +
     '<button class="lg" type="button" id="dcLang" aria-pressed="' + (DC.lang === 'en') + '">' + (DC.lang === 'en' ? '한국어' : 'EN') + '</button></div>';
+  const exKey = dcExKey(it);
+  if (!info && exKey) {
+    const ex = DC.ex.exhibits[exKey];
+    let h = '<div class="dch"><h4>🎧 쉬운 1분 도슨트 · Opus 5.5</h4></div>';
+    if ((ex.tags || []).length) h += '<div class="tg">' + ex.tags.map((t) => '<a href="exhibit.html?tag=' + encodeURIComponent(t) + '">#' + esc(t) + '</a>').join('') + '</div>';
+    h += '<div class="d"><b>' + esc(ex.title) + '</b><p>' + (ex.easy || []).map(esc).join(' ') + '</p>' +
+      (ex.point ? '<p class="pt">👀 ' + esc(ex.point) + '</p>' : '') +
+      (ex.ask ? '<p class="qk"><b>Q.</b> ' + esc(ex.ask) + '</p>' : '') + '</div>';
+    h += '<p style="font-size:12px;color:#a99d86;margin:6px 0 0">이 전시는 번호 전 기획 예시(203편 중 3편)라 726건 본편과 따로 해설했습니다.</p>';
+    h += '<div class="co"><a href="' + esc(ex.exhibit || ('../examples/' + exKey + '/exhibit.html')) + '">전시 웹페이지 ↗</a>' +
+      '<a href="../examples/' + esc(exKey) + '/handout.html">수업 활동지 ↗</a></div>';
+    box.innerHTML = h;
+    return;
+  }
   if (!info) {
     box.innerHTML = btn + '<p style="font-size:12.5px;color:#a99d86;margin:0">이 편은 726건 도슨트 범위 밖입니다. <a class="go" href="exhibit.html">도슨트 전시관 →</a></p>';
     box.querySelector('#dcLang').onclick = () => { DC.lang = DC.lang === 'en' ? 'ko' : 'en'; dcPaint(it); };

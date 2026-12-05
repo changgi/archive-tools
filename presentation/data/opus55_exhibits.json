@@ -1,0 +1,82 @@
+{
+ "meta": {
+  "title": "고문서 한 장 — 별도 전시 3편 쉬운 1분 도슨트",
+  "model": "claude-opus-5-5",
+  "agent": "archive-tools-7cf830.agent.be-myagent.ai (Be My Agent Builder v1.0, live)",
+  "generated_at": "2026-12-05",
+  "calls": 3,
+  "note": "번호 전 기획 예시 전시(203편 중 3편)는 726건 본편 코퍼스 밖이라, 편 단위 해설을 따로 만들었습니다. 전시마다 claude-opus-5-5가 curation_episode(폴더 이름)와 curation_item(자료ID)을 실제로 호출해 쓴 초안이며, 3콜을 썼습니다. 판독·번역은 사람 대조 전 초안이고 □는 그대로 두었습니다.",
+  "tag_note": "태그는 본편 22종 일상 태그 가운데 전시 문서에 맞는 것만 골랐습니다."
+ },
+ "exhibits": {
+  "dongchundang-songjungil": {
+   "title": "임금의 글로 따라가는 송준길의 생애",
+   "easy": [
+    "송준길이 평생 받은 문서를 모았어요. 벼슬을 내리는 임명장, 그가 올린 글에 대한 임금의 답, 임금이 직접 보낸 글이 있어요.",
+    "이 글들은 임금이 썼어요. 송준길에게 벼슬을 주고, 고향 쪽에 성묘하러 가려던 그를 곁에 붙잡아 두려고 직접 써 보냈어요.",
+    "한 달 넘게 조정에 나오지 못한 신하를 날마다 기다렸다는 임금의 글은 오늘 우리가 보내는 안부 편지와 많이 닮았어요."
+   ],
+   "tags": [
+    "관직",
+    "편지",
+    "효도",
+    "의례"
+   ],
+   "point": "1658년 임명장(#2)에서 송준길 이름과 '순치 15년 5월 □일' 날짜를 찾고, 날짜 위에 찍힌 임금 도장을 눈여겨보세요.",
+   "ask": "임금이 이렇게 붙잡을 만큼 꼭 필요한 사람이 된다는 건 어떤 마음일까요?",
+   "read": [
+    "dongchundang-songjungil#2",
+    "dongchundang-songjungil#3",
+    "dongchundang-songjungil#5"
+   ],
+   "folder": "dongchundang-songjungil",
+   "exhibit": "https://changgi.github.io/archive-tools/examples/dongchundang-songjungil/exhibit.html"
+  },
+  "dongchundang-marriage": {
+   "title": "혼인과 호적으로 보는 한 집안의 살림 이야기",
+   "easy": [
+    "1660년 혼인 약속 문서부터 1825년 식구를 관청에 알린 호적 서류까지, 한 집안이 간직한 종이 8장을 모았습니다.",
+    "1660년 나성두는 혼인을 허락하는 답장을 썼고, 고을 원님은 식구를 확인해 도장 찍은 증명서를 내주었습니다.",
+    "결혼 소식을 주고받고 주민등록등본을 떼는 오늘처럼, 옛사람도 가족이 생기고 바뀔 때마다 종이에 기록을 남겼습니다."
+   ],
+   "tags": [
+    "혼인",
+    "가족",
+    "노비",
+    "의례"
+   ],
+   "point": "1697년 호적 증명서 왼쪽 위의 '현감' 직함과 서명, 그리고 큰 관청 도장을 찾으면 나라가 내준 문서임을 알 수 있어요.",
+   "ask": "우리 집의 지금 모습을 종이 한 장에 남긴다면 무엇을 적고 싶나요?",
+   "read": [
+    "dongchundang-marriage#1",
+    "dongchundang-marriage#4",
+    "dongchundang-marriage#7"
+   ],
+   "folder": "dongchundang-marriage",
+   "exhibit": "https://changgi.github.io/archive-tools/examples/dongchundang-marriage/exhibit.html"
+  },
+  "yuhoedang-land": {
+   "title": "땅과 관청 사이 — 문서로 보는 집안 살림",
+   "easy": [
+    "1695년부터 1843년까지 땅과 노비를 사고판 계약서와 관청끼리 주고받은 보고 문서 8건을 모았어요.",
+    "땅이나 노비를 판 사람과 증인들이 이름과 손마디 그림을 남겼어요. 나중에 딴말이 나오면 이 문서로 관청에서 바로잡으려 했어요.",
+    "오늘 집을 사고팔 때 계약서에 서명하는 것처럼, 그때도 집안 살림은 늘 관청과 맞닿아 있었어요."
+   ],
+   "tags": [
+    "토지",
+    "노비",
+    "계약",
+    "관직"
+   ],
+   "point": "1695년 땅 매매 계약서(yuhoedang-land#1) 끝에서 땅을 판 이태복과 증인 형제가 이름 옆에 손마디 모양을 그려 넣은 서명을 찾아보세요.",
+   "ask": "사람을 재산처럼 사고판 계약서를 보면 어떤 생각이 드나요?",
+   "read": [
+    "yuhoedang-land#1",
+    "yuhoedang-land#3",
+    "yuhoedang-land#7"
+   ],
+   "folder": "yuhoedang-land",
+   "exhibit": "https://changgi.github.io/archive-tools/examples/yuhoedang-land/exhibit.html"
+  }
+ }
+}
