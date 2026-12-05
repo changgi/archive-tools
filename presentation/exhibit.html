@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>도슨트 전시관 — 고문서 726건, 1분 해설 · 교사·학생 모드 · 1,256어휘 돋보기 · 수업용 활동지(.doc)</title>
-<meta name="description" content="한문을 몰라도 1분이면 읽히는 고문서 726건의 쉬운 해설. 교사·학생 모드(학생 눈높이 설명·4지선다 퀴즈·교사 발문), 소장처 131곳 브리핑, 문서마다 어휘·제도 돋보기, 일상 키워드(혼인·세금·계약·유배·제주)로 찾고, 테마 관람 코스 20선으로 걷고, 한/영으로 전환합니다.">
+<title>도슨트 전시관 — 고문서 726건, 1분 해설 · 시대·유형·소장처 분포 · 코스 수업 패키지(.doc)</title>
+<meta name="description" content="한문을 몰라도 1분이면 읽히는 고문서 726건의 쉬운 해설. 726건 전체와 지금 화면의 시대·문서유형·소장처 분포 막대, 교사·학생 모드(학생 눈높이 설명·4지선다 퀴즈·교사 발문), 소장처 131곳 브리핑, 어휘·제도 돋보기, 일상 키워드(혼인·세금·계약·유배·제주), 테마 관람 코스 20선과 코스 수업 패키지(.doc), 한/영 전환.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="도슨트 전시관 — 고문서 726건, 1분 해설">
 <meta property="og:description" content="726건 전수 쉬운 도슨트 · 일상 태그 22종 · 테마 코스 20선 · KO/EN — Claude Opus 5.5가 문서를 실제로 읽고 쓴 해설">
@@ -178,6 +178,45 @@ main{padding:18px 20px 80px;min-width:0}
 #course li .go{font-size:12px;color:var(--gold);background:none;border:0;padding:4px 0 0;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
 #course .cf{margin-top:12px;font-size:13.5px;color:#cfc3ab;line-height:1.7}
 #course .cf b{color:var(--gold)}
+#course .cdoc{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px;padding-top:14px;border-top:1px dashed #3a3020}
+#course .cdoc button{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--gold);background:#2b2114;color:#f0d9ab;border-radius:12px;padding:10px 15px;cursor:pointer}
+#course .cdoc button:hover{background:#3a2c18}
+#course .cdoc button[disabled]{opacity:.5;cursor:not-allowed}
+#course .cdoc .hint{font-size:12px;color:#9c907a;line-height:1.6;flex:1 1 260px;min-width:0}
+/* 📊 726건 분포 */
+#distCard{width:calc(100% - 36px);max-width:1560px;margin:14px auto 0;border:1px solid #3d3324;border-radius:16px;background:linear-gradient(180deg,#201a13,#191510);padding:16px 18px 14px}
+#distCard .dh{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+#distCard .dk{font-size:11px;color:#1a150e;background:var(--gold);border-radius:11px;padding:2px 8px;font-weight:700;white-space:nowrap}
+#distCard h2{font-family:'Noto Serif KR',serif;font-size:19px;margin:0;line-height:1.3}
+#distCard .dnow{font-size:12px;color:var(--dim);margin-left:auto;white-space:nowrap}
+#distCard .dnow b{color:var(--gold2)}
+#distCard .dreset{font:inherit;font-size:11.5px;color:#cfc3ab;background:none;border:1px solid var(--line);border-radius:13px;padding:3px 9px;cursor:pointer;white-space:nowrap}
+#distCard .dreset:hover{border-color:var(--gold);color:var(--gold2)}
+.dnum{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 2px;font-size:12px;color:#b9ae95}
+.dnum span{border:1px solid #352c1f;border-radius:12px;padding:2px 9px;background:#1b1710;white-space:nowrap}
+.dnum b{color:var(--gold2);font-weight:700}
+.drow{margin-top:11px}
+.drow .dt{display:flex;gap:7px;align-items:baseline;font-size:12px;color:var(--gold);letter-spacing:.06em;font-weight:700;margin:0 0 5px}
+.drow .dt em{font-style:normal;font-size:11px;color:#8d8471;letter-spacing:0;font-weight:400}
+.dbar{display:flex;height:24px;border-radius:8px;overflow:hidden;border:1px solid #3a3020;background:#141110}
+.dbar span{display:block;height:100%;min-width:2px;box-shadow:inset -1px 0 0 rgba(0,0,0,.18)}
+.dbar span:hover{filter:brightness(1.18)}
+.dlegend{display:flex;flex-wrap:wrap;gap:3px 11px;margin:6px 0 0;font-size:11.5px;color:#b9ae95;line-height:1.6}
+.dlegend span{white-space:nowrap}
+.dlegend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.dlegend b{color:#efe4cc;font-weight:600}
+.dlegend em{font-style:normal;color:#8d8471}
+.dsum{font-size:12.5px;color:#a99d86;line-height:1.65;margin:11px 0 0;padding-top:9px;border-top:1px dashed #352c1f}
+.dsum b{color:var(--gold2);font-weight:600}
+.dempty{font-size:13px;color:#8d8471;padding:8px 0 2px}
+@media (max-width:900px){
+  #distCard{width:calc(100% - 24px);margin:10px auto 0;padding:14px 13px 12px}
+  #distCard h2{font-size:17px}
+  #distCard .dnow{margin-left:0;flex-basis:100%}
+  .dbar{height:20px}
+  .dlegend{font-size:11px;gap:2px 9px}
+  #course .cdoc button{flex:1 1 100%}
+}
 .empty{padding:40px 10px;color:var(--dim);font-size:14px}
 footer{border-top:1px solid var(--line);padding:18px 20px 34px;color:#8d8471;font-size:12.5px;line-height:1.7}
 footer b{color:var(--dim)}
@@ -221,6 +260,8 @@ footer b{color:var(--dim)}
   </nav>
 </header>
 
+<section id="distCard"></section>
+
 <div class="wrap">
   <aside id="rail">
     <h2>찾기</h2>
@@ -242,11 +283,13 @@ footer b{color:var(--dim)}
     <p class="lead" id="lead">
       한문을 몰라도 1분이면 읽히는 전시입니다. 문서마다 <b>세 문장 해설</b>과 <b>관람 포인트</b>,
       관람객에게 던지는 <b>질문 하나</b>가 붙어 있습니다. 혼인·세금·계약·유배처럼 내 일상의 말로 찾아보세요.
+      맨 위 <b>📊 726건 분포 막대</b>는 지금 화면에 걸린 필터(소장처·키워드·검색어)에 맞춰 시대·문서유형·소장처 비율을 다시 셉니다.
       위의 <b>🎓 교사·학생 모드</b>를 켜면 편마다 <b>학생 눈높이 설명 · 4지선다 퀴즈 · 교사 발문</b>이 열리고,
       왼쪽 <b>소장처 131곳</b>을 고르면 그 집안이 간직해 온 문서와 <b>관람 포인트</b>를 먼저 보여 줍니다.
       왼쪽 <b>🔍 어휘·한자 돋보기</b>에서는 고문서 <b>1,256개 어휘</b>를 한글·漢字·뜻풀이로 한 번에 찾고, 그 자리에서 그 편의
       <b>1분 체험실</b>로 갑니다. 위의 <b>📚 활동지</b>를 누르면 고른 편·테마 코스로 <b>학생용 활동지</b>와 <b>교사용 해설·정답지</b>
-      (<code>.doc</code> · A4 공문서형)를 그 자리에서 내려받습니다.
+      (<code>.doc</code> · A4 공문서형)를 그 자리에서 내려받고, <b>테마 코스</b>를 열면 그 코스의 <b>개요·수록 문서·1분 도슨트·학생용 퀴즈·교사용 발문</b>을 한 파일로 묶은
+      <b>📦 코스 수업 패키지(.doc)</b>도 받을 수 있습니다.
     </p>
     <div class="meta" id="meta"></div>
     <section id="repoCard" aria-live="polite"></section>
@@ -268,7 +311,7 @@ footer b{color:var(--dim)}
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var DOC = null, EN = null, CO = null, docIdx = {}, enIdx = {};
-  var EDU = null, GLOS = null, REPO = null;
+  var EDU = null, GLOS = null, REPO = null, DIST = null, DIST_TRIED = false;
   var state = { lang: 'ko', tag: null, q: '', course: null, open: {}, mode: 'visit', holder: null, gq: '', gkind: null,
     ws: { open: false, scope: 'view', n: 3, course: null } };
 
@@ -392,6 +435,7 @@ footer b{color:var(--dim)}
   function render() {
     var eps = visibleEps();
     renderRepo();
+    renderDist(eps);
     $('grid').innerHTML = eps.map(cardHtml).join('');
     $('empty').hidden = eps.length > 0;
     var docs = 0;
@@ -450,6 +494,103 @@ footer b{color:var(--dim)}
         var on = box.classList.toggle('on');
         b.setAttribute('aria-expanded', String(on));
       });
+    });
+  }
+
+  // ── 📊 726건 코퍼스 시대·유형·소장처 분포 ─────────────────────────────
+  //    data/opus55_distribution.json 의 문서별 [시대, 유형, 소장처, 연도]를
+  //    지금 화면의 문서 목록에만 대어 다시 센다. 필터를 바꾸면 막대도 바뀐다.
+  var DCOL = {
+    era: ['#8a6a37', '#c4964a', '#e0bb7a', '#7faa63', '#5b8fa8', '#6b6257'],
+    grp: ['#c4964a', '#7faa63', '#5b8fa8', '#b06a5a', '#8d6e9e', '#d9a05b', '#6f8f7a', '#a8a05c', '#5f5a52'],
+    holder: ['#c4964a', '#8d6e9e', '#5b8fa8', '#7faa63', '#b06a5a', '#d9a05b', '#6b6257']
+  };
+  function pctTxt(n, t) { var p = t ? (n / t * 100) : 0; return (p >= 10 ? p.toFixed(0) : p.toFixed(1)) + '%'; }
+  function distIds(eps) {
+    var out = [];
+    eps.forEach(function (ep) { out = out.concat(docsOf(ep, state.tag)); });
+    return out;
+  }
+  function dbarHtml(segs, colors, total, label) {
+    var aria = label + ' — ' + segs.filter(function (s) { return s.c; }).map(function (s) { return s.n + ' ' + s.c + '건 ' + pctTxt(s.c, total); }).join(', ');
+    var h = '<div class="dbar" role="img" aria-label="' + esc(aria) + '">';
+    segs.forEach(function (s, i) {
+      if (!s.c) return;
+      h += '<span style="flex:' + s.c + ' 1 0;background:' + colors[i] + '" title="' + esc(s.n + ' · ' + s.c + '건 · ' + pctTxt(s.c, total)) + '"></span>';
+    });
+    return h + '</div>';
+  }
+  function dlegendHtml(segs, colors, total) {
+    return '<div class="dlegend">' + segs.map(function (s, i) {
+      if (!s.c) return '';
+      return '<span><i style="background:' + colors[i] + '"></i>' + esc(s.n) + ' <b>' + nfmt(s.c) + '</b> <em>' + pctTxt(s.c, total) + '</em></span>';
+    }).join('') + '</div>';
+  }
+  function renderDist(eps) {
+    var box = $('distCard'); if (!box) return;
+    if (!DIST || !DIST.docs) {
+      box.innerHTML = '<div class="dempty">' + (DIST_TRIED ? '📊 분포 데이터를 불러오지 못했습니다 — 잠시 뒤 새로 고쳐 보세요.' : '📊 분포 데이터를 불러오는 중…') + '</div>';
+      return;
+    }
+    var ids = distIds(eps), total = ids.length;
+    var filtered = !!(state.holder || state.tag || String(state.q || '').trim());
+    var era = [], grp = [], hold = {}, tset = {}, years = [];
+    (DIST.eras || []).forEach(function (e) { era.push({ n: e.label, c: 0 }); });
+    (DIST.groups || []).forEach(function (g) { grp.push({ n: g.label, c: 0 }); });
+    ids.forEach(function (id) {
+      var v = DIST.docs[id]; if (!v) return;
+      if (era[v[0]]) era[v[0]].c++;
+      var ty = (DIST.types || [])[v[1]];
+      if (ty) { tset[v[1]] = 1; if (grp[ty.g]) grp[ty.g].c++; }
+      if (v[3]) years.push(v[3]);
+      hold[v[2]] = (hold[v[2]] || 0) + 1;
+    });
+    var nTypes = Object.keys(tset).length;
+    var ymin = years.length ? Math.min.apply(null, years) : 0;
+    var ymax = years.length ? Math.max.apply(null, years) : 0;
+    var hk = Object.keys(hold).map(function (k) { return { i: +k, n: ((DIST.holders || [])[+k] || {}).n || '소장처 미상', c: hold[k] }; })
+      .sort(function (a, b) { return b.c - a.c; });
+    var holdSegs = hk.slice(0, 6).map(function (x) { return { n: x.n, c: x.c }; });
+    var restN = hk.length > 6 ? hk.slice(6).reduce(function (s, x) { return s + x.c; }, 0) : 0;
+    if (restN) holdSegs.push({ n: '나머지 ' + (hk.length - 6) + '곳', c: restN });
+
+    var m = DIST.meta || {};
+    var h = '<div class="dh"><span class="dk">📊 코퍼스 분포</span><h2>726건 고문서 — 시대 · 유형 · 소장처</h2>' +
+      '<span class="dnow">' + (filtered ? '지금 화면 <b>' + eps.length + '편 · ' + nfmt(total) + '건</b> 기준' : '전체 <b>' + nfmt(m.documents || 726) + '건</b> 기준') +
+      (filtered ? ' <button type="button" class="dreset" id="dReset">전체 726건으로</button>' : '') + '</span></div>';
+    h += '<div class="dnum"><span>' + (filtered ? '지금 화면' : '문서') + ' <b>' + nfmt(total) + '</b>건</span>' +
+      '<span>편 <b>' + (filtered ? eps.length : nfmt(m.episodes || 200)) + '</b></span>' +
+      '<span>소장처 <b>' + nfmt(hk.length) + '</b>곳</span><span>문서유형 <b>' + nfmt(nTypes) + '</b>종 → <b>' + grp.filter(function (g) { return g.c; }).length + '</b>계열</span>' +
+      '<span>연대 <b>' + (years.length ? ymin + '–' + ymax : '—') + '</b></span>' +
+      '<span>연대 미상 <b>' + nfmt(era[5] ? era[5].c : 0) + '</b></span>' +
+      (filtered ? '<span>코퍼스 <b>726</b>건</span>' : '') + '</div>';
+
+    if (!total) {
+      h += '<p class="dempty">지금 조건에 맞는 문서가 없어 분포를 셀 수 없습니다. 필터를 풀어 보세요.</p>';
+      box.innerHTML = h; bindDist(); return;
+    }
+
+    h += '<div class="drow"><div class="dt">시대 <em>세기 경계 · 연대 미상</em></div>' +
+      dbarHtml(era, DCOL.era, total, '시대 분포') + dlegendHtml(era, DCOL.era, total) + '</div>';
+    h += '<div class="drow"><div class="dt">문서유형 <em>' + nfmt(nTypes) + '종 → ' + grp.filter(function (g) { return g.c; }).length + '계열</em></div>' +
+      dbarHtml(grp, DCOL.grp, total, '문서유형 분포') + dlegendHtml(grp, DCOL.grp, total) + '</div>';
+    h += '<div class="drow"><div class="dt">소장처 <em>' + nfmt(hk.length) + '곳' + (hk.length > 6 ? ' 가운데 상위 6곳' + (restN ? ' + 나머지 ' + (hk.length - 6) + '곳' : '') : ' 전체') + '</em></div>' +
+      dbarHtml(holdSegs, DCOL.holder, total, '소장처 분포') + dlegendHtml(holdSegs, DCOL.holder, total) + '</div>';
+
+    var te = era.slice().sort(function (a, b) { return b.c - a.c; })[0] || { n: '', c: 0 };
+    var tg = grp.slice().sort(function (a, b) { return b.c - a.c; })[0] || { n: '', c: 0 };
+    var th = hk[0] || { n: '', c: 0 };
+    h += '<p class="dsum">가장 많은 시대는 <b>' + esc(te.n) + ' ' + nfmt(te.c) + '건(' + pctTxt(te.c, total) + ')</b>, 유형은 <b>' + esc(tg.n) + ' ' + nfmt(tg.c) + '건(' + pctTxt(tg.c, total) + ')</b>, 소장처는 <b>' + esc(th.n) + ' ' + nfmt(th.c) + '건(' + pctTxt(th.c, total) + ')</b>입니다. 막대에 마우스를 올리면 건수와 비율이 보입니다.</p>';
+    box.innerHTML = h;
+    bindDist();
+  }
+  function bindDist() {
+    var r = $('dReset');
+    if (r) r.addEventListener('click', function () {
+      state.holder = null; state.tag = null; state.q = '';
+      if ($('q')) $('q').value = '';
+      paintTags(); paintRepos(); render();
+      if (history.replaceState) history.replaceState(null, '', location.pathname);
     });
   }
 
@@ -564,8 +705,11 @@ footer b{color:var(--dim)}
     }).join('') + '</ol>';
     if (c.ask) h += '<p class="cf"><b>마지막 질문.</b> ' + esc(c.ask) + '</p>';
     if (c['for']) h += '<p class="cf"><b>이런 분께.</b> ' + esc(c['for']) + '</p>';
+    h += '<div class="cdoc"><button type="button" id="courseDoc">📦 코스 큐레이션·수업 패키지 내려받기 (.doc)</button>' +
+      '<span class="hint">코스 개요 · 수록 고문서 목록 · 정거장별 1분 도슨트 · 학생용 퀴즈 · 교사용 정답·발문을 A4 한 파일로 묶습니다. 활동지와 같은 WordprocessingML 2003 · UTF-8 BOM이며 브라우저 안에서만 만들어 서버로 보내지 않습니다.</span></div>';
     box.innerHTML = h; box.classList.add('on');
     $('cClose').addEventListener('click', closeCourse);
+    var cb = $('courseDoc'); if (cb) cb.addEventListener('click', downloadCourseDoc);
     box.querySelectorAll('[data-goto]').forEach(function (b) {
       b.addEventListener('click', function () { gotoDoc(b.getAttribute('data-goto')); });
     });
@@ -1138,6 +1282,193 @@ footer b{color:var(--dim)}
     });
   }
 
+  // ── 📦 테마 코스 큐레이션·수업 패키지 (.doc) ────────────────────────────
+  //    코스 개요 + 수록 고문서 목록 + 정거장별 1분 도슨트 + 학생용 퀴즈
+  //    + 교사용 정답·발문을 A4 한 파일로. 활동지와 같은 WordprocessingML 2003
+  //    · UTF-8 BOM · 브라우저 로컬 Blob(서버 전송 0)입니다.
+  function distDocMeta(id) {
+    var v = DIST && DIST.docs && DIST.docs[id];
+    if (v) return {
+      year: v[3] || 0,
+      type: ((DIST.types || [])[v[1]] || {}).n || '',
+      holder: ((DIST.holders || [])[v[2]] || {}).n || ''
+    };
+    return { year: 0, type: '', holder: ((DOC.episodes[String(id).split('#')[0]] || {}).holder || '') };
+  }
+  function courseStops(c) {
+    return (c.stops || []).map(function (s) {
+      var did = String(s.did || ''), ep = did.split('#')[0];
+      return { did: did, ep: ep, label: s.label || '', why: s.why || '', it: DOC.episodes[ep] || {}, d: docIdx[did] || {} };
+    });
+  }
+  function wsec(text, page) {
+    return wp(wr(text, { b: 1, sz: 25, color: '241D13' }),
+      { before: 260, after: 90, line: 300, keep: 1, page: page ? 1 : 0, border: 'bottom', bcolor: 'C4964A', bsz: 8 });
+  }
+  function buildCourseWml(c) {
+    var D = wsDate();
+    var stops = courseStops(c);
+    var b = [];
+    var no = (c.no < 10 ? '0' : '') + c.no;
+    var hdr = [
+      ['문서번호', '고문서한장-코스패키지-' + D.ymd + '-' + no],
+      ['시행일', D.ko + ' (생성 ' + D.hm + ' KST)'],
+      ['제목', '테마 관람 코스 ' + no + '. ' + c.title + ' — 큐레이션·수업 패키지'],
+      ['범위', '정거장 ' + stops.length + ' · 고문서 ' + stops.length + '건 · 「고문서 한 장」 코퍼스 726건'],
+      ['대상', '중·고등학교 수업 · 도슨트 교육 · 가족 관람 사전 학습'],
+      ['안내', '해설·퀴즈·발문은 Claude Opus 5.5가 archive-tools 도구를 실제 호출해 쓴 초안입니다. 원문의 □는 훼손된 글자로 추정해 채우지 않았습니다. 4장은 학생 배포용, 5장은 교사용이니 나눠 주기 전에 5장을 덜어 내세요.']
+    ].map(function (r) { return [{ text: r[0], b: 1, align: 'center', shade: 'F2F2F2', sz: 18 }, { text: r[1], sz: 16 }]; });
+
+    b.push(wp(wr('고문서 한 장 · archive-tools', { sz: 17, color: '5A5A5A' }), { align: 'center', after: 30, line: 240 }));
+    b.push(wp(wr('테마 관람 코스 큐레이션 · 수업 패키지', { b: 1, sz: 33 }), { align: 'center', after: 20, line: 300 }));
+    b.push(wp(wr('코스 ' + no + '. ' + c.title, { b: 1, sz: 25, color: '7A5420' }), { align: 'center', after: 20, line: 290 }));
+    b.push(wp(wr(c.subtitle || '', { sz: 18, color: '404040' }), { align: 'center', after: 130, line: 260 }));
+    b.push(wtbl(hdr, [1500, 8138]));
+
+    // 1. 개요
+    b.push(wsec('1. 코스 개요'));
+    (c.intro || []).forEach(function (p) {
+      b.push(wp(wr(p, { sz: 18 }), { line: 290, after: 60, first: 200 }));
+    });
+    var ys = stops.map(function (s) { return distDocMeta(s.did).year; }).filter(function (y) { return y; });
+    var hs = {};
+    stops.forEach(function (s) { var hm = distDocMeta(s.did).holder; if (hm) hs[hm] = 1; });
+    var info = [
+      ['정거장', stops.length + '곳'],
+      ['수록 고문서', stops.length + '건'],
+      ['연대', ys.length ? (Math.min.apply(null, ys) + '–' + Math.max.apply(null, ys) + '년' + (ys.length < stops.length ? ' (연대 미상 ' + (stops.length - ys.length) + '건)' : '')) : '연대 미상'],
+      ['소장처', Object.keys(hs).length + '곳'],
+      ['이런 분께', c['for'] || ''],
+      ['마지막 질문', c.ask || '']
+    ].map(function (r) { return [{ text: r[0], b: 1, align: 'center', shade: 'F2F2F2', sz: 16 }, { text: r[1], sz: 17 }]; });
+    b.push(wp(wr('', { sz: 12 }), { after: 40 }));
+    b.push(wtbl(info, [1500, 8138]));
+
+    // 2. 수록 고문서 목록
+    b.push(wsec('2. 수록 고문서 목록', true));
+    b.push(wp(wr('코스의 정거장 순서대로 실었습니다. 전시관 주소에 ?id=' + (stops[0] ? stops[0].did : 'EP.01#1') + ' 처럼 문서 ID를 붙이면 그 문서의 도슨트로 바로 갑니다 — archive-tools-web.archives.ai.kr/presentation/exhibit.html', { sz: 15, color: '595959' }), { after: 80, line: 245 }));
+    var rows = [[
+      { text: '순번', b: 1, align: 'center', shade: 'F2F2F2', sz: 15 },
+      { text: '정거장', b: 1, align: 'center', shade: 'F2F2F2', sz: 15 },
+      { text: '편 · 자료', b: 1, align: 'center', shade: 'F2F2F2', sz: 15 },
+      { text: '문서', b: 1, align: 'center', shade: 'F2F2F2', sz: 15 },
+      { text: '연대 · 유형', b: 1, align: 'center', shade: 'F2F2F2', sz: 15 },
+      { text: '소장처', b: 1, align: 'center', shade: 'F2F2F2', sz: 15 }
+    ]];
+    stops.forEach(function (s, i) {
+      var m = distDocMeta(s.did);
+      rows.push([
+        { text: String(i + 1), align: 'center', sz: 15 },
+        { text: s.label, sz: 15 },
+        { text: s.ep + '  ' + (s.it.title || ''), sz: 15 },
+        { text: (s.d.t || s.did) + '  (' + s.did + ')', sz: 14 },
+        { text: (m.year ? m.year + '년 ' : '연대 미상 ') + (m.type || ''), sz: 14 },
+        { text: m.holder || '', sz: 13 }
+      ]);
+    });
+    b.push(wtbl(rows, [520, 1800, 2100, 2500, 1300, 1418]));
+
+    // 3. 정거장별 1분 도슨트
+    b.push(wsec('3. 정거장별 1분 도슨트 해설', true));
+    b.push(wp(wr('한문을 모르는 관람객에게 그대로 읽어 줄 수 있는 세 문장과, 함께 짚을 관람 포인트입니다.', { sz: 16, color: '505050' }), { after: 100, line: 250 }));
+    stops.forEach(function (s, i) {
+      var m = distDocMeta(s.did);
+      b.push(wp(wr('정거장 ' + (i + 1) + '  ' + (s.label || s.d.t || ''), { b: 1, sz: 22 }),
+        { before: 170, after: 40, line: 290, keep: 1, shade: 'EDEDED' }));
+      b.push(wp(wr('문서  ', { b: 1, sz: 16, color: '404040' }) + wr((s.d.t || s.did) + '  (' + s.did + ')', { sz: 17 }), { after: 20, line: 250 }));
+      b.push(wp(wr([m.year ? m.year + '년' : '연대 미상', m.type, m.holder ? '소장처 ' + m.holder : ''].filter(Boolean).join(' · '), { sz: 15, color: '595959' }), { after: 60, line: 240 }));
+      if (s.why) b.push(wp(wr('코스에서 보는 까닭  ', { b: 1, sz: 16, color: '7A5420' }) + wr(s.why, { sz: 17 }), { after: 60, line: 280, left: 120, shade: 'FAF6EC' }));
+      var ex = (s.d.e || []);
+      if (ex.length) b.push(wp(wr('1분 도슨트  ', { b: 1, sz: 16, color: '404040' }) + wr(ex.join(' '), { sz: 18 }), { after: 50, line: 290, left: 120 }));
+      if (s.d.p) b.push(wp(wr('관람 포인트  ', { b: 1, sz: 16, color: '404040' }) + wr(s.d.p, { sz: 17 }), { after: 50, line: 285, left: 120 }));
+      if (s.d.q) b.push(wp(wr('질문  ', { b: 1, sz: 16, color: '404040' }) + wr(s.d.q, { sz: 17 }), { after: 70, line: 285, left: 120 }));
+    });
+
+    // 퀴즈·발문은 편 단위 — 같은 편의 정거장이 둘 이상이면 한 번만 싣는다
+    var seen = {}, qs = [];
+    stops.forEach(function (s) {
+      if (seen[s.ep]) return;
+      seen[s.ep] = 1;
+      var e = (EDU && EDU.episodes && EDU.episodes[s.ep]) || {};
+      qs.push({ ep: s.ep, title: (DOC.episodes[s.ep] || {}).title || '', q: e.quiz || null, h: e.teacher_hook || null });
+    });
+
+    // 4. 학생용 퀴즈
+    b.push(wsec('4. 학생용 퀴즈', true));
+    b.push(wp(wr('정답과 해설은 5장(교사용)에 있습니다. 학생에게 나눌 때는 5장을 덜어 내세요.', { sz: 16, color: '505050' }), { after: 90, line: 250 }));
+    var qn = 0;
+    qs.forEach(function (x) {
+      if (!x.q || !x.q.question) return;
+      qn++;
+      b.push(wp(wr('Q' + qn + '. ', { b: 1, sz: 19 }) + wr(x.q.question, { sz: 19 }), { before: 100, after: 50, line: 285, keep: 1 }));
+      (x.q.options || []).forEach(function (o, oi) { b.push(wp(wr(OPT[oi] + ' ' + o, { sz: 18 }), { left: 260, after: 20, line: 265 })); });
+      b.push(wp(wr('답: (        )     이유도 한 줄로: ________________________________', { sz: 17 }), { before: 70, after: 40, line: 270 }));
+      b.push(wp(wr(' ', { sz: 12 }), { after: 20 }));
+    });
+    if (!qn) b.push(wp(wr('이 코스의 편에는 4지선다 퀴즈가 없습니다. 3장의 질문으로 이야기를 나눠 보세요.', { sz: 17, color: '595959' }), { after: 60 }));
+
+    // 5. 교사용 정답·발문
+    b.push(wsec('5. 교사용 — 정답 · 발문과 해설', true));
+    b.push(wp(wr('학생용 4장과 같은 순서입니다. 정답을 먼저 읽고 원문 이미지와 견주어 확인한 뒤 수업에 쓰세요.', { sz: 16, color: '505050' }), { after: 90, line: 250 }));
+    qn = 0;
+    qs.forEach(function (x) {
+      if (!x.q || !x.q.question) return;
+      qn++;
+      b.push(wp(wr('Q' + qn + '  ' + x.ep + ' 「' + x.title + '」', { b: 1, sz: 18 }), { before: 120, after: 40, line: 280, keep: 1, shade: 'EDEDED' }));
+      var ans = x.q.answer || 0;
+      b.push(wp(wr('정답  ' + (OPT[ans - 1] || '') + '  ' + ((x.q.options || [])[ans - 1] || ''), { b: 1, sz: 18, color: '1F4E79' }), { after: 30, line: 270, shade: 'EAF1F7' }));
+      if (x.q.explanation) b.push(wp(wr('해설  ', { b: 1, sz: 16, color: '404040' }) + wr(x.q.explanation, { sz: 17 }), { after: 60, line: 285, left: 120 }));
+      if (x.h && x.h.question) b.push(wp(wr('수업 도입 발문  ', { b: 1, sz: 16, color: '404040' }) + wr(x.h.question, { sz: 17 }), { after: 30, line: 285, left: 120 }));
+      if (x.h && x.h.context) b.push(wp(wr('문맥  ', { b: 1, sz: 15, color: '595959' }) + wr(x.h.context, { sz: 15, color: '505050' }), { after: 50, line: 265, left: 120 }));
+    });
+    if (c.ask) {
+      b.push(wp(wr('코스 전체 토론 발문', { b: 1, sz: 18 }), { before: 150, after: 40, line: 280, keep: 1 }));
+      b.push(wp(wr(c.ask, { sz: 18 }), { after: 40, line: 285, left: 120 }));
+      b.push(wp(wr('지도 포인트  정답은 하나가 아닙니다. 3장의 정거장 해설과 2장의 문서 목록을 다시 짚으며, 학생이 근거로 든 문서를 찾게 하세요.', { sz: 16, color: '404040' }), { after: 60, line: 275, left: 120, shade: 'F7F7F2' }));
+    }
+
+    b.push(wp(wr('', { sz: 14 }), { border: 'top', bcolor: '808080', before: 220, after: 50 }));
+    b.push(wp(wr('출처 · 고문서 이미지와 원문: 한국학중앙연구원 한국고문서자료관 소장·제공. 코스·해설·퀴즈: Claude Opus 5.5가 archive-tools 도구(curation_item·curation_episode·curation_search)를 실제 호출해 쓴 초안(2026-12-05)이며 사람이 원문과 대조하기 전입니다. 원문의 □는 고치지 않았습니다.', { sz: 14, color: '595959' }), { line: 225, after: 25 }));
+    b.push(wp(wr('이 파일은 브라우저 안에서 만들어졌습니다(서버 전송 없음) · archive-tools-web.archives.ai.kr/presentation/exhibit.html · 엮은이 Song Chang-gi · ' + D.ko + ' ' + D.hm + ' KST', { sz: 14, color: '808080' }), { line: 225 }));
+
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n' +
+      '<?mso-application progid="Word.Document"?>\r\n' +
+      '<w:wordDocument xmlns:w="http://schemas.microsoft.com/office/word/2003/wordml" xmlns:wx="http://schemas.microsoft.com/office/word/2003/auxHint" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:aml="http://schemas.microsoft.com/aml/2001/core" xml:space="preserve" w:macrosPresent="no" w:embeddedObjPresent="no" w:ocxPresent="no">' +
+      '<o:DocumentProperties><o:Title>' + xesc('테마 관람 코스 ' + no + '. ' + c.title + ' — 큐레이션·수업 패키지') + '</o:Title><o:Author>고문서 한 장 · archive-tools</o:Author><o:Company>archive-tools</o:Company><o:Description>archive-tools 테마 코스 수업 패키지 · ' + xesc(D.ko) + '</o:Description></o:DocumentProperties>' +
+      '<w:fonts><w:defaultFonts w:ascii="' + WFONT + '" w:h-ansi="' + WFONT + '" w:cs="' + WFONT + '" w:eastAsia="' + WFONT + '"/></w:fonts>' +
+      '<w:styles><w:style w:type="paragraph" w:default="on" w:styleId="Normal"><w:name w:val="Normal"/><w:pPr><w:widowControl w:val="off"/><w:spacing w:after="0" w:line="280" w:lineRule="auto"/><w:jc w:val="both"/></w:pPr><w:rPr><w:rFonts w:ascii="' + WFONT + '" w:h-ansi="' + WFONT + '" w:eastAsia="' + WFONT + '" w:cs="' + WFONT + '"/><w:sz w:val="20"/><w:sz-cs w:val="20"/></w:rPr></w:style></w:styles>' +
+      '<w:docPr><w:view w:val="print"/><w:zoom w:percent="100"/><w:doNotOptimizeForBrowser/></w:docPr>' +
+      '<w:body><wx:sect>' + b.join('') +
+      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/>' +
+      '<w:cols w:space="425"/><w:docGrid w:type="lines" w:linePitch="312"/></w:sectPr>' +
+      '</wx:sect></w:body></w:wordDocument>';
+  }
+  function courseFileName(c) {
+    var d = wsDate();
+    return ('고문서한장_코스수업패키지_코스' + (c.no < 10 ? '0' : '') + c.no + '_' + c.title + '_' + d.ymd + '.doc')
+      .replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '');
+  }
+  function downloadCourseDoc() {
+    var c = state.course, btn = $('courseDoc');
+    if (!c || !btn) return;
+    var old = btn.textContent;
+    btn.disabled = true; btn.textContent = '패키지를 만드는 중…';
+    try {
+      var xml = buildCourseWml(c);
+      var blob = new Blob(['\ufeff' + xml], { type: 'application/msword;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = courseFileName(c);
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
+      btn.textContent = '코스 패키지 저장됨 ✓';
+      setTimeout(function () { btn.disabled = false; btn.textContent = old; }, 2600);
+    } catch (e) {
+      btn.disabled = false; btn.textContent = old;
+      alert('코스 패키지를 만들지 못했습니다 — ' + (e && e.message ? e.message : '알 수 없는 이유'));
+    }
+  }
+
   function boot() {
     var params = new URLSearchParams(location.search);
     var hash = (location.hash || '').replace(/^#/, '');
@@ -1145,10 +1476,11 @@ footer b{color:var(--dim)}
     if (params.get('lang') === 'en') state.lang = 'en';
     Promise.all([
       getJSON('data/opus55_docent.json?v=20261205c'), getJSON('data/opus55_en.json?v=20261205c'), getJSON('data/opus55_courses.json?v=20261205c'),
-      getJSON('data/opus55_edu.json?v=20261205c'), getJSON('data/opus55_repos.json?v=20261205c'), getJSON('data/opus55_glossary.json?v=20261205c')
+      getJSON('data/opus55_edu.json?v=20261205c'), getJSON('data/opus55_repos.json?v=20261205c'), getJSON('data/opus55_glossary.json?v=20261205c'),
+      getJSON('data/opus55_distribution.json?v=20261205d')
     ]).then(function (res) {
       DOC = res[0]; EN = res[1] || { episodes: {} }; CO = res[2] || { courses: [] };
-      EDU = res[3] || null; REPO = res[4] || null; GLOS = res[5] || null;
+      EDU = res[3] || null; REPO = res[4] || null; GLOS = res[5] || null; DIST = res[6] || null; DIST_TRIED = true;
       if (!DOC || !DOC.documents) {
         $('counts').textContent = '해설 데이터를 불러오지 못했습니다';
         $('grid').innerHTML = '<p class="empty">data/opus55_docent.json을 불러오지 못했습니다. <a href="data/opus55_docent.json">JSON으로 보기</a></p>';
@@ -1193,7 +1525,7 @@ footer b{color:var(--dim)}
       t = setTimeout(function () { state.q = e.target.value; render(); }, 160);
     });
   }
-  window.AT_DOCENT = { state: state, docs: function () { return DOC; } };
+  window.AT_DOCENT = { state: state, docs: function () { return DOC; }, dist: function () { return DIST; } };
   boot();
 })();
 </script>
