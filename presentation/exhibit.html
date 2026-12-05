@@ -281,7 +281,7 @@ footer b{color:var(--dim)}
     state.tag = (state.tag === t) ? null : t;
     paintTags();
     render();
-    if (history.replaceState) history.replaceState(null, '', '?' + qs());
+    if (history.replaceState) history.replaceState(null, '', qs() ? '?' + qs() : location.pathname);
   }
 
   function paintTags() {
@@ -299,7 +299,7 @@ footer b{color:var(--dim)}
     $('btnKo').setAttribute('aria-pressed', String(l === 'ko'));
     $('btnEn').setAttribute('aria-pressed', String(l === 'en'));
     render();
-    if (history.replaceState) history.replaceState(null, '', '?' + qs());
+    if (history.replaceState) history.replaceState(null, '', qs() ? '?' + qs() : location.pathname);
   }
 
   function qs() {
@@ -345,14 +345,14 @@ footer b{color:var(--dim)}
       b.addEventListener('click', function () { gotoDoc(b.getAttribute('data-goto')); });
     });
     renderCourses();
-    if (history.replaceState) history.replaceState(null, '', '?' + qs());
+    if (history.replaceState) history.replaceState(null, '', qs() ? '?' + qs() : location.pathname);
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function closeCourse() {
     state.course = null; $('course').classList.remove('on'); $('course').innerHTML = '';
     renderCourses();
-    if (history.replaceState) history.replaceState(null, '', '?' + qs());
+    if (history.replaceState) history.replaceState(null, '', qs() ? '?' + qs() : location.pathname);
   }
 
   function gotoDoc(id) {
