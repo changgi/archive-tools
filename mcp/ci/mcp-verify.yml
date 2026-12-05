@@ -50,6 +50,11 @@ jobs:
       - name: 정적 검증 (수치 일치 · 참조 무결성 · 도구 12종 · 정직 UA)
         run: node mcp/scripts/ci-verify.mjs
 
+      # 저장소 파일만 보는 정적 검증으로는 "도구가 내보내는 주소가 열리는지"를 알 수 없다.
+      # 2026-12-06 이전까지 IIIF 캔버스 링크(`…/canvas/1`)가 모든 문서에서 404였는데 CI가 잡지 못했다.
+      - name: 도구가 내보내는 링크 8종 실측 (표본 20문서 × 8 = 160요청, HTTP 200)
+        run: node mcp/scripts/ci-links.mjs --sample 20
+
       - name: 의존성 설치
         working-directory: mcp
         run: npm ci --no-audit --no-fund

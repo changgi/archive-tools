@@ -1,0 +1,28 @@
+[운영 엔드포인트]  POST https://archive-tools-@@BUILDER@@.agent.be-myagent.ai/agent/v1/run
+ ※ 이 릴리즈: release @@RELEASE@@ (2026-12-@@DATEDAY@@ @@TIME@@ 배포) · 모델 claude-opus-5-5
+
+[인증]  HTTP 헤더  x-api-key: <아래 심사용 키>
+ · 키 범위: 이 에이전트 1개 · 만료 2027-03-04 · 레이트리밋 600회/분
+ · 문서·영상에는 키를 넣지 않았고, 이 칸에만 기재합니다(심사위원·운영사무국 열람).
+
+[심사용 키]  pk_prod_RPcLVFYiP5xFWcXt67o4egtEGeqdyUPf
+
+[상태 확인 — 인증 없이]
+ GET https://archive-tools-@@BUILDER@@.agent.be-myagent.ai/health
+ → {"status":"ok","ready":true,"release_id":"@@RELEASE@@"}
+
+[호출 예시 — 복사해서 그대로]
+ curl -sS -X POST https://archive-tools-@@BUILDER@@.agent.be-myagent.ai/agent/v1/run \
+   -H 'Content-Type: application/json' \
+   -H 'x-api-key: pk_prod_RPcLVFYiP5xFWcXt67o4egtEGeqdyUPf' \
+   -d '{"input_value":"조선시대 혼인 문서로 전시 자료 만들어 줘"}'
+
+ · 응답 본문 경로: outputs[0].outputs[0].results.message.data.text
+ · 실측 소요: 15~35초(도구 호출 포함) · 평균 응답 20~40KB
+ · 기획서 §5 시나리오 3종을 그대로 넣어 확인하실 수 있습니다.
+
+[이 에이전트가 쓰는 MCP 도구 서버 — 인증 없이 누구나]
+ POST https://archive-tools.archives.ai.kr/api/mcp  (MCP 2025-06-18 · Streamable HTTP · stateless · 도구 13종 전부 읽기 전용)
+ {"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}
+
+[2026-12-@@DATEDAY@@ 실호출 결과] 시나리오 1 → 도구 호출 후 '혼인' 27건, 서버 정렬 그대로 EP.162#2·EP.142#1·EP.57#1 제시 / EP.145#1 빈칸 → 防禦 0.82 근거 4건 / 링크 8종 HTTP 200.

@@ -3,9 +3,11 @@
 # 외부 자료·도구 사용 내역과 기존 작품 개선 내용 — 증빙·설명 자료
 
 > **작품명** 「고문서 한 장」 (archive-tools 원격 MCP 서버) · **팀 이름** 창기창기 (참가자 송창기 · 개인) · **접수번호** 0381
-> **출품** 「2026 비 마이 에이전트(Be My Agent)」 · **작성일** 2026-12-01 · **실측 갱신** 2026-12-04
-> **운영 엔드포인트** https://archive-tools-mcp.vercel.app/api/mcp · **공식 도메인** https://archive-tools.archives.ai.kr/api/mcp · **저장소** https://github.com/changgi/archive-tools
+> **출품** 「2026 비 마이 에이전트(Be My Agent)」 · **작성일** 2026-12-01 · **실측 갱신** 2026-12-06
+> **운영 엔드포인트** https://archive-tools-7cf830.agent.be-myagent.ai/agent/v1/run (빌더 배포본 · release `7cf83047-1370-46f1-b0dc-4749fa73cb73` · 인증 `x-api-key`, 값은 아레나 ③ 입력란) · **MCP 도구 서버** https://archive-tools.archives.ai.kr/api/mcp (인증 없음) · **저장소** https://github.com/changgi/archive-tools
 > **이 문서의 용도** 공식 기획(제안)서 양식 상단의 안내 — "외부 코드·데이터·도구 사용 내역과 기존 작품의 개선 내용은 증빙·설명 자료(PDF)로 따로 냅니다" — 에 대응하는 자료입니다.
+
+<!-- stats: 726|판독·번역 문서(건) ; 668,064|새로 쓴 한국어(자) ; 13|새로 만든 MCP 도구 ; 2,268|지원 크레딧 실호출 -->
 
 ---
 
@@ -17,7 +19,7 @@
 | **외부 코드·도구** | Node.js · Next.js · mcp-handler · zod · Vercel · GitHub Actions/Pages · Python · ffmpeg · Noto Sans KR — 모두 허용적 라이선스(MIT · Apache-2.0 · OFL)이며, 각 조건을 지켜 사용했습니다 |
 | **우리가 만든 것의 라이선스** | 코드 **MIT** · 해설 텍스트 **CC BY 4.0** · 고문서 이미지는 라이선스 대상 아님(소장처 문의) |
 | **기존 부분** | 2026-11-27 공모전 공고 **이전**(저장소 11-14 생성 ~ 11-25 마지막 커밋)에 이미 있던 것 — 203편 예시 전시물, 726건 판독·번역 데이터, 수집·생성·검증 도구 |
-| **이번에 개선한 부분** | 공고 **이후**(11-27~12-02, 66커밋)에 새로 만든 것 — 원격 MCP 서버 13도구, 203편 3D 가상 전시관, 아나모픽 3D 발표 웹·허브, 4분 드라마, 기획서·대본·지원서 |
+| **이번에 개선한 부분** | 공고 **이후**(11-27~12-06)에 새로 만든 것 — 원격 MCP 서버 13도구, 203편 3D 가상 전시관, 아나모픽 3D 발표 웹·허브, 4분 드라마, 지원 크레딧을 쓴 2,268건 전수 확장, 빌더 배포 에이전트와 시스템 프롬프트 3원칙, 기획서·대본·지원서 |
 | **구분의 핵심** | 기존은 **'읽어 둔 결과물'**, 이번은 **'그 결과물을 에이전트가 쓸 수 있게 만든 접점과 검증'** 입니다. 기존 데이터의 내용은 이번에 바꾸지 않았습니다 |
 
 ---
@@ -83,7 +85,7 @@
 
 **출처 표기 예** (저장소에 공개된 형식 그대로)
 
-> 「고문서 한 장」 판독 · 번역 — Song Chang-gi, https://changgi.github.io/archive-tools/examples/ (CC BY 4.0) · 원문 이미지: 한국학중앙연구원 한국고문서자료관 소장 · 제공
+> 「고문서 한 장」 판독 · 번역 — Song Chang-gi, https://archive-tools-web.archives.ai.kr/examples/ (CC BY 4.0) · 원문 이미지: 한국학중앙연구원 한국고문서자료관 소장 · 제공
 
 ---
 
@@ -118,6 +120,8 @@
 | 7 | **라이브 무결성·부하·퍼징 실측** | 사이트 전 파일 5,968개 · 내부 주소 1,966개 · 203편 전시 432쪽을 실제로 열어 확인(실패 0), 서버에 15병렬 부하와 비정상 요청 19종을 보내 504가 되던 자리 2건을 찾아 수리 | 커밋 `cc59e04d` · **2026-12-02** |
 | 8 | **13번째 도구 `curation_lacuna` — 읽지 못한 글자(□) 추정** | 훼손 빈칸에 후보 글자·신뢰도·근거·원문 이미지 주소를 붙이는 추론 엔진. 규칙 86종(관제·경전·투식·날짜·간지·연호·품계·증직·호구·단위) · 근거 9종(① 관용구·투식 ② 날짜·간지·관직·수량 정형 ③ 전거 ④ 코퍼스 748건 교차 ⑤ 원문 이미지 ⑥ 잔획·부수 단서 ⑦ 문서 내부 4중 대조 ⑧ 동일 편·문서 교차 ⑩ 국역·해제 대조) · 원문 □ 불변. 파이썬 판(스킬 패키지)과 자바스크립트 판(서버)이 748건 전 문서에서 같은 결과 | 커밋 `ccab8578`→`5935682` · **2026-12-02~04** |
 | 9 | **「읽지 못한 글자(□) 추정 체험관」** | `presentation/lacuna.html` — 심사위원이 발표 허브에서 바로 눌러 보는 실시간 체험 페이지. 방문자 브라우저가 운영 중인 MCP 엔드포인트의 `curation_lacuna`를 JSON-RPC로 직접 호출해 문맥 □와 앞뒤 글자·후보·신뢰도·근거·IIIF 원문 이미지를 렌더링(서버에 교차 출처 허용 헤더 추가) | **2026-12-02** |
+| 10 | **지원 크레딧 전수 확장 (2,268건 실호출)** | 빌더 에이전트(`claude-opus-5-5`)를 엔진으로 ① 200편 전수 해설(3줄 요약 600줄 · 수업 발문 400개) + 문서 270건 교차검증(470회) ② 726건 전수 도슨트(656,721B) · 영문 큐레이션 200편 · 테마 코스 20선(정거장 136곳)(987회) ③ 수업 패키지 200편 · 소장처 보리핑 131곳 · 어휘·제도 420건(용어 1,256개)(797회) — **실패 0건**, 공개 데이터 JSON 9종 2,909KB로 저장. 비용은 **457,534원(집행 76.3%)**, **142,466원(23.7%)을 심사·시연 여력으로 보존**(12-05 23:47 실측 잔액) | `presentation/data/opus55_*.json` · `presentation/credit-report.html` · **2026-12-05** |
+| 11 | **산출물 링크 404 수정과 재발 방지 검사 (v1.8.0 서버)** | `curation_item`이 내보내던 IIIF 캔버스 주소(`…/canvas/N`)가 매니페스트 내부 식별자여서 748건 전부 404였습니다. 캔버스의 실제 파일(`…/<편>/01.jpg`)로 바꾸고, 산출물 링크 8종을 표본 20문서×8=160요청으로 확인하는 CI 검사(`mcp/scripts/ci-links.mjs`)를 신설했습니다. 동시에 전시·활동지·카드뉴스·검토지·기록 링크를 공식 도메인(`archive-tools-web.archives.ai.kr`)으로 통일 | `mcp/lib/core.js` · `mcp/scripts/ci-links.mjs` · **2026-12-06** |
 
 **확인 방법** — 저장소의 커밋 목록에서 2026-11-27 이후 66개 커밋을 확인하실 수 있고, 1번은 운영 엔드포인트의 도구 목록(13종), 3·4·9번은 위 링크로 직접 열어 확인하실 수 있습니다. 7번의 실측값은 아래 9절과 `mcp/VERIFICATION.md` 10절에 그대로 남겼습니다.
 
@@ -135,10 +139,19 @@
 
 ## 8. 재현·확인 절차
 
-**① 서버가 살아 있는지 (도구 13종)**
+**① 에이전트·서버가 살아 있는지**
 
 ```
-POST https://archive-tools-mcp.vercel.app/api/mcp
+# 에이전트 (빌더 배포본 — 인증 없이 상태만 확인)
+GET https://archive-tools-7cf830.agent.be-myagent.ai/health
+→ {"status":"ok","ready":true,"release_id":"7cf83047-1370-46f1-b0dc-4749fa73cb73"}
+
+# 에이전트 호출 (심사용 키는 아레나 ③ 입력란)
+POST https://archive-tools-7cf830.agent.be-myagent.ai/agent/v1/run
+헤더 x-api-key: …
+
+# MCP 도구 서버 (인증 없음 · 누구나)
+POST https://archive-tools.archives.ai.kr/api/mcp
 {"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}
 → result.tools 13종 (curation_* 9 · aks_* 3 · health 1) · 전부 readOnly
 ```
@@ -151,11 +164,12 @@ POST https://archive-tools-mcp.vercel.app/api/mcp
 
 **③ 이번에 만든 확장**
 
-- 203편 3D 전시관: https://changgi.github.io/archive-tools/presentation/gallery-3d.html
-- 아나모픽 3D 발표: https://changgi.github.io/archive-tools/presentation/3d.html
-- 발표 허브: https://changgi.github.io/archive-tools/presentation/ · 공식 도메인 https://archive-tools-web.archives.ai.kr/presentation/
-- 빈칸(□) 추정 체험관: https://changgi.github.io/archive-tools/presentation/lacuna.html
-- 결과물 갤러리 203편: https://changgi.github.io/archive-tools/examples/
+- 203편 3D 전시관: https://archive-tools-web.archives.ai.kr/presentation/gallery-3d.html
+- 아나모픽 3D 발표: https://archive-tools-web.archives.ai.kr/presentation/3d.html
+- 발표 허브: https://archive-tools-web.archives.ai.kr/presentation/ (같은 파일이 changgi.github.io/archive-tools/presentation/ 에도 있습니다)
+- 빈칸(□) 추정 체험관: https://archive-tools-web.archives.ai.kr/presentation/lacuna.html
+- 크레딧 성과 리포트: https://archive-tools-web.archives.ai.kr/presentation/credit-report.html
+- 결과물 갤러리 203편: https://archive-tools-web.archives.ai.kr/examples/
 
 ---
 
@@ -300,11 +314,11 @@ POST https://archive-tools-mcp.vercel.app/api/mcp
 |---|---|
 | 팀 이름·소속이 양식과 같음 (창기창기 / 개인) | 확인 |
 | 작품명이 기획서·영상·엔드포인트에서 같음 (「고문서 한 장」) | 확인 |
-| 기획서에 비밀번호·API 키·토큰이 없음 | 확인 (인증 정보 자체가 불필요) |
-| 기획서의 수치가 v1.7.0 실측값과 일치 (726 · 131 · 763 · 258 · 빈칸 후보 373자리 · 높음 15 · 미해결 이유 383) — 2026-12-04 라이브 재확인 | 확인 |
+| 기획서에 비밀번호·API 키·토큰이 없음 | 확인 — 심사용 키는 공모전이 정한 아레나 ③ 입력란에만 있습니다(MCP 서버는 인증 없음) |
+| 기획서의 수치가 v1.7.0 실측값과 일치 (726 · 131 · 763 · 258 · 빈칸 후보 373자리 · 높음 15 · 미해결 이유 383) — 2026-12-06 라이브 재확인 | 확인 |
 | 시나리오 3종의 입력 문장이 그대로 들어 있고, 기대 결과가 실측값임 | 확인 |
 | 외부 데이터·도구 권리와 기존 작품 개선 구분을 이 PDF로 제출 | 확인 |
-| 아레나 제출 3/3 (기획서 · 시연 영상 · 운영 엔드포인트) | 2026-12-02 14:47 제출 완료 · 2026-12-04 기획서·증빙 PDF 교체 업로드 |
+| 아레나 제출 3/3 (기획서 · 시연 영상 · 운영 엔드포인트) | 2026-12-02 14:47 제출 완료 · 2026-12-04 19:26 영상 교체 · 2026-12-06 04:50경 기획서·증빙 최종 교체(운영 엔드포인트는 12-04 18:15 등록분 유지) |
 | 제출 마감(12-11 15:00)부터 결과 발표(12-21)까지 엔드포인트 유지·수정 금지 | 제출 후 유지 |
 
 — 「고문서 한 장」 · 팀 창기창기 · 증빙·설명 자료 끝 —
