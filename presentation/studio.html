@@ -317,6 +317,7 @@ details.guide pre{margin:6px 0 0;padding:9px 11px;border-radius:3px;background:#
 footer{margin-top:clamp(30px,5vw,48px);border-top:1px solid rgba(224,180,120,.14);padding-top:18px;
   font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;line-height:1.9}
 footer a{color:var(--paper-2);display:inline-block;min-height:28px;line-height:28px}
+footer .fbot{flex-basis:100%;font-size:11.5px;color:rgba(243,235,219,.5);margin-top:2px}
 footer a:hover{color:var(--gold-l)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -338,7 +339,14 @@ footer a:hover{color:var(--gold-l)}
   .sheet{padding:18px 16px 16px}
   .sheet figure{grid-template-columns:minmax(0,94px) minmax(0,1fr)}
   .navlinks{font-size:12px;gap:4px 10px}
-  .navlinks a{min-height:32px}
+  .navlinks a{min-height:44px}
+  footer a{min-height:44px;line-height:44px}
+}
+/* 390px 터치 — 상단 내비·카드 단추·접기 요약을 44px로 (2026-12-06) */
+@media (max-width:900px){
+  .navlinks a,.navlinks button,.tourstart,#builderBadge,#builderBadgeText,.btn,.btn.small,
+  .search .btn,.cardacts .btn,.qmode button,.qcta .btn,summary,.modeBtn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .navlinks a{padding:0 4px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
@@ -686,6 +694,28 @@ body.tour-on{padding-top:76px}
 .ox-cls a.go{display:inline-block;margin-top:6px;font-size:11px;color:var(--gold-l);text-decoration:none}
 @media print{.ox-cls,.ox-easy{display:none}}
 @media(max-width:720px){.ox-meta{margin-left:0}.ox-quote .hz{font-size:15px}.ox-lines li{font-size:12.5px}}
+/* ── 읽기 본문 15px · 소제목 위계 · GPU 모션 (2026-12-06 · 디자인 17선) ──
+   1분 체험실은 그동안 12.5px 본문으로 밀도 위주였습니다. 읽기 본문(판독·번역·해제·설명)을
+   15px로 올리고, A4 해설 카드(.sheet)는 인쇄 미리보기라 그대로 두었습니다. */
+.pnote{font-size:15px;line-height:1.8}
+.block p{font-size:15px;line-height:1.85}
+details.more p{font-size:15px;line-height:1.85}
+.empty{font-size:15px}
+.ox-easy>p,.ox-cls>p{font-size:15px;line-height:1.85}
+.guide .gin>p,.guide .gin ol{font-size:14px;line-height:1.8}
+.block h3,.sheet .s-blk h3{margin:0 0 5px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.sheet .s-blk h3{color:#8a6b3f;letter-spacing:.12em}
+.qbar i,.tour-prog i{width:100%;transform:scaleX(0);transform-origin:left center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+@media print{.qbar i,.tour-prog i{transform:none!important}}
+@media (max-width:900px){
+  button,select,summary,.chip,.hit,.btn,.tourstart,#builderBadge,.ox-nav,.ox-sel,.ox-btn,.ox-jump,#oxLg,.gt button,.glist a,.qmode button,.ox-cls .opts button,.ox-easy .tg a,.ox-detail>summary{min-height:44px}
+  button,select,.btn,.tourstart,.ox-nav,.ox-sel,.ox-btn,.ox-jump,#oxLg,.gt button,.glist a,.qmode button,.ox-cls .opts button,.ox-easy .tg a{display:inline-flex;align-items:center;justify-content:center}
+  .chip,.hit{display:inline-flex;align-items:center}
+  summary{display:block;padding:8px 0}
+  .ox-bar button,#oxLg{min-width:44px}
+  a.go{display:inline-flex;align-items:center;min-height:44px}
+  .navlinks a,footer a{min-height:44px;line-height:44px}
+}
 </style>
 </head>
 <body>
@@ -760,7 +790,7 @@ body.tour-on{padding-top:76px}
         <div class="phead"><h2 id="h-pick">① 고르기 — 어떤 고문서를 읽어 볼까요</h2><span class="note">CURATION_SEARCH</span></div>
         <p class="pnote">아래 여섯 장은 서로 다른 삶의 자리입니다. 누르면 <code>curation_item</code>과 <code>curation_lacuna</code>를 동시에 호출해 2단계·3단계를 채웁니다.</p>
         <div class="quickrow" id="quickRow">
-          <span class="qlabel">대표 사례 3종 — 수업·전시에서 바로 쓰는 문서 (1클릭 전환)</span>
+          <h3 class="qlabel">대표 사례 3종 — 수업·전시에서 바로 쓰는 문서 (1클릭 전환)</h3>
           <ul class="chips small-chips" id="quickChips"></ul>
         </div>
         <p class="epbar" id="epBar" hidden aria-live="polite"></p>
@@ -855,9 +885,12 @@ Accept: application/json, text/event-stream
           <button class="btn" type="button" id="sayBtn" disabled>해설 듣기</button>
           <button class="btn" type="button" id="printBtn" disabled>인쇄 · PDF로 저장</button>
           <button class="btn" type="button" id="actBtn" disabled>활동지 저장 (.doc)</button>
+          <button class="btn" type="button" id="citeBtn" disabled>❝ 인용 (KCI·BibTeX·RIS)</button>
+          <button class="btn" type="button" id="memoBtn" disabled>📄 연구 메모 (.doc)</button>
           <button class="btn" type="button" id="copyBtn" disabled>Markdown 복사</button>
         </div>
         <p class="pnote noprint" id="actNote" style="margin:9px 0 0">「활동지 저장」은 지금 문서로 <b>수업·전시 활동지 한 장</b>을 만들어 내려받습니다 — <b>원문 · 빈칸 추정표 · 현대어 해설 · 생각해 볼 질문 2개</b>가 한 파일에 담기고, <b>워드(Word)와 한글에서 열어 고쳐 쓸 수 있는</b> <code>.doc</code> 호환 HTML입니다(한글은 파일 → 불러오기에서 이 파일을 고르면 표·글자가 그대로 들어옵니다). 서버로 보내는 것은 없고, 파일 이름은 <code>고문서한장_활동지_EP1421_20261204.doc</code>처럼 붙습니다. <b>여러 편(또는 테마 코스)을 묶은 학급용 활동지·교사용 해설 정답지</b>는 <a href="exhibit.html?ws=1">도슨트 전시관의 「📚 활동지」</a>에서 A4 공문서형 <code>.doc</code>으로 내려받습니다.</p>
+        <p class="pnote noprint" id="citeNote" style="margin:9px 0 0">「❝ 인용」은 지금 문서를 <b>KCI · BibTeX · RIS</b> 세 형식으로 열어 참고문헌·각주로 복사하거나 <code>.bib</code>·<code>.ris</code>로 내려받습니다. 「📄 연구 메모」는 <b>원문·판독·번역·해제·빈칸(□) 추정 근거·KCI 인용</b>을 A4 <code>.doc</code>(UTF-8 BOM) 한 장으로 묶습니다 — 둘 다 이 브라우저 안에서만 만들어지고 서버로 보내는 내용은 없습니다.</p>
         <p class="pnote noprint" id="pngNote" style="margin:9px 0 0">PNG는 <b>1080×1350</b>(카드뉴스 4:5) 한 장으로 브라우저 안에서만 그려 내려받습니다 — 서버로 보내는 것 없고, 카드 아래 <b>QR</b>을 찍으면 이 문서의 체험실 주소가 열립니다. <b>JPEG</b>는 같은 카드를 <b>250KB 안팎</b>으로 줄여 카톡·문자로 바로 보낼 수 있게 만듭니다.</p>
         <p class="pnote noprint speaknote" id="sayNote">해설 듣기는 브라우저에 내장된 음성 합성(Web Speech API · ko-KR)을 씁니다 — 별도 서버·API 키가 없고, 이 페이지가 음성을 만들려고 무언가를 보내지 않습니다. 음성이 없는 환경에서는 버튼이 잠기고 인쇄·PDF를 안내합니다.</p>
         <ul class="timeline noprint" id="timeline"></ul>
@@ -934,12 +967,15 @@ Accept: application/json, text/event-stream
     <a href="#quiz">빈칸 추론 퀴즈</a><span class="sep">·</span>
     <a href="lacuna.html">빈칸(□) 추정 체험관</a><span class="sep">·</span>
     <a href="gallery-3d.html">203편 3D 전시관</a><span class="sep">·</span>
+    <a href="exhibit.html">도슨트 전시관 726건 · 인용·연구 메모</a><span class="sep">·</span>
     <a href="../examples/museum.html#ep17">문서관 ↔ 영상관</a><span class="sep">·</span>
     <a href="files/archive_tools_mcp_proposal_v2.pdf">기획서 PDF</a>
     <span class="sep">·</span><span>MIT License · 참가 송창기</span>
+    <span class="fbot">© 2026 송창기 Song Chang-gi · archive-tools v1.0.0 · MCP 도구 13종 · 자료 출처 한국학중앙연구원 한국고문서자료관(이미지 재사용은 소장처 동의) · 최종 갱신 2026-12-06</span>
   </footer>
 </div>
 
+<script src="assets/archive-cite.js"></script>
 <script>
 (function () {
   'use strict';
@@ -1445,6 +1481,8 @@ Accept: application/json, text/event-stream
     $('printBtn').disabled = true;
     $('copyBtn').disabled = true;
     $('actBtn').disabled = true;
+    $('citeBtn').disabled = true;
+    $('memoBtn').disabled = true;
     $('jpgBtn').disabled = true;
     $('sayBtn').disabled = true;
     stopSpeak();
@@ -1459,6 +1497,8 @@ Accept: application/json, text/event-stream
       $('lacMs').textContent = 'CURATION_LACUNA · ' + r[1].ms + 'ms';
       state.item = parseItem(r[0].text, id);
       state.lacuna = parseLacuna(r[1].text);
+      $('citeBtn').disabled = false;
+      $('memoBtn').disabled = false;
       renderDoc(state.item, state.lacuna);
       renderLacuna(state.lacuna, state.item.id);
       renderCard(state.item, state.lacuna);
@@ -1564,7 +1604,7 @@ Accept: application/json, text/event-stream
   }
   function pblock(head, body, cls) {
     var d = el('div', 'block' + (cls ? ' ' + cls : ''));
-    d.appendChild(el('h4', null, head));
+    d.appendChild(el('h3', null, head));
     var p = el('p');
     p.textContent = body;
     d.appendChild(p);
@@ -1888,7 +1928,7 @@ Accept: application/json, text/event-stream
   }
   function sblock(head, body) {
     var d = el('div', 's-blk');
-    d.appendChild(el('h4', null, head));
+    d.appendChild(el('h3', null, head));
     d.appendChild(el('p', null, body || ''));
     return d;
   }
@@ -2089,6 +2129,37 @@ Accept: application/json, text/event-stream
       + '이 활동지는 archive-tools MCP 운영 서버 응답(' + esc(it.id) + ')으로 ' + esc(day + ' ' + hhmm) + '에 만들었습니다. 판독은 사람 대조 전 초안이며, 인용 전 원문 이미지 검토가 필요합니다. · MIT License · 참가 송창기</p>');
     H.push('</body></html>');
     return H.join('\n');
+  }
+
+  // ── ❝ 인용 · 📄 연구 메모 — 지금 읽은 문서를 그대로
+  //    인용 세 형식·메모 파일은 assets/archive-cite.js가 만든다. 서지 색인은 정적 파일이고,
+  //    이 문서의 판독·번역·해제·빈칸 근거는 방금 운영 서버가 준 응답(state.item·state.lacuna)을 쓴다.
+  function liveCiteRecord() {
+    var it = state.item; if (!it) return null;
+    var m = String(it.episode || '').match(/^EP\.(\d+)/);
+    var yr = parseInt(String(it.year || '').replace(/[^0-9]/g, '').slice(0, 4), 10) || 0;
+    var name = it.name || it.id;
+    if (yr && !/^\s*\d{4}\s*년/.test(name)) name = yr + '년 ' + name;
+    var rec = {
+      id: it.id, t: name,
+      y: yr,
+      ty: it.type || '', h: String(it.place || '').split('·')[0].trim(), ep: m ? 'EP.' + m[1] : '',
+      vw: linkOf(it.links, '원본 뷰어'),
+      rd: it.reading || '', or: it.original || '', tr: it.translation || '',
+      nt: it.note || '', sm: it.summary || '', lc: []
+    };
+    var lac = state.lacuna || {};
+    rec.lc = (lac.items || []).map(function (x) {
+      return {
+        p: x.where || '', f: '', n: 1,
+        c: (x.cands || []).map(function (c) {
+          return { t: c.ch, s: c.score, l: c.level, b: (c.reasons || []).slice(0, 1) };
+        }),
+        w: x.ctx || '',
+        u: x.none ? { k: '', l: x.none } : null
+      };
+    });
+    return rec;
   }
 
   function downloadActivity() {
@@ -2953,6 +3024,26 @@ Accept: application/json, text/event-stream
   $('pngBtn').addEventListener('click', downloadPNG);
   $('jpgBtn').addEventListener('click', downloadJPEG);
   $('actBtn').addEventListener('click', downloadActivity);
+  $('citeBtn').addEventListener('click', function () {
+    if (state.item) window.ArchiveCite.open(state.item.id);
+  });
+  $('memoBtn').addEventListener('click', function () {
+    var rec = liveCiteRecord(); if (!rec) return;
+    var btn = this, old = btn.textContent;
+    btn.disabled = true; btn.textContent = '묶는 중…';
+    window.ArchiveCite.memo([rec], {
+      title: '「' + (rec.t || rec.id) + '」 연구 메모·발췌록',
+      desc: '1분 체험실에서 지금 읽은 문서 — 원본 뷰어·판독·번역·빈칸 근거는 운영 MCP 서버 응답 그대로입니다.',
+      slug: rec.id, live: true
+    }).then(function (r) {
+      btn.textContent = '.doc 저장됨 ✓ (' + Math.round(r.bytes / 1024) + 'KB)';
+      btn.disabled = false;
+      setTimeout(function () { btn.textContent = old; }, 2600);
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = old;
+      alert('연구 메모를 만들지 못했습니다 — 잠시 뒤 다시 시도해 주세요.');
+    });
+  });
   $('sayBtn').addEventListener('click', speakCard);
   $('cmpCloseBtn').addEventListener('click', function () { closeCompare(); });
   $('cmpSwapBtn').addEventListener('click', function () { swapCompare(); });
@@ -3060,7 +3151,7 @@ Accept: application/json, text/event-stream
     TV('tourWhy').textContent = tour.finished
       ? '확인한 단계: 빈칸 근거(防禦 0.82) · 두 문서 대조 · 활동지 .doc · 카드뉴스 PNG. 아래 「다시 시작」을 누르면 처음부터, 화면에서 문서를 바꾸면 다른 문서로 같은 흐름을 다시 볼 수 있습니다.'
       : s.lead;
-    TV('tourProg').style.width = tour.finished ? '100%' : (tour.i / TOUR_STEPS.length * 100 + 8) + '%';
+    TV('tourProg').style.transform = 'scaleX(' + (tour.finished ? 1 : (tour.i / TOUR_STEPS.length + 0.08)) + ')';
     TV('tourNext').textContent = tour.finished ? '다시 시작 ↺' : (tour.i === TOUR_STEPS.length - 1 ? '투어 마치기 ✓' : '다음 단계 →');
     TV('tourPrev').disabled = tour.busy || (tour.i === 0 && !tour.finished);
     var alt = TV('tourAlt');
@@ -3339,7 +3430,7 @@ Accept: application/json, text/event-stream
     $('qRight').textContent = c.ok;
     $('qPart').textContent = c.part;
     $('qWrong').textContent = c.no;
-    $('qBar').style.width = (c.n / QUIZ.length * 100) + '%';
+    $('qBar').style.transform = 'scaleX(' + (c.n / QUIZ.length) + ')';
   }
   function qFetch() {
     var done = 0;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>도슨트 전시관 — 고문서 726건, 1분 해설 · 시대·유형·소장처 분포 · 코스 수업 패키지(.doc)</title>
-<meta name="description" content="한문을 몰라도 1분이면 읽히는 고문서 726건의 쉬운 해설. 726건 전체와 지금 화면의 시대·문서유형·소장처 분포 막대, 교사·학생 모드(학생 눈높이 설명·4지선다 퀴즈·교사 발문), 소장처 131곳 브리핑, 어휘·제도 돋보기, 일상 키워드(혼인·세금·계약·유배·제주), 테마 관람 코스 20선과 코스 수업 패키지(.doc), 한/영 전환.">
+<meta name="description" content="한문을 몰라도 1분이면 읽히는 고문서 726건의 쉬운 해설. 726건 전체와 지금 화면의 시대·문서유형·소장처 분포 막대, 교사·학생 모드(학생 눈높이 설명·4지선다 퀴즈·교사 발문), 소장처 131곳 브리핑, 어휘·제도 돋보기, 일상 키워드(혼인·세금·계약·유배·제주), 테마 관람 코스 20선과 코스 수업 패키지(.doc), 문서마다 KCI·BibTeX·RIS 인용과 판독·번역·해제·빈칸 근거를 묶은 연구 메모·발췌록(.doc), 한/영 전환.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="도슨트 전시관 — 고문서 726건, 1분 해설">
 <meta property="og:description" content="726건 전수 쉬운 도슨트 · 일상 태그 22종 · 테마 코스 20선 · KO/EN — Claude Opus 5.5가 문서를 실제로 읽고 쓴 해설">
@@ -118,6 +118,35 @@ main{padding:18px 20px 80px;min-width:0}
 #repoCard li b{color:var(--gold2)}
 #repoCard .en{color:#cfc9ba}
 .modeBtn{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:16px;padding:5px 11px;cursor:pointer;white-space:nowrap}
+/* ❝ 인용 · 📄 연구 메모·발췌록 (2026-12-06) */
+.doc .dt{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}
+.doc .dt .dtx{flex:1 1 auto;min-width:0}
+.citebtn{font:inherit;font-size:11.5px;line-height:1.3;color:var(--gold2);background:#241d13;border:1px solid #4a3c22;border-radius:13px;padding:3px 9px;cursor:pointer;white-space:nowrap;flex:none}
+.citebtn:hover{border-color:var(--gold);background:#2c2418}
+#citeBar{margin:0 0 20px;border:1px solid #4a3c22;border-radius:16px;background:linear-gradient(180deg,#241d13,#1a1610);padding:14px 16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#citeBar .ck{font-size:11px;letter-spacing:.12em;color:var(--gold);font-weight:700;flex-basis:100%}
+#citeBar .ct{font-size:14.5px;line-height:1.7;color:#ded3bd;flex:1 1 300px;min-width:0}
+#citeBar .ct b{color:var(--gold2)}
+#citeBar .cb{display:flex;gap:7px;flex-wrap:wrap}
+#citeBar button{font:inherit;font-size:13px;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:7px 13px;cursor:pointer;min-height:38px}
+#citeBar button:hover{border-color:var(--gold);color:var(--gold2)}
+#citeBar button.p{background:var(--gold);color:#1a150e;border-color:var(--gold);font-weight:700}
+#memoBg{position:fixed;inset:0;z-index:80;background:rgba(6,5,3,.74);display:none;align-items:center;justify-content:center;padding:14px}
+#memoBg.on{display:flex}
+#memoDlg{width:min(620px,100%);max-height:88vh;overflow:auto;background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:18px 18px 16px;color:var(--ink)}
+#memoDlg h2{font-family:'Noto Serif KR',serif;font-size:20px;margin:0 0 4px;line-height:1.4}
+#memoDlg .ms{font-size:13px;color:var(--dim);line-height:1.7;margin:0 0 12px}
+#memoDlg label{display:block;font-size:12px;letter-spacing:.06em;color:var(--gold);font-weight:700;margin:0 0 5px}
+#memoDlg select{width:100%;font:inherit;font-size:14px;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:9px 11px;min-height:44px}
+#memoDlg .mstat{font-size:13px;line-height:1.7;color:#ded3bd;margin:11px 0 0;min-height:2.6em}
+#memoDlg .mstat b{color:var(--gold2)}
+#memoDlg .macts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+#memoDlg .macts button{font:inherit;font-size:13px;border-radius:20px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:9px 15px;cursor:pointer;min-height:44px}
+#memoDlg .macts button.p{background:var(--gold);border-color:var(--gold);color:#1a150e;font-weight:700}
+#memoDlg .macts button[disabled]{opacity:.55;cursor:progress}
+#memoDlg .macts button:hover{border-color:var(--gold)}
+#memoDlg .mfine{font-size:11.8px;line-height:1.8;color:var(--dim);margin:12px 0 0;border-top:1px dashed var(--line);padding-top:10px}
+#memoDlg .mfine b{color:var(--gold2)}
 .modeBtn[aria-pressed=true]{background:#7faa63;border-color:#7faa63;color:#12180f;font-weight:700}
 .modeBtn.ws{border-color:#4b7a63;color:#bfe3cf}
 .modeBtn.ws[aria-pressed=true]{background:#7fbf9a;border-color:#7fbf9a;color:#0f1a14}
@@ -255,8 +284,9 @@ footer .fbot a{color:#b9ae95}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 @media (max-width:900px){
-  .chip,.ec .tg button,.ec .acts a,.ec .acts button,.more,.glb,.gmore,.modeBtn,input#q,#gq,
+  .chip,.ec .tg button,.ec .acts a,.ec .acts button,.more,.glb,.gmore,.modeBtn,input#q,#gq,.citebtn,#citeBar button,
   .bar .links a,.bar .links button,.bar .lang button,#rail .clist button{min-height:44px}
+  .citebtn{display:inline-flex;align-items:center;padding:0 11px}
   .chip,.ec .tg button{min-width:44px}
   .chip,.ec .tg button,.ec .acts a,.ec .acts button,.glb,.gmore,.modeBtn,
   .bar .links a,.bar .links button,.bar .lang button{display:inline-flex;align-items:center;justify-content:center}
@@ -287,6 +317,8 @@ footer .fbot a{color:#b9ae95}
 
 <section id="distCard"></section>
 
+<section id="citeBar" aria-label="학술 인용과 연구 메모"></section>
+
 <div class="wrap">
   <aside id="rail">
     <h2>찾기</h2>
@@ -315,6 +347,9 @@ footer .fbot a{color:#b9ae95}
       <b>1분 체험실</b>로 갑니다. 위의 <b>📚 활동지</b>를 누르면 고른 편·테마 코스로 <b>학생용 활동지</b>와 <b>교사용 해설·정답지</b>
       (<code>.doc</code> · A4 공문서형)를 그 자리에서 내려받고, <b>테마 코스</b>를 열면 그 코스의 <b>개요·수록 문서·1분 도슨트·학생용 퀴즈·교사용 발문</b>을 한 파일로 묶은
       <b>📦 코스 수업 패키지(.doc)</b>도 받을 수 있습니다.
+      문서마다 <b>❝ 인용</b>을 누르면 <b>KCI · BibTeX · RIS</b> 세 형식이 바로 열리고(복사·<code>.bib</code>·<code>.ris</code>, 외부 전송 0B),
+      위의 <b>📄 연구 메모·발췌록(.doc)</b>은 지금 화면이나 소장처·시대·테마 코스를 골라 <b>판독문·번역·해제·빈칸(□) 근거</b>와
+      <b>KCI 인용·BibTeX 부록</b>을 A4 한 파일로 묶어 내려줍니다.
     </p>
     <div class="meta" id="meta"></div>
     <section id="repoCard" aria-live="polite"></section>
@@ -346,9 +381,26 @@ footer .fbot a{color:#b9ae95}
     <p>고문서 이미지: 한국학중앙연구원 한국고문서자료관 소장·제공 — 다시 쓰려면 소장처의 동의가 필요하며, 문제가 있으면 내립니다.</p>
     <p>코드 MIT License · 콘텐츠는 원 소장처 귀속 · 운영 엔드포인트 <code>archive-tools-mcp.vercel.app/api/mcp</code></p>
   </div>
-  <p class="fbot">© 2026 송창기 Song Chang-gi · archive-tools v1.0.0 · 엮은이 github.com/changgi · 최종 갱신 2026-12-05</p>
+  <p class="fbot">© 2026 송창기 Song Chang-gi · archive-tools v1.0.0 · 엮은이 github.com/changgi · 최종 갱신 2026-12-06</p>
 </footer>
 
+<div id="memoBg" aria-hidden="true">
+  <div id="memoDlg" role="dialog" aria-modal="true" aria-labelledby="memoH">
+    <h2 id="memoH">📄 고문서 연구 메모·발췌록 (.doc)</h2>
+    <p class="ms">고른 묶음의 <b>판독문(□ 포함) · 번역 · 해제 · 빈칸(□) 추정 근거</b>와 <b>KCI 인용·BibTeX 부록</b>을 A4 한 파일로 묶습니다. 워드·한글에서 바로 열어 고칠 수 있는 <code>.doc</code>(UTF-8 BOM)이고, 파일은 이 브라우저 안에서만 만들어 <b>서버로 보내는 내용이 없습니다</b>.</p>
+    <label for="memoScope">범위 — 지금 화면 · 소장처 · 시대 · 테마 코스</label>
+    <select id="memoScope"></select>
+    <p class="mstat" id="memoStat" aria-live="polite"></p>
+    <div class="macts">
+      <button type="button" class="p" id="memoGo">📄 연구 메모 내려받기 (.doc)</button>
+      <button type="button" id="memoBib">📚 이 묶음 BibTeX (.bib)</button>
+      <button type="button" id="memoClose">닫기</button>
+    </div>
+    <p class="mfine">빈칸 후보는 <b>미확정 가설</b>입니다 — 원문 이미지 대조 없이 인용·간행에 쓰지 마세요. 원문의 □는 고치지 않았습니다. 인용 세 형식(KCI·BibTeX·RIS)는 각 문서의 <b>❝ 인용</b> 단추에서 바로 복사하거나 <code>.bib</code>·<code>.ris</code>로 받을 수 있습니다.</p>
+  </div>
+</div>
+
+<script src="assets/archive-cite.js"></script>
 <script>
 (function () {
   'use strict';
@@ -415,7 +467,8 @@ footer .fbot a{color:#b9ae95}
   function docHtml(id, n) {
     var d = docIdx[id]; if (!d) return '';
     var h = '<div class="doc" id="d-' + esc(id.replace(/[#.]/g, '-')) + '">';
-    h += '<div class="dt">' + (n ? n + '. ' : '') + esc(d.t || id) + ' <span style="color:#8d8471;font-weight:400;font-size:11.5px">' + esc(id) + '</span></div>';
+    h += '<div class="dt"><span class="dtx">' + (n ? n + '. ' : '') + esc(d.t || id) + ' <span style="color:#8d8471;font-weight:400;font-size:11.5px">' + esc(id) + '</span></span>';
+    h += '<button type="button" class="citebtn" data-cite="' + esc(id) + '" aria-label="' + esc((d.t || id) + ' — KCI · BibTeX · RIS 인용 열기') + '">❝ 인용</button></div>';
     h += '<p>' + d.e.map(function (s) { return esc(s); }).join(' ') + '</p>';
     if (d.p) h += '<p class="pt">👀 ' + esc(d.p) + '</p>';
     if (d.q) h += '<p class="qk"><b>Q.</b> ' + esc(d.q) + '</p>';
@@ -494,10 +547,161 @@ footer .fbot a{color:#b9ae95}
       '소장처 브리핑 <b>' + (REPO ? Object.keys(REPO.collections || {}).length : 0) + '</b>곳',
       '어휘·제도 <b>' + (GLOS ? Object.keys(GLOS.documents || {}).length : 0) + '</b>건',
       '어휘 <b>' + (GIDX ? String(GIDX.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '1,256') + '</b>개 통합 검색 · 활동지 <b>.doc</b>',
+      '인용 <b>KCI · BibTeX · RIS</b> · 연구 메모 <b>.doc</b>',
       state.lang === 'en' ? 'English exhibit text <b>200</b>편' : (state.mode === 'class' ? '🎓 교사·학생 모드 <b>켜짐</b>' : 'KO/EN 전환')
     ].map(function (s) { return '<span>' + s + '</span>'; }).join('');
+    paintCiteBar(eps);
     bind();
   }
+
+  // ── ❝ 인용 · 📄 연구 메모·발췌록 ─────────────────────────────────
+  //    인용 세 형식은 assets/archive-cite.js(서지 색인)가 만들고, 연구 메모는
+  //    고른 범위의 문서를 25편 단위 정적 묶음(data/research/)에서 모아 한 파일로 묶는다.
+  //    파일 생성은 브라우저 안에서만 — 서버로 보내는 내용 0바이트.
+  function memoScopes() {
+    var opts = [{ v: 'view', n: '지금 화면 — 표시 중인 문서' }];
+    if (DIST && DIST.holders) {
+      DIST.holders.forEach(function (h) { opts.push({ v: 'holder:' + h.n, n: '소장처 · ' + h.n + ' (' + h.c + ')' }); });
+    }
+    if (DIST && DIST.eras) {
+      DIST.eras.forEach(function (e, i) { opts.push({ v: 'era:' + i, n: '시대 · ' + e.label + ' (' + e.c + ')' }); });
+    }
+    ((CO && CO.courses) || []).forEach(function (c, i) { opts.push({ v: 'course:' + i, n: '테마 코스 ' + (c.no || i + 1) + '. ' + c.title }); });
+    return opts;
+  }
+  function scopeDocs(v) {
+    var out = [];
+    if (v === 'view') return distIds(visibleEps());
+    if (v.indexOf('holder:') === 0) {
+      var name = v.slice(7);
+      Object.keys(DOC.episodes).forEach(function (ep) {
+        var it = DOC.episodes[ep] || {};
+        if (it.holder === name) (it.docs || []).forEach(function (id) { if (docIdx[id]) out.push(id); });
+      });
+      return out;
+    }
+    if (v.indexOf('era:') === 0) {
+      var i = +v.slice(4);
+      return Object.keys(DIST.docs || {}).filter(function (id) { return DIST.docs[id][0] === i; });
+    }
+    if (v.indexOf('course:') === 0) {
+      var c = (CO.courses || [])[+v.slice(7)] || {};
+      var seen = {};
+      (c.stops || []).forEach(function (s) {
+        if (docIdx[s.did] && !seen[s.did]) { seen[s.did] = 1; out.push(s.did); }
+      });
+      return out;
+    }
+    return out;
+  }
+  function scopeMeta(v) {
+    if (v === 'view') {
+      var bits = [];
+      if (state.holder) bits.push('소장처 「' + state.holder + '」');
+      if (state.tag) bits.push('일상 키워드 「' + state.tag + '」');
+      if (String(state.q || '').trim()) bits.push('검색어 「' + state.q.trim() + '」');
+      return { title: bits.length ? '지금 화면 — ' + bits.join(' · ') : '지금 화면 — 고문서 726건 가운데 표시 중인 문서',
+        desc: '도슨트 전시관에서 지금 화면에 걸린 필터를 그대로 적용한 발췌록입니다.', slug: '지금화면' };
+    }
+    if (v.indexOf('holder:') === 0) {
+      var name = v.slice(7);
+      return { title: '소장처 「' + name + '」 연구 메모·발췌록', desc: '한 소장처(문중·기관)가 간직해 온 고문서를 한 묶음으로 뽑았습니다.', slug: name };
+    }
+    if (v.indexOf('era:') === 0) {
+      var e = (DIST.eras || [])[+v.slice(4)] || {};
+      return { title: '시대 「' + (e.label || '') + '」 연구 메모·발췌록', desc: (e.desc || '') + ' — 이 시대에 쓰인 문서만 모았습니다.', slug: '시대' + (e.label || '') };
+    }
+    if (v.indexOf('course:') === 0) {
+      var c = (CO.courses || [])[+v.slice(7)] || {};
+      return { title: '테마 코스 ' + (c.no || '') + '. ' + (c.title || '') + ' — 연구 메모·발췌록', desc: (c.subtitle || c.desc || '') , slug: '코스' + (c.no || '') };
+    }
+    return { title: '고문서 연구 메모·발췌록', desc: '' };
+  }
+  function memoStat(v) {
+    var ids = scopeDocs(v);
+    var eps = {};
+    ids.forEach(function (id) { var m = String(id).match(/^(EP\.\d+)/); eps[m ? m[1] : id] = 1; });
+    return { ids: ids, html: '선택한 범위 — 문서 <b>' + nfmt(ids.length) + '</b>건 · 편 <b>' + Object.keys(eps).length + '</b>'
+      + (ids.length ? ' · 판독문·번역·해제와 □ 추정 근거, KCI 인용·BibTeX 부록을 함께 묶습니다' : ' — 이 범위에 문서가 없습니다') };
+  }
+  function paintCiteBar(eps) {
+    var box = $('citeBar'); if (!box) return;
+    var ids = distIds(eps);
+    box.innerHTML = '<span class="ck">❝ 인용 · 📄 연구 메모</span>'
+      + '<span class="ct">문서마다 <b>❝ 인용</b>을 누르면 <b>KCI · BibTeX · RIS</b> 세 형식이 열립니다(복사·<code>.bib</code>·<code>.ris</code> 내려받기, 외부 전송 0B). '
+      + '지금 화면의 <b>' + nfmt(ids.length) + '건</b>이나 소장처·시대·테마 코스 묶음을 <b>판독·번역·해제·빈칸 근거</b>까지 담은 <b>연구 메모(.doc)</b>로 받을 수 있습니다.</span>'
+      + '<span class="cb"><button type="button" class="p" id="memoOpen"' + (ids.length ? '' : ' disabled') + '>📄 연구 메모·발췌록(.doc)</button>'
+      + '<button type="button" id="bibAll"' + (ids.length ? '' : ' disabled') + '>📚 BibTeX(.bib)</button></span>';
+    var mo = $('memoOpen'); if (mo) mo.addEventListener('click', function () { openMemo(); });
+    var ba = $('bibAll'); if (ba) ba.addEventListener('click', function () {
+      var d = scopeDocs('view'), m = scopeMeta('view');
+      ba.disabled = true; var old = ba.textContent; ba.textContent = '묶는 중…';
+      window.ArchiveCite.records(d).then(function (recs) {
+        window.ArchiveCite.downloadBib(recs, m.slug);
+        ba.textContent = '.bib 저장됨 ✓';
+        setTimeout(function () { ba.disabled = false; ba.textContent = old; }, 2200);
+      }).catch(function () { ba.disabled = false; ba.textContent = old; alert('서지 색인을 불러오지 못했습니다 — 잠시 뒤 다시 시도해 주세요.'); });
+    });
+  }
+  var memoFocus = null;
+  function openMemo() {
+    var bg = $('memoBg'), sel = $('memoScope');
+    if (!bg || !sel) return;
+    memoFocus = document.activeElement;
+    sel.innerHTML = memoScopes().map(function (o) { return '<option value="' + esc(o.v) + '">' + esc(o.n) + '</option>'; }).join('');
+    sel.value = 'view';
+    var st = memoStat('view'); $('memoStat').innerHTML = st.html;
+    bg.classList.add('on'); bg.setAttribute('aria-hidden', 'false');
+    sel.focus();
+  }
+  function closeMemo() {
+    var bg = $('memoBg'); if (!bg) return;
+    bg.classList.remove('on'); bg.setAttribute('aria-hidden', 'true');
+    if (memoFocus && memoFocus.focus) memoFocus.focus();
+  }
+  function initMemo() {
+    var bg = $('memoBg'); if (!bg) return;
+    var sel = $('memoScope'), go = $('memoGo'), bib = $('memoBib'), st = $('memoStat');
+    sel.addEventListener('change', function () { var x = memoStat(sel.value); st.innerHTML = x.html; });
+    $('memoClose').addEventListener('click', closeMemo);
+    bg.addEventListener('click', function (e) { if (e.target === bg) closeMemo(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && bg.classList.contains('on')) closeMemo();
+    });
+    go.addEventListener('click', function () {
+      var ids = scopeDocs(sel.value), meta = scopeMeta(sel.value);
+      if (!ids.length) { st.innerHTML = '이 범위에 문서가 없습니다.'; return; }
+      go.disabled = true; bib.disabled = true;
+      var old = go.textContent; go.textContent = '묶는 중… 문서 ' + nfmt(ids.length) + '건';
+      window.ArchiveCite.records(ids).then(function (recs) {
+        return window.ArchiveCite.memo(recs, { title: meta.title, desc: meta.desc, slug: meta.slug });
+      }).then(function (r) {
+        go.textContent = '.doc 저장됨 ✓ (' + nfmt(Math.round(r.bytes / 1024)) + 'KB)';
+        go.disabled = false; bib.disabled = false;
+        setTimeout(function () { go.textContent = old; }, 3000);
+      }).catch(function () {
+        go.disabled = false; bib.disabled = false; go.textContent = old;
+        st.innerHTML = '연구 메모를 만들지 못했습니다 — <b>data/research/</b> 묶음을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+      });
+    });
+    bib.addEventListener('click', function () {
+      var ids = scopeDocs(sel.value), meta = scopeMeta(sel.value);
+      if (!ids.length) return;
+      bib.disabled = true; var old = bib.textContent; bib.textContent = '묶는 중…';
+      window.ArchiveCite.records(ids).then(function (recs) {
+        window.ArchiveCite.downloadBib(recs, meta.slug);
+        bib.textContent = '.bib 저장됨 ✓';
+        setTimeout(function () { bib.disabled = false; bib.textContent = old; }, 2400);
+      }).catch(function () { bib.disabled = false; bib.textContent = old; st.innerHTML = '서지 색인을 불러오지 못했습니다.'; });
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-cite]') : null;
+    if (!b) return;
+    e.preventDefault();
+    window.ArchiveCite.open(b.getAttribute('data-cite'));
+  });
+  initMemo();
 
   function bind() {
     $('grid').querySelectorAll('[data-tag]').forEach(function (b) {
