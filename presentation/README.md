@@ -32,6 +32,8 @@ python3 tools/web-ui-audit.py --width 1920 --height 1080
 python3 tools/web-ui-audit.py --width 360 --height 800
 ```
 
+2026-12-05 손질 — `credit-report.html` **1920×1080·390×844 결함 0(PASS) · 콘솔 오류 0 · 가로 넘침 0**. 감사기가 지적한 11px 미만 글씨(390px 기준 42곳 · 1920px 기준 33곳)와 24px 미만 누를 것(14개 링크)을 모두 없앴습니다. 10.5px 라벨(`CREDIT REPORT`·`eyebrow`·`span.k`·`tile .tag`·`axis`·`thead th`·`chip .k`·`exside label`·`srcpath`)은 11.5px로, `.52em`·`.44em`·`.46em`으로 줄어들던 단위·번호는 `max(11px,…)`/`max(11.5px,…)`로 바닥을 잡았고, 도넛 캡션과 모바일 표 라벨(9.5px)도 11~11.5px로 올렸습니다. 문단·표·출처 속 인라인 링크(`#sources a`·`td a`·`footer p a`·`.sub a`)는 `display:inline-block;min-height:24px;padding:3px 5px`로 누르는 높이를 확보하고, 제출 고정본(.doc·.md·.csv)은 알약형 칩(`.filelinks`)으로 바꿨습니다. 인라인 링크 규칙은 분리자는 그대로 두고 `vertical-align:middle`로 줄 높이를 맞춥니다.
+
 2026-12-05 — 허브에 「📊 60만 원 크레딧 활용 리포트」 동선(상단 배지 버튼·바로가기·발표 자료 카드·바닥 링크)을 붙인 뒤 로컬 1920×1080·390×844에서 `index.html` **결함 0**(가로 넘침 0 · 뷰포트보다 넓은 요소 0 · 콘솔 오류 0), `credit-report.html` **넘침 0 · 콘솔 오류 0**을 확인했습니다. 리포트 쪽은 10.5px 라벨과 문장 속 인라인 링크(높이 16~19px)가 감사기 기준(11px·24px)에 걸려 다음 손질 대상으로 남겼습니다.
 
 2026-12-04 v3 — 감사기와 **같은 PROBE 코드**로 실제 브라우저(1920×993)와 **390×844**에서 다시 쟀습니다: `studio.html?id=…&compare=…`(문서·비교표·카드 로드 뒤)·허브 모두 **넘침 0 · 넓은 요소 0 · 잘린 글자 0 · 겹친 단추 0 · 11px 미만 0 · 24px 미만 0**. 이 작업 환경에서는 Playwright Chromium이 `libnspr4` 없이 뜨지 않아 `web-ui-audit.py`를 직접 돌리지 못했고, 그 자리를 같은 잣대로 잰 값입니다. 이때 고친 결함 둘 — 비교표 긴 한자 원문이 칸을 밀던 것(`overflow-wrap:anywhere`), 화면 높이 993px에서 sticky 카드 열의 저장·듣기 버튼에 닿지 못하던 것(카드 열 내부 스크롤).
