@@ -665,6 +665,26 @@ body.tour-on{padding-top:76px}
 .ox-jump{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--jade);border:1px solid rgba(138,205,187,.32);
   border-radius:999px;padding:3px 9px;background:rgba(138,205,187,.07);margin-left:auto}
 .ox-jump:hover{color:#C7F3E6;border-color:var(--jade)}
+/* ── 🎓 학생 퀴즈 · 📖 어휘·제도 (4차) ── */
+.ox-cls{margin:0 0 12px;padding:11px 13px;border:1px solid rgba(126,170,99,.3);border-radius:4px;background:rgba(126,170,99,.055)}
+.ox-cls .eh{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.ox-cls .eh b{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:#b9d3a6;font-weight:700}
+.ox-cls p{margin:3px 0;font-size:12.5px;line-height:1.8;color:var(--paper-2)}
+.ox-cls .qq{font-size:12.5px;color:var(--paper);margin-top:6px;font-weight:600}
+.ox-cls .opts{display:flex;flex-direction:column;gap:4px;margin:5px 0 0}
+.ox-cls .opts button{text-align:left;font:inherit;font-size:12px;line-height:1.6;background:rgba(255,255,255,.03);border:1px solid rgba(126,170,99,.3);color:var(--paper-2);border-radius:5px;padding:5px 9px;cursor:pointer;min-height:32px}
+.ox-cls .opts button:hover{border-color:#b9d3a6}
+.ox-cls .opts button.right{border-color:#7faa63;background:rgba(126,170,99,.18);color:#d6efc4}
+.ox-cls .opts button.wrong{border-color:#a05545;background:rgba(160,85,69,.18);color:#f0c9c0}
+.ox-cls .ex{margin-top:6px;font-size:11.5px;line-height:1.7;color:#c6d3b8;border-top:1px dashed rgba(126,170,99,.3);padding-top:5px}
+.ox-cls .tq{font-size:11.5px;color:#c6d3b8;margin-top:6px;border-left:2px solid #7faa63;padding-left:8px}
+.ox-cls .gt{font-size:12px;line-height:1.7;margin-top:5px;padding-top:5px;border-top:1px dotted rgba(224,180,120,.24)}
+.ox-cls .gt b{color:var(--gold-l)}.ox-cls .gt .hz{font-family:var(--serif);color:var(--paper);margin-left:4px}
+.ox-cls .gt .kd{font-size:9.5px;font-family:var(--mono);color:#0d1412;background:#c4964a;border-radius:9px;padding:1px 6px;margin-left:5px}
+.ox-cls .gt em{display:block;font-style:normal;font-size:11.5px;color:var(--paper-2);margin-top:2px}
+.ox-cls .gt .wh{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+.ox-cls a.go{display:inline-block;margin-top:6px;font-size:11px;color:var(--gold-l);text-decoration:none}
+@media print{.ox-cls,.ox-easy{display:none}}
 @media(max-width:720px){.ox-meta{margin-left:0}.ox-quote .hz{font-size:15px}.ox-lines li{font-size:12.5px}}
 </style>
 </head>
@@ -957,6 +977,66 @@ Accept: application/json, text/event-stream
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  // ── 🎓 학생 퀴즈 · 📖 어휘·제도 — data/opus55_edu.json · opus55_glossary.json ──
+  var EDUD = null, GLSD = null, clsReq = null;
+  function clsLoad() {
+    if (!clsReq) clsReq = Promise.all([opusGetJSON('data/opus55_edu.json?v=20261205c'), opusGetJSON('data/opus55_glossary.json?v=20261205c')])
+      .then(function (a) { EDUD = a[0]; GLSD = a[1]; });
+    return clsReq;
+  }
+  function oxClass(did, ep) {
+    var box = $('oxCls'); if (!box) return;
+    var id = did && /#/.test(did) ? did : (did ? did + '#1' : '');
+    if (!id || !ep) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="eh"><b>🎓 학생 퀴즈 · 📖 어휘·제도</b></div><p>불러오는 중…</p>';
+    clsLoad().then(function () { oxClassPaint(id, ep); });
+  }
+  function oxClassPaint(id, ep) {
+    var box = $('oxCls'); if (!box) return;
+    var e = EDUD && EDUD.episodes && EDUD.episodes[ep];
+    var g = GLSD && GLSD.documents && GLSD.documents[id];
+    var h = '<div class="eh"><b>🎓 학생 퀴즈 · 📖 어휘·제도</b></div>';
+    if (e) {
+      h += '<p>' + (e.students || []).map(esc).join(' ') + '</p>';
+      var q = e.quiz || {};
+      if (q.question) {
+        h += '<div class="qq">퀴즈. ' + esc(q.question) + '</div><div class="opts" data-oxq="' + esc(ep) + '">';
+        (q.options || []).forEach(function (o, i) { h += '<button type="button" data-oxa="' + (i + 1) + '">' + (i + 1) + '. ' + esc(o) + '</button>'; });
+        h += '</div><div class="ex" id="oxEx" hidden></div>';
+      }
+      var t = e.teacher_hook || {};
+      if (t.question) h += '<div class="tq"><b>수업 도입 발문.</b> ' + esc(t.question) + '</div>';
+    } else {
+      h += '<p>이 편의 수업 패키지는 <a class="go" href="exhibit.html?ep=' + encodeURIComponent(ep.slice(3)) + '">도슨트 전시관</a>에서 볼 수 있습니다.</p>';
+    }
+    if (g) {
+      h += '<div style="margin-top:8px;border-top:1px dashed rgba(224,180,120,.28);padding-top:6px"><b style="font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--gold)">📖 이 문서의 어휘·제도</b>';
+      (g.terms || []).forEach(function (x) {
+        h += '<div class="gt"><b>' + esc(x.term) + '</b>' + (x.hanja ? '<span class="hz">' + esc(x.hanja) + '</span>' : '')
+          + (x.kind ? '<span class="kd">' + esc(x.kind) + '</span>' : '') + '<em>' + esc(x.easy) + '</em>'
+          + (x.where ? '<span class="wh">원문 · ' + esc(x.where) + '</span>' : '') + '</div>';
+      });
+      if (g.summary) h += '<div class="gt" style="border:0"><em>' + esc(g.summary) + '</em></div>';
+      h += '</div>';
+    }
+    h += '<a class="go" href="exhibit.html?id=' + encodeURIComponent(id) + '">도슨트 전시관에서 이 문서 보기 →</a>';
+    box.innerHTML = h;
+    box.querySelectorAll('[data-oxa]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var wrap = b.parentNode, key = wrap.getAttribute('data-oxq');
+        var qq = ((EDUD.episodes[key] || {}).quiz) || {};
+        var pick = +b.getAttribute('data-oxa');
+        wrap.querySelectorAll('[data-oxa]').forEach(function (x) {
+          var n = +x.getAttribute('data-oxa');
+          x.classList.toggle('right', n === qq.answer);
+          x.classList.toggle('wrong', n === pick && pick !== qq.answer);
+        });
+        var ex = $('oxEx');
+        if (ex) { ex.hidden = false; ex.innerHTML = '<b>' + (pick === qq.answer ? '정답입니다.' : '정답은 ' + qq.answer + '번입니다.') + '</b> ' + esc(qq.explanation || ''); }
+      });
     });
   }
 
@@ -1927,6 +2007,8 @@ Accept: application/json, text/event-stream
     H.push('table.lac td.cand{width:11%;text-align:center;font-size:12pt}');
     H.push('table.lac td.conf{width:11%;text-align:center;white-space:nowrap}');
     H.push('table.lac td.blank{width:12%;background:#fff}');
+    H.push('table.voc td{font-size:8.6pt}');
+    H.push('table.voc td.hanja{font-size:9.5pt}');
     H.push('.q{margin:0 0 6px;padding-left:2px}');
     H.push('.ans{border-bottom:1px dotted #8f8778;height:22px;margin:0 0 12px}');
     H.push('.note{font-size:8.5pt;color:#6b6357;line-height:1.65}');
@@ -1960,11 +2042,41 @@ Accept: application/json, text/event-stream
     if (it.summary) H.push('<p><b>이 문서가 보여주는 것</b> — ' + nl2br(it.summary) + '</p>');
     if (it.note) H.push('<p class="note"><b>해제</b> — ' + nl2br(it.note) + '</p>');
 
-    H.push('<h2><span class="n">4</span>생각해 볼 질문</h2>');
+    H.push('<h2><span class="n">4</span>어휘·제도 돋보기 — 이 문서에 나온 말</h2>');
+    var g = GLSD && GLSD.documents && GLSD.documents[it.id];
+    if (g && g.terms && g.terms.length) {
+      H.push('<table class="lac voc" cellspacing="0" cellpadding="5">');
+      H.push('<tr><th>용어</th><th>한자</th><th>종류</th><th>쉬운 풀이</th><th>원문에 나온 구절</th></tr>');
+      g.terms.forEach(function (t) {
+        H.push('<tr><td><b>' + esc(t.term) + '</b></td><td class="hanja">' + esc(t.hanja || '') + '</td><td>' + esc(t.kind || '') + '</td><td>' + esc(t.easy || '') + '</td><td class="hanja">' + esc(t.where || '') + '</td></tr>');
+      });
+      H.push('</table>');
+      if (g.summary) H.push('<p class="note">' + esc(g.summary) + '</p>');
+    } else {
+      H.push('<p class="note">이 문서의 어휘·제도 돋보기는 준비되지 않았습니다. 지금 읽은 원문에서 모르는 말을 골라 아래에 적어 보세요.</p>');
+      H.push('<table class="lac voc" cellspacing="0" cellpadding="5"><tr><th>용어</th><th>내가 찾은 뜻</th></tr><tr><td>　　　　　　</td><td>　　　　　　　　　　　　　　</td></tr><tr><td>　　　　　　</td><td>　　　　　　　　　　　　　　</td></tr><tr><td>　　　　　　</td><td>　　　　　　　　　　　　　　</td></tr></table>');
+    }
+
+    H.push('<h2><span class="n">5</span>학생 확인 퀴즈</h2>');
+    var epKey = (String(it.episode || '').match(/^EP\.\d+/) || [])[0] || (String(it.id || '').match(/^(EP\.\d+)/) || [])[1] || '';
+    var edu = epKey && EDUD && EDUD.episodes && EDUD.episodes[epKey];
+    if (edu && edu.quiz && edu.quiz.question) {
+      H.push('<p class="q"><b>' + esc(edu.quiz.question) + '</b></p>');
+      ['①', '②', '③', '④'].forEach(function (mark, i) {
+        H.push('<p class="q" style="margin:0 0 3px">' + mark + ' ' + esc((edu.quiz.options || [])[i] || '') + '</p>');
+      });
+      H.push('<p class="ans"></p>');
+      H.push('<p class="note">정답 ' + edu.quiz.answer + '번 — ' + esc(edu.quiz.explanation || '') + '</p>');
+      if (edu.teacher_hook && edu.teacher_hook.question) H.push('<p class="note">도입 발문 — ' + esc(edu.teacher_hook.question) + '</p>');
+    } else {
+      H.push('<p class="note">이 문서가 든 편의 퀴즈는 도슨트 전시관(교사·학생 모드)에서 볼 수 있습니다.</p>');
+    }
+
+    H.push('<h2><span class="n">6</span>생각해 볼 질문</h2>');
     H.push('<p class="q"><b>1.</b> ' + esc(q1) + '</p><div class="ans"></div>');
     H.push('<p class="q"><b>2.</b> ' + esc(q2) + '</p><div class="ans"></div><div class="ans"></div>');
 
-    H.push('<h2><span class="n">5</span>더 찾아보기</h2>');
+    H.push('<h2><span class="n">7</span>더 찾아보기</h2>');
     H.push('<p class="note">');
     if (view) H.push('원본 뷰어: <a href="' + esc(view) + '">' + esc(view) + '</a><br>');
     if (exhibit) H.push('전시 페이지: <a href="' + esc(exhibit) + '">' + esc(exhibit) + '</a><br>');
@@ -3592,6 +3704,7 @@ Accept: application/json, text/event-stream
       if ($('opusNote') && j.meta) $('opusNote').textContent = 'OPUS 5.5 · ' + opusSorted.length + '편 전수 · ' + (j.meta.calls || opusSorted.length) + '회 실호출';
       renderOpus(state.opusEp || opusEpOf(state.id) || 'EP.01', state.id || null);
     });
+    clsLoad();
   }
   function opusStep(d) {
     if (!opusSorted.length) return;
@@ -3615,6 +3728,7 @@ Accept: application/json, text/event-stream
     h += '</div>';
     if (e.quote && e.quote.hanja) h += '<blockquote class="ox-quote"><div class="hz">' + esc(e.quote.hanja) + '</div><div class="mo">' + esc(e.quote.modern || '') + '</div></blockquote>';
     h += '<div class="ox-easy" id="oxEasy"></div>';
+    h += '<div class="ox-cls" id="oxCls"></div>';
     var did = docId || e.doc_id || '';
     h += '<div class="ox-acts">';
     if (did) h += '<button class="ox-btn" type="button" id="opusOpenDoc" data-id="' + esc(did) + '">' + esc(did) + ' 문서 읽기 →</button>';
@@ -3622,6 +3736,7 @@ Accept: application/json, text/event-stream
     if (did) h += '<details class="ox-detail" id="opusDocBox"><summary>□ 이 문서의 빈칸·코퍼스 교차 검증 — Opus 5.5</summary><div class="ox-doc" id="opusDocBody"><p class="empty">펄치는 순간 불러옵니다…</p></div></details>';
     $('opusBody').innerHTML = h;
     oxEasy(did || (e.doc_id || ''), epKey);
+    oxClass(did || (e.doc_id || ''), epKey);
     var open = $('opusOpenDoc');
     if (open) open.addEventListener('click', function () {
       loadDoc(open.getAttribute('data-id'), null);

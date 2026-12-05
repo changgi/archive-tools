@@ -1,0 +1,4793 @@
+{
+ "meta": {
+  "model": "claude-opus-5-5",
+  "agent": "archive-tools-7cf830.agent.be-myagent.ai (Be My Agent Builder v1.0, live)",
+  "generated_at": "2026-12-05",
+  "note": "각 항목은 에이전트가 curation_episode·curation_item·curation_search를 실제 호출해 만든 초안입니다. 원문 인용은 데이터 글자만 쓰고, 어휘는 원문·번역·해제에 실제로 있는 말만 남겼습니다.",
+  "scope": "repos",
+  "calls": 131,
+  "collections": 131,
+  "fields": "한·영 소장처 소개 2문장 · 관람 포인트 · 대표 문서"
+ },
+ "collections": {
+  "제주 어도 진주강씨 강익진 후손가": {
+   "collection": "제주 어도 진주강씨 강익진 후손가",
+   "kind": "문중",
+   "region": "제주",
+   "episodes": 15,
+   "docs": 60,
+   "eps": [
+    "EP.128",
+    "EP.140",
+    "EP.141"
+   ],
+   "intro_ko": [
+    "제주 어도에 사는 진주강씨 집안으로, 1687년부터 1841년까지 150여 년 동안 쓰인 준호구 4장과 소지 4장이 큐레이션에 실려 있습니다.",
+    "준호구는 관이 베껴 준 호적이고, 소지는 관아에 올린 청원서입니다. 앞의 것은 식구가 어떻게 적혔는지를, 뒤의 것은 말 목장 안에 있는 조상 무덤을 지키려 한 노력을 보여 줍니다."
+   ],
+   "intro_en": [
+    "Eight documents in this curation come from the Jinju Kang family of Eodo, Jeju, spanning more than 150 years from 1687 to 1841.",
+    "Four are household registers copied out by the local government, which record how family members were listed. The other four are petitions in which the family asked officials to protect ancestral graves inside a horse ranch."
+   ],
+   "highlights": [
+    {
+     "title": "다섯 살 늘어난 아들",
+     "detail": "EP.140의 준호구 네 장은 같은 아들 여흥의 나이와 태어난 해를 서로 다르게 적었습니다."
+    },
+    {
+     "title": "수말 두 필로 산 묏자리",
+     "detail": "EP.144#2(1827)에서 강익진은 육지 풍수에게 수말 두 필을 주고 묏자리를 샀다고 적었습니다(陸來風水 林鎭璜處 雄馬二匹給價買得)."
+    },
+    {
+     "title": "목장 안의 무덤",
+     "detail": "EP.144의 소지 네 장은 모두 육소장이라는 같은 땅의 경계를 관아에 확인받으려고 낸 것입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.144#2",
+    "title": "소지(所志)－03"
+   },
+   "note": "판독과 번역은 사람이 원문과 대조하기 전의 초안입니다. 관아의 답(제사)은 흘림체(초서)라 읽지 못했고, 1687년 문서에 □□로 남은 두 글자도 확정하지 못했습니다."
+  },
+  "안동 천전 의성김씨 천상각파": {
+   "collection": "안동 천전 의성김씨 천상각파",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 8,
+   "docs": 32,
+   "eps": [
+    "EP.71",
+    "EP.183",
+    "EP.184"
+   ],
+   "intro_ko": [
+    "경북 안동 천전(내앞)의 의성김씨 문중으로, 1564년부터 1825년까지 이어진 문서 12건이 큐레이션 3편에 실려 있습니다.",
+    "대부분 과거 합격 증서(백패·홍패)와 조상에게 벼슬을 내린 추증교지로, 집안의 학업과 영예가 여러 대에 걸쳐 쌓인 기록입니다."
+   ],
+   "intro_en": [
+    "This Uiseong Kim lineage of Cheonjeon (Naeap) in Andong preserved 12 documents spanning 1564 to 1825, featured across three episodes.",
+    "Most are civil-exam diplomas and posthumous royal honors, tracing a family's scholarship and distinction across generations."
+   ],
+   "highlights": [
+    {
+     "title": "1590년 문과 홍패",
+     "detail": "EP.71#1은 김용을 '문과 병과 제1인(文科丙科第一人)'으로 급제시킨 붉은 합격증입니다."
+    },
+    {
+     "title": "222년의 백패",
+     "detail": "EP.186은 1603년부터 1825년까지 생원·진사 백패 4장으로 같은 서식의 합격 문장을 보여 줍니다."
+    },
+    {
+     "title": "형제의 백패",
+     "detail": "EP.185에는 김명일의 생원 백패와 김복일의 진사 백패가 모두 1564년 문서로 함께 전합니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.71#1",
+    "title": "1590년 김용(金涌) 문과 홍패(文科紅牌)"
+   },
+   "note": "판독·번역은 사람 대조 전 초안이며, EP.71#1은 이름 앞 신분 표시 부분이 떨어져 나가 (…)로 남아 있습니다."
+  },
+  "경주 이조 경주최씨": {
+   "collection": "경주 이조 경주최씨",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 6,
+   "docs": 24,
+   "eps": [
+    "EP.36",
+    "EP.154",
+    "EP.155"
+   ],
+   "intro_ko": [
+    "경주 이조리의 경주최씨 문중으로, 1583년 최진립의 고신부터 1858년 최용진의 호구단자까지 270여 년 치 문서를 간직해 왔습니다.",
+    "관직 임명장과 집안 식구를 관에 신고한 호적 서류처럼 한 집안의 벼슬살이와 살림을 보여 주는 문서들입니다."
+   ],
+   "intro_en": [
+    "The Gyeongju Choe family of Ijo village, Gyeongju, has kept papers covering about 270 years, from Choe Jin-rip's 1583 letter of appointment to Choe Yong-jin's 1858 household register.",
+    "Together they trace the family's careers in office and its life at home."
+   ],
+   "highlights": [
+    {
+     "title": "열여섯 살의 첫 벼슬",
+     "detail": "1583년 이조가 학생 최진립을 승사랑 군자감 봉사로 삼은 고신(學生崔震立爲承仕郞軍資監奉事者)입니다."
+    },
+    {
+     "title": "임명장 네 장의 이력서",
+     "detail": "EP.154는 1583~1601년 최진립의 고신 4장으로 학생에서 선전관까지 이어지는 길을 보여 줍니다."
+    },
+    {
+     "title": "어머니가 더 늙은 집",
+     "detail": "1858년 호구단자에는 예순아홉 살 최용진 아래 '모시는 어머니 김씨, 일흔세 살(侍母金氏 年七十三)'이 적혀 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.154#1",
+    "title": "1583년 최진립(崔震立) 고신(告身)"
+   },
+   "note": "판독과 번역은 사람이 원문과 대조하기 전의 초안이고, 1593년 고신은 가장자리가 해져 날짜 일부를 확정하지 못했습니다."
+  },
+  "남원·구례 삭녕최씨": {
+   "collection": "남원·구례 삭녕최씨",
+   "kind": "문중",
+   "region": "여러 지역",
+   "episodes": 5,
+   "docs": 21,
+   "eps": [
+    "EP.61",
+    "EP.193",
+    "EP.194"
+   ],
+   "intro_ko": [
+    "남원·구례 삭녕최씨 문중은 1537년부터 1894년까지 357년 동안 집안 사람들이 받은 문과 홍패(과거 합격 증서) 네 장과 유서등초 한 건, 모두 5건을 간직해 왔습니다.",
+    "판독·번역은 사람이 원문과 대조하기 전 초안입니다. 이 문서들은 왕명(교지)으로 몇 등으로 급제했는지 밝힌 공식 증서입니다."
+   ],
+   "intro_en": [
+    "Over 357 years, from 1537 to 1894, the Sangnyeong Choi family of Namwon and Gurye kept four certificates of success in the higher civil service exam, plus one copied testament.",
+    "Each certificate was issued in the king's name and records the rank the candidate earned. The transcriptions shown here have not yet been checked by a person."
+   ],
+   "highlights": [
+    {
+     "title": "가장 오래된 홍패",
+     "detail": "1537년 최언수 홍패에는 '생원 최언수를 문과 병과 제4인으로(生員崔彦粹文科丙科第四人)'라고 적혀 있습니다."
+    },
+    {
+     "title": "베껴 쓴 1603년 문서",
+     "detail": "편 노트에 따르면 1603년 문서는 원본이 아니라 베낀 본입니다."
+    },
+    {
+     "title": "마지막 과거 1894",
+     "detail": "1894년 최병직 홍패는 이 집안 홍패 가운데 가장 늦은 것입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.61#1",
+    "title": "1537년 최언수(崔彦粹) 문과 홍패(文科紅牌)"
+   },
+   "note": "전문을 직접 확인한 문서는 EP.61#1 한 건이고, EP.61#3은 목록에 연도 1603과 제목 '1850년대'가 함께 적혀 있어 확인이 필요합니다."
+  },
+  "한국학중앙연구원 장서각": {
+   "collection": "한국학중앙연구원 장서각",
+   "kind": "박물관",
+   "region": "기타",
+   "episodes": 5,
+   "docs": 21,
+   "eps": [
+    "EP.132",
+    "EP.133",
+    "EP.135"
+   ],
+   "intro_ko": [
+    "장서각은 왕실 관련 문서를 간직한 기관으로, 이번 큐레이션에서는 EP.132(5건)와 EP.139(4건) 두 편에서 다룹니다.",
+    "왕이 되기 전 영조, 곧 연잉군(1699~1727)과 그의 궁에 내린 교지(임금이 내린 문서)가 중심입니다."
+   ],
+   "intro_en": [
+    "Jangseogak holds records tied to the royal house, and this curation features them in two episodes, EP.132 and EP.139.",
+    "At their heart are royal edicts issued to Prince Yeoning, the future King Yeongjo, and to his household between 1699 and 1727."
+   ],
+   "highlights": [
+    {
+     "title": "해마다 온 임명장",
+     "detail": "1712~1715년에 해마다 연잉군을 겸 오위도총부 도총관으로 삼는 같은 교지가 이어집니다."
+    },
+    {
+     "title": "이름 없는 소훈",
+     "detail": "1721년 교지는 '이씨를 소훈으로 삼는다(李氏爲昭訓者)'라고 성만 적었습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.132#3",
+    "title": "1715년 연잉군 이금(李昑) 오위도총부 도총관 고신(告身)"
+   },
+   "note": "검색으로는 2건만 잡혔고 판독·번역은 사람이 대조하기 전의 초안이며, 도총관에 거듭 임명된 사정은 확인하지 않았습니다."
+  },
+  "안산 부곡 진주류씨 경성당": {
+   "collection": "안산 부곡 진주류씨 경성당",
+   "kind": "문중",
+   "region": "경기",
+   "episodes": 5,
+   "docs": 18,
+   "eps": [
+    "EP.01",
+    "EP.02",
+    "EP.54"
+   ],
+   "intro_ko": [
+    "경기도 안산 부곡에 자리한 진주류씨 문중 경성당은 1606년부터 1907년까지 약 300년에 걸친 집안 문서를 간직해 왔습니다.",
+    "관에 올린 청원서인 소지, 재산을 나눈 분재기, 대한제국기 청원서처럼 집안의 땅과 재산, 관직을 둘러싼 실무 문서가 중심입니다."
+   ],
+   "intro_en": [
+    "Gyeongseongdang, the house of the Jinju Ryu lineage in Bugok, Ansan, has kept family papers that span about three centuries, from 1606 to 1907.",
+    "Most of them are working documents tied to land, inheritance and office, including petitions to local magistrates, an inheritance deed and a late Korean Empire petition."
+   ],
+   "highlights": [
+    {
+     "title": "부마댁 노비의 청원",
+     "detail": "EP.54#1(1606)은 진안위 댁 노비 세이가 상전 무덤 둘레에서 나무를 베지 못하게 해 달라고 안산 군수에게 올린 소지이고, 붉은 관인이 찍힌 입안이 이어 붙어 있습니다."
+    },
+    {
+     "title": "피눈물의 분재기",
+     "detail": "EP.54#2(1798)는 맏아들 유중서가 부모의 유언대로 동생과 누이에게 재산을 나누며 '하늘이여 하늘이여, 무슨 말을 하겠는가(天乎天乎 尙何言)'라고 첫 줄을 쓴 분재기입니다."
+    },
+    {
+     "title": "군수의 사직 청원",
+     "detail": "EP.200#3(1907)은 개천군수 유원성이 군수 자리에서 물러나게 해 달라고 올린 청원서입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.54#1",
+    "title": "1606년 노(奴) 세이(世伊) 소지(所志)"
+   },
+   "note": "판독과 번역은 사람이 대조하기 전의 초안이고, EP.54#1은 흘림과 번짐이 심해 첫머리와 끝만 읽었으며 □와 (?)로 남은 곳이 있습니다."
+  },
+  "경주 경주이씨 이찬우": {
+   "collection": "경주 경주이씨 이찬우",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 4,
+   "docs": 15,
+   "eps": [
+    "EP.134",
+    "EP.136",
+    "EP.176"
+   ],
+   "intro_ko": [
+    "경북의 경주이씨 문중 이찬우 소장 자료로, 큐레이션에는 1765~1901년의 호적 문서 3건(EP.136)이 실려 있으며 몇 대에 걸쳐 전해졌는지는 확인되지 않았습니다.",
+    "관청이 발급한 준호구(호적 증명서)와 대한제국기 호적표로, 사람을 적는 방식이 조상 중심에서 '직업' 칸으로 바뀌는 과정을 보여 줍니다."
+   ],
+   "intro_en": [
+    "Held by Lee Chan-woo of the Gyeongju Yi lineage in North Gyeongsang, this collection appears in our curation as three household registers from 1765 to 1901; how many generations kept them is not recorded.",
+    "Together, these official records show how the state's way of describing a person changed, moving from naming ancestors to listing an occupation."
+   ],
+   "highlights": [
+    {
+     "title": "사조로 적힌 사람",
+     "detail": "1765년 상주목 준호구는 유학 노계택(幼學盧啓宅)을 아버지·할아버지·증조·외조의 이름으로 먼저 소개합니다."
+    },
+    {
+     "title": "선비에서 농부로",
+     "detail": "1900·1901년 백락순 호적표 두 장에서 직업 표기가 '선비'에서 '농'으로 바뀝니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.134#1",
+    "title": "기해년 정진출(鄭鎭出) 사주단자(四柱單子)"
+   },
+   "note": "판독은 사람 대조 전 초안이며, 준호구 아래가 떨어져 나갔고 노계택·백락순과 소장 집안의 관계는 확인되지 않았습니다."
+  },
+  "부안 우반 부안김씨": {
+   "collection": "부안 우반 부안김씨",
+   "kind": "문중",
+   "region": "전북",
+   "episodes": 4,
+   "docs": 15,
+   "eps": [
+    "EP.62",
+    "EP.196",
+    "EP.197"
+   ],
+   "intro_ko": [
+    "전북 부안 우반의 부안김씨 문중이 간직한 문서로, 이 큐레이션에는 1502년부터 1742년까지 약 240년에 걸친 3건(EP.62)이 실려 있습니다.",
+    "과거 합격 증서인 홍패, 김홍원에게 내린 국왕의 명령서, 관아에 낸 청원서인 소지가 있어 벼슬길과 지방 행정, 집안 여성의 목소리를 함께 보여 줍니다."
+   ],
+   "intro_en": [
+    "These papers come from the Buan Kim lineage of Uban in Buan, North Jeolla, and the collection here holds three documents (EP.62) dated from 1502 to 1742, roughly 240 years.",
+    "There is a civil examination certificate, a royal order sent to Kim Hong-won, and a petition to local officials, so together they show an official career, local governance, and the voice of a woman in the family."
+   ],
+   "highlights": [
+    {
+     "title": "연산군 때 홍패",
+     "detail": "1502년 김석필이 받은 문과 홍패(EP.62#1)로, 이 집안에서 가장 오래된 문서입니다."
+    },
+    {
+     "title": "국왕의 명령서",
+     "detail": "1600년 김홍원에게 내린 국왕의 명령서(EP.62#2)로, 이 편의 주제인 '좋은 다스림'을 다룹니다."
+    },
+    {
+     "title": "오씨의 소지",
+     "detail": "1742년 이후 김방길의 처 오씨가 관아에 낸 청원서(소지)입니다(EP.62#3)."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.62#1",
+    "title": "1502년 김석필(金錫弼) 문과 홍패(文科紅牌)"
+   },
+   "note": "전문을 직접 확인한 문서는 EP.62#1 한 건뿐이고 나머지 2건은 편 목록으로만 확인했으며, 판독과 번역은 사람이 대조하기 전의 초안입니다."
+  },
+  "아산 선교 장흥임씨 종가": {
+   "collection": "아산 선교 장흥임씨 종가",
+   "kind": "문중",
+   "region": "충남",
+   "episodes": 4,
+   "docs": 14,
+   "eps": [
+    "EP.63",
+    "EP.171",
+    "EP.172"
+   ],
+   "intro_ko": [
+    "충남 아산의 장흥임씨 문중 종가로, 큐레이션에는 1709년부터 1915년까지의 문서 6건이 2편으로 실려 있습니다.",
+    "206년을 사이에 둔 혼서(신랑 집이 보낸 혼인 편지) 2장과, 1887년 선산 다툼 때 관에 올린 단자·산도가 중심입니다."
+   ],
+   "intro_en": [
+    "This head house of the Jangheung Im lineage in Asan, South Chungcheong, is represented here by six documents dated between 1709 and 1915.",
+    "They include two marriage letters written 206 years apart and an 1887 grave-site dispute, documented in petitions and a map of the hillside."
+   ],
+   "highlights": [
+    {
+     "title": "206년의 혼서",
+     "detail": "1709년 임성 혼서(EP.63#1)와 1915년 임현규 혼서(EP.63#2)를 나란히 볼 수 있습니다."
+    },
+    {
+     "title": "스무 걸음 산송",
+     "detail": "1887년 임영근은 6대조 무덤 앞 '스무 걸음 남짓한 곳(二十餘步之地)'에 남이 몰래 쓴 무덤을 두고 수령에게 단자를 올렸습니다."
+    },
+    {
+     "title": "그림 붙인 소송",
+     "detail": "산도(EP.173#2)를 함께 올리자 감사는 '이 그림을 보니(觀此圖)'라고 판결을 적었습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.173#1",
+    "title": "1887년 충청도(忠淸道) 아산(牙山) 주교거(舟橋居) 임영근(任永根) 단자(單子)"
+   },
+   "note": "판독·번역은 사람 대조 전 초안이며, 확인한 문서는 6건뿐이고 전문은 EP.173#1의 이야기 항목만 열람했습니다."
+  },
+  "영광 연안김씨 종가": {
+   "collection": "영광 연안김씨 종가",
+   "kind": "문중",
+   "region": "전남",
+   "episodes": 3,
+   "docs": 12,
+   "eps": [
+    "EP.174",
+    "EP.175",
+    "EP.181"
+   ],
+   "intro_ko": [
+    "전라남도 영광의 연안김씨 종가는 한국고문서자료관에 문서 657건을 맡긴 문중 소장처입니다.",
+    "교령류(나라가 내린 문서)·명문문기류(거래 문서)·소차계장류(관청에 올린 글)·증빙류·첩관통보류(관청 사이 문서)로 나뉘며, 고신·녹패·유지·차첩·매매계약서가 들어 있습니다."
+   ],
+   "intro_en": [
+    "The head house of the Yeonan Kim lineage in Yeonggwang, South Jeolla, has entrusted 657 documents to the Archive of Korean Historical Documents.",
+    "They span royal and official papers such as appointment letters, salary warrants and royal commands, alongside deeds of sale from the early twentieth century."
+   ],
+   "highlights": [
+    {
+     "title": "고신 묶음",
+     "detail": "목록 맨 앞에 고신(告身, 벼슬 임명장)이 고신－01부터 차례로 이어집니다."
+    },
+    {
+     "title": "녹패와 유지",
+     "detail": "녹패(祿牌, 녹봉 지급 증서) 9건과 유지(有旨, 승정원이 왕명을 전한 문서) 4건이 있습니다."
+    },
+    {
+     "title": "근대 매매계약서",
+     "detail": "자료ID에 1911·1912가 적힌 매매계약서(賣買契約書)가 전합니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.174#1",
+    "title": "유지(有旨)－1"
+   },
+   "note": "「고문서 한 장」 큐레이션 200편에는 이 소장처 문서가 없어 curation_item 조회가 실패했습니다. 그래서 자료관 목록에서 문서명과 자료ID만 확인했고, 판독문·번역·연대는 검토하지 못했습니다."
+  },
+  "강화·부여 창원황씨": {
+   "collection": "강화·부여 창원황씨",
+   "kind": "문중",
+   "region": "여러 지역",
+   "episodes": 3,
+   "docs": 10,
+   "eps": [
+    "EP.82",
+    "EP.190",
+    "EP.192"
+   ],
+   "intro_ko": [
+    "인천 강화에 연고를 둔 창원황씨 문중 자료로, 한국고문서자료관 목록에는 1521년 황효공 문과 홍패부터 황신·황일호의 고신까지 문서 1,082건이 올라 있습니다.",
+    "대부분 국왕이 관직을 내린 임명장(교령류)이며, 계약·증빙 문서와 편지도 함께 전합니다."
+   ],
+   "intro_en": [
+    "This collection of the Changwon Hwang family, linked to Ganghwa, holds 1,082 documents in the Korean Old Documents Archive, from Hwang Hyo-gong's 1521 civil-exam certificate to royal appointment letters issued to Hwang Sin and Hwang Il-ho.",
+    "Most are royal appointments, joined by contracts, records, and letters."
+   ],
+   "highlights": [
+    {
+     "title": "사신이 받은 교지",
+     "detail": "1596년 고신은 일본 통신사로 가는 황신을 통정대부 돈녕부 도정에 임명합니다(黃愼爲通政大夫敦寧府都正知製敎者)."
+    },
+    {
+     "title": "외교에서 전장으로",
+     "detail": "1597년 고신은 황신을 전라도 겸 병마·수군절도사로 임명합니다(黃愼爲全羅道兼兵馬水軍節度使者)."
+    },
+    {
+     "title": "500년 된 홍패",
+     "detail": "목록 첫머리는 과거 합격 증서인 1521년 황효공 문과 홍패입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.82#1",
+    "title": "1596년 황신(黃愼) 고신(告身)"
+   },
+   "note": "큐레이션에는 EP.82의 2건만 있고, 판독은 사람이 검토하지 않은 초안입니다. 1596년 문서는 위쪽이 떨어져 나가 '敎' 자를 보충했고, 1597년 문서는 날짜 끝 글자가 흐립니다."
+  },
+  "제주 애월 김해김씨 김희주 후손가": {
+   "collection": "제주 애월 김해김씨 김희주 후손가",
+   "kind": "문중",
+   "region": "제주",
+   "episodes": 2,
+   "docs": 10,
+   "eps": [
+    "EP.124",
+    "EP.170"
+   ],
+   "intro_ko": [
+    "제주 애월의 김해김씨 문중으로, 1815~1879년 64년 동안 받은 무과 홍패(합격 증서) 6장을 간직해 왔습니다(EP.124).",
+    "모두 깨끗이 쓴 글씨의 교지로, 섬에서 한 집안이 같은 길을 이어 걸은 시간을 보여 줍니다."
+   ],
+   "intro_en": [
+    "This Gimhae Kim family of Aewol, Jeju, has kept six military-exam diplomas awarded over 64 years, from 1815 to 1879.",
+    "Each is a royal certificate in clean script, showing how one island family kept choosing the same path."
+   ],
+   "highlights": [
+    {
+     "title": "한 달에 두 장",
+     "detail": "1815년 10월 김종관과 김종복의 홍패가 같은 달 이 집에 왔습니다(EP.124#1·#2)."
+    },
+    {
+     "title": "병과 제128인",
+     "detail": "한량(벼슬 없이 무예를 닦던 사람) 김종관이 병과 128등으로 급제했습니다(閑良金鍾輨武科丙科第一百二十八人)."
+    },
+    {
+     "title": "보랏빛 마지막 장",
+     "detail": "1879년 김희정 홍패로 여섯 장이 끝나는데, 보랏빛인 까닭은 아직 밝히지 않았습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.124#1",
+    "title": "1815년 김종관(金鍾輨) 무과 홍패(武科紅牌)"
+   },
+   "note": "판독은 사람 검토 전 초안이고, 여섯 사람의 가족 관계와 1857년 홍패의 등수 '八十七'은 아직 확인하지 않았습니다."
+  },
+  "제주 어도 진주강씨 강수황 후손가": {
+   "collection": "제주 어도 진주강씨 강수황 후손가",
+   "kind": "문중",
+   "region": "제주",
+   "episodes": 2,
+   "docs": 10,
+   "eps": [
+    "EP.129",
+    "EP.138"
+   ],
+   "intro_ko": [
+    "제주의 진주강씨 강수황 후손가는 강수황(姜受璜)이 1635년부터 1663년까지 28년 동안 받은 차첩 4장을 간직해 왔습니다.",
+    "차첩은 제주 목사가 군직과 향직을 맡길 때 내린 낮은 자리의 임명장이며, 큐레이션 자료에는 몇 대에 걸쳐 전해졌는지가 나오지 않습니다."
+   ],
+   "intro_en": [
+    "The descendants of Kang Su-hwang, of the Jinju Kang clan in Jeju, have kept four appointment letters he received over 28 years, from 1635 to 1663.",
+    "Each letter, known as a chacheop, was issued by the Jeju magistrate to assign him a local military or administrative post, while the curation data does not say how many generations preserved them."
+   ],
+   "highlights": [
+    {
+     "title": "네 번의 당부",
+     "detail": "차첩들에는 '가볍게 여기지 말고 맡아 살피라(不輕察任)'는 당부가 거듭 적혀 있습니다."
+    },
+    {
+     "title": "숭정에서 순치로",
+     "detail": "1635년 장은 명 숭정 연호를, 1651년 장은 청 순치 연호를 써서 그사이 전쟁의 흔적이 보입니다."
+    },
+    {
+     "title": "군영과 고을",
+     "detail": "강수황은 좌부 천총(1651), 유향별감(1660), 우부 천총(1663)에 차정되었습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.138#1",
+    "title": "1635년 강수황(姜受璜) 차첩(差帖)"
+   },
+   "note": "문서는 4건뿐이고 판독·번역은 모두 사람 대조 전 초안이며, 1635년 장은 초서가 섞여 맡긴 자리 이름을 □·(?)로 남겼습니다."
+  },
+  "부여 은산 함양박씨 구당 박세영 종가": {
+   "collection": "부여 은산 함양박씨 구당 박세영 종가",
+   "kind": "문중",
+   "region": "충남",
+   "episodes": 2,
+   "docs": 9,
+   "eps": [
+    "EP.116",
+    "EP.163"
+   ],
+   "intro_ko": [
+    "충남 부여 은산의 함양박씨 문중이 1612년부터 1675년까지 받은 과거 합격증 5장을 간직해 왔습니다.",
+    "생원·진사 백패(소과 합격증) 4장과 문과 홍패 1장으로, 모두 정해진 서식을 따른 국가 발급 문서입니다."
+   ],
+   "intro_en": [
+    "This Hamyang Bak family of Eunsan, Buyeo, has kept five state examination certificates dating from 1612 to 1675.",
+    "Four are white certificates for the lower civil exams and one is a red certificate for the higher civil exam, all issued in the standard royal format."
+   ],
+   "highlights": [
+    {
+     "title": "한 사람, 두 합격",
+     "detail": "박유공은 1612년 7월 16일에 생원시와 진사시 백패를 함께 받았습니다."
+    },
+    {
+     "title": "두 사람, 같은 날",
+     "detail": "1669년 박경승은 진사, 박경후는 생원 백패를 받았습니다."
+    },
+    {
+     "title": "붉은 종이",
+     "detail": "박경후는 1675년 문과에 급제해 홍패를 받았습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.116#1",
+    "title": "1612년 박유공(朴由恭) 생원 백패(生員白牌)"
+   },
+   "note": "판독은 사람이 대조하기 전 초안이고 홍패의 달 글자는 불확실합니다. 인물들과 박세영의 가계 관계도 확인되지 않았습니다."
+  },
+  "제주 조천 김해김씨 김희정 후손가": {
+   "collection": "제주 조천 김해김씨 김희정 후손가",
+   "kind": "문중",
+   "region": "제주",
+   "episodes": 2,
+   "docs": 9,
+   "eps": [
+    "EP.126",
+    "EP.166"
+   ],
+   "intro_ko": [
+    "제주 조천의 김해김씨 문중으로, 훈장 김의정과 아들 김항유 부자 2대의 문서 9건(1890~1898)이 두 편에 걸쳐 확인됩니다.",
+    "부자의 과거 응시·합격 문서와 관아에 올린 청원서(소지)가 함께 남아 있습니다."
+   ],
+   "intro_en": [
+    "This Kim family of Jocheon, Jeju, preserves nine documents from 1890 to 1898 left by a village teacher, Kim Ui-jeong, and his son, Kim Hang-yu.",
+    "They include records of the father and son sitting the state civil service exams, along with petitions the family sent to the local magistrate."
+   ],
+   "highlights": [
+    {
+     "title": "부자의 과거",
+     "detail": "1891년 김항유의 진사 백패(합격 증서)와 아버지 김의정의 응시 청원 단자가 함께 전합니다(EP.126)."
+    },
+    {
+     "title": "담 위의 며느리",
+     "detail": "1891년 제자 마흔여 명의 연명 소지에는 \"한 여인의 몸으로 담 위에서 크게 외치며 뒤쫓았다(以一介婦人 挺身大呼墻上 追執)\"라고 적혀 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.166#1",
+    "title": "소지(所志)－09"
+   },
+   "note": "판독·번역은 사람 대조 전 초안이며, 관아가 붙인 답(제사)의 뒷부분은 아직 읽지 못했습니다."
+  },
+  "강릉 전주이씨 선교장 효령대군 후손가": {
+   "collection": "강릉 전주이씨 선교장 효령대군 후손가",
+   "kind": "문중",
+   "region": "강원",
+   "episodes": 2,
+   "docs": 8,
+   "eps": [
+    "EP.27",
+    "EP.160"
+   ],
+   "intro_ko": [
+    "효령대군의 후손인 강원 강릉 선교장 문중이 1607년부터 1959년까지 남긴 땅 문서를 큐레이션 2편(EP.27·EP.160)에서 8건 골라 소개합니다.",
+    "명문(땅 매매 계약서)·배지(위임장)·차용증·은행 증서·매도계약서가 이어지며, 시대마다 계약에 쓰는 말이 어떻게 바뀌었는지 보여 줍니다."
+   ],
+   "intro_en": [
+    "The Seongyojang household in Gangneung, descendants of Grand Prince Hyoryeong, kept land papers dating from 1607 to 1959, and eight of them are featured in two curated episodes.",
+    "Deeds, proxy notes, loan papers, a bank release and a modern sales contract show how the language of a bargain changed over time."
+   ],
+   "highlights": [
+    {
+     "title": "무명으로 산 논",
+     "detail": "1607년 명문(EP.27#2)은 논값을 무명 여덟 필과 벼 여섯 섬으로 치렀습니다."
+    },
+    {
+     "title": "이름 없는 주인",
+     "detail": "1741~1763년 배지 4장(EP.160)에는 땅을 판 주인의 성과 수결만 남아 있습니다."
+    },
+    {
+     "title": "X 그은 차용증",
+     "detail": "1906년 차용증(EP.27#4)에는 빚을 다 갚았다는 큰 X가 그어져 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.27#2",
+    "title": "명문(明文)－001"
+   },
+   "note": "판독·번역은 사람 대조 전 초안(미검토)이며, 배지는 행초서라 땅 이름과 값 일부를 확정하지 못했습니다."
+  },
+  "거제 일운 구조라리": {
+   "collection": "거제 일운 구조라리",
+   "kind": "마을",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 8,
+   "eps": [
+    "EP.10"
+   ],
+   "intro_ko": [
+    "구조라리는 경남 거제 바닷가 마을이며, 1850년부터 1912년까지 60여 년 동안 관에서 받거나 관에 낸 문서 8건을 간직해 왔습니다.",
+    "절목(규정 문서)·고시·등장(여러 사람이 함께 낸 청원서)·토지 신청서가 남아 있어, 작은 섬마을이 문서로 자기 권리를 지켜 온 과정을 보여 줍니다."
+   ],
+   "intro_en": [
+    "Gujora-ri is a seaside village on Geoje Island whose eight surviving documents, dated 1850 to 1912, record its dealings with the authorities over six decades.",
+    "Its regulations, public notices, joint petitions and land claims show how a small island community used paperwork to defend its rights."
+   ],
+   "highlights": [
+    {
+     "title": "세 진 사이의 부담",
+     "detail": "1888년 절목(EP.10#3)에는 지세포·조라포·옥포 세 진 사이에 낀 세 마을이 관리 접대와 전선(전투선) 짓기 같은 부역을 겹으로 떠안았다는 호소가 적혀 있습니다."
+    },
+    {
+     "title": "암행어사의 절목",
+     "detail": "1854년 암행어사 이름으로 내려온 절목(EP.10#2)에는 '뒷돈 30냥(後錢參拾兩)'이 적혀 있습니다."
+    },
+    {
+     "title": "근대 토지 제도",
+     "detail": "1910년 산판 소유권 신청서와 1912년 토지 소유권 보존 증명 신청서는 근대 토지 제도가 마을에 들어온 모습을 보여 줍니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.10#1",
+    "title": "1850년 거제부(巨濟府) 항리각등진상구폐절목(項里各等進上捄弊節目)"
+   },
+   "note": "확인한 자료는 EP.10 한 편의 8건이고, 판독·번역은 사람 대조 전 초안이며(검토 0/726) EP.10#3 원문에는 읽지 못한 글자(□)와 확인이 필요한 글자((?))가 남아 있습니다."
+  },
+  "고령 선산김씨 점필재 김종직 종가": {
+   "collection": "고령 선산김씨 점필재 김종직 종가",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 2,
+   "docs": 8,
+   "eps": [
+    "EP.28",
+    "EP.161"
+   ],
+   "intro_ko": [
+    "경북 고령에 있는 점필재 김종직의 종가로, 1498년 무오사화 때 김종직의 무덤까지 화를 입은 뒤 1568년부터 1859년까지 약 300년 동안 남긴 문서를 간직해 왔습니다.",
+    "과거 합격증, 관아에 올린 청원서, 산지기를 정한 문서가 남아 있어 무너진 집안이 기록으로 명예를 다시 세운 과정을 보여 줍니다."
+   ],
+   "intro_en": [
+    "This is the head household of the scholar Kim Jong-jik in Goryeong. Its papers span about 300 years, from 1568 to 1859, beginning decades after the 1498 purge in which even his grave was violated.",
+    "Exam certificates, petitions to local magistrates and an appointment of a mountain-tomb keeper show how the family rebuilt its standing in writing."
+   ],
+   "highlights": [
+    {
+     "title": "300년 뒤의 장원",
+     "detail": "1852년 김준의 문과 홍패(과거 합격증)에는 문과 갑과 제1인(文科甲科第一人)으로 적혀 있습니다."
+    },
+    {
+     "title": "제사 소 발괄",
+     "detail": "1805~1838년 발괄(관아에 올린 청원서)에는 제사에 송아지를 쓰게 해 달라고 거듭 호소한 내용이 담겨 있습니다."
+    },
+    {
+     "title": "무덤을 지킨 문서",
+     "detail": "1859년 산직차출문서는 우령산 산지기를 정하며 착실히 지키라(着實守護)고 적었습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.28#2",
+    "title": "1852년 김준(金{土+隼}) 문과 홍패(文科紅牌)"
+   },
+   "note": "판독·번역은 사람이 원문과 대조하기 전 초안이고(검토 0/726), EP.28#2는 머리 정보와 링크만 확인했습니다."
+  },
+  "광주 순암 안정복 종가": {
+   "collection": "광주 순암 안정복 종가",
+   "kind": "문중",
+   "region": "경기",
+   "episodes": 1,
+   "docs": 8,
+   "eps": [
+    "EP.16"
+   ],
+   "intro_ko": [
+    "경기 광주의 순암 안정복 종가는 1607년 안응원 추증교지부터 1790년 문서까지 8건이 남아 있는 문중입니다.",
+    "대부분 안정복이 받은 고신(벼슬 임명장), 녹패(녹봉 증서), 추증교지 같은 문서이고, 그가 직접 올린 정사(사직·휴가 청원서) 1건도 있습니다."
+   ],
+   "intro_en": [
+    "The head family of Sunam An Jeong-bok in Gwangju, Gyeonggi, preserves eight documents dating from 1607 to 1790.",
+    "Most are royal appointment letters, salary certificates, and posthumous honors granted to An, along with one petition he wrote himself asking to be excused from office."
+   ],
+   "highlights": [
+    {
+     "title": "참봉에서 시작",
+     "detail": "1749년 고신에는 그의 첫 벼슬이 후릉 참봉(安鼎福 爲通德郞行厚陵參奉)으로 적혀 있습니다."
+    },
+    {
+     "title": "송파 주막의 병",
+     "detail": "1775년 정사에는 회인현감으로 부임하러 가다가 송파 주막에서 지병이 도졌다는 사정이 적혀 있습니다."
+    },
+    {
+     "title": "1790년의 영예",
+     "detail": "1790년에는 가선대부 동지중추부사 고신과 녹패, 아내 성씨를 정부인으로 높이는 추증교지가 함께 내려졌습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.16#4",
+    "title": "1775년 회인현감(懷仁縣監) 안정복(安鼎福) 정사(呈辭)"
+   },
+   "note": "판독·번역은 사람이 대조하기 전 초안이고, 정사와 녹패에는 읽지 못한 글자(□)가 남아 있습니다."
+  },
+  "구미 옥산 인동장씨 여헌 장현광 종가": {
+   "collection": "구미 옥산 인동장씨 여헌 장현광 종가",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 2,
+   "docs": 8,
+   "eps": [
+    "EP.29",
+    "EP.159"
+   ],
+   "intro_ko": [
+    "경북 구미에 있는 인동장씨 문중의 종가로, 학자 여헌 장현광이 1597~1627년에 쓰고 받은 문서를 간직해 왔습니다.",
+    "여헌이 직접 쓴 편지, 임금의 부름을 담은 유지(왕명서), 종이 대신 올린 소지(청원서), 의병 일을 보고한 서목이 함께 전합니다."
+   ],
+   "intro_en": [
+    "This head house of the Indong Jang clan in Gumi, Gyeongbuk, keeps papers that scholar Jang Hyeon-gwang wrote or received between 1597 and 1627.",
+    "They include his own letters, royal summons, a petition sent in his servant's name, and his reports from raising volunteer troops."
+   ],
+   "highlights": [
+    {
+     "title": "열 번의 부름",
+     "detail": "1623년 인조가 보낸 유지(EP.159#1~4)에는 '가마를 타고 올라오라(爾其以駕轎上來)'는 말이 적혀 있습니다."
+    },
+    {
+     "title": "종 애남의 소지",
+     "detail": "1623년 소지(EP.29#2)는 종 애남이 '상전께서 두 눈이 짓물러 앞을 보지 못하신다'며 대신 올린 글입니다."
+    },
+    {
+     "title": "호소사의 보고",
+     "detail": "1627년 서목(EP.29#3)은 정묘호란 때 일흔넷의 여헌이 의병을 모으며 올린 보고입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.159#1",
+    "title": "1623년 장현광(張顯光) 유지(有旨)－01"
+   },
+   "note": "판독·번역은 사람이 원문과 대조하기 전의 초안이며, 60면이 넘는 수찰첩은 일부만 읽었고 몇 대에 걸쳐 전했는지는 확인하지 못했습니다."
+  },
+  "김천 직지사": {
+   "collection": "김천 직지사",
+   "kind": "사찰",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 8,
+   "eps": [
+    "EP.03"
+   ],
+   "intro_ko": [
+    "김천 직지사는 경북 황악산에 있는 절로, 스스로 옛 선종의 큰 가람(古禪宗大伽藍)이라 부르며 임금의 태실과 빈궁의 원당을 지켜 왔습니다.",
+    "EP.03에 실린 문서 8건(1635~1886)은 사적, 상량문, 중건기, 신건문처럼 여러 세대가 절을 짓고 다시 세운 내력을 담고 있으며, 판독과 번역은 아직 사람이 대조하지 않은 초안입니다."
+   ],
+   "intro_en": [
+    "Jikjisa, a temple on Mount Hwangak in Gimcheon, calls itself an ancient great monastery of the Seon school and served as guardian of a royal placenta shrine and a votive hall for a crown princess.",
+    "Its eight documents, dating from 1635 to 1886, follow generations of builders through temple histories, ridge-beam texts and reconstruction records. All readings and translations are unreviewed drafts."
+   ],
+   "highlights": [
+    {
+     "title": "절이 쓴 내력",
+     "detail": "1776년 사적(EP.03#1)은 신라 묵호자에서 직지사의 연원을 찾고, 1681년 조종저가 사적기를 지었다고 적었습니다."
+    },
+    {
+     "title": "나무에 새긴 중건",
+     "detail": "1800년 중건기(EP.03#3)는 무너진 건물을 다시 세운 내력을 검은 나무판에 새긴 기록입니다."
+    },
+    {
+     "title": "공사마다 상량문",
+     "detail": "1791년 상량문(EP.03#5)과 신건문(EP.03#6)에는 건물마다, 공사마다 따로 남긴 기록이 보입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.03#1",
+    "title": "경상도(慶尙道) 금산군(金山郡) 황악산(黃岳山) 직지사(直指寺) 고선종대가람(古禪宗大伽藍) 사적(事蹟)"
+   },
+   "note": "전문을 직접 확인한 문서는 EP.03#1 한 건이고 그마저 앞 두 장만 판독되었으며, 본문 연도(1681)와 목록 연도(1776)가 어긋나 필사 시기는 원본 확인이 필요합니다."
+  },
+  "논산 명재 윤증 종가": {
+   "collection": "논산 명재 윤증 종가",
+   "kind": "문중",
+   "region": "충남",
+   "episodes": 1,
+   "docs": 8,
+   "eps": [
+    "EP.14"
+   ],
+   "intro_ko": [
+    "충남 논산의 명재 윤증 종가는 윤증(尹拯)이 남긴 1654~1701년 문서 8건을 전합니다(EP.14 「나아가지 않은 선비」).",
+    "재산을 나눈 화회문기, 벼슬을 내린 고신, 임금이 부른 유지, 간찰이 있어 관직을 사양한 선비의 신념을 보여 줍니다."
+   ],
+   "intro_en": [
+    "The head family of Myeongjae Yun Jeung in Nonsan preserves eight documents of Yun Jeung dating from 1654 to 1701.",
+    "Inheritance records, royal appointments, summons and letters trace a scholar who chose not to take office."
+   ],
+   "highlights": [
+    {
+     "title": "거듭된 부름",
+     "detail": "1668년 유지는 '너는 서둘러 역마를 타고 올라오라(爾其斯速乘馹上來事)'고 명합니다."
+    },
+    {
+     "title": "백의정승",
+     "detail": "1701년 고신은 그를 종1품 좌찬성에 임명했지만 그는 끝내 나아가지 않았습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.14#8",
+    "title": "1701년 윤증(尹拯) 고신(告身)"
+   },
+   "note": "이 큐레이션에 실린 자료는 8건이며, 판독·번역은 사람 대조 전 초안입니다(미검토)."
+  },
+  "명성황후기념관": {
+   "collection": "명성황후기념관",
+   "kind": "박물관",
+   "region": "경기",
+   "episodes": 1,
+   "docs": 8,
+   "eps": [
+    "EP.06"
+   ],
+   "intro_ko": [
+    "경기도에 있는 박물관으로, 명성황후가 조카뻘 민영소에게 보낸 한글 편지 8통(EP.06, 1888~1890년과 연도 미상)을 큐레이션에 남겼습니다.",
+    "흘림체로 쓴 짧은 편지에는 '글시 보고'로 시작하는 안부와 궁 안팎 소식이 담겼습니다."
+   ],
+   "intro_en": [
+    "This museum in Gyeonggi Province holds eight Hangeul letters from Queen Myeongseong to her nephew Min Yeong-so, written between 1888 and 1890 or left undated.",
+    "Brushed in flowing cursive, these short notes trade greetings and news from inside and outside the palace."
+   ],
+   "highlights": [
+    {
+     "title": "늘 같은 첫마디",
+     "detail": "편지는 대개 '편지 보고 든든하며(글시 보고 든든ᄒᆞ며)'로 시작합니다."
+    },
+    {
+     "title": "1888년 불 소식",
+     "detail": "EP.06#1에는 불이 났다가 곧 잡혀 다행이라는 사연이 보입니다."
+    },
+    {
+     "title": "왕의 안부",
+     "detail": "EP.06#2는 '임금께서 평안하시고(샹후ᄂᆞᆫ 만안ᄒᆞ옵시고)'라고 적었습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.06#1",
+    "title": "1888년 명성황후가 민영소에게 보낸 편지"
+   },
+   "note": "'명성황후기념관'으로는 검색되지 않아 '명성황후'로 찾았고, 판독은 사람 검토 전 초안이며 EP.06#1 끝 구절은 원문(ᄒᆞᆫ 만ᄒᆡᆼ이다)과 이야기(다ᄒᆡᆼ이다)가 달라 원본 대조가 필요합니다."
+  },
+  "예천 용문사": {
+   "collection": "예천 용문사",
+   "kind": "사찰",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 8,
+   "eps": [
+    "EP.12"
+   ],
+   "intro_ko": [
+    "예천 용문사는 경북 예천에 있는 절로, 1465년부터 1879년 사이에 만들어진 문서 8건이 「고문서 한 장」 EP.12 「기도와 살림의 기록」으로 묶여 있습니다.",
+    "왕실의 보호 교지, 절의 내력을 적은 사적, 살림을 넘겨준 전장기가 함께 남아 있어 절이 기도하는 곳이면서 살림을 꾸리는 공동체였음을 보여 줍니다."
+   ],
+   "intro_en": [
+    "Yongmunsa, a Buddhist temple in Yecheon, North Gyeongsang, holds eight documents dated 1465 to 1879, featured as episode 12, 'Records of Prayer and Housekeeping.'",
+    "A royal edict of protection, a temple history and a handover ledger reveal the temple as both a place of prayer and a working community."
+   ],
+   "highlights": [
+    {
+     "title": "세조의 보호 교지",
+     "detail": "1465년 교지는 용문사를 \"더욱 잘 보호하고 여러 잡역을 덜어 줄 것(尤加完護 雜役減除者)\"을 명합니다."
+    },
+    {
+     "title": "절의 내력 사적",
+     "detail": "1726년 사적(절의 역사 기록)에는 용문사의 역사와 내력이 적혀 있습니다."
+    },
+    {
+     "title": "살림 인계 전장기",
+     "detail": "1867년 전장기는 절의 살림과 물건을 다음 사람에게 넘기며 적은 문서입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.12#3",
+    "title": "교지(敎旨)"
+   },
+   "note": "문서 8건 가운데 3건만 검색에 나왔고 원문 전문은 EP.12#3만 확인했으며, 판독·번역은 사람 대조 전 초안입니다."
+  },
+  "제주 구좌 동래정씨 정석록 후손가": {
+   "collection": "제주 구좌 동래정씨 정석록 후손가",
+   "kind": "문중",
+   "region": "제주",
+   "episodes": 2,
+   "docs": 8,
+   "eps": [
+    "EP.127",
+    "EP.179"
+   ],
+   "intro_ko": [
+    "제주 구좌의 동래정씨 문중으로, 1743년부터 1898년까지 150여 년 동안 집안사람이 받은 고신(임명장)·백패(진사 합격증)·차첩(지방 직책 임명 문서)을 간직해 왔습니다.",
+    "나라와 제주목이 내린 공문서와 아버지가 아들에게 밭을 준 별급문이 함께 남아, 섬 집안이 어떻게 이름을 이어 갔는지 보여 줍니다."
+   ],
+   "intro_en": [
+    "This Dongnae Jeong family of Gujwa, Jeju, kept the papers its members received from 1743 to 1898: royal letters of rank, a scholar's diploma, and local appointment notices.",
+    "Next to these official papers is a deed in which a father gave his son two fields, so together they show how an island family kept its name going."
+   ],
+   "highlights": [
+    {
+     "title": "아버지 몫의 품계",
+     "detail": "1743년 고신에는 아버지 정창선이 받을 품계를 아들 정석록이 대신 받았다(父…別代加)는 작은 글씨가 있습니다."
+    },
+    {
+     "title": "섬에서 나온 진사",
+     "detail": "1825년 증손자 정익환의 시권(답안지)·백패와 아버지가 밭 두 뙈기를 준 별급문이 함께 남아 있습니다."
+    },
+    {
+     "title": "132년의 차첩",
+     "detail": "1766~1898년 제주목사가 보낸 차첩 4장에는 모두 '가볍지 않게 살펴 맡을 일'이라는 문구가 적혀 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.127#1",
+    "title": "1743년 정석록(鄭錫祿) 고신(告身)"
+   },
+   "note": "판독·번역은 사람 대조 전 초안이며(검토 0/726), 별급문은 땅이름 몇 글자와 밭을 준 사람의 이름을 아직 읽지 못했습니다."
+  },
+  "제주 애월 수산리": {
+   "collection": "제주 애월 수산리",
+   "kind": "마을",
+   "region": "제주",
+   "episodes": 1,
+   "docs": 8,
+   "eps": [
+    "EP.04"
+   ],
+   "intro_ko": [
+    "제주 애월 수산리는 집안이나 기관이 아니라 마을이며, 이 마을에 남은 문서 8건이 EP.04 「섬마을에 내려온 약속」 편으로 소개됩니다.",
+    "정조의 윤음(임금의 말씀)과 절목, 혼례홀기, 향약문이 함께 남아 있어 나라의 말씀과 마을의 약속이 한 마을 안에서 함께 작동했음을 보여 줍니다."
+   ],
+   "intro_en": [
+    "Susan-ri in Aewol, Jeju, was a village community rather than a family or institution, and the eight documents it kept are featured in EP.04, 'Promises That Came Down to an Island Village.'",
+    "Royal messages from King Jeongjo sit alongside village regulations, a wedding order of ceremony, and a community compact, showing how the king's words and local promises worked together in one village."
+   ],
+   "highlights": [
+    {
+     "title": "임금의 말씀",
+     "detail": "1784년과 1793년 정조의 윤음(EP.04#1·#2)이 섬마을에 남았습니다."
+    },
+    {
+     "title": "마을 향약",
+     "detail": "1862년 향약문은 덕업상권 등 네 덕목과 효의 실천을 풀어 적었습니다."
+    },
+    {
+     "title": "혼례 진행표",
+     "detail": "1796년 혼례홀기(EP.04#3)에는 혼례 순서가 적혀 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.04#6",
+    "title": "1862년 경민장(警民長) 향약문(鄕約文)"
+   },
+   "note": "판독·번역은 사람 대조 전 초안이며 '(?)' 표시 글자가 있고, 직접 연 문서는 EP.04#6 1건입니다."
+  },
+  "제주 애월 하가리": {
+   "collection": "제주 애월 하가리",
+   "kind": "마을",
+   "region": "제주",
+   "episodes": 1,
+   "docs": 8,
+   "eps": [
+    "EP.11"
+   ],
+   "intro_ko": [
+    "제주 애월 하가리는 한 집안이 아니라 마을이 간직해 온 문서 모음으로, 1781년 정조 윤음(임금이 백성에게 내린 글)부터 1912년 환곡 장부까지 약 130년에 걸친 문서 8건이 남아 있습니다(EP.11).",
+    "절목(마을 규약)·회통(돌려 알리는 글)·학교 기금 장부·금융조합 정관 같은 마을 행정 문서들이어서, 조선에서 근대로 넘어가는 길이 한 마을의 문서함에 그대로 담겨 있습니다."
+   ],
+   "intro_en": [
+    "These eight records were kept not by a single family but by the village of Hagari in Aewol, Jeju, and they cover some 130 years, from a 1781 royal message issued by King Jeongjo to a 1912 grain-loan ledger.",
+    "Village regulations, circulars, a school endowment ledger and the bylaws of a credit union show how one small community made its way from the Joseon era into modern times."
+   ],
+   "highlights": [
+    {
+     "title": "마을 간 회통",
+     "detail": "1895년 상가리 경민장이 하가리 경민소로 보낸 회통에는 갑오개혁 뒤 새로 생긴 관직인 '경무관의 직책(警務官職責)'이 적혀 있습니다(EP.11#4)."
+    },
+    {
+     "title": "마을 학교 장부",
+     "detail": "1906년 제주군 사립 의신학교의 기금과 이자를 정리한 장부입니다(EP.11#6)."
+    },
+    {
+     "title": "근대 금융 조직",
+     "detail": "1907년 제주지방금융조합 정관이 마을 문서함에 함께 남아 있습니다(EP.11#7)."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.11#4",
+    "title": "1895년 하가리 경민소(下加里 警民所) 회통(回通)－1"
+   },
+   "note": "판독·번역은 사람이 대조하기 전 초안(미검토)이며, EP.11#4는 위쪽이 떨어져 나가 첫 줄을 읽지 못했고 '傳到于□里'나 발신인 '姜□'처럼 □로 남은 자리가 있습니다."
+  },
+  "함양 남계서원": {
+   "collection": "함양 남계서원",
+   "kind": "서원",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 8,
+   "eps": [
+    "EP.05"
+   ],
+   "intro_ko": [
+    "경남 함양의 남계서원은 1733년부터 1940년까지 약 200년 동안 문서 8건(EP.05)을 남겼습니다.",
+    "논밭 장부·완문·상량문·원규·중수기를 보면 서원이 땅과 건물을 꾸려 간 조직이었음을 알 수 있습니다."
+   ],
+   "intro_en": [
+    "Namgye Seowon, a Confucian academy in Hamyang, left eight records spanning 1733 to 1940.",
+    "Its land registers, building records and rules show an academy that managed property as well as learning."
+   ],
+   "highlights": [
+    {
+     "title": "관인 찍힌 땅 장부",
+     "detail": "1740년 양안(땅 장부)에 필지마다 크기·사방 경계·주인 '院'이 적혀 있습니다."
+    },
+    {
+     "title": "건물을 고친 기록",
+     "detail": "1849년 문루 상량문과 1940년 풍영루 중수기가 전합니다."
+    },
+    {
+     "title": "서원의 규칙",
+     "detail": "1923년 원규(院規)가 남아 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.05#1",
+    "title": "1733〜1737년 남계서원전답양안등서(蘫溪書院田畓量案謄書)"
+   },
+   "note": "판독은 검토 전 초안이고 '舊□'처럼 못 읽은 글자와 (?) 표시가 있습니다."
+  },
+  "구례 오미 문화류씨 운조루": {
+   "collection": "구례 오미 문화류씨 운조루",
+   "kind": "문중",
+   "region": "전남",
+   "episodes": 1,
+   "docs": 7,
+   "eps": [
+    "EP.08"
+   ],
+   "intro_ko": [
+    "전남 구례 오미의 문화류씨 문중이 간직한 문서 7건(1659~1784)으로, 운조루를 지은 유이주의 벼슬길이 중심입니다.",
+    "무과 합격 증서(홍패), 벼슬 임명장(고신), 호적 신고서(호구단자), 집 매매 문서가 함께 전합니다."
+   ],
+   "intro_en": [
+    "Seven documents (1659–1784) kept by the Munhwa Ryu family of Omi, Gurye, follow the official career of Yu I-ju, who built the Unjoru house.",
+    "They include his military exam certificate, royal appointment letters, a household register, and a house sale deed."
+   ],
+   "highlights": [
+    {
+     "title": "붉은 합격 증서",
+     "detail": "1753년 홍패에 '한량 유이주를 무과 병과 제5인으로 급제시켜 출신을 준다(閑良柳爾胄武科丙科第五人及第出身者)'라고 적혀 있습니다."
+    },
+    {
+     "title": "이어진 임명장",
+     "detail": "1768·1777·1784년 고신 세 장으로 그의 벼슬길을 따라가 볼 수 있습니다."
+    },
+    {
+     "title": "집 사고판 기록",
+     "detail": "1659년 이김 가사매매명문에는 관청 확인(입안)과 증언(초사)이 함께 이어 붙어 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.08#2",
+    "title": "1753년 유이주(柳爾胄) 무과 홍패(武科紅牌)"
+   },
+   "note": "판독·번역은 사람이 대조하기 전 초안(미검토)이고, 원문 전문은 EP.08#2 한 건만 직접 확인했습니다."
+  },
+  "김포 전주이씨 효헌 이인철 후손가": {
+   "collection": "김포 전주이씨 효헌 이인철 후손가",
+   "kind": "문중",
+   "region": "경기",
+   "episodes": 2,
+   "docs": 7,
+   "eps": [
+    "EP.121",
+    "EP.165"
+   ],
+   "intro_ko": [
+    "경기 김포의 전주이씨 문중으로, 이인철과 이순하가 받은 관고(官誥, 임명장) 3건이 전합니다(1896~1910).",
+    "건양 원년의 새 연호부터 융희 4년의 시호와 임명까지, 대한제국의 처음과 끝을 담은 공문서입니다."
+   ],
+   "intro_en": [
+    "This Jeonju Yi lineage of Gimpo, Gyeonggi, holds three royal appointment documents issued to Yi In-cheol and Yi Sun-ha between 1896 and 1910.",
+    "Together they span the Korean Empire from its first self-proclaimed era name to its final weeks."
+   ],
+   "highlights": [
+    {
+     "title": "칙명과 새 연호",
+     "detail": "EP.121#1(1896)은 '교지'가 아닌 '칙명'으로 시작하고 건양 원년 연호를 씁니다."
+    },
+    {
+     "title": "효헌이라는 시호",
+     "detail": "EP.121#2는 '자애롭고 어버이를 사랑함을 효라 한다(慈惠愛親曰孝)'라며 시호 효헌(孝憲)을 풀이합니다."
+    },
+    {
+     "title": "병합 전날 임명장",
+     "detail": "EP.121#3은 융희 4년 8월 28일(隆熙四年八月二十八日) 이순하를 규장각 부제학에 임명합니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.121#2",
+    "title": "1910년 이인철(李寅轍) 시호 관고(諡號官誥)"
+   },
+   "note": "문서는 3건뿐이고 판독·번역은 사람 검토 전 초안이며, 두 사람의 관계와 이순하의 실제 부임 여부는 확인되지 않았습니다."
+  },
+  "성남 해주오씨 월곡공파 오윤함": {
+   "collection": "성남 해주오씨 월곡공파 오윤함",
+   "kind": "문중",
+   "region": "기타",
+   "episodes": 2,
+   "docs": 7,
+   "eps": [
+    "EP.122",
+    "EP.178"
+   ],
+   "intro_ko": [
+    "경기 성남의 해주오씨 월곡공파 집안으로, 큐레이션에는 오경덕과 두 아내에 관한 1802~1814년 문서 4건이 실려 있습니다.",
+    "무과 홍패(과거 합격 증서), 고신(관직 임명장), 추증교지(죽은 이에게 칭호를 내리는 문서)로 무관 집안의 이력을 보여 줍니다."
+   ],
+   "intro_en": [
+    "This collection belongs to the Wolgok branch of the Haeju Oh clan in Seongnam, and the curated set holds four documents from 1802 to 1814 about Oh Gyeong-deok and his two wives.",
+    "A military exam diploma, appointment letters and a posthumous title decree trace the career of a family of military officers."
+   ],
+   "highlights": [
+    {
+     "title": "주황빛 무과 홍패",
+     "detail": "1802년 오경덕을 무과 병과 제22인으로 급제시킨 홍패입니다(副司勇吳慶德武科丙科第二十二人)."
+    },
+    {
+     "title": "두 아내의 교지",
+     "detail": "1814년 진주강씨에게는 추증(贈), 파평윤씨에게는 봉작(爲) 문서가 내려졌습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.178#1",
+    "title": "1802년 오경덕(吳慶德) 무과 홍패(武科紅牌)"
+   },
+   "note": "문서는 4건뿐이며 판독·번역은 사람 대조 전 초안입니다. 교지의 '依法典'은 글자 끝이 잘려 추정해 읽은 것입니다."
+  },
+  "안동 병산서원": {
+   "collection": "안동 병산서원",
+   "kind": "서원",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 7,
+   "eps": [
+    "EP.15"
+   ],
+   "intro_ko": [
+    "안동 병산서원은 경북의 서원(조선 시대 사립 교육·제향 기관)이며, 이 큐레이션 편에는 1610년부터 1804년까지의 문서 7건이 실려 있습니다.",
+    "봉안록, 노비안, 서원기사, 경로회안 같은 장부와 기록에는 이름난 선비뿐 아니라 서원을 실제로 꾸려 간 사람들의 손길도 남아 있습니다."
+   ],
+   "intro_en": [
+    "Byeongsan Seowon in Andong was a Confucian academy in North Gyeongsang. This selection gathers seven of its records, dating from 1610 to 1804.",
+    "Its enshrinement registers, slave rolls, and minute books show that the academy depended not only on famous scholars but also on the many unnamed people who kept it running."
+   ],
+   "highlights": [
+    {
+     "title": "서원을 지킨 노비",
+     "detail": "1663년 병산서원노비안(EP.15#3)에는 서원 일을 맡았던 노비들의 이름이 장부로 남아 있습니다."
+    },
+    {
+     "title": "다시 찾은 학규",
+     "detail": "1718년 기사(EP.15#5)에 따르면, 1717년 봄에 사람들이 좀먹은 책 더미에서 「서원학규」를 다시 찾아냈습니다(得一舊冊題曰書院學規)."
+    },
+    {
+     "title": "과일나무 220그루",
+     "detail": "같은 기사에는 지난해 심은 과일나무 220그루를 해마다 살피라는 조항이 있습니다(昨年所種果木二百二十株)."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.15#5",
+    "title": "1718년 병산서원기사(屛山書院記事)"
+   },
+   "note": "판독과 번역은 아직 사람이 원문과 대조하지 않은 초안입니다. 여러 면짜리 책은 앞 면만 판독했고, 원문 이미지는 IIIF(https://changgi.github.io/archive-tools-next/iiif/byeongsan/manifest.json)로 확인할 수 있습니다."
+  },
+  "양주 사릉 해주정씨 종가": {
+   "collection": "양주 사릉 해주정씨 종가",
+   "kind": "문중",
+   "region": "경기",
+   "episodes": 2,
+   "docs": 7,
+   "eps": [
+    "EP.118",
+    "EP.162"
+   ],
+   "intro_ko": [
+    "경기 양주 사릉의 해주정씨 종가는 단종의 조카 정미수가 받은 1508년 사패교지(임금이 공신에게 땅이나 사람을 내려 준 문서)부터 1701년 별급문기(재산을 따로 떼어 주는 문서)까지 약 200년 동안의 집안 문서를 간직해 왔습니다.",
+    "큐레이션에서 확인한 문서는 2편 7건으로, 왕실의 은전을 담은 교지, 정식의 과거 시험 답안지와 합격 증서, 그리고 할머니·숙모·양어머니가 손주와 조카, 아들에게 재산을 나눠 준 문서들입니다."
+   ],
+   "intro_en": [
+    "The head family of the Haeju Jeong clan at Sareung, Yangju, has kept its papers for some two centuries, from the royal land-grant edict given in 1508 to Jeong Mi-su, a nephew of King Danjong, through a gift deed written in 1701.",
+    "The seven curated documents trace both public honors and private affection: an exam paper and a diploma alongside deeds in which grandmothers, an aunt, and an adoptive mother gave property and recorded their reasons."
+   ],
+   "highlights": [
+    {
+     "title": "정미수 사패교지",
+     "detail": "1508년 교지(EP.118#1)는 정미수의 공을 \"나라의 운이 막혀 신기가 기울려 할 때, 경이 의를 떨쳤다(國祚中否 神器將傾 卿能奮義)\"라고 기록합니다."
+    },
+    {
+     "title": "여성의 별급문기",
+     "detail": "1625~1701년 별급문기 네 장(EP.162)에서 1632년 문서는 \"네가 태어나면서부터 영리하여, 기쁘고 사랑스러움이 견줄 데가 없다(汝生而穎悟 喜愛無比)\"라는 말과 함께 손녀에게 여종 한 사람을 줍니다."
+    },
+    {
+     "title": "정식의 진사 합격",
+     "detail": "1641년 시권(과거 답안지)과 1642년 진사 백패(소과 합격 증서)가 함께 전하며, 정식이 합격하던 해에 숙모가 쓴 별급문기와 짝을 이룹니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.118#1",
+    "title": "1508년 정미수(鄭眉壽) 사패교지(賜牌敎旨)"
+   },
+   "note": "판독과 번역은 아직 사람이 원문과 대조하지 않은 초안이며, 1632년·1642년 별급문기는 큰 행초서로 쓰여 노비 이름·나이·땅 위치 일부를 아직 확정하지 못했습니다."
+  },
+  "영덕 도곡 무안박씨 충효당 박선 종가": {
+   "collection": "영덕 도곡 무안박씨 충효당 박선 종가",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 2,
+   "docs": 7,
+   "eps": [
+    "EP.114",
+    "EP.180"
+   ],
+   "intro_ko": [
+    "경북 영덕의 무안박씨 충효당 종가로, 2개 편(EP.114·EP.180)에 걸쳐 1636년부터 1919년까지의 문서 7건이 실려 있습니다.",
+    "박호 한 사람의 일생을 따라가는 별급문기·시권·백패와, 1911~1919년 선산을 지키려 낸 산림 서류로 나뉩니다."
+   ],
+   "intro_en": [
+    "This head house of the Muan Bak clan in Yeongdeok, Gyeongbuk, appears in two episodes of the series, with seven documents dated 1636 to 1919.",
+    "Some trace the life of one man, Bak Ho, through a gift deed, an exam paper and a diploma; the rest are forestry petitions (1911–1919) to keep the family's ancestral mountain."
+   ],
+   "highlights": [
+    {
+     "title": "할머니의 별급",
+     "detail": "1636년 할머니 손씨가 손자 박호에게 \"너는 세 살에 아비를 잃은 아이(汝亦三歲遺孤)\"라며 종과 논을 따로 떼어 준 별급문기(EP.114#1)."
+    },
+    {
+     "title": "답안지와 합격증",
+     "detail": "1645년 박호의 시권(과거 답안지)과 1660년 진사 백패(합격 증서)(EP.114#2·#3)."
+    },
+    {
+     "title": "선산을 지킨 서류",
+     "detail": "1911~1919년 지적보고·국유산양여원·청원서 4건(EP.180)."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.114#1",
+    "title": "1636년 손씨(孫氏) 별급문기(別給文記) — 손자 박호에게"
+   },
+   "note": "판독·번역은 사람 대조 전 초안이고, EP.114#1은 가장자리가 떨어져 나가 재산 목록의 여러 글자를 읽지 못했습니다."
+  },
+  "오죽헌·시립박물관": {
+   "collection": "오죽헌·시립박물관",
+   "kind": "박물관",
+   "region": "기타",
+   "episodes": 1,
+   "docs": 7,
+   "eps": [
+    "EP.07"
+   ],
+   "intro_ko": [
+    "강원특별자치도에 있는 박물관으로, 한국고문서자료관에는 이곳의 왕실 편지 12건이 올라 있습니다.",
+    "큐레이션 EP.07에는 그중 7건이 실렸으며, 현종·명성왕후·숙종이 가족에게 쓴 한글 편지입니다."
+   ],
+   "intro_en": [
+    "This museum in Gangwon Province has 12 royal letters listed in the Korean Old Documents Archive.",
+    "Seven of them appear in Episode 7, which features Korean-script letters that King Hyeonjong, Queen Myeongseong and King Sukjong wrote to members of their family."
+   ],
+   "highlights": [
+    {
+     "title": "손자 임금의 문안",
+     "detail": "EP.07#1에서 현종은 할머니 장렬왕후에게 편지를 올리면서 겉봉에 '臣謹封'(신하가 삼가 봉함)이라고 적었습니다."
+    },
+    {
+     "title": "꽃 그림 편지",
+     "detail": "EP.07#4는 현종이 딸 명안공주에게 보낸 편지로, 꽃 그림과 함께 '새 집에 가서 밤에 잠이나 잘 잤느냐'고 묻습니다."
+    },
+    {
+     "title": "부모가 따로 쓴 편지",
+     "detail": "EP.07#5·#6은 명성왕후가 같은 딸 명안공주에게 보낸 한글 편지입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.07#1",
+    "title": "1665년 현종이 할머니 장렬왕후에게 보낸 편지"
+   },
+   "note": "판독·번역은 사람 대조 전 초안이고, 옛 한글은 일부만 읽혔습니다(□ 포함). 숙종 편지(EP.07#7)를 누가 받았는지는 원문 확인이 필요합니다."
+  },
+  "제주 조천 곡산강씨 강만식 후손가": {
+   "collection": "제주 조천 곡산강씨 강만식 후손가",
+   "kind": "문중",
+   "region": "제주",
+   "episodes": 2,
+   "docs": 7,
+   "eps": [
+    "EP.84",
+    "EP.131"
+   ],
+   "intro_ko": [
+    "제주 조천의 곡산강씨 문중으로, 1845~1879년 사이의 벼슬 문서 6건이 한 편(EP.131)으로 소개되어 있습니다.",
+    "무과 홍패(합격 증서), 고신(임명장), 추증교지, 해유(업무 인계 확인) 문서로 기병에서 지방관에 이르는 집안의 벼슬길을 보여 줍니다."
+   ],
+   "intro_en": [
+    "This Goksan Kang lineage of Jocheon, Jeju, is represented by six official documents dating from 1845 to 1879.",
+    "They include a military exam certificate, appointment and posthumous-honor decrees, and release-from-office papers, tracing the family's rise from cavalryman to local magistrate."
+   ],
+   "highlights": [
+    {
+     "title": "391등 무과 홍패",
+     "detail": "1845년 마병 강만식이 무과 병과 제391인으로 급제했다(馬兵康萬埴武科丙科第三百九十一人及第出身者)."
+    },
+    {
+     "title": "명월 만호 고신",
+     "detail": "1852년 강만식이 선략장군 행 명월 수군만호로 임명되었다."
+    },
+    {
+     "title": "흠 없는 해유",
+     "detail": "강우진이 정의 고을 원님 자리를 떠나며 '해유에 흠이 없다'는 확인을 받았다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.131#1",
+    "title": "1845년 강만식(康萬埴) 무과 홍패(武科紅牌)"
+   },
+   "note": "판독·번역은 사람 대조 전 초안이며, 1852년 고신의 연도는 자료관 목록을 따랐고, 두 사람의 관계와 나머지 추증교지·해유문서는 아직 판독하지 않았습니다."
+  },
+  "거창 동계 정온 종가": {
+   "collection": "거창 동계 정온 종가",
+   "kind": "문중",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 6,
+   "eps": [
+    "EP.09"
+   ],
+   "intro_ko": [
+    "경남 거창의 동계 정온 집안 종가로, 1403년부터 1825년까지 400여 년의 문서 6건이 이 편에 실려 있습니다.",
+    "1403년 조사첩, 임금의 명을 전한 유지, 시호를 내린 교지, 부인을 높인 추증교지처럼 나라가 집안에 내린 문서가 중심입니다."
+   ],
+   "intro_en": [
+    "This head house of the Dongye Jeong On lineage in Geochang has kept papers that span more than four centuries, from 1403 to 1825.",
+    "Most of them were issued by the state: a royal summons, an appointment, and honors granted after death to Jeong On and his wife."
+   ],
+   "highlights": [
+    {
+     "title": "역마 타고 올라오라",
+     "detail": "1633년 유지(EP.09#2)는 고향 거창에 있던 정온을 사헌부 대사헌(관리를 감찰하는 사헌부의 으뜸 벼슬)으로 부르며 \"역마를 타고 올라오라(其乘馹上來事)\"고 적었습니다."
+    },
+    {
+     "title": "문간공 시호",
+     "detail": "1657년 증시교지(EP.09#3)에는 \"정온에게 문간공이라는 시호를 내린다(鄭蘊 贈諡文簡公者)\"고 적혀 있습니다."
+    },
+    {
+     "title": "1403년 조사첩",
+     "detail": "정전(鄭悛)을 사간원 좌헌납으로 삼은 문서(EP.09#1)로, 이 집안의 기록이 15세기 초까지 거슬러 올라감을 보여 줍니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.09#2",
+    "title": "1633년 정온(鄭蘊) 유지(有旨)"
+   },
+   "note": "판독·번역은 사람이 대조하기 전의 초안이며, 전문은 EP.09#2 한 건만 확인했고 6건 가운데 2건은 내용을 확인하지 못했습니다."
+  },
+  "경주 옥산 여주이씨 독락당": {
+   "collection": "경주 옥산 여주이씨 독락당",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 6,
+   "eps": [
+    "EP.17"
+   ],
+   "intro_ko": [
+    "경주 양좌동(良佐洞) 출신 이언적의 집안인 여주이씨 독락당이 소장한 문서로, 1539~1599년에 이언적과 아내 박씨, 서자 이전인, 이준이 남긴 문서 6건이 큐레이션에 실려 있습니다.",
+    "임금의 명령서(유지·유서), 관청에 올린 청원서(소지), 과거 합격 증서(홍패)가 남아 있어, 임금의 신임과 정치적 몰락 사이에서 가족이 한 사람의 이름을 지켜 낸 이야기를 보여 줍니다."
+   ],
+   "intro_en": [
+    "Held by the Yeoju Yi family at Dongnakdang in Okan, Gyeongju, this collection features six documents from 1539 to 1599 involving the scholar Yi Eonjeok, his wife Lady Bak, his son by a concubine Yi Jeon-in, and Yi Jun.",
+    "Ranging from royal orders and petitions to the local office to a military exam certificate, these papers trace a royal favorite's fall from grace and how his family kept his name alive."
+   ],
+   "highlights": [
+    {
+     "title": "임금의 부름",
+     "detail": "1539년 유지와 1543년 유서는 이언적에게 내린 임금의 명령서입니다."
+    },
+    {
+     "title": "아내의 청원",
+     "detail": "1556년 박씨는 서자 이전인에게 노비 두 사람을 따로 준 일을 관청이 증명해 달라는 소지를 올렸습니다."
+    },
+    {
+     "title": "무과 홍패",
+     "detail": "1599년 이준의 무과 홍패가 함께 전합니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.17#4",
+    "title": "1556년 이언적(李彦迪) 처(妻) 박씨(朴氏) 소지(所志)"
+   },
+   "note": "이 소장처의 문서는 EP.17편 6건뿐이고, 판독·번역은 사람이 대조하기 전 초안이며 관청 처분 글씨는 판독이 불확실합니다."
+  },
+  "공주 전주이씨 숭선군파 종가": {
+   "collection": "공주 전주이씨 숭선군파 종가",
+   "kind": "문중",
+   "region": "충남",
+   "episodes": 2,
+   "docs": 6,
+   "eps": [
+    "EP.119",
+    "EP.164"
+   ],
+   "intro_ko": [
+    "충남 공주의 이 종가는 인조의 아들 숭선군 이징과 그 아들 동평군 이항, 이렇게 두 세대에 걸친 문서를 간직하고 있습니다.",
+    "1669~1693년 숭선군이 받은 사패교지(왕이 노비 등을 내려 준 문서)와 시호교지, 그리고 1701년 이항이 감옥에서 베 이불에 쓴 유서가 확인됩니다."
+   ],
+   "intro_en": [
+    "This head family in Gongju, South Chungcheong, holds papers from two generations: Prince Sungseon (Yi Jing), a son of King Injo, and his son Yi Hang, Prince Dongpyeong.",
+    "They include royal decrees granting enslaved people to the prince (1669–1676), a 1693 decree giving him a posthumous title, and a 1701 testament Yi Hang wrote in prison on a hemp blanket."
+   ],
+   "highlights": [
+    {
+     "title": "이름 대신 생년",
+     "detail": "1669년 사패교지(EP.164#1)에는 노비 열두 사람이 '이름+태어난 해'로 적혀 있습니다."
+    },
+    {
+     "title": "붉은 금박 교지",
+     "detail": "1693년 시호교지는 붉은 금박 종이에 '숭선군 징에게 효경공이라는 시호를 내린다(崇善君澂 贈諡孝敬公者)'라고 적었습니다."
+    },
+    {
+     "title": "베 이불 유서",
+     "detail": "1701년 이항은 감옥에서 덮던 베 이불에 자기 일생과 억울함을 적었습니다(EP.119#1)."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.164#4",
+    "title": "1693년 이징(李澂) 시호교지(諡號敎旨)"
+   },
+   "note": "큐레이션에서 확인한 문서는 5건이고, 판독·번역은 사람 대조 전 초안(미검토)입니다."
+  },
+  "김천 성산이씨 양계 이하 종가": {
+   "collection": "김천 성산이씨 양계 이하 종가",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 2,
+   "docs": 6,
+   "eps": [
+    "EP.94",
+    "EP.191"
+   ],
+   "intro_ko": [
+    "경북 김천의 성산이씨 양계 종가는 1651년부터 1784년까지 이어진 과거 합격 증서 4건을 간직해 왔습니다(EP.191).",
+    "이하의 생원 백패와 문과 홍패, 이천림·이사언의 무과 홍패가 남아 있어 한 집안의 과거 응시가 문과에서 무과로 넓어진 흐름을 보여 줍니다."
+   ],
+   "intro_en": [
+    "The Yanggye head house of the Seongsan Yi clan in Gimcheon has kept four civil service examination certificates spanning 1651 to 1784.",
+    "Yi Ha's licentiate and civil exam certificates sit beside later military exam certificates, showing how the family moved from civil to military examinations."
+   ],
+   "highlights": [
+    {
+     "title": "흰 종이 백패",
+     "detail": "1651년 이하가 생원시 2등으로 입격해 받은 백패(소과 합격 증서)입니다."
+    },
+    {
+     "title": "文과 武",
+     "detail": "1654년 문과 홍패(대과 합격 증서)와 1774·1784년 무과 홍패를 나란히 보면 같은 붉은 종이에 文과 武가 갈립니다."
+    },
+    {
+     "title": "떨어져 나간 글자",
+     "detail": "1651년 백패는 종이가 물결 모양으로 떨어져 나가 등수와 날짜 일부가 □로 남았습니다(第二十□, 順治□年)."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.191#1",
+    "title": "1651년 이하(李𩡘) 생원 백패(生員白牌)"
+   },
+   "note": "판독과 번역은 사람이 대조하지 않은 초안이며, 연도는 자료관 목록을 따랐습니다. 이천림·이사언이 이하의 몇 대 후손인지는 이 문서들로 확인되지 않았고, 전문은 EP.191#1 한 건만 직접 읽었습니다."
+  },
+  "산청 덕천서원": {
+   "collection": "산청 덕천서원",
+   "kind": "서원",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 6,
+   "eps": [
+    "EP.13"
+   ],
+   "intro_ko": [
+    "경남 산청의 덕천서원은 1609년부터 1796년까지 약 190년에 걸친 문서 6건을 남겼습니다(EP.13).",
+    "유생 명부, 남명 조식을 문묘에 함께 모셔 달라는 상소 묶음, 직임 명부(임안), 의식 순서를 적은 홀기가 전합니다."
+   ],
+   "intro_en": [
+    "Deokcheon Seowon, a Confucian academy in Sancheong, South Gyeongsang, kept six documents spanning nearly two centuries, from 1609 to 1796.",
+    "They include a roster of scholars, repeated petitions to have Nammyeong Jo Sik enshrined in the national Confucian shrine, a list of office holders, and a guide to ritual procedure."
+   ],
+   "highlights": [
+    {
+     "title": "첫 유생 명부",
+     "detail": "1609년 덕천원생록 첫째 권에는 이광우·박제인 등 남명의 제자들 이름이 올라 있습니다."
+    },
+    {
+     "title": "200년의 상소",
+     "detail": "1614~1814년의 종향·청무 상소들에서 남명을 기리는 뜻이 세대를 이어 왔음을 볼 수 있습니다."
+    },
+    {
+     "title": "서원의 운영",
+     "detail": "1796년 중수임안과 연대 미상의 홀기를 통해 서원의 직임과 의례를 엿볼 수 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.13#1",
+    "title": "1609년 전곡유사(典穀有司) 손득전(孫得全) 덕천원생록(德川院生錄) 일(一)"
+   },
+   "note": "전문은 EP.13#1만 확인했으며, 판독·번역은 사람이 대조하기 전의 초안이고 상소 묶음은 일부 면만 판독되었습니다."
+  },
+  "안동 하회 풍산류씨": {
+   "collection": "안동 하회 풍산류씨",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 6,
+   "eps": [
+    "EP.18"
+   ],
+   "intro_ko": [
+    "경북 안동 하회의 풍산류씨 문중이 간직해 온 서애 류성룡 관련 문서로, 큐레이션 EP.18에 1592~1627년 문서 6건이 실려 있습니다.",
+    "고신(임명장)·비답(상소에 대한 왕의 답)·사패교지·증직교지로 이루어져, 임진왜란 때 임금과 재상이 주고받은 말을 보여 줍니다."
+   ],
+   "intro_en": [
+    "Held by the Pungsan Ryu lineage of Hahoe in Andong, this collection centers on Ryu Seong-ryong, with six documents dated 1592 to 1627 in episode 18.",
+    "Appointment letters, royal replies, and decrees record what a king and his chief minister said to each other during the Imjin War."
+   ],
+   "highlights": [
+    {
+     "title": "사직을 막은 왕",
+     "detail": "1598년 비답에서 선조는 '우리 군대는 떨치지 못하고 승냥이와 범의 소굴이 아직 남아 있다(王師不振 豺虎之窟穴猶存)'며 사직을 허락하지 않았습니다."
+    },
+    {
+     "title": "전쟁기 임명장",
+     "detail": "1592년과 1593년의 고신 두 건이 전쟁 중에 받은 관직을 보여 줍니다."
+    },
+    {
+     "title": "사후의 예우",
+     "detail": "1606년 사패교지와 1627년 증직교지가 함께 전합니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.18#4",
+    "title": "1598년 유성룡(柳成龍) 비답(批答)－1"
+   },
+   "note": "이 집안 문서로 확인한 것은 EP.18의 6건뿐이고, 판독·번역은 사람 대조 전 초안입니다(3쪽 중 2쪽만 판독)."
+  },
+  "영암 남평문씨": {
+   "collection": "영암 남평문씨",
+   "kind": "문중",
+   "region": "전남",
+   "episodes": 2,
+   "docs": 6,
+   "eps": [
+    "EP.81",
+    "EP.168"
+   ],
+   "intro_ko": [
+    "영암 남평문씨는 전라남도 영암의 문중으로, 한국고문서자료관 목록에 문서 524건이 올라 있습니다.",
+    "1721년 생원 백패(소과 합격 증서)부터 1870년대 고신(벼슬 임명장)과 추증교지(죽은 이에게 벼슬을 내린 왕명 문서)까지, 18~19세기 집안 사람들이 받은 증서가 많습니다."
+   ],
+   "intro_en": [
+    "The Munpyeong Mun clan of Yeongam, South Jeolla Province, has 524 documents listed in the Korean Historical Manuscripts Archive.",
+    "Many are royal certificates kept from the eighteenth and nineteenth centuries, from a 1721 licentiate examination diploma to appointment letters and posthumous honors issued in the 1870s."
+   ],
+   "highlights": [
+    {
+     "title": "과거 합격 백패",
+     "detail": "목록에는 1721년 문창형, 1805년 문주택, 1822년 문담의 생원·진사 백패(소과 합격 증서)가 있습니다."
+    },
+    {
+     "title": "1778년 추증교지",
+     "detail": "1778년에 문봉의·문우상·문창혁과 그 부인들에게 내린 추증교지가 한꺼번에 남아 있습니다."
+    },
+    {
+     "title": "이어지는 고신",
+     "detail": "1775~1777년 문재주의 고신과 1875~1876년 문병두의 고신이 목록에 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.168#1",
+    "title": "1891년 공명첩(空名帖)－2"
+   },
+   "note": "이 문중은 큐레이션 200편에 들어 있지 않아 curation_item으로 본문을 읽지 못했으므로, 위 내용은 자료관 목록(aks_manifest)의 문서명만 근거로 했고 판독과 사람 검토를 거치지 않았습니다."
+  },
+  "제주 조천 곡산강씨 강이진 후손가": {
+   "collection": "제주 조천 곡산강씨 강이진 후손가",
+   "kind": "문중",
+   "region": "제주",
+   "episodes": 1,
+   "docs": 6,
+   "eps": [
+    "EP.125"
+   ],
+   "intro_ko": [
+    "제주 조천의 곡산강씨 집안으로, 1863~1888년 사이 문서 6건(EP.125)이 전하지만 대대로 몇 대에 걸쳐 간직했는지는 확인되지 않았습니다.",
+    "관청의 명령서인 전령, 임명장인 고신, 백성이 관에 낸 청원서인 소지, 관의 증명서인 입안으로 이루어져 섬의 군사 일과 선산 지키기를 보여 줍니다."
+   ],
+   "intro_en": [
+    "Six documents from 1863 to 1888 survive with the Goksan Kang family of Jocheon, Jeju, though the dataset does not record how many generations have kept them.",
+    "Military orders, an appointment certificate, petitions, and an official certificate trace the family's military duties on the island and its effort to secure an ancestral burial ground."
+   ],
+   "highlights": [
+    {
+     "title": "현감의 겸직 군령",
+     "detail": "1863년 전령은 대정현감 강이진에게 '중군을 겸하도록 차정하니(兼中軍差定)' 군무를 병법대로 거행하라고 명합니다."
+    },
+    {
+     "title": "말 열 필과 선산",
+     "detail": "1888년 제주목 입안에는 '말 열 필을 대신 바쳐(代納于十匹馬)' 나라 목장 안에 선산을 얻은 일이 적혀 있습니다."
+    },
+    {
+     "title": "강재오의 임명",
+     "detail": "1879년 유영장 차정 전령과 1880년 대정현감 고신에 강재오의 이름이 나옵니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.125#1",
+    "title": "1863년 대정현감 강이진(康履鎭) 중군 차정 전령(傳令)"
+   },
+   "note": "판독·번역은 사람 대조 전 초안이고, 소지·입안의 □·(?)와 강이진·강재오의 관계, 덧댄 종이 때문에 목록을 따른 고신 연도는 확인되지 않았습니다."
+  },
+  "경주 장산서원": {
+   "collection": "경주 장산서원",
+   "kind": "서원",
+   "region": "경북",
+   "episodes": 2,
+   "docs": 5,
+   "eps": [
+    "EP.86",
+    "EP.169"
+   ],
+   "intro_ko": [
+    "경북 경주의 장산서원(처음 이름은 장산사)에는 경주부윤(경주 고을 수령)이 제사에 쓸 물품을 적어 보낸 제수단자가 1799년부터 1850년까지 남아 있습니다.",
+    "검색에서 확인된 4건은 모두 관청이 서원 제향(제사)에 쓸 제물을 대어 준 목록이어서, 지방 서원 제사상이 실제로 어떻게 차려졌는지 보여 줍니다."
+   ],
+   "intro_en": [
+    "Jangsan Seowon, a Confucian academy in Gyeongju first known as Jangsansa, holds ritual supply lists that the Gyeongju magistrate sent between 1799 and 1850.",
+    "The four documents found in our search all record offerings the local government provided for the academy's rites, showing how a provincial ritual table was actually set."
+   ],
+   "highlights": [
+    {
+     "title": "사슴포 세 가닥",
+     "detail": "1799년 단자의 '사슴포 세 가닥(鹿脯參條)'이 1850년 단자에도 똑같이 적혀 있습니다."
+    },
+    {
+     "title": "사당에서 서원으로",
+     "detail": "1799년 '장산사(章山祠)'로 시작하던 첫 줄이 1817년에는 '장산서원(章山書院)'으로 바뀌었습니다."
+    },
+    {
+     "title": "길어진 목록",
+     "detail": "1830년 단자에 날돼지와 폐백 비단이 더해졌고, 1850년 단자에는 쌀이 새로 들어갔습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.169#1",
+    "title": "1799년 경주부윤(慶州府尹) 제수단자(祭需單子)"
+   },
+   "note": "이미지가 흑백 마이크로필름이라 1830년 단자의 날짜와 일부 품목은 읽지 못했고, 판독·번역은 모두 사람 대조 전 초안입니다."
+  },
+  "남원 안터 순흥안씨 사제당 안처순 후손가": {
+   "collection": "남원 안터 순흥안씨 사제당 안처순 후손가",
+   "kind": "문중",
+   "region": "전북",
+   "episodes": 1,
+   "docs": 5,
+   "eps": [
+    "EP.40"
+   ],
+   "intro_ko": [
+    "전북 남원 안터의 순흥안씨 문중은 사제당 안처순(1493~1534)의 과거 합격 증서부터 1748년 후손 안극효의 임명 문서까지 230여 년의 문서 5건을 간직해 왔습니다.",
+    "모두 나라가 내린 교지 계열 문서로, 백패·홍패·고신·유지가 남아 있습니다."
+   ],
+   "intro_en": [
+    "The Sunheung Ahn family of Anteo in Namwon has kept five royal documents spanning more than 230 years, from the civil service exam certificates of Ahn Cheo-sun (1493–1534) to the 1748 appointment papers of his descendant Ahn Geuk-hyo.",
+    "Together they show how a family recorded its standing through exam certificates, letters of appointment, and royal summonses."
+   ],
+   "highlights": [
+    {
+     "title": "500년 된 백패",
+     "detail": "1513년 안처순이 진사시에 1등 5인으로 합격해 받은 백패로, 가장자리가 많이 해졌습니다."
+    },
+    {
+     "title": "한 해 뒤 홍패",
+     "detail": "1514년 성균관 진사 안처순이 문과 병과 제16인으로 급제해 받은 홍패입니다."
+    },
+    {
+     "title": "서둘러 올라오라",
+     "detail": "1748년 안극효가 고신(임명장)을 받고 일주일 뒤 '서둘러 역마를 타고 올라오라(爾其斯速乘馹上來事)'는 유지(왕명서)를 받았습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.40#1",
+    "title": "1513년 안처순(安處順) 진사 백패(進士白牌)"
+   },
+   "note": "문서가 5건뿐이고 판독·번역은 사람 대조 전 초안이며, EP.40#1의 '[入]格者'는 훼손된 자리입니다."
+  },
+  "봉화 꽃내 무안박씨 회이당 박한 종가": {
+   "collection": "봉화 꽃내 무안박씨 회이당 박한 종가",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 2,
+   "docs": 5,
+   "eps": [
+    "EP.91",
+    "EP.167"
+   ],
+   "intro_ko": [
+    "경북 봉화 꽃내의 무안박씨 종가로, 자료관 목록에 1605년 박한 고신부터 시문까지 문서 303건이 올라 있습니다.",
+    "큐레이션은 그중 1945~1974년 박만택이 서원·향교 제향 소임을 받은 망기 5건을 다룹니다."
+   ],
+   "intro_en": [
+    "This Muan Park head family of Kkotnae, Bonghwa, has 303 documents listed in the archive, from Park Han's 1605 appointment letters to poems and plaques.",
+    "The curated selection covers five mang-gi, notices naming Park Man-taek to serve at Confucian academy rites between 1945 and 1974."
+   ],
+   "highlights": [
+    {
+     "title": "해방 직전의 망기",
+     "detail": "1945년 2월 삼계서원이 봄 제향 집례로 유학 박만택을 정했습니다(三溪書院春享時執禮 望 幼學朴萬澤)."
+    },
+    {
+     "title": "서른 해의 '望'",
+     "detail": "EP.167의 1953~1974년 망기 4건에서 연호는 사라지고 간지와 '幼學'만 남았습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.91#1",
+    "title": "1945년 박만택(朴萬澤) 망기(望記)"
+   },
+   "note": "큐레이션 수록은 5건뿐이고 판독·번역은 사람 대조 전 초안입니다(미검토)."
+  },
+  "안성 해주오씨 오치풍 후손가": {
+   "collection": "안성 해주오씨 오치풍 후손가",
+   "kind": "문중",
+   "region": "경기",
+   "episodes": 1,
+   "docs": 5,
+   "eps": [
+    "EP.59"
+   ],
+   "intro_ko": [
+    "경기 안성의 해주오씨 문중으로, 1815년부터 1885년까지 4대에 걸쳐 받은 무과 홍패(합격 증서) 네 장과 유서 한 장을 간직해 왔습니다.",
+    "순위보다 한 집안이 같은 길을 끈기 있게 이어 간 모습이 드러나는 문서들입니다."
+   ],
+   "intro_en": [
+    "This Haeju Oh family of Anseong, Gyeonggi Province, kept four red military-exam diplomas earned over four generations (1815–1885), along with a royal decree.",
+    "What these papers show is less exam rank than a family's persistence in walking the same path."
+   ],
+   "highlights": [
+    {
+     "title": "첫 붉은 종이",
+     "detail": "1815년 한량 오치풍이 무과 병과 제49인으로 급제한 홍패입니다(閑良吳致豊武科丙科第四十九人)."
+    },
+    {
+     "title": "70년, 네 장",
+     "detail": "1815·1836·1861·1885년 무과 홍패가 오치풍·오영선·오관영·오준모로 이어집니다."
+    },
+    {
+     "title": "임금의 유서",
+     "detail": "1862년 오영선이 받은 유서(諭書)도 함께 전합니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.59#1",
+    "title": "1815년 오치풍(吳致豊) 무과 홍패(武科紅牌)"
+   },
+   "note": "판독·번역은 사람 대조 전 초안이며, 연도의 '二十'은 종이가 덧대어 있어 문서명으로 보충했습니다."
+  },
+  "영덕 도곡 무안박씨 무의공 박의장 종가": {
+   "collection": "영덕 도곡 무안박씨 무의공 박의장 종가",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 5,
+   "eps": [
+    "EP.31"
+   ],
+   "intro_ko": [
+    "경북 영덕의 무안박씨 문중이 임진왜란 장수 박의장(朴毅長)의 문서를 간직해 온 종가입니다.",
+    "큐레이션에는 1577~1612년 문서 5건(홍패·소지·유지·유서)이 실렸으며, 몇 대에 걸쳐 전해졌는지는 확인하지 못했습니다."
+   ],
+   "intro_en": [
+    "This head house of the Muan Park clan in Yeongdeok keeps the papers of Bak Ui-jang, a general of the Imjin War.",
+    "Its five curated documents (1577–1612) trace his rise from local student to naval commander; how many generations kept them is not recorded."
+   ],
+   "highlights": [
+    {
+     "title": "교생의 무과 급제",
+     "detail": "1577년 홍패(합격 증서)에 '교생 박의장을 무과 병과 급제자로 삼는다(校生朴毅長武科丙科)'고 적혀 있습니다(EP.31#1)."
+    },
+    {
+     "title": "군량과 전마",
+     "detail": "1598년 유지(임금의 명령서)는 군량 700여 석을 마련한 공으로 '특별히 전마 한 필을 내린다(茲以別賜戰馬一匹)'고 씁니다(EP.31#3)."
+    },
+    {
+     "title": "노비가 올린 소지",
+     "detail": "1593년 노비 윤보기의 소지(관청 청원서)에는 굶주린 피란민을 거둔 사연이 담겼습니다(EP.31#2)."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.31#1",
+    "title": "1577년 박의장(朴毅長) 무과 홍패(武科紅牌)"
+   },
+   "note": "판독·번역은 사람 대조 전 초안이며, EP.31#4는 문서명(1600년)과 원문 날짜(1610년)가 다릅니다."
+  },
+  "의정부 장암 반남박씨 서계 박세당 종가": {
+   "collection": "의정부 장암 반남박씨 서계 박세당 종가",
+   "kind": "문중",
+   "region": "경기",
+   "episodes": 1,
+   "docs": 5,
+   "eps": [
+    "EP.22"
+   ],
+   "intro_ko": [
+    "경기 의정부 장암에 있는 반남박씨 종가로, 서계 박세당부터 후손 박종길까지 1668~1827년의 문서를 간직해 왔습니다.",
+    "큐레이션 5건(EP.22)은 고신·유지·추증교지·시호서경완의·홍패이며, 벼슬과 나라의 부름을 받은 기록입니다."
+   ],
+   "intro_en": [
+    "This head house of the Bannam Park clan in Jangam, Uijeongbu, has kept papers from scholar Bak Se-dang to his descendant Bak Jong-gil, spanning 1668 to 1827.",
+    "The five curated papers are royal appointments, summonses, and honors that trace the family's ties to the court."
+   ],
+   "highlights": [
+    {
+     "title": "사양한 부름",
+     "detail": "1684년 유지(임금의 뜻을 전한 문서)는 박세당에게 '서둘러 역마를 타고 올라오라(爾其斯速乘馹上來)'고 명합니다."
+    },
+    {
+     "title": "교리 임명장",
+     "detail": "1668년 고신(임명장)은 마흔 살의 박세당을 홍문관 교리로 삼은 문서입니다."
+    },
+    {
+     "title": "후손의 홍패",
+     "detail": "1827년 홍패(과거 합격 증서)는 박종길의 '문과 병과 제1인(文科丙科第一人)' 급제를 적었습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.22#2",
+    "title": "1684년 박세당(朴世堂) 유지(有旨)"
+   },
+   "note": "큐레이션 문서는 5건뿐이고, 판독·번역은 사람 대조 전 초안(미검토)이며 직접 확인한 원문은 EP.22#2 한 건입니다."
+  },
+  "제주 경주김씨 문중회": {
+   "collection": "제주 경주김씨 문중회",
+   "kind": "문중",
+   "region": "제주",
+   "episodes": 1,
+   "docs": 5,
+   "eps": [
+    "EP.130"
+   ],
+   "intro_ko": [
+    "제주의 경주김씨 문중이 1710년부터 1739년까지 만들어진 문서 5건(EP.130)을 간직해 왔습니다.",
+    "제주목 입안(관청이 사실을 확인해 준 증명서) 1건과 김명산·김차복이 받은 고신(관직·품계 임명장) 4건으로, 흉년에 곡식을 내고 품계를 받은 일이 적혀 있습니다."
+   ],
+   "intro_en": [
+    "The Gyeongju Kim lineage of Jeju has kept five documents written between 1710 and 1739.",
+    "There is one certificate from the Jeju magistrate and four royal letters granting rank to Kim Myeong-san and Kim Cha-bok, and together they show how grain given during a famine was repaid with official titles."
+   ],
+   "highlights": [
+    {
+     "title": "쌀 네 섬과 품계",
+     "detail": "1710년 입안에는 흉년이 든 제주에서 김명산이 밭벼쌀 네 섬을 바치고 통정대부 첩을 받았다고 적혀 있습니다(因本島上秋失稔 募粟補賑)."
+    },
+    {
+     "title": "올라간 품계",
+     "detail": "김명산은 1710년 통정대부 고신에 이어 1728년 가선대부 고신을 받았습니다."
+    },
+    {
+     "title": "김차복의 고신",
+     "detail": "1729년 근력부위 고신과 1739년 통정대부 고신이 함께 전합니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.130#1",
+    "title": "1710년 제주목 입안(立案) — 김명산 납속 통정첩"
+   },
+   "note": "판독은 사람 검토 전 초안이고, 입안의 나이 '六十(?)'은 1728년 고신의 83세와 맞지 않아 다시 확인해야 하며, 김명산과 김차복이 어떤 사이인지는 확인하지 못했습니다."
+  },
+  "제주 애월 김해김씨 김용징 후손가": {
+   "collection": "제주 애월 김해김씨 김용징 후손가",
+   "kind": "문중",
+   "region": "제주",
+   "episodes": 1,
+   "docs": 5,
+   "eps": [
+    "EP.123"
+   ],
+   "intro_ko": [
+    "제주 애월의 김해김씨 문중으로, 1765년부터 1854년까지 김광세와 김명악이 받은 문서 5건을 간직해 왔습니다.",
+    "홍패(과거 합격 증서)와 고신(벼슬 임명장)으로 이루어진 나라의 공식 문서입니다."
+   ],
+   "intro_en": [
+    "This Gimhae Kim family of Aewol, Jeju, has kept five documents issued to Kim Gwang-se and Kim Myeong-ak between 1765 and 1854.",
+    "All are official state papers: certificates for passing the civil service exams and royal letters of appointment."
+   ],
+   "highlights": [
+    {
+     "title": "백 번째 급제자",
+     "detail": "1765년 홍패에는 '한량 김광세는 무과 병과 제100인으로 급제하였다(閑良金光世武科丙科第一百人及第出身者)'라고 적혀 있습니다."
+    },
+    {
+     "title": "급제 60년 회방",
+     "detail": "1825년 김광세는 급제 60년을 맞아 같은 홍패를 다시 받고(회방), 품계를 올려 주는 고신도 함께 받았습니다."
+    },
+    {
+     "title": "문과 급제 김명악",
+     "detail": "1854년 김명악은 문과 홍패와 성균관 전적 고신을 받았습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.123#1",
+    "title": "1765년 김광세(金光世) 무과 홍패(武科紅牌)"
+   },
+   "note": "판독·번역은 사람이 대조하기 전 초안이며, 1854년 고신은 일부 글자만 남았고, 세 인물(김광세·김명악·김용징)의 가계 관계는 확인되지 않았습니다."
+  },
+  "제천 한수 연안이씨": {
+   "collection": "제천 한수 연안이씨",
+   "kind": "문중",
+   "region": "충북",
+   "episodes": 1,
+   "docs": 5,
+   "eps": [
+    "EP.58"
+   ],
+   "intro_ko": [
+    "충북 제천 한수의 연안이씨 문중은 이해조(1660~1711)가 받은 고신·유지·녹패 수십 점을 간직해 온 집안입니다.",
+    "큐레이션 EP.58에는 1681~1705년 문서 5건(백패·홍패·유지)이 실려, 한 사람의 과거 합격과 벼슬길을 보여 줍니다."
+   ],
+   "intro_en": [
+    "The Yeonan Yi family of Hansu in Jecheon has kept dozens of royal papers once issued to Yi Hae-jo (1660–1711), including appointment letters, royal summonses and salary certificates.",
+    "The five documents in EP.58, dated 1681 to 1705, follow one man's path from passing the state exams to serving the court."
+   ],
+   "highlights": [
+    {
+     "title": "스물둘의 진사",
+     "detail": "1681년 백패(소과 합격 증서)에 '진사 3등 제34인(進士三等第三十四人)'이 적혀 있습니다."
+    },
+    {
+     "title": "21년 뒤 홍패",
+     "detail": "1702년 문과 홍패(대과 합격 증서)는 진사가 된 지 21년 만에 받은 것입니다."
+    },
+    {
+     "title": "서둘러 부른 유지",
+     "detail": "1704~1705년 유지(임금의 명령서) 3건으로 조정이 그를 불러올렸습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.58#1",
+    "title": "1681년 이해조(李海朝) 진사 백패(進士白牌)"
+   },
+   "note": "이 소장처 문서는 EP.58의 5건뿐이고 전문은 EP.58#1만 확인했으며, 판독·번역은 사람이 대조하기 전 초안입니다."
+  },
+  "거창 거창향교": {
+   "collection": "거창 거창향교",
+   "kind": "향교",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 4,
+   "eps": [
+    "EP.25"
+   ],
+   "intro_ko": [
+    "경남 거창 고을의 공립 학교인 향교가 1636년부터 1925년까지 약 300년 동안 남긴 문서 4건입니다(EP.25).",
+    "중수기·중건록·의연록처럼 고을 사람들이 힘을 모아 학교를 고치고 지켜 온 과정을 적은 기록입니다."
+   ],
+   "intro_en": [
+    "Spanning nearly 300 years, from 1636 to 1925, these four records come from Geochang Hyanggyo, the county's state-run Confucian school.",
+    "They tell how local people kept coming together to repair and rebuild their school."
+   ],
+   "highlights": [
+    {
+     "title": "병자년의 수리",
+     "detail": "1636년 중수기에는 비바람에 새던 서재와 신문을 고친 일이 적혀 있습니다. 그해 겨울 병자호란이 일어났습니다(風雨漏瀉)."
+    },
+    {
+     "title": "춘풍루의 이전",
+     "detail": "1809년 중건록에는 춘풍루가 대성전 앞에 처음 섰다가 명륜당 앞으로 옮겨진 내력이 남아 있습니다(移建于明倫堂前)."
+    },
+    {
+     "title": "1925년 성금",
+     "detail": "일제강점기 의연록(성금 장부)의 서문은 '향교는 백성을 가르치는 곳(校者 敎民化俗之所也)'이라는 말로 시작합니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.25#1",
+    "title": "1636년 서재신문 중수기(西齋神門重修記)"
+   },
+   "note": "판독·번역은 사람이 대조하지 않은 초안입니다. 원문에는 판독이 불확실한 글자(?)와 읽지 못한 자리(□□□)가 있습니다."
+  },
+  "경주 양동 경주손씨 종가 송첨": {
+   "collection": "경주 양동 경주손씨 종가 송첨",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 4,
+   "eps": [
+    "EP.19"
+   ],
+   "intro_ko": [
+    "경주 양동마을 경주손씨 종가는 공신 손소부터 증손 손익까지 1467~1636년 약 170년의 문서를 지켜 왔습니다.",
+    "공신교서·고신(임명장)·별급문기(따로 준 재산 기록)·시권(과거 답안지)이 공신의 영광이 후손의 공부로 이어진 과정을 보여 줍니다."
+   ],
+   "intro_en": [
+    "The Gyeongju Son head house in Yangdong Village has kept family documents spanning about 170 years, from the meritorious subject Son So to his great-grandson Son Ik (1467–1636).",
+    "A merit edict, a royal appointment, a property gift record and an exam paper show how one generation's honor was carried on through the next generations' study."
+   ],
+   "highlights": [
+    {
+     "title": "공신의 교서",
+     "detail": "1467년 손소 적개공신교서(EP.19#1)에서 이 집안의 이야기가 시작됩니다."
+    },
+    {
+     "title": "도승지 임명장",
+     "detail": "1515년 고신에서 손중돈을 가선대부 행 승정원 도승지로 삼는다(爲嘉善大夫行承政院都承旨)라고 적었습니다."
+    },
+    {
+     "title": "증손의 답안지",
+     "detail": "1636년 손익 시권(EP.19#4)은 후손이 과거 공부를 이어 갔음을 보여 줍니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.19#2",
+    "title": "1515년 손중돈(孫仲暾) 고신(告身)－1"
+   },
+   "note": "큐레이션에는 EP.19의 4건만 있고, 판독·번역은 사람이 대조하지 않은 초안입니다."
+  },
+  "고창 흥덕 평해황씨 이재 황윤석 종가": {
+   "collection": "고창 흥덕 평해황씨 이재 황윤석 종가",
+   "kind": "문중",
+   "region": "전북",
+   "episodes": 1,
+   "docs": 4,
+   "eps": [
+    "EP.24"
+   ],
+   "intro_ko": [
+    "전북 고창 흥덕의 평해황씨 문중으로, 실학자 이재 황윤석의 종가가 1686~1780년 문서 4건을 간직해 왔습니다.",
+    "분재기·명문(매매 증서)·소지(청원서)·혼서가 함께 있어, 굶주림의 기록과 학문의 자부심을 한 문서함에서 볼 수 있습니다."
+   ],
+   "intro_en": [
+    "This is the head family of the Pyeonghae Hwang clan in Heungdeok, Gochang, home of the scholar Hwang Yun-seok, and it has kept four documents dated 1686 to 1780.",
+    "An inheritance record, a land deed, a petition, and a marriage letter sit side by side, showing hunger and scholarly pride in the same family chest."
+   ],
+   "highlights": [
+    {
+     "title": "흉년에 판 밭",
+     "detail": "EP.24#2는 1698년 김나그내가 쓴 명문(땅·물건을 팔 때 쓰는 증서)입니다."
+    },
+    {
+     "title": "어머니의 분재",
+     "detail": "EP.24#1은 1686년 어머니 이씨가 둘째 아들에게 재산을 나눠 준 분재기입니다."
+    },
+    {
+     "title": "전서로 쓴 혼서",
+     "detail": "EP.24#4는 황윤석이 혼서를 아주 옛 글씨체인 전서로 쓴 문서입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.24#4",
+    "title": "1780년 황윤석(黃胤錫) 혼서(婚書)"
+   },
+   "note": "문서는 4건뿐이고 판독·번역은 사람 검토 전 초안입니다. EP.24#4는 전서라서 첫 줄 '平海黃胤錫白'과 끝 줄 '再拜'만 불확실하게 읽었고 본문은 아직 판독하지 못했습니다."
+  },
+  "국립고궁박물관": {
+   "collection": "국립고궁박물관",
+   "kind": "박물관",
+   "region": "서울",
+   "episodes": 1,
+   "docs": 4,
+   "eps": [
+    "EP.26"
+   ],
+   "intro_ko": [
+    "서울의 국립고궁박물관은 박물관 기관이며, 이 데이터셋에는 EP.26 한 편에 명성황후가 조카 민영소에게 보낸 1886~1894년 한글 편지 4건이 실려 있습니다.",
+    "편지는 늘 같은 안부 문구로 시작하고, 무늬를 찍은 편지지(시전지)에 쓰여 있습니다."
+   ],
+   "intro_en": [
+    "The National Palace Museum of Korea in Seoul appears here through a single episode, EP.26: four Korean-script letters Queen Myeongseong wrote to her nephew Min Yeong-so between 1886 and 1894.",
+    "Each letter opens with the same familiar greeting and is written on decorated stationery."
+   ],
+   "highlights": [
+    {
+     "title": "늘 같은 첫 안부",
+     "detail": "EP.26#1은 '편지 보고 밤사이 잘 지낸 일 든든하며(글시 보고 야간 잘 잇던 일 든든ᄒᆞ며)'로 시작합니다."
+    },
+    {
+     "title": "福壽 봉투",
+     "detail": "1886년 편지의 봉투에는 초록색으로 '福壽'와 '錢錦盛製'가 찍혀 있습니다."
+    },
+    {
+     "title": "8년 뒤 같은 가게",
+     "detail": "1894년 편지(EP.26#3)의 분홍 종이에는 '錦盛'이라는 상점 도장이 찍혀 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.26#1",
+    "title": "1886년 명성황후가 민영소에게 보낸 편지"
+   },
+   "note": "'국립고궁박물관'으로는 검색되지 않아 인물 이름으로 찾았고, 판독은 사람 대조 전 초안이며 뒷부분은 판독이 불확실합니다."
+  },
+  "군포 속달 동래정씨 동래부원군 정난종 종가": {
+   "collection": "군포 속달 동래정씨 동래부원군 정난종 종가",
+   "kind": "문중",
+   "region": "경기",
+   "episodes": 1,
+   "docs": 4,
+   "eps": [
+    "EP.39"
+   ],
+   "intro_ko": [
+    "성종 때 좌리공신 동래군 정난종의 제사를 이어 온 경기 군포 동래정씨 종가에서 나온 문서 4건(1756~1891)이 실려 있습니다.",
+    "대를 잇게 해 준 예조 입안과 과거 시권, 문과·무과 홍패(합격 증서)가 함께 있습니다."
+   ],
+   "intro_en": [
+    "This head house of the Dongnae Jeong clan in Gunpo kept up the ancestral rites for Jeong Nan-jong, a merit subject under King Seongjong. Four of its documents, dated 1756 to 1891, appear here.",
+    "They include a Ministry of Rites certificate that kept the family line going, an exam paper, and certificates for passing the civil and military exams."
+   ],
+   "highlights": [
+    {
+     "title": "끊길 뻔한 대",
+     "detail": "EP.39#1 입안: 정시복을 이미 세상을 떠난 정사급의 양자로 세운 일을 특별히 허락한 문서입니다(1756)."
+    },
+    {
+     "title": "시험지 한 장",
+     "detail": "EP.39#2는 1861년 시권(과거 답안지)입니다."
+    },
+    {
+     "title": "문과와 무과",
+     "detail": "정학묵 문과 홍패(1861)와 정규선 무과 홍패(1891)가 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.39#1",
+    "title": "1756년 예조(禮曹) 입안(立案)"
+   },
+   "note": "문서는 4건이며 직접 읽은 것은 EP.39#1뿐입니다. 판독은 사람 대조 전 초안이고, 원문 중 '乾隆二十一年□月'처럼 읽지 못한 □가 남아 있습니다."
+  },
+  "나주 회진 나주임씨 창계 임영 후손가": {
+   "collection": "나주 회진 나주임씨 창계 임영 후손가",
+   "kind": "문중",
+   "region": "전남",
+   "episodes": 1,
+   "docs": 4,
+   "eps": [
+    "EP.41"
+   ],
+   "intro_ko": [
+    "전남 나주 회진의 나주임씨 문중으로, 창계 임영(林泳)의 문서 4건(1666~1695)을 간직해 왔습니다(몇 대에 걸쳤는지는 확인되지 않음).",
+    "백패·시권·홍패·어찰유서첩이 생원시 장원에서 숙종의 위로 편지까지 한 사람의 생애를 보여 줍니다."
+   ],
+   "intro_en": [
+    "This Naju Im lineage of Hoejin, Naju, preserves four documents (1666–1695) of the scholar-official Im Yeong (Changgye).",
+    "From his exam certificates to King Sukjong's caring letter, they trace one life from top examinee to trusted minister."
+   ],
+   "highlights": [
+    {
+     "title": "생원 장원 백패",
+     "detail": "1666년 백패에 '幼學林泳生員一等第一人'이라 적혔습니다."
+    },
+    {
+     "title": "문과 홍패",
+     "detail": "1671년 홍패는 그를 문과 을과 제1인으로 삼았습니다."
+    },
+    {
+     "title": "약과 숯 어찰",
+     "detail": "1695년 병든 개성유수 임영에게 임금이 약과 숯을 내렸습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.41#1",
+    "title": "1666년 임영(林泳) 생원 백패(生員白牌)"
+   },
+   "note": "문서는 EP.41 4건뿐이며 판독·번역은 사람 대조 전 초안입니다."
+  },
+  "봉화 유곡 안동권씨 충재 권벌 후손가": {
+   "collection": "봉화 유곡 안동권씨 충재 권벌 후손가",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 4,
+   "eps": [
+    "EP.111"
+   ],
+   "intro_ko": [
+    "경북 봉화 닭실마을(유곡) 안동권씨 집안의 문중으로, 자료관에 교령·명문·서간 등 문서 464건이 있습니다.",
+    "큐레이션 EP.111은 1777~1859년의 백패(소과 합격증)와 홍패(문과 합격증) 4장을 소개합니다."
+   ],
+   "intro_en": [
+    "This lineage of the Andong Gwon clan of Dalsil Village in Bonghwa holds 464 documents in the archive, including royal orders, deeds and letters.",
+    "Episode 111 features four civil-exam certificates from 1777 to 1859."
+   ],
+   "highlights": [
+    {
+     "title": "권호연의 두 합격증",
+     "detail": "1848년 진사 백패에 이어 1859년 문과 병과 제15인 홍패(進士權好淵文科丙科第十五人及第出身者)를 받았습니다."
+    },
+    {
+     "title": "1964년 일력",
+     "detail": "1777년 백패 위에 1964년 1월 31일 일력이 붙어 있으며, 붙인 이유는 확인되지 않았습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.111#4",
+    "title": "1859년 권호연(權好淵) 문과 홍패(文科紅牌)"
+   },
+   "note": "'충재·권벌' 검색 결과는 없었고 큐레이션 문서는 EP.111의 4건뿐입니다. 판독·번역은 사람 검토 전 초안이며, 세 인물의 가계 관계는 확인하지 않았습니다."
+  },
+  "상주 우산 진주정씨 우복 정경세 종가": {
+   "collection": "상주 우산 진주정씨 우복 정경세 종가",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 4,
+   "eps": [
+    "EP.23"
+   ],
+   "intro_ko": [
+    "경북 상주 우산에 자리한 진주정씨 우복 정경세(1563~1633) 종가로, 1589년부터 1901년까지 300여 년에 걸쳐 쓰인 문서 4건이 큐레이션되어 있습니다.",
+    "정경세의 고신(임명장)과 유지(임금의 부름), 6대손 정종로가 받은 유지, 대한제국 시기 집안 종이 관청에 올린 소지(청원서)가 함께 전합니다."
+   ],
+   "intro_en": [
+    "This is the head house of the Jinju Jeong clan at Usan in Sangju, descended from the scholar-official Jeong Gyeong-se (1563–1633), whose curated papers run from 1589 to 1901.",
+    "Royal appointments and summonses issued to Jeong and to his sixth-generation descendant Jeong Jong-ro sit beside a 1901 petition submitted by a family servant."
+   ],
+   "highlights": [
+    {
+     "title": "27세의 임명장",
+     "detail": "EP.23#1은 1589년 이조가 정경세의 품계를 무공랑에서 선교랑으로 올린 고신입니다."
+    },
+    {
+     "title": "조리하여 올라오라",
+     "detail": "EP.23#2는 1627년 유지로, '사양하지 말고 조리하여 올라오라(卿其勿辭 調理上來事)'고 적었습니다."
+    },
+    {
+     "title": "종 만돌의 호소",
+     "detail": "EP.23#4는 1901년 소지로, '이것은 관계없는 일이니(此是無關之事)'라며 선산 일로 청구된 돈에 대해 호소합니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.23#1",
+    "title": "1589년 정경세(鄭經世) 고신(告身)"
+   },
+   "note": "4건 모두 사람 대조 전 초안이며, EP.23#1의 서명란은 판독이 불확실합니다."
+  },
+  "서산 대교 경주김씨 학주 김홍욱 종가": {
+   "collection": "서산 대교 경주김씨 학주 김홍욱 종가",
+   "kind": "문중",
+   "region": "충남",
+   "episodes": 1,
+   "docs": 4,
+   "eps": [
+    "EP.37"
+   ],
+   "intro_ko": [
+    "충남 서산의 경주김씨 학주 김홍욱 종가는 김홍욱과 손자 김흥경, 조부·손자 두 세대의 1699~1733년 문서 4건을 간직해 왔습니다.",
+    "과거 합격증인 백패·홍패와 죽은 이에게 벼슬을 내린 교지로, 64년 만에 회복된 한 사람의 이름을 보여 줍니다."
+   ],
+   "intro_en": [
+    "The head family of Hakju Kim Hong-uk in Seosan has kept four documents from 1699 to 1733, spanning Kim and his grandson Kim Heung-gyeong.",
+    "These exam certificates and royal posthumous appointments trace how a name was restored after 64 years."
+   ],
+   "highlights": [
+    {
+     "title": "64년 만의 증직",
+     "detail": "1718년 교지는 황해도관찰사 김홍욱에게 이조판서를 추증했다(金弘郁贈資憲大夫吏曹判書)."
+    },
+    {
+     "title": "손자의 급제",
+     "detail": "1699년 김흥경은 생원 백패와 문과 홍패를 함께 받았다."
+    },
+    {
+     "title": "부인의 추증",
+     "detail": "1733년 정부인 이씨에게 내린 추증교지도 전한다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.37#3",
+    "title": "1718년 김홍욱(金弘郁) 증직교지(贈職敎旨)"
+   },
+   "note": "수록 문서가 4건뿐이고, 판독·번역은 사람 대조 전 초안입니다."
+  },
+  "안동 법흥 고성이씨 종가 임청각": {
+   "collection": "안동 법흥 고성이씨 종가 임청각",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 4,
+   "eps": [
+    "EP.20"
+   ],
+   "intro_ko": [
+    "임청각은 고성이씨 선조가 의흥현감 벼슬을 버리고 돌아와 안동 법흥사 서쪽 벼랑에 지은 종가이며, 집 이름은 도연명의 「귀거래사」에서 따왔습니다.",
+    "큐레이션에는 1684년부터 1900년까지 200여 년 동안 이 집에 전해 온 문과 홍패(과거 합격 증서), 중수기사, 간찰, 소지 4건이 실려 있습니다."
+   ],
+   "intro_en": [
+    "Imcheonggak is the head house of the Goseong Yi clan in Beopheung, Andong, built by an ancestor who gave up his post as magistrate of Uiheung and named the house after Tao Yuanming's poem about going home.",
+    "The collection presents four documents from 1684 to 1900: a civil-exam diploma, a record of the house's repairs, a letter and a petition."
+   ],
+   "highlights": [
+    {
+     "title": "귀거래의 집",
+     "detail": "1767년 「임청각중수기사」에는 집 이름을 모두 「귀거래사」 구절에서 땄다고 적혀 있습니다(皆取陶靖節辭中語也)."
+    },
+    {
+     "title": "문과 홍패",
+     "detail": "1684년 이후영이 받은 문과 홍패가 이 집에 전해 옵니다."
+    },
+    {
+     "title": "선산 소나무 소지",
+     "detail": "1900년 이상희가 올린 소지(관청에 낸 청원서)는 이웃 마을이 조상 무덤가 소나무를 베어 간 일을 따졌습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.20#2",
+    "title": "1767년 이종악(李宗岳) 임청각중수기사(臨淸閣重修記事)"
+   },
+   "note": "수록 문서는 4건뿐이며, 판독과 번역은 사람이 아직 대조하지 않은 초안이고 중수기사는 3쪽 가운데 1쪽만 판독했습니다."
+  },
+  "안동 하회 풍산류씨 북촌댁 화경당": {
+   "collection": "안동 하회 풍산류씨 북촌댁 화경당",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 4,
+   "eps": [
+    "EP.30"
+   ],
+   "intro_ko": [
+    "경북 안동 하회마을 풍산류씨 북촌댁(화경당)의 문중 소장 자료로, 큐레이션에는 EP.30 한 편에 1923~1926년 문서 4건이 실려 있습니다.",
+    "손자 류시원이 경성 유학 중 할아버지께 보낸 국한문 엽서들과 경성제일고등보통학교 우편엽서로, 근대 교육과 집안의 유대를 보여 줍니다."
+   ],
+   "intro_en": [
+    "Held by the Bukchondaek (Hwagyeongdang) house of the Pungsan Ryu clan in Hahoe Village, Andong, this collection appears in the series as a single episode (EP.30) of four items dated 1923 to 1926.",
+    "Most are postcards that a grandson, Ryu Si-won, wrote home to his grandfather while studying in Seoul, mixing classical letter formulas with Korean grammar."
+   ],
+   "highlights": [
+    {
+     "title": "옛 서식 속 한글",
+     "detail": "EP.30#1은 '上白是' 같은 옛 편지 투식에 한글 토씨를 섞은 국한문 엽서입니다."
+    },
+    {
+     "title": "경성 유학 소식",
+     "detail": "손자는 '무사히 학교에 다니오니 걱정하지 마십시오(無事通學하오니 心慮하지마시오소서)'라고 썼습니다."
+    },
+    {
+     "title": "학교 우편엽서",
+     "detail": "EP.30#2는 1924년 경성제일고등보통학교 우편엽서입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.30#1",
+    "title": "1923년 류시원(柳時元) 엽서(葉書)－01"
+   },
+   "note": "이 소장처는 1편 4건뿐이며 전문은 EP.30#1만 확인했고, 판독·번역은 사람 대조 전 초안입니다."
+  },
+  "안성 보체 동래정씨 정홍순 종가": {
+   "collection": "안성 보체 동래정씨 정홍순 종가",
+   "kind": "문중",
+   "region": "경기",
+   "episodes": 1,
+   "docs": 4,
+   "eps": [
+    "EP.51"
+   ],
+   "intro_ko": [
+    "경기 안성의 동래정씨 종가로, 큐레이션에서는 정혁선·정홍순 집안의 세 대에 걸친 1727~1778년 문서 4건을 보여 줍니다.",
+    "재산을 나눈 분재기, 과거 합격 증서인 홍패, 임금이 내린 교서와 비답이 남아 있어 벼슬이 집안의 기쁨이자 책임이었음을 알 수 있습니다."
+   ],
+   "intro_en": [
+    "This head house of the Dongnae Jeong clan in Anseong presents four documents from 1727 to 1778, tracing three generations from Jeong Hyeok-seon to his grandson Jeong Hong-sun.",
+    "An inheritance record, an examination diploma, and two royal messages show that holding office was both a family's joy and its responsibility."
+   ],
+   "highlights": [
+    {
+     "title": "할아버지의 상",
+     "detail": "1727년 분재기(EP.51#1)에서 아버지는 아들들이 5년 안에 잇달아 급제했다며 재산을 나눠 줍니다."
+    },
+    {
+     "title": "찢긴 붉은 증서",
+     "detail": "1745년 홍패는 오른쪽이 찢겼지만 '제2인으로 급제(第二人及第出身者)'라는 글자가 또렷이 남아 있습니다."
+    },
+    {
+     "title": "정조의 열 글자",
+     "detail": "1778년 비답(EP.51#4)에서 정조는 '함께 어려운 때를 건너라(共濟時艱)'라고 당부합니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.51#2",
+    "title": "1745년 정홍순(鄭弘淳) 문과 홍패(文科紅牌)"
+   },
+   "note": "데이터셋에는 이 소장처 문서가 4건뿐이며, 판독·번역은 사람이 대조하기 전 초안입니다. 홍패의 찢긴 부분은 문서명과 서식으로 보충한 것입니다."
+  },
+  "양주 광주정씨": {
+   "collection": "양주 광주정씨",
+   "kind": "문중",
+   "region": "경기",
+   "episodes": 1,
+   "docs": 4,
+   "eps": [
+    "EP.57"
+   ],
+   "intro_ko": [
+    "경기도 양주의 광주정씨 문중은 1685년부터 1831년까지 약 150년에 걸친 문서 4건을 간직해 왔습니다.",
+    "어머니가 노비를 따로 나눠 준 문서, 임금의 명령서인 유서와 유지, 양자 승인 문서가 있어 집안과 나랏일의 기록이 함께 전합니다."
+   ],
+   "intro_en": [
+    "The Gwangju Jeong family of Yangju, Gyeonggi Province, has kept four documents spanning about 150 years, from 1685 to 1831.",
+    "They include a mother's gift of servants, royal orders sent to Jeong Gwan-hwi, and an official approval of an adoption, so family life and state affairs appear side by side."
+   ],
+   "highlights": [
+    {
+     "title": "혼인 축하 선물",
+     "detail": "1685년 어머니 심씨가 지난겨울 혼례를 치른 둘째 아들 정수상에게 노비를 따로 주었고, 이 별급문기(재산을 따로 주는 문서)는 맏아들이 대신 썼습니다."
+    },
+    {
+     "title": "이름 대신 도장",
+     "detail": "이 문서 끝에는 '재산 주인 어머니 심(財主 母 沈)'이라 쓰고 어머니가 이름 대신 네모난 도장을 찍었습니다."
+    },
+    {
+     "title": "제주목사의 명령서",
+     "detail": "1799년 유서와 1800년 유지는 제주목사 정관휘가 받은 임금의 명령서로, 이 편은 늦어진 귤 진상을 주제로 삼았습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.57#1",
+    "title": "1685년 청송심씨(靑松沈氏) 별급문기(別給文記)"
+   },
+   "note": "전문은 EP.57#1만 확인했고, 판독·번역은 사람이 대조하기 전 초안이며 흘림체 때문에 노비 이름 몇 자가 불확실합니다."
+  },
+  "영주 화계 인동장씨 연복군 종가": {
+   "collection": "영주 화계 인동장씨 연복군 종가",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 4,
+   "eps": [
+    "EP.110"
+   ],
+   "intro_ko": [
+    "경북 영주 화계마을의 인동장씨 문중으로, 이번 큐레이션(EP.110)에는 유학 장원덕을 향교·서원 소임에 천거한 망기 3건과 봉투 1건이 실렸습니다.",
+    "망기(어떤 자리에 사람을 추천해 알리는 문서)는 벼슬 없는 선비가 고을에서 받은 신망을 보여 주며, 몇 대에 걸쳐 간직했는지는 확인하지 못했습니다."
+   ],
+   "intro_en": [
+    "This Indong Jang lineage of Hwagye village in Yeongju is represented here by four papers: three nomination letters (manggi) naming the untitled scholar Jang Won-deok to posts at the local Confucian school and academies, plus one envelope.",
+    "Together they show the trust a scholar without office earned in his community; how many generations kept them is not confirmed."
+   ],
+   "highlights": [
+    {
+     "title": "서원 별유사 천거",
+     "detail": "EP.110#1에 '행계서원 별유사. 천거함. 유학 장원덕(杏溪書院別有司 望 幼學張源德)'이라 적혀 있습니다."
+    },
+    {
+     "title": "석전 대축",
+     "detail": "EP.110#2는 영주향교에서 공자 제사의 축문을 읽을 사람으로 장원덕을 천거한 망기입니다."
+    },
+    {
+     "title": "버리지 않은 봉투",
+     "detail": "EP.110#4는 '화계 장원덕 씨 댁에 들여 드림, 소수서원 망기'라 적힌 봉투입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.110#1",
+    "title": "장원덕 망기 — 행계서원 별유사(杏溪書院別有司)"
+   },
+   "note": "문서 4건뿐이고 날짜가 간지(계묘년)로만 적혀 연도는 미상이며(20세기 전반 추정), 봉투 이름 앞 한 글자는 불확실합니다. 판독·번역은 사람 대조 전 초안입니다."
+  },
+  "예산 한곡 한산이씨 수당 고택": {
+   "collection": "예산 한곡 한산이씨 수당 고택",
+   "kind": "문중",
+   "region": "충남",
+   "episodes": 1,
+   "docs": 4,
+   "eps": [
+    "EP.33"
+   ],
+   "intro_ko": [
+    "충남 예산 한곡에 자리한 한산이씨 문중 고택으로, 수당 이남규와 그 선대 이수일이 받은 문서를 1756년부터 1903년까지 약 150년에 걸쳐 간직해 왔습니다.",
+    "유지·홍패·칙유·청원서 4건은 모두 나라와 관리 사이에 오간 공문서입니다."
+   ],
+   "intro_en": [
+    "This Hansan Yi family house in Hangok, Yesan, holds papers received by Sudang Yi Nam-gyu and his forebear Yi Su-il, spanning roughly 150 years from 1756 to 1903.",
+    "All four pieces are official papers that passed between the state and its officials."
+   ],
+   "highlights": [
+    {
+     "title": "역마 타고 오라",
+     "detail": "EP.33#1(1756) 유지는 이수일을 사헌부 지평에 임명하며 '서둘러 역마를 타고 올라오라(爾其斯速乘馹上來事)'고 부른 임금의 명령서입니다."
+    },
+    {
+     "title": "문과 급제 증서",
+     "detail": "EP.33#2는 1882년 이남규가 받은 문과 홍패(과거 합격 증서)입니다."
+    },
+    {
+     "title": "임금의 칙유",
+     "detail": "EP.33#3은 1896년 이남규에게 내린 칙유(임금이 직접 타이르는 글)입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.33#1",
+    "title": "1756년 이수일(李秀逸) 유지(有旨)"
+   },
+   "note": "전문은 EP.33#1만 읽었고 #2~#4는 목록만 확인했으며, 판독·번역은 사람이 대조하기 전 초안(미검토)입니다."
+  },
+  "용인 해주오씨 추탄 오윤겸 종가": {
+   "collection": "용인 해주오씨 추탄 오윤겸 종가",
+   "kind": "문중",
+   "region": "경기",
+   "episodes": 1,
+   "docs": 4,
+   "eps": [
+    "EP.38"
+   ],
+   "intro_ko": [
+    "경기 용인의 해주오씨 종가가 추탄 오윤겸(1559~1636)이 받은 문서 4건(1595~1631)을 간직해 왔다.",
+    "세자 호위직 임명장인 고신(임명장)에서 유서와 녹패(녹봉 증서)까지, 한 사람의 36년 벼슬길이 담겨 있다."
+   ],
+   "intro_en": [
+    "The Haeju Oh head family of Yongin keeps four documents issued to Chutan Oh Yun-gyeom (1559–1636) between 1595 and 1631.",
+    "Together, his letters of appointment, a royal summons, and a salary certificate trace his 36-year rise from junior guard of the crown prince to chief state councillor."
+   ],
+   "highlights": [
+    {
+     "title": "종7품의 첫걸음",
+     "detail": "1595년 병조 고신은 오윤겸을 세자익위사 부솔(副率)로 삼는다는 임명장이다."
+    },
+    {
+     "title": "바뀐 임명 형식",
+     "detail": "1626년 고신은 병조가 아니라 임금의 이름으로 숭록대부 행 지중추부사를 내린다."
+    },
+    {
+     "title": "정승의 녹봉",
+     "detail": "1631년 녹패에는 영의정 오윤겸에게 내린 신미년 제1과 녹봉이 적혀 있다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.38#1",
+    "title": "1595년 오윤겸(吳允謙) 고신(告身)－1"
+   },
+   "note": "확인한 문서는 4건(EP.38)뿐이며, 판독·번역은 사람이 원문과 대조하기 전의 초안이다."
+  },
+  "이천 풍천임씨": {
+   "collection": "이천 풍천임씨",
+   "kind": "문중",
+   "region": "경기",
+   "episodes": 1,
+   "docs": 4,
+   "eps": [
+    "EP.56"
+   ],
+   "intro_ko": [
+    "경기도 이천의 풍천임씨 문중은 임유후(1601~1673) 한 사람의 생애를 담은 문서 4건(1624~1672)을 간직해 왔다.",
+    "합격 증서부터 역참 보고 초안, 교서까지 관료의 길을 보여 주며, 판독·번역은 사람이 대조하기 전의 초안이다."
+   ],
+   "intro_en": [
+    "The Pungcheon Im family of Icheon has kept four documents (1624–1672) tracing the life of one man, Im Yu-hu.",
+    "They follow his path from exam certificates to a post-station report and a royal letter, and the transcriptions are still unreviewed drafts."
+   ],
+   "highlights": [
+    {
+     "title": "한 해 두 합격",
+     "detail": "EP.56#1 백패에는 '생원 2등 제25인(生員二等第二十五人)'이라고 적혀 있고, 그는 같은 해 진사시에도 합격했다."
+    },
+    {
+     "title": "역참의 목소리",
+     "detail": "EP.56#3은 1636년 고산도찰방 임유후가 올린 계초(보고서 초안)로, 이 편은 역졸들의 고단함을 다룬다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.56#1",
+    "title": "1624년 임유후(任有後) 생원 백패(生員白牌)"
+   },
+   "note": "이 소장처 자료는 EP.56의 4건뿐이고, 전문은 EP.56#1만 확인했다(마이크로필름 복사본)."
+  },
+  "진주 단목 진양하씨 단지 하협 종가": {
+   "collection": "진주 단목 진양하씨 단지 하협 종가",
+   "kind": "문중",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 4,
+   "eps": [
+    "EP.32"
+   ],
+   "intro_ko": [
+    "경남 진주 단목의 진양하씨 단지 하협 종가에서 간직해 온 문중 문서로, 한국고문서자료관 목록에는 542건이 올라 있습니다.",
+    "1567년 별급문기부터 1614년 공신녹권, 1790년 진사 백패까지 교령·명문문기·서간·소차·시문·증빙류가 섞여 있습니다."
+   ],
+   "intro_en": [
+    "This lineage archive of the Jinyang Ha family's head house at Danmok, Jinju, lists 542 documents in the Korea Old Documents Archive.",
+    "It spans more than two centuries, from a 1567 property grant to a 1790 jinsa certificate, and includes royal documents, property deeds, letters, petitions, poetry and certificates."
+   ],
+   "highlights": [
+    {
+     "title": "공신녹권",
+     "detail": "1614년 하협이 받은 정운원종공신녹권(定運原從功臣錄券)으로, 공신에 이름을 올린 기록입니다."
+    },
+    {
+     "title": "재산 나눔 문서",
+     "detail": "1601년부터 1652년까지 하씨 형제들이 재산을 나눈 화회문기(和會文記)가 여러 건 이어집니다."
+    },
+    {
+     "title": "진사 백패",
+     "detail": "1790년 하진백(河鎭伯)의 진사 백패(進士白牌)는 소과에 합격했음을 알리는 증서입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.32#1",
+    "title": "1805년 하진백(河鎭伯) 상서(上書)"
+   },
+   "note": "이 소장처는 「고문서 한 장」 큐레이션 200편(726건)에 들어 있지 않아 curation_item으로 판독·번역문을 확인하지 못했습니다. 위 내용은 자료관 목록(aks_manifest)에 적힌 문서 제목과 연도로만 정리했으며, 목록 30건 가운데 일부만 표시되었습니다."
+  },
+  "진주 운문 진양하씨": {
+   "collection": "진주 운문 진양하씨",
+   "kind": "문중",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 4,
+   "eps": [
+    "EP.106"
+   ],
+   "intro_ko": [
+    "경남 진주 운문의 진양하씨 문중 소장 문서로, 한국고문서자료관 목록에는 370건이 교령·명문문기·서간통고·소차계장·시문·증빙류로 나뉘어 있습니다.",
+    "1607년 하천서 추증교지(죽은 이에게 벼슬을 내리는 문서)부터 1751년 하명상 무과 홍패(과거 합격 증서)까지 여러 세대의 임명·합격 문서가 이어집니다."
+   ],
+   "intro_en": [
+    "This archive of the Jinyang Ha clan of Unmun, Jinju, numbers 370 documents in the Korean Old Documents Archive, ranging from royal edicts and deeds to letters, petitions and poetry.",
+    "Its appointment and examination papers follow the family across generations, from a 1607 posthumous honor for Ha Cheonseo to Ha Myeongsang's 1751 military-exam certificate."
+   ],
+   "highlights": [
+    {
+     "title": "무과 홍패 3대",
+     "detail": "1610년대 하경호, 1633년 하진룡, 1751년 하명상의 무과 홍패가 목록에 있습니다."
+    },
+    {
+     "title": "하진룡 고신",
+     "detail": "1641·1646·1647년 하진룡 고신(임명장)이 잇달아 남아 있습니다."
+    },
+    {
+     "title": "부부 추증교지",
+     "detail": "1607년 하천서와 그 처 이씨에게 내린 추증교지가 짝을 이룹니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.106#1",
+    "title": "1773년 하명상(河命祥) 고신(告身)－1"
+   },
+   "note": "이 소장처 문서는 큐레이션 200편(726건)에 없어 curation_item 조회에 실패했고(대신 조회한 EP.100#1은 다른 소장처인 안계 진양하씨 문서), 위 내용은 자료관 목록의 제목만으로 확인한 것으로 판독·번역은 하지 못했습니다."
+  },
+  "고성 옥천사 보장각": {
+   "collection": "고성 옥천사 보장각",
+   "kind": "사찰",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 3,
+   "eps": [
+    "EP.34"
+   ],
+   "intro_ko": [
+    "경남 고성의 사찰 옥천사는 나라에 바칠 종이를 도맡은 절로, 1854년부터 1909년까지 받은 문서 3건을 간직해 왔습니다.",
+    "암행어사와 의정부가 내린 완문(권리를 확인해 준 관청 증명서)과 토지 수수료 인증서로, 절이 산을 지킨 과정을 보여 줍니다."
+   ],
+   "intro_en": [
+    "Okcheonsa, a Buddhist temple in Goseong, was responsible for making paper presented to the royal court, and it has kept three documents dating from 1854 to 1909.",
+    "They include official certificates confirming the temple's rights and a land-fee receipt, which together show how the temple protected its mountain."
+   ],
+   "highlights": [
+    {
+     "title": "종이를 맡은 절",
+     "detail": "1854년 완문은 '진헌하는 종이를 전적으로 맡은 절이다(進獻紙地專責之寺刹也)'라는 문장으로 시작합니다."
+    },
+    {
+     "title": "화전 금지",
+     "detail": "이 완문은 금표 안의 화전을 절에 속하게 하고, 진주·고성 두 고을이 함께 단속하라고 명했습니다."
+    },
+    {
+     "title": "폐단과 근대",
+     "detail": "1891년 의정부 완문은 '백폐위집(百弊蝟集)'을 적었고, 1909년 인증서에는 수수료 50전이 기록되었습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.34#1",
+    "title": "1854년 암행어사(暗行御史) 완문(完文)"
+   },
+   "note": "자료는 3건뿐이며, 판독과 번역은 사람이 대조하기 전의 초안(미검토)이고 행초서 부분에는 (?) 표시가 남아 있습니다."
+  },
+  "공주 진주류씨 금사 유충걸 후손가": {
+   "collection": "공주 진주류씨 금사 유충걸 후손가",
+   "kind": "문중",
+   "region": "충남",
+   "episodes": 1,
+   "docs": 3,
+   "eps": [
+    "EP.109"
+   ],
+   "intro_ko": [
+    "충남 공주의 진주류씨 문중으로, 자료관 목록에 실린 문서 132건 가운데 1715년 류성기 고신(관직 임명장) 이후 류진익·류상엽·류문검 등의 18~19세기 관직 문서가 남아 있습니다.",
+    "큐레이션 EP.109에 실린 세 문서(1722~1834)는 고신, 홍패(과거 합격 증서), 유서(왕의 명령서)로 이어지며 한 집안의 벼슬살이를 보여 줍니다."
+   ],
+   "intro_en": [
+    "This Jinju Ryu lineage of Gongju, South Chungcheong, holds 132 documents in the archive's catalog. Many of them are official papers issued to family members such as Ryu Seong-gi, Ryu Jin-ik, Ryu Sang-yeop and Ryu Mun-geom, beginning with an appointment letter dated 1715.",
+    "Episode 109 features three of these papers, dated 1722 to 1834: an appointment letter, a military exam certificate and a royal commission, which together follow the family's careers in office."
+   ],
+   "highlights": [
+    {
+     "title": "452등 급제",
+     "detail": "1795년 홍패에는 '무과 병과 제452인(武科丙科第四百五十二人)'이 적혀 있습니다."
+    },
+    {
+     "title": "밀부 유서",
+     "detail": "1834년 류문검 유서는 수군절도사에게 내려진 밀부 유서로 소개됩니다."
+    },
+    {
+     "title": "1722년 고신",
+     "detail": "이 편의 첫 문서는 류성기에게 내린 1722년 고신입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.109#2",
+    "title": "1795년 유문검(柳文儉) 무과 홍패(武科紅牌)"
+   },
+   "note": "이름으로는 검색되지 않아 자료관 목록으로 찾았습니다. EP.109 판독은 검토 전 초안이고, 홍패 위쪽 일부가 떨어져 나갔으며 유서 연도는 목록을 따랐습니다."
+  },
+  "김천 진주강씨 학암 강석귀 종가": {
+   "collection": "김천 진주강씨 학암 강석귀 종가",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 3,
+   "eps": [
+    "EP.65"
+   ],
+   "intro_ko": [
+    "경북 김천의 진주강씨 종가에서 1706년부터 1804년까지 약 100년 동안 쓰인 문서 3건을 소개합니다.",
+    "재산 상속 문서, 임금의 명령서, 관아에 낸 청원서로 한 집안의 살림과 벼슬, 조상 무덤을 지킨 다툼을 볼 수 있습니다."
+   ],
+   "intro_en": [
+    "This head family of the Jinju Kang clan in Gimcheon has kept papers spanning about a century, from 1706 to 1804.",
+    "An inheritance deed, a royal order and a petition show how the family divided its property, served in office and fought to protect ancestral graves."
+   ],
+   "highlights": [
+    {
+     "title": "어머니의 분재",
+     "detail": "1706년 안동권씨는 '뒷날 자녀들이 함께 모이기 쉽지 않으므로(日後子女之齊會未易)' 상중에 노비와 논밭을 나눴습니다."
+    },
+    {
+     "title": "승지의 산송",
+     "detail": "1804년 소지(관아에 낸 청원서)에는 전 승지 강석구 등 14명이 조상 무덤을 지키려고 함께 이름을 올렸습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.65#1",
+    "title": "1706년 안동권씨(安東權氏) 분재기(分財記)"
+   },
+   "note": "전문을 확인한 문서는 EP.65#1뿐이고, 판독과 번역은 사람이 대조하기 전 초안이며 재산 목록의 상당 부분은 아직 읽지 못했습니다."
+  },
+  "김포 의령남씨 서윤공 남두장 후손가": {
+   "collection": "김포 의령남씨 서윤공 남두장 후손가",
+   "kind": "문중",
+   "region": "경기",
+   "episodes": 1,
+   "docs": 3,
+   "eps": [
+    "EP.55"
+   ],
+   "intro_ko": [
+    "경기 김포에 사는 의령남씨 문중으로, 1650년 진사(進士)가 된 남두장을 '서윤공'이라 부르며 그 후손들이 문서를 남겨 왔습니다.",
+    "큐레이션에 실린 문서 3건(1650~1797)은 합격 증서와 호적, 땅 문서를 잃어버린 뒤 써 준 증서로, 약 150년에 걸친 집안의 증명 기록입니다."
+   ],
+   "intro_en": [
+    "This lineage of the Uiryeong Nam clan in Gimpo traces itself to Nam Du-jang, who passed the literary licentiate exam in 1650 and is honored by his descendants as Lord Seoyun.",
+    "The three curated papers, spanning 1650 to 1797, include an exam diploma, a household register and a note written to stand in for lost land deeds, showing how the family proved its standing across 150 years."
+   ],
+   "highlights": [
+    {
+     "title": "1650년 진사 백패",
+     "detail": "백패는 소과 합격 증서로, '유학 남두장을 진사 2등 제16인으로(幼學南斗長進士二等第十六人)'라고 적혀 있습니다."
+    },
+    {
+     "title": "1795년 준호구",
+     "detail": "김포군이 내준 호적 증명서로, 노비 이름 하나 옆에 '도망(逃)'이 적혀 있습니다."
+    },
+    {
+     "title": "잃어버린 땅 문서",
+     "detail": "1797년 이세정은 남집이 맡긴 논밭 문서 3장을 잃어버리자 '이 글을 가지고 관에 고하여 바로잡으라(持此文告官卞正)'는 수기를 대신 써 주었습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.55#1",
+    "title": "1650년 남두장(南斗長) 진사 백패(進士白牌)"
+   },
+   "note": "문서는 3건뿐이고, 판독·번역은 사람이 원문과 대조하지 않은 초안입니다. 1797년 수기에서 빌린 돈의 액수 글자는 판독이 불확실합니다."
+  },
+  "보령 천궁 경주김씨 직각 김면주 종가": {
+   "collection": "보령 천궁 경주김씨 직각 김면주 종가",
+   "kind": "문중",
+   "region": "충남",
+   "episodes": 1,
+   "docs": 3,
+   "eps": [
+    "EP.120"
+   ],
+   "intro_ko": [
+    "충남 보령의 경주김씨 문중으로, 한국고문서자료관 목록에는 문서 367건이 올라 있습니다.",
+    "목록 앞부분에는 김면주가 1776~1801년에 받은 고신(관직 임명장)이 이어지고, 유지·교서·유서 같은 왕명 문서도 함께 있습니다."
+   ],
+   "intro_en": [
+    "This Gyeongju Kim lineage of Boryeong, South Chungcheong, has 367 documents listed in the Korean Old Documents Archive.",
+    "The first part of the list is a run of royal appointment letters issued to Kim Myeon-ju from 1776 to 1801, along with royal orders and edicts."
+   ],
+   "highlights": [
+    {
+     "title": "25년의 임명장",
+     "detail": "1776~1801년 김면주 고신이 해마다 가깝게 이어집니다."
+    },
+    {
+     "title": "왕명 문서",
+     "detail": "1777년 유지, 1799년 교서, 1799·1800년 유서가 있습니다."
+    },
+    {
+     "title": "아내의 고신",
+     "detail": "1780년 김면주 처 이씨 고신도 남아 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.120#1",
+    "title": "1885년 김상덕(金商悳) 시권(試券) — 춘도기 「고유우씨지남풍」"
+   },
+   "note": "큐레이션 200편에는 이 종가 문서가 없어 자료관 목록 제목만 확인했고, 본문 판독·번역과 집안 세대 수는 확인하지 못했습니다."
+  },
+  "안동 갈전 순흥안씨 종가": {
+   "collection": "안동 갈전 순흥안씨 종가",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 3,
+   "eps": [
+    "EP.78"
+   ],
+   "intro_ko": [
+    "경북 안동 갈전의 순흥안씨 종가로, 한국고문서자료관 목록에는 문서 469건이 교령류·명문문기류·서간통고류·소차계장류·시문류·증빙류로 나뉘어 있습니다.",
+    "목록 첫머리에는 1561년 안경로의 생원 백패와, 안담수가 1582년부터 1606년 사이에 받은 백패·홍패·고신·차첩이 이어집니다."
+   ],
+   "intro_en": [
+    "The head house of the Sunheung Ahn clan at Galjeon in Andong holds 469 documents in the Korean Old Documents Archive, including royal orders, contracts, letters, petitions, poetry and certificates.",
+    "The list opens with Ahn Gyeong-no's 1561 licentiate diploma, followed by exam diplomas, appointment letters and a commission that Ahn Dam-su received between 1582 and 1606."
+   ],
+   "highlights": [
+    {
+     "title": "안담수 홍패",
+     "detail": "1603년 안담수 문과 홍패(문과 급제 증서)가 남아 있습니다."
+    },
+    {
+     "title": "이어진 고신",
+     "detail": "1597년부터 1606년까지 안담수의 고신(관직 임명장)이 해마다 이어집니다."
+    },
+    {
+     "title": "16세기 백패",
+     "detail": "1561년 안경로와 1582년 안담수의 생원 백패(생원시 합격 증서)가 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.78#1",
+    "title": "1597년 안담수(安聃壽) 고신(告身)"
+   },
+   "note": "큐레이션 726건에는 이 소장처 문서가 없어 curation_item으로 조회되지 않았으므로 자료관 목록의 제목만 확인했고, 판독·번역은 아직 없습니다."
+  },
+  "안동 금계 의성김씨 학봉 김성일 종가": {
+   "collection": "안동 금계 의성김씨 학봉 김성일 종가",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 3,
+   "eps": [
+    "EP.21"
+   ],
+   "intro_ko": [
+    "경북 안동 금계에 있는 학봉 김성일의 종가로, 큐레이션 EP.21에 1833~1849년 문서 3건이 실려 있습니다.",
+    "김진화 집안의 혼서 1건과 한글 편지 2건으로, 종가 안채의 생활을 보여 줍니다."
+   ],
+   "intro_en": [
+    "The head house of Hakbong Kim Seong-il's lineage in Geumgye, Andong, is represented here by three documents dated 1833 to 1849.",
+    "A marriage letter and two Korean-script letters from Kim Jin-hwa's household open a window onto the inner quarters of the house."
+   ],
+   "highlights": [
+    {
+     "title": "1841년 납폐서",
+     "detail": "원주목 판관 김진화가 맏아들 기락의 혼인 예물과 함께 보낸 혼서입니다."
+    },
+    {
+     "title": "계집종의 한글편지",
+     "detail": "1849년 순임이 상전 여강이씨에게 '갈ᄉᆞ록 셜고 슬프오며'라고 하소연한 드문 편지입니다."
+    },
+    {
+     "title": "남편이 쓴 편지",
+     "detail": "1833년 김진화가 아내 여강이씨에게 보낸 편지입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.21#1",
+    "title": "1841년 김진화(金鎭華) 혼서(婚書)－납폐서(納幣書)"
+   },
+   "note": "수록 문서가 3건뿐이고 판독·번역은 사람 대조 전 초안(미검토)입니다."
+  },
+  "양근 안동김씨 노가재 김창업 후손가": {
+   "collection": "양근 안동김씨 노가재 김창업 후손가",
+   "kind": "문중",
+   "region": "기타",
+   "episodes": 1,
+   "docs": 3,
+   "eps": [
+    "EP.107"
+   ],
+   "intro_ko": [
+    "노가재 김창업(1658–1721)의 후손 집안은 증손자와 손자의 벼슬 덕분에 그에게 내려진 증직교지 두 장(1792·1797)과 한글 조리서 「쥬식방문」을 함께 간직해 왔습니다.",
+    "교지는 집안 남자들의 이름을 기록하고, 「쥬식방문」은 부엌의 손맛을 기록한 문서입니다."
+   ],
+   "intro_en": [
+    "The descendants of Nogajae Kim Chang-eop (1658–1721) have kept two royal certificates that granted him honorary posts after his death, in 1792 and 1797, because his great-grandson and grandson had risen in office.",
+    "The family also kept 「Jusik Bangmun」, a recipe book written in Hangul. The certificates record the family's men, while the recipe book records what was cooked in its kitchen."
+   ],
+   "highlights": [
+    {
+     "title": "증손자가 올린 이름",
+     "detail": "EP.107#1은 증손자 김이익(金履翼)이 충청감사가 되자 '법전에 따라 추증한다(依法典追贈)'며 김창업에게 사복시정을 내린 교지입니다."
+    },
+    {
+     "title": "5년 뒤 두 번째 교지",
+     "detail": "EP.107#2(1797)는 손자 김양행의 벼슬을 근거로 김창업에게 다시 벼슬을 추증한 교지입니다."
+    },
+    {
+     "title": "한글 요리책",
+     "detail": "EP.107#3 「쥬식방문」은 술과 음식 만드는 법을 한글로 적은 책으로, 표지에 '종가의 유품(宗家遺品)'이라고 적혀 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.107#1",
+    "title": "1792년 김창업(金昌業) 증직교지(贈職敎旨)"
+   },
+   "note": "확인한 문서는 3건이고 판독·번역은 사람 대조 전 초안입니다. 「쥬식방문」은 표지와 첫 장만 보았으며 쓴 사람은 알 수 없고 1826년은 자료관이 매긴 연대입니다."
+  },
+  "의성 아주신씨 오봉 신지제 가문": {
+   "collection": "의성 아주신씨 오봉 신지제 가문",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 3,
+   "eps": [
+    "EP.69"
+   ],
+   "intro_ko": [
+    "경북 의성 아주신씨 문중으로, 오봉 신지제(1562~1624)와 집안 사람들이 받은 문서를 간직해 왔습니다.",
+    "1605~1639년의 유지·교서·홍패 3건으로, 왕명과 관직, 과거 합격을 보여 주는 문서입니다."
+   ],
+   "intro_en": [
+    "This Asan Shin lineage of Uiseong, Gyeongbuk, has preserved royal documents issued to Obong Shin Ji-je (1562–1624) and his kin.",
+    "Its three papers, dated 1605 to 1639, record royal summons, official service, and success in the civil service examination."
+   ],
+   "highlights": [
+    {
+     "title": "왕의 부름",
+     "detail": "1605년 유지(승정원이 왕의 뜻을 전한 문서)는 '너를 사헌부 지평으로 삼으니 서둘러 올라오라(今以爾爲司憲府持平 爾其斯速上來事)'고 적었습니다."
+    },
+    {
+     "title": "광해군 교서",
+     "detail": "1617년 교서는 창원부사 신지제에게 내린 것으로, 이 편의 제목은 '횃불 든 도적을 잡았으니'입니다."
+    },
+    {
+     "title": "문과 홍패",
+     "detail": "1639년 신홍망의 문과 홍패(과거 합격 증서)가 함께 전합니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.69#1",
+    "title": "1605년 신지제(申之悌) 유지(有旨)"
+   },
+   "note": "수록 문서는 3건뿐이고 전문은 EP.69#1만 확인했으며, 판독·번역은 사람 대조 전 초안입니다."
+  },
+  "제주 애월 중엄리": {
+   "collection": "제주 애월 중엄리",
+   "kind": "마을",
+   "region": "제주",
+   "episodes": 1,
+   "docs": 3,
+   "eps": [
+    "EP.35"
+   ],
+   "intro_ko": [
+    "제주 애월 중엄리는 문중이나 기관이 아닌 마을로, 1794년부터 1901년까지 약 100년에 걸친 문서 3건을 간직해 왔습니다.",
+    "관청이 해녀와 포구 백성에게 지우던 부담을 없애도록 정한 절목(규정 문서) 두 건과 마을 신당 터에 관한 문서가 남아 있습니다."
+   ],
+   "intro_en": [
+    "Jungeom-ri in Aewol, Jeju, is a village rather than a family clan or institution, and it has kept three documents spanning roughly a century, from 1794 to 1901.",
+    "Two are official regulations abolishing levies imposed on Jeju's women divers and coastal villagers, and the third concerns the old site of the village shrine."
+   ],
+   "highlights": [
+    {
+     "title": "만사일생의 해녀",
+     "detail": "1794년 절목(EP.35#1)은 해녀를 '만 번 죽고 한 번 사는 포구의 여인(萬死一生之浦女)'이라 적었습니다."
+    },
+    {
+     "title": "미역 헐값 매입 폐지",
+     "detail": "미역을 '절반의 절반' 값에 거두던 관행을 없애고, 관청이 시가대로 사들이도록 했습니다."
+    },
+    {
+     "title": "이어지는 혁파 절목",
+     "detail": "1844년 영목제복포무혁파절목(EP.35#2)이 이어서 남아 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.35#1",
+    "title": "1794년 잠녀무곽잡곽혁파절목(潛女貿藿雜藿革罷節目)"
+   },
+   "note": "전문을 확인한 것은 EP.35#1뿐이며, 판독·번역은 사람 대조 전 초안입니다. 원문의 □(?) 등 판독 불확실한 곳과 어사 이름(심낙수, 확인 필요)도 아직 검증되지 않았습니다."
+  },
+  "제주 어도 진주강씨 강봉지 후손가": {
+   "collection": "제주 어도 진주강씨 강봉지 후손가",
+   "kind": "문중",
+   "region": "제주",
+   "episodes": 1,
+   "docs": 3,
+   "eps": [
+    "EP.101"
+   ],
+   "intro_ko": [
+    "제주 어도의 진주강씨 강봉지 후손 집안이 간직해 온 문서 83건으로, 자료관 목록에서 1740년부터 1906년까지의 연도가 확인됩니다.",
+    "관직 임명장(고신·차첩·칙명)과 땅·재산 거래 증서(명문)가 중심인 집안 기록입니다."
+   ],
+   "intro_en": [
+    "This collection holds 83 documents kept by the descendants of Gang Bong-ji, of the Jinju Gang clan in Eodo, Jeju, with dates in the archive listing running from 1740 to 1906.",
+    "Most of the documents are official letters of appointment and deeds recording property sales."
+   ],
+   "highlights": [
+    {
+     "title": "임명장의 변화",
+     "detail": "고신(1844), 차첩(1811~1894), 칙명(1899)을 차례로 보면 대한제국 시기에 임명장 형식이 어떻게 바뀌었는지 알 수 있습니다."
+    },
+    {
+     "title": "거래 증서 묶음",
+     "detail": "명문은 1740년부터 1906년까지 이어지며, 이 집안이 재산을 사고판 기록입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.101#1",
+    "title": "천망문기(薦望文記)"
+   },
+   "note": "이 소장처는 큐레이션 200편에 없어 판독·번역을 확인하지 못했고, 위 내용은 자료관 목록의 문서명과 연도만 근거로 했습니다."
+  },
+  "청도 함박김씨": {
+   "collection": "청도 함박김씨",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 3,
+   "eps": [
+    "EP.73"
+   ],
+   "intro_ko": [
+    "임진왜란 때 조선에 귀순한 일본 장수 사여모(조선 이름 김성인)를 시조로 삼는다고 알려진 경북 청도의 문중입니다.",
+    "1620년에서 1676년 사이의 교지 2건과 무과 홍패(무과 합격 증서) 1건, 모두 3건이 큐레이션에 실려 있습니다."
+   ],
+   "intro_en": [
+    "This Cheongdo lineage in North Gyeongsang is said to descend from Sayeomo, a Japanese commander who went over to Joseon during the Imjin War and took the Korean name Kim Seong-in.",
+    "Three of its documents, dated 1620 to 1676, appear in the curation: two royal appointment letters and a military-exam diploma."
+   ],
+   "highlights": [
+    {
+     "title": "귀화 장수의 교지",
+     "detail": "1620년 교지는 사여모를 종2품 가선대부 동지중추부사로 삼는다(沙汝某爲嘉善大夫同知中樞府事者)고 적었습니다."
+    },
+    {
+     "title": "지우지 않은 출신",
+     "detail": "교지에 조선 이름 대신 일본식 이름 沙汝某를 그대로 적어, 조선이 귀화인의 출신을 기록해 두었음을 보여 줍니다."
+    },
+    {
+     "title": "후손의 무과 홍패",
+     "detail": "편 목록에 1676년 김흥발 무과 홍패가 함께 실려 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.73#1",
+    "title": "1620년 사여모(沙汝某) 교지"
+   },
+   "note": "전문은 EP.73#1만 확인했고 #2·#3은 목록 제목만 봤습니다. 연호의 四十은 덧댄 종이에 가려 문맥으로 보충했고, 판독은 사람 대조 전 초안입니다."
+  },
+  "청양 안동김씨 삼당 김영 후손가": {
+   "collection": "청양 안동김씨 삼당 김영 후손가",
+   "kind": "문중",
+   "region": "충남",
+   "episodes": 1,
+   "docs": 3,
+   "eps": [
+    "EP.117"
+   ],
+   "intro_ko": [
+    "충남 청양의 안동김씨 문중으로, 자료관에는 1631년 김중일 고신을 비롯해 문서 490건이 등록되어 있습니다.",
+    "큐레이션 EP.117에는 1664~1790년의 유서·시권·고신 3건이 실렸으며, 판독과 번역은 사람이 대조하기 전의 초안입니다."
+   ],
+   "intro_en": [
+    "This Andong Kim lineage of Cheongyang, South Chungcheong, has 490 documents in the archive, the earliest listed being Kim Jung-il's 1631 appointment certificate.",
+    "Episode 117 presents three of them, a royal commendation, an exam paper and an appointment certificate dating from 1664 to 1790, with readings that have not yet been reviewed."
+   ],
+   "highlights": [
+    {
+     "title": "곤장 없는 군수",
+     "detail": "EP.117#1 유서(왕이 관원에게 내린 글)는 고양 군수 김중일이 \"환곡을 거둘 때 형장을 쓰지 않았다(糴之際 不用刑杖)\"고 칭찬합니다."
+    },
+    {
+     "title": "상으로 받은 말",
+     "detail": "같은 유서는 \"특별히 길든 말 한 필을 내린다(特賜熟馬一匹)\"로 끝납니다."
+    },
+    {
+     "title": "마흔한 살 답안지",
+     "detail": "EP.117#2는 문과 병과 제2인으로 합격한 김유기의 시권(과거 답안지)이며, 시험 연도는 추정입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.117#1",
+    "title": "1664년 김중일(金重鎰) 유서(諭書)"
+   },
+   "note": "소장처 이름으로는 검색되지 않아 인물명으로 찾았습니다. 유서의 연호 숫자 '康熙□(?)年'은 읽지 못했으며, 김중일과 김유기의 집안 관계는 확인되지 않았습니다."
+  },
+  "함양 안의 밀양박씨 지족당 박명부 종가": {
+   "collection": "함양 안의 밀양박씨 지족당 박명부 종가",
+   "kind": "문중",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 3,
+   "eps": [
+    "EP.113"
+   ],
+   "intro_ko": [
+    "경남 함양 안의에 있는 밀양박씨 지족당 박명부(朴明榑) 집안의 종가이며, 큐레이션 EP.113에는 1627~1635년 문서 3건이 실려 있습니다.",
+    "왕이 관리에게 내린 명령서인 유서 2건과 관직 임명장인 고신 1건으로, 집안이 몇 대에 걸쳐 간직했는지는 데이터에서 확인되지 않습니다."
+   ],
+   "intro_en": [
+    "This is the head house of the Miryang Park clan of Anui, Hamyang, the line of Jijokdang Park Myeong-bu. Its episode (EP.113) features three documents from 1627 to 1635.",
+    "They include two royal instructions to Park and one appointment certificate, though the data does not show how many generations kept them."
+   ],
+   "highlights": [
+    {
+     "title": "새것 같은 무기",
+     "detail": "EP.113#1(1627): 왕이 제주목사가 보낸 무기를 두고 \"모두 매우 정교하고 날카로워, 마치 새로 만든 것 같다(俱極精利 一如新造)\"며 옷감을 상으로 내렸습니다."
+    },
+    {
+     "title": "증조부 추증",
+     "detail": "EP.113#2(1635): 충청도 관찰사가 된 박명부 덕분에 증조부 박승숙이 죽은 뒤 벼슬을 받은 고신입니다."
+    },
+    {
+     "title": "열여섯 번째 밀부",
+     "detail": "EP.113#3(1635): \"제16부를 내리니 경은 받으라(故賜押第十六符 卿其受之)\"라고 적힌 유서입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.113#1",
+    "title": "1627년 박명부(朴明榑) 유서(諭書)"
+   },
+   "note": "문서가 3건뿐이고 판독·번역은 사람이 대조하기 전 초안입니다. 원문 전체를 확인한 문서는 EP.113#1 하나이며, #2·#3은 검색 요약만 근거로 했습니다."
+  },
+  "해남 김해김씨": {
+   "collection": "해남 김해김씨",
+   "kind": "문중",
+   "region": "전남",
+   "episodes": 1,
+   "docs": 3,
+   "eps": [
+    "EP.102"
+   ],
+   "intro_ko": [
+    "전남 해남의 김해김씨 문중으로, 아버지 김안방과 맏아들 김선지 두 대에 걸친 1593~1617년 문서 3건이 큐레이션에 실려 있습니다.",
+    "관직 임명장, 생원 합격증, 재산을 물려주는 문서가 함께 있어 전쟁기와 그 뒤 25년 동안 한 집안이 걸어온 길을 보여 줍니다."
+   ],
+   "intro_en": [
+    "This Gimhae Kim lineage of Haenam, South Jeolla, is represented by three documents from 1593 to 1617, covering two generations: Kim An-bang and his eldest son, Kim Seon-ji.",
+    "Together, an appointment certificate, a civil-exam diploma, and a property deed follow one family through the Imjin War and the quarter century after it."
+   ],
+   "highlights": [
+    {
+     "title": "전쟁 중의 임명장",
+     "detail": "1593년 병조가 수문장 김선지를 병절교위 용양위 좌부장으로 삼은 고신(관직 임명장)입니다."
+    },
+    {
+     "title": "생원 백패",
+     "detail": "1605년 김안방이 받은 생원 백패(소과 합격 증서)입니다."
+    },
+    {
+     "title": "아버지의 허여명문",
+     "detail": "1617년 김안방의 허여명문(재산을 물려주는 문서)으로, 이 문서에는 '맏아들 선지'가 나옵니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.102#1",
+    "title": "1593년 김선지(金銑之) 고신(告身)"
+   },
+   "note": "문서가 3건뿐이고 판독·번역은 사람이 대조하기 전의 초안이며, 고신 왼쪽의 흘림 글씨와 허여명문 둘째 면은 판독하지 못했거나 판독이 불확실합니다."
+  },
+  "거창 거창신씨": {
+   "collection": "거창 거창신씨",
+   "kind": "문중",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.105"
+   ],
+   "intro_ko": [
+    "경남 거창 신씨 문중이 신병우(愼炳佑)가 받거나 남긴 문서 2건(1884~1894)을 전하며, 몇 대에 걸쳐 전해졌는지는 확인되지 않았습니다.",
+    "고신(임명장)과 단자(물목 문서)로, 한 관리의 승진과 1894년 군수품 징발을 보여 줍니다."
+   ],
+   "intro_en": [
+    "The Geochang Shin family of South Gyeongsang has kept two documents of Shin Byeong-u, dated 1884 to 1894; how many generations held them is not recorded.",
+    "A royal appointment and a supply list trace one official from court scholar to a county magistrate in 1894."
+   ],
+   "highlights": [
+    {
+     "title": "홍문관 임명장",
+     "detail": "1884년 교지에 '신병우를 통훈대부 행 홍문관 부수찬으로 삼는다(愼炳佑爲通訓大夫行弘文館副修撰)'고 적혀 있습니다."
+    },
+    {
+     "title": "짚신 1,000켤레",
+     "detail": "1894년 5월 낙안군수 신병우가 초토영에 '큰 소 한 마리(大牛壹隻)'와 '짚신 1,000켤레(草鞋壹千部)'를 보낸 단자입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.105#1",
+    "title": "1884년 신병우(愼炳佑) 고신(告身)"
+   },
+   "note": "문서는 2건뿐이며 판독·번역은 사람 대조 전 초안이고, 초토영을 양호초토사 군영으로 본 것은 추정이며 흘림 전령은 읽지 않았습니다."
+  },
+  "거창 은진임씨": {
+   "collection": "거창 은진임씨",
+   "kind": "문중",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.104"
+   ],
+   "intro_ko": [
+    "경남 거창의 은진임씨 문중은 갈천 임훈(1500–1584)이 세상을 떠난 뒤 나라에서 받은 교지를 간직해 왔습니다.",
+    "큐레이션에 실린 문서는 1859년 추증 고신과 1885년 증시교지 2건이며, 몇 대에 걸쳐 전해졌는지는 확인한 자료에 나오지 않습니다."
+   ],
+   "intro_en": [
+    "The Eunjin Im family of Geochang has preserved royal certificates honoring the scholar Im Hun (1500–1584) long after his death.",
+    "Two are featured here, an 1859 posthumous appointment and an 1885 grant of an honorary name; the records checked do not say how many generations kept them."
+   ],
+   "highlights": [
+    {
+     "title": "275년 뒤의 벼슬",
+     "detail": "1859년 고신(임명장)은 '학문의 연원이 뛰어나(淵源學問卓異)' 이조참판을 추증한다고 적었습니다."
+    },
+    {
+     "title": "시호 '효간'",
+     "detail": "1885년 증시교지는 '어버이를 사랑함을 효라 한다(慈惠愛親曰孝)'는 뜻풀이와 함께 시호를 내렸습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.104#1",
+    "title": "1859년 임훈(林薰) 고신(告身)"
+   },
+   "note": "큐레이션 문서는 2건뿐이고 판독·번역은 사람 대조를 거치지 않은 초안이며, 1861년 고신 2장과 1871년 시호망은 읽지 않았습니다."
+  },
+  "경기도박물관": {
+   "collection": "경기도박물관",
+   "kind": "박물관",
+   "region": "경기",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.50"
+   ],
+   "intro_ko": [
+    "경기도박물관은 집안이 아닌 공공 박물관으로, 이 큐레이션(EP.50)에는 은진송씨 송규렴(1630~1709)이 1692년과 1695년에 쓴 한글 편지 2통이 실려 있습니다.",
+    "한 통은 남의 집 노비에게 땅값으로 내는 곡식(도지)을 독촉한 편지이고 다른 한 통은 딸에게 보낸 편지여서, 한글 편지가 신분을 넘어 일상의 다툼과 집안일에 두루 쓰였음을 보여 줍니다."
+   ],
+   "intro_en": [
+    "Unlike a family archive, the Gyeonggi Provincial Museum is a public institution; its selection here (EP.50) holds two letters written in Hangeul by the scholar-official Song Gyu-ryeom (1630–1709), dated 1692 and 1695.",
+    "In one he scolds another household's servant over unpaid land rent in grain, and in the other he writes to his daughter, so together they show Hangeul letters reaching across social rank into everyday quarrels and family life."
+   ],
+   "highlights": [
+    {
+     "title": "노비에게 쓴 한글",
+     "detail": "EP.50#1은 대사헌을 지낸 양반이 남의 집 노비 긔튝이에게 직접 한글로 써서, 약속한 도지 넉 섬(넉 셤 도디)을 내지 않았다고 꾸짖은 드문 편지입니다."
+    },
+    {
+     "title": "큰 '宋' 자와 수결",
+     "detail": "편지 끝에는 한자로 날짜(壬申十月初七)를 적고 성 '宋'을 크게 쓴 뒤 수결(서명)을 남겼습니다."
+    },
+    {
+     "title": "딸에게 쓴 편지",
+     "detail": "EP.50#2는 1695년에 송규렴이 딸 은진송씨에게 보낸 편지로, 같은 사람의 다른 얼굴을 함께 볼 수 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.50#1",
+    "title": "1692년 송규렴이 ‘긔튝이’에게 보낸 편지"
+   },
+   "note": "이 소장처의 문서는 2건뿐이고 EP.50#2는 정보만 확인했으며, 흘림 글씨라 판독 불확실(?) 자리가 많고 모든 판독·번역은 사람이 대조하기 전 초안입니다."
+  },
+  "경주 소정 경주이씨": {
+   "collection": "경주 소정 경주이씨",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.64"
+   ],
+   "intro_ko": [
+    "경북 경주 소정의 경주이씨 문중으로, 이 집안에는 관청에 올린 소지(청원서)와 상서(윗사람에게 올린 글)가 백 통 넘게 전합니다.",
+    "큐레이션에는 1824년과 1892년 문서 2건이 실려 있으며, 조상 묘를 둘러싼 다툼과 문중 안의 갈등을 담고 있습니다."
+   ],
+   "intro_en": [
+    "The Gyeongju Yi clan of Sojeong in Gyeongju, North Gyeongsang, has kept more than a hundred petitions it once sent to local officials.",
+    "The two documents curated here, dated 1824 and 1892, show the family fighting a dispute over an ancestral grave and dealing with a quarrel among its own members."
+   ],
+   "highlights": [
+    {
+     "title": "끝나지 않은 묘 지키기",
+     "detail": "1824년 소지에서 이복한 등은 남이 몰래 쓴 무덤을 파내 달라며 '저희가 여러 번 호소한 것은 실로 황송하오나(民等之累次呼訴 實涉惶悚)'라고 썼습니다."
+    },
+    {
+     "title": "문중이 친척을 고발",
+     "detail": "1892년 상서에서는 문중 사람 스무 명이 '농사도 장사도 하지 않고(不農不商)' 빚을 진 친척 이방동을 관찰사에게 고발했습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.64#1",
+    "title": "1824년 이복한(李復漢) 등 소지(所志)－1"
+   },
+   "note": "수록 문서는 2건뿐이고 판독·번역은 사람이 대조하지 않은 초안이며, EP.64#1은 마이크로필름 복사본이라 훼손된 곳이 많아 판독이 불확실합니다."
+  },
+  "경주 옥산 여주이씨 치암 이순 종가": {
+   "collection": "경주 옥산 여주이씨 치암 이순 종가",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.67"
+   ],
+   "intro_ko": [
+    "경북 경주 옥산에 있는 치암(恥庵) 이순의 후손가로, 큐레이션에는 1725년과 1783년의 문서 2건이 실려 있습니다.",
+    "무과 합격 증서와 흉년에 버려진 아이들을 거두게 해 달라는 청원서로, 한 집안의 출세와 이웃의 굶주림을 함께 보여 줍니다."
+   ],
+   "intro_en": [
+    "This head house of the Yeoju Yi lineage in Oksan, Gyeongju, descends from the scholar Chiam Yi Sun, and the curation features two of its documents, dated 1725 and 1783.",
+    "A military exam certificate sits beside a petition to raise two girls abandoned during a famine, capturing both a family's success and the hunger of its neighbors."
+   ],
+   "highlights": [
+    {
+     "title": "벌레 먹은 홍패",
+     "detail": "1725년 이지담의 무과 홍패(합격 증서)로, 종이가 훼손됐지만 이름과 순위는 '무과 병과 제70인(武科丙科第七十人)'으로 남아 있습니다."
+    },
+    {
+     "title": "흉년의 이름들",
+     "detail": "1783년 이희모의 소지(관에 낸 청원서)에는 굶주린 은단과 두 딸 막내·계심의 이름이 적혀 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.67#1",
+    "title": "1725년 이지담(李之聃) 무과 홍패(武科紅牌)"
+   },
+   "note": "문서가 2건뿐이고 판독·번역은 사람이 대조하기 전 초안이며, 홍패의 '[第]' 부분과 소지의 줄 끝·처분 부분은 훼손되었거나 확실하지 않습니다."
+  },
+  "경주 외동 방어리": {
+   "collection": "경주 외동 방어리",
+   "kind": "마을",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.48"
+   ],
+   "intro_ko": [
+    "경북 경주 외동 방어리는 집안이나 기관이 아닌 마을 공동체로, 마을 사람들이 직접 만든 계(契) 약속 책 2건이 전합니다(몇 대에 걸쳐 간직했는지는 확인되지 않음).",
+    "동계 절목책과 활쏘기 모임 기록으로, 술자리 규칙에서 초상·혼례 부조까지 마을살이를 보여 줍니다."
+   ],
+   "intro_en": [
+    "Bangeo-ri in Oedong, Gyeongju, is a village community rather than a family or institution, and two of its self-made association rulebooks survive; how many generations kept them is unknown.",
+    "Covering a village compact and an archery club's records, they show daily communal life, from drinking rules to help with funerals and weddings."
+   ],
+   "highlights": [
+    {
+     "title": "술은 석 잔까지",
+     "detail": "EP.48#1 완의 첫 조항은 '술은 석 잔 외에는 내지 말 것(酒三盃外 勿爲進)'입니다."
+    },
+    {
+     "title": "활터의 상부상조",
+     "detail": "EP.48#2 사계고왕록 표지에 '초상, 혼례, 부조(喪事 延婚 扶助)'가 적혀 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.48#1",
+    "title": "동계절목책(洞契節目冊)"
+   },
+   "note": "2건 모두 연도 미상이고 일부만 판독했으며, 판독·번역은 사람 대조 전 초안(미검토)입니다."
+  },
+  "경주 용산서원": {
+   "collection": "경주 용산서원",
+   "kind": "서원",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.45"
+   ],
+   "intro_ko": [
+    "경주 용산서원은 경북의 서원이며, 이 큐레이션에서는 1593년부터 1808년 사이의 소지(所志) 2건을 소개합니다.",
+    "두 문서 모두 굶주림 때문에 사람을 팔거나 스스로를 판 사연을 담은 명문(매매 계약서) 성격의 문서이고, 몇 대에 걸쳐 전해졌는지는 확인되지 않았습니다."
+   ],
+   "intro_en": [
+    "Yongsan Seowon is a Confucian academy in Gyeongju, North Gyeongsang. This collection features two petitions dated between 1593 and 1808.",
+    "Both papers read like sale deeds written out of famine, recording people who were sold or sold themselves. The records reviewed do not say how many generations kept them."
+   ],
+   "highlights": [
+    {
+     "title": "서명 대신 손마디",
+     "detail": "1593년 문서(EP.45#1)에서 글을 모르는 소사는 이름 대신 손마디를 그려 넣었습니다(手寸)."
+    },
+    {
+     "title": "임진왜란과 기근",
+     "detail": "'입에 풀칠할 길이 없고 양식이 끊어져(糊口無路 絶粮)'라는 구절에 전란기의 굶주림이 드러납니다."
+    },
+    {
+     "title": "스스로를 판 월섬",
+     "detail": "1808년 자매비(自賣婢: 스스로 몸을 판 여종) 월섬의 소지(EP.45#2)가 함께 전합니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.45#1",
+    "title": "1593년 조광의(趙光義) 소지(所志)"
+   },
+   "note": "수록 문서가 2건뿐이고 판독은 사람 대조 전 초안입니다. 마이크로필름 복사본이라 □와 (?) 표시가 많아 원문 이미지 확인이 필요합니다."
+  },
+  "고령 도진 고령박씨 소윤공 문연재": {
+   "collection": "고령 도진 고령박씨 소윤공 문연재",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.66"
+   ],
+   "intro_ko": [
+    "경북 고령 도진에 있는 고령박씨 문중의 문연재는 1572년과 1718년에 쓴 분재기(재산을 나눠 준 문서) 2건을 간직하고 있습니다.",
+    "두 문서 모두 아버지가 아들에게 재산을 따로 준 별급 문서이며, 판독은 사람 대조를 거치지 않은 초안입니다."
+   ],
+   "intro_en": [
+    "Munyeonjae, belonging to the Goryeong Park clan of Dojin in Goryeong, preserves two inheritance records dated 1572 and 1718.",
+    "In both, a father sets aside property for a son outside the regular division of the estate; the transcriptions are drafts that no one has yet checked against the originals."
+   ],
+   "highlights": [
+    {
+     "title": "병을 이긴 아들",
+     "detail": "EP.66#1의 첫 줄에 '아들이 중병으로 한 해 동안 앓아 누웠다(子亦重病沈綿一年)'라는 사연이 적혀 있습니다."
+    },
+    {
+     "title": "146년 사이의 별급",
+     "detail": "1572년 박윤과 1718년 박망지의 분재기 2건을 나란히 볼 수 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.66#1",
+    "title": "1572년 박윤(朴潤) 분재기(分財記)"
+   },
+   "note": "문서는 2건뿐이고 EP.66#2는 목록만 확인했으며, EP.66#1은 흘림 초서라 가운데 노비·논밭 목록에 □와 (?)가 남아 있습니다."
+  },
+  "국립청주박물관": {
+   "collection": "국립청주박물관",
+   "kind": "박물관",
+   "region": "충북",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.49"
+   ],
+   "intro_ko": [
+    "국립청주박물관은 충북의 박물관이며, 이 데이터셋에는 왕실 한글 편지첩 『숙명신한첩』에 실린 편지 2건(EP.49)이 들어 있습니다.",
+    "효종과 인선왕후가 딸 숙명공주와 주고받은 한글 편지로, 왕실 가족의 다정한 정을 보여 줍니다."
+   ],
+   "intro_en": [
+    "The Cheongju National Museum in North Chungcheong holds Sukmyeong sinhancheop, an album of royal letters written in Hangeul. Two of its letters appear in this dataset (EP.49).",
+    "They are letters between King Hyojong, Queen Inseon and their daughter, Princess Sukmyeong, and they show the warmth of a royal family."
+   ],
+   "highlights": [
+    {
+     "title": "행간에 쓴 답장",
+     "detail": "효종은 딸의 문안 편지 빈 줄 사이에 큰 글씨로 '글월 보고 됴히 이시니 깃거ᄒᆞ노라'라고 답장을 썼습니다(EP.49#1)."
+    },
+    {
+     "title": "1652 왕비 편지",
+     "detail": "인선왕후가 딸에게 보낸 짧은 편지 2통으로, 흘림이 심하고 불탄 자리가 있습니다(EP.49#2)."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.49#1",
+    "title": "숙명공주가 효종에게 보낸 문안 편지"
+   },
+   "note": "자료는 2건뿐이며 판독은 사람 대조 전 초안이고, 흘림이 심해 (?)와 □가 많이 남아 있습니다."
+  },
+  "김해 김해향교": {
+   "collection": "김해 김해향교",
+   "kind": "향교",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.47"
+   ],
+   "intro_ko": [
+    "경남 김해향교는 1622년부터 1753년까지 130여 년에 걸친 고을 공동체의 문서를 지켜 왔고, 이번 큐레이션(EP.47)에는 2건이 실렸습니다.",
+    "관찰사에게 올린 상서(윗사람에게 올리는 글)와 향교 사람들이 함께 정한 완의(합의 문서)로, 고을의 공론과 명부를 지키는 일의 엄정함을 보여 줍니다."
+   ],
+   "intro_en": [
+    "Gimhae Hyanggyo, the local Confucian school in South Gyeongsang, has kept community records spanning more than 130 years, from 1622 to 1753; two of them are featured in this curation (EP.47).",
+    "A petition to the provincial governor and a collective agreement drawn up by local scholars show how the town voiced its shared opinion and guarded its membership roll."
+   ],
+   "highlights": [
+    {
+     "title": "청렴한 사또",
+     "detail": "1622년 조향해는 상서에서 김해부사가 '한 물건도 취하지 않았다(一物不取)'고 칭송했습니다."
+    },
+    {
+     "title": "순리전에 남기기",
+     "detail": "같은 상서는 부사의 치적을 「순리전(循吏傳)」 뒤에 이어 써 달라고 관찰사에게 청합니다."
+    },
+    {
+     "title": "1753년 완의",
+     "detail": "향선생 김덕화 등이 함께 정한 완의(합의 문서)로, 향안(명부)을 지킨 공동체의 모습을 보여 줍니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.47#1",
+    "title": "1622년 조향해(曹享海) 상서(上書)"
+   },
+   "note": "수록 문서는 2건뿐이고, 행초서 마이크로필름이라 □·(?)가 많으며, 판독·번역은 사람 대조 전 초안입니다."
+  },
+  "밀양 덕남서원": {
+   "collection": "밀양 덕남서원",
+   "kind": "서원",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.44"
+   ],
+   "intro_ko": [
+    "경남 밀양의 덕남서원은 고려 말 충신 송은 박익과 그 아들들을 모신 서원으로, 1834년과 1868년의 문서 2건이 큐레이션에 실려 있습니다.",
+    "박익을 기려 달라는 유생들의 청원 초안과, 서원 앞산 소나무 매매를 두고 사또에게 올린 소지(관청에 낸 청원서)로, 서원을 지키려 한 공동체의 기록입니다."
+   ],
+   "intro_en": [
+    "Deoknam Seowon in Miryang honors Bak Ik, a loyal late-Goryeo official, and his sons; this collection includes two documents, from 1834 and 1868.",
+    "One is a scholars' draft petition asking the king to honor Bak Ik, and the other is a complaint filed with the magistrate over pine trees sold from the hill in front of the academy."
+   ],
+   "highlights": [
+    {
+     "title": "279cm 유생 계초",
+     "detail": "EP.44#1은 태조가 고려 충신을 높인 전례를 들어 박익의 정표를 청한 계초(임금께 올릴 글의 초안)입니다."
+    },
+    {
+     "title": "다섯 번 거절한 절개",
+     "detail": "계초는 박익이 '좌의정 벼슬을 다섯 번 내렸으나 나아가지 않았다(五徵不起)'고 적습니다."
+    },
+    {
+     "title": "소나무와 자손",
+     "detail": "EP.44#2 소지에는 '판 사람도 자손이요, 산 사람도 자손입니다(賣之者子孫也 買之亦者亦子孫也)'라는 구절이 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.44#1",
+    "title": "1834년 경상도(慶尙道) 유생(儒生) 계초(啓草)"
+   },
+   "note": "문서는 2건뿐이고 판독·번역은 사람 대조 전 초안이며 '臣□□等' 같은 판독 불가 자리가 남아 있습니다."
+  },
+  "산청 단성향교": {
+   "collection": "산청 단성향교",
+   "kind": "향교",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.43"
+   ],
+   "intro_ko": [
+    "단성향교는 경남 산청 단성 고을의 향교(지방 관립 유학 교육·제사 기관)로, 이 데이터셋에는 1881년과 1893년 문서 2건(EP.43)만 담겨 있으며 몇 대에 걸쳐 간직했는지는 확인되지 않습니다.",
+    "고을 선비들이 사또에게 올린 품목과 향교가 여러 문중에 돌린 통문으로, 조선 말 지역 공론의 모습을 보여 줍니다."
+   ],
+   "intro_en": [
+    "Danseong Hyanggyo, a Confucian school and shrine in Sancheong, South Gyeongsang, appears in this dataset through just two documents from 1881 and 1893 (EP.43); the records do not tell us how many generations kept them.",
+    "A petition from local scholars to the magistrate and a circular the school sent to local families show how a late-Joseon community debated and decided its own affairs."
+   ],
+   "highlights": [
+    {
+     "title": "풍수로 옮긴 장터",
+     "detail": "1881년 품목에서 선비 스무 명은 '기러기는 사람을 피하는 새(鴻是避人之鳥)'라며 장터를 읍내 밖으로 옮겨 달라고 청합니다."
+    },
+    {
+     "title": "향교를 살린 모금",
+     "detail": "1893년 통문은 토지 몰수 뒤 '기둥이 썩고 벽이 새어도 고칠 비용이 없다(棟杇壁漏 而無修補之費矣)'며 문중마다 돈을 내 달라고 요청합니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.43#2",
+    "title": "1893년 단성향교(丹城鄕校) 통문(通文)"
+   },
+   "note": "자료는 2건뿐이고 판독·번역은 사람 대조 전 초안입니다. 통문의 '今異(?)'는 불확실 판독이며, '다른 가르침'을 동학·서학으로 본 해석도 확인이 필요합니다."
+  },
+  "상주 성주이씨 묵재 종가": {
+   "collection": "상주 성주이씨 묵재 종가",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.108"
+   ],
+   "intro_ko": [
+    "경북 상주에 있는 성주이씨 문중으로, 묵재 이문건(1494–1567)이 1551년 귀양지 성주에서 손자를 키우며 쓴 「양아록」을 간직해 왔습니다.",
+    "이 큐레이션에는 「양아록」의 서문과 손자가 태어난 날 쓴 시, 이렇게 2건이 실려 있으며, 흔히 한국에서 가장 오래된 육아 일기로 소개되는 사적인 기록입니다."
+   ],
+   "intro_en": [
+    "This Seongju Yi lineage house in Sangju, North Gyeongsang, keeps the Yangarok, a record that Mukjae Yi Mun-geon (1494–1567) kept while raising his grandson in exile in Seongju in 1551.",
+    "The curation covers two items, the preface and a poem written on the day the boy was born, from a private journal often called Korea's oldest surviving parenting diary."
+   ],
+   "highlights": [
+    {
+     "title": "할아버지의 서문",
+     "detail": "EP.108#1 서문은 \"글자 위에서나마 할아버지의 마음을 알리라(庶得祖先之心於文字上矣)\"라는 말로 끝납니다."
+    },
+    {
+     "title": "손자 탄생의 시",
+     "detail": "EP.108#2는 1551년 손자가 태어난 날에 쓴 「양아록」의 시입니다."
+    },
+    {
+     "title": "유배지의 일상",
+     "detail": "서문에는 벗도 드물고 아내도 고향으로 돌아가 홀로 지내며 손자가 노는 모습으로 하루를 보냈다는 사연이 담겨 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.108#2",
+    "title": "양아록(養兒錄) — 손자가 태어난 날의 시"
+   },
+   "note": "이 편은 2건뿐이고 서문과 첫 시만 읽었습니다. 서문의 몇 글자와 시의 '纘' 자는 판독이 불확실하며, 판독과 번역 모두 사람이 원문과 대조하기 전의 초안(미검토)입니다."
+  },
+  "서귀포 사계 진주강씨": {
+   "collection": "서귀포 사계 진주강씨",
+   "kind": "문중",
+   "region": "제주",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.79"
+   ],
+   "intro_ko": [
+    "서귀포 사계 진주강씨는 한국고문서자료관에 제주특별자치도의 문중으로 올라 있으며, 모두 52건의 문서를 전하고 있습니다.",
+    "준호구(관청이 확인해 준 호적 사본)·소지(관청에 낸 청원서)·차첩(임명장)·통문(돌려 보는 알림글)·묘지명이 있고, 자료ID에는 1626년부터 1894년까지의 연도가 적혀 있습니다."
+   ],
+   "intro_en": [
+    "The Jinju Kang family of Sagye, Seogwipo, is listed in the Korean Old Documents Archive as a Jeju clan collection of 52 documents.",
+    "It holds household registers, petitions, appointment papers, circulars and an epitaph, with dates in the record IDs running from 1626 to 1894."
+   ],
+   "highlights": [
+    {
+     "title": "이어진 호적 기록",
+     "detail": "준호구가 01번부터 13번 넘게 이어지며, 자료ID에 1626·1681·1801~1828년 같은 연도가 적혀 있습니다."
+    },
+    {
+     "title": "관청에 낸 청원",
+     "detail": "소지 두 건이 남아 있고, 자료ID에 적힌 연도는 1644년과 1854년입니다."
+    },
+    {
+     "title": "마을의 알림글",
+     "detail": "통문 두 건이 있고, 자료ID에 적힌 연도는 1800년과 1894년입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.79#1",
+    "title": "지패(紙牌)－1"
+   },
+   "note": "이 소장처는 큐레이션 200편에 들어 있지 않아(curation_item 조회 실패) 판독·번역은 확인하지 못했고, 자료관 목록 일부만 보았습니다. 연도는 자료ID에서 읽은 값입니다."
+  },
+  "서산 대교 경주김씨 충민공 김홍익 후손가": {
+   "collection": "서산 대교 경주김씨 충민공 김홍익 후손가",
+   "kind": "문중",
+   "region": "충남",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.83"
+   ],
+   "intro_ko": [
+    "충남 서산의 경주김씨 문중으로, 병자호란 때 험천에서 전사한 충민공(忠愍公) 김홍익의 후손 집안입니다.",
+    "1624년 첫 벼슬 문서부터 1816년 왕이 내린 제문까지 약 190년에 걸친 문서 2건이 큐레이션되어 있습니다."
+   ],
+   "intro_en": [
+    "This Gyeongju Kim family of Seosan, South Chungcheong, descends from Kim Hong-ik, honored as Chungmin, who died fighting at Heomcheon during the 1636 Qing invasion.",
+    "Two of its documents are featured here, from his first official appointment in 1624 to a royal memorial text sent in 1816, nearly two centuries later."
+   ],
+   "highlights": [
+    {
+     "title": "이두로 쓴 첫 벼슬",
+     "detail": "1624년 차첩(EP.83#1)은 이두로 '金弘翼弋只進叱使內良如'라고 적어 진사 김홍익을 첫 벼슬에 임명합니다."
+    },
+    {
+     "title": "180년 뒤의 제문",
+     "detail": "1816년 치제문(EP.83#2)은 '굽이진 험천에서 앞선 무리가 무너지자(一曲險川 前徒披靡)'라며 순절을 기립니다."
+    },
+    {
+     "title": "숭정 연호",
+     "detail": "치제문은 청이 아닌 명의 연호 '崇禎百八十九年'을 써서 명나라를 높이는 뜻을 드러냅니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.83#2",
+    "title": "1816년 김홍익(金弘翼) 치제문(致祭文)"
+   },
+   "note": "문서가 2건뿐이고 판독·번역은 사람 대조 전 초안이며, 일부 글자는 판독이 불확실하고 '一時三節'의 세 사람은 해석에 따른 것입니다."
+  },
+  "서산 대교 경주김씨 학주 김홍욱 후손가": {
+   "collection": "서산 대교 경주김씨 학주 김홍욱 후손가",
+   "kind": "문중",
+   "region": "충남",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.93"
+   ],
+   "intro_ko": [
+    "충남 서산 대교의 경주김씨 집안이 학주 김홍욱과 손자 김흥경 등에 관한 1699~1733년 문서 4건을 전해 왔습니다.",
+    "과거 합격증인 백패·홍패와 죽은 이에게 벼슬을 내린 교지로, 집안 명예가 회복된 과정이 담겨 있습니다(판독·번역은 미검토 초안)."
+   ],
+   "intro_en": [
+    "The Gyeongju Kim family of Daegyo, Seosan, has kept four documents dated 1699–1733 that concern Hakju Kim Hong-uk and his grandson Kim Heung-gyeong.",
+    "The set includes civil service examination diplomas and royal decrees granting posthumous office, and together they show the family's honor being restored."
+   ],
+   "highlights": [
+    {
+     "title": "64년 만의 증직",
+     "detail": "EP.37#3(1718)은 황해도관찰사 김홍욱에게 이조판서를 추증했습니다(金弘郁贈資憲大夫吏曹判書)."
+    },
+    {
+     "title": "손자의 급제",
+     "detail": "EP.37#1·#2(1699)는 손자 김흥경이 받은 생원 백패와 문과 홍패입니다."
+    },
+    {
+     "title": "정부인 추증",
+     "detail": "EP.37#4(1733)는 정부인 이씨에게 내린 추증교지입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.93#1",
+    "title": "1905년 김동일(金東鎰) 관고(官誥)－1"
+   },
+   "note": "데이터의 소장처 이름은 '학주 김홍욱 종가'이고 문서는 EP.37의 4건뿐이며, 판독·번역은 사람 대조 전 초안이고 원문은 원본 뷰어 https://archive.aks.ac.kr 에서 대조해야 합니다."
+  },
+  "서울 마포 성주이씨 대종회": {
+   "collection": "서울 마포 성주이씨 대종회",
+   "kind": "문중",
+   "region": "서울",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.53"
+   ],
+   "intro_ko": [
+    "서울 마포의 성주이씨 문중 대종회로, 고려 사람 이조년과 이숭인의 영정(초상화) 2점(1714·1865년)을 간직하고 있습니다.",
+    "원본이 낡을 때마다 후손이 고쳐 그리고 거듭 그려 온, 조상을 기억하는 문서입니다."
+   ],
+   "intro_en": [
+    "This Seongju Yi clan association in Mapo, Seoul, keeps two portraits of the Goryeo-era figures Yi Jo-nyeon and Yi Sung-in, dated 1714 and 1865.",
+    "Each time an original wore out, descendants copied it anew, so the portraits record how the family kept its ancestors' memory alive."
+   ],
+   "highlights": [
+    {
+     "title": "붉은 옷의 이조년",
+     "detail": "EP.53#1에는 시조 '이화에 월백하고'를 지은 이조년이 붉은 옷과 붉은 띠 차림으로 의자에 앉은 모습이 그려져 있습니다."
+    },
+    {
+     "title": "두 번 다시 그린 기록",
+     "detail": "그림 위에 '순치 12년 을미 9월 고쳐 그리고(順治十二年乙未九月 日改摹)', '강희 53년 갑오 2월 거듭 그리다(康熙五十三年甲午二月 日重摹)'라고 적혀 있습니다."
+    },
+    {
+     "title": "이숭인 영정",
+     "detail": "이 편에는 1865년에 그린 이숭인 영정(EP.53#2)도 함께 실려 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.53#1",
+    "title": "1714년 이조년(李兆年) 영정(影幀)"
+   },
+   "note": "이 데이터셋에 실린 이 소장처 자료는 2건뿐이고, 전문을 확인한 것은 EP.53#1뿐이며, 판독·번역은 사람이 원문과 대조하지 않은 초안입니다."
+  },
+  "성주 명곡 벽진이씨 완석정 이언영 종가": {
+   "collection": "성주 명곡 벽진이씨 완석정 이언영 종가",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.76"
+   ],
+   "intro_ko": [
+    "경북 성주 명곡에 있는 벽진이씨 이언영 종가가 전해 온 문서로, 큐레이션에는 1623년과 1624년의 유지 두 장이 실려 있습니다.",
+    "유지는 승정원이 왕명을 받아 관원을 부를 때 보낸 문서입니다. 인조반정 직후 성주의 선비 이언영을 서울로 부른 이 두 장은 새 조정이 지방의 인재를 찾던 순간을 보여 줍니다."
+   ],
+   "intro_en": [
+    "These papers come from the head house of the Byeokjin Yi lineage of Lee Eon-yeong in Myeonggok, Seongju, and the curation includes two royal summonses dated 1623 and 1624.",
+    "Sent by the Royal Secretariat, the summonses called Lee, a scholar in Seongju, to the capital right after the Injo Restoration, when the new court was looking for capable men."
+   ],
+   "highlights": [
+    {
+     "title": "역마를 타고 오라",
+     "detail": "EP.76#1은 이언영을 사헌부 장령에 임명하고 \"너는 역마를 타고 올라오라(爾其乘馹上來事)\"라고 명합니다."
+    },
+    {
+     "title": "수결로 남은 승지",
+     "detail": "EP.76#1에는 우부승지의 성씨 '심(沈)'만 적혀 있고 이름은 수결(서명)로만 남았습니다."
+    },
+    {
+     "title": "똑같은 부름 두 번",
+     "detail": "이듬해 EP.76#2도 토씨 하나 다르지 않은 \"爾其乘馹上來事\"로 그를 다시 불렀습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.76#1",
+    "title": "1623년 이언영(李彦英) 유지(有旨)"
+   },
+   "note": "이 소장처의 문서는 2건뿐이고 판독·번역은 사람이 대조하지 않은 초안이며, 해제에는 3월로, 원문에는 '天啓三年閏十月初三日'로 적혀 있어 날짜가 서로 다르니 확인이 필요합니다."
+  },
+  "시흥 반남박씨 금계군 박동량 종가": {
+   "collection": "시흥 반남박씨 금계군 박동량 종가",
+   "kind": "문중",
+   "region": "경기",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.52"
+   ],
+   "intro_ko": [
+    "경기 시흥의 반남박씨 문중으로, 임진왜란 때 선조를 의주까지 모신 금계군 박동량의 집안입니다.",
+    "큐레이션에는 1604~1726년 사이 문서 2건이 실려 있으며, 공신 교서와 초상으로 나라가 공을 기억한 방식을 보여 줍니다."
+   ],
+   "intro_en": [
+    "This Bannam Park lineage of Siheung, Gyeonggi, descends from Park Dong-ryang, who stayed with King Seonjo all the way to Uiju during the Japanese invasions of 1592.",
+    "Its two curated pieces, dated 1604 to 1726, are a royal merit certificate and a portrait that show how the state remembered service."
+   ],
+   "highlights": [
+    {
+     "title": "다시 받은 교서",
+     "detail": "병자호란 때 잃은 1604년 호성공신 교서를 1680년 옛 공신의 예에 따라 어보를 찍어 다시 내려 주었습니다."
+    },
+    {
+     "title": "공신 명단",
+     "detail": "교서 명단에는 이항복·류성룡·이원익과 의관 허준의 이름도 보입니다."
+    },
+    {
+     "title": "전신 초상",
+     "detail": "1726년 박사익 전신상이 함께 전합니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.52#1",
+    "title": "1680년 박동량(朴東亮) 호성공신교서(扈聖功臣敎書)"
+   },
+   "note": "문서는 2건뿐입니다. 판독·번역은 사람 대조 전 초안이며, 교서 앞부분에 읽지 못한 글자(□□)와 불확실한 글자가 있습니다."
+  },
+  "안동 송파 진주하씨 하위지 후손가": {
+   "collection": "안동 송파 진주하씨 하위지 후손가",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.42"
+   ],
+   "intro_ko": [
+    "사육신 하위지 집안의 후손가로, 경북의 문중이 1461년부터 1770년 사이의 문서 2건을 간직해 왔습니다.",
+    "멸문의 화 뒤에 집안을 이으려 한 조카 구동(뒷날 하원)의 청원과 관련 기록입니다."
+   ],
+   "intro_en": [
+    "Descendants of Ha Wi-ji, one of the six martyred ministers, have kept two records spanning 1461 to 1770.",
+    "Together they trace how his nephew Gu-dong, later named Ha Won, carried on a family that had nearly been wiped out."
+   ],
+   "highlights": [
+    {
+     "title": "조카의 청원",
+     "detail": "1461년 소지(관에 올린 청원서)에서 구동은 몰수된 아버지의 노비를 돌려 달라고 청했습니다."
+    },
+    {
+     "title": "75년 뒤 재확인",
+     "detail": "같은 문서에 1461년 입안과 1536년 무렵 다시 확인한 기록이 이어 붙어 있습니다."
+    },
+    {
+     "title": "후사를 밝힌 계",
+     "detail": "1770년 한광회의 계는 구동이 하위지의 후사를 이은 하원이라고 밝힙니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.42#1",
+    "title": "1461년 하원(河源) 소지(所志)"
+   },
+   "note": "문서가 2건뿐이고 판독은 사람 대조 전 초안(□ 포함)이며 EP.42#2는 원문을 보지 못했습니다."
+  },
+  "안동 오천 광산김씨 후조당 김부필": {
+   "collection": "안동 오천 광산김씨 후조당 김부필",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.70"
+   ],
+   "intro_ko": [
+    "안동 오천(지금의 군자리)에 자리 잡은 광산김씨 문중으로, 1480년부터 1550년까지 양자 김효로와 그 손자들에게 이어진 재산 문서를 전합니다.",
+    "땅을 나누어 준 문서들로, 오천 땅에 처음 터를 잡은 내력과 제사를 이어 간 모습을 보여 줍니다."
+   ],
+   "intro_en": [
+    "This Gwangsan Kim lineage of Ocheon in Andong, now called Gunja-ri, holds property records from 1480 to 1550, tracing a line from the adopted heir Kim Hyo-ro to his grandsons.",
+    "These land-division papers show how the family settled in Ocheon and kept up its ancestral rites."
+   ],
+   "highlights": [
+    {
+     "title": "거두어 모신 양자",
+     "detail": "EP.70#1 입안(관청 확인 문서)에서 황씨 부인은 '거두어 기르고 모신 계후자(繼後子收養侍奉)'인 조카 김효로에게 논밭을 나눠 줍니다."
+    },
+    {
+     "title": "남매의 합의",
+     "detail": "EP.70#2 화회문기(형제자매 합의 분재 문서)는 '조부모 무덤의 네 명절 성묘와 기일 제사(祖父母墳墓 四名日拜掃及忌日)' 몫을 따로 떼어 둡니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.70#1",
+    "title": "1480년 김효로(金孝盧) 입안(立案)－1"
+   },
+   "note": "이 큐레이션에는 2건(EP.70)만 실려 있습니다. 문서 윗부분이 잘려 판독이 불완전하고, 판독·번역은 사람 대조 전 초안입니다."
+  },
+  "안동 주촌 진성이씨 경류정": {
+   "collection": "안동 주촌 진성이씨 경류정",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.95"
+   ],
+   "intro_ko": [
+    "경북 안동의 진성이씨 문중이 간직해 온 경류정 종가의 자료로, 이 큐레이션에서는 종가 인물 이정회가 받은 1569년과 1593년 고신 2건을 소개합니다.",
+    "고신은 나라가 관직과 품계를 내린 임명장입니다. 이 두 장에는 벼슬이 없던 '학생'이 첫 품계를 받고, 임진왜란 중 군량 관리를 맡기까지의 과정이 담겨 있습니다."
+   ],
+   "intro_en": [
+    "These papers come from Gyeongryujeong, the head house of the Jinseong Yi clan in Andong. Here we feature two royal appointment letters issued to Yi Jeong-hoe, a member of the house, in 1569 and 1593.",
+    "Together they follow his path from a young scholar with no office to the man who managed army provisions during the Imjin War."
+   ],
+   "highlights": [
+    {
+     "title": "스물여덟 첫 품계",
+     "detail": "1569년 병조는 학생 이정회를 종8품 무관 품계인 수의부위로 삼았습니다(學生李庭檜爲修義副尉者)."
+    },
+    {
+     "title": "장인이 넘긴 벼슬",
+     "detail": "왼쪽 작은 글씨를 '妻父…代加'로 읽으면, 장인이 받을 품계를 사위가 대신 받은 대가(代加) 제도를 보여 줍니다."
+    },
+    {
+     "title": "전쟁 속 군량 관리",
+     "detail": "1593년 고신은 임진왜란 중 그가 군량 관리를 맡은 일을 전합니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.95#1",
+    "title": "1569년 이정회(李庭檜) 고신(告身)－1"
+   },
+   "note": "이 소장처의 자료는 EP.95편의 2건뿐이며, 판독·번역은 사람이 대조하기 전의 초안입니다. 1569년 고신의 '대가' 부분과 1593년 고신의 겸직 고을 첫 글자는 판독이 불확실합니다."
+  },
+  "영광 영월신씨": {
+   "collection": "영광 영월신씨",
+   "kind": "문중",
+   "region": "전남",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.68"
+   ],
+   "intro_ko": [
+    "전남 영광의 영월신씨 문중이 간직한 문서로, 이 큐레이션(EP.68)에는 1610년과 1658년에 신응망과 그 아내가 관청에 올린 소지(관에 올린 청원서) 2건이 실려 있습니다.",
+    "‘초동(관례 전의 아이) 신응망’에서 ‘장령 신응망의 처 정씨’까지 48년 사이에 문서 속 호칭이 달라지며 한 사람의 일생을 보여 줍니다."
+   ],
+   "intro_en": [
+    "Held by the Yeongwol Shin family of Yeonggwang in South Jeolla, this collection features two petitions to local officials, dated 1610 and 1658.",
+    "The first comes from Shin Eung-mang as a boy, and the second from his widow, Lady Jeong, who identifies him as a former Inspector (jangnyeong). Read together, they trace one man's life across 48 years."
+   ],
+   "highlights": [
+    {
+     "title": "아이가 쓴 소지",
+     "detail": "EP.68#1에는 1610년(만력 38년) ‘초동 신응망(草童辛應望)’이 정유재란 때 흩어진 할머니 송씨의 노비를 되찾게 해 달라고 청한 내용이 담겨 있습니다."
+    },
+    {
+     "title": "48년 뒤의 소지",
+     "detail": "EP.68#2는 1658년 ‘장령 신응망의 처 정씨’가 올린 소지로, 앞의 문서와 견주면 신응망을 부르는 호칭이 달라진 것을 볼 수 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.68#1",
+    "title": "1610년 초동(草童) 신응망(辛應望) 소지(所志)－1"
+   },
+   "note": "자료는 2건뿐입니다. EP.68#1은 많이 해져 몇 줄만 읽었고 판독이 불확실한 글자가 있으며, 두 문서 모두 사람이 원문과 대조하지 않은 초안입니다. EP.68#2는 서지 정보만 확인했습니다."
+  },
+  "익산 함열 임천조씨": {
+   "collection": "익산 함열 임천조씨",
+   "kind": "문중",
+   "region": "전북",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.80"
+   ],
+   "intro_ko": [
+    "전북 익산 함열의 임천조씨 문중이 간직해 온 문서로, 한국고문서자료관 목록에는 24건이 올라 있습니다.",
+    "고신(벼슬 임명장)·유서(임금의 명령서)·전령(관청 지시문)·명령서 같은 관청 문서가 중심이며, 자료ID에 붙은 연도로 보면 1790년대부터 1890년대까지 걸쳐 있습니다."
+   ],
+   "intro_en": [
+    "The Imcheon Jo lineage of Hamyeol in Iksan, North Jeolla, holds 24 documents listed in the Korean Archive of Old Documents.",
+    "Most are official papers: royal appointment letters, royal orders, and government directives. Going by the dates in their archive IDs, they span the 1790s to the 1890s."
+   ],
+   "highlights": [
+    {
+     "title": "고신 6건",
+     "detail": "자료관 목록에 고신-1부터 고신-6까지 실려 있고, 자료ID의 연도는 1790년에서 1814년까지입니다."
+    },
+    {
+     "title": "급마첩·유서",
+     "detail": "급마첩(역참 말을 내어 주라는 증서) 2건과 유서 2건이 1810년대 자료ID로 올라 있습니다."
+    },
+    {
+     "title": "1890년대 명령서",
+     "detail": "명령서 4건은 자료ID 연도가 1895~1896년이고, 공명첩(받는 사람 이름을 비운 임명장) 2건도 함께 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.80#1",
+    "title": "급마첩－1"
+   },
+   "note": "이 문중 문서는 큐레이션 726건에 없어 검색 결과가 0건이었고 curation_item도 문서를 찾지 못했습니다. 그래서 위 내용은 자료관 목록(aks_manifest)의 문서 이름과 자료ID만 보고 쓴 것이며, 원문·번역·연대는 확인하지 못했습니다."
+  },
+  "진안 정천 전주이씨 서곡 이정영 후손가": {
+   "collection": "진안 정천 전주이씨 서곡 이정영 후손가",
+   "kind": "문중",
+   "region": "전북",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.60"
+   ],
+   "intro_ko": [
+    "전북 진안의 전주이씨 서곡 이정영 후손가는 한글 편지(언간) 60여 통을 간직한 문중이며, 몇 대에 걸쳐 전해졌는지는 확인한 자료에 나오지 않습니다.",
+    "큐레이션은 이 가운데 사돈 조씨의 편지와 할아버지의 편지 두 통을 골라 옛 표기를 고치지 않고 실었습니다."
+   ],
+   "intro_en": [
+    "This Jeonju Yi family in Jinan, North Jeolla, holds more than sixty letters written in Hangeul, though the records we checked do not say how many generations passed them down.",
+    "The curation features two of them, a note from an in-law named Jo and a letter from a grandfather, with the old spellings left exactly as written."
+   ],
+   "highlights": [
+    {
+     "title": "사돈의 기쁨",
+     "detail": "EP.60#1에서 사돈 조씨는 혼례를 무사히 마쳤다며 '며ᄂᆞ리 극진타 ᄒᆞ오니'라고 기뻐합니다."
+    },
+    {
+     "title": "할아버지의 당부",
+     "detail": "EP.60#2는 할아버지의 언간이며, 편 기획에는 손자에게 빚을 당부한 이야기가 담겼다고 적혀 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.60#1",
+    "title": "신미년 사돈(査頓) 조(趙) 언간(諺簡)－1"
+   },
+   "note": "큐레이션된 문서는 2건뿐이고 판독·번역은 사람이 대조하지 않은 초안이며, '신미년'은 1811년인지 1871년인지 확인이 필요합니다."
+  },
+  "칠곡 석전 광주이씨": {
+   "collection": "칠곡 석전 광주이씨",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.77"
+   ],
+   "intro_ko": [
+    "경북 칠곡 석전동의 광주이씨 문중은 1608년 이윤우의 관직 임명장부터 1942년 금융조합 차용증까지, 334년에 걸친 문서를 간직해 왔습니다.",
+    "집안의 영광을 담은 문서뿐 아니라 빚 문서까지 버리지 않고 남겨, 한 집안의 역사를 고스란히 보여 줍니다."
+   ],
+   "intro_en": [
+    "The Gwangju Yi lineage of Seokjeon in Chilgok, Gyeongbuk, has kept family papers spanning 334 years, from Yi Yun-u's 1608 royal appointment to a 1942 loan agreement with a cooperative.",
+    "They saved more than the proud moments: even a debt paper survives, because it too was part of the family's history."
+   ],
+   "highlights": [
+    {
+     "title": "1608년 고신",
+     "detail": "EP.77#1은 이조가 문과 급제자 이윤우를 권지성균관학유로서 종사랑(정9품)에 임명한 고신(관직 임명장)입니다."
+    },
+    {
+     "title": "200원 빚 문서",
+     "detail": "EP.77#2는 일본어 인쇄 서식으로 된 차용증으로, 토지를 담보로 200원을 빌리며 '빌린 돈은 옛 빚을 갚는 데 쓸 것(借用金ハ舊債ノ爲ニ使用スル事)'이라고 적었습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.77#2",
+    "title": "1942년 왜관금융조합(倭館金融組合) 차용증(借用證)－1"
+   },
+   "note": "수록 문서는 2건뿐이고 판독·번역은 사람 대조를 거치지 않은 초안이며, 차주 이름의 끝 글자(李夏○)와 등기 번호 일부는 흘림이라 읽지 못했습니다."
+  },
+  "함안 두릉 순흥안씨": {
+   "collection": "함안 두릉 순흥안씨",
+   "kind": "문중",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.103"
+   ],
+   "intro_ko": [
+    "경남 함안 두릉의 순흥안씨 문중에 전하는 1755년과 1759년 등장(여럿이 함께 관에 올린 청원서) 2건을 소개하며, 몇 대에 걸쳐 전해졌는지는 확인하지 못했습니다.",
+    "1728년 무신란 때 출전한 속오군(양인·노비로 꾸린 지방 군대)이 자신들을 먹여 준 안 생원의 공을 알려 달라고 청한 문서입니다."
+   ],
+   "intro_en": [
+    "The Sunheung Ahn family of Dureung in Haman holds two joint petitions, dated 1755 and 1759, though how many generations have kept them is unclear.",
+    "In them, local militiamen who marched against the 1728 rebellion ask that a gentleman named Ahn be honored for feeding them when they were starving."
+   ],
+   "highlights": [
+    {
+     "title": "27년 뒤의 감사",
+     "detail": "1755년 김립 등은 안 생원이 한편으로는 양식을 주고 한편으로는 음식을 먹였다(一邊給料 一邊犒饋)고 적었습니다."
+    },
+    {
+     "title": "원님의 처분",
+     "detail": "문서 아래쪽 큰 흘림 글씨는 원님의 처분(제사)이며, 일부는 판독이 불확실합니다."
+    },
+    {
+     "title": "군사들의 이름",
+     "detail": "1759년 등장에는 속오군 김천세·박여달·이필 등이 이름을 올렸습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.103#1",
+    "title": "1755년 무신부적속오군(戊申赴敵束伍軍) 김립(金立) 등 등장(等狀)"
+   },
+   "note": "문서는 2건뿐이고 판독·번역은 사람 대조 전 초안이며, 흘림 제사와 일부 이름은 불확실하고 안 생원이 집안의 누구인지는 확인되지 않았습니다."
+  },
+  "합천 용연서원": {
+   "collection": "합천 용연서원",
+   "kind": "서원",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 2,
+   "eps": [
+    "EP.46"
+   ],
+   "intro_ko": [
+    "경남 합천의 용연서원은 박인(朴絪, 1583~1640)을 모신 서원으로, 1709년부터 1881년까지 170여 년에 걸쳐 관에 올린 문서 2건이 큐레이션되었습니다(EP.46).",
+    "두 문서는 모두 관아에 올린 청원서이며, 큰물에 쓸려 간 논과 무덤 문제처럼 서원이 살아남기 위해 겪은 어려움을 보여 줍니다."
+   ],
+   "intro_en": [
+    "Yongyeon Seowon, a Confucian academy in Hapcheon honoring the scholar Bak In (1583–1640), is represented here by two petitions to local officials, dated 1709 and 1881.",
+    "Together they show how both floods and disputes between people threatened the academy's survival."
+   ],
+   "highlights": [
+    {
+     "title": "큰물에 쓸린 논",
+     "detail": "1709년 상서에는 서원 논이 '기해년 큰물에 다 쓸려 가 황무지가 되었다(己亥大水 蕩盡拋荒)'는 호소가 담겨 있습니다."
+    },
+    {
+     "title": "관의 처분 글씨",
+     "detail": "문서 왼쪽의 큰 흘림 글씨는 관의 처분으로, '감색이 각별히 조사하라(監色各別摘奸)'로 읽힙니다."
+    },
+    {
+     "title": "1881년 소지",
+     "detail": "박우신(朴雨新) 등이 관에 올린 청원서(소지)로, 이 편의 두 번째 문서입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.46#1",
+    "title": "1709년 용연서원(龍淵書院) 상서(上書)"
+   },
+   "note": "자료는 2건뿐이고 판독·번역은 사람이 대조하기 전 초안입니다. 1709년 상서에는 □와 (?) 같은 미확인 글자가 있고 본문 연도 계산도 확인이 필요하며, 1881년 소지는 기본 정보만 확인했습니다."
+  },
+  "고성 옥천사 청련암": {
+   "collection": "고성 옥천사 청련암",
+   "kind": "사찰",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 1,
+   "eps": [
+    "EP.87"
+   ],
+   "intro_ko": [
+    "경남 고성 옥천사에 딸린 암자 청련암이 소장한 문서로, 큐레이션에는 1919년(기미년) 10월에 만든 만일계 명부 1건이 실려 있습니다.",
+    "만일계는 1만 일 동안 염불하기로 약속한 신도 모임이며, 명부에는 진주 일대 신도 가족과 세상을 떠난 조상의 영가가 함께 적혀 있습니다."
+   ],
+   "intro_en": [
+    "This collection belongs to Cheongnyeonam, a hermitage attached to Okcheonsa Temple in Goseong, South Gyeongsang. The curated dataset holds one record from it: a 1919 membership roll for a 10,000-day prayer society.",
+    "Members promised to chant together for 10,000 days. The roll lists living families from the Jinju area alongside the spirits of their departed ancestors."
+   ],
+   "highlights": [
+    {
+     "title": "1만 일의 약속",
+     "detail": "표지에 '기미년 10월 15일 창립(己未年十月十五日創立)'이라고 적혀 있고, 모금을 맡은 화주(化主)는 채서응입니다."
+    },
+    {
+     "title": "산 자와 죽은 자",
+     "detail": "'정경련이 엎드려 돌아가신 아버지 정상언 영가를 위하여(鄭慶鍊伏爲 亡父鄭相彦靈駕)'처럼 가족과 조상을 나란히 적었습니다."
+    },
+    {
+     "title": "여성 신도의 이름",
+     "detail": "여성 신도는 '곤명(坤命)'이라 부르고 법명을 함께 적었습니다. 예를 들어 송씨의 법명은 '덕운화(德雲華)'입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.87#1",
+    "title": "옥천사청련암만일계책(玉泉寺靑蓮菴萬日稧冊)－1"
+   },
+   "note": "확인한 문서는 5책 가운데 1책(EP.87#1)뿐이고, 판독과 번역은 아직 사람이 원문과 대조하지 않은 초안입니다. 실명이 적힌 명부이니 개인정보에 유의하세요."
+  },
+  "공주 안동김씨 청음 김상헌 후손가": {
+   "collection": "공주 안동김씨 청음 김상헌 후손가",
+   "kind": "문중",
+   "region": "충남",
+   "episodes": 1,
+   "docs": 1,
+   "eps": [
+    "EP.112"
+   ],
+   "intro_ko": [
+    "충남 공주에 사는 청음 김상헌(1570–1652) 후손 문중으로, 이 데이터셋에는 이 집안 문서가 EP.112 한 편에 1건만 실려 있습니다.",
+    "그 1건은 치제문(임금이 신하의 제사 때 내린 제문)을 베껴 쓴 것으로, 병자호란 때 순절한 형 김상용과 심양에 끌려간 아우 김상헌을 함께 기렸습니다."
+   ],
+   "intro_en": [
+    "This collection belongs to the descendants of Kim Sang-heon (pen name Cheongeum, 1570–1652) in Gongju, South Chungcheong; only one of their documents appears in this dataset.",
+    "It is a hand copy of royal memorial addresses honoring two brothers from the Manchu invasion of 1636–37: Kim Sang-yong, who died defending Ganghwa, and Kim Sang-heon, who was taken captive to Shenyang."
+   ],
+   "highlights": [
+    {
+     "title": "한 장에 두 형제",
+     "detail": "제문 한 장에 두 편이 실렸고, 그중 한 구절은 '한 사람은 살고 한 사람은 죽었다(一生一死)'입니다."
+    },
+    {
+     "title": "남루의 불꽃",
+     "detail": "'남쪽 누각의 맹렬한 불꽃(南樓烈焰)'은 1637년 강화도 남문루에서 순절한 김상용을 가리킵니다."
+    },
+    {
+     "title": "오랑캐 땅, 한의 달",
+     "detail": "'발은 오랑캐 땅을 밟았으나 머리에는 한의 달을 이었다(足踏胡地 頭戴漢月)'는 심양에 억류된 김상헌을 기린 구절입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.112#1",
+    "title": "치제문(致祭文)"
+   },
+   "note": "문서가 1건뿐인 베낌본이라 연대와 내린 임금이 적혀 있지 않고, 둘째 편에는 (?) 표시 글자가 많으며, 판독·번역은 사람이 대조하기 전 초안입니다."
+  },
+  "대구 영천이씨 세효당 후손가": {
+   "collection": "대구 영천이씨 세효당 후손가",
+   "kind": "문중",
+   "region": "대구",
+   "episodes": 1,
+   "docs": 1,
+   "eps": [
+    "EP.97"
+   ],
+   "intro_ko": [
+    "대구의 영천이씨 세효당 후손가는 선조 농암 이현보(1467–1555)의 시를 모은 『농암양세시첩』을 전해 온 문중입니다.",
+    "큐레이션에서 확인되는 것은 1519년 안동 화산 양로연 때 지은 시와 그 경위를 적은 첫 장입니다. 효와 공경을 고을 전체로 넓힌 기록입니다."
+   ],
+   "intro_en": [
+    "The Seohyodang branch of the Yeongcheon Yi clan in Daegu has kept the Nongam Yangse Sicheop, an album of poems by their ancestor Yi Hyeon-bo (1467–1555).",
+    "Its opening leaf records a poem from the 1519 feast he gave for the elderly in Andong, an act that carried filial devotion beyond the family home."
+   ],
+   "highlights": [
+    {
+     "title": "신분 넘은 잔치",
+     "detail": "사족에서 천한 종까지 남녀를 가리지 않고 80세 이상 노인을 초대했습니다(自士族至賤隸 無問男女)."
+    },
+    {
+     "title": "색동옷 춤",
+     "detail": "노래자 고사를 빌려 부모 앞에서 춤춘 일을 노래했습니다(樽前綵戲人休怪 太守雙親亦在筵)."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.97#1",
+    "title": "농암양세시첩(聾巖兩世詩帖)－01"
+   },
+   "note": "확인된 문서는 1건(EP.97#1)뿐입니다. 제3구 넷째 글자는 □로 남아 있고, 판독·번역은 사람이 대조하지 않은 초안입니다."
+  },
+  "밀양 사촌 의령남씨 종가 침류정": {
+   "collection": "밀양 사촌 의령남씨 종가 침류정",
+   "kind": "문중",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 1,
+   "eps": [
+    "EP.96"
+   ],
+   "intro_ko": [
+    "경남 밀양의 의령남씨 문중 종가로, 큐레이션에는 1799년 문중이 8대조 판서공과 7대조 진사공의 선산을 지키려 관에 올린 문서 1건이 실려 있습니다.",
+    "이 문서는 여러 사람이 함께 이름을 적은 청원서인 등장(等狀)으로, 묘지를 둘러싼 소송인 산송을 이두 섞인 한문으로 기록했습니다."
+   ],
+   "intro_en": [
+    "This head household of the Uiryeong Nam clan in Miryang is represented in the collection by a single 1799 petition defending the burial hill of the family's eighth- and seventh-generation ancestors.",
+    "Signed jointly by members of the clan and written in Chinese mixed with idu, it records a grave dispute, one of the most common lawsuits of late Joseon."
+   ],
+   "highlights": [
+    {
+     "title": "한밤의 몰래 무덤",
+     "detail": "누군가 밤을 틈타 주룡의 요긴한 곳에 몰래 묻었다고 고발합니다(乘夜偸葬于主龍要害處)."
+    },
+    {
+     "title": "스스로 파내지 않은 까닭",
+     "detail": "사사로이 파내는 일은 법으로 금지되어 있어 관에서 장차를 보내 파내 달라고 청합니다(自官別遣將差 掘移)."
+    },
+    {
+     "title": "이두와 부사의 처분",
+     "detail": "是乎所·爲去乎 같은 이두가 가득하고, 왼쪽 아래에는 부사가 내린 처분(제사)이 초서로 적혀 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.96#1",
+    "title": "1799년 남국신(南國臣) 등장(等狀)"
+   },
+   "note": "수록 문서는 1건뿐이며 사람이 대조하지 않은 초안입니다. 부사의 처분(제사) 초서는 판독하지 않았고, 연명자 일부 이름도 확실하지 않습니다."
+  },
+  "밀양 창녕조씨 오봉서원": {
+   "collection": "밀양 창녕조씨 오봉서원",
+   "kind": "서원",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 1,
+   "eps": [
+    "EP.92"
+   ],
+   "intro_ko": [
+    "경남 밀양의 오봉서원(창녕조씨)이 소장한 문서로, 큐레이션에는 EP.92 한 편에 홀기 1건만 실려 있습니다.",
+    "홀기(의식 순서를 적은 문서)는 묘소 제사의 절차를 동작마다 △ 표로 끊어 적은 '제사 대본'입니다."
+   ],
+   "intro_en": [
+    "The curated set holds a single record from Obong Seowon, a Changnyeong Jo clan academy in Miryang: one ritual script, in Episode 92.",
+    "The script sets out a graveside rite move by move, with a small triangle marking each step, much like a modern event cue sheet."
+   ],
+   "highlights": [
+    {
+     "title": "△로 끊은 대본",
+     "detail": "EP.92#1에서는 동작이 바뀔 때마다 △를 찍어, 집례가 소리 내어 읽으면 모두가 따라 움직였습니다."
+    },
+    {
+     "title": "집사의 역할",
+     "detail": "알자(헌관 안내)·사준(술 담당)·축(축문 낭독)이 맡은 일이 문서에 드러납니다."
+    },
+    {
+     "title": "세 번 올린 향",
+     "detail": "원문의 '세 번 향을 올린다(三上香)'에서 강신 절차를 볼 수 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.92#1",
+    "title": "18세기 말〜19세기 초 오봉서원(五峯書院) 홀기(笏記)－1"
+   },
+   "note": "확인된 문서는 1건뿐이고 연대는 목록 추정이며, 흑백 마이크로필름을 읽은 판독·번역은 사람이 대조하기 전 초안입니다."
+  },
+  "상주 연안이씨 식산 이만부 종가": {
+   "collection": "상주 연안이씨 식산 이만부 종가",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 1,
+   "eps": [
+    "EP.98"
+   ],
+   "intro_ko": [
+    "경북 상주에 있는 실학자 식산 이만부(1664–1732)의 문중으로, 큐레이션에 실린 문서는 1699년 상주목이 발급한 준호구(호적 증명서) 1건입니다.",
+    "이 문서에는 서울 남인 명문가의 4조(四祖, 아버지·할아버지·증조·외조) 이력과 노비 13명의 기록이 한 장에 함께 담겨 있습니다."
+   ],
+   "intro_en": [
+    "This is the family line of Yi Man-bu (1664–1732), a Silhak scholar based in Sangju, North Gyeongsang. It is represented in the collection by a single document: a household registration certificate issued in 1699.",
+    "On one sheet of paper, the long official careers of a distinguished Seoul family appear side by side with the names of thirteen enslaved people."
+   ],
+   "highlights": [
+    {
+     "title": "류성룡의 증손녀",
+     "detail": "아내 증조부 칸에 '풍원부원군 문충공 성룡(豐原府院君贈諡文忠公成龍)'이 적혀 있습니다."
+    },
+    {
+     "title": "부모를 모르는 노비",
+     "detail": "'노 일남, 36세, 부모 모름(奴日男 年三十六甲辰 父母不知)'처럼 노비의 부모와 신분까지 적었습니다."
+    },
+    {
+     "title": "상주의 새로 든 호",
+     "detail": "이만부는 서울에서 상주로 내려와 내동면 노곡리의 '새로 든 호(新戶)'로 올랐습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.98#1",
+    "title": "1699년 이만부(李萬敷) 준호구(準戶口)"
+   },
+   "note": "이 소장처의 큐레이션 문서는 EP.98#1 한 건뿐이며, 판독·번역은 사람이 원문과 대조하기 전의 초안이고 일부 노비 이름과 간지는 판독이 불확실합니다."
+  },
+  "상주 충주박씨 충원군 박동형 종가": {
+   "collection": "상주 충주박씨 충원군 박동형 종가",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 1,
+   "eps": [
+    "EP.72"
+   ],
+   "intro_ko": [
+    "경북 상주의 무관 박동형 집안으로, 1728년 무신란(이인좌의 난) 때 세운 공으로 충원군에 봉해진 기록을 간직해 왔습니다(몇 대째 이어 왔는지는 데이터에 없음).",
+    "큐레이션에 실린 문서는 영조가 내린 공신교서(공신으로 책봉하는 임금의 문서) 1건이며, 비단으로 꾸민 두루마리입니다."
+   ],
+   "intro_en": [
+    "This is the head family of Bak Dong-hyeong, a military officer from Sangju who was named Lord Chungwon for helping put down the 1728 Musin Rebellion; how many generations have kept the record is not given in the data.",
+    "The collection is represented by a single silk-mounted scroll: the royal decree in which King Yeongjo made him a meritorious subject."
+   ],
+   "highlights": [
+    {
+     "title": "큰 물고기와 그물",
+     "detail": "교서는 반란군 우두머리를 놓칠까 애태운 조정의 마음을 '큰 물고기가 그물을 빠져나갈까(巨魚之漏網)'라고 적었습니다."
+    },
+    {
+     "title": "양무공신 상급",
+     "detail": "양무공신 3등에 책봉하고 노비 7명, 밭 60결, 은 20냥, 말 1필을 내린다고 적혀 있습니다."
+    },
+    {
+     "title": "먹으로 지운 이름",
+     "detail": "공신 명단 2등 맨 앞의 이름 하나가 먹으로 지워져 있는데, 해제는 뒷날 명단에서 삭제된 사람(박찬신으로 추정, 확인 필요)의 흔적으로 봅니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.72#1",
+    "title": "공신교서(功臣敎書)"
+   },
+   "note": "이 소장처의 문서는 1건(EP.72#1)뿐이고, 판독과 번역은 사람이 원문과 대조하기 전의 초안입니다(미검토)."
+  },
+  "서울 진주류씨 우강 유태영 후손가": {
+   "collection": "서울 진주류씨 우강 유태영 후손가",
+   "kind": "문중",
+   "region": "서울",
+   "episodes": 1,
+   "docs": 1,
+   "eps": [
+    "EP.88"
+   ],
+   "intro_ko": [
+    "서울의 진주류씨 우강 유태영 후손가는 문중 소장처로, 해제에 따르면 『수상 후삼국연의』, 『회도정사』, 『분장루전전』 등 중국 석인 소설을 여러 종 간직해 왔습니다(몇 대에 걸쳐 전했는지는 확인되지 않음).",
+    "큐레이션에 실린 문서는 1913년 상하이에서 찍은 그림 소설 1건이며, 근대 전환기 선비 집안의 독서 취향을 보여 줍니다."
+   ],
+   "intro_en": [
+    "Held by descendants of Yu Tae-yeong (pen name Ugang) of the Jinju Ryu clan in Seoul, this collection includes several Chinese lithographed novels, according to the curatorial notes.",
+    "The one item featured is an illustrated novel printed in Shanghai in 1913, a glimpse of what a scholarly family liked to read as Korea entered the modern era."
+   ],
+   "highlights": [
+    {
+     "title": "상하이 석인본",
+     "detail": "간기에 '중화민국 2년 초가을, 선신서국에서 석판 인쇄(民國二年孟秋 善新書局石印)'라고 적혀 있습니다."
+    },
+    {
+     "title": "삼국지 다음 이야기",
+     "detail": "권1은 '서진 무제 태강 원년(280) 경자 4월부터 시작한다(起自西晉武帝太康元年庚子歲四月)'로 시작해 서진 이후의 역사를 다룹니다."
+    },
+    {
+     "title": "인물 삽화",
+     "detail": "삽화 면에 유유·유의·왕진악(劉裕 劉毅 王鎭惡)의 이름이 적혀 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.88#1",
+    "title": "수상 후삼국연의(繡像後三國演義)－1"
+   },
+   "note": "큐레이션된 문서는 1건(EP.88#1)뿐이고, 본문의 작은 글자는 판독하지 않았으며, 판독과 번역은 사람이 대조하기 전의 초안입니다."
+  },
+  "안동 수곡 전주류씨 무실 종가": {
+   "collection": "안동 수곡 전주류씨 무실 종가",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 1,
+   "eps": [
+    "EP.89"
+   ],
+   "intro_ko": [
+    "경북 안동 수곡(무실)에 자리한 전주류씨 문중 종가로, 큐레이션에는 임진왜란 의병 기록 『임난창의록』 1건이 실려 있습니다(몇 대에 걸쳐 전해졌는지는 데이터에서 확인되지 않음).",
+    "1592년 4~8월 안동 의병의 활동을 날짜순으로 적었으며, 후대에 정리·필사한 기록으로 보입니다."
+   ],
+   "intro_en": [
+    "This is the head house of the Jeonju Ryu clan at Sugok (Musil) in Andong, and the curated collection holds one document from it: a record of the local righteous army during the 1592 Japanese invasion. How many generations kept it is not stated in the data.",
+    "Written as a dated log from April to August 1592, it appears to be a later fair copy."
+   ],
+   "highlights": [
+    {
+     "title": "덤불에 숨은 백성",
+     "detail": "백성들이 산꼭대기 덤불 속에 숨어 있었다(人民竄於山頂叢薄)는 구절에서 군사 모집이 얼마나 어려웠는지 드러납니다."
+    },
+    {
+     "title": "약속에 온 두 사람",
+     "detail": "여강서원에 모이자고 통문을 돌렸지만 오직 류복기와 정칙만이 약속에 왔다(惟柳復起 鄭溭赴約)고 적었습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.89#1",
+    "title": "유복기(柳復起) 임난창의록(壬亂倡義錄)"
+   },
+   "note": "문서가 1건(EP.89#1)뿐이고, 판독·번역은 사람 대조 전 초안이며, 일부 글자는 흐려 판독이 불확실합니다."
+  },
+  "여주 산북 전주이씨 완양부원군 이충원 종가": {
+   "collection": "여주 산북 전주이씨 완양부원군 이충원 종가",
+   "kind": "문중",
+   "region": "경기",
+   "episodes": 1,
+   "docs": 1,
+   "eps": [
+    "EP.115"
+   ],
+   "intro_ko": [
+    "경기 여주 산북에 있는 전주이씨 문중으로, 완양부원군 이충원의 종가입니다.",
+    "큐레이션에서는 1604년 이충원이 받은 호성공신교서(임금의 피란길을 끝까지 따른 신하에게 내린 공신 증서) 1건을 확인했으며, 몇 대에 걸쳐 전해졌는지는 확인하지 못했습니다."
+   ],
+   "intro_en": [
+    "This is the head house of the Jeonju Yi lineage of Wanyang Prince Yi Chung-won, based in Sanbuk, Yeoju, in Gyeonggi Province.",
+    "The collection holds a 1604 royal edict naming Yi a Hoseong merit subject for staying with King Seonjo through his wartime flight; how many generations have kept it is not documented here."
+   ],
+   "highlights": [
+    {
+     "title": "흰머리의 도보 호종",
+     "detail": "교서에는 \"어찌 흰머리로 걸어서 천만 리를 건너왔겠는가(詎能白首以徒步 跋涉千萬里)\"라는 구절이 있습니다."
+    },
+    {
+     "title": "아버지와 아들 같은 정",
+     "detail": "임금은 \"정으로는 실로 아버지와 아들 같았다(情實同父子之親)\"라고 적었습니다."
+    },
+    {
+     "title": "2등 공신의 특전",
+     "detail": "초상화와 품계 승급 말고도 노비 9구, 밭 80결, 은 7냥, 내구마 1필을 내린다고 나열합니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.115#1",
+    "title": "이충원(李忠元) 호성공신교서(扈聖功臣敎書)"
+   },
+   "note": "문서는 1건이고 사람 대조 전 초안(미검토)입니다. 앞부분만 읽어 일부 글자가 불확실하며, 연도는 자료관 목록을 따랐습니다."
+  },
+  "예천 진주류씨 서파 유희 가문": {
+   "collection": "예천 진주류씨 서파 유희 가문",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 1,
+   "eps": [
+    "EP.74"
+   ],
+   "intro_ko": [
+    "경북 예천에 있는 진주류씨 문중으로, 『언문지』를 쓴 조선 후기 실학자 서파 유희의 저술을 간직한 집안입니다(몇 대에 걸쳐 전해 왔는지는 확인된 자료에 나오지 않습니다).",
+    "큐레이션에는 어휘 사전 『물명고』 첫 권 1건이 실렸으며, 한자 표제어 옆에 작은 한글 풀이를 단 필사본입니다."
+   ],
+   "intro_en": [
+    "This Jinju Ryu lineage of Yecheon, North Gyeongsang, keeps the writings of Seopa Yu Hui, the late-Joseon scholar best known for Eonmunji; how many generations have held them is not recorded.",
+    "The one piece featured here is the opening volume of Mulmyeonggo, a handwritten glossary that pairs Chinese headwords with tiny notes in native Korean."
+   ],
+   "highlights": [
+    {
+     "title": "한자 옆 우리말",
+     "detail": "'알 낳다'(下蛋 알낫다), '알 품다'(伏 알안다)처럼 작은 한글 풀이가 적혀 있습니다."
+    },
+    {
+     "title": "만물을 나눈 체계",
+     "detail": "유정류(동물)·무정류(식물) 등으로 나누었고, 이 권은 새(羽蟲) 항목에서 시작합니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.74#1",
+    "title": "문통(文通)－물명고(物名考) 건(乾)－物有情類·物無情類"
+   },
+   "note": "확인된 문서는 1건뿐이고 51면 중 앞부분만 읽었으며, 작은 글자는 판독이 불확실하고 사람 대조 전 초안입니다."
+  },
+  "의성 아주신씨 호계 신적도 가문": {
+   "collection": "의성 아주신씨 호계 신적도 가문",
+   "kind": "문중",
+   "region": "경북",
+   "episodes": 1,
+   "docs": 1,
+   "eps": [
+    "EP.75"
+   ],
+   "intro_ko": [
+    "경북 의성의 아주신씨 호계 신적도 가문은 큐레이션에 1646년 신채(申埰)의 진사 백패(소과 합격 증서) 한 장이 실려 있는 문중입니다.",
+    "몇 대에 걸쳐 간직했는지는 확인되지 않았으며, 이 문서는 병자호란 10년 뒤 청 연호로 작성된 짧은 합격증입니다."
+   ],
+   "intro_en": [
+    "In this curated set, the Asan Sin family of Hogye in Uiseong, North Gyeongsang, is represented by a single document: Sin Chae's 1646 certificate for passing the Jinsa (literary licentiate) exam.",
+    "It is unclear how many generations kept it. The brief certificate is dated in the Qing era name, just ten years after the Manchu invasion of 1636."
+   ],
+   "highlights": [
+    {
+     "title": "흰 종이 합격증",
+     "detail": "소과 합격증은 흰 종이에 써서 백패라 불렀고, 문무과 합격증인 붉은 홍패와 구별됩니다."
+    },
+    {
+     "title": "진사 3등 제18인",
+     "detail": "원문은 '유학 신채를 진사 3등 제18인으로 입격시킨다(幼學申埰進士三等第十八人入格者)'입니다."
+    },
+    {
+     "title": "청 연호 순치",
+     "detail": "날짜를 '순치 3년(順治三年)'으로 적어 병자호란 뒤 청 연호를 쓰던 시대를 보여 줍니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.75#1",
+    "title": "1646년 신채(申埰) 진사 백패(進士白牌)"
+   },
+   "note": "이 소장처의 자료는 1건(EP.75)뿐이고 흑백 마이크로필름 이미지이며, 판독·번역은 사람 대조 전 초안(미검토)입니다."
+  },
+  "제주 제주고씨 종친회": {
+   "collection": "제주 제주고씨 종친회",
+   "kind": "문중",
+   "region": "제주",
+   "episodes": 1,
+   "docs": 1,
+   "eps": [
+    "EP.90"
+   ],
+   "intro_ko": [
+    "제주 제주고씨 종친회는 한국고문서자료관에 문중 소장처로 올라 있으며, 고신 7건과 관고 1건, 준호구 1건을 합쳐 모두 9건의 문서를 맡겼습니다.",
+    "고신(告身, 벼슬 임명장)과 관고(官誥, 관직 임명 문서)가 중심인 교령류(임금·관청이 내린 문서)와 증빙류가 함께 있습니다. 몇 대에 걸쳐 간직해 왔는지는 아직 확인되지 않았습니다."
+   ],
+   "intro_en": [
+    "The Jeju Go Clan Association is registered as a family collection in the Korean Old Documents Archive. It holds nine documents: seven royal letters of appointment (gosin), one official appointment record (gwango) and one certified household register (junhogu).",
+    "Most of the collection consists of documents issued by the state, alongside one record kept as proof of household status. How many generations kept these papers has not yet been confirmed."
+   ],
+   "highlights": [
+    {
+     "title": "고신 일곱 장",
+     "detail": "자료관 목록에 고신－71부터 고신－77까지 이어진 벼슬 임명장 7건이 올라 있습니다."
+    },
+    {
+     "title": "관고 한 장",
+     "detail": "관고－7이 고신과 함께 교령류에 들어 있습니다."
+    },
+    {
+     "title": "준호구 한 장",
+     "detail": "준호구－3은 관청이 호적을 베껴 확인해 준 문서로, 증빙류에 들어 있습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.90#1",
+    "title": "관고(官誥)－7"
+   },
+   "note": "이 소장처 문서는 큐레이션 726건에 들어 있지 않아 curation_item으로 본문을 확인하지 못했습니다. 자료관 목록에서 문서명만 확인했고, 판독·연대·인물은 확인하지 못했습니다."
+  },
+  "진주 단목 진양하씨 창주 하증 후손가": {
+   "collection": "진주 단목 진양하씨 창주 하증 후손가",
+   "kind": "문중",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 1,
+   "eps": [
+    "EP.99"
+   ],
+   "intro_ko": [
+    "경남 진주 단목(단동)의 진양하씨 문중으로, 큐레이션에서는 이 집안 문서 1건(EP.99, 1906년)만 확인됩니다.",
+    "선산에 몰래 쓴 무덤을 파 가게 해 달라며 경상남도 관찰사에게 올린 국한문 산송 소지(묘지 다툼 청원서)입니다."
+   ],
+   "intro_en": [
+    "This is the Jinyang Ha lineage of Danmok in Jinju; the curated set holds just one of its documents, dated 1906.",
+    "It is a petition to the provincial governor demanding removal of a grave secretly dug on the family's ancestral hillside, written in mixed Korean-Chinese script."
+   ],
+   "highlights": [
+    {
+     "title": "지켜지지 않은 판결",
+     "detail": "관찰사가 40일 안에 파 가라고 판결했으나 진태명이 기한을 넘기자 하씨들이 다시 호소했습니다."
+    },
+    {
+     "title": "한문 속 한글 토",
+     "detail": "'法限이 已過而偸塚을 尙不掘去故로'처럼 한문에 한글 토를 섞은 국한문체가 보입니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.99#1",
+    "title": "1906년 하계룡(河啓龍) 등 소지(所志)－2"
+   },
+   "note": "확인된 문서는 1건뿐이며, 판독·번역은 사람 대조 전 초안이고 관찰사 처분(제사)의 초서는 일부만 읽혔습니다(□ 포함)."
+  },
+  "진주 안계 진양하씨 담헌 하우선 종가": {
+   "collection": "진주 안계 진양하씨 담헌 하우선 종가",
+   "kind": "문중",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 1,
+   "eps": [
+    "EP.100"
+   ],
+   "intro_ko": [
+    "경남 진주 안계의 진양하씨 담헌 종가는 큐레이션에 겸재 하홍도의 편지(간찰) 1건이 실린 문중입니다.",
+    "남명 조식의 학풍을 이어 평생 벼슬하지 않은 선비가 집안 어른들의 안부를 묻고 그리움을 전한 초서 편지입니다."
+   ],
+   "intro_en": [
+    "The Damheon head house of the Jinyang Ha clan in Angye, Jinju, is represented in this collection by a single letter from the scholar Ha Hong-do.",
+    "Ha followed Jo Sik's tradition, never took office, and wrote this cursive letter to ask after his correspondent's elders and share how much he missed them."
+   ],
+   "highlights": [
+    {
+     "title": "장맛비 갠 첫 인사",
+     "detail": "장맛비가 막 개고 푸른 그늘이 하늘 같다(梅雨初晴 綠陰如天)는 계절 인사로 시작합니다."
+    },
+    {
+     "title": "남쪽 하늘 그리움",
+     "detail": "멀리 남쪽 하늘을 바라보며 서운함이 깊다(遙望南天 悵恨益深)고 적었습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.100#1",
+    "title": "1608년 하홍도(河弘度) 간찰(簡札)"
+   },
+   "note": "문서가 1건뿐이고 초서라 일부만 읽었으며(□ 남음) 미검토 초안입니다. 1608년도 목록 연대라 1668년일 수 있습니다."
+  },
+  "합천 합천향교": {
+   "collection": "합천 합천향교",
+   "kind": "향교",
+   "region": "경남",
+   "episodes": 1,
+   "docs": 1,
+   "eps": [
+    "EP.85"
+   ],
+   "intro_ko": [
+    "합천향교는 경남 합천의 향교(고을의 유교 교육·제례 기관)이며, 이 큐레이션에는 1904년(광무 8) 완문 1건만 실려 있습니다.",
+    "완문은 결정을 확정해 증빙으로 내주는 문서로, 향교 우두머리인 교수(校首)의 임기를 1년에서 반년으로 줄인 약속을 담고 합천군 관인이 찍혀 있습니다."
+   ],
+   "intro_en": [
+    "Hapcheon Hyanggyo was the Confucian school of Hapcheon county in South Gyeongsang Province. This collection includes just one of its records, a 1904 wanmun.",
+    "A wanmun put a decision in writing as official proof. This one cuts the head official's term from a year to six months, and it carries the county magistrate's seal."
+   ],
+   "highlights": [
+    {
+     "title": "반년씩 교대",
+     "detail": "EP.85#1에는 '1년을 오래 맡기보다는 반년씩 번갈아 맡아 겸양의 풍속을 이루는 것이 어떠한가(與其持久於一年 曷若迭代於半載 以成謙讓之風乎)'라는 문장이 있습니다."
+    },
+    {
+     "title": "당색과 자리 경쟁",
+     "detail": "이 문서는 고을의 세 당색 가운데 남인이 가장 많아(三色 南色最多) 교수 자리를 원하는 사람이 많았다고 적었습니다."
+    },
+    {
+     "title": "봄·가을 추천",
+     "detail": "앞으로는 봄·가을 두 번 추천해 돌아가며 맡고(春秋兩薦 互相遞代), 이 방식을 영원히 바꾸지 않기로 정했습니다."
+    }
+   ],
+   "signature": {
+    "doc_id": "EP.85#1",
+    "title": "1904년 완문(完文)"
+   },
+   "note": "문서가 1건뿐입니다. 판독·번역은 사람이 대조하기 전의 초안이고, '望比而從年'은 판독과 해석이 불확실합니다."
+  }
+ }
+}

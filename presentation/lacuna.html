@@ -252,6 +252,24 @@ details.raw pre{margin:10px 0 0;white-space:pre-wrap;word-break:break-all;font-f
   color:var(--gold-l);font-size:12.5px;font-weight:600}
 .opus .opus-go:hover{background:rgba(224,180,120,.28);color:#fff}
 .ixcard .opus{margin:10px 0 0}
+/* 📖 어휘·제도 돋보기 — Opus 5.5 4차 */
+.gloss{margin:12px 0 0;border:1px solid rgba(224,180,120,.34);border-radius:9px;background:rgba(224,180,120,.05);overflow:hidden}
+.gloss>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;cursor:pointer;padding:10px 12px;min-height:46px;list-style:none;font-size:12.5px;line-height:1.5;color:var(--paper)}
+.gloss>summary::-webkit-details-marker{display:none}
+.gloss>summary:after{content:"▾";margin-left:auto;color:var(--gold);font-size:11px}
+.gloss[open]>summary:after{content:"▴"}
+.gloss>summary:hover{background:rgba(224,180,120,.08)}
+.gloss .gbadge{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:#F4D8A6;border:1px solid rgba(224,180,120,.5);border-radius:999px;padding:2px 8px;background:rgba(224,180,120,.1);white-space:nowrap}
+.gloss .gbody{padding:2px 12px 12px;border-top:1px dashed rgba(224,180,120,.26);font-size:13px;line-height:1.75;color:var(--paper-2)}
+.gloss .gt{padding:7px 0;border-top:1px dotted rgba(224,180,120,.2)}
+.gloss .gt:first-child{border-top:0;padding-top:4px}
+.gloss .gt b{color:var(--gold-l);font-weight:600}
+.gloss .gt .hz{font-family:var(--serif);color:var(--paper);margin-left:5px}
+.gloss .gt .kd{font-size:10.5px;color:#221a10;background:var(--gold);border-radius:9px;padding:1px 7px;margin-left:6px}
+.gloss .gt em{display:block;font-style:normal;margin-top:3px;color:var(--paper-2)}
+.gloss .gt .wh{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.gloss .gsum{font-size:12px;color:var(--muted);margin:8px 0 0;border-top:1px dashed rgba(224,180,120,.2);padding-top:7px}
+.gloss .glink{display:inline-block;margin-top:8px;font-size:12px;color:var(--gold-l)}
 footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);
   display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;line-height:1.9}
 @media (max-width:560px){
@@ -528,6 +546,50 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
   }
   function opusEntry(id) { return (OPUS && OPUS.documents) ? OPUS.documents[id] : null; }
   function opusTotal() { return (OPUS && OPUS.documents) ? Object.keys(OPUS.documents).length : 0; }
+
+  // ── 📖 어휘·제도 돋보기 — data/opus55_glossary.json (4차, 정적) ──
+  var GLS = null, glsReq = null;
+  function glsGet() {
+    if (GLS) return Promise.resolve(GLS);
+    if (glsReq) return glsReq;
+    if (!window.fetch) { GLS = { documents: {} }; return Promise.resolve(GLS); }
+    glsReq = fetch('data/opus55_glossary.json?v=20261205c', { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { GLS = (j && j.documents) ? j : { documents: {} }; return GLS; })
+      .catch(function () { GLS = { documents: {} }; return GLS; });
+    return glsReq;
+  }
+  function glossDetailsHTML(ref) {
+    if (!ref || ref.indexOf('#') < 0) return '';
+    return '<details class="gloss" data-gref="' + escapeHtml(ref) + '"><summary><span class="gbadge">📖 어휘·제도 돋보기</span>'
+      + '<span>이 문서에 나온 관직·제도를 쉬운 말로</span><span class="ohint" style="margin-left:auto;font-size:11.5px;color:var(--jade)">펼쳐 보기</span></summary>'
+      + '<div class="gbody"><p class="opus-load">어휘 풀이를 불러오는 중…</p></div></details>';
+  }
+  function glossPaint(det) {
+    var ref = det.getAttribute('data-gref'), body = det.querySelector('.gbody'), shown = false;
+    function paint() {
+      var x = GLS && GLS.documents && GLS.documents[ref];
+      if (!x) { body.innerHTML = '<p class="opus-load">이 문서(' + escapeHtml(ref) + ')는 어휘·제도 돋보기 420건에 들지 않습니다 — 대상은 본문에 □가 있는 문서 180건과 편별 대표문서·다빈도 문서입니다. <a class="glink" href="exhibit.html?id=' + encodeURIComponent(ref) + '">도슨트 전시관에서 보기 →</a></p>'; return; }
+      var h = '';
+      (x.terms || []).forEach(function (t) {
+        h += '<div class="gt"><b>' + escapeHtml(t.term) + '</b>' + (t.hanja ? '<span class="hz">' + escapeHtml(t.hanja) + '</span>' : '')
+          + (t.kind ? '<span class="kd">' + escapeHtml(t.kind) + '</span>' : '')
+          + '<em>' + escapeHtml(t.easy) + '</em>' + (t.where ? '<span class="wh">원문 · ' + escapeHtml(t.where) + '</span>' : '') + '</div>';
+      });
+      if (x.summary) h += '<p class="gsum">' + escapeHtml(x.summary) + '</p>';
+      h += '<a class="glink" href="exhibit.html?id=' + encodeURIComponent(ref) + '">도슨트 전시관에서 이 문서 보기 →</a>';
+      body.innerHTML = h;
+    }
+    if (GLS) { paint(); return; }
+    glsGet().then(paint);
+  }
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest && e.target.closest('.gloss > summary');
+    if (!s) return;
+    var det = s.parentNode;
+    if (det.open) return;
+    setTimeout(function () { glossPaint(det); }, 0);
+  }, true);
   function opusMatched() { return INDEX.filter(function (d) { return !!opusEntry(d.r); }).length; }
 
   function opusBodyHTML(id) {
@@ -763,6 +825,7 @@ footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-si
     if (inputText) html += '<div class="inputline" lang="zh">' + escapeHtml(inputText) + '</div>';
     if (d.clueLine) html += '<p class="note">' + escapeHtml(d.clueLine) + '</p>';
     html += linkRow(d.links);
+    if (d.ref) html += glossDetailsHTML(d.ref);
     d.items.forEach(function (it) {
       html += '<article class="item">';
       html += '<div class="where"><span>' + escapeHtml(it.where) + '</span></div>';

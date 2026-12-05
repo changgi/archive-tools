@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>도슨트 전시관 — 고문서 726건, 1분 해설 · 고문서 한 장</title>
-<meta name="description" content="한문을 몰라도 1분이면 읽히는 고문서 726건의 쉬운 해설. 일상 키워드(혼인·세금·계약·유배·제주)로 찾고, 테마 관람 코스 20선으로 걷고, 한/영으로 전환합니다.">
+<title>도슨트 전시관 — 고문서 726건, 1분 해설 · 교사·학생 모드 · 고문서 한 장</title>
+<meta name="description" content="한문을 몰라도 1분이면 읽히는 고문서 726건의 쉬운 해설. 교사·학생 모드(학생 눈높이 설명·4지선다 퀴즈·교사 발문), 소장처 131곳 브리핑, 문서마다 어휘·제도 돋보기, 일상 키워드(혼인·세금·계약·유배·제주)로 찾고, 테마 관람 코스 20선으로 걷고, 한/영으로 전환합니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="도슨트 전시관 — 고문서 726건, 1분 해설">
 <meta property="og:description" content="726건 전수 쉬운 도슨트 · 일상 태그 22종 · 테마 코스 20선 · KO/EN — Claude Opus 5.5가 문서를 실제로 읽고 쓴 해설">
@@ -75,6 +75,50 @@ main{padding:18px 20px 80px;min-width:0}
 .ec .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 .ec .acts a,.ec .acts button{font-size:12px;color:var(--dim);text-decoration:none;border:1px solid var(--line);border-radius:13px;padding:3px 9px;background:none;cursor:pointer;font-family:inherit}
 .ec .acts a:hover,.ec .acts button:hover{border-color:var(--gold);color:var(--gold2)}
+/* 교사·학생 모드 · 어휘 돋보기 · 소장처 브리핑 */
+.edu{border:1px solid #3c4a34;background:linear-gradient(180deg,#1a2118,#181a13);border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:9px}
+.edu .eh{display:flex;align-items:center;gap:8px;font-size:12px;color:#b9d3a6;letter-spacing:.04em;font-weight:700}
+.edu .eh span{margin-left:auto;font-weight:400;color:#8d9a7e;letter-spacing:0}
+.edu p{margin:0;font-size:14px;line-height:1.75;color:#e2e6d6}
+.edu .tq{font-size:13.5px;color:#cdd8bd;background:#1c2418;border-left:2px solid #7faa63;padding:6px 10px;border-radius:0 8px 8px 0;overflow-wrap:anywhere;word-break:break-word}
+.edu .tq b{color:#b9d3a6}
+.quiz{border-top:1px dashed #3c4a34;padding-top:9px;display:flex;flex-direction:column;gap:7px}
+.quiz .qq{font-size:13.8px;line-height:1.65;color:#eef1e6}
+.quiz .opts{display:flex;flex-direction:column;gap:5px}
+.quiz .opts button{text-align:left;font:inherit;font-size:13.2px;line-height:1.55;background:#1f271c;border:1px solid #3c4a34;color:#dfe6d4;border-radius:9px;padding:6px 10px;cursor:pointer}
+.quiz .opts button:hover{border-color:#7faa63}
+.quiz .opts button.right{border-color:#7faa63;background:#22301c;color:#d6efc4}
+.quiz .opts button.wrong{border-color:#a05545;background:#2a1c18;color:#f0c9c0}
+.quiz .ex{font-size:13px;line-height:1.7;color:#c8d3bb;background:#1b2117;border-radius:8px;padding:7px 10px}
+.quiz .ex b{color:#b9d3a6}
+.quiz .hint{font-size:12px;color:#8d9a7e}
+.glb{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;color:#e8c98a;background:#241d13;border:1px solid #4a3c22;border-radius:13px;padding:3px 10px;cursor:pointer;margin-top:4px}
+.glb:hover{border-color:var(--gold)}
+.glbox{display:none}
+.glbox.on{display:block;margin-top:6px;border:1px solid #4a3c22;border-radius:10px;background:#1e1911;padding:9px 11px}
+.glbox .gt{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;border-top:1px dashed #3a3020;padding-top:7px;margin-top:7px}
+.glbox .gt:first-child{border-top:0;padding-top:0;margin-top:0}
+.glbox .gt b{font-size:13.5px;color:var(--gold2)}
+.glbox .gt .hz{font-family:'Noto Serif KR',serif;color:#cdbfa2;font-size:12.5px}
+.glbox .gt .kd{font-size:11px;color:#1a150e;background:#c4964a;border-radius:9px;padding:1px 7px}
+.glbox .gt em{display:block;font-style:normal;font-size:13px;line-height:1.65;color:#ded3bd;margin-top:3px;flex-basis:100%}
+.glbox .gt .wh{display:block;font-size:11.5px;color:#8d8471;margin-top:2px;flex-basis:100%}
+.glbox .gs{font-size:12.5px;color:#b9ae95;line-height:1.65;margin:8px 0 0;border-top:1px dashed #3a3020;padding-top:7px}
+#repoCard{display:none;margin:0 0 20px;border:1px solid var(--gold);border-radius:16px;background:linear-gradient(180deg,#241d13,#1b1610);padding:18px 20px 15px}
+#repoCard.on{display:block}
+#repoCard .rh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#repoCard .rk{font-size:11px;color:#1a150e;background:var(--gold);border-radius:11px;padding:2px 8px;font-weight:700}
+#repoCard h2{font-family:'Noto Serif KR',serif;font-size:21px;margin:2px 0 0}
+#repoCard .rx{margin-left:auto;background:none;border:1px solid var(--line);color:var(--dim);border-radius:16px;padding:4px 11px;cursor:pointer;font:inherit;font-size:12.5px}
+#repoCard .rs{font-size:12.5px;color:var(--dim);margin:6px 0 8px}
+#repoCard .rl{font-size:14px;line-height:1.75;color:#ded3bd;margin:5px 0}
+#repoCard .rh2{font-size:12px;letter-spacing:.1em;color:var(--gold);margin:12px 0 4px;font-weight:700}
+#repoCard ul{margin:0;padding-left:17px}
+#repoCard li{font-size:13.5px;line-height:1.7;color:#ded3bd;margin:3px 0}
+#repoCard li b{color:var(--gold2)}
+#repoCard .en{color:#cfc9ba}
+.modeBtn{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:16px;padding:5px 11px;cursor:pointer;white-space:nowrap}
+.modeBtn[aria-pressed=true]{background:#7faa63;border-color:#7faa63;color:#12180f;font-weight:700}
 /* 코스 */
 #course{display:none;margin:0 0 22px;border:1px solid var(--gold);border-radius:16px;background:linear-gradient(180deg,#241d13,#1b1610);padding:20px 20px 16px}
 #course.on{display:block}
@@ -118,6 +162,7 @@ footer b{color:var(--dim)}
     <button type="button" id="btnKo" aria-pressed="true">한국어</button>
     <button type="button" id="btnEn" aria-pressed="false">English</button>
   </div>
+  <button type="button" class="modeBtn" id="btnMode" aria-pressed="false" title="학생 눈높이 설명·4지선다 퀴즈·교사 발문을 카드에 켭니다">🎓 교사·학생 모드</button>
   <nav class="links">
     <a href="gallery-3d.html">3D 전시관</a>
     <a href="../examples/museum.html">가상 전시관</a>
@@ -134,14 +179,19 @@ footer b{color:var(--dim)}
     <div class="chips" id="tags"></div>
     <h2>테마 관람 코스 20선</h2>
     <div class="clist" id="courses"></div>
+    <h2>소장처 131곳</h2>
+    <div class="clist" id="repos" style="max-height:300px;overflow:auto"></div>
   </aside>
 
   <main>
     <p class="lead" id="lead">
       한문을 몰라도 1분이면 읽히는 전시입니다. 문서마다 <b>세 문장 해설</b>과 <b>관람 포인트</b>,
       관람객에게 던지는 <b>질문 하나</b>가 붙어 있습니다. 혼인·세금·계약·유배처럼 내 일상의 말로 찾아보세요.
+      위의 <b>🎓 교사·학생 모드</b>를 켜면 편마다 <b>학생 눈높이 설명 · 4지선다 퀴즈 · 교사 발문</b>이 열리고,
+      왼쪽 <b>소장처 131곳</b>을 고르면 그 집안이 간직해 온 문서와 <b>관람 포인트</b>를 먼저 보여 줍니다.
     </p>
     <div class="meta" id="meta"></div>
+    <section id="repoCard" aria-live="polite"></section>
     <section id="course" aria-live="polite"></section>
     <section class="grid" id="grid" aria-label="편별 도슨트"></section>
     <p class="empty" id="empty" hidden>맞는 편이 없습니다. 다른 키워드로 찾아보세요.</p>
@@ -149,7 +199,7 @@ footer b{color:var(--dim)}
 </div>
 
 <footer>
-  <p><b>해설</b>은 Claude Opus 5.5가 빌더 v1.0 에이전트(<code>archive-tools-7cf830</code>)를 통해 <code>curation_item</code>·<code>curation_episode</code>를 실제로 호출하며 쓴 초안입니다(문서 726건 · 편 200건 · 코스 20선 = 실호출 946건, 실패 0). 판독·번역은 사람 대조 전 초안이며 훼손 글자(□)는 그대로 두었습니다.</p>
+  <p><b>해설</b>은 Claude Opus 5.5가 빌더 v1.0 에이전트(<code>archive-tools-7cf830</code>)를 통해 <code>curation_item</code>·<code>curation_episode</code>·<code>curation_search</code>를 실제로 호출하며 쓴 초안입니다(문서 726건 · 편 200건 · 코스 20선 = 실호출 946건, 여기에 수업 패키지 200편 · 소장처 브리핑 131곳 · 어휘·제도 420건을 더해 4차 751호출, 실패 0). 판독·번역은 사람 대조 전 초안이며 훼손 글자(□)는 그대로 두었습니다.</p>
   <p>고문서 이미지: 한국학중앙연구원 한국고문서자료관 소장·제공 — 다시 쓰려면 소장처의 동의가 필요하며, 문제가 있으면 내립니다. 엮은이 Song Chang-gi (chgsong@naver.com · github.com/changgi)</p>
 </footer>
 
@@ -159,7 +209,8 @@ footer b{color:var(--dim)}
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var DOC = null, EN = null, CO = null, docIdx = {}, enIdx = {};
-  var state = { lang: 'ko', tag: null, q: '', course: null, open: {} };
+  var EDU = null, GLOS = null, REPO = null;
+  var state = { lang: 'ko', tag: null, q: '', course: null, open: {}, mode: 'visit', holder: null };
 
   function getJSON(u) {
     if (!window.fetch) return Promise.resolve(null);
@@ -186,6 +237,34 @@ footer b{color:var(--dim)}
     });
   }
 
+  function glHtml(g) {
+    var h = '';
+    (g.terms || []).forEach(function (t) {
+      h += '<div class="gt"><b>' + esc(t.term) + '</b>' +
+        (t.hanja ? '<span class="hz">' + esc(t.hanja) + '</span>' : '') +
+        (t.kind ? '<span class="kd">' + esc(t.kind) + '</span>' : '') +
+        '<em>' + esc(t.easy) + '</em>' +
+        (t.where ? '<span class="wh">원문 · ' + esc(t.where) + '</span>' : '') + '</div>';
+    });
+    if (g.summary) h += '<p class="gs">' + esc(g.summary) + '</p>';
+    return h;
+  }
+
+  function eduHtml(ep) {
+    var e = EDU && EDU.episodes && EDU.episodes[ep];
+    if (!e) return '';
+    var q = e.quiz || {};
+    var h = '<div class="edu"><div class="eh">🎓 교사·학생 모드 <span>' + esc(ep) + ' 수업 패키지</span></div>';
+    h += '<p>' + (e.students || []).map(esc).join(' ') + '</p>';
+    h += '<div class="quiz"><div class="qq"><b>퀴즈.</b> ' + esc(q.question || '') + '</div><div class="opts" data-quiz="' + esc(ep) + '">';
+    (q.options || []).forEach(function (o, i) { h += '<button type="button" data-ans="' + (i + 1) + '">' + (i + 1) + '. ' + esc(o) + '</button>'; });
+    h += '</div><div class="ex" id="ex-' + esc(ep.slice(3)) + '" hidden></div><div class="hint">보기를 누르면 정답과 해설이 열립니다.</div></div>';
+    var t = e.teacher_hook || {};
+    if (t.question) h += '<div class="tq"><b>수업 도입 발문.</b> ' + esc(t.question) + (t.context ? ' <span style="color:#9aa88b">' + esc(t.context) + '</span>' : '') + '</div>';
+    h += '</div>';
+    return h;
+  }
+
   function docHtml(id, n) {
     var d = docIdx[id]; if (!d) return '';
     var h = '<div class="doc" id="d-' + esc(id.replace(/[#.]/g, '-')) + '">';
@@ -193,6 +272,11 @@ footer b{color:var(--dim)}
     h += '<p>' + d.e.map(function (s) { return esc(s); }).join(' ') + '</p>';
     if (d.p) h += '<p class="pt">👀 ' + esc(d.p) + '</p>';
     if (d.q) h += '<p class="qk"><b>Q.</b> ' + esc(d.q) + '</p>';
+    var g = GLOS && GLOS.documents && GLOS.documents[id];
+    if (g) {
+      h += '<button type="button" class="glb" data-glb="' + esc(id) + '" aria-expanded="false">📖 어휘·제도 돋보기 · ' + g.terms.length + '개</button>';
+      h += '<div class="glbox" id="gl-' + esc(id.replace(/[#.]/g, '-')) + '">' + glHtml(g) + '</div>';
+    }
     h += '</div>';
     return h;
   }
@@ -220,6 +304,7 @@ footer b{color:var(--dim)}
       if (en.c) h += '<p class="cap">' + esc(en.c) + '</p>';
       h += '<p class="cap" style="margin-top:6px">Document notes below stay in Korean (draft, unreviewed).</p></div>';
     }
+    if (state.mode === 'class') h += eduHtml(ep);
     h += docHtml(ds[0], 1);
     if (ds.length > 1) {
       h += '<div class="docs">' + ds.slice(1).map(function (id, i) { return docHtml(id, i + 2); }).join('') + '</div>';
@@ -237,6 +322,7 @@ footer b{color:var(--dim)}
   function visibleEps() {
     var q = state.q.trim().toLowerCase();
     return Object.keys(DOC.episodes).sort(function (a, b) { return (+a.slice(3)) - (+b.slice(3)); }).filter(function (ep) {
+      if (state.holder && (DOC.episodes[ep] || {}).holder !== state.holder) return false;
       if (state.tag && tagsOf(ep).indexOf(state.tag) < 0) return false;
       if (!matches(ep, q)) return false;
       return docsOf(ep, state.tag).length > 0;
@@ -245,17 +331,21 @@ footer b{color:var(--dim)}
 
   function render() {
     var eps = visibleEps();
+    renderRepo();
     $('grid').innerHTML = eps.map(cardHtml).join('');
     $('empty').hidden = eps.length > 0;
     var docs = 0;
     eps.forEach(function (ep) { docs += docsOf(ep, state.tag).length; });
-    $('counts').textContent = (state.tag ? '「' + state.tag + '」 ' : '') + eps.length + '편 · 문서 ' + docs + '건';
+    $('counts').textContent = (state.holder ? '「' + state.holder + '」 ' : (state.tag ? '「' + state.tag + '」 ' : '')) + eps.length + '편 · 문서 ' + docs + '건';
     $('meta').innerHTML = [
       '문서 <b>' + (DOC.meta.documents || 726) + '</b>건 전수 해설',
       '편 <b>' + (typeof DOC.meta.episodes === 'object' ? Object.keys(DOC.meta.episodes).length : (DOC.meta.episodes || 200)) + '</b>',
       '일상 태그 <b>22</b>종',
       '테마 코스 <b>' + ((CO.courses || []).length) + '</b>선',
-      state.lang === 'en' ? 'English exhibit text <b>200</b>편' : 'KO/EN 전환'
+      '수업 패키지 <b>' + (EDU ? Object.keys(EDU.episodes || {}).length : 0) + '</b>편',
+      '소장처 브리핑 <b>' + (REPO ? Object.keys(REPO.collections || {}).length : 0) + '</b>곳',
+      '어휘·제도 <b>' + (GLOS ? Object.keys(GLOS.documents || {}).length : 0) + '</b>건',
+      state.lang === 'en' ? 'English exhibit text <b>200</b>편' : (state.mode === 'class' ? '🎓 교사·학생 모드 <b>켜짐</b>' : 'KO/EN 전환')
     ].map(function (s) { return '<span>' + s + '</span>'; }).join('');
     bind();
   }
@@ -275,6 +365,78 @@ footer b{color:var(--dim)}
     $('grid').querySelectorAll('[data-lang]').forEach(function (b) {
       b.addEventListener('click', function () { setLang(state.lang === 'en' ? 'ko' : 'en'); });
     });
+    $('grid').querySelectorAll('[data-ans]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var wrap = b.parentNode, ep = wrap.getAttribute('data-quiz');
+        var q = ((EDU && EDU.episodes && EDU.episodes[ep]) || {}).quiz || {};
+        var pick = +b.getAttribute('data-ans');
+        wrap.querySelectorAll('[data-ans]').forEach(function (x) {
+          var n = +x.getAttribute('data-ans');
+          x.classList.toggle('right', n === q.answer);
+          x.classList.toggle('wrong', n === pick && pick !== q.answer);
+        });
+        var ex = document.getElementById('ex-' + ep.slice(3));
+        if (ex) {
+          ex.hidden = false;
+          ex.innerHTML = '<b>' + (pick === q.answer ? '정답입니다.' : '정답은 ' + q.answer + '번입니다.') + '</b> ' + esc(q.explanation || '');
+        }
+      });
+    });
+    $('grid').querySelectorAll('[data-glb]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var box = document.getElementById('gl-' + b.getAttribute('data-glb').replace(/[#.]/g, '-'));
+        if (!box) return;
+        var on = box.classList.toggle('on');
+        b.setAttribute('aria-expanded', String(on));
+      });
+    });
+  }
+
+  function paintRepos() {
+    var box = $('repos'); if (!box) return;
+    var C = (REPO && REPO.collections) || {};
+    var keys = Object.keys(C);
+    if (!keys.length) { box.innerHTML = '<p class="empty" style="padding:8px 2px;font-size:12.5px">소장처 브리핑을 불러오는 중…</p>'; return; }
+    box.innerHTML = keys.map(function (k) {
+      var r = C[k];
+      return '<button type="button" data-repo="' + esc(k) + '" aria-pressed="' + (state.holder === k) + '"><b>' + esc(k) + '</b><span>' + esc(r.region || '') + ' · 편 ' + r.episodes + ' · 문서 ' + r.docs + '</span></button>';
+    }).join('');
+    box.querySelectorAll('[data-repo]').forEach(function (b) {
+      b.addEventListener('click', function () { setHolder(b.getAttribute('data-repo')); });
+    });
+  }
+
+  function renderRepo() {
+    var box = $('repoCard'); if (!box) return;
+    var r = state.holder && REPO && REPO.collections && REPO.collections[state.holder];
+    if (!r) { box.classList.remove('on'); box.innerHTML = ''; return; }
+    var h = '<div class="rh"><span class="rk">' + esc(r.kind || '소장처') + (r.region ? ' · ' + esc(r.region) : '') + '</span><button type="button" class="rx" id="repoClose">닫기 ✕</button></div>';
+    h += '<h2>' + esc(r.collection) + '</h2>';
+    h += '<p class="rs">편 ' + r.episodes + ' · 문서 ' + r.docs + '건' + (r.signature && r.signature.title ? ' · 대표 문서 <b>' + esc(r.signature.title) + '</b>' : '') + '</p>';
+    var intro = (state.lang === 'en' && r.intro_en && r.intro_en.length) ? r.intro_en : r.intro_ko;
+    h += '<div class="rl' + (state.lang === 'en' ? ' en' : '') + '">' + (intro || []).map(esc).join(' ') + '</div>';
+    if (r.highlights && r.highlights.length) {
+      h += '<div class="rh2">대표 관람 포인트</div><ul>' + r.highlights.map(function (x) {
+        return '<li><b>' + esc(x.title) + '</b> — ' + esc(x.detail) + '</li>';
+      }).join('') + '</ul>';
+    }
+    if (r.note) h += '<p class="rs" style="margin-top:10px">' + esc(r.note) + '</p>';
+    box.innerHTML = h; box.classList.add('on');
+    var x = $('repoClose'); if (x) x.addEventListener('click', function () { setHolder(null); });
+  }
+
+  function setHolder(k) {
+    state.holder = (state.holder === k) ? null : k;
+    paintRepos(); render();
+    if (history.replaceState) history.replaceState(null, '', qs() ? '?' + qs() : location.pathname);
+    if (state.holder && $('repoCard').scrollIntoView) $('repoCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function setMode(on) {
+    state.mode = on ? 'class' : 'visit';
+    $('btnMode').setAttribute('aria-pressed', String(on));
+    render();
+    if (history.replaceState) history.replaceState(null, '', qs() ? '?' + qs() : location.pathname);
   }
 
   function setTag(t) {
@@ -307,6 +469,8 @@ footer b{color:var(--dim)}
     if (state.tag) p.push('tag=' + encodeURIComponent(state.tag));
     if (state.q) p.push('q=' + encodeURIComponent(state.q));
     if (state.lang === 'en') p.push('lang=en');
+    if (state.mode === 'class') p.push('mode=class');
+    if (state.holder) p.push('holder=' + encodeURIComponent(state.holder));
     if (state.course) p.push('course=' + encodeURIComponent(state.course.slug));
     return p.join('&');
   }
@@ -377,9 +541,11 @@ footer b{color:var(--dim)}
     if (hash.indexOf('=') > 0) { new URLSearchParams(hash).forEach(function (v, k) { if (!params.get(k)) params.set(k, v); }); }
     if (params.get('lang') === 'en') state.lang = 'en';
     Promise.all([
-      getJSON('data/opus55_docent.json?v=20261205b'), getJSON('data/opus55_en.json?v=20261205b'), getJSON('data/opus55_courses.json?v=20261205b')
+      getJSON('data/opus55_docent.json?v=20261205c'), getJSON('data/opus55_en.json?v=20261205c'), getJSON('data/opus55_courses.json?v=20261205c'),
+      getJSON('data/opus55_edu.json?v=20261205c'), getJSON('data/opus55_repos.json?v=20261205c'), getJSON('data/opus55_glossary.json?v=20261205c')
     ]).then(function (res) {
       DOC = res[0]; EN = res[1] || { episodes: {} }; CO = res[2] || { courses: [] };
+      EDU = res[3] || null; REPO = res[4] || null; GLOS = res[5] || null;
       if (!DOC || !DOC.documents) {
         $('counts').textContent = '해설 데이터를 불러오지 못했습니다';
         $('grid').innerHTML = '<p class="empty">data/opus55_docent.json을 불러오지 못했습니다. <a href="data/opus55_docent.json">JSON으로 보기</a></p>';
@@ -392,6 +558,9 @@ footer b{color:var(--dim)}
       DOC.meta.tag_counts = {}; order.forEach(function (t) { if (tc[t]) DOC.meta.tag_counts[t] = tc[t]; });
       paintTags();
       renderCourses();
+      paintRepos();
+      if (params.get('mode') === 'class') { state.mode = 'class'; $('btnMode').setAttribute('aria-pressed', 'true'); }
+      if (params.get('holder')) state.holder = params.get('holder');
       if (params.get('tag')) state.tag = params.get('tag');
       if (params.get('q')) { state.q = params.get('q'); $('q').value = state.q; }
       setLang(state.lang);
@@ -405,6 +574,7 @@ footer b{color:var(--dim)}
     });
     $('btnKo').addEventListener('click', function () { setLang('ko'); });
     $('btnEn').addEventListener('click', function () { setLang('en'); });
+    $('btnMode').addEventListener('click', function () { setMode(state.mode !== 'class'); });
     var t = null;
     $('q').addEventListener('input', function (e) {
       clearTimeout(t);
