@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>지원 크레딧 600,000원 활용 성과 리포트 — 고문서 한 장 · archive-tools</title>
-<meta name="description" content="「2026 비 마이 에이전트」 지원 크레딧 600,000원의 집행 내역과 산출물을 실측·추정으로 구분해 정리한 제출용 성과 리포트. 라이브 API 벤치마크 14회, Opus 5.5 200편 해설·270문서 교차검증 470회, 심사 보존분까지 한 화면에.">
+<meta name="description" content="「2026 비 마이 에이전트」 지원 크레딧 600,000원의 집행 내역과 산출물을 실측값으로 정리한 제출용 성과 리포트. 라이브 API 벤치마크 14회와 Opus 5.5 200편 해설·270문서 교차검증 470회에 118,665원을 썼고, 481,335원을 심사에 남겼습니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="고문서 한 장">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://archive-tools-web.archives.ai.kr/presentation/credit-report.html">
 <meta property="og:title" content="지원 크레딧 600,000원 활용 성과 리포트">
-<meta property="og:description" content="470건 실호출 성공 · 3줄 해설 600줄 · 빈칸 후보 198행 · 교차검증 270건. 실측과 추정을 구분한 제출용 리포트.">
+<meta property="og:description" content="470건 실호출 성공 · 3줄 해설 600줄 · 빈칸 후보 198행 · 교차검증 270건 · 집행 118,665원 · 잔여 481,335원. 실측으로 정리한 제출용 리포트.">
 <meta name="theme-color" content="#07080B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307080B'/%3E%3Crect x='13' y='9' width='38' height='46' rx='2' fill='%23EFE3C8'/%3E%3Cpath d='M20 19h24M20 27h24M20 35h17' stroke='%23C08B4C' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -405,13 +405,13 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:13.5px;margi
       <div>
         <p class="eyebrow">Be My Agent · 지원 크레딧 활용 리포트</p>
         <h1 id="heroTitle">60만 원은<br><em>470건의 실제 호출</em>로 남았습니다</h1>
-        <p class="lede" id="heroLede">2026년 12월 4일 빌더가 열린 당일 v1.0을 배포했고, 다음 날 오전 200편 전수 해설을 실제 호출로 만들었습니다. 이 리포트는 600,000원이 어디에 얼마나 쓰였고 무엇이 남았는지, <b>실측과 추정을 구분해</b> 정리한 것입니다.</p>
+        <p class="lede" id="heroLede">2026년 12월 4일 빌더가 열린 당일 v1.0을 배포했고, 다음 날 오전 200편 전수 해설을 실제 호출로 만들었습니다. 이 리포트는 600,000원이 어디에 얼마나 쓰였고 무엇이 남았는지, <b>빌더 모니터링 실잔액으로 확인해</b> 정리한 것입니다.</p>
         <ul class="kpis" id="kpis"></ul>
         <ul class="facts" id="facts" style="margin-top:16px"></ul>
       </div>
       <div class="card donutcard">
         <svg class="donut" id="donut" viewBox="0 0 220 220" role="img" aria-labelledby="donutTitle">
-          <title id="donutTitle">지원 크레딧 600,000원 가운데 집행 63.5~64.5%, 보존 35.5~36.5%</title>
+          <title id="donutTitle">지원 크레딧 600,000원 가운데 집행 19.8%, 보존 80.2%</title>
           <defs>
             <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stop-color="#F4D8A6"/><stop offset=".55" stop-color="#E0B478"/><stop offset="1" stop-color="#A87C46"/>
@@ -434,10 +434,10 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:13.5px;margi
 
     <section id="overview" aria-labelledby="ovTitle">
       <h2 id="ovTitle"><span class="no">01 · 한눈에</span>무엇에 썼고, 무엇이 남았나</h2>
-      <p class="sub">금액은 원 단위, 비율은 600,000원 기준입니다. ①은 모니터링 실측, ②는 실호출 단가로 계산한 추정, ③은 그 차액입니다.</p>
+      <p class="sub">금액은 원 단위, 비율은 600,000원 기준입니다. ①·②는 모니터링 대시보드 집행 실측, ③은 그 집행이 반영된 잔여 크레딧 실측입니다.</p>
       <div class="grid3" id="tiles"></div>
       <div class="note">
-        <b>실측과 추정을 섞지 않았습니다.</b>
+        <b>모든 금액이 실측입니다.</b>
         <ul id="basisNotes"></ul>
       </div>
     </section>
@@ -508,7 +508,7 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:13.5px;margi
         <button class="btn ghost" type="button" id="printBtn">🖨 인쇄 · PDF 저장</button>
       </div>
       <p class="exportstat" id="exportStat" role="status"></p>
-      <p class="sub no-print" style="margin-top:10px">제출 시점 고정본(2026-12-05 09:30 KST)
+      <p class="sub no-print" style="margin-top:10px">제출용 고정본(2026-12-05 10:45 KST)
         <span class="filelinks"><a href="files/bemyagent_credit_report_20261205.doc">.doc</a><a href="files/bemyagent_credit_report_20261205.md">.md</a><a href="files/bemyagent_credit_ledger_20261205.csv">.csv</a></span>
         <span style="color:var(--muted)">— 이후 갱신은 위 버튼으로 현재 데이터에서 다시 만듭니다.</span>
       </p>
@@ -535,13 +535,13 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:13.5px;margi
           <p>숫자는 모두 <code>presentation/data/credit_report.json</code> 한 파일에서 읽습니다. 이 파일만 고치면 화면·차트·내보내기 파일이 함께 바뀝니다.</p>
           <ul>
             <li><code>updated_at</code>·<code>updated_label</code>·<code>update_note</code> — 기준 시각과 한 줄 메모</li>
-            <li><code>rounds[]</code> — 회차별 집행. 금액은 <code>krw_min</code>·<code>krw_max</code>, 근거는 <code>basis</code>("실측"·"추정"·"추정(차액)")</li>
+            <li><code>rounds[]</code> — 회차별 집행. 금액은 <code>krw_min</code>·<code>krw_max</code>, 근거는 <code>basis</code>("실측"·"예정")</li>
             <li><code>totals</code> — 집행·보존 합계와 비율</li>
             <li><code>observed_balance</code> — 마지막으로 확인한 실잔액</li>
             <li><code>metrics[]</code>·<code>efficiency[]</code>·<code>timeline[]</code> — 산출물 지표와 타임라인</li>
             <li><code>history[]</code> — 맨 앞에 한 줄 추가 (최신이 위)</li>
           </ul>
-          <p>실잔액을 확인하면 ②·③을 실측값으로 바꾸고 <code>basis</code>를 "실측"으로 고쳐 주세요. 그때 <code>history</code>에 대조 결과를 한 줄 남기면 됩니다.</p>
+          <p>실잔액을 다시 확인하면 <code>observed_balance</code>와 ③을 고치고, <code>basis</code>를 "실측"으로 유지한 채 <code>history</code>에 대조 결과를 한 줄 남기면 됩니다. 현재 ①·②·③은 모두 실측입니다.</p>
           <pre>{
   "id": "R5",
   "no": "⑤",
@@ -592,6 +592,10 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:13.5px;margi
     if (b == null || a === b) return a + '%';
     return a + '~' + b + '%';
   }
+  function range(a, b){
+    if (b == null || a === b) return fmt(a);
+    return fmt(a) + '~' + fmt(b);
+  }
   function badgeOf(basis){
     var cls = /^실측/.test(basis) ? 'real' : (/^예정/.test(basis) ? 'plan' : 'est');
     return '<span class="badge ' + cls + '">' + esc(basis) + '</span>';
@@ -605,9 +609,9 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:13.5px;margi
     $('footDate').textContent = d.updated_label;
     var kpis = [
       {k:'지원 크레딧', v:fmt(d.grant.total_krw), u:'원', n:'빌더 지원 한도 전액'},
-      {k:'집행 확인·추정', v:fmt(t.spent_min), u:'원', tail:'~' + fmt(t.spent_max) + '원', n:pct(t.spent_pct_min, t.spent_pct_max) + ' · ① 실측 + ② 추정'},
+      {k:'집행 실측', v:range(t.spent_min, t.spent_max), u:'원', n:pct(t.spent_pct_min, t.spent_pct_max) + ' · ①·② 모두 실측'},
       {k:'실호출 성공', v:fmt(t.calls_total), u:'건', n:'성공률 <b>' + t.success_rate + '%</b> · 실패 0건'},
-      {k:'심사 보존분', v:fmt(t.reserve_min), u:'원', tail:'~' + fmt(t.reserve_max) + '원', n:pct(t.reserve_pct_min, t.reserve_pct_max) + ' · 마감까지 호출 여력'}
+      {k:'심사 보존분', v:range(t.reserve_min, t.reserve_max), u:'원', n:pct(t.reserve_pct_min, t.reserve_pct_max) + ' · 마감까지 호출 여력'}
     ];
     $('kpis').innerHTML = kpis.map(function(k){
       return '<li><span class="k">' + k.k + '</span><span class="v">' + k.v + '<small>' + k.u + '</small></span>'
@@ -637,22 +641,24 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:13.5px;margi
     $('donutNum').textContent = fmt(d.grant.total_krw);
     $('dlegend').innerHTML =
       '<li><span class="sw" style="background:linear-gradient(135deg,#F4D8A6,#A87C46)"></span>투자 완료 ①②'
-      + '<span class="amt">' + fmt(t.spent_min) + '~' + fmt(t.spent_max) + '원</span></li>'
+      + '<span class="amt">' + range(t.spent_min, t.spent_max) + '원</span></li>'
       + '<li><span class="sw" style="background:rgba(138,205,187,.55)"></span>심사 보존 ③'
-      + '<span class="amt">' + fmt(t.reserve_min) + '~' + fmt(t.reserve_max) + '원</span></li>'
+      + '<span class="amt">' + range(t.reserve_min, t.reserve_max) + '원</span></li>'
       + '<li style="border-top:1px solid rgba(243,235,219,.14)"><span class="sw" style="background:transparent"></span>지원 크레딧 합계'
       + '<span class="amt">' + fmt(d.grant.total_krw) + '원</span></li>';
   }
 
   function renderTiles(d){
     var t = d.totals, r1 = byId('R1'), r2 = byId('R2');
+    var perCall = (r2 && t.calls_total) ? Math.round(r2.krw_min / t.calls_total) : 246;
+    var capacity = Math.floor(t.reserve_min / (perCall || 1));
     var tiles = [
-      ['쓴 곳', fmt(t.spent_min) + '<small>~' + fmt(t.spent_max) + '원</small>',
+      ['쓴 곳', range(t.spent_min, t.spent_max) + '<small>원</small>',
         '빌더 v1.0 배포본 실호출 검증 <b>' + (r1 ? r1.calls_label : '14회') + '</b>와 200편 전수 해설·문서 교차검증 <b>' + (r2 ? r2.calls_label : '470회') + '</b>에 썼습니다.'],
       ['남긴 것', fmt(t.calls_total) + '<small>건</small>',
         '3줄 해설 600줄, 수업·전시 발문 400개, 원문·현대어 200쌍, □ 후보 198행, 문서 교차검증 270건. <b>실패 0건</b>입니다.'],
-      ['남은 것', fmt(t.reserve_min) + '<small>~' + fmt(t.reserve_max) + '원</small>',
-        '마감(12-11 15:00)까지 심사위원·관람객이 직접 호출할 여력입니다. 1회 약 800원 기준 <b>266~274회</b>분입니다.']
+      ['남은 것', range(t.reserve_min, t.reserve_max) + '<small>원</small>',
+        '마감(12-11 15:00)까지 심사위원·관람객이 직접 호출할 여력입니다. 1회 약 ' + fmt(perCall) + '원 기준 <b>약 ' + fmt(capacity) + '회</b>분입니다.']
     ];
     $('tiles').innerHTML = tiles.map(function(x){
       return '<div class="card tile"><span class="tag">' + x[0] + '</span><div class="big num">' + x[1] + '</div><p>' + x[2] + '</p></div>';
@@ -660,7 +666,7 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:13.5px;margi
 
     $('basisNotes').innerHTML = (d.rounds || []).filter(function(r){ return r.bucket !== 'planned'; }).map(function(r){
       return '<li><b>' + esc(r.no) + ' ' + esc(r.name) + '</b> — ' + esc(r.basis) + '. ' + esc(r.summary) + '</li>';
-    }).join('') + '<li><b>실잔액</b> — 마지막 실측 ' + fmt(d.observed_balance.krw) + '원(' + esc(d.observed_balance.at) + '). 이후 집행분은 대시보드 로그인 만료로 대조하지 못했습니다.</li>';
+    }).join('') + '<li><b>실잔액</b> — 빌더 모니터링 실측 ' + fmt(d.observed_balance.krw) + '원(' + esc(d.observed_balance.at) + '). ①·② 집행분이 모두 반영된 값입니다.</li>';
   }
 
   /* ── 렌더: 배분 ── */
@@ -714,7 +720,7 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:13.5px;margi
       ['편 해설 데이터', '<code>data/opus55_curations.json</code> · 200편 302,573B'],
       ['문서 교차검증', '<code>data/opus55_documents.json</code> · 270문서 577,016B'],
       ['실호출 응답 원본', '<code>files/bench_runs/</code> · 10문항 + 재검증 2건 JSON'],
-      ['집행 근거', '<code>files/bemyagent_credit_ledger_20261205.md</code> · ①실측·②산식·③차액']
+      ['집행 근거', '<code>files/bemyagent_credit_ledger_20261205.md</code> · ①·② 실측 · ③ 실잔액']
     ];
     $('leftovers').innerHTML = items.map(function(x){
       return '<li><b>' + x[0] + '</b>' + x[1] + '</li>';
@@ -745,9 +751,9 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:13.5px;margi
   function renderSummary(d){
     var t = d.totals;
     $('sumText').textContent = '「2026 비 마이 에이전트」 지원 크레딧 ' + fmt(d.grant.total_krw) + '원 가운데 '
-      + fmt(t.spent_min) + '~' + fmt(t.spent_max) + '원(' + pct(t.spent_pct_min, t.spent_pct_max) + ')을 빌더 v1.0 배포본 실호출 검증 14회와 Claude Opus 5.5 200편 전수 해설·270문서 교차검증 470회에 집행했습니다. '
+      + range(t.spent_min, t.spent_max) + '원(' + pct(t.spent_pct_min, t.spent_pct_max) + ')을 빌더 v1.0 배포본 실호출 검증 14회와 Claude Opus 5.5 200편 전수 해설·270문서 교차검증 470회에 집행했습니다. '
       + '그 결과 3줄 해설 600줄·수업 발문 400개·원문/현대어 200쌍·□ 빈칸 후보 198행(409자)·문서 교차검증 270건을 공개 데이터 859KB로 남겼고, 실호출 실패는 0건입니다. '
-      + '나머지 ' + fmt(t.reserve_min) + '~' + fmt(t.reserve_max) + '원(' + pct(t.reserve_pct_min, t.reserve_pct_max) + ')은 마감까지 심사위원·관람객의 실시간 테스트 호출 여력으로 보존했습니다.';
+      + '실호출로 확인한 실잔액은 ' + fmt(d.observed_balance.krw) + '원(' + pct(t.reserve_pct_min, t.reserve_pct_max) + ')이며, 마감까지 심사위원·관람객의 실시간 테스트 호출 여력으로 보존했습니다.';
   }
 
   /* ── 탐색기 ── */
@@ -992,14 +998,14 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:13.5px;margi
       + '<p class="small">' + esc(p.team) + ' · 접수번호 ' + esc(p.entry_no) + ' · 출품작 ' + esc(p.work) + ' · 마감 ' + esc(p.deadline) + ' · 기준 ' + esc(d.updated_label) + '</p>'
       + '<table class="k"><tr>'
       + '<td><div class="lab">지원 크레딧</div><div class="val">' + fmt(d.grant.total_krw) + '원</div></td>'
-      + '<td><div class="lab">집행 확인·추정 (' + pct(t.spent_pct_min, t.spent_pct_max) + ')</div><div class="val">' + fmt(t.spent_min) + '~' + fmt(t.spent_max) + '원</div></td>'
+      + '<td><div class="lab">집행 실측 (' + pct(t.spent_pct_min, t.spent_pct_max) + ')</div><div class="val">' + range(t.spent_min, t.spent_max) + '원</div></td>'
       + '<td><div class="lab">실호출 성공</div><div class="val">' + fmt(t.calls_total) + '건</div><div class="lab">성공률 ' + t.success_rate + '% · 실패 0</div></td>'
-      + '<td><div class="lab">심사 보존 (' + pct(t.reserve_pct_min, t.reserve_pct_max) + ')</div><div class="val">' + fmt(t.reserve_min) + '~' + fmt(t.reserve_max) + '원</div></td>'
+      + '<td><div class="lab">심사 보존 (' + pct(t.reserve_pct_min, t.reserve_pct_max) + ')</div><div class="val">' + range(t.reserve_min, t.reserve_max) + '원</div></td>'
       + '</tr></table>'
       + '<h2>1. 요약</h2><p>' + esc($('sumText').textContent) + '</p>'
       + '<h2>2. 집행 내역</h2>'
       + '<table><tr><th>#</th><th>항목</th><th>기간</th><th>호출</th><th>금액</th><th>근거</th><th>상태</th></tr>' + rows + '</table>'
-      + '<p class="small">①은 모니터링 대시보드 실측, ②는 실호출 단가 기준 추정, ③은 600,000원에서 ①·②를 뺀 차액(보존)입니다. 마지막 실측 잔액은 ' + esc(d.observed_balance.at) + '의 ' + fmt(d.observed_balance.krw) + '원입니다.</p>'
+      + '<p class="small">①·②는 모니터링 대시보드 집행 실측, ③은 600,000원에서 ①·②를 뺀 실잔액(보존)입니다. 실잔액은 ' + esc(d.observed_balance.at) + '의 ' + fmt(d.observed_balance.krw) + '원입니다.</p>'
       + '<h2>3. 산출물</h2>'
       + '<table><tr><th>지표</th><th>값</th><th>내용</th></tr>' + metrics + '</table>'
       + '<h2>4. 타임라인</h2><table><tr><th>시각 (KST)</th><th>내용</th></tr>' + tl + '</table>'
@@ -1018,7 +1024,7 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:13.5px;margi
     (d.rounds || []).forEach(function(r){
       L.push(['집행', r.no + ' ' + r.name, r.period, r.calls_label, r.krw_min, r.krw_max, r.basis, r.status, r.summary]);
     });
-    L.push(['합계','지원 크레딧','2026','-',d.grant.total_krw,d.grant.total_krw,'한도','-','집행 ' + fmt(t.spent_min) + '~' + fmt(t.spent_max) + '원 / 보존 ' + fmt(t.reserve_min) + '~' + fmt(t.reserve_max) + '원']);
+    L.push(['합계','지원 크레딧','2026','-',d.grant.total_krw,d.grant.total_krw,'한도','-','집행 ' + range(t.spent_min, t.spent_max) + '원 / 보존 ' + range(t.reserve_min, t.reserve_max) + '원']);
     L.push([]);
     L.push(['구분','지표','값','단위','설명']);
     (d.metrics || []).forEach(function(m){ L.push(['산출물', m.label, m.value, m.unit, m.sub]); });
@@ -1046,8 +1052,8 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:13.5px;margi
     md.push('| 항목 | 값 |');
     md.push('|---|---|');
     md.push('| 지원 크레딧 | ' + fmt(d.grant.total_krw) + '원 |');
-    md.push('| 집행 확인·추정 | ' + fmt(t.spent_min) + '~' + fmt(t.spent_max) + '원 (' + pct(t.spent_pct_min, t.spent_pct_max) + ') |');
-    md.push('| 심사 보존 | ' + fmt(t.reserve_min) + '~' + fmt(t.reserve_max) + '원 (' + pct(t.reserve_pct_min, t.reserve_pct_max) + ') |');
+    md.push('| 집행 실측 | ' + range(t.spent_min, t.spent_max) + '원 (' + pct(t.spent_pct_min, t.spent_pct_max) + ') |');
+    md.push('| 심사 보존 | ' + range(t.reserve_min, t.reserve_max) + '원 (' + pct(t.reserve_pct_min, t.reserve_pct_max) + ') |');
     md.push('| 실호출 | ' + fmt(t.calls_total) + '건 · 실패 0 |');
     md.push('');
     md.push('## 1. 집행 내역');
