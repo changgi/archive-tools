@@ -18,7 +18,7 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
 .bar{position:sticky;top:0;z-index:30;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 18px;background:#16130ff2;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
-.bar h1{font-size:17px;margin:0;font-family:'Noto Serif KR',serif;letter-spacing:.01em}
+.bar h1{font-size:clamp(19px,2.2vw,28px);line-height:1.15;margin:0;font-family:'Noto Serif KR',serif;letter-spacing:.01em}
 .bar h1 em{color:var(--gold);font-style:normal}
 .bar .n{font-size:12.5px;color:var(--dim)}
 .bar .sp{flex:1}
@@ -29,8 +29,8 @@ a{color:inherit}
 .lang button{font:inherit;font-size:12.5px;background:var(--card2);color:var(--dim);border:0;padding:5px 11px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--gold);color:#1a150e;font-weight:700}
 .wrap{display:grid;grid-template-columns:296px minmax(0,1fr);gap:0;align-items:start}
-#rail{position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto;border-right:1px solid var(--line);padding:14px 14px 40px}
-#rail h2{font-size:12px;letter-spacing:.14em;color:var(--gold);margin:16px 2px 8px;font-weight:700}
+#rail{position:sticky;top:var(--barh,57px);height:calc(100vh - var(--barh,57px));overflow:auto;border-right:1px solid var(--line);padding:14px 14px 40px}
+#rail h2{font-size:18px;letter-spacing:.04em;color:var(--gold);margin:16px 2px 8px;font-weight:700}
 #rail h2:first-child{margin-top:0}
 #q{width:100%;font:inherit;font-size:14px;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:19px;padding:8px 13px}
 #q::placeholder{color:#7d7462}
@@ -47,12 +47,12 @@ a{color:inherit}
 .clist b{display:block;font-size:13.5px;font-weight:600}
 .clist span{display:block;font-size:11.5px;color:var(--dim);margin-top:2px}
 main{padding:18px 20px 80px;min-width:0}
-.lead{max-width:70em;margin:0 0 16px;color:#cfc3ab;font-size:14.5px;line-height:1.75}
+.lead{max-width:70em;margin:0 0 16px;color:#cfc3ab;font-size:16px;line-height:1.8}
 .lead b{color:var(--gold2)}
 .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--dim);margin:0 0 18px}
 .meta span{border:1px solid var(--line);border-radius:13px;padding:3px 10px;background:#1b1710}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:14px}
-.ec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;display:flex;flex-direction:column;gap:9px;scroll-margin-top:70px}
+.ec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;display:flex;flex-direction:column;gap:9px;scroll-margin-top:calc(var(--barh,57px) + 14px)}
 .ec:target,.ec.hl{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
 .ec .top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .ec .ep{font-size:12px;color:var(--gold);letter-spacing:.06em;font-weight:700}
@@ -62,9 +62,9 @@ main{padding:18px 20px 80px;min-width:0}
 .ec .tg button{font-size:11.5px;padding:3px 9px;min-height:24px;border-radius:11px}
 .doc{border-top:1px dashed #352c1f;padding-top:9px;margin-top:2px}
 .doc .dt{font-size:13px;color:var(--gold2);font-weight:600;line-height:1.5}
-.doc p{font-size:14px;line-height:1.78;color:#ded3bd;margin:5px 0}
-.doc .pt{color:#cdbfa2;font-size:13.5px;background:#221c13;border-left:2px solid var(--gold);padding:6px 10px;border-radius:0 8px 8px 0}
-.doc .qk{color:var(--dim);font-size:13px}
+.doc p{font-size:15px;line-height:1.8;color:#ded3bd;margin:6px 0}
+.doc .pt{color:#cdbfa2;font-size:15px;background:#221c13;border-left:2px solid var(--gold);padding:8px 11px;border-radius:0 8px 8px 0}
+.doc .qk{color:var(--dim);font-size:15px}
 .doc .qk b{color:var(--gold);font-weight:600}
 .en p{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:14.5px;line-height:1.7;color:#e3d8c2}
 .en .cap{font-size:12.5px;color:var(--dim);font-style:italic}
@@ -218,8 +218,16 @@ main{padding:18px 20px 80px;min-width:0}
   #course .cdoc button{flex:1 1 100%}
 }
 .empty{padding:40px 10px;color:var(--dim);font-size:14px}
-footer{border-top:1px solid var(--line);padding:18px 20px 34px;color:#8d8471;font-size:12.5px;line-height:1.7}
+footer{border-top:1px solid var(--line);padding:24px 20px 34px;color:#9b9078;font-size:13.5px;line-height:1.75;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px 28px;align-items:start}
 footer b{color:var(--dim)}
+footer .fh{display:block;font-size:12px;letter-spacing:.14em;color:var(--gold);margin:0 0 8px;font-weight:700}
+footer p{margin:0 0 8px}
+footer .flinks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+footer .flinks a{display:inline-flex;align-items:center;min-height:36px;color:#cfc3ab;text-decoration:none;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
+footer .flinks a:hover{color:var(--gold2);border-bottom-color:var(--gold)}
+footer .fbot{grid-column:1/-1;margin:10px 0 0;padding-top:12px;border-top:1px dashed #352c1f;font-size:12.5px;color:#8d8471}
+footer .fbot a{color:#b9ae95}
 @media (max-width:900px){
   .wrap{grid-template-columns:minmax(0,1fr)}
   #rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding-bottom:16px}
@@ -237,6 +245,23 @@ footer b{color:var(--dim)}
   #wsCard{padding:15px 13px 13px}
   #wsCard h2{font-size:19px}
   .wsbtns button{font-size:13px;padding:9px 12px;flex:1 1 100%}
+}
+/* ── 디자인 17선 보강 — 60fps 전환 · reduced-motion · 390px 44px 터치 (2026-12-05) ── */
+.bar .links a,.bar .links button,.bar .lang button,.modeBtn,.chip,#rail .clist button,
+.ec .acts a,.ec .acts button,.more,.glb,.gmore,.grow a,.grow .gm{
+  transition:border-color .18s cubic-bezier(.2,.8,.2,1),color .18s,background-color .18s,transform .18s,opacity .18s}
+.bar .links a:hover,.modeBtn:hover,.ec .acts a:hover{transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media (max-width:900px){
+  .chip,.ec .tg button,.ec .acts a,.ec .acts button,.more,.glb,.gmore,.modeBtn,input#q,#gq,
+  .bar .links a,.bar .links button,.bar .lang button,#rail .clist button{min-height:44px}
+  .chip,.ec .tg button{min-width:44px}
+  .chip,.ec .tg button,.ec .acts a,.ec .acts button,.glb,.gmore,.modeBtn,
+  .bar .links a,.bar .links button,.bar .lang button{display:inline-flex;align-items:center;justify-content:center}
+  .bar .lang button{padding:0 12px}
+  #rail .clist button{padding-top:12px;padding-bottom:12px}
 }
 @media print{.bar,#rail,#course .x,.ec .acts,.more{display:none}.wrap{display:block}.ec{break-inside:avoid}}
 </style>
@@ -301,8 +326,27 @@ footer b{color:var(--dim)}
 </div>
 
 <footer>
-  <p><b>해설</b>은 Claude Opus 5.5가 빌더 v1.0 에이전트(<code>archive-tools-7cf830</code>)를 통해 <code>curation_item</code>·<code>curation_episode</code>·<code>curation_search</code>를 실제로 호출하며 쓴 초안입니다(문서 726건 · 편 200건 · 코스 20선 = 실호출 946건, 여기에 수업 패키지 200편 · 소장처 브리핑 131곳 · 어휘·제도 420건을 더해 4차 751호출, 실패 0). 판독·번역은 사람 대조 전 초안이며 훼손 글자(□)는 그대로 두었습니다.</p>
-  <p>고문서 이미지: 한국학중앙연구원 한국고문서자료관 소장·제공 — 다시 쓰려면 소장처의 동의가 필요하며, 문제가 있으면 내립니다. 엮은이 Song Chang-gi (chgsong@naver.com · github.com/changgi)</p>
+  <div>
+    <b class="fh">해설과 검증</b>
+    <p><b>해설</b>은 Claude Opus 5.5가 빌더 v1.0 에이전트(<code>archive-tools-7cf830</code>)를 통해 <code>curation_item</code>·<code>curation_episode</code>·<code>curation_search</code>를 실제로 호출하며 쓴 초안입니다(문서 726건 · 편 200건 · 코스 20선 = 실호출 946건, 여기에 수업 패키지 200편 · 소장처 브리핑 131곳 · 어휘·제도 420건을 더해 4차 751호출, 실패 0). 판독·번역은 사람 대조 전 초안이며 훼손 글자(□)는 그대로 두었습니다.</p>
+  </div>
+  <div>
+    <b class="fh">바로 가기</b>
+    <ul class="flinks">
+      <li><a href="index.html">발표 허브 — 세 작품 전체</a></li>
+      <li><a href="lacuna.html">□ 추정 체험관 — curation_lacuna</a></li>
+      <li><a href="credit-report.html">크레딧 600,000원 활용 리포트</a></li>
+      <li><a href="studio.html">1분 체험실 — 도구 13종</a></li>
+      <li><a href="https://github.com/changgi/archive-tools">GitHub 저장소 · MCP 소스</a></li>
+      <li><a href="mailto:chgsong@naver.com">chgsong@naver.com</a></li>
+    </ul>
+  </div>
+  <div>
+    <b class="fh">출처 · 라이선스</b>
+    <p>고문서 이미지: 한국학중앙연구원 한국고문서자료관 소장·제공 — 다시 쓰려면 소장처의 동의가 필요하며, 문제가 있으면 내립니다.</p>
+    <p>코드 MIT License · 콘텐츠는 원 소장처 귀속 · 운영 엔드포인트 <code>archive-tools-mcp.vercel.app/api/mcp</code></p>
+  </div>
+  <p class="fbot">© 2026 송창기 Song Chang-gi · archive-tools v1.0.0 · 엮은이 github.com/changgi · 최종 갱신 2026-12-05</p>
 </footer>
 
 <script>
@@ -1469,7 +1513,13 @@ footer b{color:var(--dim)}
     }
   }
 
+  function syncBarH() {
+    var b = document.querySelector('.bar');
+    if (b) document.documentElement.style.setProperty('--barh', b.offsetHeight + 'px');
+  }
   function boot() {
+    syncBarH();
+    window.addEventListener('resize', syncBarH);
     var params = new URLSearchParams(location.search);
     var hash = (location.hash || '').replace(/^#/, '');
     if (hash.indexOf('=') > 0) { new URLSearchParams(hash).forEach(function (v, k) { if (!params.get(k)) params.set(k, v); }); }

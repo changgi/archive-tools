@@ -72,7 +72,7 @@ h4{font-size:12px;font-weight:600;font-family:var(--mono);letter-spacing:.14em;t
 p{margin:0 0 12px}
 .lede{max-width:70ch;color:var(--paper-2);font-size:clamp(13.5px,1.6vw,15.5px);margin:0 0 18px}
 .lede b{color:var(--paper);font-weight:600}
-.sub{color:var(--muted);font-size:13px;max-width:74ch}
+.sub{color:var(--muted);font-size:15px;max-width:74ch;line-height:1.72}
 /* 문단·표·출처 속 인라인 링크 — 손가락으로 누를 수 있는 높이(24px) 확보 */
 .sub a,#sources a,footer p a,td a{display:inline-block;min-height:24px;padding:3px 5px;line-height:1.5;
   border-radius:3px;vertical-align:middle}
@@ -127,10 +127,10 @@ p{margin:0 0 12px}
 .tile .tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;color:var(--gold);text-transform:uppercase}
 .tile .big{font-family:var(--mono);font-size:clamp(24px,3.2vw,32px);font-weight:600;line-height:1.2;margin:8px 0 2px}
 .tile .big small{font-size:max(11px,.46em);font-weight:400;color:var(--paper-2);margin-left:3px}
-.tile p{font-size:12.8px;color:var(--paper-2);margin:8px 0 0;line-height:1.65}
+.tile p{font-size:15px;color:var(--paper-2);margin:8px 0 0;line-height:1.7}
 .tile p b{color:var(--paper)}
 .note{margin:16px 0 0;padding:15px 17px;border-left:2px solid var(--gold);border-radius:0 3px 3px 0;
-  background:rgba(224,180,120,.055);font-size:12.8px;color:var(--paper-2)}
+  background:rgba(224,180,120,.055);font-size:15px;line-height:1.72;color:var(--paper-2)}
 .note b{color:var(--gold-l)}
 .note ul{margin:8px 0 0;padding-left:18px}
 .note li{margin:4px 0}
@@ -153,7 +153,7 @@ p{margin:0 0 12px}
 .axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:6px;letter-spacing:.04em}
 
 .tablewrap{overflow-x:auto;margin:20px 0 0;border:1px solid var(--line);border-radius:4px;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:680px}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:680px}
 th,td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(243,235,219,.08)}
 thead th{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);
   background:rgba(224,180,120,.05);border-bottom-color:var(--line);white-space:nowrap}
@@ -170,8 +170,8 @@ td a{text-decoration:underline;text-decoration-color:rgba(224,180,120,.45);text-
 .round .rno{font-family:var(--serif);font-size:22px;color:var(--gold);line-height:1}
 .round .ramt{font-family:var(--mono);font-size:clamp(17px,2.2vw,21px);font-weight:600;letter-spacing:-.01em}
 .round .rper{font-family:var(--mono);font-size:11px;color:var(--muted);margin:1px 0 9px;letter-spacing:.03em}
-.round p{font-size:12.5px;color:var(--paper-2);line-height:1.62;margin:0}
-.round p + p{margin-top:7px;color:var(--muted);font-size:12px}
+.round p{font-size:15px;color:var(--paper-2);line-height:1.68;margin:0}
+.round p + p{margin-top:7px;color:var(--muted);font-size:14px}
 .round .rfoot{margin-top:auto;padding-top:11px;font-size:12px}
 .round.plan{opacity:.82;border-style:dashed}
 
@@ -231,7 +231,7 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),l
 .quote{margin:16px 0 0;padding:14px 16px;border-left:2px solid rgba(138,205,187,.55);background:rgba(138,205,187,.045);border-radius:0 3px 3px 0}
 .quote .han{display:block;font-family:var(--serif);font-size:16px;letter-spacing:.04em;color:var(--paper)}
 .quote .mod{display:block;margin-top:5px;font-size:12.5px;color:var(--paper-2)}
-.qs{margin:0;padding-left:20px;font-size:13px;color:var(--paper-2)}
+.qs{margin:0;padding-left:20px;font-size:15px;line-height:1.7;color:var(--paper-2)}
 .qs li{margin:5px 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
 .chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 11px;border:1px solid var(--line);
@@ -245,7 +245,7 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),l
 .docbox{border:1px solid var(--line);border-radius:3px;padding:15px 16px;background:rgba(0,0,0,.18)}
 .docbox h4{margin-top:0}
 .docbox .meta{font-size:11.5px;color:var(--muted);margin:0 0 8px}
-.docbox p{font-size:12.8px;color:var(--paper-2)}
+.docbox p{font-size:15px;line-height:1.72;color:var(--paper-2)}
 .read{padding:11px 0;border-top:1px dashed rgba(243,235,219,.10)}
 .read:first-of-type{border-top:0}
 .read .lac{font-family:var(--serif);font-size:15px;letter-spacing:.08em}
@@ -269,14 +269,14 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),l
 .summary{margin:18px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.015)}
 .summary .sumhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .summary .sumhead h3{margin:0}
-.summary p{font-size:13px;color:var(--paper-2);margin:10px 0 0;line-height:1.75}
+.summary p{font-size:15px;line-height:1.75;color:var(--paper-2);margin:10px 0 0}
 .hist{margin-top:14px}
 details{border:1px solid var(--line);border-radius:4px;padding:0;margin-top:16px;background:rgba(255,255,255,.012)}
 summary{cursor:pointer;padding:14px 16px;font-size:13.5px;font-weight:600;color:var(--paper-2);list-style:none}
 summary::-webkit-details-marker{display:none}
 summary:before{content:"＋";font-family:var(--mono);color:var(--gold);margin-right:9px}
 details[open] summary:before{content:"－"}
-details .inner{padding:0 16px 16px;font-size:12.8px;color:var(--paper-2)}
+details .inner{padding:0 16px 16px;font-size:15px;line-height:1.72;color:var(--paper-2)}
 details code{font-family:var(--mono);font-size:11.5px;color:var(--gold-l);background:rgba(224,180,120,.07);
   padding:1px 4px;border-radius:2px;overflow-wrap:anywhere}
 details pre{overflow-x:auto;padding:12px;border:1px solid var(--line-2);border-radius:3px;background:rgba(0,0,0,.28);
@@ -284,8 +284,8 @@ details pre{overflow-x:auto;padding:12px;border:1px solid var(--line-2);border-r
 footer{border-top:1px solid var(--line);padding:26px 0 0;margin-top:34px;font-size:12px;color:var(--muted)}
 footer ol{padding-left:18px;margin:8px 0 14px}
 footer li{margin:4px 0;overflow-wrap:anywhere}
-.srcpath{display:block;font-family:var(--mono);font-size:11.5px;color:rgba(243,235,219,.42);margin-top:1px;overflow-wrap:anywhere}
-footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:13.5px;margin:18px 0 0}
+.srcpath{display:block;font-family:var(--mono);font-size:12px;color:rgba(243,235,219,.62);margin-top:1px;overflow-wrap:anywhere}
+footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:15px;line-height:1.75;margin:18px 0 0}
 .print-only{display:none}
 
 @media (max-width:960px){
@@ -325,6 +325,24 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:13.5px;margi
   .tl li{padding-bottom:16px}
 }
 
+/* ── 디자인 17선 보강 — reduced-motion · 44px 터치 · 푸터 내비 (2026-12-05) ── */
+.fnav{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:14px 0 0;font-size:13.5px}
+.fnav a{color:var(--paper-2);display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid rgba(224,180,120,.28)}
+.fnav a:hover{color:var(--gold-l);border-bottom-color:var(--gold)}
+.fbot{margin:6px 0 0;font-size:12.5px;color:var(--muted);border-top:1px dashed rgba(243,235,219,.1);padding-top:12px}
+.navlinks a,.btn,.btn.ghost,.fnav a,footer a,.sub a,#sources a,td a,select,input[type=search],summary{
+  transition:color .18s,border-color .18s,background-color .18s,transform .18s}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media (max-width:640px){
+  .navlinks a,footer a,.sub a,#sources a,td a,.btn,.btn.ghost,select,input[type=search],summary{min-height:44px}
+  .navlinks a{min-width:44px;justify-content:center;padding:0 6px}
+  .filelinks a{min-width:44px;justify-content:center}
+  footer p a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .navlinks a,.fnav a,footer a{display:inline-flex;align-items:center}
+  .btn,.btn.ghost{display:inline-flex;align-items:center;justify-content:center}
+}
 @media print{
   @page{size:A4;margin:15mm 13mm}
   :root{color-scheme:light}
@@ -517,7 +535,7 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:13.5px;margi
       <div class="summary">
         <div class="sumhead">
           <h3>제출용 요약 (3문장)</h3>
-          <button class="btn ghost no-print" type="button" id="copySum" style="min-height:36px;font-size:12px">복사</button>
+          <button class="btn ghost no-print" type="button" id="copySum" style="font-size:12.5px">복사</button>
         </div>
         <p id="sumText"></p>
       </div>
@@ -573,6 +591,15 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:13.5px;margi
     <ol id="methodNotes"></ol>
     <p class="fin">이 리포트의 판독·번역·빈칸 후보는 모두 <b>사람 검토 전 초안</b>입니다(726건 중 검토 0건). □ 후보는 미확정 참고용 가설이며, 전시·수업·인용에 채워 쓰지 마세요.</p>
     <p style="margin-top:14px">기준 <span id="footDate">—</span> · 팀 창기창기 · 「2026 비 마이 에이전트」 접수번호 0381 · <a href="studio.html">체험실</a> · <a href="index.html">처음으로</a></p>
+    <nav class="fnav" aria-label="발표 서브페이지">
+      <a href="index.html">발표 허브</a>
+      <a href="exhibit.html">도슨트 전시관 726건</a>
+      <a href="lacuna.html">□ 추정 체험관</a>
+      <a href="studio.html">1분 체험실 · 도구 13종</a>
+      <a href="https://github.com/changgi/archive-tools">GitHub 저장소</a>
+      <a href="mailto:chgsong@naver.com">chgsong@naver.com</a>
+    </nav>
+    <p class="fbot">© 2026 송창기 Song Chang-gi · archive-tools v1.0.0 · MIT License · 코드 MIT / 콘텐츠는 원 소장처 귀속 · 최종 갱신 2026-12-05</p>
   </footer>
 </div>
 
