@@ -808,7 +808,7 @@ footer b{color:var(--dim)}
     var items = wsItems(), vis = wsVisible().length;
     var h = '<div class="chead"><span class="no">수업용</span><button type="button" class="x" id="wsClose">닫기 ✕</button></div>';
     h += '<h2>📚 수업용 활동지 · 정답지 (.doc)</h2>';
-    h += '<p class="sub">학생용은 <b>원문 · 어휘 빈칸 · 4지선다</b>만 담고 정답을 숨깁니다. 교사용은 같은 순서로 <b>해설 · 발문 · 모범답안</b>을 담습니다. A4 공문서형 워드 파일(WordprocessingML · UTF-8)이라 워드·한글에서 열어 학교 이름만 고쳐 배포할 수 있고, 서버로 보내는 것은 없습니다.</p>';
+    h += '<p class="sub">학생용은 <b>원문 · 어휘 빈칸 · 4지선다</b>만 담고 정답을 숨깁니다. 교사용은 같은 순서로 <b>해설 · 발문 · 모범답안</b>을 담습니다. A4 공문서형 워드 파일(WordprocessingML 2003 · UTF-8 BOM)이라 워드를 비롯한 문서 편집기에서 열어 학교 이름만 고쳐 배포할 수 있고, 서버로 보내는 것은 없습니다.</p>';
     h += '<div class="wsrow" role="group" aria-label="활동지 범위">' +
       '<button type="button" data-wscope="view" aria-pressed="' + (state.ws.scope === 'view') + '">지금 화면 ' + vis + '편</button>' +
       '<button type="button" data-wscope="course" aria-pressed="' + (state.ws.scope === 'course') + '">테마 코스 20선</button></div>';
