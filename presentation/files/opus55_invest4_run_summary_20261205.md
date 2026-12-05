@@ -52,3 +52,18 @@
 - 판독·번역·해설은 사람 대조 전 초안이며 □는 그대로 두었습니다.
 - 퀴즈 정답·해설은 에이전트가 원문·해제를 실제 호출해 근거로 삼았으나, 수업 사용 전 교사 검토가 필요합니다.
 - 소장처 영문 소개는 자연스러운 영어로 쓰였으나 고유명사 로마자 표기는 소장처 공식 표기와 다를 수 있습니다.
+
+## 커밋 (changgi/archive-tools main)
+| SHA | 내용 |
+|---|---|
+| `4505515` | 4차 데이터 3종 + exhibit·studio·gallery-3d·lacuna 연동 + 크레딧 리포트 ④ 반영 |
+| `586c225` | 수업·소장처 해설에서 원문 링크 URL 문장 제거(교사 카드 가독성) |
+| (후속) | 크레딧 리포트 산출물 합계·데이터 용량 표기 교정 |
+
+## 라이브
+- https://archive-tools-web.archives.ai.kr/presentation/exhibit.html?mode=class
+- https://archive-tools-web.archives.ai.kr/presentation/exhibit.html?holder=제주%20어도%20진주강씨%20강익진%20후손가
+- https://archive-tools-web.archives.ai.kr/presentation/studio.html#opus
+- https://archive-tools-web.archives.ai.kr/presentation/gallery-3d.html
+- https://archive-tools-web.archives.ai.kr/presentation/lacuna.html?id=EP.03%231
+- https://archive-tools-web.archives.ai.kr/presentation/credit-report.html
