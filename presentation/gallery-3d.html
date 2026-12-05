@@ -3230,7 +3230,7 @@ window.__g = {
   let n = 0;
   const iv = setInterval(() => {
     const it = ITEMS.filter((x) => String(x.ep) === want)[0];
-    if (it && it.frame) { clearInterval(iv); focusItem(it, { dist: 3.4 }); }
+    if (it && it.frame) { clearInterval(iv); enter(null); setTimeout(() => focusItem(it, { dist: 3.4 }), 120); }
     if (++n > 60) clearInterval(iv);
   }, 250);
 })();
