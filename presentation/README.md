@@ -10,6 +10,7 @@
 | [`archive_tools_3d_presentation.html`](archive_tools_3d_presentation.html) | `3d.html` 로 바로 이동하는 리다이렉트 스텁 — 예전에 배포한 주소를 살려 두기 위한 1 KB 파일(내용은 `3d.html` 하나만 정본) |
 | [`gallery-3d.html`](gallery-3d.html) | **203편 3D 가상 전시관** — 한옥 서원 복도·홀에 203점의 액자, WASD 이동·액자 클릭으로 전시·활동지 연결. 상세 카드의 **「1분 체험실에서 바로 읽기」**가 그 편을 `studio.html?ep=`로 열어 판독·빈칸·카드로 이어 줍니다 |
 | [`deck.html`](deck.html) | PPT 웹 덱 14장 |
+| [`credit-report.html`](credit-report.html) | **지원 크레딧 60만 원 활용 성과 리포트** — 예산 배분(실측·추정·심사 보존 구분) · 산출물 지표 · 투자 타임라인 · **EP.01~EP.200 라이브 탐색기** · `.doc`/`.csv`/`.md` 내보내기 · 인쇄(PDF) 최적화. 화면·차트·내보내기의 숫자는 `data/credit_report.json` 한 곳에서 나옵니다. 허브 상단 배지·바로가기·발표 자료 카드·바닥에서 들어갑니다 |
 | [`files/archive_tools_presentation.pptx`](files/archive_tools_presentation.pptx) | 발표 원본 PPTX (도구 13종 · 빈칸 추정 포함) |
 | [`files/archive_tools_mcp_proposal_v2.pdf`](files/archive_tools_mcp_proposal_v2.pdf) | 기획(제안)서 PDF — 2026-12-04판 25쪽 1.9MB(에디토리얼 조판 · 구동 화면 수록 · 13도구 · 9대 근거 ⑩) |
 | [`files/archive_tools_mcp_proposal.pdf`](files/archive_tools_mcp_proposal.pdf) | 이전 판(23쪽) — 허브는 v2를 씁니다 |
@@ -30,6 +31,8 @@ python3 tools/web-ui-audit.py                     # 기본 5곳(운영) — 허�
 python3 tools/web-ui-audit.py --width 1920 --height 1080
 python3 tools/web-ui-audit.py --width 360 --height 800
 ```
+
+2026-12-05 — 허브에 「📊 60만 원 크레딧 활용 리포트」 동선(상단 배지 버튼·바로가기·발표 자료 카드·바닥 링크)을 붙인 뒤 로컬 1920×1080·390×844에서 `index.html` **결함 0**(가로 넘침 0 · 뷰포트보다 넓은 요소 0 · 콘솔 오류 0), `credit-report.html` **넘침 0 · 콘솔 오류 0**을 확인했습니다. 리포트 쪽은 10.5px 라벨과 문장 속 인라인 링크(높이 16~19px)가 감사기 기준(11px·24px)에 걸려 다음 손질 대상으로 남겼습니다.
 
 2026-12-04 v3 — 감사기와 **같은 PROBE 코드**로 실제 브라우저(1920×993)와 **390×844**에서 다시 쟀습니다: `studio.html?id=…&compare=…`(문서·비교표·카드 로드 뒤)·허브 모두 **넘침 0 · 넓은 요소 0 · 잘린 글자 0 · 겹친 단추 0 · 11px 미만 0 · 24px 미만 0**. 이 작업 환경에서는 Playwright Chromium이 `libnspr4` 없이 뜨지 않아 `web-ui-audit.py`를 직접 돌리지 못했고, 그 자리를 같은 잣대로 잰 값입니다. 이때 고친 결함 둘 — 비교표 긴 한자 원문이 칸을 밀던 것(`overflow-wrap:anywhere`), 화면 높이 993px에서 sticky 카드 열의 저장·듣기 버튼에 닿지 못하던 것(카드 열 내부 스크롤).
 
