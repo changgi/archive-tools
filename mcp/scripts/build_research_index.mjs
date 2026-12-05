@@ -66,14 +66,15 @@ const clip = (s, n) => {
 };
 
 const research = {};
-let slotDocs = 0; let slots = 0; let withCands = 0; let unresolved = 0; let legend = 0;
+let slotDocs = 0; let slots = 0; let withCands = 0; let unresolved = 0; let legend = 0; let dupe = 0;
 for (const d of docs) {
   const key = keyOf(d);
   const buckets = [];
+  const bare = (s) => String(s || '').replace(/[\s…·]/g, '');   // 줄바꿈·말줄임만 다른 같은 글자
   for (const field of ['original', 'read']) {
     const text = d[field] || '';
     if (!text || !/[□▢]/.test(text)) continue;
-    if (field === 'read' && (d.read || '') === (d.original || '')) continue;   // 같은 글자를 두 번 세지 않는다
+    if (field === 'read' && ((d.read || '') === (d.original || '') || bare(d.read) === bare(d.original))) continue;   // 같은 글자를 두 번 세지 않는다
     for (const pos of lacunaPositions(text, BOXES)) {
       if (isLegend(text, pos)) { legend += 1; continue; }
       buckets.push(field);
@@ -86,12 +87,17 @@ for (const d of docs) {
     continue;
   }
   const items = [];
+  const seenSnip = new Set();
   for (const field of buckets) {
     for (const it of analyzeDocument({ doc: d, key, field, corpus, cites, iiif: '', pools })) {
       if (it.legend) { legend += 1; continue; }   // '(□·(?)는 확인 필요)' 같은 범례 줄은 빈칸 자리가 아니다
+      const snip = clip(it.snippet, 90);
+      // 같은 자리가 원문·판독문에 모두 있으면 한 번만 싣는다 — 연구 메모의 이중 표를 막는다
+      if (field === 'read' && seenSnip.has(snip)) { dupe += 1; continue; }
+      seenSnip.add(snip);
       const row = {
         f: field === 'read' ? 'read' : 'original',
-        p: clip(it.snippet, 90),
+        p: snip,
         n: it.run,
         c: (it.candidates || []).slice(0, 3).map((c) => ({
           t: c.text,
@@ -175,7 +181,7 @@ for (const [path, text] of files) {
 const bytes = [...files.values()].reduce((n, t) => n + Buffer.byteLength(t), 0);
 console.log(`${CHECK ? '검사' : '생성'} — 문서 ${Object.keys(cite).length}건 · 인용 색인 ${(Buffer.byteLength(files.get(join(OUT, 'cite_index.json'))) / 1024).toFixed(0)}KB · `
   + `연구 묶음 ${shards.size}개(${Object.keys(research).length}문서, 합계 ${(bytes / 1024 / 1024).toFixed(2)}MB)`);
-console.log(`빈칸 — 문서 ${slotDocs}건 · 자리 ${slots}곳(후보 있음 ${withCands} · 미해결 ${unresolved}) · 범례 제외 ${legend}`);
+console.log(`빈칸 — 문서 ${slotDocs}건 · 자리 ${slots}곳(후보 있음 ${withCands} · 미해결 ${unresolved}) · 원문·판독문 중복 ${dupe} · 범례 제외 ${legend}`);
 if (CHECK) {
   console.log(different ? `\n불일치 ${different}개 — node mcp/scripts/build_research_index.mjs 로 다시 만드세요.` : `\n전부 일치 ${files.size}개 파일`);
   process.exit(different ? 1 : 0);

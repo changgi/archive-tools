@@ -418,7 +418,7 @@
       + '<th>만든 날</th><td>' + esc(opts.stamp || TODAY) + '</td></tr>');
     H.push('<tr><th>소장처</th><td>' + nfmt(Object.keys(holders).length) + '곳' + (topHolders.length ? ' — ' + esc(topHolders.slice(0, 3).map(function (h) { return h + ' ' + holders[h]; }).join(' · ')) + (topHolders.length > 3 ? ' 외' : '') : '') + '</td>'
       + '<th>유형</th><td>' + nfmt(Object.keys(types).length) + '종' + (topTypes.length ? ' — ' + esc(topTypes.slice(0, 3).map(function (t) { return t + ' ' + types[t]; }).join(' · ')) + (topTypes.length > 3 ? ' 외' : '') : '') + '</td></tr>');
-    H.push('<tr><th>빈칸(□)</th><td>' + nfmt(withLac.length) + '건 · ' + nfmt(slots) + '자리</td><th>엔진</th><td>' + esc(ENGINE) + (opts.live ? ' (운영 서버 실시간 응답)' : ' (정적 스냅숏)') + '</td></tr>');
+    H.push('<tr><th>빈칸(□)</th><td>' + nfmt(withLac.length) + '건 · ' + nfmt(slots) + '자리' + (opts.dupeNote === false ? '' : ' <span class="none">(원문·판독문에 같은 자리가 겹치면 한 번만)</span>') + '</td><th>엔진</th><td>' + esc(ENGINE) + (opts.live ? ' (운영 서버 실시간 응답)' : ' (정적 스냅숏)') + '</td></tr>');
     H.push('</table>');
 
     H.push('<div class="warn"><b>이 메모를 쓰는 법</b> — ① 문서마다 <b>판독문(□ 포함)</b>·<b>번역</b>·<b>해제</b>를 그대로 실었습니다. ② <b>빈칸(□) 추정 근거</b>는 archive-tools의 <b>미확정 가설</b>이며 원문 판독이 아닙니다 — 후보·신뢰도·규칙 근거를 함께 적었으니, 인용·간행 전에는 원문 이미지에서 필획을 확인하세요. '
