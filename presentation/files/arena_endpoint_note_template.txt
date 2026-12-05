@@ -5,7 +5,7 @@
  · 키 범위: 이 에이전트 1개 · 만료 2027-03-04 · 레이트리밋 600회/분
  · 문서·영상에는 키를 넣지 않았고, 이 칸에만 기재합니다(심사위원·운영사무국 열람).
 
-[심사용 키]  pk_prod_RPcLVFYiP5xFWcXt67o4egtEGeqdyUPf
+[심사용 키]  <아레나 ③ 입력란에만 기재 — 저장소·문서에 남기지 않음>
 
 [상태 확인 — 인증 없이]
  GET https://archive-tools-@@BUILDER@@.agent.be-myagent.ai/health
@@ -14,7 +14,7 @@
 [호출 예시 — 복사해서 그대로]
  curl -sS -X POST https://archive-tools-@@BUILDER@@.agent.be-myagent.ai/agent/v1/run \
    -H 'Content-Type: application/json' \
-   -H 'x-api-key: pk_prod_RPcLVFYiP5xFWcXt67o4egtEGeqdyUPf' \
+   -H 'x-api-key: <아레나 ③ 입력란에만 기재 — 저장소·문서에 남기지 않음>' \
    -d '{"input_value":"조선시대 혼인 문서로 전시 자료 만들어 줘"}'
 
  · 응답 본문 경로: outputs[0].outputs[0].results.message.data.text
