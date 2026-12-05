@@ -377,7 +377,7 @@ footer b{color:var(--dim)}
     if (hash.indexOf('=') > 0) { new URLSearchParams(hash).forEach(function (v, k) { if (!params.get(k)) params.set(k, v); }); }
     if (params.get('lang') === 'en') state.lang = 'en';
     Promise.all([
-      getJSON('data/opus55_docent.json'), getJSON('data/opus55_en.json'), getJSON('data/opus55_courses.json')
+      getJSON('data/opus55_docent.json?v=20261205b'), getJSON('data/opus55_en.json?v=20261205b'), getJSON('data/opus55_courses.json?v=20261205b')
     ]).then(function (res) {
       DOC = res[0]; EN = res[1] || { episodes: {} }; CO = res[2] || { courses: [] };
       if (!DOC || !DOC.documents) {

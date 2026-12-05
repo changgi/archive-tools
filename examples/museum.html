@@ -288,7 +288,7 @@ function dcEp(e,d){return (e&&e.ep!=null)?('EP.'+String(e.ep).padStart(2,'0')+'#
 function dcOv(e,d){const box=$('oDc');if(!box)return;const id=dcEp(e,d);if(!id){box.innerHTML='';return}
   box.innerHTML='<div class="dch"><h4>🎧 쉬운 1분 도슨트 · Opus 5.5</h4><button type="button" id="dcLg" aria-pressed="'+(dcLang==='en')+'">'+(dcLang==='en'?'한국어':'EN')+'</button></div><p style="font-size:13px;color:#a99d86;margin:0">불러오는 중…</p>';
   box.querySelector('#dcLg').onclick=()=>{dcLang=dcLang==='en'?'ko':'en';dcOv(curE,curD)};
-  Promise.all([dcGet('../presentation/data/opus55_docent.json'),dcGet('../presentation/data/opus55_en.json')]).then(a=>{DCD=a[0];DCE=a[1];if(curE===e&&box===document.getElementById('oDc'))dcPaint(e,d)})}
+  Promise.all([dcGet('../presentation/data/opus55_docent.json?v=20261205b'),dcGet('../presentation/data/opus55_en.json?v=20261205b')]).then(a=>{DCD=a[0];DCE=a[1];if(curE===e&&box===document.getElementById('oDc'))dcPaint(e,d)})}
 function dcPaint(e,d){const box=$('oDc');if(!box)return;const id=dcEp(e,d),ep='EP.'+String(e.ep).padStart(2,'0');
   const info=DCD&&DCD.episodes&&DCD.episodes[ep],doc=DCD&&DCD.documents&&DCD.documents[id];
   let h='<div class="dch"><h4>🎧 쉬운 1분 도슨트 · Opus 5.5</h4><button type="button" id="dcLg" aria-pressed="'+(dcLang==='en')+'">'+(dcLang==='en'?'한국어':'EN')+'</button></div>';

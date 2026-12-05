@@ -2614,7 +2614,7 @@ function dcGet(u) {
 }
 function dcReady() {
   if (DC.data) return Promise.resolve(true);
-  return Promise.all([dcGet('data/opus55_docent.json'), dcGet('data/opus55_en.json'), dcGet('data/opus55_courses.json')])
+  return Promise.all([dcGet('data/opus55_docent.json?v=20261205b'), dcGet('data/opus55_en.json?v=20261205b'), dcGet('data/opus55_courses.json?v=20261205b')])
     .then((a) => { DC.data = a[0]; DC.en = a[1]; DC.co = a[2]; return !!(a[0] && a[0].documents); });
 }
 function dcEp(it) { return it && it.ep != null ? 'EP.' + String(it.ep).padStart(2, '0') : ''; }

@@ -3671,7 +3671,7 @@ Accept: application/json, text/event-stream
     var go = function () { oxEasyPaint(id, ep); };
     $('oxLg').addEventListener('click', function () { easyLang = easyLang === 'en' ? 'ko' : 'en'; oxEasyPaint(id, ep); });
     if (EASYD && EASYE) return go();
-    if (!easyReq) easyReq = Promise.all([opusGetJSON('data/opus55_docent.json'), opusGetJSON('data/opus55_en.json')]).then(function (a) { EASYD = a[0]; EASYE = a[1]; });
+    if (!easyReq) easyReq = Promise.all([opusGetJSON('data/opus55_docent.json?v=20261205b'), opusGetJSON('data/opus55_en.json?v=20261205b')]).then(function (a) { EASYD = a[0]; EASYE = a[1]; });
     easyReq.then(go);
   }
   function oxEasyPaint(id, ep) {
