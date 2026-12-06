@@ -294,7 +294,7 @@
         { text: cut(r.pick, 8), sz: 16, align: 'center', b: 1 },
         { text: cut(r.ans, 8), sz: 16, align: 'center', b: 1, color: '1F4E79' },
         { text: vd + '\n' + s(r.level) + ' ' + s(r.score), sz: 12, align: 'center', b: 1, color: r.verdict === 'ok' ? '1F6B3A' : r.verdict === 'part' ? '8A5A00' : '8A2020' },
-        { text: cut(why, 84), sz: 13 }
+        { text: cut(why, 72), sz: 13 }
       ]);
     });
     b.push(wtbl(rows, [380, 3180, 580, 640, 1000, 3558]));
