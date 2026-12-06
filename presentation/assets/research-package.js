@@ -358,7 +358,11 @@
     return Promise.all([window.ArchiveCite.records(uniq), window.ArchiveCite.loadIndex()]).then(function (r) {
       var recs = r[0] || [];
       var idx = (r[1] && r[1].docs) || {};
-      return recs.map(function (rec) { return normalize(rec, idx[rec.id]); });
+      return recs.map(function (rec) {
+        var b = idx[rec.id] || {};
+        if (!b.id) b = Object.assign({}, b, { id: rec.id });
+        return normalize(rec, b);
+      });
     });
   }
 
