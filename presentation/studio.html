@@ -57,6 +57,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   padding:5px 13px;font-family:var(--mono);font-size:12px;color:var(--gold-l);background:rgba(224,180,120,.06)}
 .timer .dot{width:6px;height:6px;border-radius:50%;background:var(--jade);box-shadow:0 0 8px rgba(138,205,187,.9)}
 .timer[data-state="done"] .dot{background:var(--gold-l);box-shadow:0 0 8px rgba(244,216,166,.9)}
+.lang{display:flex;border:1px solid rgba(224,180,120,.28);border-radius:999px;overflow:hidden;background:rgba(224,180,120,.05)}
+.lang button{font:inherit;font-size:12px;line-height:1;background:none;color:var(--paper-2);border:0;padding:9px 13px;cursor:pointer;min-height:34px;min-width:44px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#1a150e;font-weight:700}
+.lang button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.btn.pkg{background:linear-gradient(160deg,rgba(138,205,187,.20),rgba(138,205,187,.06));border-color:rgba(138,205,187,.55);color:#dff6ee}
+.btn.pkg:hover{background:rgba(138,205,187,.24);border-color:var(--jade)}
+@media (max-width:760px){.lang button{min-height:44px;padding:0 12px}}
 
 /* 히어로 */
 .eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;
@@ -739,6 +746,10 @@ details.more p{font-size:15px;line-height:1.85}
       <div><b>고문서 한 장</b><i>1-MINUTE STUDIO</i></div>
     </div>
     <div class="navlinks">
+      <div class="lang" role="group" aria-label="언어 전환">
+        <button type="button" data-lang-btn="ko" aria-pressed="true">한국어</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">English</button>
+      </div>
       <button type="button" class="tourstart" id="tourStart">🎯 심사위원 1분 투어</button>
       <a href="#opus">🤖 Opus 5.5 해설</a>
       <a class="bbadge" id="builderBadge" href="https://archive-tools-7cf830.agent.be-myagent.ai/health" target="_blank" rel="noopener" data-state="checking" title="Builder v1.0 운영 상태 — 확인 중"><span class="bdot" aria-hidden="true"></span><span id="builderBadgeText">Builder v1.0 확인 중…</span><span class="btag" id="builderBadgeTag">LIVE</span></a>
@@ -900,7 +911,9 @@ Accept: application/json, text/event-stream
           <button class="btn" type="button" id="citeBtn" disabled>❝ 인용 (KCI·BibTeX·RIS)</button>
           <button class="btn" type="button" id="memoBtn" disabled>📄 연구 메모 (.doc)</button>
           <button class="btn" type="button" id="copyBtn" disabled>Markdown 복사</button>
+          <button class="btn pkg" type="button" id="pkgBtn" disabled>⬇ 통합 연구 패키지 (.zip)</button>
         </div>
+        <p class="pnote noprint" id="pkgNote" style="margin:9px 0 0">「통합 연구 패키지」는 지금 문서(두 문서를 나란히 보고 있으면 두 건 모두)를 <b>다섯 파일</b>로 묶어 <b>한 번에</b> 내려받습니다 — <code>00-안내.txt</code>(읽는 순서·출처), <code>01-고문서-인용목록.csv</code>(UTF-8 BOM · Excel에서 바로 열림), <code>02-서지.bib</code>·<code>03-서지.ris</code>(참고문헌 관리), <code>04-체험-연구-요약서.doc</code>(A4 · UTF-8 BOM). ZIP은 <b>무압축(store)</b>으로 브라우저 안에서 직접 만들고 파일 이름은 <b>UTF-8 플래그(0x0800)</b>를 세우며, CRC-32를 헤더와 중앙 디렉터리에 함께 적습니다. <b>서버로 보내는 바이트는 0</b>입니다.</p>
         <p class="pnote noprint" id="actNote" style="margin:9px 0 0">「활동지 저장」은 지금 문서로 <b>수업·전시 활동지 한 장</b>을 만들어 내려받습니다 — <b>원문 · 빈칸 추정표 · 현대어 해설 · 생각해 볼 질문 2개</b>가 한 파일에 담기고, <b>워드(Word)와 한글에서 열어 고쳐 쓸 수 있는</b> <code>.doc</code> 호환 HTML입니다(한글은 파일 → 불러오기에서 이 파일을 고르면 표·글자가 그대로 들어옵니다). 서버로 보내는 것은 없고, 파일 이름은 <code>고문서한장_활동지_EP1421_20261204.doc</code>처럼 붙습니다. <b>「50분 수업 지도안」</b>은 같은 문서로 <b>성취기준·학습 목표·50분 교수·학습 과정안(도입 5·전개 35·정리 10)·빈칸 추정 활동·어휘 풀이·발문과 모범 답안</b>을 A4 <code>.doc</code>(WordprocessingML 2003 · UTF-8 BOM · 전송 0B)으로 묶습니다. <b>여러 편(또는 테마 코스)을 묶은 학급용 활동지·교사용 해설 정답지</b>는 <a href="exhibit.html?ws=1">도슨트 전시관의 「📚 활동지」</a>에서, <b>코스 10선 카드북·수업 지도안</b>은 <a href="exhibit.html">도슨트 전시관의 테마 코스</a>에서 내려받습니다.</p>
         <p class="pnote noprint" id="citeNote" style="margin:9px 0 0">「❝ 인용」은 지금 문서를 <b>KCI · BibTeX · RIS</b> 세 형식으로 열어 참고문헌·각주로 복사하거나 <code>.bib</code>·<code>.ris</code>로 내려받습니다. 「📄 연구 메모」는 <b>원문·판독·번역·해제·빈칸(□) 추정 근거·KCI 인용</b>을 A4 <code>.doc</code>(UTF-8 BOM) 한 장으로 묶습니다 — 둘 다 이 브라우저 안에서만 만들어지고 서버로 보내는 내용은 없습니다.</p>
         <p class="pnote noprint" id="pngNote" style="margin:9px 0 0">PNG는 <b>1080×1350</b>(카드뉴스 4:5) 한 장으로 브라우저 안에서만 그려 내려받습니다 — 서버로 보내는 것 없고, 카드 아래 <b>QR</b>을 찍으면 이 문서의 체험실 주소가 열립니다. <b>JPEG</b>는 같은 카드를 <b>250KB 안팎</b>으로 줄여 카톡·문자로 바로 보낼 수 있게 만듭니다.</p>
@@ -987,6 +1000,8 @@ Accept: application/json, text/event-stream
   </footer>
 </div>
 
+<script src="assets/i18n.js"></script>
+<script src="assets/research-package.js"></script>
 <script src="assets/archive-cite.js"></script>
 <script src="assets/lesson-plan.js"></script>
 <script src="assets/student-report.js"></script>
@@ -1500,6 +1515,7 @@ Accept: application/json, text/event-stream
     $('memoBtn').disabled = true;
     $('jpgBtn').disabled = true;
     $('sayBtn').disabled = true;
+    $('pkgBtn').disabled = true;
     stopSpeak();
 
     var tItem = callTool('curation_item', { id: id, max_chars: 3200 });
@@ -1514,6 +1530,7 @@ Accept: application/json, text/event-stream
       state.lacuna = parseLacuna(r[1].text);
       $('citeBtn').disabled = false;
       $('memoBtn').disabled = false;
+      $('pkgBtn').disabled = false;
       renderDoc(state.item, state.lacuna);
       renderLacuna(state.lacuna, state.item.id);
       renderCard(state.item, state.lacuna);
@@ -2150,6 +2167,42 @@ Accept: application/json, text/event-stream
   // ── ❝ 인용 · 📄 연구 메모 — 지금 읽은 문서를 그대로
   //    인용 세 형식·메모 파일은 assets/archive-cite.js가 만든다. 서지 색인은 정적 파일이고,
   //    이 문서의 판독·번역·해제·빈칸 근거는 방금 운영 서버가 준 응답(state.item·state.lacuna)을 쓴다.
+
+  // ── 통합 연구 패키지(.zip) — 지금 문서(+나란히 비교 문서) ─────────
+  function pkgRecordOf(it, lac) {
+    if (!it) return null;
+    var m = String(it.episode || '').match(/^EP\.(\d+)/);
+    var yr = parseInt(String(it.year || '').replace(/[^0-9]/g, '').slice(0, 4), 10) || 0;
+    var name = it.name || it.id;
+    if (yr && !/^\s*\d{4}\s*년/.test(name)) name = yr + '년 ' + name;
+    lac = lac || {};
+    return {
+      id: it.id, t: name, y: yr, ty: it.type || '',
+      h: String(it.place || '').split('·')[0].trim(), ep: m ? 'EP.' + m[1] : '',
+      vw: linkOf(it.links, '원본 뷰어'),
+      rd: it.reading || '', or: it.original || '', tr: it.translation || '',
+      nt: it.note || '', sm: it.summary || '',
+      lc: (lac.items || []).map(function (x) {
+        return {
+          p: x.where || '', f: '', n: 1,
+          c: (x.cands || []).map(function (c) {
+            return { t: c.ch, s: c.score, l: c.level, b: (c.reasons || []).slice(0, 1) };
+          }),
+          w: x.ctx || '', u: x.none ? { k: '', l: x.none } : null
+        };
+      })
+    };
+  }
+  function pkgDocs() {
+    var out = [];
+    var a = pkgRecordOf(state.item, state.lacuna);
+    if (a) out.push(a);
+    if (state.cmp && state.cmp.item) {
+      var b = pkgRecordOf(state.cmp.item, state.cmp.lacuna);
+      if (b && (!a || b.id !== a.id)) out.push(b);
+    }
+    return out;
+  }
   function liveCiteRecord() {
     var it = state.item; if (!it) return null;
     var m = String(it.episode || '').match(/^EP\.(\d+)/);
@@ -3061,6 +3114,22 @@ Accept: application/json, text/event-stream
     });
   }
 
+  $('pkgBtn').addEventListener('click', function () {
+    var btn = this, old = btn.textContent;
+    var docs = pkgDocs();
+    if (!docs.length || !window.ATPackage) return;
+    btn.disabled = true;
+    btn.textContent = '📦 브라우저 안에서 묶는 중…';
+    window.ATPackage.download({ docs: docs }).then(function (r) {
+      btn.disabled = false;
+      btn.textContent = '✓ .zip 저장됨 (' + Math.round(r.bytes / 1024) + 'KB · 5개 파일)';
+      setTimeout(function () { btn.textContent = old; }, 3600);
+    }).catch(function (e) {
+      btn.disabled = false;
+      btn.textContent = old;
+      alert('패키지를 만들지 못했습니다 — 잠시 뒤 다시 시도해 주세요.');
+    });
+  });
   $('printBtn').addEventListener('click', function () { window.print(); });
   $('pngBtn').addEventListener('click', downloadPNG);
   $('jpgBtn').addEventListener('click', downloadJPEG);

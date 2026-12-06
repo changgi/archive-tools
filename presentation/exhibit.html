@@ -66,7 +66,7 @@ main{padding:18px 20px 80px;min-width:0}
 .doc .pt{color:#cdbfa2;font-size:15px;background:#221c13;border-left:2px solid var(--gold);padding:8px 11px;border-radius:0 8px 8px 0}
 .doc .qk{color:var(--dim);font-size:15px}
 .doc .qk b{color:var(--gold);font-weight:600}
-.en p{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:14.5px;line-height:1.7;color:#e3d8c2}
+.en p{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:15px;line-height:1.7;color:#e3d8c2}
 .en .cap{font-size:12.5px;color:var(--dim);font-style:italic}
 .more{align-self:flex-start;font:inherit;font-size:12.5px;background:none;border:1px solid var(--line);color:var(--dim);border-radius:14px;padding:4px 11px;cursor:pointer}
 .more:hover{border-color:var(--gold);color:var(--gold2)}
@@ -335,9 +335,10 @@ footer .fbot a{color:#b9ae95}
   <span class="n" id="counts">불러오는 중…</span>
   <span class="sp"></span>
   <div class="lang" role="group" aria-label="언어 전환">
-    <button type="button" id="btnKo" aria-pressed="true">한국어</button>
-    <button type="button" id="btnEn" aria-pressed="false">English</button>
+    <button type="button" id="btnKo" data-lang-btn="ko" aria-pressed="true">한국어</button>
+    <button type="button" id="btnEn" data-lang-btn="en" aria-pressed="false">English</button>
   </div>
+  <button type="button" class="modeBtn pkg" id="btnPkg" title="지금 화면에 걸린 문서를 통합 연구 패키지(.zip) 다섯 파일로 묶어 내려받습니다 — 안내·CSV·BibTeX·RIS·요약서(.doc), 브라우저 안에서만 생성">⬇ 연구 패키지</button>
   <button type="button" class="modeBtn ws" id="btnWs" aria-pressed="false" title="고른 편이나 테마 코스로 학생용 활동지·교사용 해설 정답지(.doc)를 만듭니다">📚 활동지</button>
   <button type="button" class="modeBtn fav" id="btnFav" aria-pressed="false" title="☆로 모은 문헌을 한 번에 비교하고 요약서(.doc)로 내려받습니다">★ 즐겨찾기 <span id="favN">0</span></button>
   <button type="button" class="modeBtn" id="btnMode" aria-pressed="false" title="학생 눈높이 설명·4지선다 퀴즈·교사 발문을 카드에 켭니다">🎓 교사·학생 모드</button>
@@ -375,7 +376,7 @@ footer .fbot a{color:#b9ae95}
   </aside>
 
   <main>
-    <p class="lead" id="lead">
+    <p class="lead" id="lead" data-i18n-key="lead">
       한문을 몰라도 1분이면 읽히는 전시입니다. 문서마다 <b>세 문장 해설</b>과 <b>관람 포인트</b>,
       관람객에게 던지는 <b>질문 하나</b>가 붙어 있습니다. 혼인·세금·계약·유배처럼 내 일상의 말로 찾아보세요.
       맨 위 <b>📊 726건 분포 막대</b>는 지금 화면에 걸린 필터(소장처·키워드·검색어)에 맞춰 시대·문서유형·소장처 비율을 다시 셉니다.
@@ -443,6 +444,8 @@ footer .fbot a{color:#b9ae95}
   </div>
 </div>
 
+<script src="assets/i18n.js"></script>
+<script src="assets/research-package.js"></script>
 <script src="assets/archive-cite.js"></script>
 <script src="assets/lesson-plan.js"></script>
 <script src="assets/student-report.js"></script>
@@ -584,18 +587,19 @@ footer .fbot a{color:#b9ae95}
     $('empty').hidden = eps.length > 0;
     var docs = 0;
     eps.forEach(function (ep) { docs += docsOf(ep, state.tag).length; });
-    $('counts').textContent = (state.holder ? '「' + state.holder + '」 ' : (state.tag ? '「' + state.tag + '」 ' : '')) + eps.length + '편 · 문서 ' + docs + '건';
+    var L = function (ko, en) { return state.lang === 'en' ? en : ko; };
+    $('counts').textContent = (state.holder ? '「' + state.holder + '」 ' : (state.tag ? '「' + state.tag + '」 ' : '')) + eps.length + L('편 · 문서 ' + docs + '건', ' episodes · ' + docs + ' documents');
     $('meta').innerHTML = [
-      '문서 <b>' + (DOC.meta.documents || 726) + '</b>건 전수 해설',
-      '편 <b>' + (typeof DOC.meta.episodes === 'object' ? Object.keys(DOC.meta.episodes).length : (DOC.meta.episodes || 200)) + '</b>',
-      '일상 태그 <b>22</b>종',
-      '테마 코스 <b>' + ((CO.courses || []).length) + '</b>선',
-      '수업 패키지 <b>' + (EDU ? Object.keys(EDU.episodes || {}).length : 0) + '</b>편',
-      '소장처 브리핑 <b>' + (REPO ? Object.keys(REPO.collections || {}).length : 0) + '</b>곳',
-      '어휘·제도 <b>' + (GLOS ? Object.keys(GLOS.documents || {}).length : 0) + '</b>건',
-      '어휘 <b>' + (GIDX ? String(GIDX.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '1,256') + '</b>개 통합 검색 · 활동지 <b>.doc</b>',
-      '인용 <b>KCI · BibTeX · RIS</b> · 연구 메모 <b>.doc</b>',
-      state.lang === 'en' ? 'English exhibit text <b>200</b>편' : (state.mode === 'class' ? '🎓 교사·학생 모드 <b>켜짐</b>' : 'KO/EN 전환')
+      L('문서 <b>' + (DOC.meta.documents || 726) + '</b>건 전수 해설', '<b>' + (DOC.meta.documents || 726) + '</b> documents, all with commentary'),
+      L('편 <b>' + (typeof DOC.meta.episodes === 'object' ? Object.keys(DOC.meta.episodes).length : (DOC.meta.episodes || 200)) + '</b>', '<b>' + (typeof DOC.meta.episodes === 'object' ? Object.keys(DOC.meta.episodes).length : (DOC.meta.episodes || 200)) + '</b> episodes'),
+      L('일상 태그 <b>22</b>종', '<b>22</b> everyday tags'),
+      L('테마 코스 <b>' + ((CO.courses || []).length) + '</b>선', '<b>' + ((CO.courses || []).length) + '</b> theme courses'),
+      L('수업 패키지 <b>' + (EDU ? Object.keys(EDU.episodes || {}).length : 0) + '</b>편', '<b>' + (EDU ? Object.keys(EDU.episodes || {}).length : 0) + '</b> lesson packages'),
+      L('소장처 브리핑 <b>' + (REPO ? Object.keys(REPO.collections || {}).length : 0) + '</b>곳', '<b>' + (REPO ? Object.keys(REPO.collections || {}).length : 0) + '</b> collection briefings'),
+      L('어휘·제도 <b>' + (GLOS ? Object.keys(GLOS.documents || {}).length : 0) + '</b>건', '<b>' + (GLOS ? Object.keys(GLOS.documents || {}).length : 0) + '</b> glossary entries'),
+      L('어휘 <b>' + (GIDX ? String(GIDX.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '1,256') + '</b>개 통합 검색 · 활동지 <b>.doc</b>', '<b>' + (GIDX ? String(GIDX.length).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '1,256') + '</b> searchable terms · worksheet <b>.doc</b>'),
+      L('인용 <b>KCI · BibTeX · RIS</b> · 연구 메모 <b>.doc</b>', 'Citation <b>KCI · BibTeX · RIS</b> · research memo <b>.doc</b>'),
+      state.lang === 'en' ? 'English exhibit text · <b>UI in English</b>' : (state.mode === 'class' ? '🎓 교사·학생 모드 <b>켜짐</b>' : 'KO/EN 전환')
     ].map(function (s) { return '<span>' + s + '</span>'; }).join('');
     paintCiteBar(eps);
     bind();
@@ -1126,6 +1130,7 @@ footer .fbot a{color:#b9ae95}
     state.lang = l;
     $('btnKo').setAttribute('aria-pressed', String(l === 'ko'));
     $('btnEn').setAttribute('aria-pressed', String(l === 'en'));
+    if (window.ATI18N) window.ATI18N.set(l, { noEvent: true, noUrl: true });
     render();
     if (history.replaceState) history.replaceState(null, '', qs() ? '?' + qs() : location.pathname);
   }
@@ -2009,6 +2014,26 @@ footer .fbot a{color:#b9ae95}
         var c = document.querySelector('.ec[data-ep="' + ep + '"]'); if (c) c.scrollIntoView({ block: 'start' });
       }
       if (params.get('id')) gotoDoc(params.get('id'));
+    });
+    $('btnPkg').addEventListener('click', function () {
+      var btn = this, old = btn.textContent;
+      var ids = [], seen = {};
+      visibleEps().forEach(function (ep) {
+        docsOf(ep, state.tag).forEach(function (id) {
+          if (id && !seen[id] && ids.length < 60) { seen[id] = 1; ids.push(id); }
+        });
+      });
+      if (!ids.length || !window.ATPackage) { alert('지금 화면에 담을 문서가 없습니다.'); return; }
+      btn.disabled = true;
+      btn.textContent = '📦 묶는 중…';
+      window.ATPackage.download({ ids: ids }).then(function (r) {
+        btn.disabled = false;
+        btn.textContent = '✓ .zip (' + Math.round(r.bytes / 1024) + 'KB)';
+        setTimeout(function () { btn.textContent = old; }, 3600);
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = old;
+        alert('패키지를 만들지 못했습니다 — 잠시 후 다시 시도해 주세요.');
+      });
     });
     $('btnKo').addEventListener('click', function () { setLang('ko'); });
     $('btnEn').addEventListener('click', function () { setLang('en'); });
