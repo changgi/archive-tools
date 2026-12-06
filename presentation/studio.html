@@ -460,6 +460,17 @@ footer a:hover{color:var(--gold-l)}
 .qtbl td.doc b{font-weight:600;color:var(--paper)}
 .qtbl td.doc span{display:block;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
 .qtbl .ok{color:#A9EBD2}.qtbl .part{color:var(--gold-l)}.qtbl .no{color:#F3C7BB}
+/* 🎓 탐구 활동 요약서·수료증 (.doc) — 이름은 이 브라우저에만 */
+.qcert{border:1px solid rgba(224,180,120,.34);border-radius:4px;background:linear-gradient(160deg,rgba(224,180,120,.10),rgba(224,180,120,.03));padding:14px 15px;display:grid;gap:10px;min-width:0}
+.qcert .ch{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--paper);line-height:1.5;margin:0}
+.qcert .ch span{color:var(--gold-l);font-family:var(--mono);font-size:11px;letter-spacing:.08em;margin-right:7px}
+.qcert .cf{display:flex;flex-wrap:wrap;gap:9px 12px}
+.qcert .cf label{flex:1 1 160px;min-width:0;display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.qcert .cf input{font:inherit;font-size:15px;min-height:44px;padding:8px 12px;border-radius:3px;border:1px solid rgba(224,180,120,.3);background:#0B0A08;color:var(--paper)}
+.qcert .cf input::placeholder{color:rgba(243,235,219,.34)}
+.qcert .cb{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px}
+.qcert .cnote{font-size:11.5px;color:var(--muted);line-height:1.7;margin:0;flex:1 1 240px;min-width:0}
+.qcert .cnote b{color:var(--paper-2);font-weight:600}
 @media (max-width:720px){
   .qopts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .qctx{font-size:16px;letter-spacing:.03em;line-height:1.95}
@@ -901,7 +912,7 @@ Accept: application/json, text/event-stream
 
   <section class="panel quizpanel noprint" id="quiz" aria-labelledby="h-quiz">
     <div class="phead"><h2 id="h-quiz">＋ 빈칸 추론 퀴즈 — 내가 먼저 맞혀 보기</h2><span class="note" id="quizMs">CURATION_LACUNA · v1.7.0</span></div>
-    <p class="pnote">고문서의 <b>□ 자리</b>에 들어갈 글자를 먼저 골라 보세요. 답을 내는 순간 운영 서버의 <code>curation_lacuna</code>(v1.7.0)가 같은 자리에 붙인 <b>1순위 후보·신뢰도·10채널 근거(①~⑩)</b>와 대조하고, 왜 그 글자인지 보여 줍니다. 여덟 문서 모두 실제 응답에서 가져왔고, <b>정답은 코드에 박아 두지 않고</b> 퀴즈를 시작할 때 서버에 다시 물어 정합니다. 입력한 글자는 브라우저를 떠나지 않으며, 서버로 가는 것은 이 문서들의 ID뿐입니다.</p>
+    <p class="pnote">고문서의 <b>□ 자리</b>에 들어갈 글자를 먼저 골라 보세요. 답을 내는 순간 운영 서버의 <code>curation_lacuna</code>(v1.7.0)가 같은 자리에 붙인 <b>1순위 후보·신뢰도·10채널 근거(①~⑩)</b>와 대조하고, 왜 그 글자인지 보여 줍니다. 여덟 문서 모두 실제 응답에서 가져왔고, <b>정답은 코드에 박아 두지 않고</b> 퀴즈를 시작할 때 서버에 다시 물어 정합니다. 입력한 글자는 브라우저를 떠나지 않으며, 서버로 가는 것은 이 문서들의 ID뿐입니다. 여덟 문제를 마치면 이름을 적어 <b>🎓 탐구 활동 수료증·요약서(.doc)</b>를 바로 받을 수 있습니다 — 선택 문헌·맞힌 빈칸 수·문항별 근거 사유·다시 볼 문항·성찰 칸을 A4 2쪽으로 묶고, 파일은 이 브라우저 안에서만 만듭니다(서버 전송 0B).</p>
 
     <div id="quizIntro" class="qintro">
       <div class="qmodes">
@@ -978,6 +989,7 @@ Accept: application/json, text/event-stream
 
 <script src="assets/archive-cite.js"></script>
 <script src="assets/lesson-plan.js"></script>
+<script src="assets/student-report.js"></script>
 <script>
 (function () {
   'use strict';
@@ -3583,7 +3595,20 @@ Accept: application/json, text/event-stream
     var alts = (d.cands || []).slice(1).map(function (c) { return qnorm(c.ch); });
     var verdict = (u === top || (ko && u === ko)) ? 'ok' : (alts.indexOf(u) >= 0 ? 'part' : 'no');
     quiz.answered = true;
-    quiz.res.push({ id: q.id, title: q.title, pick: String(val).trim(), verdict: verdict, ans: d.ch, level: d.level, score: d.score });
+    // 수료증·요약서(.doc)가 “근거 사유”를 그대로 옮길 수 있게, 대조에 쓴 1순위 후보의 근거와 채널을 함께 남긴다.
+    var top0 = (d.cands || []).filter(function (c) { return qnorm(c.ch) === qnorm(d.ch); })[0] || (d.cands || [])[0];
+    var rsns = top0 && top0.reasons ? top0.reasons.slice(0, 2) : (d.source === 'static' ? [q.why] : []);
+    var cds = [];
+    (top0 && top0.reasons ? top0.reasons : []).forEach(function (r) {
+      var mm = String(r).match(/^([①-⑩])/);
+      if (mm && cds.indexOf(mm[1]) < 0) cds.push(mm[1]);
+    });
+    if (!cds.length) cds = (q.chans || []).slice();
+    quiz.res.push({
+      id: q.id, title: q.title, meta: q.meta || '', pick: String(val).trim(), verdict: verdict,
+      ans: d.ch, level: d.level, score: d.score,
+      why: rsns, chans: cds, src: d.source || '', ms: d.ms || 0
+    });
     Array.prototype.forEach.call($('qCard').querySelectorAll('.qopt'), function (b) {
       var ch = qnorm(b.getAttribute('data-ch'));
       b.disabled = true;
@@ -3723,6 +3748,30 @@ Accept: application/json, text/event-stream
       + '<button class="btn" type="button" id="qCopy">결과 복사</button>'
       + '<button class="btn ghost" type="button" id="qQuit2">퀴즈 접기</button>';
     done.appendChild(acts);
+
+    // ── 🎓 탐구 활동 수료증·요약서 (.doc) ──
+    //    이름·소속은 수료증에 인쇄하려고 받는 값이며, 이 기기의 localStorage에만 남는다.
+    quiz.fin = { ok: c.ok, part: c.part, no: c.no, n: n, score: score, max: max, acc: acc, sec: sec, live: live };
+    var cert = el('div', 'qcert');
+    cert.innerHTML = '<p class="ch"><span>🎓 CERTIFICATE</span>탐구 활동 수료증 · 활동 요약서 (.doc)</p>'
+      + '<div class="cf">'
+      + '<label>이름 (수료증에 인쇄) <input id="qName" type="text" maxlength="24" autocomplete="off" placeholder="예: 김고문"></label>'
+      + '<label>소속·학년 (선택) <input id="qOrg" type="text" maxlength="36" autocomplete="off" placeholder="예: ○○중학교 2학년 3반"></label>'
+      + '</div>'
+      + '<div class="cb">'
+      + '<button class="btn primary" type="button" id="qReport">🎓 수료증·요약서 저장 (.doc)</button>'
+      + '<p class="cnote">지금 결과(<b>' + c.ok + ' 맞힌 빈칸</b> · ' + n + '문항 · 정답률 ' + acc + '% · ' + sec + '초)를 <b>A4 2쪽</b> 수료증과 요약서로 만듭니다 — 선택 문헌·문항별 내 답·AI 1순위·<b>근거 사유</b>·다시 볼 문항·성찰 칸. <b>UTF-8 BOM · 워드/한글 호환</b>, 파일은 이 브라우저 안에서만 만들어 <b>서버로 보내는 내용 0B</b>입니다. 이름은 이 기기에만 저장됩니다.</p>'
+      + '</div>';
+    done.appendChild(cert);
+    try {
+      var stu = JSON.parse(localStorage.getItem('archive-tools.student.v1') || '{}') || {};
+      if ($('qName') && stu.name) $('qName').value = stu.name;
+      if ($('qOrg') && stu.org) $('qOrg').value = stu.org;
+    } catch (e) {}
+    $('qName').addEventListener('change', saveStudent);
+    $('qOrg').addEventListener('change', saveStudent);
+    $('qReport').addEventListener('click', downloadQuizReport);
+
     $('qAgain').addEventListener('click', function () {
       quiz.fetched = false;
       quiz.data = {};
@@ -3746,6 +3795,37 @@ Accept: application/json, text/event-stream
       } else fallbackCopy(txt, done);
     });
     $('qQuit2').addEventListener('click', qReset);
+  }
+  // ── 🎓 탐구 활동 수료증·요약서 (.doc) ────────────────────────────
+  //    이름·소속은 이 기기의 localStorage에만 남기고 서버로 보내지 않는다.
+  function saveStudent() {
+    try {
+      localStorage.setItem('archive-tools.student.v1', JSON.stringify({
+        name: (($('qName') || {}).value || '').slice(0, 24),
+        org: (($('qOrg') || {}).value || '').slice(0, 36)
+      }));
+    } catch (e) {}
+  }
+  function downloadQuizReport() {
+    var btn = $('qReport');
+    if (!btn || !window.ArchiveStudentReport) {
+      if (btn) alert('수료증 생성기를 불러오지 못했습니다 — 새로 고침 뒤 다시 시도해 주세요.');
+      return;
+    }
+    var old = btn.textContent, f = quiz.fin || {};
+    try {
+      saveStudent();
+      var res = window.ArchiveStudentReport.buildQuizReport({
+        results: quiz.res,
+        student: { name: (($('qName') || {}).value || ''), org: (($('qOrg') || {}).value || '') },
+        seconds: f.sec || 0, live: f.live || 0, total: QUIZ.length, link: qLink()
+      });
+      window.ArchiveStudentReport.saveDoc(res);
+      btn.textContent = '수료증 저장됨 ✓ (' + res.ok + ' 정답 · ' + res.total + '문항)';
+      setTimeout(function () { btn.textContent = old; }, 3200);
+    } catch (e) {
+      alert('수료증을 만들지 못했습니다 — ' + (e && e.message ? e.message : '알 수 없는 이유'));
+    }
   }
   function qReset() {
     $('quizBody').hidden = true;
@@ -3791,7 +3871,8 @@ Accept: application/json, text/event-stream
     if (/(?:^|[?&])quiz=1(?:&|$)/.test(location.search)) setTimeout(function () { qStart(); tourScroll('#quiz'); }, 700);
   }
   window.AT_QUIZ = {
-    start: qStart, reset: qReset, pick: qPick,
+    start: qStart, reset: qReset, pick: qPick, report: downloadQuizReport,
+    fin: function () { return quiz.fin || null; },
     state: function () { return { i: quiz.i, n: QUIZ.length, mode: quiz.mode, answered: quiz.answered, res: quiz.res.slice(), fetched: quiz.fetched }; }
   };
 
