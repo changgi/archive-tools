@@ -319,7 +319,7 @@
     if ((c.intro || []).length) {
       b.push(wp(wr(cut((c.intro || []).join(' '), 420), { sz: 16, color: '404040' }), { line: 275, first: 200, after: 70 }));
     }
-    b.push(wp(wr('이런 학급에', { b: 1, sz: 16, color: '7A5420' }) + wr('  ' + s(c['for'] || '고문서를 처음 접하는 학급'), { sz: 16 }), { left: 120, after: 40, line: 265 }));
+    b.push(wp(wr('권하는 대상  ', { b: 1, sz: 16, color: '7A5420' }) + wr(s(c['for'] || '고문서를 처음 접하는 학급'), { sz: 16 }), { left: 120, after: 40, line: 265 }));
 
     b.push(wsub('1.2 성취기준(요지)과 이 수업에서 하는 일'));
     b.push(wp(wr('2022 개정 교육과정의 해당 교과 성취기준을 이 수업에 맞게 줄인 것입니다. 학년·교과의 성취기준 코드와 진도는 소속 학교 교육과정 편성표에서 확인하세요.', { sz: 14, color: '595959' }), { after: 70, line: 245 }));
