@@ -379,7 +379,7 @@
       rowsP = withRecords(opts.ids || []);
     }
     return rowsP.then(function (all) {
-      var truncated = all.length > MAX_DOCS;
+      var truncated = !!opts.truncated || all.length > MAX_DOCS;
       var rows = all.slice(0, MAX_DOCS);
       if (!rows.length) throw new Error('문서를 먼저 고르세요.');
       var m = { stamp: meta.stamp, truncated: truncated };
