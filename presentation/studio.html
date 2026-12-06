@@ -3164,7 +3164,7 @@ Accept: application/json, text/event-stream
     if (!docs.length || !window.ATBrief) return;
     var en = briefLang() === 'en', t = state.times || {}, cmp = state.cmp && state.cmp.id;
     var conds = [
-      { k: en ? 'Document' : '지금 문서', v: String(state.item.id) + (state.item.episode ? ' · ' + state.item.episode : '') },
+      { k: en ? 'Document' : '지금 문서', v: String(state.item.id) + (state.item.episode ? (en ? ' (episode ' : ' (편 ') + state.item.episode + ')' : '') },
       { k: en ? 'Compare' : '비교 문서', v: cmp ? String(cmp) : '—' },
       { k: en ? 'Server calls' : '서버 호출', v: 'curation_item ' + (t.item || 0) + 'ms · curation_lacuna ' + (t.lacuna || 0) + 'ms' },
       { k: en ? 'Inference engine' : '빈칸 엔진', v: 'curation_lacuna v1.7.0' }
