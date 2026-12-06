@@ -15,6 +15,9 @@
   'use strict';
   var KEY = 'at-lang';
   var DICT = {
+"「A4 1장 브리핑」은 지금 읽는 문서(나란히 비교 중이면 두 문서)를 한 쪽으로 줄인 연구·체험 요약서입니다 — 브리핑 범위와 체험 조건, 핵심 수치, 문서 요약(원문·현대어 발췌), 빈칸(□) 추정 근거, 다시 여는 링크, KCI 인용이 담기고 인쇄·결재·공유에 바로 씁니다. UTF-8 BOM · 워드/한글 호환 · 서버 전송 0B이고, 화면 언어를 따라 한국어/영어 브리핑이 나옵니다.": "「A4 one-page brief」 compresses the document you are reading (both documents while comparing) onto <b>one sheet</b> — scope and session conditions, key figures, a document summary with original and modern-Korean excerpts, blank (□) evidence, links back in and the KCI citation, ready to print, sign off and share. <b>UTF-8 BOM · Word/Hangul compatible · 0 B sent to any server</b> — and the brief follows the screen language, <b>Korean or English</b>.",
+"🖨 A4 1장 브리핑 (.doc)": "🖨 A4 one-page brief (.doc)",
+"🖨 A4 브리핑": "🖨 A4 brief",
 "문서 고르기로 건너뛰기": "Skip to choosing a document",
 "🎯 심사위원 1분 투어": "🎯 1-minute judge tour",
 "🤖 Opus 5.5 해설": "🤖 Opus 5.5 commentary",
@@ -189,6 +192,7 @@
 "「통합 연구 패키지」는 지금 문서(두 문서를 나란히 보고 있으면 두 건 모두)를 다섯 파일로 묶어 한 번에 내려받습니다 — 00-안내.txt(읽는 순서·출처), 01-고문서-인용목록.csv(UTF-8 BOM · Excel에서 바로 열림), 02-서지.bib·03-서지.ris(참고문헌 관리), 04-체험-연구-요약서.doc(A4 · UTF-8 BOM). ZIP은 무압축(store)으로 브라우저 안에서 직접 만들고 파일 이름은 UTF-8 플래그(0x0800)를 세우며, CRC-32를 헤더와 중앙 디렉터리에 함께 적습니다. 서버로 보내는 바이트는 0입니다.": "“Integrated research package” bundles the current document (both documents when you are comparing two) into <b>five files<\/b> in <b>one click<\/b> — <code>00-안내.txt<\/code> (reading order and sources), <code>01-고문서-인용목록.csv<\/code> (UTF-8 BOM · opens straight in Excel), <code>02-서지.bib<\/code> and <code>03-서지.ris<\/code> (reference managers), <code>04-체험-연구-요약서.doc<\/code> (A4 · UTF-8 BOM). The ZIP is written in the browser with <b>store (no compression)<\/b>, file names carry the <b>UTF-8 flag (0x0800)<\/b>, and CRC-32 is written into both the local header and the central directory. <b>Zero bytes are sent to the server.<\/b>"
 };
   var ATTR = {
+"지금 화면의 문서(즐겨찾기가 있으면 즐겨찾기)를 A4 한 쪽 연구·체험 요약 브리핑(.doc)으로 내려받습니다 — 범위·체험 조건·핵심 수치·문서 요약·빈칸 근거·KCI 인용, 브라우저 안에서만 생성": "Downloads the documents on screen (your favourites if you have starred any) as a one-page A4 research and hands-on brief (.doc) — scope, session conditions, key figures, document summary, blank evidence and the KCI citation, built inside the browser only",
 "예: 노비 · 혼인 · 이언적 · 1636 · 호구단자": "e.g. slave · marriage · Yi Eon-jeok · 1636 · household register",
 "인물 · 지역 · 문서 종류 (예: 제주, 혼서)": "person · region · document type (e.g. Jeju, marriage letter)",
 "한글 · 漢字 · 뜻풀이 (예: 판임관, 官誥)": "Hangul · 漢字 · meaning (e.g. 判任官, 官誥)",

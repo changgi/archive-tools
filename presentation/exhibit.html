@@ -180,6 +180,8 @@ main{padding:18px 20px 80px;min-width:0}
 .modeBtn.ws[aria-pressed=true]{background:#7fbf9a;border-color:#7fbf9a;color:#0f1a14}
 .modeBtn.fav{border-color:#6b5626;color:#f0d9ab}
 .modeBtn.fav[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a150e;font-weight:700}
+.modeBtn.brief{border-color:var(--gold);color:#f4dfb4;background:rgba(196,150,74,.14);font-weight:700}
+.modeBtn.brief:hover{background:rgba(196,150,74,.26);color:#fff}
 /* 🔍 어휘·한자 돋보기 */
 #gq{width:100%;font:inherit;font-size:14px;background:var(--card2);border:1px solid #4a3c22;color:var(--ink);border-radius:19px;padding:8px 13px}
 #gq::placeholder{color:#7d7462}
@@ -338,6 +340,7 @@ footer .fbot a{color:#b9ae95}
     <button type="button" id="btnKo" data-lang-btn="ko" aria-pressed="true">한국어</button>
     <button type="button" id="btnEn" data-lang-btn="en" aria-pressed="false">English</button>
   </div>
+  <button type="button" class="modeBtn brief" id="btnBrief" title="지금 화면의 문서(즐겨찾기가 있으면 즐겨찾기)를 A4 한 쪽 연구·체험 요약 브리핑(.doc)으로 내려받습니다 — 범위·체험 조건·핵심 수치·문서 요약·빈칸 근거·KCI 인용, 브라우저 안에서만 생성">🖨 A4 브리핑</button>
   <button type="button" class="modeBtn pkg" id="btnPkg" title="지금 화면에 걸린 문서(최대 60건)를 통합 연구 패키지(.zip) 다섯 파일로 묶어 내려받습니다 — 안내·CSV·BibTeX·RIS·요약서(.doc), 브라우저 안에서만 생성">⬇ 연구 패키지</button>
   <button type="button" class="modeBtn ws" id="btnWs" aria-pressed="false" title="고른 편이나 테마 코스로 학생용 활동지·교사용 해설 정답지(.doc)를 만듭니다">📚 활동지</button>
   <button type="button" class="modeBtn fav" id="btnFav" aria-pressed="false" title="☆로 모은 문헌을 한 번에 비교하고 요약서(.doc)로 내려받습니다">★ 즐겨찾기 <span id="favN">0</span></button>
@@ -449,6 +452,7 @@ footer .fbot a{color:#b9ae95}
 <script src="assets/archive-cite.js"></script>
 <script src="assets/lesson-plan.js"></script>
 <script src="assets/student-report.js"></script>
+<script src="assets/brief-a4.js?v=20261206a"></script>
 <script>
 (function () {
   'use strict';
@@ -932,12 +936,14 @@ footer .fbot a{color:#b9ae95}
     });
     h += '</tbody></table></div>';
     h += '<div class="fbtns">' +
-      '<button type="button" id="favDoc">📄 즐겨찾기 요약서 내려받기 (.doc)</button>' +
+      '<button type="button" id="favBrief">🖨 A4 1장 브리핑 (.doc)</button>' +
+  '<button type="button" id="favDoc">📄 즐겨찾기 요약서 내려받기 (.doc)</button>' +
       '<button type="button" id="favClear">전체 해제</button>' +
       '<p class="fhint">요약서는 <b>비교표 + 문헌별 카드(세 문장 해설·관람 포인트·질문·어휘) + 같은 점과 다른 점 + 쓰기 칸</b>을 A4로 묶습니다. <b>UTF-8 BOM · 워드/한글 호환</b>, 파일은 브라우저 안에서만 만들어 <b>서버로 보내는 내용 0B</b>입니다.</p></div>';
     box.innerHTML = h; box.classList.add('on');
     $('favClose').addEventListener('click', function () { state.favOpen = false; box.classList.remove('on'); box.innerHTML = ''; var b = $('btnFav'); if (b) b.setAttribute('aria-pressed', 'false'); });
     $('favDoc').addEventListener('click', downloadFavDoc);
+    var fb = $('favBrief'); if (fb) fb.addEventListener('click', function () { briefRun(this); });
     $('favClear').addEventListener('click', function () {
       if (!window.confirm('즐겨찾기 ' + favIds().length + '건을 모두 해제할까요? 이 브라우저에서만 지워집니다.')) return;
       state.favs = {}; favSave();
@@ -1966,6 +1972,92 @@ footer .fbot a{color:#b9ae95}
     }
   }
 
+  // ── 🖨 A4 1장 연구·체험 요약 브리핑 (.doc) ─────────────────────────
+  //    즐겨찾기가 있으면 즐겨찾기, 없으면 지금 화면의 문서. 최대 60건을 서지 색인 +
+  //    연구 묶음에서 모아 A4 한 쪽으로 줄인다(앞 5건은 표에, 빈칸은 상위 3자리).
+  //    파일은 브라우저 안에서만 만들고 서버로 보내는 내용은 0B.
+  function briefTargets() {
+    var f = favIds();
+    if (f.length) return { fav: true, all: f };
+    var ids = [], seen = {};
+    visibleEps().forEach(function (ep) {
+      docsOf(ep, state.tag).forEach(function (id) {
+        if (id && !seen[id]) { seen[id] = 1; ids.push(id); }
+      });
+    });
+    return { fav: false, all: ids };
+  }
+  function briefFilterText(en) {
+    var bits = [];
+    if (state.holder) bits.push((en ? 'collection ' : '소장처 ') + '「' + state.holder + '」');
+    if (state.tag) bits.push((en ? 'keyword ' : '일상 키워드 ') + '「' + state.tag + '」');
+    if (String(state.q || '').trim()) bits.push((en ? 'query ' : '검색어 ') + '「' + state.q.trim() + '」');
+    if (state.course) bits.push((en ? 'theme course ' : '테마 코스 ') + state.course);
+    return bits.length ? bits.join(' · ') : (en ? 'no filter — all 726 documents' : '필터 없음 — 726건 전체');
+  }
+  function briefRun(btn) {
+    var en = state.lang === 'en';
+    var tr = briefTargets(), all = tr.all;
+    if (!all.length) { alert(en ? 'No documents to brief in this view.' : '지금 화면에 담을 문서가 없습니다.'); return; }
+    if (!window.ATBrief || !window.ArchiveCite) return;
+    var ids = all.slice(0, 60);
+    var old = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = en ? 'Building the brief…' : '브리핑 만드는 중…'; }
+    var eps = {}, holders = {};
+    all.forEach(function (id) {
+      var m = String(id).match(/^(EP\.\d+)/); eps[m ? m[1] : id] = 1;
+      var h = (favMeta(id) || {}).holder; if (h) holders[h] = 1;
+    });
+    window.ArchiveCite.records(ids).then(function (recs) {
+      if (en && EN && EN.episodes) {
+        recs.forEach(function (r) {
+          var e = EN.episodes[r.ep];
+          if (e && e.t) { r.t = e.t; if (e.l && e.l[0]) r.sm = e.l[0]; }
+        });
+      }
+      var conds = [];
+      if (tr.fav) conds.push({ k: en ? 'Favourites' : '즐겨찾기', v: all.length + (en ? ' documents' : '건') });
+      else {
+        if (state.holder) conds.push({ k: en ? 'Collection' : '소장처', v: state.holder });
+        if (state.tag) conds.push({ k: en ? 'Keyword' : '일상 키워드', v: state.tag });
+        if (String(state.q || '').trim()) conds.push({ k: en ? 'Query' : '검색어', v: state.q.trim() });
+        conds.push({ k: en ? 'On screen' : '화면', v: all.length + (en ? ' documents' : '건') });
+      }
+      conds.push({ k: en ? 'View mode' : '보기 모드', v: state.mode === 'class' ? (en ? 'teacher · student' : '교사·학생') : (en ? 'visitor' : '관람') });
+      var kci = '';
+      try { kci = (window.ArchiveCite.formats(recs[0]) || {}).kci || ''; } catch (e) {}
+      var out = window.ATBrief.download({
+        lang: en ? 'en' : 'ko', mode: 'list', docs: recs,
+        scope: {
+          title: (tr.fav ? (en ? 'Favourites — ' : '즐겨찾기 — ') : (en ? 'Current view — ' : '지금 화면 — '))
+            + (tr.fav ? all.length + (en ? ' documents' : '건') : briefFilterText(en)),
+          desc: tr.fav
+            ? (en ? 'Documents starred in this browser; the list stays on this device.' : '이 브라우저에서 ☆로 모은 문헌 — 목록은 이 기기에만 저장됩니다.')
+            : (en ? 'Exactly the filter now on screen in the docent gallery.' : '도슨트 전시관의 지금 화면 필터를 그대로 적용했습니다.')
+            + (all.length > ids.length ? (en ? ' The first ' + ids.length + ' of ' + all.length + ' are summarised.' : ' ' + all.length + '건 가운데 앞 ' + ids.length + '건을 요약했습니다.') : ''),
+          total: en
+            ? all.length + ' document' + (all.length === 1 ? '' : 's') + ' · ' + Object.keys(eps).length + ' episode' + (Object.keys(eps).length === 1 ? '' : 's') + ' · ' + Object.keys(holders).length + ' collection' + (Object.keys(holders).length === 1 ? '' : 's')
+            : all.length + '건 · ' + Object.keys(eps).length + '편 · ' + Object.keys(holders).length + '곳'
+        },
+        conditions: conds, kci: kci,
+        links: {
+          studio: 'https://archive-tools-web.archives.ai.kr/presentation/studio.html?id=' + encodeURIComponent(recs[0].id),
+          exhibit: 'https://archive-tools-web.archives.ai.kr/presentation/exhibit.html#d-' + String(recs[0].id).replace(/[#.]/g, '-'),
+          gallery: 'https://archive-tools-web.archives.ai.kr/presentation/gallery-3d.html'
+        }
+      });
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = (en ? '✓ saved (' : '✓ .doc 저장됨 (') + Math.round(out.bytes / 1024) + 'KB)';
+        setTimeout(function () { btn.textContent = old; }, 3600);
+      }
+    }).catch(function () {
+      if (btn) { btn.disabled = false; btn.textContent = old; }
+      alert(en ? 'Could not build the brief — please try again in a moment.' : '브리핑을 만들지 못했습니다 — 잠시 뒤 다시 시도해 주세요.');
+    });
+  }
+  $('btnBrief').addEventListener('click', function () { briefRun(this); });
+
   function syncBarH() {
     var b = document.querySelector('.bar');
     if (b) document.documentElement.style.setProperty('--barh', b.offsetHeight + 'px');
@@ -2038,6 +2130,7 @@ footer .fbot a{color:#b9ae95}
         alert('패키지를 만들지 못했습니다 — 잠시 후 다시 시도해 주세요.');
       });
     });
+
     $('btnKo').addEventListener('click', function () { setLang('ko'); });
     $('btnEn').addEventListener('click', function () { setLang('en'); });
     $('btnMode').addEventListener('click', function () { setMode(state.mode !== 'class'); });

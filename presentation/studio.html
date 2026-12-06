@@ -62,6 +62,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .lang button[aria-pressed="true"]{background:var(--gold);color:#1a150e;font-weight:700}
 .lang button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .btn.pkg{background:linear-gradient(160deg,rgba(138,205,187,.20),rgba(138,205,187,.06));border-color:rgba(138,205,187,.55);color:#dff6ee}
+.btn.briefp{background:linear-gradient(160deg,rgba(224,180,120,.26),rgba(224,180,120,.08));border-color:rgba(224,180,120,.78);color:#ffe9c6;font-weight:700}
+.btn.briefp:hover{background:linear-gradient(160deg,rgba(240,207,155,.40),rgba(224,180,120,.16));color:#fff}
 .btn.pkg:hover{background:rgba(138,205,187,.24);border-color:var(--jade)}
 @media (max-width:760px){.lang button{min-height:44px;padding:0 12px}}
 
@@ -184,8 +186,8 @@ code{font-family:var(--mono);font-size:.9em;color:var(--paper);background:rgba(2
 .block{margin:0 0 12px}
 .block h4{margin:0 0 5px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .block p{margin:0;font-size:13.5px;line-height:1.9;color:var(--paper-2)}
-.block.hanja p{font-family:var(--serif);font-size:14.5px;line-height:2;color:var(--paper);letter-spacing:.01em}
-.block.trans p{font-size:14px;color:var(--paper)}
+.block.hanja p{font-family:var(--serif);font-size:15.5px;line-height:2;color:var(--paper);letter-spacing:.01em}
+.block.trans p{font-size:15.5px;color:var(--paper)}
 .block .lim{font-size:11.5px;color:var(--muted);margin-top:6px}
 details.more{margin-top:6px;border-top:1px solid rgba(224,180,120,.12);padding-top:8px}
 details.more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;min-height:32px;
@@ -293,7 +295,7 @@ details.guide>summary::-webkit-details-marker{display:none}
 details.guide>summary:before{content:"+\0020";font-family:var(--mono);color:var(--gold);font-size:15px}
 details.guide[open]>summary:before{content:"\2212\0020"}
 details.guide .gin{padding:0 clamp(15px,2.4vw,22px) clamp(15px,2.4vw,20px)}
-details.guide .endpoint{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;padding:9px 11px;
+details.guide .endpoint{display:flex;font-size:15px;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;padding:9px 11px;
   border:1px solid rgba(224,180,120,.26);border-radius:3px;background:#0B0A08;font-size:12.5px}
 details.guide .endpoint code{background:none;padding:0;font-size:12.5px;color:var(--gold-l);overflow-wrap:anywhere}
 details.guide ol{margin:0;padding-left:18px;font-size:12.5px;line-height:1.85;color:var(--paper-2)}
@@ -645,10 +647,10 @@ body.tour-on{padding-top:76px}
 .ox-nav:hover{border-color:var(--gold);color:var(--gold-l)}
 .ox-meta{font-family:var(--mono);font-size:10.5px;color:var(--jade);letter-spacing:.06em;margin-left:auto;border:1px solid rgba(138,205,187,.3);
   border-radius:999px;padding:3px 9px;background:rgba(138,205,187,.07)}
-.ox-title{font-family:var(--serif);font-size:14.5px;line-height:1.6;color:var(--paper);margin:0 0 10px}
+.ox-title{font-family:var(--serif);font-size:15.5px;line-height:1.6;color:var(--paper);margin:0 0 10px}
 .ox-title span{color:var(--gold-l);font-family:var(--mono);font-size:11.5px;margin-right:8px;letter-spacing:.04em}
 .ox-lines{list-style:none;counter-reset:ox;margin:0 0 12px;padding:0;display:grid;gap:8px}
-.ox-lines li{position:relative;padding-left:27px;font-size:13px;line-height:1.82;color:var(--paper-2)}
+.ox-lines li{position:relative;padding-left:27px;font-size:15px;line-height:1.82;color:var(--paper-2)}
 .ox-lines li:before{counter-increment:ox;content:counter(ox);position:absolute;left:0;top:3px;width:18px;height:18px;border:1px solid rgba(138,205,187,.42);
   border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:10px;color:var(--jade)}
 .ox-qs{display:grid;gap:8px;margin:0 0 12px}
@@ -711,7 +713,7 @@ body.tour-on{padding-top:76px}
 .ox-cls .gt .wh{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
 .ox-cls a.go{display:inline-block;margin-top:6px;font-size:11px;color:var(--gold-l);text-decoration:none}
 @media print{.ox-cls,.ox-easy{display:none}}
-@media(max-width:720px){.ox-meta{margin-left:0}.ox-quote .hz{font-size:15px}.ox-lines li{font-size:12.5px}}
+@media(max-width:720px){.ox-meta{margin-left:0}.ox-quote .hz{font-size:15px}.ox-lines li{font-size:14px}}
 /* ── 읽기 본문 15px · 소제목 위계 · GPU 모션 (2026-12-06 · 디자인 17선) ──
    1분 체험실은 그동안 12.5px 본문으로 밀도 위주였습니다. 읽기 본문(판독·번역·해제·설명)을
    15px로 올리고, A4 해설 카드(.sheet)는 인쇄 미리보기라 그대로 두었습니다. */
@@ -720,7 +722,7 @@ body.tour-on{padding-top:76px}
 details.more p{font-size:15px;line-height:1.85}
 .empty{font-size:15px}
 .ox-easy>p,.ox-cls>p{font-size:15px;line-height:1.85}
-.guide .gin>p,.guide .gin ol{font-size:14px;line-height:1.8}
+.guide .gin>p,.guide .gin ol{font-size:15px;line-height:1.8}
 .block h3,.sheet .s-blk h3{margin:0 0 5px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
 .sheet .s-blk h3{color:#8a6b3f;letter-spacing:.12em}
 .qbar i,.tour-prog i{width:100%;transform:scaleX(0);transform-origin:left center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
@@ -733,6 +735,10 @@ details.more p{font-size:15px;line-height:1.85}
   .ox-bar button,#oxLg{min-width:44px}
   a.go{display:inline-flex;align-items:center;min-height:44px}
   .navlinks a,footer a{min-height:44px;line-height:44px}
+  .docimg figcaption a,.alts a,.lim a,.sheet .s-foot a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:2px 6px}
+  details.more summary{min-height:44px;display:flex;align-items:center}
+  .btn.small{min-height:44px;padding:8px 12px}
+  .rel .relacts .btn{min-height:44px;padding:8px 12px}
 }
 </style>
 </head>
@@ -902,6 +908,7 @@ Accept: application/json, text/event-stream
         </article>
 
         <div class="cardacts noprint">
+          <button class="btn briefp" type="button" id="briefBtn" disabled>🖨 A4 1장 브리핑 (.doc)</button>
           <button class="btn primary" type="button" id="pngBtn" disabled>카드 이미지 저장 (PNG)</button>
           <button class="btn" type="button" id="jpgBtn" disabled>카톡 공유용 JPEG</button>
           <button class="btn" type="button" id="sayBtn" disabled>해설 듣기</button>
@@ -913,6 +920,7 @@ Accept: application/json, text/event-stream
           <button class="btn" type="button" id="copyBtn" disabled>Markdown 복사</button>
           <button class="btn pkg" type="button" id="pkgBtn" disabled>⬇ 통합 연구 패키지 (.zip)</button>
         </div>
+        <p class="pnote noprint" id="briefNote" style="margin:9px 0 0">「A4 1장 브리핑」은 지금 읽는 문서(나란히 비교 중이면 두 문서)를 <b>한 쪽</b>으로 줄인 연구·체험 요약서입니다 — 브리핑 범위와 체험 조건, 핵심 수치, 문서 요약(원문·현대어 발췌), 빈칸(□) 추정 근거, 다시 여는 링크, KCI 인용이 담기고 인쇄·결재·공유에 바로 씁니다. <b>UTF-8 BOM · 워드/한글 호환 · 서버 전송 0B</b>이고, 화면 언어를 따라 <b>한국어/영어</b> 브리핑이 나옵니다.</p>
         <p class="pnote noprint" id="pkgNote" style="margin:9px 0 0">「통합 연구 패키지」는 지금 문서(두 문서를 나란히 보고 있으면 두 건 모두)를 <b>다섯 파일</b>로 묶어 <b>한 번에</b> 내려받습니다 — <code>00-안내.txt</code>(읽는 순서·출처), <code>01-고문서-인용목록.csv</code>(UTF-8 BOM · Excel에서 바로 열림), <code>02-서지.bib</code>·<code>03-서지.ris</code>(참고문헌 관리), <code>04-체험-연구-요약서.doc</code>(A4 · UTF-8 BOM). ZIP은 <b>무압축(store)</b>으로 브라우저 안에서 직접 만들고 파일 이름은 <b>UTF-8 플래그(0x0800)</b>를 세우며, CRC-32를 헤더와 중앙 디렉터리에 함께 적습니다. <b>서버로 보내는 바이트는 0</b>입니다.</p>
         <p class="pnote noprint" id="actNote" style="margin:9px 0 0">「활동지 저장」은 지금 문서로 <b>수업·전시 활동지 한 장</b>을 만들어 내려받습니다 — <b>원문 · 빈칸 추정표 · 현대어 해설 · 생각해 볼 질문 2개</b>가 한 파일에 담기고, <b>워드(Word)와 한글에서 열어 고쳐 쓸 수 있는</b> <code>.doc</code> 호환 HTML입니다(한글은 파일 → 불러오기에서 이 파일을 고르면 표·글자가 그대로 들어옵니다). 서버로 보내는 것은 없고, 파일 이름은 <code>고문서한장_활동지_EP1421_20261204.doc</code>처럼 붙습니다. <b>「50분 수업 지도안」</b>은 같은 문서로 <b>성취기준·학습 목표·50분 교수·학습 과정안(도입 5·전개 35·정리 10)·빈칸 추정 활동·어휘 풀이·발문과 모범 답안</b>을 A4 <code>.doc</code>(WordprocessingML 2003 · UTF-8 BOM · 전송 0B)으로 묶습니다. <b>여러 편(또는 테마 코스)을 묶은 학급용 활동지·교사용 해설 정답지</b>는 <a href="exhibit.html?ws=1">도슨트 전시관의 「📚 활동지」</a>에서, <b>코스 10선 카드북·수업 지도안</b>은 <a href="exhibit.html">도슨트 전시관의 테마 코스</a>에서 내려받습니다.</p>
         <p class="pnote noprint" id="citeNote" style="margin:9px 0 0">「❝ 인용」은 지금 문서를 <b>KCI · BibTeX · RIS</b> 세 형식으로 열어 참고문헌·각주로 복사하거나 <code>.bib</code>·<code>.ris</code>로 내려받습니다. 「📄 연구 메모」는 <b>원문·판독·번역·해제·빈칸(□) 추정 근거·KCI 인용</b>을 A4 <code>.doc</code>(UTF-8 BOM) 한 장으로 묶습니다 — 둘 다 이 브라우저 안에서만 만들어지고 서버로 보내는 내용은 없습니다.</p>
@@ -1005,6 +1013,7 @@ Accept: application/json, text/event-stream
 <script src="assets/archive-cite.js"></script>
 <script src="assets/lesson-plan.js"></script>
 <script src="assets/student-report.js"></script>
+<script src="assets/brief-a4.js?v=20261206a"></script>
 <script>
 (function () {
   'use strict';
@@ -1516,6 +1525,7 @@ Accept: application/json, text/event-stream
     $('jpgBtn').disabled = true;
     $('sayBtn').disabled = true;
     $('pkgBtn').disabled = true;
+    $('briefBtn').disabled = true;
     stopSpeak();
 
     var tItem = callTool('curation_item', { id: id, max_chars: 3200 });
@@ -1531,6 +1541,7 @@ Accept: application/json, text/event-stream
       $('citeBtn').disabled = false;
       $('memoBtn').disabled = false;
       $('pkgBtn').disabled = false;
+      $('briefBtn').disabled = false;
       renderDoc(state.item, state.lacuna);
       renderLacuna(state.lacuna, state.item.id);
       renderCard(state.item, state.lacuna);
@@ -3130,6 +3141,63 @@ Accept: application/json, text/event-stream
       alert('패키지를 만들지 못했습니다 — 잠시 뒤 다시 시도해 주세요.');
     });
   });
+  // ── 🖨 A4 1장 연구·체험 요약 브리핑 (.doc) ────────────────────────────
+  //    지금 읽는 문서(+나란히 비교 문서)를 한 쪽으로 줄인다. 범위·체험 조건·핵심 수치·
+  //    문서 요약·빈칸 근거·다시 여는 링크·KCI 인용. 파일은 브라우저에서만 만들고 서버 전송 0B.
+  function briefLang() { return (window.ATI18N && window.ATI18N.get() === 'en') ? 'en' : 'ko'; }
+  function briefLabels() {
+    var en = briefLang() === 'en';
+    return {
+      idle: en ? '🖨 A4 one-page brief (.doc)' : '🖨 A4 1장 브리핑 (.doc)',
+      busy: en ? 'Building the brief…' : '브리핑 만드는 중…',
+      done: function (kb) { return en ? '✓ saved (' + kb + ' KB · 1 page)' : '✓ .doc 저장됨 (' + kb + 'KB · 1장)'; },
+      fail: en ? 'Could not build the brief — please try again in a moment.' : '브리핑을 만들지 못했습니다 — 잠시 뒤 다시 시도해 주세요.'
+    };
+  }
+  function briefSyncLabel() {
+    var b = $('briefBtn'); if (!b || b.getAttribute('aria-busy') === 'true') return;
+    b.textContent = briefLabels().idle;
+  }
+  window.addEventListener('at-lang', briefSyncLabel);
+  $('briefBtn').addEventListener('click', function () {
+    var btn = this, L = briefLabels(), docs = pkgDocs();
+    if (!docs.length || !window.ATBrief) return;
+    var en = briefLang() === 'en', t = state.times || {}, cmp = state.cmp && state.cmp.id;
+    var conds = [
+      { k: en ? 'Document' : '지금 문서', v: String(state.item.id) + (state.item.episode ? ' · ' + state.item.episode : '') },
+      { k: en ? 'Compare' : '비교 문서', v: cmp ? String(cmp) : '—' },
+      { k: en ? 'Server calls' : '서버 호출', v: 'curation_item ' + (t.item || 0) + 'ms · curation_lacuna ' + (t.lacuna || 0) + 'ms' },
+      { k: en ? 'Inference engine' : '빈칸 엔진', v: 'curation_lacuna v1.7.0' }
+    ];
+    var kci = '';
+    try { if (window.ArchiveCite && window.ArchiveCite.formats) kci = (window.ArchiveCite.formats(docs[0]) || {}).kci || ''; } catch (e) {}
+    var scope = {
+      title: docs.length > 1
+        ? (en ? 'Studio — two documents side by side' : '체험실 — 두 문서 나란히') + ' (' + docs.map(function (d) { return d.id; }).join(' × ') + ')'
+        : (en ? 'Studio — ' : '체험실 — 「') + (docs[0].t || docs[0].id) + (en ? '' : '」'),
+      desc: en
+        ? 'Read in the 1-minute studio from the live MCP server response — question, original, modern Korean, blanks and the card.'
+        : '1분 체험실에서 운영 MCP 서버 응답으로 읽은 문서 — 질문·원문·현대어·빈칸·카드.'
+    };
+    btn.setAttribute('aria-busy', 'true'); btn.textContent = L.busy;
+    try {
+      var out = window.ATBrief.download({
+        lang: en ? 'en' : 'ko', mode: 'studio', docs: docs,
+        scope: scope, conditions: conds, kci: kci,
+        links: {
+          studio: 'https://archive-tools-web.archives.ai.kr/presentation/studio.html?id=' + encodeURIComponent(docs[0].id) + (cmp ? '&compare=' + encodeURIComponent(cmp) : ''),
+          exhibit: 'https://archive-tools-web.archives.ai.kr/presentation/exhibit.html#d-' + String(docs[0].id).replace(/[#.]/g, '-'),
+          gallery: 'https://archive-tools-web.archives.ai.kr/presentation/gallery-3d.html'
+        }
+      });
+      btn.removeAttribute('aria-busy');
+      btn.textContent = L.done(Math.round(out.bytes / 1024));
+      setTimeout(function () { btn.textContent = briefLabels().idle; }, 3600);
+    } catch (e) {
+      btn.removeAttribute('aria-busy'); btn.textContent = L.idle; alert(L.fail);
+    }
+  });
+
   $('printBtn').addEventListener('click', function () { window.print(); });
   $('pngBtn').addEventListener('click', downloadPNG);
   $('jpgBtn').addEventListener('click', downloadJPEG);
