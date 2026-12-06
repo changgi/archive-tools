@@ -255,7 +255,7 @@
       [hcell('소속·학년', { sz: 15, shade: 'FBF7EE' }), { text: org || '(기재하지 않음)', sz: 15, align: 'center', shade: 'FBF7EE' }],
       [hcell('활동', { sz: 15, shade: 'FBF7EE' }), { text: '「고문서 한 장」 빈칸 추론 퀴즈 · 4지선다/직접 입력 ' + total + '문항', sz: 15, shade: 'FBF7EE' }],
       [hcell('탐구 문헌', { sz: 15, shade: 'FBF7EE' }), { text: ids.join(' · ') + (years.length ? '  (' + Math.min.apply(null, years) + '–' + Math.max.apply(null, years) + '년)' : ''), sz: 13, shade: 'FBF7EE' }],
-      [hcell('성적', { sz: 15, shade: 'FBF7EE' }), { text: '정답 ' + ok + ' · 부분 정답 ' + part + ' · 오답 ' + no + '  /  ' + total + '문항   |   점수 ' + score + ' / ' + max + '점   |   정답률 ' + acc + '%', sz: 15, b: 1, color: '1F4E79', shade: 'FBF7EE' }],
+      [hcell('성적', { sz: 15, shade: 'FBF7EE' }), { text: '맞힌 빈칸 ' + ok + ' / ' + total + '  (정답 ' + ok + ' · 부분 정답 ' + part + ' · 오답 ' + no + ')   |   점수 ' + score + ' / ' + max + '점   |   정답률 ' + acc + '%', sz: 15, b: 1, color: '1F4E79', shade: 'FBF7EE' }],
       [hcell('서버 대조', { sz: 15, shade: 'FBF7EE' }), { text: '운영 서버 curation_lacuna v1.7.0 실호출 ' + live + '/' + total + '건의 1순위 후보와 대조', sz: 14, shade: 'FBF7EE' }],
       [hcell('일시', { sz: 15, shade: 'FBF7EE' }), { text: D.ko + ' ' + D.hm + ' KST  ·  소요 ' + secTxt, sz: 14, align: 'center', shade: 'FBF7EE' }]
     ], [1350, 7888], { edge: 'double', esz: 12, ecol: 'C4964A' }));
