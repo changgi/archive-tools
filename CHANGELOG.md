@@ -7,7 +7,7 @@
 - **3d** — `#bot` 푸터에 h2 · 자료 출처 · © 2026 송창기 · ENGINE v1.7.0과 **바로 가기 5링크**, 내레이션 11.5→15~17px(내레이션 블록 44px 위로), HUD 회색 3단 밝힘(대비 72.9→100%, 93/93), 390px 챕터 9개를 가로 스크롤 44px, 0.3초 초과 전환 7→3
 - **동작 보존** — WebGL 전시관 입장·유물 카드, 슬라이드 이동(키·스와이프·해시), 극장/자유 탐험 전환 모두 그대로 동작(스크린샷 실측). `?export`·인쇄에서는 푸터 숨김
 - **함께 확인(라이브)** — `studio.html`·`?lang=en`·`exhibit.html`·`?lang=en`·`index.html` **100.0 A+ 유지**, A4 1장 브리핑 `.doc` 10,042 / 9,909 / 10,907B **세 파일 모두 Chromium A4 1쪽**(본문 830·845·934px / 가용 1,050px) · UTF-8 BOM, 5파일 `.zip` 13,011B·435,210B `testzip() is None` · flag 0x800 · method 0, 내려받기 중 **GET 외 요청 0건**. `mcp/scripts/ci-verify.mjs` **48/48**, 라이브 `verify_endpoint --repeat 3` **39/39**
-- **커밋** — `e592fde` (main) · Pages 배포 성공
+- **커밋** — `e592fde` 3면 보강 · `cb96a5f` 기록 · `7a9de3b` 장면 인덱스 닫기 단추(`all:unset`이 `position`을 지우던 문제)·deck flat 모드 푸터 숨김 — 모두 `main`, Pages 배포 성공
 
 ## 🖨 A4 1장 고문서 연구·체험 요약 브리핑(.doc) — 체험실·전시관 원클릭 · KO/EN · 1쪽 실측 · 두 페이지 100.0 A+ (2026-12-06)
 - **브리핑 생성기 `presentation/assets/brief-a4.js` (신규, `window.ATBrief`)** — 화면이 이미 불러온 값만 받아 **HTML(.doc) + UTF-8 BOM** 문자열을 만듭니다(DOM·네트워크 0, Node `require()`로 같은 코드 시험). 워드·한글에서 표·글자가 그대로 열리고, 파일은 브라우저 안에서만 만들어 **서버로 보내는 내용 0B**입니다
