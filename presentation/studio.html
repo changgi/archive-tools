@@ -885,11 +885,12 @@ Accept: application/json, text/event-stream
           <button class="btn" type="button" id="sayBtn" disabled>해설 듣기</button>
           <button class="btn" type="button" id="printBtn" disabled>인쇄 · PDF로 저장</button>
           <button class="btn" type="button" id="actBtn" disabled>활동지 저장 (.doc)</button>
+          <button class="btn" type="button" id="lpBtn" disabled>50분 수업 지도안 (.doc)</button>
           <button class="btn" type="button" id="citeBtn" disabled>❝ 인용 (KCI·BibTeX·RIS)</button>
           <button class="btn" type="button" id="memoBtn" disabled>📄 연구 메모 (.doc)</button>
           <button class="btn" type="button" id="copyBtn" disabled>Markdown 복사</button>
         </div>
-        <p class="pnote noprint" id="actNote" style="margin:9px 0 0">「활동지 저장」은 지금 문서로 <b>수업·전시 활동지 한 장</b>을 만들어 내려받습니다 — <b>원문 · 빈칸 추정표 · 현대어 해설 · 생각해 볼 질문 2개</b>가 한 파일에 담기고, <b>워드(Word)와 한글에서 열어 고쳐 쓸 수 있는</b> <code>.doc</code> 호환 HTML입니다(한글은 파일 → 불러오기에서 이 파일을 고르면 표·글자가 그대로 들어옵니다). 서버로 보내는 것은 없고, 파일 이름은 <code>고문서한장_활동지_EP1421_20261204.doc</code>처럼 붙습니다. <b>여러 편(또는 테마 코스)을 묶은 학급용 활동지·교사용 해설 정답지</b>는 <a href="exhibit.html?ws=1">도슨트 전시관의 「📚 활동지」</a>에서 A4 공문서형 <code>.doc</code>으로 내려받습니다.</p>
+        <p class="pnote noprint" id="actNote" style="margin:9px 0 0">「활동지 저장」은 지금 문서로 <b>수업·전시 활동지 한 장</b>을 만들어 내려받습니다 — <b>원문 · 빈칸 추정표 · 현대어 해설 · 생각해 볼 질문 2개</b>가 한 파일에 담기고, <b>워드(Word)와 한글에서 열어 고쳐 쓸 수 있는</b> <code>.doc</code> 호환 HTML입니다(한글은 파일 → 불러오기에서 이 파일을 고르면 표·글자가 그대로 들어옵니다). 서버로 보내는 것은 없고, 파일 이름은 <code>고문서한장_활동지_EP1421_20261204.doc</code>처럼 붙습니다. <b>「50분 수업 지도안」</b>은 같은 문서로 <b>성취기준·학습 목표·50분 교수·학습 과정안(도입 5·전개 35·정리 10)·빈칸 추정 활동·어휘 풀이·발문과 모범 답안</b>을 A4 <code>.doc</code>(WordprocessingML 2003 · UTF-8 BOM · 전송 0B)으로 묶습니다. <b>여러 편(또는 테마 코스)을 묶은 학급용 활동지·교사용 해설 정답지</b>는 <a href="exhibit.html?ws=1">도슨트 전시관의 「📚 활동지」</a>에서, <b>코스 10선 카드북·수업 지도안</b>은 <a href="exhibit.html">도슨트 전시관의 테마 코스</a>에서 내려받습니다.</p>
         <p class="pnote noprint" id="citeNote" style="margin:9px 0 0">「❝ 인용」은 지금 문서를 <b>KCI · BibTeX · RIS</b> 세 형식으로 열어 참고문헌·각주로 복사하거나 <code>.bib</code>·<code>.ris</code>로 내려받습니다. 「📄 연구 메모」는 <b>원문·판독·번역·해제·빈칸(□) 추정 근거·KCI 인용</b>을 A4 <code>.doc</code>(UTF-8 BOM) 한 장으로 묶습니다 — 둘 다 이 브라우저 안에서만 만들어지고 서버로 보내는 내용은 없습니다.</p>
         <p class="pnote noprint" id="pngNote" style="margin:9px 0 0">PNG는 <b>1080×1350</b>(카드뉴스 4:5) 한 장으로 브라우저 안에서만 그려 내려받습니다 — 서버로 보내는 것 없고, 카드 아래 <b>QR</b>을 찍으면 이 문서의 체험실 주소가 열립니다. <b>JPEG</b>는 같은 카드를 <b>250KB 안팎</b>으로 줄여 카톡·문자로 바로 보낼 수 있게 만듭니다.</p>
         <p class="pnote noprint speaknote" id="sayNote">해설 듣기는 브라우저에 내장된 음성 합성(Web Speech API · ko-KR)을 씁니다 — 별도 서버·API 키가 없고, 이 페이지가 음성을 만들려고 무언가를 보내지 않습니다. 음성이 없는 환경에서는 버튼이 잠기고 인쇄·PDF를 안내합니다.</p>
@@ -976,6 +977,7 @@ Accept: application/json, text/event-stream
 </div>
 
 <script src="assets/archive-cite.js"></script>
+<script src="assets/lesson-plan.js"></script>
 <script>
 (function () {
   'use strict';
@@ -1481,6 +1483,7 @@ Accept: application/json, text/event-stream
     $('printBtn').disabled = true;
     $('copyBtn').disabled = true;
     $('actBtn').disabled = true;
+    $('lpBtn').disabled = true;
     $('citeBtn').disabled = true;
     $('memoBtn').disabled = true;
     $('jpgBtn').disabled = true;
@@ -1924,6 +1927,7 @@ Accept: application/json, text/event-stream
     $('printBtn').disabled = false;
     $('copyBtn').disabled = false;
     $('actBtn').disabled = false;
+    $('lpBtn').disabled = false;
     $('cardMs').textContent = 'HANDOUT · ' + it.id;
   }
   function sblock(head, body) {
@@ -2178,6 +2182,31 @@ Accept: application/json, text/event-stream
       setTimeout(function () { btn.textContent = '활동지 저장 (.doc)'; }, 2400);
     } catch (e) {
       alert('활동지를 만들지 못했습니다 — ' + (e && e.message ? e.message : '알 수 없는 이유'));
+    }
+  }
+
+  // ── 📖 교사용 50분 수업 지도안 (.doc) ─────────────
+  //    지금 읽는 문서 한 장으로 1분 해설 카드 + 성취기준·학습 목표 +
+  //    50분 과정안(도입 5·전개 35·정리 10)·빈칸(□) 추정 활동·어휘·발문·모범 답안·
+  //    평가 루브릭을 A4 한 파일로. 조판은 assets/lesson-plan.js가 맡는다.
+  function downloadLessonPlan() {
+    var it = state.item, btn = $('lpBtn');
+    if (!it || !btn || !window.ArchiveLessonPlan) return;
+    var old = btn.textContent;
+    btn.disabled = true; btn.textContent = '지도안을 만드는 중…';
+    try {
+      var res = window.ArchiveLessonPlan.buildItem({ item: it, edu: EDUD, glossary: GLSD, lacuna: state.lacuna });
+      var blob = new Blob(['\ufeff' + res.xml], { type: 'application/msword;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = res.filename;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
+      btn.textContent = '지도안 저장됨 ✓ (50분)';
+      setTimeout(function () { btn.disabled = false; btn.textContent = old; }, 3000);
+    } catch (e) {
+      btn.disabled = false; btn.textContent = old;
+      alert('수업 지도안을 만들지 못했습니다 — ' + (e && e.message ? e.message : '알 수 없는 이유'));
     }
   }
 
@@ -3024,6 +3053,7 @@ Accept: application/json, text/event-stream
   $('pngBtn').addEventListener('click', downloadPNG);
   $('jpgBtn').addEventListener('click', downloadJPEG);
   $('actBtn').addEventListener('click', downloadActivity);
+  $('lpBtn').addEventListener('click', downloadLessonPlan);
   $('citeBtn').addEventListener('click', function () {
     if (state.item) window.ArchiveCite.open(state.item.id);
   });
