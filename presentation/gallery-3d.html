@@ -90,9 +90,9 @@ a{color:var(--gold2);text-decoration:none}
 #cross::after{left:9px;top:50%;height:1px;width:8px;margin-top:-.5px}
 #cross.hot{opacity:1}
 #cross.hot::before,#cross.hot::after{background:#ffe2a6;box-shadow:0 0 10px #e8c98a}
-#hint{position:absolute;left:20px;bottom:18px;font-size:11.5px;color:#a99b81;letter-spacing:.03em;
-  background:rgba(8,7,5,.6);border:1px solid rgba(201,164,90,.16);border-radius:20px;padding:7px 14px;
-  transition:opacity .8s ease}
+#hint{position:absolute;left:20px;bottom:18px;font-size:12px;color:#c0b194;letter-spacing:.03em;
+  background:rgba(8,7,5,.6);border:1px solid rgba(201,164,90,.16);border-radius:20px;padding:8px 14px;
+  transition:opacity .3s ease}
 #hint.fade{opacity:0}
 #hint b{color:var(--gold2);font-weight:600}
 #tag{position:fixed;z-index:22;pointer-events:none;opacity:0;transition:opacity .16s;
@@ -129,10 +129,10 @@ a{color:var(--gold2);text-decoration:none}
 #card .head .x:hover{color:var(--gold2)}
 #card .body{flex:1;overflow:auto;overscroll-behavior:contain}
 #card .pic{position:relative;width:100%;aspect-ratio:4/5;max-height:46vh;background:#0b0907;overflow:hidden}
-#card .pic img{width:100%;height:100%;object-fit:contain;display:block;opacity:0;transition:opacity .5s;background:#0b0907}
+#card .pic img{width:100%;height:100%;object-fit:contain;display:block;opacity:0;transition:opacity .3s ease;background:#0b0907}
 #card .pic img.on{opacity:1}
 #card .pic .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  color:#6b6151;font-size:11px;letter-spacing:.2em}
+  color:#a4977e;font-size:11.5px;letter-spacing:.2em}
 #card .txt{padding:18px 20px 8px}
 #card h2{font-family:var(--serif);font-size:19px;line-height:1.5;margin:0 0 10px;color:#f6ecd6;font-weight:600}
 #card .meta{font-size:11.5px;color:#a4977e;line-height:1.7;letter-spacing:.01em}
@@ -176,7 +176,7 @@ body.touch #hint{bottom:150px;left:50%;transform:translateX(-50%)}
 
 /* ── 로딩 · 인트로 · 페이드 ─────────────────── */
 #load{position:fixed;inset:0;z-index:70;background:#060504;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:18px;transition:opacity .7s;overflow:hidden}
+  align-items:center;justify-content:center;gap:18px;transition:opacity .3s ease;overflow:hidden}
 #load.off{opacity:0;pointer-events:none}
 /* 첫 그림 — 전시관이 세워지는 동안 실제 모습을 먼저 보여 준다(60KB) */
 #load .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;
@@ -186,22 +186,25 @@ body.touch #hint{bottom:150px;left:50%;transform:translateX(-50%)}
   radial-gradient(ellipse at 50% 45%,rgba(6,5,4,.2),rgba(6,5,4,.9) 80%)}
 #load .inload{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:18px;padding:0 24px;text-align:center}
 #load .hint{margin:0;max-width:30em;font-size:11.5px;line-height:1.8;color:#8f846f}
-#load .skip{font-size:11.5px;letter-spacing:.04em;color:var(--gold2);border-bottom:1px solid rgba(201,164,90,.4);padding:8px 2px;display:inline-flex;align-items:center;min-height:32px}
+#load .skip{font-size:12.5px;letter-spacing:.04em;color:var(--gold2);border-bottom:1px solid rgba(201,164,90,.4);padding:8px 10px;display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 #load .skip:hover{color:#f7eeda;border-color:rgba(232,201,138,.9)}
 #load .t{font-family:var(--serif);font-size:15px;letter-spacing:.3em;color:var(--gold)}
 #load .bar{width:220px;height:2px;background:rgba(201,164,90,.16);overflow:hidden}
-#load .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--goldDim),var(--gold2));
-  transition:width .3s}
-#load .d{font-size:11px;color:#7f7461;letter-spacing:.12em}
+#load .bar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left center;
+  background:linear-gradient(90deg,var(--goldDim),var(--gold2));transition:transform .25s linear}
+#load .d{font-size:11.5px;color:#b6a68a;letter-spacing:.12em}
 #fade{position:fixed;inset:0;background:#050403;z-index:60;opacity:0;pointer-events:none}
 
-#intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:center;
+#intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:flex-start;
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
   padding:0 clamp(24px,8vw,120px);background:
     radial-gradient(ellipse at 30% 20%,rgba(60,44,24,.55),transparent 60%),
     radial-gradient(ellipse at 80% 90%,rgba(40,30,18,.5),transparent 55%),
     linear-gradient(180deg,rgba(6,5,4,.86),rgba(6,5,4,.97));
   backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .7s}
 #intro.on{opacity:1;pointer-events:auto}
+#intro .inwrap{flex:1 0 auto;width:100%;display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(30px,7vh,80px) 0 0}
 #intro .k{font-size:11px;letter-spacing:.4em;color:var(--gold);margin-bottom:18px}
 #intro h1{font-family:var(--serif);font-size:clamp(38px,5.4vw,72px);line-height:1.18;margin:0;
   color:#f7eeda;font-weight:600;letter-spacing:-.01em}
@@ -223,8 +226,27 @@ body.touch #hint{bottom:150px;left:50%;transform:translateX(-50%)}
   border:1px solid rgba(232,201,138,.6);color:#120e08;background:linear-gradient(180deg,#e8c98a,#c9a45a);
   box-shadow:0 10px 30px rgba(201,164,90,.22);font-weight:700}
 #intro .go button.enter:hover{filter:brightness(1.08)}
-#intro .go .hint2{font-size:11.5px;color:#8f846f;line-height:1.9}
-#intro .go .hint2 b{color:#cfc0a2;font-weight:500}
+#intro .go .hint2{font-size:12.5px;color:#a89a80;line-height:1.9}
+#intro .go .hint2 b{color:#dccbaa;font-weight:600}
+
+/* ── 푸터 (Footer Design) — 바로 가기 · 자료 출처 · 버전/저작권 ──────── */
+#gfoot{flex:none;width:100%;margin:clamp(26px,5vh,54px) auto 0;
+  border-top:1px solid rgba(201,164,90,.22);padding:22px 0 clamp(20px,4vh,32px);
+  display:grid;grid-template-columns:1fr 1.35fr 1.15fr;gap:clamp(20px,3vw,46px);
+  text-align:left;color:#c4b89e}
+#gfoot h2{grid-column:1/-1;margin:0 0 6px;font-family:var(--serif);font-weight:600;font-size:16px;
+  letter-spacing:.08em;color:#eadfc7}
+#gfoot h3{margin:0 0 8px;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.16em;
+  color:var(--gold);text-transform:uppercase}
+#gfoot p{margin:0 0 8px;font-size:16px;line-height:1.7;color:#c4b89e;max-width:54ch}
+#gfoot p:last-child{margin-bottom:0}
+#gfoot a{color:#efdcb2;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#gfoot a:hover{color:#fff6e2}
+#gfoot .flinks{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}
+#gfoot .flinks h3{grid-column:1/-1}
+#gfoot .flinks a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-size:15px;
+  color:#e9dcc1;text-decoration:none;border-bottom:1px solid rgba(201,164,90,.18);width:100%}
+#gfoot .flinks a:hover{color:var(--gold2);border-color:rgba(232,201,138,.55)}
 
 /* ── 전체 지도 ─────────────────────────────── */
 #big{position:fixed;inset:0;z-index:55;background:rgba(5,4,3,.93);display:flex;flex-direction:column;
@@ -243,8 +265,13 @@ body.touch #hint{bottom:150px;left:50%;transform:translateX(-50%)}
 
 #toast{position:fixed;left:50%;bottom:80px;transform:translate(-50%,14px);z-index:45;opacity:0;
   background:rgba(14,12,9,.94);border:1px solid rgba(201,164,90,.4);border-radius:24px;
-  padding:9px 20px;font-size:12px;color:#e8dcc4;transition:all .4s;pointer-events:none;white-space:nowrap}
+  padding:9px 20px;font-size:12px;color:#e8dcc4;transition:opacity .3s ease,transform .3s ease;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── 모션 최소화 요청 (prefers-reduced-motion) ── */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 
 @media (max-height:820px){#card .pic{max-height:38vh}#card .txt{padding:14px 20px 6px}#card h2{font-size:17px}}
 @media (max-width:900px){
@@ -268,6 +295,17 @@ body.touch #hint{bottom:150px;left:50%;transform:translateX(-50%)}
   #card .pic{aspect-ratio:16/10}
   #card h2{font-size:17px}
   #intro{padding:0 22px;justify-content:flex-start;padding-top:12vh;overflow:auto}
+  #intro .inwrap{padding-top:0}
+  #gfoot{grid-template-columns:1fr;gap:18px;padding-bottom:26px}
+  #gfoot .flinks{grid-template-columns:1fr}
+  /* 터치 타겟 44px (BeUI · Mobbin) */
+  .zone{min-height:44px;min-width:44px;display:inline-flex;align-items:center}
+  .ibtn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+  #card .head .x{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  #card .acts a{min-height:44px}
+  #card .foot button{min-height:44px}
+  #big .x{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+  #intro .go button.enter{min-height:48px;min-width:44px}
   #intro .zcards{grid-template-columns:1fr 1fr;gap:8px}
   #intro .zc{padding:10px 12px}
   #intro .stats{gap:18px}
@@ -365,6 +403,7 @@ body.touch #hint{bottom:150px;left:50%;transform:translateX(-50%)}
 <div id="fade"></div>
 
 <div id="intro">
+ <div class="inwrap">
   <div class="k">ARCHIVE TOOLS · 고문서 한 장</div>
   <h1>종이 한 장이<br><em>걸어 들어가는</em> 전시관</h1>
   <p class="sub">한국고문서자료관의 고문서 726건을 한 장씩 읽어 만든 203편을, 한옥 서원의 복도와 홀에 걸었습니다.
@@ -381,6 +420,27 @@ body.touch #hint{bottom:150px;left:50%;transform:translateX(-50%)}
     <div class="hint2"><b>드래그</b> 시선 · <b>W A S D</b> 걷기 · <b>클릭</b> 이동 · 액자 <b>클릭</b> 상세<br>
       모바일 — 왼쪽 조이스틱 · 오른쪽 드래그 시선</div>
   </div>
+ </div><!-- /inwrap -->
+
+  <footer id="gfoot">
+    <h2>전시관 안내 · 자료 출처 · 바로 가기</h2>
+    <nav class="flinks" aria-label="바로 가기">
+      <h3>바로 가기</h3>
+      <a href="index.html">발표 허브 — MCP 안내</a>
+      <a href="studio.html">1분 실전 체험실</a>
+      <a href="lacuna.html">빈칸 추정 체험관</a>
+      <a href="https://github.com/changgi/archive-tools">GitHub 저장소</a>
+    </nav>
+    <div class="fsrc">
+      <h3>자료 출처</h3>
+      <p>한국학중앙연구원 <a href="https://archive.aks.ac.kr">한국고문서자료관</a>이 공개한 조선시대 고문서 726건을 한 장씩 읽어 203편으로 엮었습니다. 액자의 원문·판독·번역·해제는 자료관이 공개한 값을 그대로 따르며, 이미지를 다시 배포하려면 소장처 131곳의 동의가 필요합니다.</p>
+    </div>
+    <div class="fmeta">
+      <h3>버전 · 저작권</h3>
+      <p>archive-tools MCP v1.7.0 · 13도구 · 최종 갱신 2026-12-06</p>
+      <p>© 2026 송창기 · <a href="../LICENSE">MIT License</a><br>문의 <a href="mailto:chgsong@naver.com">chgsong@naver.com</a></p>
+    </div>
+  </footer>
 </div>
 
 <div id="big" hidden>
@@ -3157,7 +3217,7 @@ function boot() {
       desc.textContent = names[i] + ' 있습니다…';
       steps[i]();
       i++;
-      bar.style.width = (i / steps.length * 100) + '%';
+      bar.style.transform = 'scaleX(' + (i / steps.length) + ')';
       setTimeout(step, 30);
       return;
     }
