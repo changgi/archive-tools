@@ -60,7 +60,7 @@
 "아직 고른 문서가 없습니다. 위에서 여섯 장 중 하나를 누르거나 낱말로 찾아보세요 — 고르는 순간 이 자리에 원문 이미지와 번역이 내려옵니다.": "No document chosen yet. Press one of the six above, or search by word — the moment you choose, the original image and translation arrive here.",
 "③ 빈칸 복원 — □에 붙은 근거": "③ Restore blanks — the evidence behind each □",
 "먹 얼룩과 마모로 읽지 못한 자리는 원문에서 지우지 않고 그대로 둡니다. 대신 후보 글자·신뢰도·근거 규칙·출처를 붙여 “미확정 참고용 가설”로 내려 줍니다. 사람이 원문 이미지를 보고 확정할 자리와, 기계가 넘겨도 되는 자리를 나누는 것이 이 도구의 목적입니다.": "Characters lost to ink stains and wear are <b>not erased from the original<\/b>; they stay as they are. Instead the tool attaches candidate characters, confidence, evidence rules and sources and delivers them as an “unconfirmed working hypothesis”. Its purpose is to separate what a person must confirm against the image from what a machine may pass over.",
-"이 후보들을 먼저 직접 맞혀 보시려면 — ＋ 빈칸 추론 퀴즈 · 내가 먼저 맞혀 보기 →": "If you would rather guess these candidates yourself first —",
+"이 후보들을 먼저 직접 맞혀 보시려면 — ＋ 빈칸 추론 퀴즈 · 내가 먼저 맞혀 보기 →": "If you would rather guess these candidates yourself first — <a href=\"#quiz\">＋ Lacuna quiz · guess before the AI →<\/a>",
 "＋ 빈칸 추론 퀴즈 · 내가 먼저 맞혀 보기 →": "＋ Lacuna quiz · guess before the AI →",
 "문서를 고르면 그 문서의 □를 먼저 찾습니다. □가 없으면 “없다”고 그대로 알리고, 대표 빈칸 사례 두 건을 함께 보여 줍니다.": "Choosing a document first finds <b>its □<\/b>. If there is none, the screen says so, and shows two representative lacuna cases instead.",
 "나란히 비교 — 두 문서를 한 화면에": "Side by side — two documents on one screen",
@@ -137,11 +137,11 @@
 "한문을 몰라도 1분이면 읽히는 전시입니다. 문서마다 세 문장 해설과 관람 포인트, 관람객에게 던지는 질문 하나가 붙어 있습니다. 혼인·세금·계약·유배처럼 내 일상의 말로 찾아보세요. 맨 위 📊 726건 분포 막대는 지금 화면에 걸린 필터(소장처·키워드·검색어)에 맞춰 시대·문서유형·소장처 비율을 다시 셉니다. 위의 🎓 교사·학생 모드를 켜면 편마다 학생 눈높이 설명 · 4지선다 퀴즈 · 교사 발문이 열리고, 왼쪽 소장처 131곳을 고르면 그 집안이 간직해 온 문서와 관람 포인트를 먼저 보여 줍니다. 왼쪽 🔍 어휘·한자 돋보기에서는 고문서 1,256개 어휘를 한글·漢字·뜻풀이로 한 번에 찾고, 그 자리에서 그 편의 1분 체험실로 갑니다. 위의 📚 활동지를 누르면 고른 편·테마 코스로 학생용 활동지와 교사용 해설·정답지 (.doc · A4 공문서형)를 그 자리에서 내려받고, 테마 코스를 열면 그 코스의 개요·수록 문서·1분 도슨트·학생용 퀴즈·교사용 발문을 한 파일로 묶은 📦 코스 수업 패키지(.doc)도 받을 수 있습니다. 같은 자리의 📖 10선 카드북·교사용 수업 지도안(.doc)은 코스 문서로 채운 카드 10장과 성취기준·학습 목표·50분 교수·학습 과정안(도입 5·전개 35·정리 10)·발문과 모범 답안·어휘 풀이·평가 루브릭을 A4 여러 쪽의 수업 지도안 한 파일로 묶습니다. 문서마다 ❝ 인용을 누르면 KCI · BibTeX · RIS 세 형식이 바로 열리고(복사·.bib·.ris, 외부 전송 0B), 위의 📄 연구 메모·발췌록(.doc)은 지금 화면이나 소장처·시대·테마 코스를 골라 판독문·번역·해제·빈칸(□) 근거와 KCI 인용·BibTeX 부록을 A4 한 파일로 묶어 내려줍니다. 문서마다 ☆를 눌러 관심 문헌을 ★ 즐겨찾기로 모으면(이 브라우저에만 저장 · 외부 전송 0), 위 ★ 즐겨찾기에서 연대·유형·소장처·해설을 한눈에 비교하고 즐겨찾기 요약서(.doc)로 내려받을 수 있습니다.": "An exhibition you can read in one minute without Classical Chinese. Every document carries a <b>three-sentence commentary<\/b>, an <b>exhibition point<\/b> and <b>one question<\/b> for visitors. Search with the words of your own daily life — marriage, tax, contracts, exile. The <b>📊 726-document distribution bars<\/b> at the top recount the period, type and collection for whatever filter is on screen (collection · keyword · query). Switch on <b>🎓 teacher &amp; student mode<\/b> and each episode opens a <b>student-level explanation, a 4-choice quiz and a teacher's question<\/b>; choose one of the <b>131 collections<\/b> on the left and you first see the documents that family kept and its <b>exhibition point<\/b>. The <b>🔍 glossary<\/b> on the left finds any of the <b>1,256 terms<\/b> by Hangul, 漢字 or meaning and takes you straight to that episode's <b>1-minute studio<\/b>. Press <b>📚 worksheet<\/b> to download a <b>student worksheet<\/b> and a <b>teacher's commentary and answer key<\/b> (<code>.doc<\/code> · A4 official-document style) for the chosen episode or theme course; open a <b>theme course<\/b> and you can also take a <b>📦 course lesson package (.doc)<\/b> that bundles its overview, documents, 1-minute docent, student quiz and teacher questions in one file. The <b>📖 10-course card book &amp; teacher lesson plan (.doc)<\/b> beside it gathers <b>ten cards<\/b> filled from course documents and a multi-page A4 <b>lesson plan<\/b> with achievement standards, learning goals, a 50-minute plan (5 · 35 · 10), questions and model answers, vocabulary notes and an assessment rubric. Pressing <b>❝ cite<\/b> on any document opens <b>KCI · BibTeX · RIS<\/b> at once (copy · <code>.bib<\/code> · <code>.ris<\/code>, 0 B sent); the <b>📄 research memo &amp; excerpts (.doc)<\/b> above bundles the <b>reading text, translation, commentary and lacuna (□) evidence<\/b> plus the <b>KCI citation and a BibTeX appendix<\/b> for the current screen, a collection, a period or a theme course into one A4 file. Press <b>☆<\/b> on documents to gather them into <b>★ favorites<\/b> (stored in this browser only · nothing sent); in <b>★ favorites<\/b> you can <b>compare<\/b> date, type, collection and commentary at a glance and download a <b>favorites summary (.doc)<\/b>.",
 "❝ 인용 · 📄 연구 메모문서마다 ❝ 인용을 누르면 KCI · BibTeX · RIS 세 형식이 열립니다(복사·.bib·.ris 내려받기, 외부 전송 0B). 지금 화면의 726건이나 소장처·시대·테마 코스 묶음을 판독·번역·해제·빈칸 근거까지 담은 연구 메모(.doc)로 받을 수 있습니다.📄 연구 메모·발췌록(.doc)📚 BibTeX(.bib)": "Pressing <b>❝ cite<\/b> on any document opens KCI · BibTeX and RIS at once (copy, download <code>.bib<\/code>/<code>.ris<\/code>, 0 B sent). The <b>research memo (.doc)<\/b> bundles the <b>reading, translation, commentary and lacuna evidence<\/b> of the 726 documents on screen, or of a collection, period or theme course, into one A4 file.",
 "해설은 Claude Opus 5.5가 빌더 v1.0 에이전트(archive-tools-7cf830)를 통해 curation_item·curation_episode·curation_search를 실제로 호출하며 쓴 초안입니다(문서 726건 · 편 200건 · 코스 20선 = 실호출 946건, 여기에 수업 패키지 200편 · 소장처 브리핑 131곳 · 어휘·제도 420건을 더해 4차 751호출, 실패 0). 판독·번역은 사람 대조 전 초안이며 훼손 글자(□)는 그대로 두었습니다.": "<b>Commentary<\/b> is a draft written by Claude Opus 5.5 through the builder v1.0 agent (<code>archive-tools-7cf830<\/code>), actually calling <code>curation_item<\/code>, <code>curation_episode<\/code> and <code>curation_search<\/code> (726 documents · 200 episodes · 20 courses = 946 live calls, plus 200 lesson packages, 131 collection briefings and 420 glossary entries, 4th round 751 calls, 0 failures). Readings and translations are pre-review drafts; damaged characters (□) are left as they are.",
-"발표 허브 — 세 작품 전체": "Presentation hub — all three works",
-"□ 추정 체험관 — curation_lacuna": "□ inference explorer — curation_lacuna",
-"크레딧 600,000원 활용 리포트": "600,000 KRW credit usage report",
-"1분 체험실 — 도구 13종": "1-minute studio — 13 tools",
-"GitHub 저장소 · MCP 소스": "GitHub repository · MCP source",
+"발표 허브 — 세 작품 전체": "<a href=\"index.html\">Presentation hub — all three works<\/a>",
+"□ 추정 체험관 — curation_lacuna": "<a href=\"lacuna.html\">□ inference explorer — curation_lacuna<\/a>",
+"크레딧 600,000원 활용 리포트": "<a href=\"credit-report.html\">600,000 KRW credit usage report<\/a>",
+"1분 체험실 — 도구 13종": "<a href=\"studio.html\">1-minute studio — 13 tools<\/a>",
+"GitHub 저장소 · MCP 소스": "<a href=\"https://github.com/changgi/archive-tools\">GitHub repository · MCP source<\/a>",
 "고문서 이미지: 한국학중앙연구원 한국고문서자료관 소장·제공 — 다시 쓰려면 소장처의 동의가 필요하며, 문제가 있으면 내립니다.": "Document images: held and provided by the Academy of Korean Studies, Korean Old Documents Archive — reuse needs the holder's consent; anything problematic will be taken down.",
 "코드 MIT License · 콘텐츠는 원 소장처 귀속 · 운영 엔드포인트 archive-tools-mcp.vercel.app/api/mcp": "Code MIT License · content belongs to the original holders · live endpoint <code>archive-tools-mcp.vercel.app/api/mcp<\/code>",
 "© 2026 송창기 Song Chang-gi · archive-tools v1.0.0 · 엮은이 github.com/changgi · 최종 갱신 2026-12-06": "© 2026 Song Chang-gi 송창기 · archive-tools v1.0.0 · compiled by github.com/changgi · last updated 2026-12-06",
@@ -203,9 +203,7 @@
 "투어 종료": "End the tour",
 "Builder v1.0 운영 상태 — 확인 중": "Builder v1.0 status — checking"
 };
-  var BYID = {
-"lead": "An exhibition you can read in one minute without Classical Chinese. Every document carries a <b>three-sentence commentary<\/b>, an <b>exhibition point<\/b> and <b>one question<\/b> for visitors. Search with the words of your own daily life — marriage, tax, contracts, exile. The <b>📊 726-document distribution bars<\/b> at the top recount the period, type and collection for whatever filter is on screen (collection · keyword · query). Switch on <b>🎓 teacher &amp; student mode<\/b> and each episode opens a <b>student-level explanation, a 4-choice quiz and a teacher's question<\/b>; choose one of the <b>131 collections<\/b> on the left and you first see the documents that family kept and its <b>exhibition point<\/b>. The <b>🔍 glossary<\/b> on the left finds any of the <b>1,256 terms<\/b> by Hangul, 漢字 or meaning and takes you straight to that episode's <b>1-minute studio<\/b>. Press <b>📚 worksheet<\/b> to download a <b>student worksheet<\/b> and a <b>teacher's commentary and answer key<\/b> (<code>.doc<\/code> · A4 official-document style) for the chosen episode or theme course; open a <b>theme course<\/b> and you can also take a <b>📦 course lesson package (.doc)<\/b> that bundles its overview, documents, 1-minute docent, student quiz and teacher questions in one file. The <b>📖 10-course card book &amp; teacher lesson plan (.doc)<\/b> beside it gathers <b>ten cards<\/b> filled from course documents and a multi-page A4 <b>lesson plan<\/b> with achievement standards, learning goals, a 50-minute plan (5 · 35 · 10), questions and model answers, vocabulary notes and an assessment rubric. Pressing <b>❝ cite<\/b> on any document opens <b>KCI · BibTeX · RIS<\/b> at once (copy · <code>.bib<\/code> · <code>.ris<\/code>, 0 B sent); the <b>📄 research memo &amp; excerpts (.doc)<\/b> above bundles the <b>reading text, translation, commentary and lacuna (□) evidence<\/b> plus the <b>KCI citation and a BibTeX appendix<\/b> for the current screen, a collection, a period or a theme course into one A4 file. Press <b>☆<\/b> on documents to gather them into <b>★ favorites<\/b> (stored in this browser only · nothing sent); in <b>★ favorites<\/b> you can <b>compare<\/b> date, type, collection and commentary at a glance and download a <b>favorites summary (.doc)<\/b>."
-};
+  var BYID = {};
   var TITLES = {
 "studio.html": [
 "고문서 한 장 · 1분 실전 체험실 — archive-tools MCP",
@@ -222,6 +220,7 @@
   var touched = [];      // 번역한 요소 (되돌리기용)
   var saved = new WeakMap(); // el -> 원래 innerHTML
   var attrSaved = new WeakMap();
+  var origText = new WeakMap();   // 번역 전 원문 텍스트 (자식이 먼저 바뀌어도 부모 키를 잃지 않게)
   var observer = null, timer = null;
 
   function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
@@ -246,7 +245,7 @@
       if (touched.indexOf(el) < 0) touched.push(el);
       return;
     }
-    var k = norm(el.textContent);
+    var k = origText.has(el) ? origText.get(el) : norm(el.textContent);
     if (!k || !DICT[k]) return;
     if (!saved.has(el)) saved.set(el, el.innerHTML);
     if (el.innerHTML !== DICT[k]) el.innerHTML = DICT[k];
@@ -269,8 +268,17 @@
       attrSaved.set(el, bag);
     }
   }
+  function snapshot(root) {
+    if (!root || root.nodeType !== 1) return;
+    if (!origText.has(root)) origText.set(root, norm(root.textContent));
+    var kids = root.querySelectorAll ? root.querySelectorAll('*') : [];
+    for (var i = 0; i < kids.length; i++) {
+      if (!origText.has(kids[i])) origText.set(kids[i], norm(kids[i].textContent));
+    }
+  }
   function translateAll() {
     if (!document.body) return;
+    snapshot(document.body);
     var all = document.body.querySelectorAll('*');
     var list = [];
     for (var i = 0; i < all.length; i++) {
@@ -285,6 +293,7 @@
   }
   function translateSubtree(root) {
     if (!root || root.nodeType !== 1) return;
+    snapshot(root);
     translateEl(root);
     var kids = root.querySelectorAll ? root.querySelectorAll('*') : [];
     var list = [];
