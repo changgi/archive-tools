@@ -268,6 +268,26 @@ body.touch #hint{bottom:150px;left:50%;transform:translateX(-50%)}
   padding:9px 20px;font-size:12px;color:#e8dcc4;transition:opacity .3s ease,transform .3s ease;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* ── 조명 프리셋 (낮 · 골든 아워 · 황혼) ─────────────── */
+#light{position:fixed;left:20px;top:74px;z-index:26;display:flex;flex-direction:column;gap:5px;
+  padding:7px;border-radius:14px;border:1px solid rgba(201,164,90,.24);
+  background:rgba(10,9,7,.68);backdrop-filter:blur(10px);box-shadow:0 14px 36px rgba(0,0,0,.45)}
+#light .lt{font-size:10.5px;letter-spacing:.18em;color:#8e8471;padding:2px 5px 3px}
+#light .lp{display:flex;align-items:center;gap:8px;min-width:44px;min-height:44px;padding:0 13px 0 10px;
+  border-radius:10px;border:1px solid transparent;font-size:12.5px;line-height:1;color:#c3b79e;
+  background:transparent;transition:background .22s ease,border-color .22s ease,color .22s ease}
+#light .lp svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#light .lp:hover{border-color:rgba(232,201,138,.45);color:var(--gold2)}
+#light .lp[aria-pressed="true"]{background:linear-gradient(180deg,rgba(201,164,90,.28),rgba(201,164,90,.10));
+  border-color:rgba(232,201,138,.7);color:#f8ecd0;box-shadow:0 0 16px rgba(201,164,90,.16) inset}
+#light .lp:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media (max-width:900px){
+  #light{left:10px;top:60px;flex-direction:row;padding:5px;gap:4px;border-radius:12px}
+  #light .lt{display:none}
+  #light .lp{padding:0 9px;gap:4px;flex-direction:column;justify-content:center;font-size:10.5px}
+  #light .lp svg{width:14px;height:14px}
+}
+
 /* ── 모션 최소화 요청 (prefers-reduced-motion) ── */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -352,11 +372,18 @@ body.touch #hint{bottom:150px;left:50%;transform:translateX(-50%)}
   </div>
 </header>
 
+<div id="light" role="group" aria-label="전시관 조명 프리셋">
+  <span class="lt" aria-hidden="true">전시관 조명</span>
+  <button class="lp" type="button" data-lp="day" aria-pressed="false" title="☀️ 낮 조명 — L 키로 차례 전환"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.4 5.4l1.7 1.7M16.9 16.9l1.7 1.7M18.6 5.4l-1.7 1.7M7.1 16.9l-1.7 1.7"/></svg><span>낮</span></button>
+  <button class="lp" type="button" data-lp="golden" aria-pressed="true" title="🌅 골든 아워 조명 — 해가 낮게 드는 금빛"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.4h18"/><path d="M7.3 17.4a4.7 4.7 0 0 1 9.4 0"/><path d="M12 7.2V4.9M5.3 10l-1.5-1.5M18.7 10l1.5-1.5"/></svg><span>골든 아워</span></button>
+  <button class="lp" type="button" data-lp="dusk" aria-pressed="false" title="🌆 황혼 조명 — 등불만 남는 푸른 어둠"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a7.6 7.6 0 1 0 10.8 10.8z"/></svg><span>황혼</span></button>
+</div>
+
 <div id="results" hidden role="listbox" aria-label="검색 결과"></div>
 
 <div id="hud">
   <div id="cross"></div>
-  <div id="hint">드래그로 둘러보기 · <b>WASD</b> 걷기 · 액자 <b>클릭</b>해서 열기 · <b>M</b> 전체 지도</div>
+  <div id="hint">드래그로 둘러보기 · <b>WASD</b> 걷기 · 액자 <b>클릭</b>해서 열기 · <b>M</b> 전체 지도 · <b>L</b> 조명</div>
 </div>
 
 <div id="tag"><div class="e"></div><div class="t"></div><div class="c">클릭하여 열기</div></div>
@@ -1893,7 +1920,7 @@ const camera = new THREE.PerspectiveCamera(66, innerWidth / innerHeight, 0.08, 1
 camera.rotation.order = 'YXZ';
 
 /* 후처리 (골드 발광) */
-let composer = null, bloom = null;
+let composer = null, bloom = null, outPass = null;
 const OutputShader = {
   uniforms: { tDiffuse: { value: null }, exposure: { value: 0.86 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
@@ -1925,6 +1952,7 @@ function initPost() {
     // 발광 헤일로는 액자별 additive 글로우가 담당한다 (블룸은 저사양·소프트웨어 GL에서 비용이 커 제외)
     bloom = null;
     const out = new KX.ShaderPass(OutputShader);
+    outPass = out;
     composer.addPass(out);
     renderer.outputEncoding = THREE.LinearEncoding;
     renderer.toneMapping = THREE.NoToneMapping;
@@ -2179,11 +2207,193 @@ function holderBoardTex() {
 
 /* ── 조명 ────────────────────────────────────────────────────────────── */
 const gl = new THREE.Group(); scene.add(gl);
-scene.add(new THREE.AmbientLight(0x6a5236, 1.15));
+const amb = new THREE.AmbientLight(0x6a5236, 1.15);
+scene.add(amb);
 const hemi = new THREE.HemisphereLight(0x8a6c44, 0x0a0806, 0.75);
 scene.add(hemi);
 const key = new THREE.DirectionalLight(0xffe0b0, 0.22);
 key.position.set(-12, 18, 10); scene.add(key);
+
+/* ── 조명 프리셋 : ☀️ 낮 / 🌅 골든 아워 / 🌆 황혼 ──────────────────────────
+   StarKnightt/golden-line 의 「골든 아워 → 황혼」 키프레임 방식을 한옥 실내로 옮겼다.
+   해의 고도·방위 · 안개 · 하늘 · 주변광/반구광 · 창호 한지 발광 · 등불을 한 세트로 보간한다. */
+const CIP = matchMedia('(prefers-reduced-motion: reduce)');
+const LPR = 30, DEG = Math.PI / 180;
+const FOGK = MOBILE ? 1.21 : 1;              // 작은 화면은 안개를 조금 더 짙게
+const pc = (h) => new THREE.Color(h);
+const pcl = (h) => new THREE.Color(h).convertSRGBToLinear();   // 셰이더 출력용(선형)
+const LIGHT_PRESETS = {
+  day: {
+    label: '☀️ 낮', nm: '낮',
+    bg: pc(0x14171b), fog: pc(0x1b1f24), fogD: 0.0132 * FOGK,
+    amb: pc(0x9298a0), ambI: 1.85, hemiSky: pc(0xb6c4d8), hemiGround: pc(0x2b2a26), hemiI: 1.2,
+    keyC: pc(0xfff7ea), keyI: 1.1, keyEl: 62, keyAz: -34,
+    lamp: 0.3, lampC: pc(0xffeedd), lampMix: 0.45,
+    hanjiC: pc(0xf2f6ff), hanjiMix: 0.78, hanjiI: 2.5,
+    goldC: pc(0x6a5a34), goldMix: 0.2, goldI: 0.55,
+    waterC: pc(0x14303a), waterMix: 0.5, waterI: 1.15,
+    dustC: pc(0xfff3e2), dustA: 0.28,
+    expo: 0.98, post: 0.84, skyGlow: 0.18,
+    skyZen: pcl(0x5d8fd0), skyMid: pcl(0xbdd2e8), skyHor: pcl(0xeee9dc), skySun: pcl(0xfff7e4)
+  },
+  golden: {
+    label: '🌅 골든 아워', nm: '골든 아워',
+    bg: pc(0x070605), fog: pc(0x080706), fogD: 0.0165 * FOGK,
+    amb: pc(0x6a5236), ambI: 1.15, hemiSky: pc(0x8a6c44), hemiGround: pc(0x0a0806), hemiI: 0.75,
+    keyC: pc(0xffe0b0), keyI: 0.22, keyEl: 49.1, keyAz: 50.2,
+    lamp: 1, lampC: pc(0xffd2a4), lampMix: 0,
+    hanjiC: pc(0xffe2b4), hanjiMix: 0, hanjiI: 1,
+    goldC: pc(0x3a2a10), goldMix: 0, goldI: 1,
+    waterC: pc(0x0a1a1e), waterMix: 0, waterI: 1,
+    dustC: pc(0xffd9a0), dustA: 0.55,
+    expo: 1.06, post: 0.86, skyGlow: 0.85,
+    skyZen: pcl(0x27467e), skyMid: pcl(0x968d94), skyHor: pcl(0xffab63), skySun: pcl(0xff9a4c)
+  },
+  dusk: {
+    label: '🌆 황혼', nm: '황혼',
+    bg: pc(0x05060b), fog: pc(0x080a14), fogD: 0.0195 * FOGK,
+    amb: pc(0x3a4160), ambI: 0.62, hemiSky: pc(0x46579c), hemiGround: pc(0x0a0a12), hemiI: 0.82,
+    keyC: pc(0x93a6e0), keyI: 0.16, keyEl: 8, keyAz: 140,
+    lamp: 1.25, lampC: pc(0xffcf9e), lampMix: 0.55,
+    hanjiC: pc(0xffcf9a), hanjiMix: 0.45, hanjiI: 0.9,
+    goldC: pc(0x6a4a18), goldMix: 0.3, goldI: 1.7,
+    waterC: pc(0x0c1a2c), waterMix: 0.4, waterI: 0.8,
+    dustC: pc(0xffd7a8), dustA: 0.4,
+    expo: 1.0, post: 0.85, skyGlow: 0.35,
+    skyZen: pcl(0x0a1330), skyMid: pcl(0x243055), skyHor: pcl(0x7a4d63), skySun: pcl(0xa05a4a)
+  }
+};
+const LP_COLORS = ['bg', 'fog', 'amb', 'hemiSky', 'hemiGround', 'keyC', 'lampC', 'hanjiC', 'goldC', 'waterC', 'dustC', 'skyZen', 'skyMid', 'skyHor', 'skySun'];
+const LP_NUM = Object.keys(LIGHT_PRESETS.golden).filter((k) => k !== 'label' && k !== 'nm' && LP_COLORS.indexOf(k) < 0);
+const LIT_MATS = { hanji: [], gold: [], water: [] };
+const LAMP_LIGHTS = [];
+let skyDome = null;
+
+function cloneParams(p) {
+  const o = {};
+  for (const k in p) o[k] = (p[k] && p[k].isColor) ? p[k].clone() : p[k];
+  return o;
+}
+function copyParams(dst, src) {
+  for (const k of LP_NUM) dst[k] = src[k];
+  for (const k of LP_COLORS) dst[k].copy(src[k]);
+}
+
+/* 씬을 한 바퀴 돌며 조명 대상(발광 재질·점등)을 모은다 — 재질은 clone 시 userData.lit 를 물려받는다 */
+function collectLit() {
+  const seen = new Set();
+  scene.traverse((o) => {
+    if (o.isPointLight) LAMP_LIGHTS.push({ l: o, base: o.intensity, c: o.color.clone() });
+    if (!o.material) return;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    for (const m of mats) {
+      const tag = m.userData && m.userData.lit;
+      if (!tag || !LIT_MATS[tag] || seen.has(m)) continue;
+      seen.add(m);
+      LIT_MATS[tag].push({ m, base: m.emissiveIntensity === undefined ? 1 : m.emissiveIntensity, c: m.emissive ? m.emissive.clone() : new THREE.Color(0xffffff) });
+    }
+  });
+}
+
+function applyLight(p) {
+  scene.background.copy(p.bg);
+  scene.fog.color.copy(p.fog); scene.fog.density = p.fogD;
+  amb.color.copy(p.amb); amb.intensity = p.ambI;
+  hemi.color.copy(p.hemiSky); hemi.groundColor.copy(p.hemiGround); hemi.intensity = p.hemiI;
+  key.color.copy(p.keyC); key.intensity = p.keyI;
+  const el = p.keyEl * DEG, az = p.keyAz * DEG;
+  key.position.set(-Math.sin(az) * Math.cos(el) * LPR, Math.sin(el) * LPR, Math.cos(az) * Math.cos(el) * LPR);
+  if (key.target) { key.target.position.set(0, 0, 0); key.target.updateMatrixWorld(); }
+  for (const L of LAMP_LIGHTS) { L.l.intensity = L.base * p.lamp; L.l.color.copy(L.c).lerp(p.lampC, p.lampMix); }
+  for (const M of LIT_MATS.hanji) { M.m.emissive.copy(M.c).lerp(p.hanjiC, p.hanjiMix); M.m.emissiveIntensity = M.base * p.hanjiI; }
+  for (const M of LIT_MATS.gold) { M.m.emissive.copy(M.c).lerp(p.goldC, p.goldMix); M.m.emissiveIntensity = M.base * p.goldI; }
+  for (const M of LIT_MATS.water) { M.m.emissive.copy(M.c).lerp(p.waterC, p.waterMix); M.m.emissiveIntensity = M.base * p.waterI; }
+  if (dust) { dust.material.color.copy(p.dustC); dust.material.opacity = p.dustA; }
+  renderer.toneMappingExposure = p.expo;
+  if (outPass) outPass.uniforms.exposure.value = p.post;
+  if (skyDome) {
+    const u = skyDome.material.uniforms;
+    u.zen.value.copy(p.skyZen); u.mid.value.copy(p.skyMid); u.hor.value.copy(p.skyHor); u.sunC.value.copy(p.skySun);
+    u.glow.value = p.skyGlow; u.gam.value = outPass ? 0 : 1;
+    const e2 = p.keyEl * DEG, a2 = p.keyAz * DEG;
+    u.sunDir.value.set(-Math.sin(a2) * Math.cos(e2), Math.sin(e2), Math.cos(a2) * Math.cos(e2)).normalize();
+  }
+}
+
+/* 하늘 돔 — 천장 격자 틈·마당 경계로 보이는 하늘. 프리셋의 하늘색을 그대로 쓴다 */
+function buildSky() {
+  const mat = new THREE.ShaderMaterial({
+    uniforms: {
+      zen: { value: pcl(0x27467e) }, mid: { value: pcl(0x8f8a92) }, hor: { value: pcl(0xff9a4e) },
+      sunC: { value: pcl(0xff8a3c) }, sunDir: { value: new THREE.Vector3(-0.5, 0.5, 0.7).normalize() }, glow: { value: 1 },
+      gam: { value: 0 }
+    },
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    vertexShader: 'varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: [
+      'uniform vec3 zen, mid, hor, sunC, sunDir; uniform float glow, gam; varying vec3 vDir;',
+      'void main(){',
+      '  float h = clamp(vDir.y, -1.0, 1.0);',
+      '  vec3 c = mix(hor, mid, smoothstep(-0.12, 0.30, h));',
+      '  c = mix(c, zen, smoothstep(0.16, 0.82, h));',
+      '  float d = max(dot(normalize(vDir), normalize(sunDir)), 0.0);',
+      '  c += sunC * glow * (pow(d, 30.0) * 1.5 + pow(d, 5.0) * 0.28);',
+      '  c = clamp(c, 0.0, 1.0);',
+      '  if (gam > 0.5) c = pow(c, vec3(1.0 / 2.2));',
+      '  gl_FragColor = vec4(c, 1.0);',
+      '}'
+    ].join('\n')
+  });
+  skyDome = new THREE.Mesh(new THREE.SphereGeometry(118, 24, 16), mat);
+  skyDome.frustumCulled = false;
+  skyDome.renderOrder = -1;
+  scene.add(skyDome);
+}
+
+/* 보간 상태 */
+const lcur = cloneParams(LIGHT_PRESETS.golden);
+let lightMode = 'golden', lpFrom = null, lpTo = LIGHT_PRESETS.golden, lpU = 1, lpDur = 2.4, lpStart = 0;
+
+function paintLightUI() {
+  const btns = document.querySelectorAll('#light .lp');
+  for (let i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(btns[i].dataset.lp === lightMode));
+}
+function setLight(name, opts) {
+  const p = LIGHT_PRESETS[name];
+  if (!p) return lightMode;
+  const o = opts || {};
+  const moved = name !== lightMode;
+  lightMode = name;
+  paintLightUI();
+  const instant = o.instant || CIP.matches || !ready;
+  lpFrom = cloneParams(lcur); lpTo = p; lpU = 0; lpDur = o.dur || 2.4; lpStart = performance.now();
+  if (instant) { copyParams(lcur, p); applyLight(lcur); lpU = 1; }
+  if (moved && !o.quiet) toast(p.nm + ' 조명');
+  return name;
+}
+function stepLight(dt) {
+  if (lpU >= 1) return;
+  lpU = lpDur > 0 ? Math.min(1, (performance.now() - lpStart) / (lpDur * 1000)) : 1;
+  const u = lpU * lpU * (3 - 2 * lpU);              // smoothstep — 급격한 색 점프 없이
+  for (const k of LP_NUM) lcur[k] = lpFrom[k] + (lpTo[k] - lpFrom[k]) * u;
+  for (const k of LP_COLORS) lcur[k].copy(lpFrom[k]).lerp(lpTo[k], u);
+  applyLight(lcur);
+  if (lpU >= 1) { copyParams(lcur, lpTo); applyLight(lcur); }
+}
+function cycleLight(step) {
+  const order = ['day', 'golden', 'dusk'];
+  const i = order.indexOf(lightMode);
+  const n = (i + (step || 1) + order.length) % order.length;
+  return setLight(order[n]);
+}
+function initLighting() {
+  collectLit();
+  copyParams(lcur, LIGHT_PRESETS.golden);
+  applyLight(lcur);
+  paintLightUI();
+  const btns = document.querySelectorAll('#light .lp');
+  for (let i = 0; i < btns.length; i++) btns[i].addEventListener('click', () => setLight(btns[i].dataset.lp));
+}
 
 /* ── 건축 ────────────────────────────────────────────────────────────── */
 const MAT = {};
@@ -2194,9 +2404,12 @@ function initMaterials() {
   MAT.floor = new THREE.MeshStandardMaterial({ map: floorTex(), color: 0x4f4840, roughness: 0.86, metalness: 0.05 });
   MAT.stone = new THREE.MeshStandardMaterial({ map: stoneTex(), color: 0x8d867a, roughness: 0.9, metalness: 0.08 });
   MAT.gold = new THREE.MeshStandardMaterial({ color: 0xc9a45a, roughness: 0.32, metalness: 0.95, emissive: 0x3a2a10, emissiveIntensity: 0.5 });
+  MAT.gold.userData.lit = 'gold';
   MAT.dark = new THREE.MeshStandardMaterial({ color: 0x0c0a07, roughness: 0.9, metalness: 0.1 });
   MAT.hanji = new THREE.MeshStandardMaterial({ map: latticeTex(), emissiveMap: latticeTex(), emissive: 0xffe2b4, emissiveIntensity: 0.19, color: 0x2e2517, roughness: 0.92, side: THREE.DoubleSide });
+  MAT.hanji.userData.lit = 'hanji';
   MAT.water = new THREE.MeshStandardMaterial({ color: 0x0d2026, roughness: 0.04, metalness: 1.0, emissive: 0x0a1a1e, emissiveIntensity: 0.55 });
+  MAT.water.userData.lit = 'water';
   MAT.art0 = new THREE.MeshBasicMaterial({ color: 0xffffff });
 }
 
@@ -2458,6 +2671,7 @@ function buildCourtyard() {
     map: latticeTex(), emissiveMap: latticeTex(), emissive: 0xffd39a, emissiveIntensity: 0.13,
     color: 0x241c12, roughness: 0.95, side: THREE.DoubleSide
   }));
+  ceil.material.userData.lit = 'hanji';
   ceil.material.map.repeat.set(11, 11); ceil.rotation.x = Math.PI / 2; ceil.position.y = 7.4; scene.add(ceil);
   // 현판
   const sc = cv(1024, 256), g = sc.getContext('2d');
@@ -2912,6 +3126,7 @@ function bindInput() {
     keys[k] = true;
     if (k === 'escape') { if (cardOpen) closeCard(); else if (bigOn) closeBig(); }
     if (k === 'm') { bigOn ? closeBig() : openBig(); }
+    if (k === 'l' && !e.ctrlKey && !e.metaKey && !e.altKey && document.activeElement !== qEl) { e.preventDefault(); cycleLight(e.shiftKey ? -1 : 1); }
     if (k === '/' && document.activeElement !== qEl) { e.preventDefault(); qEl.focus(); }
     if (['1', '2', '3', '4'].includes(k)) {
       const order = ['seowon', 'gwan', 'modern', 'holders'];
@@ -3200,7 +3415,7 @@ function boot() {
   scene.add(ring);
 
   const steps = [
-    () => { buildCourtyard(); buildDust(); },
+    () => { buildSky(); buildCourtyard(); buildDust(); },
     () => buildHall('seowon'),
     () => buildHall('gwan'),
     () => buildHall('modern'),
@@ -3222,6 +3437,7 @@ function boot() {
       return;
     }
     initPost();
+    initLighting();
     bindInput();
     buildZoneButtons();
     buildIntroCards();
@@ -3272,6 +3488,7 @@ function loop(t) {
   lastT = t;
   if (!ready || paused) return;
   if (!cardOpen && !$('intro').classList.contains('on') && !bigOn) updatePlayer(dt);
+  stepLight(dt);
   if (dust) dust.rotation.y += dt * 0.006;
   cullReflections(t);
   considerLoad();
@@ -3326,6 +3543,21 @@ window.__g = {
   },
   map: () => openBig(),
   mapClose: () => closeBig(),
+  light: (name) => {
+    if (name) return setLight(name);
+    return {
+      mode: lightMode, pressed: Array.prototype.map.call(document.querySelectorAll('#light .lp'), (b) => b.dataset.lp + ':' + b.getAttribute('aria-pressed')).join(' '),
+      fog: '#' + scene.fog.color.getHexString(), fogD: +scene.fog.density.toFixed(5),
+      ambI: +amb.intensity.toFixed(2), hemiI: +hemi.intensity.toFixed(2), keyI: +key.intensity.toFixed(2),
+      keyPos: [+key.position.x.toFixed(2), +key.position.y.toFixed(2), +key.position.z.toFixed(2)],
+      lamp0: LAMP_LIGHTS.length ? +LAMP_LIGHTS[0].l.intensity.toFixed(2) : 0,
+      hanji0: LIT_MATS.hanji.length ? +LIT_MATS.hanji[0].m.emissiveIntensity.toFixed(3) : 0,
+      mats: { hanji: LIT_MATS.hanji.length, gold: LIT_MATS.gold.length, water: LIT_MATS.water.length },
+      exposure: outPass ? +outPass.uniforms.exposure.value.toFixed(3) : +renderer.toneMappingExposure.toFixed(3)
+    };
+  },
+  lightSet: (name, instant) => setLight(name, { instant: !!instant, quiet: !!instant }),
+  lightCycle: () => cycleLight(1),
   bigOpen: () => bigOn,
   search: (q) => { qEl.value = q; search(q); return document.querySelectorAll('#results .res').length; },
   zoneAt: (x, z) => hallAt(x, z),
