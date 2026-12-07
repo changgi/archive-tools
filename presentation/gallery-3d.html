@@ -2965,8 +2965,34 @@ function dcPaint(it) {
   const my = (DC.co && DC.co.courses ? DC.co.courses : []).filter((c) => (c.stops || []).some((s) => (s.did || '').indexOf(ep + '#') === 0));
   if (my.length) h += '<div class="co">' + my.slice(0, 3).map((c) => '<a href="exhibit.html?course=' + encodeURIComponent(c.slug) + '&ep=' + (it.ep || '') + '">코스 ' + c.no + '. ' + esc(c.title) + '</a>').join('') + '</div>';
   h += '<a class="go" href="exhibit.html?ep=' + encodeURIComponent(it.ep != null ? it.ep : '') + '">도슨트 전시관에서 ' + ep + ' 전체 보기 →</a>';
+  h += '<div id="dcDeep" data-ep="' + ep + '"></div>';
   box.innerHTML = h;
   box.querySelector('#dcLang').onclick = () => { DC.lang = DC.lang === 'en' ? 'ko' : 'en'; dcPaint(it); };
+  dcDeepPaint(ep, it);
+}
+/* ⑥ 12-07 심층 큐레이션 — data/opus55_epdeck.json (110편) */
+function dcDeepPaint(ep, it) {
+  const holder = $('dcDeep'); if (!holder || !ep) return;
+  dcGet('data/opus55_epdeck.json?v=20261207a').then((j) => {
+    if (!holder.isConnected || holder.getAttribute('data-ep') !== ep) return;
+    const x = j && j.episodes && j.episodes[ep];
+    if (!x) { holder.innerHTML = ''; return; }
+    let h = '<details style="margin-top:8px;border:1px solid #3d4a44;border-radius:10px;background:#161d1a">' +
+      '<summary style="cursor:pointer;padding:8px 10px;font-size:12.5px;color:#bfe3d6">⑥ 심층 큐레이션 · 2026-12-07 — 원문 인용 ' + ((x.readings || []).length) + '곳</summary>' +
+      '<div style="padding:2px 10px 10px;border-top:1px dashed #34433d">';
+    if (x.headline) h += '<p style="font-family:\'Noto Serif KR\',serif;font-size:14.5px;line-height:1.5;color:#f2e8d5;margin:8px 0 4px">' + esc(x.headline) + '</p>';
+    (x.core || []).forEach((c) => { h += '<p style="font-size:12.5px;line-height:1.7;color:#cfd8c8;margin:0 0 4px">' + esc(c) + '</p>'; });
+    (x.readings || []).forEach((r) => {
+      h += '<div style="border-left:2px solid #3f5a50;padding-left:8px;margin:6px 0;font-size:12.5px;line-height:1.65">' +
+        '<b style="color:#e8c98a">' + esc(r.label || '') + '</b>' +
+        '<div style="font-family:\'Noto Serif KR\',serif;color:#f2e8d5">' + esc(r.quote || '') + '</div>' +
+        '<div style="color:#a9b6a2">' + esc(r.why || '') + '</div></div>';
+    });
+    if (x.curator) h += '<p style="font-size:12.5px;line-height:1.7;color:#cfd8c8;margin:6px 0 0"><span style="color:#8acdbb;font-size:10.5px">학예사</span> ' + esc(x.curator) + '</p>';
+    if (x.classroom) h += '<p style="font-size:12.5px;line-height:1.7;color:#cfd8c8;margin:4px 0 0"><span style="color:#8acdbb;font-size:10.5px">수업</span> ' + esc(x.classroom) + '</p>';
+    if (x.en && x.en.length) h += '<p lang="en" style="font-size:12px;line-height:1.7;color:#9db0a4;font-style:italic;margin:6px 0 0">' + x.en.map(esc).join(' ') + '</p>';
+    holder.innerHTML = h + '</div></details>';
+  }).catch(() => { holder.innerHTML = ''; });
 }
 
 /* ── 소장처 브리핑 131곳 · data/opus55_repos.json ──────────────────── */
