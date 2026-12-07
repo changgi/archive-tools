@@ -431,7 +431,7 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:15px;line-he
       </div>
       <div class="card donutcard">
         <svg class="donut" id="donut" viewBox="0 0 220 220" role="img" aria-labelledby="donutTitle">
-          <title id="donutTitle">지원 크레딧 600,000원 가운데 집행 76.3%, 보존 23.7%</title>
+          <title id="donutTitle">지원 크레딧 600,000원 가운데 집행 99.7%, 보존 0.3%</title>
           <defs>
             <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stop-color="#F4D8A6"/><stop offset=".55" stop-color="#E0B478"/><stop offset="1" stop-color="#A87C46"/>
@@ -668,10 +668,12 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:15px;line-he
     a2.setAttribute('stroke-dasharray', (C * r).toFixed(1) + ' ' + C.toFixed(1));
     a2.setAttribute('stroke-dashoffset', (-C * p).toFixed(1));
     $('donutNum').textContent = fmt(d.grant.total_krw);
+    $('donutTitle').textContent = '지원 크레딧 ' + fmt(d.grant.total_krw) + '원 가운데 집행 '
+      + pct(t.spent_pct_min, t.spent_pct_max) + ', 보존 ' + pct(t.reserve_pct_min, t.reserve_pct_max);
     $('dlegend').innerHTML =
       '<li><span class="sw" style="background:linear-gradient(135deg,#F4D8A6,#A87C46)"></span>투자 완료 ①~⑤'
       + '<span class="amt">' + range(t.spent_min, t.spent_max) + '원</span></li>'
-      + '<li><span class="sw" style="background:rgba(138,205,187,.55)"></span>심사 보존 ⑤'
+      + '<li><span class="sw" style="background:rgba(138,205,187,.55)"></span>심사 보존 ⑥'
       + '<span class="amt">' + range(t.reserve_min, t.reserve_max) + '원</span></li>'
       + '<li style="border-top:1px solid rgba(243,235,219,.14)"><span class="sw" style="background:transparent"></span>지원 크레딧 합계'
       + '<span class="amt">' + fmt(d.grant.total_krw) + '원</span></li>';
@@ -684,8 +686,8 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:15px;line-he
     var tiles = [
       ['쓴 곳', range(t.spent_min, t.spent_max) + '<small>원</small>',
         '빌더 v1.0 배포본 실호출 검증 <b>' + (r1 ? r1.calls_label : '14회') + '</b>, 200편 전수 해설·문서 교차검증 <b>' + (r2 ? r2.calls_label : '470회') + '</b>, 726건 도슨트·영문·코스 <b>987콜</b>, 수업 200편·소장처 131곳·어휘 420건 <b>797콜</b>에 썼습니다.'],
-      ['남긴 것', '2,167<small>건</small>',
-        '산출물입니다 — 1차 470 · 2차 946 · 3차 751(수업 200 · 소장처 131 · 어휘 420). 최종 실패 <b>0건</b>이고, 공개 JSON 9종·2,909KB로 남았습니다.'],
+      ['남긴 것', '2,960<small>건</small>',
+        '산출물입니다 — 1차 470 · 2차 946 · 3차 751(수업 200 · 소장처 131 · 어휘 420) · 심사 전 793(빈칸 659자리 · 대표 110편 · Q&amp;A 24장). 최종 실패 <b>0건</b>이고, 공개 JSON 15종·4.7MB로 남았습니다.'],
       ['남은 것', range(t.reserve_min, t.reserve_max) + '<small>원</small>',
         '마감(12-11 15:00)까지 심사위원·관람객이 직접 호출할 여력입니다. 전 회차 평균 1회 약 ' + fmt(perCall) + '원 기준 <b>약 ' + fmt(capacity) + '회</b>분입니다.']
     ];
@@ -750,6 +752,8 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:15px;line-he
       ['영문·코스 데이터', '<code>data/opus55_en.json</code> 200편 159,048B · <code>data/opus55_courses.json</code> 20코스 55,700B'],
       ['편 해설·교차검증 (1차)', '<code>data/opus55_curations.json</code> 200편 302,573B · <code>data/opus55_documents.json</code> 270문서 577,016B'],
       ['실호출 응답 원본', '<code>files/bench_runs/</code> · 10문항 + 재검증 2건 JSON'],
+      ['빈칸 심층 검증 · Q&amp;A (심사 전)', '<code>data/opus55_lacuna_deep.json</code> 177문서 659자리 974,417B · <code>data/opus55_qa.json</code> Q&amp;A 24장 38,941B'],
+      ['대표편 심층 큐레이션 (심사 전)', '<code>data/opus55_epdeck.json</code> 110편 237,188B'],
       ['집행 근거', '<code>files/bemyagent_credit_ledger_20261205.md</code> · ①~⑤ 실측 · ⑥ 실측 잔액']
     ];
     $('leftovers').innerHTML = items.map(function(x){
@@ -782,7 +786,7 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:15px;line-he
     var t = d.totals;
     $('sumText').textContent = '「2026 비 마이 에이전트」 지원 크레딧 ' + fmt(d.grant.total_krw) + '원 가운데 '
       + range(t.spent_min, t.spent_max) + '원(' + pct(t.spent_pct_min, t.spent_pct_max) + ')을 빌더 v1.0 배포본 실호출 검증 14회, Claude Opus 5.5 1차 470회(200편 해설·270문서 교차검증), 2차 987콜(726건 도슨트·영문 200편·테마 코스 20선), 3차 797콜(수업 200편·소장처 131곳·어휘 420건), 12-06~07 시연 확인 150회, 심사 전 5차 509콜(빈칸 659자리·대표 110편·Q&A 24장)에 집행했습니다. '
-      + '그 결과 3줄 해설 600줄·수업 발문 400개·□ 빈칸 후보 198행(409자)·문서 교차검증 270건에 더해, 문서 도슨트 726건·영문 큐레이션 200편·테마 코스 20선(정거장 136곳), 수업 패키지 200편·소장처 브리핑 131곳·어휘·제도 420건(용어 1,256개)까지 공개 데이터 2,909KB(JSON 9종)로 남겼고 최종 실호출 실패는 0건입니다. '
+      + '그 결과 3줄 해설 600줄·수업 발문 400개·□ 빈칸 후보 198행(409자)·문서 교차검증 270건에 더해, 문서 도슨트 726건·영문 큐레이션 200편·테마 코스 20선(정거장 136곳), 수업 패키지 200편·소장처 브리핑 131곳·어휘·제도 420건(용어 1,256개)까지 공개 데이터 15종 4.7MB(4,695,551B)로 남겼고 최종 실호출 실패는 0건입니다. '
       + '①~⑤ 집행과 ⑥ 잔액은 모두 빌더 모니터링 실측(2026-12-07 23:26)이고, 2차 987콜과 3차 797콜은 두 회차 총액 338,869원을 콜 수로 배분해 187,480원·151,389원(건당 약 190원)으로 나눴습니다. 누적 실측 ' + fmt(t.spent_min) + '원(' + pct(t.spent_pct_min, t.spent_pct_max) + ')을 쓰고 ' + fmt(t.reserve_min) + '원(' + pct(t.reserve_pct_min, t.reserve_pct_max) + ')이 남았습니다 — 계획한 심사 보존분(15,000~20,000원)에는 미치지 못했고, 그 사실은 아래 방법 메모에 적었습니다.';
   }
 
