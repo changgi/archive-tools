@@ -32,6 +32,8 @@
   --mono:ui-monospace,SFMono-Regular,Menlo,'Plex Mono',monospace;
 }
 *{box-sizing:border-box}
+/* 모바일 더블탭 확대 300ms 지연 제거 — 조작 대상에만 적용(본문 확대는 유지) */
+a,button,input,select,textarea,summary,label,[role="button"]{touch-action:manipulation}
 html{scroll-behavior:smooth}
 body{
   margin:0;color:var(--paper);background:var(--ink);font-family:var(--sans);line-height:1.7;
