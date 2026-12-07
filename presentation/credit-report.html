@@ -25,6 +25,7 @@
   --mono:ui-monospace,SFMono-Regular,Menlo,'Plex Mono',monospace;
 }
 *{box-sizing:border-box}
+a,button,input,select,textarea,summary,label,[role="button"]{touch-action:manipulation}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--paper);background:var(--ink);font-family:var(--sans);line-height:1.72;
   -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
@@ -637,7 +638,7 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:15px;line-he
     $('footDate').textContent = d.updated_label;
     var kpis = [
       {k:'지원 크레딧', v:fmt(d.grant.total_krw), u:'원', n:'빌더 지원 한도 전액'},
-      {k:'집행 합계', v:range(t.spent_min, t.spent_max), u:'원', n:pct(t.spent_pct_min, t.spent_pct_max) + ' · ①~④ 실측'},
+      {k:'집행 합계', v:range(t.spent_min, t.spent_max), u:'원', n:pct(t.spent_pct_min, t.spent_pct_max) + ' · ①~⑤ 실측'},
       {k:'실호출 성공', v:fmt(t.calls_total), u:'건', n:'성공률 <b>' + t.success_rate + '%</b> · 실패 0건'},
       {k:'심사 보존분', v:range(t.reserve_min, t.reserve_max), u:'원', n:pct(t.reserve_pct_min, t.reserve_pct_max) + ' · 마감까지 호출 여력'}
     ];
@@ -668,7 +669,7 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:15px;line-he
     a2.setAttribute('stroke-dashoffset', (-C * p).toFixed(1));
     $('donutNum').textContent = fmt(d.grant.total_krw);
     $('dlegend').innerHTML =
-      '<li><span class="sw" style="background:linear-gradient(135deg,#F4D8A6,#A87C46)"></span>투자 완료 ①~④'
+      '<li><span class="sw" style="background:linear-gradient(135deg,#F4D8A6,#A87C46)"></span>투자 완료 ①~⑤'
       + '<span class="amt">' + range(t.spent_min, t.spent_max) + '원</span></li>'
       + '<li><span class="sw" style="background:rgba(138,205,187,.55)"></span>심사 보존 ⑤'
       + '<span class="amt">' + range(t.reserve_min, t.reserve_max) + '원</span></li>'
@@ -694,7 +695,7 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:15px;line-he
 
     $('basisNotes').innerHTML = (d.rounds || []).filter(function(r){ return r.bucket !== 'planned'; }).map(function(r){
       return '<li><b>' + esc(r.no) + ' ' + esc(r.name) + '</b> — ' + esc(r.basis) + '. ' + esc(r.summary) + '</li>';
-    }).join('') + '<li><b>실잔액</b> — 빌더 모니터링에서 마지막으로 확인한 ' + fmt(d.observed_balance.krw) + '원(' + esc(d.observed_balance.at) + '). ①~④ 전 회차 집행이 반영된 실측 값입니다.</li>';
+    }).join('') + '<li><b>실잔액</b> — 빌더 모니터링에서 마지막으로 확인한 ' + fmt(d.observed_balance.krw) + '원(' + esc(d.observed_balance.at) + '). ①~⑤ 전 회차 집행이 반영된 실측 값입니다.</li>';
   }
 
   /* ── 렌더: 배분 ── */
@@ -730,7 +731,7 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:15px;line-he
         + '<td data-label="근거">' + badgeOf(r.basis) + (r.evidence ? '<span class="mut"><a href="' + esc(r.evidence) + '">' + esc(r.evidence_label || '근거 보기') + '</a></span>' : '<span class="mut">—</span>') + '</td>'
         + '</tr>';
     }).join('')
-    + '<tr class="total"><td></td><td data-label="항목">지원 크레딧 합계</td><td class="n"></td><td class="n"></td><td class="n" data-label="금액">' + fmt(d.grant.total_krw) + '원</td><td data-label="근거"><span class="mut">①~④ 집행 ＋ ⑤ 보존</span></td></tr>';
+    + '<tr class="total"><td></td><td data-label="항목">지원 크레딧 합계</td><td class="n"></td><td class="n"></td><td class="n" data-label="금액">' + fmt(d.grant.total_krw) + '원</td><td data-label="근거"><span class="mut">①~⑤ 집행 ＋ ⑥ 보존</span></td></tr>';
   }
 
   /* ── 렌더: 산출물 ── */
@@ -749,7 +750,7 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:15px;line-he
       ['영문·코스 데이터', '<code>data/opus55_en.json</code> 200편 159,048B · <code>data/opus55_courses.json</code> 20코스 55,700B'],
       ['편 해설·교차검증 (1차)', '<code>data/opus55_curations.json</code> 200편 302,573B · <code>data/opus55_documents.json</code> 270문서 577,016B'],
       ['실호출 응답 원본', '<code>files/bench_runs/</code> · 10문항 + 재검증 2건 JSON'],
-      ['집행 근거', '<code>files/bemyagent_credit_ledger_20261205.md</code> · ①~④ 실측 · ⑤ 실측 잔액']
+      ['집행 근거', '<code>files/bemyagent_credit_ledger_20261205.md</code> · ①~⑤ 실측 · ⑥ 실측 잔액']
     ];
     $('leftovers').innerHTML = items.map(function(x){
       return '<li><b>' + x[0] + '</b>' + x[1] + '</li>';
@@ -1034,7 +1035,7 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:15px;line-he
       + '<h2>1. 요약</h2><p>' + esc($('sumText').textContent) + '</p>'
       + '<h2>2. 집행 내역</h2>'
       + '<table><tr><th>#</th><th>항목</th><th>기간</th><th>호출</th><th>금액</th><th>근거</th><th>상태</th></tr>' + rows + '</table>'
-      + '<p class="small">①~④는 모니터링 대시보드 집행 실측이고, ③·④는 두 회차 총액을 실호출 수(987:797)에 비례 배분한 값입니다. ⑤는 ' + esc(d.observed_balance.at) + ' 실측 잔액 ' + fmt(d.observed_balance.krw) + '원입니다.</p>'
+      + '<p class="small">①~⑤는 모니터링 대시보드 집행 실측이고, ③·④는 두 회차 총액을 실호출 수(987:797)에 비례 배분한 값입니다. ⑥은 ' + esc(d.observed_balance.at) + ' 실측 잔액 ' + fmt(d.observed_balance.krw) + '원입니다.</p>'
       + '<h2>3. 산출물</h2>'
       + '<table><tr><th>지표</th><th>값</th><th>내용</th></tr>' + metrics + '</table>'
       + '<h2>4. 타임라인</h2><table><tr><th>시각 (KST)</th><th>내용</th></tr>' + tl + '</table>'
