@@ -1,0 +1,4153 @@
+{
+ "meta": {
+  "model": "claude-opus-5-5",
+  "agent": "archive-tools-7cf830.agent.be-myagent.ai (Be My Agent Builder, live)",
+  "generated_at": "2026-12-07",
+  "round": "6차 (12-07 심사 전 잔여 크레딧 투입)",
+  "calls": {
+   "a": 263,
+   "b": 110,
+   "c": 24,
+   "d": 90
+  },
+  "note": "문서마다 에이전트가 curation_item·curation_lacuna를 실제 호출하고, 필요하면 curation_search·curation_quotes·curation_timeline·curation_episode로 교차 근거를 찾았습니다. 원문 인용은 코퍼스 글자와 대조해 검증했고, 검증되지 않은 인용은 버렸습니다. 후보는 미확정 가설이며 원문 □를 덮지 않습니다.",
+  "scope": "episode_deep",
+  "episodes": 110,
+  "fields": "한 줄 제목 · 핵심 2문장 · 원문 인용 3곳 · 학예사 해설 · 수업 활동 · 영문 2문장"
+ },
+ "episodes": {
+  "EP.01": {
+   "ep": "EP.01",
+   "title": "개국, 건양, 광무 — 세 해 동안 연호가 세 번 바뀐 임명장, 법부주사 유원성 1895–1906",
+   "collection": "안산 부곡 진주류씨 경성당",
+   "headline": "한 법부주사의 임명장 네 장에 담긴 나라 이름의 변화",
+   "core": [
+    "경기 안산 진주류씨 경성당에 전하는 관고(官誥, 임명장) 4건으로, 유원성이 1895~1906년 법부에서 받은 것입니다.",
+    "날짜 칸의 연호는 개국에서 건양, 광무로 바뀌고 첫머리에는 칙명이 붙습니다. 판독은 사람이 대조하기 전의 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "개국 기년, 날은 빈칸",
+     "quote": "開國五百四年九月 日",
+     "why": "조선 건국을 기준으로 해를 셌고, 날짜 자리는 비어 있습니다."
+    },
+    {
+     "label": "칙명이 붙다",
+     "quote": "勅命 法部主事九品從仕郞柳遠聲陞六品承訓郞者",
+     "why": "대한제국 선포 이틀 뒤의 것입니다. 이때 처음으로 황제의 명령을 뜻하는 머리글이 나타납니다."
+    },
+    {
+     "label": "고을 수령이 되다",
+     "quote": "柳遠聲任价川郡守 叙奏任官四等者",
+     "why": "열한 해 동안 법부주사였던 그가 주임관이 되어 개천군수로 나갑니다."
+    }
+   ],
+   "curator": "한 사람이 같은 관청에서 받은 종이를 나란히 걸면, 날짜 칸의 몇 글자로 나라의 이름과 격이 바뀐 순간이 보입니다. 이력서이면서 나라의 달력인 셈입니다.",
+   "classroom": "관고 4장의 날짜 칸과 첫머리 글자를 찾아 표로 정리하고, 연표의 사건과 이어 봅니다.",
+   "en": [
+    "Four appointment letters issued to one Ministry of Justice clerk show Korea's reign era changing from Gaeguk to Geonyang to Gwangmu.",
+    "The 1897 letter, issued two days after the Korean Empire was proclaimed, opens with an imperial command for the first time in this set."
+   ],
+   "docs": [
+    "EP.01#1",
+    "EP.01#2",
+    "EP.01#3",
+    "EP.01#4"
+   ]
+  },
+  "EP.02": {
+   "ep": "EP.02",
+   "title": "향로, 대야, 도마, 그리고 상여 — 법부주사 유원성이 받은 제사 당번표, 1900–1904",
+   "collection": "안산 부곡 진주류씨 경성당",
+   "headline": "향로·대야·도마·상여 — 한 법부 관원의 제사 당번표",
+   "core": [
+    "대한제국 장례원이 1900~1904년 법부주사 유원성에게 보낸 차첩(하급 관직 임명장) 4장이다. 어진을 옮겨 모시는 일, 명성황후 기신제, 사직대제, 순명비 발인에서 그가 맡을 자리를 정했다.",
+    "향로·대야·도마를 받들고 장례 행렬에 선 기록이 그의 '또 하나의 이력서'가 된다. 다만 그가 실제로 그 자리에 섰는지는 이 종이로 알 수 없다."
+   ],
+   "readings": [
+    {
+     "label": "먹 얼룩 속 날짜",
+     "quote": "陰曆八月二十□行 景孝殿忌辰祭親行時盥洗位",
+     "why": "□는 먹 얼룩이다. 해제는 명성황후 기일인 음력 8월 20일로 보지만 확정된 판독은 아니다."
+    },
+    {
+     "label": "제관의 사전 일정",
+     "quote": "七月二十六日夕誓戒 同月二十八日早朝肄儀",
+     "why": "제사 전에 몸가짐을 삼가겠다고 맹세하는 서계와 예행연습인 습의 날짜를 작은 글씨로 미리 알렸다."
+    },
+    {
+     "label": "상여 행렬의 자리",
+     "quote": "純明妃發引時差備官都預(?)差",
+     "why": "향로·대야·도마에 이어 맡은 일은 나라의 장례 행렬이었다. '預'는 아직 확정하지 못한 글자다."
+    }
+   ],
+   "curator": "나라의 제사는 제사 관청 혼자 치르지 않고 다른 관청 관원을 날마다 불러 치렀다. 손바닥만 한 종이 4장이 이를 보여 준다. 판독은 사람이 검토하기 전의 초안이므로 □와 (?)를 감추지 않고 그대로 건다.",
+   "classroom": "차첩 4장의 날짜·행사·맡은 일을 표로 옮긴 뒤 향로·대야·도마·상여와 짝지어 보고, '내가 맡았던 본업 아닌 일'을 적어 본다.",
+   "en": [
+    "Between 1900 and 1904, the Office of Rites kept calling on Yu Won-seong, a Ministry of Justice clerk, to hold censers and washbasins at royal rites.",
+    "One date is lost under an ink blot (□), and these slips cannot tell us whether he actually showed up each time."
+   ],
+   "docs": [
+    "EP.02#1",
+    "EP.02#2",
+    "EP.02#3",
+    "EP.02#4"
+   ]
+  },
+  "EP.03": {
+   "ep": "EP.03",
+   "title": "절을 짓고 다시 세운 기록",
+   "collection": "김천 직지사",
+   "headline": "직지사, 250년 동안 많은 손이 함께 지은 절",
+   "core": [
+    "김천 직지사에 전하는 1635~1886년 문서 8건입니다. 사적, 상량문, 중건기, 신건문, 헌답기, 공덕문이 함께 있습니다.",
+    "판독·번역은 사람 대조 전 초안(미검토)입니다. 1635년 사적은 아래쪽이 훼손되어 읽지 못한 글자를 □와 (?)로 남겼습니다."
+   ],
+   "readings": [
+    {
+     "label": "창건 전승",
+     "quote": "寺新羅訥祇王時 有墨胡子阿度(?)",
+     "why": "신라 눌지왕 때 묵호자(아도)가 터를 열었다는 전승입니다. (?)는 판독을 확인해야 하는 자리입니다."
+    },
+    {
+     "label": "궁궐부터 고을까지",
+     "quote": "上自宮闈 下至營邑 鳩財特施",
+     "why": "1886년 나한과 천불을 다시 단장할 때 위아래에서 재물이 모였음을 보여 줍니다."
+    },
+    {
+     "label": "여성 시주자",
+     "quote": "佛糧獻畓大施主 坤命癸酉生鄭蘭史",
+     "why": "계유생 여성 정난사가 대웅전 불량을 위해 논을 바쳤습니다. 이름은 판독 확인이 필요합니다."
+    }
+   ],
+   "curator": "절의 내력은 창건 전승부터 관찰사의 공덕과 한 여성이 바친 논까지 겹겹이 쌓였습니다. 큰 절은 한 사람이 아니라 여러 시대의 많은 손으로 지어졌음을 문서가 직접 보여 줍니다.",
+   "classroom": "문서 8건을 연표에 붙이고, 지은 사람·도운 사람·바친 사람으로 나눈 뒤 '다음 상량문에 오를 이름'을 써 봅니다.",
+   "en": [
+    "These eight records from Jikjisa Temple span 1635 to 1886 and trace how the temple was founded, rebuilt and supported.",
+    "Gifts came from many hands, from a provincial governor to a woman who gave a rice field so the Buddha could be offered rice."
+   ],
+   "docs": [
+    "EP.03#2",
+    "EP.03#7",
+    "EP.03#8"
+   ]
+  },
+  "EP.04": {
+   "ep": "EP.04",
+   "title": "섬마을에 내려온 약속",
+   "collection": "제주 애월 수산리",
+   "headline": "임금의 말씀과 마을의 약속이 한 섬마을에 함께 남다",
+   "core": [
+    "제주 애월 수산리에 전하는 1784~1880년 문서 8건입니다. 정조의 윤음(임금이 백성에게 내린 글)부터 절목과 향약문까지 이어집니다.",
+    "나라의 말씀과 마을의 약속이 한 마을 안에서 함께 작동했음을 보여 줍니다. 판독과 번역은 사람이 원문과 대조하기 전의 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "탐라를 부르는 왕",
+     "quote": "王若曰 咨爾耽羅一島 處于",
+     "why": "1784년 정조가 제주·대정·정의 백성에게 직접 말을 거는 첫머리입니다."
+    },
+    {
+     "label": "덧부역의 고통",
+     "quote": "又重之以烟役最苦 一男子元身役之外 靑草",
+     "why": "1826년 절목은 꼴·땔나무를 덧바치는 부역을 폐단으로 짚고, 관청 땔나무의 절반은 사서 쓰게 했습니다."
+    },
+    {
+     "label": "향약의 네 약속",
+     "quote": "凡鄕之約 有四 一曰德業相勸 二曰過失相規",
+     "why": "1862년 수산리 향약문이 마을 규약의 네 덕목을 내거는 대목입니다."
+    }
+   ],
+   "curator": "한 마을 문서 속에 임금의 윤음, 관청의 절목, 마을 향약이 나란히 남아 있어 나라와 마을의 규칙이 맞물린 모습을 보여 줍니다. 섬사람의 검소한 풍속과 부역의 고통도 함께 읽힙니다.",
+   "classroom": "윤음·절목·향약문의 한 구절씩을 나눠 읽고 '누가, 어떻게 정했나'를 표로 정리한 뒤 우리 아파트 규칙과 비교합니다.",
+   "en": [
+    "Kept in Susan-ri, a village on Jeju, these eight documents from 1784 to 1880 range from King Jeongjo's royal message to local rules and a village compact.",
+    "Together they show the king's words and the village's own promises at work side by side. The transcriptions and translations are still unreviewed drafts."
+   ],
+   "docs": [
+    "EP.04#1",
+    "EP.04#5",
+    "EP.04#6"
+   ]
+  },
+  "EP.05": {
+   "ep": "EP.05",
+   "title": "서원을 지키고 꾸린 기록",
+   "collection": "함양 남계서원",
+   "headline": "땅·사람·건물을 지킨 남계서원의 200년",
+   "core": [
+    "함양 남계서원에 전하는 1733~1940년 문서 8건입니다. 토지 장부(양안), 관청 확인서(완문), 상량문, 규칙(원규), 중수기가 들어 있습니다.",
+    "서원은 공부만 하는 곳이 아니었습니다. 이 편은 서원이 땅과 사람과 건물을 지키는 조직이기도 했다는 점을 보여 줍니다."
+   ],
+   "readings": [
+    {
+     "label": "군영도 손대지 말라",
+     "quote": "一 禁衛廳勿侵事",
+     "why": "1843년 완문은 서원 사람들에게 군역 같은 부담을 지우지 말라고 조항마다 되풀이합니다."
+    },
+    {
+     "label": "불탄 문루를 다시",
+     "quote": "伏願上樑之後 孝孫多祉",
+     "why": "1849년 하용도가 쓴 상량문은 문루를 다시 지은 일을 축원으로 마무리합니다."
+    },
+    {
+     "label": "책은 빌려주지 마라",
+     "quote": "院中書冊非院中來讀者切勿借給事",
+     "why": "1923년에 정한 원규는 서원의 책을 서원에서 읽는 사람에게만 허락합니다."
+    }
+   ],
+   "curator": "장부와 관청 문서, 상량문, 규칙이 한 서원에서 200년 동안 이어집니다. 서원을 지켜 온 손길을 시간순으로 보여 줄 수 있습니다. 판독과 번역은 아직 사람이 대조하지 않은 초안입니다.",
+   "classroom": "1923년 원규의 조항을 읽습니다. 그다음 우리 반 도서와 비품을 관리하는 규칙을 '一 …事' 형식으로 직접 써 봅니다.",
+   "en": [
+    "These eight records from Namgye Seowon, a Confucian academy in Hamyang, span 1733 to 1940.",
+    "They show an academy that guarded its land, its people and its buildings, not just its classrooms."
+   ],
+   "docs": [
+    "EP.05#3",
+    "EP.05#5",
+    "EP.05#6"
+   ]
+  },
+  "EP.06": {
+   "ep": "EP.06",
+   "title": "왕비의 편지",
+   "collection": "명성황후기념관",
+   "headline": "왕비가 '글시 보고'로 시작한 한글 편지",
+   "core": [
+    "1888~1890년 명성황후가 친정 조카뻘 민영소에게 흘림체 한글로 써 보낸 편지 8통입니다.",
+    "명성황후기념관 소장본이며, 판독·번역은 사람이 대조하기 전 초안이고 흘림이 심한 곳은 □로 남겼습니다."
+   ],
+   "readings": [
+    {
+     "label": "늘 같은 첫머리",
+     "quote": "글시 보고 야간 잘 잔 일 든든ᄒᆞ며",
+     "why": "명성황후 편지가 대개 '글시 보고'(편지 받아 보고)로 시작하는 전형을 보여 줍니다."
+    },
+    {
+     "label": "임금·세자 안부",
+     "quote": "동궁 졔졀 ᄐᆡ평ᄒᆞ시니 축슈ᄒᆞ며",
+     "why": "고종과 세자의 안부를 높여 전하는 궁중 말씨가 사적인 편지 안에 그대로 남아 있습니다."
+    },
+    {
+     "label": "불이 난 날",
+     "quote": "실화가 되여 너도 놀나더니 즉시 잡히어시니",
+     "why": "불이 났다가 곧 잡혔다는 소식을 서로 나눈, 1888년 편지 속 생활의 한 장면입니다."
+    }
+   ],
+   "curator": "역사 속 인물도 편지에서는 한 사람의 목소리로 다가온다는 점을 보여 주기 때문입니다. 편지 번호로 보아 더 많은 편지가 있었을 텐데, 나머지는 어디로 갔는지 관람객과 함께 물어볼 수 있습니다.",
+   "classroom": "'글시 보고'로 시작하는 첫머리를 따라 써 보고, □로 남은 자리를 원본 이미지와 비교하며 판독을 토론합니다.",
+   "en": [
+    "Queen Myeongseong wrote these letters to her relative Min Yeong-so in flowing Hangeul between 1888 and 1890.",
+    "Here a figure from the history books speaks in her own voice: news of a fire, wishes for the king's health, and simple reassurance."
+   ],
+   "docs": [
+    "EP.06#1",
+    "EP.06#2",
+    "EP.06#3"
+   ]
+  },
+  "EP.07": {
+   "ep": "EP.07",
+   "title": "왕실 가족의 편지",
+   "collection": "오죽헌·시립박물관",
+   "headline": "임금도 손자였고 아버지였다 — 왕실의 한글 편지",
+   "core": [
+    "현종·명성왕후·숙종이 쓴 한글 편지 7건으로, 오죽헌·시립박물관에 있습니다. 연대가 적힌 것은 1665년 편지 1건뿐입니다.",
+    "할머니에게는 신하의 예를 갖춰 썼고 딸에게는 반말로 썼습니다. 판독과 번역은 사람이 대조하기 전의 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "할머니께 올린 극존칭",
+     "quote": "경광을 쳠앙(?)ᄒᆞᄋᆞᆸᄂᆞᆫ 듯 무궁",
+     "why": "겉봉에 臣謹封이라 쓴 임금이 할머니의 얼굴을 우러러 뵙는 듯하다고 썼습니다."
+    },
+    {
+     "label": "딸에게 쓴 반말",
+     "quote": "됴히 잇ᄂᆞ냐 너ᄂᆞᆫ 오ᄂᆞᆯ 가 보려 ᄒᆞ엿더니",
+     "why": "현종은 명안공주의 몸이 거북하다는 말을 듣고 가 보지 못해 섭섭해합니다."
+    },
+    {
+     "label": "부디 들어오소서",
+     "quote": "섭섭ᄒᆞ옵셔도 니일 브ᄃᆡ 드러",
+     "why": "숙종 어필입니다. 겉에 明安公主房이라 적혀 있어 받는 사람은 확인이 필요합니다."
+    }
+   ],
+   "curator": "받는 사람에 따라 존댓말과 반말이 갈리는 모습에서 왕실 안의 위계와 정을 함께 볼 수 있습니다. 판독이 불확실한 곳은 (?)와 □를 그대로 보여 주어, 관람객이 함께 해독하게 합니다.",
+   "classroom": "할머니께 쓴 편지와 딸에게 쓴 편지에서 말끝을 찾아 비교하고, 내가 가족에게 쓰는 짧은 한글 편지로 바꿔 써 봅니다.",
+   "en": [
+    "King Hyeonjong wrote to his grandmother as her humble subject, but to his young daughter he wrote like any worried father.",
+    "These seven hangul letters from the Joseon royal family show that the same king could be a grandson, a father, and a brother."
+   ],
+   "docs": [
+    "EP.07#1",
+    "EP.07#3",
+    "EP.07#7"
+   ]
+  },
+  "EP.08": {
+   "ep": "EP.08",
+   "title": "운조루의 시간",
+   "collection": "구례 오미 문화류씨 운조루",
+   "headline": "운조루 뒤에 있던 무관 유이주의 30년 벼슬길",
+   "core": [
+    "구례 운조루 문화류씨 집안에 전하는 1659~1784년 문서 7건입니다. 그중 6건이 유이주의 홍패·고신·호구단자와 아내 허씨의 추증교지입니다.",
+    "1753년 무과 합격에서 1784년 용천도호부사 임명까지 이어지는 기록입니다. 판독·번역은 사람 대조 전 초안(미검토)입니다."
+   ],
+   "readings": [
+    {
+     "label": "벼슬길의 첫 장",
+     "quote": "閑良柳爾胄武科丙科第五人及第出身者",
+     "why": "벼슬 없던 한량 유이주가 1753년 무과 병과 제5인으로 급제해 벼슬할 자격(출신)을 얻었습니다."
+    },
+    {
+     "label": "국경 고을 수령",
+     "quote": "柳爾胄爲嘉善大夫行龍川都護府使者",
+     "why": "1784년 고신입니다. 날짜 칸 '二十□日'의 한 글자는 읽지 못한 채 □로 남아 있습니다."
+    },
+    {
+     "label": "집 문서의 약속",
+     "quote": "如有雜談爲去等 持此文記 告官卞正事",
+     "why": "1688년 서울 집 매매 명문입니다. 자손이 딴말을 하면 이 문서를 들고 관에 고해 바로잡게 했습니다."
+    }
+   ],
+   "curator": "유명한 고택 뒤에 한 사람의 긴 벼슬길이 있었다는 것을 문서 여러 장으로 보여 줍니다. 다만 목록 연도(1659)와 판독한 면의 연도(1688)가 어긋나고, 서울 집 문서가 이 집안에 들어온 경위도 아직 확인되지 않았습니다.",
+   "classroom": "홍패와 고신 세 장을 연도순으로 늘어놓고 유이주의 관직 변화를 연표로 그려 봅니다. 그 뒤 '유이주는 왜 구례에 집을 지었을까?'를 토론합니다.",
+   "en": [
+    "Behind a famous old house lies one military officer's long career, told through seven documents.",
+    "The papers run from Yu I-ju's 1753 exam diploma to his 1784 appointment as magistrate of Yongcheon, a county on the northern border."
+   ],
+   "docs": [
+    "EP.08#1",
+    "EP.08#2",
+    "EP.08#7"
+   ]
+  },
+  "EP.09": {
+   "ep": "EP.09",
+   "title": "되찾은 제사 땅",
+   "collection": "거창 동계 정온 종가",
+   "headline": "백 년 만에 되찾은 문간공의 제사 땅",
+   "core": [
+    "거창 동계 정온 종가의 문서 6건(1403~1825)으로, 정온은 1657년에 문간공이라는 시호를 받았습니다.",
+    "1820년 후손 정종필은 남의 장부에 섞인 위토(제사 비용을 대는 땅) 7결 97부 2속을 되찾았고, 뒷날 증거로 삼으려 결안(판결문)을 청했습니다."
+   ],
+   "readings": [
+    {
+     "label": "시호를 내리다",
+     "quote": "府春秋館事鄭蘊贈諡文簡公者",
+     "why": "1657년 교지로, 뒤에 나오는 '문간공 위토'라는 이름이 이 시호에서 나왔습니다."
+    },
+    {
+     "label": "백 년의 혼적",
+     "quote": "民之先祖文簡公位土 混籍近百年",
+     "why": "제사 땅이 백 년 가까이 남의 장부에 섞여 있었다는 사정을 후손이 직접 말합니다."
+    },
+    {
+     "label": "증거로 남겨 달라",
+     "quote": "參商敎是後 決案成帖 以爲日後憑信之地",
+     "why": "이미 돌려받기로 판결이 났는데도 문서로 남겨 달라고 다시 청한 대목입니다."
+    }
+   ],
+   "curator": "권리는 기록으로 지켜지고 기록으로 되찾는다는 기획 의도를 시호 교지부터 판결문까지 한 줄로 보여 줍니다. 판독·번역은 사람 대조 전 초안이며, 1825년 문서의 □와 (?)는 그대로 둡니다.",
+   "classroom": "정종필의 소지를 읽고 '문서가 없었다면 땅을 되찾을 수 있었을까?'를 두고 모둠 토론을 합니다.",
+   "en": [
+    "Nearly a century after his family's ritual land vanished into other people's registers, a descendant of Jeong On won it back.",
+    "Even after winning, he asked for a written verdict, a reminder that rights last only as long as the records behind them."
+   ],
+   "docs": [
+    "EP.09#3",
+    "EP.09#5",
+    "EP.09#6"
+   ]
+  },
+  "EP.10": {
+   "ep": "EP.10",
+   "title": "섬마을의 호소",
+   "collection": "거제 일운 구조라리",
+   "headline": "진상 감면에서 소유권 신청까지, 문서로 버틴 섬마을",
+   "core": [
+    "경남 거제 구조라리 마을이 지켜 온 1850~1912년 문서 8건입니다. 진상과 부역의 폐단을 바로잡는 절목부터 일제 초 소유권 신청서까지 들어 있습니다.",
+    "섬 주민들은 관에 호소해 규정을 받아 내고 그 문서를 마을에 간직했습니다. 여기 실린 판독과 번역은 아직 사람이 원문과 대조하지 않은 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "섬의 형편",
+     "quote": "本邑四面環海一境多山穀生之土不敷",
+     "why": "사방이 바다이고 산이 많아 곡식 땅이 모자란다는 말이 진상을 줄여 주는 근거가 됩니다(1850년, #1)."
+    },
+    {
+     "label": "세 마을의 청원",
+     "quote": "本府舊助羅望峙楊花三洞居民等",
+     "why": "구조라·망치·양화 세 마을 주민이 관찰사에게 직접 의송(청원)을 올린 주체로 적혀 있습니다(1888년, #3)."
+    },
+    {
+     "label": "경계는 바다",
+     "quote": "四標 東 姜曉周山 西 盧泰玉山 南 海 北 姜石典山",
+     "why": "수정산의 남쪽 경계가 '바다'로 적혀 있습니다. 섬마을의 산을 근대 서식으로 증명한 대목이며, 증서 날짜는 1911년으로 읽힙니다(#5)."
+    }
+   ],
+   "curator": "1850년 진상 감면부터 1910년 소유권 신청까지, 한 마을이 문서로 권리를 지켜 온 60년을 한 벽에 이어 보여 줍니다. 그리고 '산 소유권을 증명하지 못한 사람들은 어떻게 되었을까'라는 질문을 관람객에게 남깁니다.",
+   "classroom": "1850년 절목과 1911년 신청서를 나란히 놓고, 누가 누구에게 무엇을 요구했는지 표로 비교한 다음 우리 마을의 호소문을 직접 써 봅니다.",
+   "en": [
+    "Eight documents kept by Gujora, a fishing village on Geoje Island, show islanders pressing officials to ease tribute and labor burdens from 1850 on.",
+    "By 1911 the same villagers were filling in printed forms to prove they owned their hills, and one boundary line simply reads \"sea.\""
+   ],
+   "docs": [
+    "EP.10#1",
+    "EP.10#3",
+    "EP.10#5"
+   ]
+  },
+  "EP.11": {
+   "ep": "EP.11",
+   "title": "윤음에서 금융조합까지",
+   "collection": "제주 애월 하가리",
+   "headline": "제주 하가리 문서함으로 본 조선에서 근대로 가는 길",
+   "core": [
+    "제주 애월 하가리 마을이 간직한 문서 8건이다. 1781년 정조의 윤음부터 1912년 환곡분급성책까지 이어진다.",
+    "임금의 윤음, 마을 절목, 사립 의신학교 기금 장부, 제주지방금융조합 정관이 한 마을 문서함에 함께 남았다."
+   ],
+   "readings": [
+    {
+     "label": "정조의 첫머리",
+     "quote": "王若曰 咨爾耽羅一島",
+     "why": "정조가 바다 밖 천 리 떨어진 탐라 백성에게 직접 건넨 말로 이 문서함이 시작된다."
+    },
+    {
+     "label": "집마다 60전",
+     "quote": "一戶 六十錢式 分排ᄒᆞ야",
+     "why": "다섯 면 이장과 주민이 관덕정에 모여 학교 기본금을 집마다 나눠 매긴 흔적이다."
+    },
+    {
+     "label": "정부가 내린 1만 원",
+     "quote": "政府가 本組合에 下付ᄒᆞᆫ 金一萬圓은",
+     "why": "조합원에게 농사 자금을 빌려주는 근대 금융 제도가 마을 문서에 들어왔음을 보여 준다."
+    }
+   ],
+   "curator": "왕의 윤음과 근대 정관이 한 마을 문서함에 나란히 있어 시대가 바뀌는 모습을 한눈에 보여 준다. 판독·번역은 사람이 대조하기 전 초안이므로 원본 이미지와 함께 건다.",
+   "classroom": "8건을 연표에 놓고 1781·1906·1907년 문서에서 누가 마을에 말과 돈을 보냈는지 비교해 본다.",
+   "en": [
+    "A single village chest in Aewol, Jeju, holds eight records, from a 1781 royal message to a 1912 grain-loan register.",
+    "Read together, they trace a village moving from royal decrees to a school it funded itself and a modern credit union."
+   ],
+   "docs": [
+    "EP.11#1",
+    "EP.11#6",
+    "EP.11#7"
+   ]
+  },
+  "EP.12": {
+   "ep": "EP.12",
+   "title": "기도와 살림의 기록",
+   "collection": "예천 용문사",
+   "headline": "1465~1879년 예천 용문사가 남긴 기도와 살림의 기록",
+   "core": [
+    "경북 예천 용문사에 전하는 문서 8건으로, 1465년 교지부터 1879년 계안까지 담겼습니다.",
+    "절이 기도하는 곳이면서 살림을 꾸리는 공동체였다는 것을 보여 줍니다. 판독·번역은 사람이 대조하기 전의 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "왕의 보호 명령",
+     "quote": "更審尤加完護雜役減除者",
+     "why": "1465년 교지에서 감사와 수령에게 용문사를 더 잘 보호하고 잡역을 덜어 주라고 명한 대목입니다."
+    },
+    {
+     "label": "그물을 짜라",
+     "quote": "臨淵羨魚 不如退而結網",
+     "why": "1879년 불량계 서문은 부처께 올릴 쌀을 늘 마련하려면 계라는 그물이 필요하다고 비유합니다."
+    },
+    {
+     "label": "불상 속 감사",
+     "quote": "若非大師之庇蔭安能成大事乎",
+     "why": "불상 안에 넣은 복장기에 금당과 불상을 이룬 공을 대사의 보살핌으로 돌린 문장입니다."
+    }
+   ],
+   "curator": "이 편에는 왕의 보호, 신도의 시주, 쌀을 모으는 계가 함께 들어 있습니다. 그래서 절의 신앙과 살림을 한자리에서 보여 줄 수 있습니다.",
+   "classroom": "복장기에 적힌 시주자와 화원 이름을 표로 정리하고, 오늘 불상 안에 넣을 기록을 직접 써 봅니다.",
+   "en": [
+    "These eight documents from Yongmunsa in Yecheon range from a 1465 royal edict to an 1879 rice-fund roster.",
+    "Together they show a temple that was a place of prayer and also a community that had to manage its own livelihood."
+   ],
+   "docs": [
+    "EP.12#2",
+    "EP.12#3",
+    "EP.12#5"
+   ]
+  },
+  "EP.13": {
+   "ep": "EP.13",
+   "title": "200년의 상소",
+   "collection": "산청 덕천서원",
+   "headline": "남명 조식을 문묘에 — 덕천서원의 200년 상소",
+   "core": [
+    "산청 덕천서원 문서 6건(1609~1796)으로, 남명 조식을 문묘(성균관 공자 사당)에 함께 모시자는 상소가 1614년부터 이어진 기록입니다.",
+    "'다섯 현인은 문묘에 모셨는데 왜 조식만 빠졌는가'라는 물음을 1615~1814년에 올린 상소의 초본을 한 책에 모아 두었습니다."
+   ],
+   "readings": [
+    {
+     "label": "1614년의 첫 물음",
+     "quote": "賢臣曹植 贈以大司諫 諡且闕焉者 何也",
+     "why": "다섯 신하와 달리 조식은 대사간 추증에 그치고 시호도 없다고 따지는 상소의 핵심입니다."
+    },
+    {
+     "label": "뒷날을 두려워함",
+     "quote": "臣等竊恐後之視今猶今之視昔也",
+     "why": "뒷사람이 지금을 볼 때를 내다보며 조식이 빠진 일을 '시대의 흠'이라 부릅니다."
+    },
+    {
+     "label": "남명과 퇴계",
+     "quote": "眞可謂神交 非外人所能間也",
+     "why": "1730년 상소축에서 남명과 퇴계가 마음으로 사귄 사이였다는 일화를 들어 상소의 근거로 삼았습니다."
+    }
+   ],
+   "curator": "같은 청원을 세대마다 다시 써 올린 끈기가 기록으로 쌓여, 한 사람을 기리는 마음이 어떻게 이어지는지 보여 줍니다. 판독과 번역은 사람이 대조하기 전 초안이고, □나 (?)로 표시된 자리는 그대로 보여 줍니다.",
+   "classroom": "1614년 상소와 1615~1814년 초본의 같은 주장을 나란히 읽고, 다음 세대라면 무엇을 더할지 한 줄 상소로 써 보기.",
+   "en": [
+    "For two centuries, scholars at Deokcheon Seowon kept asking the king to enshrine their master Jo Sik in the Confucian shrine.",
+    "Five sages were already honored there, they argued, so why leave Jo Sik out? The transcriptions shown are unreviewed drafts."
+   ],
+   "docs": [
+    "EP.13#2",
+    "EP.13#3",
+    "EP.13#4"
+   ]
+  },
+  "EP.14": {
+   "ep": "EP.14",
+   "title": "나아가지 않은 선비",
+   "collection": "논산 명재 윤증 종가",
+   "headline": "부름을 받고도 나아가지 않은 선비, 윤증의 문서 8건",
+   "core": [
+    "논산 명재 윤증 종가에 전하는 윤증의 문서 8건(1654~1701)입니다. 재산 나눔 문서(화회문기), 임명장(고신), 임금의 부름(유지), 편지(간찰)가 함께 있습니다.",
+    "임금이 거듭 벼슬을 내리고 불렀지만 윤증은 대부분 응하지 않았습니다. 1701년 좌찬성 임명에도 끝내 나아가지 않아 '백의정승'이라 불렸다고 전합니다."
+   ],
+   "readings": [
+    {
+     "label": "서둘러 올라오라",
+     "quote": "今以爾爲司憲府持平 爾其斯速乘馹上來事",
+     "why": "1668년 임금이 시골에 있는 윤증을 사헌부 지평으로 삼고, 역마를 타고 곧바로 올라오라고 부른 대목입니다."
+    },
+    {
+     "label": "정승 바로 아래 자리",
+     "quote": "尹拯爲崇政大夫議政府左贊成兼世子貳師成均館祭酒者",
+     "why": "1701년에 받은 종1품 좌찬성 임명장입니다. 이렇게 높은 자리에도 윤증은 나아가지 않았습니다."
+    },
+    {
+     "label": "늙고 병든 몸",
+     "quote": "老病人事 未由進身一哭",
+     "why": "70대의 윤증이 늙고 병들어 직접 가서 곡하지 못한다며 상가에 보낸 위로 편지의 한 구절입니다."
+    }
+   ],
+   "curator": "벼슬에 오른 기록이 아니라 벼슬을 거절한 삶을 임명장과 부름장으로 거꾸로 읽게 하는 편입니다. 나아가지 않는 것도 선택이자 신념이었음을 보여 주며, 판독과 번역은 아직 사람이 원문과 대조하지 않은 초안입니다.",
+   "classroom": "1668년 유지와 1701년 고신을 나란히 놓고, 윤증이 부름을 거절한 이유를 어디에 남겼을지 모둠별로 추측해 써 봅니다.",
+   "en": [
+    "The king summoned him again and again, but the scholar Yun Jeung kept choosing to stay away from court.",
+    "Appointed to a post just below prime minister in 1701, he never took it up and was remembered as the 'prime minister in plain clothes.'"
+   ],
+   "docs": [
+    "EP.14#4",
+    "EP.14#7",
+    "EP.14#8"
+   ]
+  },
+  "EP.15": {
+   "ep": "EP.15",
+   "title": "서원을 움직인 사람들",
+   "collection": "안동 병산서원",
+   "headline": "선비부터 노비·어른까지, 병산서원을 움직인 사람들",
+   "core": [
+    "안동 병산서원에 전하는 1610~1804년 문서 7건으로, 류성룡을 모신 서원의 200년을 따라갑니다.",
+    "위패 봉안의 유사 명단, 노비 가계를 적은 장부, 나이 순으로 앉은 경로회 명단까지 서원을 움직인 여러 손을 보여 줍니다."
+   ],
+   "readings": [
+    {
+     "label": "봉안의 날짜",
+     "quote": "萬曆三十八年庚戌八月初一日立",
+     "why": "1610년 8월 1일 사당 일을 맡은 유사 명단을 세운 날로, 서원 운영의 출발점입니다."
+    },
+    {
+     "label": "풍악 시절 노비",
+     "quote": "已上 院在豐岳時 奴婢",
+     "why": "서원이 병산으로 옮겨 오기 전부터 노비 가계가 이어졌음을 알려 주는 구분입니다."
+    },
+    {
+     "label": "나이로 앉다",
+     "quote": "坐 咸以年次 以齒 不以爵(?)",
+     "why": "경로회에서 벼슬이 아니라 나이 차례로 앉았다는 대목입니다. (?)는 판독이 불확실한 글자입니다."
+    }
+   ],
+   "curator": "서원은 이름난 선비만이 아니라 이름 없는 사람들의 손으로도 움직였습니다. 노비안에 적힌 이름들을 선비 명단과 나란히 놓아 그 사실을 보여 주려 합니다.",
+   "classroom": "노비안에서 어머니와 자녀를 이어 가계도를 그리고, '노비안에 이름이 적힌 사람들은 서원을 어떻게 기억했을까?'를 토론합니다.",
+   "en": [
+    "Seven records from Byeongsan Seowon, dated 1610 to 1804, show the academy through many hands, from officials to enslaved families.",
+    "At a 1804 gathering for elders, people sat by age, not rank. All readings here are unreviewed drafts."
+   ],
+   "docs": [
+    "EP.15#1",
+    "EP.15#3",
+    "EP.15#7"
+   ]
+  },
+  "EP.16": {
+   "ep": "EP.16",
+   "title": "학자의 벼슬길",
+   "collection": "광주 순암 안정복 종가",
+   "headline": "능참봉에서 광성군까지, 안정복의 벼슬길 41년",
+   "core": [
+    "광주 순암 안정복 종가에 전하는 문서 8건(1607~1790)입니다. 임명장(고신), 사직서(정사), 녹봉 증명서(녹패), 추증교지로 한 학자의 벼슬길을 따라갑니다.",
+    "1749년 첫 벼슬은 정종의 능인 후릉을 지키는 종9품 참봉이었습니다. 1790년 녹패에서는 가선대부 광성군으로 불립니다."
+   ],
+   "readings": [
+    {
+     "label": "첫 벼슬",
+     "quote": "爲通德郞行厚陵參奉者",
+     "why": "품계가 관직보다 높아 '行' 자가 붙었습니다. 큰 학자도 종9품에서 시작했다는 증거입니다."
+    },
+    {
+     "label": "송파 주막의 병",
+     "quote": "到松坡酒店素患宿疾猝然□發",
+     "why": "회인현감으로 부임하러 가던 길에 지병이 도졌다는 대목입니다. □는 읽지 못한 글자라 그대로 둡니다."
+    },
+    {
+     "label": "말년의 이름",
+     "quote": "敎賜嘉善大夫廣成君安鼎福",
+     "why": "1790년 녹봉 증명서에 적힌 품계와 군호로, 벼슬길이 어디까지 이어졌는지 보여 줍니다."
+    }
+   ],
+   "curator": "이 편은 위대한 역사서를 쓴 사람도 작은 벼슬에서 시작했다는 것을 문서로 보여 줍니다. 임명장 사이에 끼인 사직서 한 장은 관람객에게 그가 무엇을 하려고 돌아갔을지 묻게 합니다.",
+   "classroom": "고신 4건과 정사·녹패를 연도순으로 늘어놓고, 안정복의 벼슬과 품계 변화를 연표 카드로 만들어 봅니다.",
+   "en": [
+    "Even the scholar behind a great history began small: Ahn Jeong-bok's first post in 1749 was a lowly guardian of a royal tomb.",
+    "Appointment letters, a sick-leave petition from a roadside inn and a salary warrant trace his official career up to 1790."
+   ],
+   "docs": [
+    "EP.16#2",
+    "EP.16#4",
+    "EP.16#7"
+   ]
+  },
+  "EP.17": {
+   "ep": "EP.17",
+   "title": "임금이 부르고, 아들이 지킨 선비",
+   "collection": "경주 옥산 여주이씨 독락당",
+   "headline": "임금의 부름에서 유배 뒤까지, 가족이 지킨 이름",
+   "core": [
+    "1539년 임금은 이언적을 병조참판 겸 세자우부빈객으로 불렀다. 그는 1547년 양재역 벽서 사건으로 강계에 유배되어 1553년 그곳에서 죽었다.",
+    "그가 죽은 뒤 아내 박씨(1556)와 서자 이전인(1565)이 관에 소지를 올렸고, 관의 증명으로 집안 재산을 지켰다."
+   ],
+   "readings": [
+    {
+     "label": "서둘러 올라오라",
+     "quote": "以卿爲兵曹參判兼世子右副賓客除交代斯速乘馹上來事",
+     "why": "후임자에게 일을 넘기는 절차도 생략하고 역마로 서둘러 오라는 말에 임금의 신임이 드러난다."
+    },
+    {
+     "label": "남은 아내의 이름",
+     "quote": "良佐洞接故贊成李彦迪妻朴氏",
+     "why": "남편이 죽은 뒤 아내는 '돌아가신 찬성의 아내'로 자신을 밝히고 관에 청원했다."
+    },
+    {
+     "label": "형제의 마음",
+     "quote": "兄有可憐之意兄弟之間有所不忍之心",
+     "why": "동생 이응인이 여종과 그 아들을 서형 이전인에게 넘겨준 까닭이다."
+    }
+   ],
+   "curator": "독락당 문서 6건에는 한 사람의 영광과 몰락, 그 뒤 가족이 대응한 과정이 1539~1599년에 걸쳐 남아 있다. 왕명 문서와 가족의 청원서를 나란히 걸어 국가 문서와 집안 문서가 만나는 모습을 보여 준다.",
+   "classroom": "유지(1539)와 소지(1556)의 첫 줄을 나란히 놓고, 누가 누구에게 말하는지와 이언적을 어떻게 부르는지 비교한다.",
+   "en": [
+    "In 1539 the king called Yi Eon-jeok to the capital and told him to ride post horses without waiting for a successor.",
+    "After his exile and death, his widow and his son by a concubine went to local officials to protect the family's property."
+   ],
+   "docs": [
+    "EP.17#1",
+    "EP.17#4",
+    "EP.17#5"
+   ]
+  },
+  "EP.18": {
+   "ep": "EP.18",
+   "title": "\"경은 나를 버리고 쉬려는가\" — 전쟁의 재상 류성룡",
+   "collection": "안동 하회 풍산류씨",
+   "headline": "전쟁 속 임금은 재상의 사직을 끝내 붙잡았다",
+   "core": [
+    "임진왜란 때 영의정을 지낸 류성룡에게 내려진 문서 6건(1592~1627)을 안동 하회 풍산류씨 문중이 간직해 왔습니다.",
+    "1592년 고신은 류성룡을 영의정에 임명한 문서이고, 1596년과 1598년 비답에서 선조는 그의 사직 청원을 허락하지 않았습니다."
+   ],
+   "readings": [
+    {
+     "label": "전쟁 20일 만의 임명",
+     "quote": "萬曆二十年五月初二日",
+     "why": "전쟁이 일어난 지 20일 만에, 피란 중이던 조정이 류성룡을 영의정으로 임명한 날짜입니다."
+    },
+    {
+     "label": "나를 버리려는가",
+     "quote": "王若曰嗚呼卿將棄予而休歟",
+     "why": "선조는 류성룡의 사직 청원을 '나를 버리고 쉬려는가'라는 물음으로 받았습니다."
+    },
+    {
+     "label": "아직 남은 적의 소굴",
+     "quote": "王師不振豺虎之窟穴猶存",
+     "why": "해제는 이 구절이 정유재란 뒤에도 남해안에 남아 있던 왜성을 가리킨다고 설명합니다."
+    }
+   ],
+   "curator": "임명장과 임금의 답글을 함께 보면 전쟁 중 임금과 재상 사이의 절박함과 신뢰를 그대로 느낄 수 있습니다. 다만 판독·번역은 사람이 원문과 대조하기 전의 초안이고, 비답 두 건은 앞 2쪽만 판독되었습니다.",
+   "classroom": "1596년 비답의 '닷새 만에 사직서가 두 번이나 오는가'라는 대목을 읽고, 류성룡이 무엇을 결심했을지 답장을 써 봅니다.",
+   "en": [
+    "These six documents trace Ryu Seong-ryong, the chief state councillor who held Joseon together during the Japanese invasions.",
+    "Twice the king refused to let him resign, asking, \"Will you abandon me and rest?\""
+   ],
+   "docs": [
+    "EP.18#1",
+    "EP.18#3",
+    "EP.18#4"
+   ]
+  },
+  "EP.19": {
+   "ep": "EP.19",
+   "title": "공신의 교서에서 증손의 답안지까지 — 양동 경주손씨 170년",
+   "collection": "경주 양동 경주손씨 종가 송첨",
+   "headline": "공신 교서에서 과거 답안지까지, 한 집안 170년",
+   "core": [
+    "1467년 손소가 이시애의 난을 평정한 공으로 받은 적개공신 2등 교서부터 1636년 손익의 과거 답안지까지, 경주손씨 종가 문서 4건입니다.",
+    "그 사이에 아들 손중돈을 도승지로 임명한 고신(1515)과, 계조모 최씨가 장손 손광서에게 재산을 준 별급문기(1537)가 있습니다."
+   ],
+   "readings": [
+    {
+     "label": "자손에게 이어진 특권",
+     "quote": "敵愾二等功臣孫昭之後雖有罪犯宥及永世",
+     "why": "'공신 손소의 후손'이라는 기록 덕분에 자손은 죄를 지어도 대대로 용서받을 수 있었습니다."
+    },
+    {
+     "label": "친자식 같은 봉양",
+     "quote": "矣身乙朝夕奉養無異親子",
+     "why": "자식이 없던 계조모가 재산을 물려준 까닭을 이두가 섞인 문장으로 직접 밝힙니다."
+    },
+    {
+     "label": "답안지 속 증조 이름",
+     "quote": "曾祖保功將軍忠義衛光曙",
+     "why": "1537년에 재산을 받은 손광서가 1636년 증손의 답안지에 증조로 적혀 있습니다."
+    }
+   ],
+   "curator": "공신의 영광은 한 번으로 끝나지 않고 후손의 공부로 이어져야 했다는 사실을 문서 네 장이 보여 줍니다. 판독은 사람 대조 전 초안이고, 채점 '三之二(?)' 같은 불확실 표시도 있습니다.",
+   "classroom": "시권에 적힌 4조와 교서·별급문기 속 인물을 맞춰 가계도를 그린 뒤, 영무자 시제에 자기 답안을 써 봅니다.",
+   "en": [
+    "Four documents, from a 1467 merit charter to a 1636 exam script, trace the Gyeongju Son family of Yangdong over 170 years.",
+    "A royal honor alone was not enough. Each generation had to earn the family's standing again through study."
+   ],
+   "docs": [
+    "EP.19#1",
+    "EP.19#2",
+    "EP.19#3",
+    "EP.19#4"
+   ]
+  },
+  "EP.20": {
+   "ep": "EP.20",
+   "title": "임청각, 귀거래의 집이 지켜 온 것",
+   "collection": "안동 법흥 고성이씨 종가 임청각",
+   "headline": "돌아와 지은 집, 임청각이 남긴 네 장의 기록",
+   "core": [
+    "안동 고성이씨 종가 임청각에 전하는 1684~1900년 문서 4건(홍패·중수기사·정약용 간찰·소지)을 한 편으로 묶었다.",
+    "임청각은 의흥현감을 버리고 돌아온 선조가 도연명 「귀거래사」에서 이름을 따 지은 집이다. 이 편은 건물보다 그 집을 세운 뜻을 따라간다."
+   ],
+   "readings": [
+    {
+     "label": "집 이름의 출처",
+     "quote": "號曰臨淸閣皆取陶靖節辭中語也",
+     "why": "1767년 중수기사에서 집 이름 '임청각'이 도연명 「귀거래사」의 구절에서 왔다고 밝힌 대목이다."
+    },
+    {
+     "label": "정조 승하 뒤 편지",
+     "quote": "先生文集間緣悲擾未及卒業",
+     "why": "1800년 정약용이 국상의 슬픔 때문에 빌린 문집을 다 읽지 못했다고 적은 대목이다. 일부 글자는 판독이 불확실하다."
+    },
+    {
+     "label": "봉수대는 없어졌다",
+     "quote": "而況今烽燧已廢之後何乃藉托烽山",
+     "why": "1900년 소지에서 문중이 봉수대가 이미 없어졌다며 이웃 마을의 봉수대 핑계를 반박한 대목이다."
+    }
+   ],
+   "curator": "과거 합격 증서에서 정조가 승하한 뒤의 편지, 묘산 다툼 청원까지 1684~1900년의 한 집 이야기가 문서 네 장으로 이어진다. 판독은 사람 대조 전 초안이며, 소지의 이상희가 석주 이상룡과 같은 사람인지는 확인이 필요하다.",
+   "classroom": "「귀거래사」의 '臨淸流而賦詩'와 중수기사를 맞춰 읽은 뒤, '돌아간다'는 뜻의 집에서 후손들은 왜 다시 나라를 위해 떠났을지 토론한다.",
+   "en": [
+    "Imcheonggak, the head-family house in Andong, takes its name from Tao Yuanming's poem about giving up office and going home.",
+    "Four documents from 1684 to 1900 trace what the family held on to: an exam diploma, a repair record, a letter from Jeong Yak-yong, and a petition."
+   ],
+   "docs": [
+    "EP.20#1",
+    "EP.20#2",
+    "EP.20#3",
+    "EP.20#4"
+   ]
+  },
+  "EP.21": {
+   "ep": "EP.21",
+   "title": "학봉 종가의 안채 — 혼서와 한글 편지",
+   "collection": "안동 금계 의성김씨 학봉 김성일 종가",
+   "headline": "학봉 종가 안채에 남은 혼서 한 장과 한글 편지 두 통",
+   "core": [
+    "안동 학봉 김성일 종가에 전하는 1833~1849년 문서 3건으로, 김진화의 혼서와 김진화 부부·계집종의 한글 편지로 이루어져 있습니다.",
+    "이 편은 종가의 역사가 바깥채의 문서뿐 아니라 안채의 편지로도 쓰였다는 점을 보여 줍니다. 판독과 번역은 아직 사람이 대조하지 않은 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "납폐의 예",
+     "quote": "玆有先人之禮敬遣使者行納徵儀",
+     "why": "선인의 예법에 따라 사람을 보내 예물을 들인다는, 납폐서에 정해진 투식입니다."
+    },
+    {
+     "label": "빈소를 지키는 종",
+     "quote": "갈ᄉᆞ록 셜고 슬프오며 봉츈이 놈",
+     "why": "노비가 직접 쓴 드문 한글 편지에 서러운 마음과 양아들 봉춘이 일이 함께 적혀 있습니다."
+    },
+    {
+     "label": "남편의 당부",
+     "quote": "쳥연은 갈 데가 업셔 외가",
+     "why": "갈 데 없는 청연을 잘 거두어 달라고 아내에게 부탁하는 대목입니다."
+    }
+   ],
+   "curator": "같은 집안에서 나온 한문 혼서와 한글 편지를 나란히 걸어, 바깥채의 예법과 안채의 생활을 함께 보여 줍니다. 흘림체라 판독이 불확실한 곳과 □도 그대로 드러내어 원문을 보는 방법을 전합니다.",
+   "classroom": "순임이의 편지를 읽고 '순임이는 어떤 마음으로 이 편지를 썼을까?'를 주제로 상전에게 보내는 답장을 써 봅니다.",
+   "en": [
+    "One marriage letter and two Hangeul letters from the Hakbong head family's women's quarters, written between 1833 and 1849.",
+    "A female servant's own letter about grief and theft sits beside a husband's note, showing a family history told from the inner rooms."
+   ],
+   "docs": [
+    "EP.21#1",
+    "EP.21#2",
+    "EP.21#3"
+   ]
+  },
+  "EP.22": {
+   "ep": "EP.22",
+   "title": "부름을 사양한 학자, 서계 박세당",
+   "collection": "의정부 장암 반남박씨 서계 박세당 종가",
+   "headline": "부르는 임금, 물러난 학자 — 서계 박세당 종가 문서 5건",
+   "core": [
+    "의정부 장암 반남박씨 서계 박세당 종가가 지켜 온 1668~1827년 문서 5건입니다. 고신(임명장), 유지(왕명 전달서), 시호 심의 문서, 홍패(과거 합격 증서)가 들어 있습니다.",
+    "1684년 숙종은 수락산에 은거한 박세당을 홍문관 부제학으로 삼으며 역마를 타고 서둘러 오라고 불렀습니다. 그가 어떤 답을 썼는지는 이 편이 남겨 둔 질문입니다."
+   ],
+   "readings": [
+    {
+     "label": "마흔의 홍문관 교리",
+     "quote": "朴世堂爲通訓大夫行弘文館校理",
+     "why": "1668년 고신입니다. 학문 기관인 홍문관에서 시작한 벼슬길을 보여 줍니다."
+    },
+    {
+     "label": "서둘러 올라오라",
+     "quote": "經筵事緊爾其斯速乘馹上來事",
+     "why": "1684년 유지입니다. 경연(임금의 공부 자리)에 그가 꼭 필요하다는 임금의 다급한 부름이 담겼습니다."
+    },
+    {
+     "label": "시호 문정의 뜻",
+     "quote": "勤學好問曰文 淸白守節曰貞",
+     "why": "1723년 문서에 '文貞'이 적혀 있습니다. 흔히 알려진 '문절'과 어떤 관계인지는 문헌으로 따로 확인해야 합니다."
+    }
+   ],
+   "curator": "이 편은 임명장, 부름, 사후 평가가 한 사람의 생애를 따라 이어집니다. 벼슬을 내려놓는 것도 하나의 길이었다는 점을 원본으로 보여 줄 수 있습니다. 판독과 번역은 사람이 대조하기 전의 초안입니다.",
+   "classroom": "1684년 유지를 읽고, 내가 수락산의 박세당이라면 임금에게 어떤 답장을 쓸지 직접 써 봅니다.",
+   "en": [
+    "In 1684, King Sukjong summoned the scholar Bak Se-dang from his retreat on Mount Suraksan and urged him to come at once by post-horse.",
+    "Spanning 1668 to 1827, these five family papers show that stepping back from office could also be an honourable path."
+   ],
+   "docs": [
+    "EP.22#1",
+    "EP.22#2",
+    "EP.22#4"
+   ]
+  },
+  "EP.23": {
+   "ep": "EP.23",
+   "title": "\"병이 나았다니, 서둘러 올라오라\" — 우복 종가 300년",
+   "collection": "상주 우산 진주정씨 우복 정경세 종가",
+   "headline": "임금의 부름과 종의 호소, 우복 종가 300년",
+   "core": [
+    "상주 우복 정경세 종가에 전하는 1589~1901년 문서 4건으로, 고신 1건과 유지 2건, 소지 1건입니다.",
+    "판독·번역은 사람이 원문과 대조하기 전의 초안입니다. 1901년 소지는 흘림과 얼룩 때문에 여러 곳의 판독이 불확실합니다."
+   ],
+   "readings": [
+    {
+     "label": "병중의 신하에게",
+     "quote": "觀卿狀啓以病乞遞矣卿其勿辭調理上來事",
+     "why": "1627년 인조가 병으로 물러나려는 65세 정경세에게 사양하지 말고 몸을 조리해 올라오라고 답했습니다."
+    },
+    {
+     "label": "6대손을 부르다",
+     "quote": "今以爾爲司憲府持平爾其斯速乘馹上來事",
+     "why": "1798년 정조가 6대손 정종로를 사헌부 지평으로 삼고, 역마를 타고 서둘러 올라오라고 했습니다."
+    },
+    {
+     "label": "종이 쓴 청원",
+     "quote": "外西面愚山鄭承旨宅奴萬乭",
+     "why": "1901년 종 만돌이 상전을 대신해 선산 일로 청구받은 돈 80여 냥이 억울하다고 호소했습니다."
+    }
+   ],
+   "curator": "한 집안의 문서함에 임금의 명령과 대한제국 시기의 송사가 함께 남아 있습니다. 문서 네 장으로 300년의 시간을 보여 줄 수 있어 전시에 겁니다.",
+   "classroom": "1627년과 1798년의 유지를 나란히 놓고 '조리하여 올라오라'가 명령인지 위로인지 토론합니다.",
+   "en": [
+    "Four documents from one family archive trace three centuries, from a royal appointment in 1589 to a servant's petition in 1901.",
+    "In 1627, King Injo told an ailing scholar-official not to resign but to come back to court once he had recovered."
+   ],
+   "docs": [
+    "EP.23#1",
+    "EP.23#2",
+    "EP.23#3",
+    "EP.23#4"
+   ]
+  },
+  "EP.24": {
+   "ep": "EP.24",
+   "title": "흉년에 판 밭, 전서로 쓴 혼서 — 이재 황윤석 집안",
+   "collection": "고창 흥덕 평해황씨 이재 황윤석 종가",
+   "headline": "흉년에 판 밭과 전서로 쓴 혼서, 한 집안 문서함",
+   "core": [
+    "황윤석 종가에 전하는 1686~1780년 문서 4건입니다. 굶주림 속에 밭을 판 계약서와 학자가 옛 서체로 쓴 혼서가 함께 들어 있습니다.",
+    "1698년 김나그내는 밭 3두 5승락을 10냥에 팔았습니다. 1780년 혼서는 전서(篆書)로 써서 첫 줄과 끝 줄의 일부만 읽혔습니다."
+   ],
+   "readings": [
+    {
+     "label": "흉년의 사연",
+     "quote": "連値凶歉家計板蕩之中",
+     "why": "을병대기근 무렵 흉년이 거듭되어 살림이 거덜 났다는 매매 사유입니다."
+    },
+    {
+     "label": "둘째에게도",
+     "quote": "子命休處旣有別給則汝亦不可(?)無(?)□□",
+     "why": "큰아들에게 따로 준 만큼 둘째에게도 준다는 어머니의 셈법입니다. 종이가 찢겨 읽지 못한 글자가 남아 있습니다."
+    },
+    {
+     "label": "떠돌이의 장례",
+     "quote": "矣身以流寓單弱之人盡在經營艱備葬需",
+     "why": "떠돌아 사는 사람이 어렵게 장례 비용을 마련했다고 호소하는 산송 문서입니다."
+    }
+   ],
+   "curator": "굶주림의 기록과 학문의 자부심이 같은 문서함에 함께 들어 있습니다. 판독·번역은 사람 대조 전 초안(미검토)이고, 혼서 본문은 아직 판독하지 못했다는 점을 함께 밝히고 겁니다.",
+   "classroom": "명문의 10냥, 밭 3두 5승락, 손마디를 그린 서명(수촌)을 찾아 표시하고, 밭을 판 가족이 겨울을 넘겼을지 토론합니다.",
+   "en": [
+    "In the famine year of 1698, Kim Nageunae sold a field for ten nyang because, as the deed says, poor harvests had ruined his household.",
+    "In the same family archive is a 1780 wedding letter that the scholar Hwang Yun-seok wrote in ancient seal script, which remains mostly undeciphered."
+   ],
+   "docs": [
+    "EP.24#1",
+    "EP.24#2",
+    "EP.24#3",
+    "EP.24#4"
+   ]
+  },
+  "EP.25": {
+   "ep": "EP.25",
+   "title": "고을의 학교를 다시 세운 사람들 — 거창향교 300년",
+   "collection": "거창 거창향교",
+   "headline": "무너지면 다시 세운 고을 학교, 거창향교 300년",
+   "core": [
+    "거창향교(경남)에 전하는 1636~1925년 문서 4건으로, 서재·문루·교궁을 고치고 옮긴 기록입니다.",
+    "현감이 이끌고 유생과 지역 유림이 성금을 보태 공공의 학교를 지켜 온 과정을 보여 줍니다. 판독·번역은 사람이 대조하기 전 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "무너진 서재",
+     "quote": "榱桷推朽瓦甓危頹一邦多士慨恨寧旣",
+     "why": "1636년 서까래가 썩고 기와가 무너져 고을 선비들이 오래 안타까워한 모습입니다."
+    },
+    {
+     "label": "유생의 다짐",
+     "quote": "諸生咸起而跪曰疇敢不興",
+     "why": "1735년 학생들이 꿇어앉아 '누가 감히 분발하지 않겠습니까'라고 답한 장면입니다."
+    },
+    {
+     "label": "1925년 위기의식",
+     "quote": "挽近異言喧豗士趍迷方其流至於忘本而不顧",
+     "why": "새로운 말들이 시끄러워 근본을 잊는다는, 일제강점기 유림의 걱정이 드러납니다."
+    }
+   ],
+   "curator": "건물 수리 기록 한 묶음에 병자호란 직전부터 일제강점기까지 고을의 300년이 담겨 있습니다. 학교는 나라가 아니라 고을 사람들이 함께 지켜 왔다는 점을 보여 주려고 이 편을 겁니다.",
+   "classroom": "문서 4건의 연도와 '누가 고쳤나'(현감·유사·성금 낸 사람)를 연표 카드로 배열하고 우리 학교와 비교해 봅니다.",
+   "en": [
+    "For three centuries, the people of Geochang kept rebuilding their local Confucian school whenever it decayed.",
+    "Four records, from 1636 to 1925, show magistrates, students and local donors working together to keep the school alive."
+   ],
+   "docs": [
+    "EP.25#1",
+    "EP.25#2",
+    "EP.25#3",
+    "EP.25#4"
+   ]
+  },
+  "EP.26": {
+   "ep": "EP.26",
+   "title": "꽃 편지지에 쓴 왕비의 마지막 편지들",
+   "collection": "국립고궁박물관",
+   "headline": "무늬 편지지에 담은 명성황후의 안부, 1886~1894",
+   "core": [
+    "명성황후(1851~1895)가 조카뻘인 민영소에게 보낸 한글 편지 4건입니다. 국립고궁박물관 소장본이며 EP.06과 이어집니다.",
+    "매화와 새, 바둑판과 찻잔을 찍은 편지지와 나비 봉투가 함께 남았습니다. 글뿐 아니라 종이로도 마음을 전한 편지입니다."
+   ],
+   "readings": [
+    {
+     "label": "늘 같은 첫인사",
+     "quote": "글시 보고 야간 잘 잇던 일 든든ᄒᆞ며 예ᄂᆞᆫ",
+     "why": "1886년 편지의 첫 줄입니다. 1894년 편지도 거의 같은 말로 시작합니다."
+    },
+    {
+     "label": "왕실 안부와 나",
+     "quote": "동궁 졔졀 ᄐᆡ평ᄒᆞ시니 축슈ᄒᆞ며 나ᄂᆞᆫ ᄒᆞᆫ가지다",
+     "why": "세자의 안부를 먼저 전하고 끝에 '나는 그대로다'라고 덧붙이는, 정해진 안부 문구입니다."
+    },
+    {
+     "label": "錦盛 도장 편지지",
+     "quote": "야간 잘 잇ᄂᆞᆫ 일 든든ᄒᆞ다",
+     "why": "1894년 분홍 편지지에 찍힌 錦盛 도장을 보면, 1886년 봉투의 錢錦盛製와 같은 곳에서 만든 것으로 보입니다."
+    }
+   ],
+   "curator": "같은 안부 문구가 8년 동안 되풀이되는 사이 편지지는 계속 바뀝니다. 그 대비가 이듬해 시해된 왕비의 마지막 시기를 보여 줍니다. 판독은 사람 대조 전 초안이고, 흘림이 심한 줄은 불확실하다고 그대로 밝혀 둡니다.",
+   "classroom": "1886년과 1894년 편지의 첫 세 줄을 나란히 놓고 같은 말과 다른 말을 찾습니다. 이어서 편지지 무늬가 어떤 마음을 전하는지 적어 봅니다.",
+   "en": [
+    "Queen Min opened her letters with the same reassuring words in 1886 and in 1894, a year before she was killed.",
+    "Much of what she meant still lives in the paper: plum blossoms, birds, butterflies and teacups pressed or printed in color."
+   ],
+   "docs": [
+    "EP.26#1",
+    "EP.26#3",
+    "EP.26#4"
+   ]
+  },
+  "EP.27": {
+   "ep": "EP.27",
+   "title": "계약서로 쌓은 집, 강릉 선교장 300년",
+   "collection": "강릉 전주이씨 선교장 효령대군 후손가",
+   "headline": "무명 8필에서 80만 환까지, 계약서로 쌓은 선교장",
+   "core": [
+    "강릉 선교장(전주이씨 효령대군 후손가)에 남은 1607~1959년 땅·돈 계약서 4건으로, 큰 집안의 부가 계약서로 쌓였음을 보여 줍니다.",
+    "명문(땅 매매 계약서)에서 차용증, 은행 저당 증서, 현대 매도계약서로 계약의 말이 바뀝니다. 판독·번역은 사람이 대조하기 전 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "돈 대신 무명·벼",
+     "quote": "折價木八疋正租陸石木綿陸疋等物乙依",
+     "why": "임진왜란 직후인 1607년에는 땅값을 돈 대신 무명·벼·면포로 치렀음을 보여 줍니다."
+    },
+    {
+     "label": "2천 석 땅 저당",
+     "quote": "江陵所在田畓貳千石秋收文券을典執(?)이되",
+     "why": "한 해 2,000석을 거두는 땅을 담보로 잡혀 대지주였음이 드러납니다. 문서 전체에 큰 X가 그어져 있습니다."
+    },
+    {
+     "label": "은행이 푼 저당",
+     "quote": "抵當物件中左記不動産ニ對スル抵當權ヲ抛棄候也",
+     "why": "조선식산은행의 일본어 공문 서식과 '登記濟' 도장에서 근대 등기 제도에 들어선 땅을 봅니다."
+    }
+   ],
+   "curator": "손마디를 그려 서명한 명문부터 갑·을과 계약금(手附金)을 적은 매도계약서까지, 한 집안의 문서로 계약 언어가 바뀌어 온 과정을 보여 줍니다. 다 갚은 차용증에 그은 큰 X는 관람객이 숫자 뒤의 마음을 묻게 합니다.",
+   "classroom": "네 문서에서 값(무명·원·환)과 서명 방식, 당사자를 찾아 표로 정리하고, 1959년 계약서를 오늘날 부동산 계약서와 비교해 봅니다.",
+   "en": [
+    "In 1607 a poor government slave sold a rice paddy for cotton cloth and rice, signing with a sketch of his finger joints.",
+    "Four contracts kept by the Seongyojang house in Gangneung show how the language of buying, borrowing and mortgaging land changed over time."
+   ],
+   "docs": [
+    "EP.27#1",
+    "EP.27#2",
+    "EP.27#3",
+    "EP.27#4"
+   ]
+  },
+  "EP.28": {
+   "ep": "EP.28",
+   "title": "무덤까지 화를 입은 스승, 그 뒤의 300년 — 점필재 김종직 종가",
+   "collection": "고령 선산김씨 점필재 김종직 종가",
+   "headline": "부관참시된 스승의 집안, 기록으로 다시 일어서다",
+   "core": [
+    "김종직은 1498년 무오사화 때 무덤이 파헤쳐지는 화를 입었습니다. 이 편은 그 종가에 전하는 1568~1859년 문서 4건입니다.",
+    "진사 합격증, 시호 교지, 문과 장원 합격증, 산지기 임명 문서가 차례로 놓여 있습니다. 판독은 사람이 대조하기 전의 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "70년 뒤 첫 합격",
+     "quote": "幼學金紐進士二等第十六人入格者",
+     "why": "사화를 겪은 지 70년 만에 후손 김뉴가 진사시에 2등 16번째로 붙었습니다. 집안이 다시 과거에 나선 기록입니다."
+    },
+    {
+     "label": "영의정 추증",
+     "quote": "金宗直贈大匡輔國崇祿大夫議政府領議政",
+     "why": "1709년 나라가 김종직에게 영의정을 추증하고 '문충'이라는 시호를 내려 그의 일생을 공식적으로 다시 기렸습니다."
+    },
+    {
+     "label": "문과 장원",
+     "quote": "幼學金埈文科甲科第一人及第出身者",
+     "why": "'갑과 제1인'은 문과 1등, 곧 장원입니다. 1852년 후손 김준이 집안 명예의 정점을 찍었습니다."
+    }
+   ],
+   "curator": "무너진 명예가 300년 동안 합격증과 교지 같은 기록으로 다시 세워지는 과정을 보여 주는 편입니다. 사화의 상처와 회복을 문서 네 장으로 실감할 수 있습니다.",
+   "classroom": "문서 4건을 연도순으로 놓고, 각 문서가 집안 회복의 어느 단계인지 연표 카드로 정리해 봅니다.",
+   "en": [
+    "Kim Jong-jik's grave was desecrated in the 1498 literati purge, but his family's papers show it slowly winning back its honor.",
+    "Over three centuries came exam diplomas, a posthumous royal title, and a top-ranked civil exam pass in 1852."
+   ],
+   "docs": [
+    "EP.28#1",
+    "EP.28#2",
+    "EP.28#3",
+    "EP.28#4"
+   ]
+  },
+  "EP.29": {
+   "ep": "EP.29",
+   "title": "\"상전께서 병이 깊어 올라가지 못합니다\" — 여헌 장현광과 종 애남",
+   "collection": "구미 옥산 인동장씨 여헌 장현광 종가",
+   "headline": "학자의 병을 종의 이름으로 아뢰다",
+   "core": [
+    "1623년 조정이 장현광을 성균관 사업으로 거듭 부르자 종 애남이 상전의 눈병을 들어 인동부에 소지를 올렸습니다.",
+    "편지(1597)부터 호소사 서목·유지(1627)까지 4건이 학자와 그 곁 사람을 보여 줍니다."
+   ],
+   "readings": [
+    {
+     "label": "종의 이름",
+     "quote": "館司業張顯光戶奴愛男",
+     "why": "청원서가 학자가 아닌 종 애남의 이름으로 올라갔습니다."
+    },
+    {
+     "label": "두 달의 눈병",
+     "quote": "兩皆爛合恒閉不開曚不見物者兩朔矣",
+     "why": "두 눈이 짓물러 두 달째 앞을 보지 못한다는, 부름에 응하지 못한 이유입니다."
+    },
+    {
+     "label": "농사로 돌아가라",
+     "quote": "並罷歸農中路留住軍兵亦",
+     "why": "정묘호란 뒤 호소사 장현광에게 군사를 해산하라고 내린 왕명입니다."
+    }
+   ],
+   "curator": "이름난 학자 곁의 이름 없는 사람도 기록에 남는다는 것을 애남의 소지가 보여 줍니다. 판독·번역은 사람 대조 전 초안이고, 구멍 난 자리는 비워 두었습니다.",
+   "classroom": "소지에서 이두 奴矣段·爲白只爲를 찾아보고, 애남이 이 글을 쓰며 무슨 생각을 했을지 짧게 써 봅니다.",
+   "en": [
+    "In 1623, as the court kept summoning Jang Hyeon-gwang, his servant Aenam reported that his master had been unable to see for two months.",
+    "History remembers the scholar, but this petition also keeps the name of the servant who spoke for him."
+   ],
+   "docs": [
+    "EP.29#1",
+    "EP.29#2",
+    "EP.29#3",
+    "EP.29#4"
+   ]
+  },
+  "EP.30": {
+   "ep": "EP.30",
+   "title": "\"할아버지께 올립니다\" — 하회 소년의 경성 유학 엽서",
+   "collection": "안동 하회 풍산류씨 북촌댁 화경당",
+   "headline": "하회 손자가 경성 유학 중 고향에 보낸 엽서들, 1923~1926",
+   "core": [
+    "안동 하회 북촌댁 손자 류시원이 경성에서 할아버지·아버지께 보낸 엽서 3장과 학교가 보낸 동맹휴학 통지 엽서 1장입니다.",
+    "옛 편지 서식에 한글 토씨를 섞은 국한문 엽서이며, 판독과 번역은 아직 사람이 원문과 대조하지 않은 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "객지에서 전한 안부",
+     "quote": "十二月初二日上京하와 無事通學하오니 心慮하지마시오소서",
+     "why": "각기병이 조금 나았다고 알리며 할아버지의 걱정부터 덜어 드리려는 손자의 마음이 보입니다."
+    },
+    {
+     "label": "동맹휴학 통지",
+     "quote": "六月二十日より他の生徒と申合せ登校せざる件に付",
+     "why": "학생들이 6월 20일부터 함께 등교하지 않자 학교가 보증인에게 학교로 나와 달라고 재촉한 일본어 엽서입니다."
+    },
+    {
+     "label": "펜으로 쓴 책값 사정",
+     "quote": "冊이 不備되어 困難",
+     "why": "1926년에 푸른 잉크 펜으로 쓴 엽서인데, 가운데 부분은 판독이 불확실합니다."
+    }
+   ],
+   "curator": "그리움이 담긴 안부 엽서들 사이에 동맹휴학 통지가 섞여 있어, 한 소년의 일상과 식민지 학교의 긴장이 한자리에 드러납니다. 붓에서 펜으로 바뀐 필기구도 볼거리입니다.",
+   "classroom": "엽서 서식(祖父主前 上白是)을 본떠 할아버지가 되어 손자에게 답장 엽서를 써 봅니다.",
+   "en": [
+    "From 1923 to 1926, Ryu Si-won, a boy from Hahoe Village studying in Seoul, wrote home to ask after his grandparents.",
+    "Among his cards is one from his school, pressing his guardian to come in after he joined a student strike."
+   ],
+   "docs": [
+    "EP.30#1",
+    "EP.30#2",
+    "EP.30#3",
+    "EP.30#4"
+   ]
+  },
+  "EP.31": {
+   "ep": "EP.31",
+   "title": "\"전마 한 필을 내린다\" — 임진왜란 장수 박의장의 문서들",
+   "collection": "영덕 도곡 무안박씨 무의공 박의장 종가",
+   "headline": "무과 급제부터 전마 하사까지, 전쟁 속 장수와 노비의 기록",
+   "core": [
+    "경북 영덕 박의장 종가에 전하는 1577~1612년 문서 5건으로, 무과 홍패(합격 증서)·소지(청원서)·유지(왕명 전달서)·유서가 들어 있습니다.",
+    "박의장이 군량 700여 석을 마련해 전마를 받은 기록과 함께, 노비 允卜只가 굶주린 피란민을 구한 청원서가 나란히 놓여 있습니다."
+   ],
+   "readings": [
+    {
+     "label": "향교 학생의 급제",
+     "quote": "校生朴毅長武科丙科第",
+     "why": "향교 학생 박의장이 무과에 급제한 증서입니다. 뒤의 순위 자리는 훼손되어 □로 남아 있습니다."
+    },
+    {
+     "label": "강가의 피란민",
+     "quote": "年十六七歲量女人今粉稱名人等亦",
+     "why": "노비가 이름과 나이를 적어 둔 덕분에 전쟁에 휩쓸린 평범한 사람들의 존재가 기록으로 남았습니다."
+    },
+    {
+     "label": "왕이 내린 전마",
+     "quote": "餘石之多 至爲可嘉 茲以別賜戰馬一匹",
+     "why": "정유재란 때 군량 700여 석을 마련한 공으로 선조가 특별히 전마 한 필을 내렸습니다."
+    }
+   ],
+   "curator": "이 편은 장수가 받은 영예와 이름 없는 노비의 선행을 한 집안의 문서로 함께 보여 줍니다. 전쟁을 공훈만이 아니라 사람을 살린 이야기로 다시 읽게 해 줍니다.",
+   "classroom": "소지와 유지를 나란히 읽고 '전쟁에서 공을 세운다는 것은 무엇인가'를 주제로 토론한 뒤, 윤보기의 뒷이야기를 상상해 써 봅니다.",
+   "en": [
+    "A general's exam certificate and a royal gift of a warhorse sit beside a servant's petition from the Imjin War years.",
+    "In 1593 the servant asked officials to recognize his rescue of two starving refugees he found by a riverbank."
+   ],
+   "docs": [
+    "EP.31#1",
+    "EP.31#2",
+    "EP.31#3"
+   ]
+  },
+  "EP.32": {
+   "ep": "EP.32",
+   "title": "\"세 사람이 말하면 호랑이가 된다\" — 1805년 진주 사창 사건과 일흔 살 진사",
+   "collection": "진주 단목 진양하씨 단지 하협 종가",
+   "headline": "소문에 갇힌 일흔 진사, 아버지와 아들이 올린 해명",
+   "core": [
+    "1805년 진주 병영 창고의 환곡 폐단과 사창 설치를 두고 소장이 나와 조사가 벌어졌고, 최학우의 진술 때문에 진사 하진백이 한패로 몰렸습니다.",
+    "하진백과 아들 하태범은 같은 해 3월 해명하는 상서를 올렸고, 4월 유학 하제범은 칼을 쓴 채 옥에 갇힌 아버지를 풀어 달라는 소지를 냈습니다."
+   ],
+   "readings": [
+    {
+     "label": "세 사람의 호랑이",
+     "quote": "一人傳之 二人傳之 因成三虎之市者耶",
+     "why": "한 사람, 두 사람을 거치며 소문이 굳어 갔다고 호소하는 대목으로, 이 편 제목이 여기서 나왔습니다."
+    },
+    {
+     "label": "다가온 첫 기일",
+     "quote": "重以壯子冤死初祥 迫在今月十二日",
+     "why": "억울하게 죽은 장성한 아들의 첫 기일이 다가온다며 옥에 갇힌 아버지를 풀어 달라고 간청합니다."
+    }
+   ],
+   "curator": "소문과 모함이 사람을 어떻게 가두는지를 아버지와 두 아들의 글로 따라가 볼 수 있습니다. 판독과 번역은 사람이 원문과 대조하기 전의 초안이고, 억울함이 풀렸는지는 남겨 둔 질문입니다.",
+   "classroom": "하진백과 하태범의 상서를 나란히 놓고 주어가 '生'에서 '生之父'로 바뀐 곳을 찾은 뒤, 소문이 퍼지는 과정을 그림으로 그려 봅니다.",
+   "en": [
+    "In 1805 an elderly scholar in Jinju was dragged into a granary dispute because of one man's testimony against him.",
+    "He and his sons petitioned the military commander, arguing that rumor repeated by three people can turn into a tiger."
+   ],
+   "docs": [
+    "EP.32#1",
+    "EP.32#2",
+    "EP.32#4"
+   ]
+  },
+  "EP.33": {
+   "ep": "EP.33",
+   "title": "\"짐의 가엾은 적자들이 칼날에 다치지 않게 하라\" — 수당 이남규의 문서",
+   "collection": "예산 한곡 한산이씨 수당 고택",
+   "headline": "임금은 의병을 '가엾은 적자'라 불렀다",
+   "core": [
+    "1896년 고종이 안동부 관찰사 이남규에게 내린 칙유입니다. 을미의병을 충의로 인정하면서도, 관군이 토벌하기 전에 먼저 가서 타일러 흩어지게 하라고 명했습니다.",
+    "1756년 선대 이수일의 유지부터 1882년 홍패, 1903년 청원서까지 한 집안의 문서 4건입니다. 판독과 번역은 아직 사람이 검토하지 않은 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "사랑과 연민의 첫머리",
+     "quote": "朕惟可愛非朕赤子乎 可哀亦非朕赤子乎",
+     "why": "명을 따르는 백성과 맞서는 백성을 모두 '적자'(갓난아이 같은 백성)라 부르며 글을 엽니다."
+    },
+    {
+     "label": "의병의 명분 인정",
+     "quote": "凡爲朕赤子者 懷憤慨激 忠義處處倡起",
+     "why": "국모 시해와 강제 단발에 분노해 일어난 의병을 충의라고 직접 인정한 대목입니다."
+    },
+    {
+     "label": "칼날을 막으라",
+     "quote": "俾朕可愛可哀之赤子 毋罹鋒刃溝壑之患",
+     "why": "토벌보다 설득을 먼저 하라는 명령으로, 이 편의 제목이 여기서 나왔습니다."
+    }
+   ],
+   "curator": "국가 폭력과 백성 사이에서 고민한 임금과 관리의 목소리를 원문으로 들려줍니다. 한 집안의 문서로 임명, 급제, 칙유, 재판에 이르는 150여 년을 따라갈 수 있습니다.",
+   "classroom": "칙유를 읽고 '이남규는 이 명령을 어떻게 실천했을까?'를 토론한 뒤, 의병에게 보낼 설득 편지를 써 봅니다.",
+   "en": [
+    "In 1896, King Gojong ordered his Andong governor, Yi Nam-gyu, to talk the righteous armies into disbanding before royal troops arrived.",
+    "The king called the rebels his own children, people to be pitied, and asked that none of them fall to the sword."
+   ],
+   "docs": [
+    "EP.33#1",
+    "EP.33#2",
+    "EP.33#3",
+    "EP.33#4"
+   ]
+  },
+  "EP.34": {
+   "ep": "EP.34",
+   "title": "\"진상할 종이를 맡은 절\" — 고성 옥천사가 지킨 산",
+   "collection": "고성 옥천사 보장각",
+   "headline": "나라에 바칠 종이를 만든 절, 55년 동안 산을 지킨 문서",
+   "core": [
+    "경남 고성 옥천사는 나라에 바칠 종이를 맡은 절이었습니다. 1854년 암행어사와 1891년 의정부가 완문(관청의 권리 확인서)을 내려 절의 산과 비용을 보호했습니다.",
+    "1909년 문서는 장부 기재와 수수료 50전을 확인한 인증서입니다. 산림 신고 서류로 보여, 관청의 보호가 근대식 신고로 바뀐 흐름을 짐작하게 합니다."
+   ],
+   "readings": [
+    {
+     "label": "종이 전담 사찰",
+     "quote": "玉泉寺卽 進獻紙地專責之寺刹也",
+     "why": "옥천사가 진상 종이를 맡은 절이라고 분명히 밝혀, 화전(산을 태워 일군 밭)을 막을 근거로 삼은 문장입니다."
+    },
+    {
+     "label": "해마다 봄에 1천 냥",
+     "quote": "每年春 以本邑結錢 劃給寺僧",
+     "why": "1865년부터 주기로 한 진주 결전(토지세 돈) 1천 냥을 경상감영이 미루자 의정부가 다시 지급을 명한 대목입니다."
+    },
+    {
+     "label": "수수료 50전",
+     "quote": "帳簿記載畢 手數料金額五拾錢也",
+     "why": "인쇄된 양식 용지에 장부 기재를 마치고 수수료를 받았다고 적어, 근대 행정 속 절의 땅을 보여 줍니다."
+    }
+   ],
+   "curator": "세 장의 문서가 1854년부터 1909년까지 종이를 만드는 일이 절의 생존이자 나라에 대한 의무였음을 증언합니다. 판독과 번역은 사람이 원문과 대조하기 전의 초안이며, 흘림 글자의 (?)와 □는 그대로 둡니다.",
+   "classroom": "세 문서를 연표에 놓고 누가 절의 산과 비용을 지켜 주었는지 찾아본 뒤, 오늘 우리가 쓰는 종이는 누가 어디서 만드는지 조사합니다.",
+   "en": [
+    "Okcheonsa in Goseong made tribute paper for the royal court, and officials issued certificates to protect its hills and funding.",
+    "From 1854 to 1909, three documents show a temple's duty to the crown giving way to a printed land form and a 50-jeon fee."
+   ],
+   "docs": [
+    "EP.34#1",
+    "EP.34#2",
+    "EP.34#3"
+   ]
+  },
+  "EP.35": {
+   "ep": "EP.35",
+   "title": "\"만 번 죽고 한 번 사는 바다의 여인\" — 제주 중엄리가 간직한 절목",
+   "collection": "제주 애월 중엄리",
+   "headline": "해녀를 지킨 마을의 문서, 1794~1901",
+   "core": [
+    "제주 애월 중엄리가 간직한 문서 3건(1794·1844·1901)입니다. 미역·전복을 헐값에 거두던 폐단을 없앤 절목 2건과, 마을 신당 옛터를 지키려고 쓴 문서 1건입니다.",
+    "1794년 절목은 해녀를 '만 번 죽고 한 번 사는 포구의 여인'이라 적었습니다. 판독·번역은 아직 사람이 원문과 대조하지 않은 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "만 번 죽고 한 번",
+     "quote": "萬死一生之浦女 貴於賣陸地以備許多無",
+     "why": "관의 공문이 해녀 일의 위험을 직접 적고, 그 무게를 인정한 대목입니다."
+    },
+    {
+     "label": "절반 값의 강매",
+     "quote": "勒授半半之價 俾應一一之需者",
+     "why": "'사들인다'고 하면서 실제로는 값의 절반만 억지로 쥐여 준 관행을 짚은 곳입니다."
+    },
+    {
+     "label": "신당 숲이 불타다",
+     "quote": "彼敎輩 神塘叢木 斫伐燒火",
+     "why": "1901년 마을이 신당을 되살리기로 공론한 까닭이며, '교도'가 누구인지는 확인이 필요합니다."
+    }
+   ],
+   "curator": "이 문서들은 기록이 가장 고된 노동을 한 사람들을 보호하는 도구가 되기도 했음을 보여 줍니다. 50년 간격의 두 절목은 같은 폐단이 이름만 바꿔 되풀이되었다는 사실도 함께 드러냅니다.",
+   "classroom": "1794년 절목의 조항을 읽고, 해녀 입장에서 '230년 전 이 절목을 어떻게 받아들였을까' 하고 편지를 써 봅니다.",
+   "en": [
+    "These village records from Jungeom, Jeju, show official orders that ended the forced cheap buying of seaweed and abalone from women divers.",
+    "One 1794 order calls these divers women who 'die ten thousand times to live once'—a rare official nod to their dangerous labor."
+   ],
+   "docs": [
+    "EP.35#1",
+    "EP.35#2",
+    "EP.35#3"
+   ]
+  },
+  "EP.36": {
+   "ep": "EP.36",
+   "title": "\"얼음과 황벽나무 같은 마음\" — 병자호란에 쓰러진 장수 최진립",
+   "collection": "경주 이조 경주최씨",
+   "headline": "무과 급제에서 시호까지, 최진립의 57년을 네 장으로",
+   "core": [
+    "최진립(1568~1637)이 1594년 무과에 급제하며 받은 홍패, 1633년 임명 교서, 1637년 아들들의 소지, 1651년 시호 교지 4건입니다.",
+    "교서에서 왕은 그의 마음을 '얼음과 황벽나무'에 빗대었고, 18년 뒤 내린 시호 '정무(貞武)'의 '곧을 정(貞)'이 그 비유를 이어받습니다."
+   ],
+   "readings": [
+    {
+     "label": "전쟁 중의 급제",
+     "quote": "部將崔震立武科丙科第二百六十九人及第出身者",
+     "why": "임진왜란 중 한꺼번에 많은 사람을 뽑은 무과였기에 병과 269등이라는 순위가 나왔습니다."
+    },
+    {
+     "label": "얼음과 황벽나무",
+     "quote": "惟卿 心貞氷蘗 業專韜鈐",
+     "why": "이 편의 제목이 된 비유로, 왕이 늙은 장수의 청렴과 곧은 마음을 칭찬한 대목입니다."
+    },
+    {
+     "label": "시호 정무공",
+     "quote": "崔震立贈諡貞武公者 辛卯六月二十九日",
+     "why": "죽은 뒤 병조판서로 추증되고 '정무'라는 시호를 받아, 칭찬이 공식 기록으로 남았습니다."
+    }
+   ],
+   "curator": "한 사람의 일생이 급제·임명·장례·시호 문서로 이어져 남은 드문 묶음입니다. 판독은 사람 대조 전 초안이며, 교서에 □, 소지에 처분 글씨와 겹쳐 읽지 못한 줄이 있습니다.",
+   "classroom": "교서의 '心貞氷蘗'과 시호의 '貞'을 찾아 표시하고, 나라면 어떤 비유로 한 사람을 기억할지 써 봅니다.",
+   "en": [
+    "Four documents trace Choe Jin-rip from his 1594 military exam certificate to the honorary name the king granted him in 1651.",
+    "A 1633 royal letter said his heart was as pure as ice and as unbending as cork-tree bark, and the image stayed with him."
+   ],
+   "docs": [
+    "EP.36#1",
+    "EP.36#2",
+    "EP.36#3",
+    "EP.36#4"
+   ]
+  },
+  "EP.37": {
+   "ep": "EP.37",
+   "title": "64년 만에 돌아온 이름 — 학주 김홍욱과 손자 김흥경",
+   "collection": "서산 대교 경주김씨 학주 김홍욱 종가",
+   "headline": "64년 뒤 교지로 돌아온 할아버지의 이름",
+   "core": [
+    "1699년 손자 김흥경은 한 달 사이에 생원시와 문과에 합격했고, 백패·홍패가 그 과정을 보여 줍니다.",
+    "1718년에는 1654년에 죽은 할아버지 김홍욱이 이조판서로 추증되었고, 1733년에는 할머니 이씨도 정경부인으로 추증되었습니다."
+   ],
+   "readings": [
+    {
+     "label": "유학에서 생원으로",
+     "quote": "幼學金興慶生員三等第三十三人",
+     "why": "한 달 뒤 받은 홍패에는 신분이 '생원(生員)'으로 적혀, 한 달 사이의 변화가 드러납니다."
+    },
+    {
+     "label": "마지막 관직",
+     "quote": "黃海道觀察使兼兵馬水軍節度使巡察使金弘郁",
+     "why": "상소를 올렸다가 죽은 그 관찰사 직함이 64년 뒤 교지의 첫 줄에 그대로 적혀 있습니다."
+    },
+    {
+     "label": "손자가 높인 할머니",
+     "quote": "金興慶祖妣依法典追贈",
+     "why": "우의정이 된 손자 덕분에 법전에 따라 할머니가 추증되었다는 근거가 적혀 있습니다."
+    }
+   ],
+   "curator": "상소 하나로 잃은 이름이 기록으로 회복되는 '늦은 정의'를 문서 네 장으로 보여 줍니다. 판독·번역은 사람이 대조하기 전의 초안이고, 강빈 신원 상소는 문서 밖 사실이라 확인이 필요합니다.",
+   "classroom": "백패·홍패·증직교지·추증교지를 연도순으로 놓고, 바뀐 직함과 신분 낱말에 표시하며 집안의 34년을 연표로 그려 봅니다.",
+   "en": [
+    "In 1718, a royal edict restored the name of Kim Hong-uk, a governor who had died 64 years earlier, and raised him to Minister of Personnel.",
+    "His grandson's exam certificates and his grandmother's posthumous title show how a family's honor was rebuilt, one paper at a time."
+   ],
+   "docs": [
+    "EP.37#1",
+    "EP.37#2",
+    "EP.37#3",
+    "EP.37#4"
+   ]
+  },
+  "EP.38": {
+   "ep": "EP.38",
+   "title": "세자 호위에서 영의정까지 — 추탄 오윤겸의 네 장",
+   "collection": "용인 해주오씨 추탄 오윤겸 종가",
+   "headline": "세자 호위 부솔에서 영의정·세자사까지, 36년 임명장 네 장",
+   "core": [
+    "1595년 병조가 오윤겸을 세자익위사 부솔(종7품)로 임명한 고신부터 1631년 영의정 녹패(녹봉 증서)까지, 한 사람의 문서 4건입니다.",
+    "지위가 오르면서 문서 형식도 바뀝니다. 낮은 관직은 병조가 '奉敎'로 내렸고, 종1품은 임금 이름의 敎旨로, 정승은 유서로 불렀습니다."
+   ],
+   "readings": [
+    {
+     "label": "첫 직책",
+     "quote": "爲東部校尉行世子翊衛司副率者",
+     "why": "세자를 호위하는 관청의 종7품 부솔로 오른 것이 이 이력의 출발점입니다."
+    },
+    {
+     "label": "너 아닌 경",
+     "quote": "今以卿爲議政府右議政 卿其斯速上來",
+     "why": "정승은 '卿(경)'이라 부르고 서둘러 올라오라 했습니다. 같은 구절이 EP.17·EP.33 유지에도 나옵니다."
+    },
+    {
+     "label": "다시 세자 곁",
+     "quote": "世子師吳允謙 今辛未年第壹科祿者",
+     "why": "가장 높은 녹봉 등급(제1과)과 '세자의 스승' 직함이 36년 전 세자 호위와 겹쳐 읽힙니다."
+    }
+   ],
+   "curator": "같은 사람의 임명장 네 장을 나란히 걸면 발급 기관·호칭·서식이 바뀌는 모습이 한눈에 보입니다. 판독과 번역은 사람이 원문과 대조하기 전의 초안이므로, 전시 전에 원문 이미지와 맞춰 봐야 합니다.",
+   "classroom": "네 문서에서 발급자(兵曹·敎旨·諭·吏曹)와 오윤겸의 직함을 찾아 표로 정리하고, 형식이 왜 바뀌었는지 토론합니다.",
+   "en": [
+    "Four documents trace Oh Yun-gyeom's rise from a junior guard of the Crown Prince in 1595 to Chief State Councillor in 1631.",
+    "As his rank rose, so did the form of the paper: ministry-issued patents gave way to royal decrees and a personal summons from King Injo."
+   ],
+   "docs": [
+    "EP.38#1",
+    "EP.38#2",
+    "EP.38#3",
+    "EP.38#4"
+   ]
+  },
+  "EP.39": {
+   "ep": "EP.39",
+   "title": "\"이미 술에 취하고 덕에 배불렀네\" — 동래정씨 종가의 시험지와 입양 증명",
+   "collection": "군포 속달 동래정씨 동래부원군 정난종 종가",
+   "headline": "답안지·홍패·입양 증명으로 읽는 동래정씨 종가",
+   "core": [
+    "1756년 예조 계후(대 잇기) 입안부터 1891년 무과 홍패까지, 군포 속달 동래정씨 정난종 종가에 전하는 문서 4건입니다.",
+    "1861년 정학묵의 문과 답안지(시권)와 합격 증서(홍패)에 모두 '병과 제8인'이 적혀 있어, 과거가 실제 답안과 채점으로 치러졌음을 보여 줍니다."
+   ],
+   "readings": [
+    {
+     "label": "시험 문제",
+     "quote": "旣醉以酒 旣飽以德 君子萬年 介爾景福 賦",
+     "why": "『시경』 「기취」 편 구절을 부(賦)로 짓게 한 문제이며, 이 편의 제목도 여기서 나왔습니다."
+    },
+    {
+     "label": "붉은 띠의 결과",
+     "quote": "式年文科殿試丙科第八人",
+     "why": "답안지에 붙은 이 결과가 홍패에도 그대로 적혀 있어, 답안지와 합격증이 짝을 이룹니다."
+    },
+    {
+     "label": "예외 입양 근거",
+     "quote": "勳臣奉祀事體自別 所當依願",
+     "why": "양부모가 모두 죽어 법조문에 어긋났지만, 공신 집안의 제사라는 이유로 입양을 허락했습니다."
+    }
+   ],
+   "curator": "채점 등급 '三下'와 최종 결과가 함께 남은 답안지를 보면, 과거가 오늘의 시험처럼 답안과 평가로 이루어졌음을 한눈에 알 수 있습니다. 다만 판독과 번역은 아직 사람이 대조하지 않은 초안이며, (?) 표시가 붙은 글자는 원본과 맞춰 봐야 합니다.",
+   "classroom": "시권의 응시자 정보·시험 문제·채점 등급을 오늘의 시험지와 표로 비교하고, '그는 이 점수에 만족했을까?'를 주제로 토론합니다.",
+   "en": [
+    "Jeong Hak-muk's 1861 exam paper still bears the grader's mark and a red slip with his result, and his diploma survives alongside it.",
+    "A 1756 adoption certificate shows the court making an exception so the ancestral rites of a meritorious subject's family could go on."
+   ],
+   "docs": [
+    "EP.39#1",
+    "EP.39#2",
+    "EP.39#3",
+    "EP.39#4"
+   ]
+  },
+  "EP.40": {
+   "ep": "EP.40",
+   "title": "일주일 뒤에 도착한 부름 — 남원 안터 순흥안씨의 교지",
+   "collection": "남원 안터 순흥안씨 사제당 안처순 후손가",
+   "headline": "임명 교지 뒤 일주일 만에 온 ‘서둘러 올라오라’",
+   "core": [
+    "남원 안터 순흥안씨 집안에 전하는 1513~1748년 문서 5건입니다. 안처순의 백패·홍패와 후손 안극효의 1748년 문서들입니다.",
+    "1748년 10월 11일 안극효를 사헌부 지평에 임명한 교지가 나왔고, 일주일 뒤인 18일에는 역마를 타고 서둘러 올라오라는 유지가 나왔습니다."
+   ],
+   "readings": [
+    {
+     "label": "임명의 말",
+     "quote": "安克孝爲通訓大夫行司憲府持平者",
+     "why": "10월 11일 자 교지입니다. 안극효를 사헌부 지평(정5품)에 임명했습니다."
+    },
+    {
+     "label": "서두르라는 명",
+     "quote": "爾其斯速乘馹上來事 有旨",
+     "why": "‘너는 서둘러 역마를 타고 올라오라’는 뜻으로, 이 편이 말하는 조급함이 담긴 구절입니다."
+    },
+    {
+     "label": "일주일의 간격",
+     "quote": "乾隆十三年十月十八日",
+     "why": "교지(10월 11일)와 유지(10월 18일)의 날짜 차이가 임명과 소환의 순서를 보여 줍니다."
+    }
+   ],
+   "curator": "종이 두 장의 날짜 차이만으로 남원에 있던 사람을 서울로 부르는 절차가 보입니다. 다만 판독과 번역은 아직 사람이 대조하지 않은 초안이라 원본 이미지와 함께 전시합니다.",
+   "classroom": "교지와 유지의 날짜를 찾아 비교해 보고, ‘일주일 사이 조정에는 무슨 일이 있었을까’를 모둠별로 추리해 봅니다.",
+   "en": [
+    "A royal appointment reached the Sunheung Ahn family of Namwon on October 11, 1748, and a second order followed one week later.",
+    "That second order told An Geuk-hyo to take a post horse and come to the capital as quickly as he could."
+   ],
+   "docs": [
+    "EP.40#1",
+    "EP.40#2",
+    "EP.40#3",
+    "EP.40#4",
+    "EP.40#5"
+   ]
+  },
+  "EP.41": {
+   "ep": "EP.41",
+   "title": "\"약과 숯을 보내 내 마음을 보인다\" — 창계 임영과 숙종의 편지",
+   "collection": "나주 회진 나주임씨 창계 임영 후손가",
+   "headline": "생원 시험에 합격한 젊은이가 앓는 신하가 되어 임금에게 약과 숯을 받기까지",
+   "core": [
+    "나주임씨 창계 임영 후손가에 전하는 문서 4건(1666~1695)으로, 생원 백패·시권·문과 홍패와 숙종의 어찰유서첩이 차례로 남아 있습니다.",
+    "1695년 숙종은 병이 깊은 개성유수 임영에게 약과 숯을 보냈습니다. 판독·번역은 아직 사람이 대조하지 않은 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "고황의 병",
+     "quote": "卿之膏肓之疾 展轉沉篤",
+     "why": "임금이 신하의 병을 '고질병이 깊어져 위중하다'고 직접 적어 걱정을 드러냅니다."
+    },
+    {
+     "label": "약과 숯",
+     "quote": "特賜數種臘劑 如干紫炭 以表予軫念之意",
+     "why": "약과 숯을 보내며 그것이 '나의 걱정하는 마음'을 보이는 것이라고 밝힙니다."
+    },
+    {
+     "label": "을과 제1인",
+     "quote": "生員林泳文科乙科第一人及第出身者",
+     "why": "1671년 홍패에서 생원 임영이 문과 을과 제1인으로 급제했음을 확인할 수 있습니다."
+    }
+   ],
+   "curator": "합격 증서에서 임금의 편지까지 한 사람이 받은 문서가 차례로 남아 있습니다. 공식 문서 사이에서 숙종이 물건에 담아 보낸 마음을 함께 보여 줄 수 있습니다.",
+   "classroom": "'숯을 받은 겨울, 임영은 무엇을 썼을까요?'라는 질문으로 숙종에게 보내는 답장을 써 봅니다.",
+   "en": [
+    "Four documents from one family trace Im Yeong's life, from passing the licentiate exam in 1666 to receiving a king's letter in 1695.",
+    "Worried about his ailing official, King Sukjong sent medicine and charcoal so Im Yeong would know how much he cared."
+   ],
+   "docs": [
+    "EP.41#3",
+    "EP.41#4"
+   ]
+  },
+  "EP.42": {
+   "ep": "EP.42",
+   "title": "\"사육신의 조카, 구동\" — 하위지 집안을 이은 한 소년의 소지",
+   "collection": "안동 송파 진주하씨 하위지 후손가",
+   "headline": "1461년 소년의 청원이 1770년 하위지 후사의 증거가 되다",
+   "core": [
+    "1456년 사육신 하위지가 처형된 뒤, 1461년 동생 하소지의 아들 구동이 함께 몰수된 아버지의 노비를 돌려 달라는 소지(청원서)를 올렸다.",
+    "1770년 예조판서 한광회의 계(임금께 아뢴 글)는 구동이 곧 하위지의 후사 하원이라고 밝히고, 미뤄진 시호 선포를 청한다."
+   ],
+   "readings": [
+    {
+     "label": "연좌 밖이라는 주장",
+     "quote": "父紹地亦 河緯地犯罪前",
+     "why": "아버지는 하위지가 죄를 짓기 전에 이미 죽었으므로 연좌 대상이 아니라는 청원의 근거다."
+    },
+    {
+     "label": "함께 빼앗긴 노비",
+     "quote": "父紹地矣奴婢幷以屬公爲白乎事",
+     "why": "아버지의 노비까지 나라에 몰수되었다는 억울함이 이 소지를 쓴 이유다."
+    },
+    {
+     "label": "구동이 하원이다",
+     "quote": "河源卽上所云紹地之子",
+     "why": "1770년 계의 이 구절이 1461년 '하소지의 아들 구동'과 두 문서를 이어 준다."
+    }
+   ],
+   "curator": "두 문서는 1461년과 1770년을 이으며, 멸문의 화 속에서도 끊기지 않은 한 집안의 기록을 원문으로 보여 준다. 판독·번역은 사람 대조 전 초안이며, 소지의 □ 훼손과 흘림으로 쓴 처분은 고치지 않고 그대로 보여 준다.",
+   "classroom": "두 문서에서 '紹地'를 찾아 표시하고 구동과 하원을 잇는 근거를 적은 뒤, '구동은 노비를 돌려받았을까?'를 토론한다.",
+   "en": [
+    "In 1461 a boy named Gudong petitioned for his late father's slaves, seized along with those of his executed uncle Ha Wi-ji.",
+    "Three centuries later, a 1770 memorial named him as Ha Won, Ha Wi-ji's heir, and asked the king to finally proclaim the honor."
+   ],
+   "docs": [
+    "EP.42#1",
+    "EP.42#2"
+   ]
+  },
+  "EP.43": {
+   "ep": "EP.43",
+   "title": "\"기러기는 사람을 피하고 해오라기는 사람을 따른다\" — 단성향교와 장터",
+   "collection": "산청 단성향교",
+   "headline": "풍수로 장터 자리를 정한 고을, 단성",
+   "core": [
+    "1881년 단성 향회원 20여 명이 현감에게 장터를 읍내 밖 옛 자리로 돌려 달라고 청한 글과 1893년 향교 모금 통문입니다.",
+    "새의 형국을 따진 풍수가 고을 결정의 논리였음을 보여 주며, 판독·번역은 사람 대조 전 미검토 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "기러기의 논리",
+     "quote": "鴻是避人之鳥 則邑底不可以設市",
+     "why": "기러기는 사람을 피하는 새이니 읍내에 장을 열 수 없다는 풍수 판단입니다."
+    },
+    {
+     "label": "재앙의 증거",
+     "quote": "殺獄頻興 大小科試 三式停廢",
+     "why": "장을 읍내로 들인 뒤 살인 옥사가 잇따르고 과거가 세 번 멈췄다고 근거로 듭니다."
+    },
+    {
+     "label": "비어 버린 향교",
+     "quote": "伏以自鄕校土地之亦入沒",
+     "why": "1893년 통문은 향교 토지가 몰수돼 제사와 수리 비용이 없다고 호소합니다."
+    }
+   ],
+   "curator": "오늘의 눈에는 미신 같아도 그 시대 사람에게 풍수는 공공시설의 위치를 정하는 논리였습니다. 두 문서는 그 논리와 향회의 목소리를 함께 보여 줍니다.",
+   "classroom": "‘오늘 우리 동네 시설 위치를 정하는 논리는 무엇일까’를 놓고 1881년 품목과 오늘의 기준을 견주는 토론을 합니다.",
+   "en": [
+    "In 1881, local gentry in Danseong argued that the market must stay outside town, since the hill was a goose, a bird that shuns people.",
+    "Feng shui here was not superstition but a working logic for deciding where public life should happen."
+   ],
+   "docs": [
+    "EP.43#1",
+    "EP.43#2"
+   ]
+  },
+  "EP.44": {
+   "ep": "EP.44",
+   "title": "\"파는 이도 자손, 사는 이도 자손\" — 고려 충신을 모신 덕남서원",
+   "collection": "밀양 덕남서원",
+   "headline": "충신을 기리던 서원, 소나무를 판 것도 자손이었다",
+   "core": [
+    "1834년 경상도 유생들은 고려 말 충신 송은 박익을 기려 달라고 임금께 올릴 계초(초안)를 썼다.",
+    "34년 뒤인 1868년, 청도에 사는 후손 박시묵 등은 서원 앞산 소나무를 판 일가를 바로잡아 달라는 소지(청원서)를 밀양부사에게 올렸다."
+   ],
+   "readings": [
+    {
+     "label": "태조가 기린 고려 충신",
+     "quote": "必先以前朝烈臣 克加襃尙之典",
+     "why": "조선 태조도 고려 충신을 높였다는 전례를 내세워 박익의 정표를 청하는 논리다."
+    },
+    {
+     "label": "두 왕조 사이의 유언",
+     "quote": "吾歸王魂 汝在李世 旣爲人臣 忠則竭力",
+     "why": "자신은 고려에 대한 절개를 지키고, 아들들에게는 조선의 신하로 충성하라고 남긴 말이다."
+    },
+    {
+     "label": "판 이도 산 이도 자손",
+     "quote": "賣之者 子孫也 買之者 亦子孫也",
+     "why": "공동 재산을 판 사람과 산 사람이 모두 한 핏줄인 문중 안의 갈등을 이 한 구절이 드러낸다."
+    }
+   ],
+   "curator": "명분을 드높이던 서원이 34년 뒤 안에서부터 흔들리는 모습을 두 장의 문서로 보여 준다. 판독과 번역은 아직 사람 대조를 거치지 않은 초안이며, 관의 처분 글씨는 □와 (?)를 그대로 남겨 둔다.",
+   "classroom": "두 문서가 누구에게 무엇을 청했는지 표로 비교한 뒤, '그 소나무는 지금도 서 있을까요?'라는 물음에 대한 생각을 써 본다.",
+   "en": [
+    "In 1834, Gyeongsang scholars drafted a plea to honor Park Ik, a Goryeo loyalist who refused office under the new Joseon court.",
+    "By 1868 the threat came from within, as descendants complained that their own kin had sold the pines on the academy's hill."
+   ],
+   "docs": [
+    "EP.44#1",
+    "EP.44#2"
+   ]
+  },
+  "EP.45": {
+   "ep": "EP.45",
+   "title": "\"일흔 살 병든 어머니와 떠돌다가\" — 굶주림이 남긴 두 장의 명문",
+   "collection": "경주 용산서원",
+   "headline": "굶주림 끝에 아이와 자신을 판 두 여인의 계약서",
+   "core": [
+    "1593년(임진왜란 이듬해) 남편을 잃은 소사와 1808년 평해 출신 월섬이 남긴 명문(매매 계약서) 2건으로, 둘 다 경주 용산서원에 전합니다.",
+    "월섬은 20냥을 받고 자신과 세 자녀를 노비로 팔았습니다. 판독·번역은 사람 대조 전 초안이고, 1593년 문서는 흘림체라 확실하지 않은 글자가 많습니다."
+   ],
+   "readings": [
+    {
+     "label": "병든 어머니와 유랑",
+     "quote": "與七十歲病母 流離丐乞是如可",
+     "why": "일흔 살 병든 어머니와 떠돌며 빌어먹은 사정이 스스로를 판 까닭이 됩니다."
+    },
+    {
+     "label": "효를 내세운 법",
+     "quote": "依爲父母自賣之法典 不得已",
+     "why": "부모를 위해 자신을 파는 일을 법전에 기대어 정당화합니다."
+    },
+    {
+     "label": "1593년 끊긴 양식",
+     "quote": "夫 金夢得 身死爲 □□ 糊口無路 絶粮",
+     "why": "전쟁 뒤 굶주림이 드러나는 구절입니다. □는 훼손되어 읽지 못한 자리입니다."
+    }
+   ],
+   "curator": "215년 떨어진 두 문서가 굶주림 앞에서 내린 가장 무거운 개인의 선택을 보여 줍니다. 모든 판독은 미검토 초안이므로 원문 이미지와 나란히 전시합니다.",
+   "classroom": "월섬의 명문을 읽고 '월섬의 어머니는 살아났을까?'라는 물음에 답하는 편지를 써 봅니다.",
+   "en": [
+    "Two contracts, written 215 years apart, show women selling a child or themselves to survive famine.",
+    "In 1808, Wolseom sold herself and her three children for 20 nyang to save her sick seventy-year-old mother."
+   ],
+   "docs": [
+    "EP.45#1",
+    "EP.45#2"
+   ]
+  },
+  "EP.46": {
+   "ep": "EP.46",
+   "title": "\"큰물이 다 쓸어 갔습니다\" — 합천 용연서원의 논과 무덤",
+   "collection": "합천 용연서원",
+   "headline": "물에 쓸린 논, 몰래 쓴 무덤 — 땅을 지키려 올린 두 청원",
+   "core": [
+    "1709년 합천 유생 김덕년 등이 군수에게 상서를 올렸습니다. 큰물에 쓸려 갔다 되살린 용연서원 논의 경계를 정해 달라는 내용입니다.",
+    "1881년 고령박씨 박우신 등은 소지를 올렸습니다. 13대조 무덤 바로 위에 누군가 몰래 쓴 무덤을 관이 파내 달라는 산송(무덤 자리 소송)입니다."
+   ],
+   "readings": [
+    {
+     "label": "기해년 큰물",
+     "quote": "己亥大水 蕩盡拋荒 故戊午年間 告官得發丁夫 以防築矣",
+     "why": "1699년 홍수로 황무지가 된 논을 관에서 장정을 얻어 둑을 쌓아 되살린 내력입니다."
+    },
+    {
+     "label": "말 없는 비석",
+     "quote": "太空冥冥 指山而問焉 空山寂寂 一片石面 亦無堪語",
+     "why": "하소연할 곳 없는 억울함을 아득한 하늘, 고요한 빈 산, 말 없는 비석에 빗대었습니다."
+    },
+    {
+     "label": "관의 처분",
+     "quote": "塚主□於覓得後 捉(?)入 掘移 向事",
+     "why": "무덤 주인을 찾아 잡아들여 무덤을 옮기게 하라는 처분입니다. □와 (?)는 아직 판독이 확정되지 않았습니다."
+    }
+   ],
+   "curator": "자연재해와 사람 사이 분쟁이 모두 생존 문제였음을 170여 년 간격의 두 청원으로 보여 줍니다. 판독·번역은 사람 대조 전 초안이고, 1709년 문서는 본문 연도 계산 확인이 필요합니다.",
+   "classroom": "두 문서를 호소와 관의 처분으로 나눠 표로 정리합니다. 그다음 '큰물이 쓸어 간 논을 다시 일군 사람은 누구였을까?'를 토론합니다.",
+   "en": [
+    "In 1709, local scholars in Hapcheon asked the magistrate to protect the Yongyeon academy's rice fields, once lost to a flood.",
+    "In 1881, the Park family asked officials to remove a grave someone had secretly dug just above their ancestor's tomb."
+   ],
+   "docs": [
+    "EP.46#1",
+    "EP.46#2"
+   ]
+  },
+  "EP.47": {
+   "ep": "EP.47",
+   "title": "\"향안은 선배 어른들의 이름이다\" — 김해향교가 지킨 명부",
+   "collection": "김해 김해향교",
+   "headline": "함부로 고칠 수 없는 이름, 김해향교의 향안",
+   "core": [
+    "김해향교에 전하는 문서 2건(1622·1753)입니다. 조향해가 관찰사에게 김해부사의 선정을 알린 상서(윗사람께 올린 글)와, 고을 원로들이 향안을 지키려고 다시 정한 완의(합의문)입니다.",
+    "향안은 고을 사족(양반)의 명부입니다. 1753년 김덕화 등은 젊은 향원이 이름을 마음대로 써넣으면 명부에서 이름을 깎아 내고 관에 알려 벌하기로 했습니다."
+   ],
+   "readings": [
+    {
+     "label": "향안의 정의",
+     "quote": "鄕案乃是 先父老名籍",
+     "why": "향안은 선배 어른들의 이름을 적은 명부라는 말로, 이 편 제목의 출처입니다."
+    },
+    {
+     "label": "무너진 기강",
+     "quote": "雖年少鄕員 稱以鄕先生 阿其所好",
+     "why": "나이 어린 향원이 향선생이라 자칭하며 좋아하는 이에게 아첨했다는, 완의를 만든 까닭입니다."
+    },
+    {
+     "label": "향교를 높인 원님",
+     "quote": "尊崇學宮 而培植士類",
+     "why": "1622년 상서는 학궁(향교)을 높이고 선비를 북돋운 일을 부사의 선정으로 꼽습니다."
+    }
+   ],
+   "curator": "명부에 이름을 올리는 일이 곧 공동체의 신뢰를 지키는 일이었음을 두 문서가 130여 년을 사이에 두고 보여 줍니다. 판독·번역은 사람 대조 전 초안이고 1622년 문서에는 □와 (?)가 많아 그대로 표시합니다.",
+   "classroom": "완의를 읽고 모둠별로 '우리 반 명부'를 지킬 규칙과 어겼을 때의 조치를 정한 뒤, '오늘 우리 조직의 향안은 무엇일까?'를 토론합니다.",
+   "en": [
+    "Kept at Gimhae Hyanggyo, these two papers show how a local gentry roster, the hyangan, was treated as a sacred trust.",
+    "In 1753, village elders agreed that anyone who added names to the roster at will would be struck from it and reported to the magistrate."
+   ],
+   "docs": [
+    "EP.47#1",
+    "EP.47#2"
+   ]
+  },
+  "EP.48": {
+   "ep": "EP.48",
+   "title": "\"술은 석 잔까지\" — 경주 방어리 마을의 약속",
+   "collection": "경주 외동 방어리",
+   "headline": "술 석 잔, 빈소 세 칸 — 방어리 마을의 약속",
+   "core": [
+    "경주 외동 방어리 마을에 남은 연도 미상의 규약 두 건입니다. 동계절목책과 활쏘기 모임의 사계고왕록입니다.",
+    "역병과 흉년을 겪은 뒤 고쳐 쓴 동계 규약은 첫 조항에서 강신회 술을 석 잔까지로 정했습니다. 사계는 초상과 혼례에 서로 부조하기로 했습니다."
+   ],
+   "readings": [
+    {
+     "label": "술이 다툼을 부름",
+     "quote": "多因酒失 致有座中紛拏之端",
+     "why": "술 때문에 생긴 실수가 자리의 다툼으로 번진다고 보고, 이를 첫 조항으로 막으려 했습니다."
+    },
+    {
+     "label": "어른 공경의 벌칙",
+     "quote": "以幼凌長 先怒爲妄者 重則削去",
+     "why": "어른을 업신여기면 명단에서 지우거나 손도(마을에서 따돌림)의 벌을 내렸습니다."
+    },
+    {
+     "label": "초상 때의 부조",
+     "quote": "射員中 生喪 則賻白紙一卷",
+     "why": "계원은 흰 종이 한 권을 내고 재목과 이엉을 가져와 빈소 세 칸을 지어 주기로 했습니다."
+    }
+   ],
+   "curator": "공동체의 약속이 가장 현실적인 다툼거리에서 시작되었음을 보여 주는 편입니다. 판독과 번역은 사람이 대조하기 전의 초안이고, 『사계고왕록』은 일부만 판독했습니다.",
+   "classroom": "'술은 석 잔까지' 조항을 읽은 뒤, 우리 모임에 필요한 첫 번째 규칙을 모둠별로 정해 절목처럼 써 봅니다.",
+   "en": [
+    "After epidemics and famine, villagers in Bangeo-ri, Gyeongju, rewrote their compact, and its first rule capped drinks at three cups.",
+    "Their archery club pledged to help with funerals and weddings, so the shooting range was also a place of mutual aid."
+   ],
+   "docs": [
+    "EP.48#1",
+    "EP.48#2"
+   ]
+  },
+  "EP.49": {
+   "ep": "EP.49",
+   "title": "\"글월 보고 잘 있다니 기쁘다\" — 아버지 효종이 딸의 편지에 써 준 답장",
+   "collection": "국립청주박물관",
+   "headline": "딸의 편지 줄 사이에 쓴 임금 아버지의 답장",
+   "core": [
+    "효종(재위 1649~1659)의 딸 숙명공주가 아버지에게 안부 편지를 보내자, 효종은 그 편지의 빈 줄 사이에 큰 글씨로 답장을 써서 돌려보냈습니다.",
+    "1652년 어머니 인선왕후가 공주에게 보낸 한글 편지도 함께 전시합니다. 판독은 아직 사람이 대조하지 않은 초안이고, 흘림 글씨라 확실하지 않은 곳이 많습니다."
+   ],
+   "readings": [
+    {
+     "label": "아버지의 첫마디",
+     "quote": "글월 보고 됴히 이시니 깃거ᄒᆞ노라",
+     "why": "편지를 받자마자 딸이 잘 있다니 기쁘다는 말부터 꺼냅니다."
+    },
+    {
+     "label": "딸의 그리움",
+     "quote": "날이 푸오니 더옥 섭섭ᄒᆞᄋᆞ오미 아므라타",
+     "why": "날이 풀리니 더 섭섭하다는 공주의 작은 글씨 사이에 아버지의 큰 글씨가 끼어 있습니다."
+    },
+    {
+     "label": "어머니의 마음",
+     "quote": "너ᄅᆞᆯ ᄉᆡᆼ각이야 ᄒᆞᆫ다",
+     "why": "인선왕후의 편지에서 딸을 생각하는 마음이 드러나는 구절입니다. 다만 앞뒤에 (?)와 □가 많습니다."
+    }
+   ],
+   "curator": "작은 글씨와 큰 글씨가 한 장에 번갈아 적혀 있어, 왕실 가족이 주고받은 다정한 편지가 눈으로 보입니다. 옛 한글 표기를 고치지 않고 보여 줍니다.",
+   "classroom": "공주의 작은 글씨와 효종의 큰 글씨를 색깔로 나눠 칠한 뒤, 줄 사이에 답장을 써서 친구와 주고받아 봅니다.",
+   "en": [
+    "When Princess Sukmyeong wrote to ask after her father, King Hyojong replied in large letters squeezed between her own lines.",
+    "A 1652 letter from her mother, Queen Inseon, hangs beside it. Both transcriptions are drafts that no one has checked against the originals yet."
+   ],
+   "docs": [
+    "EP.49#1",
+    "EP.49#2"
+   ]
+  },
+  "EP.50": {
+   "ep": "EP.50",
+   "title": "\"너희 놈이 공연히 내 집 땅을\" — 대사헌 송규렴의 한글 편지",
+   "collection": "경기도박물관",
+   "headline": "한 양반의 붓끝: 소작인 꾸짖는 편지와 딸에게 쓴 답장",
+   "core": [
+    "송규렴(1630~1709)이 1692년에 남의 집 노비 기축이에게 보낸 한글 편지입니다. 도지(땅을 빌린 값으로 내는 곡식) 넉 섬을 내지 않았다며 꾸짖는 내용입니다.",
+    "1695년에 시집간 딸에게 보낸 한글 답장도 함께 보여 줍니다. 같은 사람이 같은 한글로 다툼과 안부를 모두 썼다는 점을 볼 수 있습니다."
+   ],
+   "readings": [
+    {
+     "label": "노비를 꾸짖는 첫마디",
+     "quote": "너 놈이 곤연히 내 집",
+     "why": "양반이 남의 집 노비에게 직접 한글로 거칠게 따진 드문 예입니다."
+    },
+    {
+     "label": "죄를 묻는 말",
+     "quote": "네 죠(죄)ᄅᆞᆯ 어이 ᄒᆞ리",
+     "why": "땅을 빌린 값을 두고 벌어진 다툼이 경고로 이어지는 대목입니다."
+    },
+    {
+     "label": "딸에게 쓴 답장",
+     "quote": "네 편지ᄂᆞᆫ 샹자의 답장 다",
+     "why": "같은 사람이 집안 식구와는 다정하게 편지를 주고받았음을 보여 줍니다."
+    }
+   ],
+   "curator": "한글 편지가 신분을 넘어 실제 생활의 다툼에도 쓰였다는 것을 보여 주려고 이 편을 겁니다. 성난 목소리와 아버지의 목소리를 나란히 놓아, 한 사람이 쓴 편지의 두 얼굴을 보여 줍니다.",
+   "classroom": "두 편지의 말투를 비교해 보고 '편지를 받은 기축이는 글을 읽을 수 있었을까?'를 모둠별로 토론합니다.",
+   "en": [
+    "In 1692, Song Gyu-ryeom wrote in Korean script to Gichugi, another household's slave, scolding him over unpaid land rent.",
+    "Next to it hangs his warm 1695 reply to his married daughter—one writer, one script, two very different voices."
+   ],
+   "docs": [
+    "EP.50#1",
+    "EP.50#2"
+   ]
+  },
+  "EP.51": {
+   "ep": "EP.51",
+   "title": "\"경은 곧 일어나 조정에 나오라\" — 정홍순 집안의 세 대",
+   "collection": "안성 보체 동래정씨 정홍순 종가",
+   "headline": "할아버지의 상, 손자의 홍패, 정조의 붙잡음",
+   "core": [
+    "경기 안성 동래정씨 종가에 전하는 문서 4건(1727~1778)으로, 할아버지 정혁선과 아들들, 손자 정홍순까지 세 대를 따라갑니다.",
+    "아들들이 과거에 잇달아 붙은 것을 상 준 분재기, 손자의 홍패, 수어사 임명 교서, 정조의 비답이 차례로 이어집니다."
+   ],
+   "readings": [
+    {
+     "label": "아버지의 기쁨",
+     "quote": "才品之拔萃 執心之堅固 五年之內",
+     "why": "재주와 굳은 마음이 아니었다면 5년 안에 잇달아 급제했겠느냐며 아들들을 칭찬합니다."
+    },
+    {
+     "label": "집안이 쌓은 이름",
+     "quote": "世皆謂乃叔之佳姪 口無雌黃",
+     "why": "임금이 '그 숙부의 훌륭한 조카'라 불러, 벼슬이 집안의 이름과 이어져 있음을 보여 줍니다."
+    },
+    {
+     "label": "단 열 글자",
+     "quote": "卿卽起造 朝共濟時 艱",
+     "why": "물러나려는 정홍순에게 정조가 큰 붓으로 쓴 열 글자로, 곧 조정에 나오라고 붙잡습니다."
+    }
+   ],
+   "curator": "벼슬이 한 사람의 성취이기 전에 집안 전체의 기쁨이자 책임이었다는 점을 문서 네 장이 보여 줍니다. 판독·번역은 사람 대조 전 초안이며, 분재기 왼쪽은 떨어져 나가 일부만 읽힙니다.",
+   "classroom": "분재기·홍패·교서·비답을 연도순으로 놓고 할아버지-아들-손자의 가계도를 그린 뒤, 문서마다 누가 누구에게 썼는지 적어 봅니다.",
+   "en": [
+    "Four papers kept by one family trace three generations, from a father rewarding his sons for passing the state exams to his grandson's rise.",
+    "The final piece holds just ten bold characters from King Jeongjo, telling a minister who wanted to resign to return to court."
+   ],
+   "docs": [
+    "EP.51#1",
+    "EP.51#2",
+    "EP.51#3",
+    "EP.51#4"
+   ]
+  },
+  "EP.52": {
+   "ep": "EP.52",
+   "title": "\"병자호란에 잃은 교서를 다시 받다\" — 금계군 박동량의 호성공신교서",
+   "collection": "시흥 반남박씨 금계군 박동량 종가",
+   "headline": "병자호란에 잃은 공신교서, 76년 만에 다시 받다",
+   "core": [
+    "1604년 선조를 의주까지 모신 공으로 박동량을 호성공신 2등에 책봉한 교서인데, 원본 두루마리는 병자호란 때 잃었다.",
+    "1680년 보사공신 교서를 내릴 때 옛 공신의 예에 따라 어보를 찍어 다시 내려 주었고, 증손 박사익의 1726년 초상이 함께 전한다."
+   ],
+   "readings": [
+    {
+     "label": "피란길의 기억",
+     "quote": "暨流涕龍灣之辰 値臣僚鳥散之會",
+     "why": "신하들이 새처럼 흩어질 때 의주에서 임금 곁을 지킨 순간을 교서가 직접 그린다."
+    },
+    {
+     "label": "초상을 남겨라",
+     "quote": "肆策卿爲扈聖功臣二等 圖形垂後",
+     "why": "2등 공신 책봉과 함께 초상을 그려 후세에 전한다는 약속으로, 박사익 초상과 이어진다."
+    },
+    {
+     "label": "끝의 작은 글씨",
+     "quote": "敎書本軸佚於丙子兵燹",
+     "why": "원본이 병자호란 병화에 사라져 다시 내려 준 문서임을 밝히는 한 줄이다."
+    }
+   ],
+   "curator": "국가가 공을 기억하려고 사라진 문서까지 다시 만들었다는 것을 두루마리 하나가 보여 준다. 판독·번역은 사람이 대조하기 전 초안이며, 앞부분에 □□와 불확실한 글자가 남아 있다.",
+   "classroom": "교서 끝의 작은 글씨를 찾아 읽고, 다시 받은 교서가 원본과 같은 문서인지 다른 문서인지 모둠별로 토론한다.",
+   "en": [
+    "In 1604, Bak Dong-ryang was named a second-rank Hoseong merit subject for staying at King Seonjo's side on his flight to Uiju.",
+    "The original scroll was lost in the Byeongja war, so in 1680 the court stamped and reissued it, remaking a lost record to honor his merit."
+   ],
+   "docs": [
+    "EP.52#1",
+    "EP.52#2"
+   ]
+  },
+  "EP.53": {
+   "ep": "EP.53",
+   "title": "\"얼굴은 아낙처럼 여리고\" — 다시 그리고 또 그린 고려 사람의 초상",
+   "collection": "서울 마포 성주이씨 대종회",
+   "headline": "낡을 때마다 다시 그려 이어 온 고려 사람 두 명의 얼굴",
+   "core": [
+    "성주이씨 대종회에 전하는 이조년(1714년 그림)과 이숭인의 영정(초상화) 2점이다. 두 그림 모두 1655년 '고쳐 그림(改摹)'부터 시작한 다시 그린 날짜를 적어 두었다.",
+    "이숭인 영정에는 다시 그린 날짜 다섯 줄과 스스로 지은 찬(自讚)이 함께 있다. 판독은 사람이 대조하지 않은 초안이고, 1865년이라는 연대도 1925년일 수 있어 확인이 필요하다."
+   ],
+   "readings": [
+    {
+     "label": "처음 고쳐 그린 날",
+     "quote": "順治十二年乙未九月 日改摹",
+     "why": "1655년에 처음 고쳐 그렸다는 기록으로, 두 영정의 다시 그리기가 여기서 시작된다."
+    },
+    {
+     "label": "아낙 같은 얼굴",
+     "quote": "狀貌卑柔 婦人之儔 章句彫刻",
+     "why": "이숭인이 자기 얼굴을 아낙네 같다고 낮춰 쓴 구절로, 이 편 제목이 여기서 나왔다."
+    },
+    {
+     "label": "마지막 거듭 그림",
+     "quote": "夏曆乙丑十一月 日重摹",
+     "why": "이 그림을 그린 해를 적은 줄인데, '하력' 표기 때문에 1925년일 가능성도 남는다."
+    }
+   ],
+   "curator": "조상을 기억하는 일이 낡은 그림을 새로 옮겨 그리는 반복이었다는 점을 날짜 기록이 직접 보여 준다. 한 얼굴에 270년이 넘는 세월이 겹쳐 있다.",
+   "classroom": "다시 그린 날짜들을 연표에 옮겨 적고, 60년 뒤 다시 그린다면 무엇을 바꾸고 무엇을 지킬지 토론한다.",
+   "en": [
+    "These two portraits of Goryeo-era men were repainted again and again, every time the old copies wore out.",
+    "One copy even keeps the scholar's own verse, in which he modestly says his face looks as soft as a woman's."
+   ],
+   "docs": [
+    "EP.53#1",
+    "EP.53#2"
+   ]
+  },
+  "EP.54": {
+   "ep": "EP.54",
+   "title": "\"피눈물로 써서 준다\" — 안산 진주류씨 경성당의 문서",
+   "collection": "안산 부곡 진주류씨 경성당",
+   "headline": "묘역을 지키려던 청원과, 피눈물로 쓴 상속 문서",
+   "core": [
+    "안산 진주류씨 경성당에 전하는 두 문서입니다. 1606년 종 세이가 상전의 새 무덤 둘레에서 나무 베기를 금해 달라고 군수에게 올린 소지, 그리고 1798년 분재기입니다.",
+    "1798년 분재기에서 부모를 모두 잃은 맏형 중려는 유언에 따라 아우 중서와 누이에게 논밭과 노비를 나눠 줍니다. 그는 이 문서를 울음으로 시작해 피눈물로 끝맺었습니다."
+   ],
+   "readings": [
+    {
+     "label": "하늘이여 하늘이여",
+     "quote": "竟遭窮天之痛 天乎天乎 尙何言哉",
+     "why": "재산 문서인데도 첫머리를 상주의 통곡으로 열어, 상중에 쓴 글임을 보여 줍니다."
+    },
+    {
+     "label": "피눈물로 써서 준다",
+     "quote": "敢以遺敎 血泣書贈",
+     "why": "이 편 제목의 출처입니다. 남기신 가르침을 받들어 피눈물로 써서 준다고 했습니다."
+    },
+    {
+     "label": "나무 베기 금지 청원",
+     "quote": "標內 禁伐 以 立案 成給 爲只爲",
+     "why": "192년 앞서 같은 집안이 관의 공증(입안)으로 묘역을 지키려 했음을 보여 줍니다."
+    }
+   ],
+   "curator": "상속은 숫자로만 남지 않고 이별의 기록이기도 했음을 한 장의 문서가 보여 줍니다. 1606년 묘역을 지키려던 청원과 나란히 걸면 한 집안이 조상과 가족을 대한 192년의 시간이 드러납니다(판독은 사람 검토 전 초안).",
+   "classroom": "분재기에서 아우 몫과 누이 몫을 표로 정리합니다. 그다음 맏형이 왜 '피눈물'이라고 썼을지 동생에게 보내는 편지로 이어 써 봅니다.",
+   "en": [
+    "In 1798, an eldest son still in mourning divided his late parents' land and servants between his younger brother and his sister, as they had asked.",
+    "He opened the deed with a cry, \"Heaven, oh Heaven,\" and closed it by writing that he gave it in tears of blood."
+   ],
+   "docs": [
+    "EP.54#1",
+    "EP.54#2"
+   ]
+  },
+  "EP.55": {
+   "ep": "EP.55",
+   "title": "\"문서를 잃어버렸으니 이 글로 증거하라\" — 김포 의령남씨의 호적과 수기",
+   "collection": "김포 의령남씨 서윤공 남두장 후손가",
+   "headline": "문서를 잃자 문서로 메운 김포 남씨가의 150년",
+   "core": [
+    "김포 의령남씨 집안의 문서 3건(1650~1797)이다. 남두장의 진사 백패, 1795년 남집의 준호구, 1797년 이세정의 수기로 이루어졌다.",
+    "이세정은 남집이 저당 잡힌 논밭 문서 세 장을 잃어버렸다. 그래서 관의 입지를 받은 뒤, 잃은 문서를 대신할 증서를 써 주었다."
+   ],
+   "readings": [
+    {
+     "label": "문서를 잃다",
+     "quote": "同文記三丈 見失是乎尒",
+     "why": "남집이 저당 잡힌 논밭 문서 세 장을 이세정이 잃어버렸다고 스스로 밝히는 대목이다."
+    },
+    {
+     "label": "이 글로 증거하라",
+     "quote": "日後持此文告官卞正者",
+     "why": "뒷날 시비가 생기면 이 글을 관에 내어 바로잡으라고 적었다. 잃은 문서를 대신하는 문서가 된 근거다."
+    },
+    {
+     "label": "호적의 빈칸",
+     "quote": "父通德郞 □□ 祖通德郞宗彦",
+     "why": "아버지 이름이 □□로 남아 있다. 훼손된 자리는 추정 글자로 채우지 않고 그대로 보여 준다."
+    }
+   ],
+   "curator": "권리는 문서에 기대고 있었고, 문서를 잃으면 사람들은 대신할 문서를 만들었다. 합격 증서와 호적, 증서를 함께 보면 한 집안이 권리를 지켜 온 방식이 드러난다.",
+   "classroom": "이세정의 수기를 읽고, 내가 잃어버리면 가장 곤란한 문서와 그것을 대신할 증명서를 직접 써 본다.",
+   "en": [
+    "When a borrower came to repay his debt, the lender admitted he had lost the three land deeds pledged as collateral.",
+    "So in 1797 he wrote a sworn note to take their place, a reminder that rights could fall apart once the papers were lost."
+   ],
+   "docs": [
+    "EP.55#1",
+    "EP.55#2",
+    "EP.55#3"
+   ]
+  },
+  "EP.56": {
+   "ep": "EP.56",
+   "title": "\"역참 사람들의 목숨이 경각에 달렸습니다\" — 찰방 임유후의 계초",
+   "collection": "이천 풍천임씨",
+   "headline": "역참 여섯 곳의 쇠락을 임금께 아뢴 찰방의 초고",
+   "core": [
+    "1636년 고산도찰방 임유후가 함경도 여섯 역참의 쇠락을 임금께 알리려고 쓴 계초, 곧 보고서 초고입니다. 같은 해 겨울 병자호란이 일어납니다.",
+    "편에는 1624년 백패, 1626년 홍패, 1672년 교서도 함께 실려 있어 한 관원의 일생을 따라갈 수 있습니다. 판독과 번역은 아직 사람이 원문과 대조하지 않은 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "쉬지 않는 길",
+     "quote": "南北公行 往來如織 喚人呼馬 日夜不休",
+     "why": "공무로 오가는 사람이 베를 짜듯 잦아 사람과 말을 찾는 소리가 밤낮으로 그치지 않았습니다."
+    },
+    {
+     "label": "남은 집 너덧 채",
+     "quote": "一站之內 蝸居蔀屋 多不過八九家 少或四五家",
+     "why": "한 역참에 오두막이 많아야 여덟아홉 집, 적으면 너덧 집만 남았다는 기록입니다."
+    },
+    {
+     "label": "머리에 붙은 불",
+     "quote": "今日之事 如救頭焚 設有緩急之難",
+     "why": "지금 일이 머리에 붙은 불을 끄는 것처럼 급하다며 위기가 닥칠 때를 걱정합니다."
+    }
+   ],
+   "curator": "나라의 길이 이름 없는 역졸과 말의 고단함 위에 놓여 있었다는 점을 한 관원의 보고서가 생생하게 보여 줍니다. 판독과 번역은 미검토 초안이고 일부 글자가 불확실해서, 원문 이미지와 나란히 전시합니다.",
+   "classroom": "계초 속 여섯 역참을 지도에 표시하고 찰방이 청한 해결책을 정리한 뒤, 임금이라면 어떻게 답했을지 써 봅니다.",
+   "en": [
+    "In 1636, the station inspector Im Yu-hu drafted a report to the king about six collapsing relay stations in Hamgyeong Province.",
+    "He describes travelers calling for men and horses day and night, while each station had only a few houses left."
+   ],
+   "docs": [
+    "EP.56#3",
+    "EP.56#4"
+   ]
+  },
+  "EP.57": {
+   "ep": "EP.57",
+   "title": "\"귤이 늦어 죄를 기다립니다\" — 제주목사 정관휘와 양주 광주정씨",
+   "collection": "양주 광주정씨",
+   "headline": "금귤이 늦어 죄를 청한 목사, 임금은 기다리지 말라 했다",
+   "core": [
+    "양주 광주정씨 집안 문서 4건(1685~1831)으로, 중심은 제주목사 정관휘가 받은 1799년 유서와 1800년 유지입니다.",
+    "1800년 10월 금귤을 예년처럼 진상하지 못해 죄를 기다린다고 아뢰자, 죄를 기다리지 말라는 답이 내려왔습니다."
+   ],
+   "readings": [
+    {
+     "label": "금귤 진상 차질",
+     "quote": "金橘不得如例封進 惶恐待罪事",
+     "why": "감귤은 해마다 정해진 수량을 바치는 진상품이라, 늦어진 것만으로도 목사가 죄를 청했습니다."
+    },
+    {
+     "label": "죄를 거둔 답",
+     "quote": "卿其勿待罪事 有旨",
+     "why": "처벌 대신 헤아림으로 답한 대목이며, '卿其'는 줄 옆에 작게 덧붙여 쓴 글자입니다."
+    },
+    {
+     "label": "밀부의 무게",
+     "quote": "予與卿獨斷處置事 非密符莫可施爲",
+     "why": "1799년 임금은 제주로 가는 그에게 비상한 일에만 쓰는 밀부를 맡겼습니다."
+    }
+   ],
+   "curator": "진상품 한 상자 뒤에 날씨와 백성의 사정, 그것을 헤아린 응답이 있었음을 왕명 문서 두 장으로 보여 줍니다. 판독·번역은 사람 대조 전 초안이고 '馳(?)'처럼 불확실한 글자가 남아 있습니다.",
+   "classroom": "유지 원문에서 '待罪(죄를 기다림)'를 찾아 표시하고, 목사의 장계와 임금의 답을 두 사람이 주고받은 짧은 편지로 다시 써 봅니다.",
+   "en": [
+    "In 1800, Jeju's governor Jeong Gwanhwi couldn't send the usual kumquats to court, so he wrote asking to be punished.",
+    "The answer was brief: no need to await punishment. Behind each box of tribute lay the weather, the people, and understanding."
+   ],
+   "docs": [
+    "EP.57#1",
+    "EP.57#2",
+    "EP.57#3",
+    "EP.57#4"
+   ]
+  },
+  "EP.58": {
+   "ep": "EP.58",
+   "title": "\"서둘러 역마를 타고 올라오라\"를 세 번 — 이해조의 21년",
+   "collection": "제천 한수 연안이씨",
+   "headline": "진사 뒤 21년, 그리고 거듭된 '서둘러 올라오라'",
+   "core": [
+    "이해조(1660~1711)는 1681년 스물둘에 진사가 되었고, 21년 뒤인 1702년 마흔셋에 문과에 급제했습니다.",
+    "1704~1705년 조정은 유지(국왕의 명을 전한 문서)를 보내 제천에 있던 그를 역마로 거듭 불렀습니다."
+   ],
+   "readings": [
+    {
+     "label": "유학 신분의 진사",
+     "quote": "幼學李海朝進士三等第",
+     "why": "1681년 그는 벼슬 없는 유학(幼學)으로서 진사 3등 제34인에 합격했습니다."
+    },
+    {
+     "label": "현직 판관의 급제",
+     "quote": "文科丙科第二人及第出身者",
+     "why": "전주부 판관으로 있으면서 알성별시 문과에 병과 제2인으로 급제했습니다."
+    },
+    {
+     "label": "급한 부름",
+     "quote": "經筵入番事緊 爾其斯速乘馹上來事",
+     "why": "경연 당번이 급하니 서둘러 역마를 타고 올라오라는 1705년의 명입니다."
+    }
+   ],
+   "curator": "늦게 핀 벼슬길에도 나라가 그를 서둘러 불렀다는 이야기를 문서 다섯 장으로 보여 줍니다. 판독·번역은 사람 대조 전 초안이며, 홍패의 띠에는 읽지 못한 □가 남아 있습니다.",
+   "classroom": "백패·홍패·유지의 날짜를 연표에 놓고, 진사 합격부터 거듭된 부름까지의 시간을 계산해 봅니다.",
+   "en": [
+    "Yi Hae-jo passed the licentiate exam at 22 and waited 21 more years before passing the civil service exam in 1702.",
+    "Within a few years, royal orders told him again and again to ride post horses to the capital without delay."
+   ],
+   "docs": [
+    "EP.58#1",
+    "EP.58#2",
+    "EP.58#3",
+    "EP.58#5"
+   ]
+  },
+  "EP.59": {
+   "ep": "EP.59",
+   "title": "붉은 종이 넷, 70년 — 안성 해주오씨 무과 집안",
+   "collection": "안성 해주오씨 오치풍 후손가",
+   "headline": "붉은 종이 넷, 70년 — 4대가 무과로 이은 집안",
+   "core": [
+    "안성 해주오씨 집안에는 1815~1885년에 받은 무과 홍패(합격 증서) 4장과 1862년의 유서(왕의 명령서) 1장이 전합니다.",
+    "급제 순위는 49·152·19·317등으로 들쭉날쭉하지만, 4대가 같은 길을 이어 간 끈기가 보입니다. 판독·번역은 사람이 검토하기 전의 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "첫 장, 한량 49등",
+     "quote": "閑良吳致豊武科丙科第四十九人及第出身者",
+     "why": "벼슬 없는 한량이 병과 49등으로 급제했습니다. 연도의 '二十'은 덧댄 종이 때문에 문서명을 보고 채운 글자입니다."
+    },
+    {
+     "label": "마지막 장, 317등",
+     "quote": "閑良吳俊模武科丙科第三百十七人及第出身者",
+     "why": "317등이라는 순위는 1885년 무렵 무과 급제자가 매우 많았음을 보여 줍니다."
+    },
+    {
+     "label": "제39부 밀부",
+     "quote": "如有非常之命 合符無疑 然後當就命 故賜押第三十九符",
+     "why": "비상한 명령이 오면 부절을 맞춰 본 뒤에 따르라는 내용으로, 받은 밀부의 번호까지 적혀 있습니다."
+    }
+   ],
+   "curator": "홍패 네 장을 나란히 걸면 순위가 아니라 70년 동안 같은 길을 걸은 한 집안이 보입니다. 1836년에 급제한 오영선이 1862년 길주목사로서 받은 유서는 합격 뒤의 삶까지 보여 줍니다.",
+   "classroom": "다섯 문서의 연호·순위를 표로 연대순 정리하고, '317등 오준모는 그 숫자를 자랑스러워했을까?'를 토론합니다.",
+   "en": [
+    "Four red certificates dated 1815 to 1885 show how one Haeju Oh family in Anseong passed the military exam across four generations.",
+    "The ranks range from 19th to 317th, yet the real story is persistence, capped by an 1862 royal order granting Oh Yeong-seon secret tally No. 39."
+   ],
+   "docs": [
+    "EP.59#1",
+    "EP.59#2",
+    "EP.59#3",
+    "EP.59#4",
+    "EP.59#5"
+   ]
+  },
+  "EP.60": {
+   "ep": "EP.60",
+   "title": "\"며느리가 극진하다 하오니\" — 사돈이 보낸 한글 편지",
+   "collection": "진안 정천 전주이씨 서곡 이정영 후손가",
+   "headline": "사돈의 기쁨, 할아버지의 빚 걱정: 한 집안의 한글 편지 두 통",
+   "core": [
+    "전북 진안 전주이씨 집안에 남은 한글 편지(언간) 60여 통 가운데 두 통입니다. 혼례 뒤 사돈 조씨가 보낸 기쁜 안부와 할아버지가 손자에게 쓴 살림 걱정입니다.",
+    "두 편지 모두 연도가 확실하지 않고, 일부만 읽었습니다. 판독과 번역은 사람이 원본과 대조하기 전의 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "며느리 칭찬",
+     "quote": "며ᄂᆞ리 극진타 ᄒᆞ오니 그밧ᄃᆡ 깃",
+     "why": "혼례를 잘 치르고 며느리가 극진하다는 소식에 기쁨을 감추지 않는 사돈의 목소리입니다."
+    },
+    {
+     "label": "할아버지의 꾸중",
+     "quote": "부모도 네 부모요 ᄌᆞ녀도 네 ᄌᆞ녀이니",
+     "why": "돈을 또 보내라는 손자에게 이제 네가 가족을 책임지라고 이르는 대목입니다."
+    },
+    {
+     "label": "읽지 못한 달",
+     "quote": "ᄒᆞᆯ길 업다 출 굿친다 □月 初三日 祖父",
+     "why": "편지를 쓴 달이 □로 남아 있습니다. 원문 이미지와 대조해야 합니다."
+    }
+   ],
+   "curator": "같은 집안의 편지에 기쁨과 걱정이 함께 담겨 있어, 옛사람의 마음이 오늘 우리와 같았다는 것을 보여 줍니다. 반듯한 글씨와 급한 흘림체, 위 여백에 거꾸로 이어 쓴 글을 나란히 놓고 볼 수 있습니다.",
+   "classroom": "두 편지의 원문 이미지를 보고 아래아(ᆞ) 같은 옛 한글을 찾아 소리 내어 읽은 뒤, 오늘 말로 답장을 써 봅니다.",
+   "en": [
+    "Two Hangul letters kept by one family: an in-law delighted with a new daughter-in-law, and a grandfather worried about debts.",
+    "Neither letter has a confirmed date, and the readings are still unchecked drafts, so we left the gaps and the old spellings as they are."
+   ],
+   "docs": [
+    "EP.60#1",
+    "EP.60#2"
+   ]
+  },
+  "EP.61": {
+   "ep": "EP.61",
+   "title": "357년, 문과 홍패 다섯 장 — 남원 삭녕최씨",
+   "collection": "남원·구례 삭녕최씨",
+   "headline": "한 집안 문과 홍패, 1537년부터 1894년까지",
+   "core": [
+    "남원·구례 삭녕최씨 집안의 문과 홍패(과거 합격 증서) 4장과 별급 문서 베낀 본 1건이 1537년부터 1894년까지 357년을 잇습니다.",
+    "판독·번역은 사람 대조 전 초안(미검토)입니다. 1603년 유서등초는 원본이 아니라 베낀 본이며, 竟得□榜의 □는 아직 읽지 못했습니다."
+   ],
+   "readings": [
+    {
+     "label": "가장 오래된 홍패",
+     "quote": "生員崔彦粹文科丙科第四人及第出身者",
+     "why": "1537년 생원 최언수가 문과 병과 4등으로 급제한 사실을 적은, 이 집안 홍패 가운데 가장 오래된 것입니다."
+    },
+    {
+     "label": "아버지의 기쁨",
+     "quote": "母主在堂 城主榮臨 設此慶席 喜悅之情",
+     "why": "어머님이 살아 계실 때 사또가 와서 잔치를 열어 주었다는 구절에서 급제가 가족의 경사가 됩니다."
+    },
+    {
+     "label": "마지막 무렵 홍패",
+     "quote": "幼學崔炳直文科甲科第二人及第出身者",
+     "why": "1894년 갑과 2등 홍패이며, 같은 해 과거제가 폐지되어 마지막 무렵의 문과 홍패가 되었습니다."
+    }
+   ],
+   "curator": "같은 서식으로 쓴 홍패 네 장이 357년 동안 한 집안의 과거 급제를 보여 줍니다. 그 사이에 놓인 아버지의 별급 문서가 합격 증서를 가족의 이야기로 바꿔 줍니다.",
+   "classroom": "1537년과 1894년 홍패를 나란히 놓고 敎旨·及第出身者 같은 정형구와 이름·등수가 바뀐 자리를 찾아 표로 정리합니다.",
+   "en": [
+    "Four civil-exam certificates from a single Namwon family span 1537 to 1894, written in nearly the same set formula across 357 years.",
+    "A father's note from 1603, which survives only as a later copy, rejoices that his mother lived to see his son pass the exam."
+   ],
+   "docs": [
+    "EP.61#1",
+    "EP.61#3",
+    "EP.61#5"
+   ]
+  },
+  "EP.62": {
+   "ep": "EP.62",
+   "title": "\"백성이 아전 얼굴을 보지 않았다\" — 금산군수 김홍원과 부안김씨",
+   "collection": "부안 우반 부안김씨",
+   "headline": "부역을 고르게 한 군수, 아전이 찾아오지 않은 고을",
+   "core": [
+    "1600년(선조 33) 4월, 어사의 보고를 들은 임금이 금산군수 김홍원에게 옷감 한 벌을 상으로 내리며 보낸 명령서가 이 편의 중심입니다.",
+    "부안 우반 부안김씨 집안이 간직한 문서 3건(1502~1742)으로 한 집안을 따라갑니다. 1502년 문과 합격 증서인 홍패와, 1742년 무렵 오씨가 관에 낸 청원서인 소지도 함께 봅니다."
+   ],
+   "readings": [
+    {
+     "label": "좋은 다스림",
+     "quote": "賦役平均 民不見吏 流亡還集",
+     "why": "부역이 고르니 아전이 백성을 괴롭히러 오지 않았고, 떠돌던 백성도 돌아왔다는 뜻입니다."
+    },
+    {
+     "label": "임금의 상",
+     "quote": "玆賜表裏一襲 爾其領受事",
+     "why": "이 칭찬에 따른 상은 겉감과 안감 한 벌이었습니다."
+    },
+    {
+     "label": "아내의 청원",
+     "quote": "家翁以累代宗孫 不可不立後",
+     "why": "남편을 잃은 오씨가 대를 이을 양자를 세우려고 직접 관에 청원했습니다."
+    }
+   ],
+   "curator": "전쟁 직후 좋은 행정이 '백성이 아전 얼굴을 보지 않은 것'으로 기억된 장면을 보여 줍니다. 판독·번역은 사람이 원문과 대조하기 전의 초안이라 원문 이미지와 함께 전시합니다.",
+   "classroom": "'民不見吏'를 풀어 읽은 뒤, 오늘날 '아전의 얼굴을 보지 않는' 행정은 어떤 모습일지 모둠별로 그려 봅니다.",
+   "en": [
+    "In 1600, just after the Japanese invasions, the king sent Kim Hong-won, magistrate of Geumsan, a set of fine cloth as a reward.",
+    "The royal inspector's report said it all: taxes were fair, villagers never had to deal with a clerk, and the fields were farmed again."
+   ],
+   "docs": [
+    "EP.62#1",
+    "EP.62#2",
+    "EP.62#3"
+   ]
+  },
+  "EP.63": {
+   "ep": "EP.63",
+   "title": "206년 동안 같은 문장 — 장흥임씨 집안의 혼서",
+   "collection": "아산 선교 장흥임씨 종가",
+   "headline": "206년을 건너 같은 문장으로 쓴 혼서 두 장",
+   "core": [
+    "혼서는 신랑 집이 납폐(예물을 보냄) 때 신부 집에 보내는 편지입니다. 아산 장흥임씨 종가에 1709년과 1915년에 쓴 혼서가 남아 있습니다.",
+    "두 혼서는 계절 인사, 신랑과의 관계, '年旣長成' 한 구절만 다릅니다. 핵심 문장은 206년 동안 그대로입니다."
+   ],
+   "readings": [
+    {
+     "label": "1709 아우의 혼인",
+     "quote": "僕之舍弟勗 未有伉儷",
+     "why": "임성이 아우 임욱의 혼인을 위해 정생원 댁에 보낸 혼서입니다."
+    },
+    {
+     "label": "바뀌지 않은 문장",
+     "quote": "玆有先人之禮 謹行納幣之儀",
+     "why": "'선인의 예에 따라 삼가 납폐를 행한다'는 문장이 두 혼서에 똑같이 적혀 있습니다."
+    },
+    {
+     "label": "1915 더해진 구절",
+     "quote": "僕之長子鍾夏 年旣長成",
+     "why": "1915년 혼서에는 맏아들이 이미 장성했다는 구절이 더해졌습니다."
+    }
+   ],
+   "curator": "나라가 사라진 1915년에도 의례의 말은 1709년 그대로였습니다. 바뀌지 않아서 세대를 이어 준 문장을 두 장 나란히 겁니다. 판독은 사람 대조 전 초안입니다.",
+   "classroom": "두 혼서를 나란히 놓고 달라진 글자(季秋→仲冬, 舍弟→長子)에 색칠한 뒤, 206년 동안 무엇이 바뀌었는지 이야기합니다.",
+   "en": [
+    "Two wedding letters from the Jangheung Im family, written 206 years apart in 1709 and 1915, use nearly the same words.",
+    "Only the seasonal greeting and the groom's relation changed. The core ritual sentence stayed the same even under colonial rule."
+   ],
+   "docs": [
+    "EP.63#1",
+    "EP.63#2"
+   ]
+  },
+  "EP.64": {
+   "ep": "EP.64",
+   "title": "\"술빚을 문중에 떠넘기다\" — 경주 소정 이씨들의 호소",
+   "collection": "경주 소정 경주이씨",
+   "headline": "달아난 친척의 술빚, 문중 스무 명이 관찰사에게 호소하다",
+   "core": [
+    "경주 소정 경주이씨 문중이 관에 올린 1824년 산송 소지와 1892년 연명 상서로, 두 문서 사이에는 68년의 간격이 있다.",
+    "1892년 옥을 넘어 달아난 이방동의 술값·밥값 빚을 친족에게 물리는 족징이 생기자 20여 명이 이를 막아 달라고 청했다. 판독·번역은 사람이 대조하기 전의 초안이다."
+   ],
+   "readings": [
+    {
+     "label": "체면과 현실",
+     "quote": "欲言而言之醜 欲不言而事不獲已",
+     "why": "'말하자니 추하고 말하지 않자니 어쩔 수 없다'는 구절에 집안의 허물을 드러내야 하는 양반의 곤혹이 담겨 있다."
+    },
+    {
+     "label": "이방동의 행실",
+     "quote": "賦性浮浪 不農不商 産業蕩敗",
+     "why": "'농사도 장사도 하지 않는' 떠돌이라는 평가에서 문중이 그를 어떻게 보았는지 알 수 있다."
+    },
+    {
+     "label": "나눠 매긴 빚",
+     "quote": "上自五百 下至一百 多至四千餘兩",
+     "why": "오백 냥부터 사천여 냥까지 일가에게 나눠 매긴 족징의 규모가 드러난다."
+    }
+   ],
+   "curator": "체면을 중시하던 양반 문중이 '말하자니 추하다'고 하면서도 집안의 허물을 관에 알린 순간을 보여 준다. 조상 묘를 지키려던 1824년과 빚을 막으려던 1892년을 나란히 걸어 체면과 현실의 갈등을 보여 준다.",
+   "classroom": "스무 명이 이름을 적기까지 문중이 그 친척을 몇 번이나 타일렀을지 모둠별로 상상해 보고, 족징이 공정한지 토론한다.",
+   "en": [
+    "Two petitions from the Gyeongju Yi clan of Sojeong, written 68 years apart, show a family protecting first its ancestral graves, then its own purse.",
+    "In 1892, about twenty kinsmen asked the governor to stop officials from charging them for a runaway relative's tavern and meal debts."
+   ],
+   "docs": [
+    "EP.64#1",
+    "EP.64#2"
+   ]
+  },
+  "EP.65": {
+   "ep": "EP.65",
+   "title": "\"늙고 병들어 뜰에 서지 못하오니\" — 전 승지 강석구의 산송",
+   "collection": "김천 진주강씨 학암 강석귀 종가",
+   "headline": "전 승지도 종이 한 장으로 조상 무덤을 지켜야 했다",
+   "core": [
+    "1795년 사헌부 지평으로 부름을 받은 강석구는 1804년 자신을 '전 승지'라 밝히고, 집안사람 13명과 함께 김천 군수에게 산송 소지를 올렸다.",
+    "증조부모 묘 가까이에 김동진이 몰래 장사 지내자(투장), 그는 늙고 병들어 관아에 직접 가지 못한다며 무덤을 옮기게 해 달라고 청했다."
+   ],
+   "readings": [
+    {
+     "label": "임금의 부름",
+     "quote": "今以爾爲司憲府持平 爾其斯速乘馹上來事",
+     "why": "1795년 유지로, 역마를 타고 서둘러 올라오라는 명령이다. 이 사람이 한때 조정의 부름을 받았다는 증거다."
+    },
+    {
+     "label": "백성이 된 전 승지",
+     "quote": "化民前承旨姜碩龜謹再拜上書于",
+     "why": "전 승지도 군수 앞에서는 스스로를 '교화를 받는 백성'이라 낮춰 썼다."
+    },
+    {
+     "label": "뜰에 서지 못한 몸",
+     "quote": "而老病當寒添劇 伏枕",
+     "why": "늙은 병이 추위에 더 심해져 직접 호소하지 못한다는 대목이다. 편 제목이 여기서 나왔다."
+    }
+   ],
+   "curator": "벼슬을 지낸 사람도 조상 무덤을 지키려면 관아에 호소해야 했다는 사실을 문서 두 장으로 보여 준다. 판독과 번역은 아직 사람이 대조하지 않은 초안이며, 처분 흘림 글씨에는 □와 (?)가 남아 있다.",
+   "classroom": "유지와 소지를 나란히 놓고 '직접 뜰에 서지 못한 그를 대신해 누가 관아에 갔을까?'를 모둠별로 추리해 본다.",
+   "en": [
+    "In 1804, Kang Seok-gu, a former royal secretary, petitioned the county magistrate after a villager secretly buried a body beside his ancestors' tomb.",
+    "Too old and ill to stand in the yard of the magistrate's office, he sent a single sheet of paper in his place, signed with thirteen kinsmen."
+   ],
+   "docs": [
+    "EP.65#2",
+    "EP.65#3"
+   ]
+  },
+  "EP.66": {
+   "ep": "EP.66",
+   "title": "\"이 산 한 자락을 둘째에게\" — 고령박씨 아버지들의 별급",
+   "collection": "고령 도진 고령박씨 소윤공 문연재",
+   "headline": "아픈 아들, 둘째 아들 — 아버지가 따로 준 재산",
+   "core": [
+    "1572년 박윤은 한 해 동안 중병을 앓은 아들 정벽에게, 1718년 박망지는 둘째 아들 세형에게 재산을 따로 주었다(별급).",
+    "두 건 모두 고령박씨 문연재의 분재기(재산 나눔 문서)입니다. 판독은 사람 대조 전 초안이고, 1572년 문서는 흘림이 심해 불확실합니다."
+   ],
+   "readings": [
+    {
+     "label": "병을 앓은 아들",
+     "quote": "別給事段 子亦重病沈綿一年",
+     "why": "아들이 한 해 동안 앓았다는 사연이 이 문서로 재산을 따로 준 까닭입니다."
+    },
+    {
+     "label": "빠진 재산 챙기기",
+     "quote": "遺書內 遺漏奴婢田畓等乙",
+     "why": "먼저 나눈 문서와 유서에서 빠진 노비와 논밭을 이 아들에게 준다는 대목입니다."
+    },
+    {
+     "label": "산 한 자락",
+     "quote": "扶禮山地一局 別給于次子世亨",
+     "why": "부례산 땅 한 자락을 둘째에게 준다는 몇 줄이 박망지 문서의 전부입니다."
+    }
+   ],
+   "curator": "재산을 나누는 문서가 아버지의 연민과 사랑을 담기도 했음을 16세기와 18세기의 두 문서로 보여 줍니다. 증인과 필집을 갖춘 문서와 아버지가 손수 쓴 수기를 나란히 걸어 형식도 견주어 봅니다.",
+   "classroom": "두 문서의 서명란(재주·증보·필집과 父望之手記)을 비교한 뒤, 둘째가 그 산 한 자락에서 무엇을 했을지 짧은 글로 상상해 봅니다.",
+   "en": [
+    "In 1572 and 1718, two fathers of the Goryeong Park family set aside property for a son: one who had been gravely ill, and a second son.",
+    "These inheritance deeds show that dividing land could also be a quiet way of saying love. All readings are unreviewed drafts."
+   ],
+   "docs": [
+    "EP.66#1",
+    "EP.66#2"
+   ]
+  },
+  "EP.67": {
+   "ep": "EP.67",
+   "title": "\"얼굴이 누렇게 부어 굶어 죽게 된 어머니와 두 딸\" — 1783년 경주의 소지",
+   "collection": "경주 옥산 여주이씨 치암 이순 종가",
+   "headline": "흉년 소지에 남은 이름, 은단·막내·계심",
+   "core": [
+    "1783년 2월 경주 유학 이희모가 경상도 관찰사에게 올린 소지(청원서)입니다. 1778년 큰 흉년 때 살려 낸 은단의 두 딸을 자기가 거두어 길렀다는 것을 증명해 달라는 내용입니다.",
+    "같은 종가에서 나온 1725년 이지담의 무과 홍패(합격 증서)와 함께 이 편을 이룹니다. 판독과 번역은 아직 사람이 원문과 대조하지 않은 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "누렇게 부은 얼굴",
+     "quote": "所謂銀丹稱名之女 滿面浮黃 率其二女 至於餓死之境",
+     "why": "굶주림을 숫자가 아니라 한 여인의 얼굴과 이름으로 적은 구절입니다."
+    },
+    {
+     "label": "몸값 열 냥",
+     "quote": "而願賣其身是去乙 給價十兩",
+     "why": "제 몸을 팔겠다는 사람을 돈으로 살린 일은 구활 규정과 관련된 것으로 보입니다."
+    },
+    {
+     "label": "남겨진 두 딸",
+     "quote": "而棄其女息莫乃 桂心二女於矣身家",
+     "why": "막내와 계심이라는 아이들의 이름이 이 청원 덕분에 기록으로 남았습니다."
+    }
+   ],
+   "curator": "이 문서는 기근을 통계가 아닌 은단, 막내, 계심이라는 이름으로 보여 줍니다. 구제와 소유가 함께 얽힌 청원이라 관람객이 한 번 더 생각해 보게 됩니다.",
+   "classroom": "번역문을 읽고, 막내와 계심이 그 뒤 어떤 삶을 살았을지 근거를 들어 짧은 글로 상상해 써 봅니다.",
+   "en": [
+    "In 1783, Yi Hui-mo of Gyeongju petitioned the governor about two girls, Mangnae and Gyesim, left at his house after a famine.",
+    "Their mother, Eundan, had been swollen yellow with hunger in 1778, and he had paid ten nyang to save her life."
+   ],
+   "docs": [
+    "EP.67#1",
+    "EP.67#2"
+   ]
+  },
+  "EP.68": {
+   "ep": "EP.68",
+   "title": "'아이 신응망'에서 '돌아가신 장령 신응망의 처'까지 — 48년 사이의 두 소지",
+   "collection": "영광 영월신씨",
+   "headline": "초동에서 고(故) 장령으로, 한 이름의 48년",
+   "core": [
+    "영광 영월신씨 집안의 소지(관에 올린 청원서) 두 장입니다. 1610년엔 아이 신응망이, 1658년엔 그의 아내 정씨가 노비를 되찾아 달라고 호소했습니다.",
+    "이름 앞에 붙은 말이 '초동'에서 '고 장령'으로 바뀐 데서 한 사람의 일생이 보입니다. 판독과 번역은 사람이 원문과 대조하기 전 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "세 자 키의 고아",
+     "quote": "矣身 三尺孤兒 一 以 寃抑 遂未敢瀆",
+     "why": "아이가 자기 처지를 내세워 억울함을 호소하는 대목입니다."
+    },
+    {
+     "label": "과부의 항변",
+     "quote": "寡婦是可向入 如是橫奪爲去乎",
+     "why": "48년 뒤 남편을 잃은 아내가 같은 다툼을 이어 가는 목소리입니다."
+    },
+    {
+     "label": "법전을 근거로",
+     "quote": "大槪 法典 因無後 同生田民乙 還本孫",
+     "why": "후사가 없으면 재산을 본손에게 돌린다는 조항을 내세웠습니다."
+    }
+   ],
+   "curator": "관직 이름 하나 없이도 문서 첫 줄의 호칭만으로 한 생애를 따라갈 수 있습니다. 재산을 지키려 아이와 과부가 직접 관에 나선 모습을 보여 줍니다.",
+   "classroom": "두 소지의 첫 줄을 나란히 놓고, 호칭 변화로 신응망의 일생을 연표로 그려 보게 합니다.",
+   "en": [
+    "Two petitions, 48 years apart, show one man's life through his title: first a boy, then the late Censor.",
+    "Both times, his family went to the magistrate to recover slaves they believed others had wrongly taken."
+   ],
+   "docs": [
+    "EP.68#1",
+    "EP.68#2"
+   ]
+  },
+  "EP.69": {
+   "ep": "EP.69",
+   "title": "\"횃불 든 도적을 잡았으니\" — 창원부사 신지제에게 내린 광해군의 교서",
+   "collection": "의성 아주신씨 오봉 신지제 가문",
+   "headline": "도적을 잡아 마을을 평온케 한 부사에게 내린 왕의 상",
+   "core": [
+    "1617년 광해군이 창원부사 신지제에게 내린 교서입니다. 횃불 든 도적 정대립 일당을 잡은 공으로 통정대부 품계를 더해 주었습니다.",
+    "1605년 신지제를 사헌부 지평으로 부른 유지와 1639년 아들 신홍망의 문과 홍패가 함께 전합니다. 세 문서의 판독·번역은 아직 사람이 대조하지 않은 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "교서의 제목",
+     "quote": "敎昌原府使申之悌明火作賊鄭大立",
+     "why": "누구에게, 무슨 일로 내린 교서인지 첫 줄에 바로 밝혀 둡니다."
+    },
+    {
+     "label": "평온이 곧 공적",
+     "quote": "餘黨自平 閭里獲安 桴鼓不警",
+     "why": "남은 무리가 저절로 평정되고 북소리가 울리지 않았다는 것이 칭찬의 핵심입니다."
+    },
+    {
+     "label": "서울로 부름",
+     "quote": "今以爾爲司憲府持平 爾其",
+     "why": "1605년 유지로, 교서가 말한 사헌부 시절의 출발점을 보여 줍니다."
+    }
+   ],
+   "curator": "이 교서는 수령의 공을 마을이 편안해지고 북소리가 울리지 않았다는 말로 적습니다. 아버지의 관직 문서와 아들의 홍패를 나란히 걸어 한 집안의 기록이 어떻게 이어졌는지 보여 줍니다.",
+   "classroom": "'북소리가 울리지 않는 마을'은 오늘로 치면 어떤 곳인지 이야기하고, 동네를 지킨 이웃에게 칭찬 교서를 써 봅니다.",
+   "en": [
+    "In 1617, King Gwanghaegun promoted Changwon magistrate Sin Ji-je for capturing a torch-carrying gang of bandits.",
+    "What the king praised was peace itself: the villages were safe again and the alarm drums no longer sounded."
+   ],
+   "docs": [
+    "EP.69#1",
+    "EP.69#2",
+    "EP.69#3"
+   ]
+  },
+  "EP.70": {
+   "ep": "EP.70",
+   "title": "\"거두어 길러 모신 양자에게\" — 1480년 황씨 부인의 문서와 오천 군자리",
+   "collection": "안동 오천 광산김씨 후조당 김부필",
+   "headline": "피가 아닌 돌봄으로 이은 가족, 오천의 땅 문서",
+   "core": [
+    "1480년 남편을 잃은 황씨가 자신을 거두어 모신 양자인 조카 김효로와 거두어 기른 딸들에게 오천의 논밭을 나눠 주었습니다.",
+    "70년 뒤인 1550년 김연 남매는 할아버지·할머니 제사 몫을 떼어 두었습니다. 판독은 사람 대조 전 초안이고 훼손된 곳이 있습니다."
+   ],
+   "readings": [
+    {
+     "label": "거두어 모신 양자",
+     "quote": "女矣耕作爲如乎田畓等乙 繼後子收養侍奉",
+     "why": "양자가 부인을 거두어 모셨다는 말이 땅을 물려주는 까닭으로 적혀 있습니다."
+    },
+    {
+     "label": "거두어 기른 딸",
+     "quote": "收養女子 明珠亦中 烏川",
+     "why": "직접 낳지 않고 거두어 기른 딸 명주도 오천의 땅을 몫으로 받았습니다."
+    },
+    {
+     "label": "조부모 제사 몫",
+     "quote": "祖父母墳墓 四名日 拜掃及忌日",
+     "why": "1550년 김연 남매는 조부모 성묘와 제사에 쓸 몫을 나누지 않고 떼어 두었습니다."
+    }
+   ],
+   "curator": "문서 두 장으로 돌봄이 상속이 되고, 그 상속이 다시 제사로 이어진 70년을 보여 줍니다. 땅 이름마다 적힌 烏川(오천)은 군자리 마을이 처음 자리 잡은 내력을 알려 줍니다.",
+   "classroom": "황씨의 분재 몫을 표로 정리한 뒤, '거두어 모셨다'는 말이 무슨 뜻이었을지 모둠별로 토론합니다.",
+   "en": [
+    "In 1480, a widow named Lady Hwang left her fields to the nephew she had adopted and to the daughters she had raised, none of whom were her own children.",
+    "Seventy years later, her adopted son's grandchildren set aside a share for ancestral rites, so the land she gave became a family legacy."
+   ],
+   "docs": [
+    "EP.70#1",
+    "EP.70#2"
+   ]
+  },
+  "EP.71": {
+   "ep": "EP.71",
+   "title": "24년 걸린 붉은 종이 — 제산 김성탁의 백패와 홍패",
+   "collection": "안동 천전 의성김씨 천상각파",
+   "headline": "스물여덟 백패에서 쉰둘 홍패까지, 24년의 기다림",
+   "core": [
+    "안동 천전 의성김씨 천상각파의 문서 4건(1590~1736)입니다. 제산 김성탁은 1711년 진사 백패를 받고 1735년 문과 홍패를 받았습니다.",
+    "백패는 소과 합격 증서, 홍패는 문과·무과 합격 증서입니다. 급제 이듬해인 1736년에는 그를 사간원 정언으로 부르는 유지도 내려왔습니다."
+   ],
+   "readings": [
+    {
+     "label": "스물여덟의 백패",
+     "quote": "幼學金聖鐸進士三等第十一人",
+     "why": "벼슬 없는 유학 신분으로 진사시에 3등 제11인으로 합격했다는 기록입니다."
+    },
+    {
+     "label": "쉰둘의 홍패",
+     "quote": "前行丹城縣監晉州鎭管兵馬節制都尉金聖鐸",
+     "why": "단성현감을 이미 지낸 뒤에 문과에 급제했음이 이름 앞 직함에 남아 있습니다."
+    },
+    {
+     "label": "역마로 올라오라",
+     "quote": "今以爾爲司諫院正言 爾其斯速乘馹上來事",
+     "why": "늦게 급제한 이듬해, 임금이 사간원 정언으로 삼아 서둘러 불러올린 명령입니다."
+    }
+   ],
+   "curator": "늦게 이룬 성취도 성취이며, 집안은 그 기다림까지 종이에 남겼습니다. 1590년 김용의 홍패와 나란히 걸면 한 집안의 급제가 세대를 넘어 이어짐을 보여 줍니다(판독·번역은 미검토 초안).",
+   "classroom": "백패와 홍패의 날짜·신분을 비교해 24년을 연표로 그리고, ‘그는 몇 번 시험장에 들어갔을까’를 토론합니다.",
+   "en": [
+    "Kim Seong-tak passed the lower civil exam at 28 in 1711, but had to wait until 1735, when he was 52, to win the red certificate of the higher exam.",
+    "His family kept both papers, along with the royal summons that followed a year later, so the long wait is on record next to the success."
+   ],
+   "docs": [
+    "EP.71#1",
+    "EP.71#2",
+    "EP.71#3",
+    "EP.71#4"
+   ]
+  },
+  "EP.72": {
+   "ep": "EP.72",
+   "title": "\"물고기가 그물을 빠져나갈까 분하여\" — 1728년 무신란과 양무공신 박동형",
+   "collection": "상주 충주박씨 충원군 박동형 종가",
+   "headline": "그물 속 큰 물고기: 무신란을 쫓은 상주 무관의 공신교서",
+   "core": [
+    "1728년(영조 4) 무신란을 진압한 공으로 상주의 무관 박동형을 양무공신 3등·충원군에 봉한 교서입니다. 이 편의 문서는 이것 1건뿐입니다.",
+    "판독과 번역은 아직 사람이 원본과 대조하지 않은 초안입니다. 6면 가운데 첫 면을 주로 읽었고, 2등 공신 명단의 첫 이름은 먹으로 지워져 있습니다."
+   ],
+   "readings": [
+    {
+     "label": "조바심의 비유",
+     "quote": "始也 巨魚之漏網 擧切憤惋之忱",
+     "why": "큰 물고기가 그물을 빠져나갈까 분해했다는 비유로, 적을 놓칠까 애태우던 조정의 마음이 드러납니다."
+    },
+    {
+     "label": "반란군의 경로",
+     "quote": "敢自湖邑而興兵 直犯完府之堅城",
+     "why": "교서는 반란군이 호남에서 군사를 일으켜 전주성을 쳤다고 적지만, 실제로 그랬는지는 더 확인해야 합니다."
+    },
+    {
+     "label": "공신이 받은 상",
+     "quote": "仍賜伴倘四名 奴婢七口 丘史二名 田六十結",
+     "why": "수행원·노비·밭을 내린 목록으로 공신 책봉의 실제 보상을 보여 줍니다."
+    }
+   ],
+   "curator": "큰 역사적 사건 뒤에는 지방의 이름 없는 무관들이 있었습니다. 그 사실을 왕의 문장 한 장으로 보여 주는 문서여서 전시에 겁니다.",
+   "classroom": "'巨魚之漏網' 구절과 공신 명단을 함께 읽고, 지워진 이름에 무슨 일이 있었을지 질문을 만들어 봅니다.",
+   "en": [
+    "In 1728, King Yeongjo honored Bak Dong-hyeong, a military officer from Sangju, for capturing rebels of the Musin Rebellion.",
+    "The decree admits the court's fear that the 'big fish' might slip through the net. The reading is still an unreviewed draft."
+   ],
+   "docs": [
+    "EP.72#1"
+   ]
+  },
+  "EP.73": {
+   "ep": "EP.73",
+   "title": "일본에서 온 장수 '사여모' — 귀화인 가문의 교지 세 장",
+   "collection": "청도 함박김씨",
+   "headline": "일본 장수에서 조선 무과 급제자로, 귀화 가문의 56년",
+   "core": [
+    "1620년 임진왜란 때 귀순한 일본 장수 사여모가 종2품 명예직 교지를 받았고, 1621년 김계수는 '향화' 표기와 함께 훈련원 첨정에 임명되었습니다.",
+    "1676년 가문의 후손 김흥발이 무과 병과 제8,353인으로 급제합니다. 청도 함박김씨 문서 세 장은 귀화인이 조선 사람으로 뿌리내린 과정을 보여 줍니다."
+   ],
+   "readings": [
+    {
+     "label": "일본 이름 그대로",
+     "quote": "沙汝某爲嘉善大夫同知中樞府事者",
+     "why": "일본식 이름을 한자로 옮긴 그대로 적고 종2품 가선대부 동지중추부사를 내려, 출신을 지우지 않은 채 공을 예우했습니다."
+    },
+    {
+     "label": "'향화' 두 글자",
+     "quote": "天啓元年五月 日 向化金戒守",
+     "why": "왼쪽에 작은 글씨로 적힌 '향화'(귀화인)라는 말이 가문의 출신을 문서 스스로 보여 줍니다."
+    },
+    {
+     "label": "제8,353인 급제",
+     "quote": "別隊金興發武科丙科第八千三百五十三人及第出身者",
+     "why": "북벌 준비기에 군사를 대거 뽑은 '만과'의 흔적입니다. 다만 합격 인원은 연구마다 달라 확인이 필요합니다."
+    }
+   ],
+   "curator": "세 장의 문서는 국경을 넘어온 사람을 조선이 어떻게 기록하고 받아들였는지를 한 가문의 시간으로 보여 줍니다. 판독은 사람이 대조하기 전 초안이며, 1620년 연호의 '四十'은 덧댄 종이에 가려 문맥으로 보충한 글자입니다.",
+   "classroom": "세 문서에서 이름·관직·연도를 찾아 표로 정리하고, '향화'라는 이름이 당사자에게 어떻게 들렸을지 짧은 글로 써 봅니다.",
+   "en": [
+    "Three royal documents follow a Japanese commander who defected to Joseon during the Imjin War, and the family that grew from him.",
+    "Joseon recorded their foreign roots openly, even labeling one man 'hyanghwa' (naturalized), and by 1676 a descendant had passed the military exam."
+   ],
+   "docs": [
+    "EP.73#1",
+    "EP.73#2",
+    "EP.73#3"
+   ]
+  },
+  "EP.74": {
+   "ep": "EP.74",
+   "title": "알을 '알'이라 적은 사전 — 유희의 『물명고』",
+   "collection": "예천 진주류씨 서파 유희 가문",
+   "headline": "한자 사전의 여백에 작게 적어 남긴 우리말",
+   "core": [
+    "서파 유희가 사물 이름을 분류하고 한자 옆에 한글 고유어를 단 어휘집 『물명고』 첫 권의 새 이름 부분입니다.",
+    "이 편의 문서는 1건이고, 51면 중 첫 장 일부만 읽었습니다. 판독은 사람이 대조하기 전 초안이며, 작은 주석 글자는 판독이 불확실합니다."
+   ],
+   "readings": [
+    {
+     "label": "알을 알이라",
+     "quote": "卵 알　蛋 仝　下蛋 알낫다(알 낳다)",
+     "why": "편 제목이 나온 곳으로, 한자 표제어 옆에 우리말 '알'과 '알낫다'를 적었습니다."
+    },
+    {
+     "label": "새끼 이름 둘",
+     "quote": "○雛 鳥子自食　鷇 待哺鳥子",
+     "why": "혼자 먹는 새끼와 어미가 먹여 주기를 기다리는 새끼를 서로 다른 글자로 구별했습니다."
+    },
+    {
+     "label": "꿩의 여러 이름",
+     "quote": "雉 꿩 華蟲 介鳥 野雞 仝",
+     "why": "한 동물의 한자 이름 여러 개를 모으고 우리말 '꿩'을 함께 적었습니다."
+    }
+   ],
+   "curator": "이 편은 우리말이 한자 문헌의 여백에서도 살아남았다는 것을 보여 줍니다. 해제는 작은 글씨로 단 한글 풀이를 19세기 초 우리말 어휘를 보여 주는 귀중한 자료로 평가합니다.",
+   "classroom": "표제어 卵·伏·雉와 한글 풀이를 짝지어 본 뒤, 지금 사전에서 사라질 것 같은 낱말을 골라 나만의 물명고 한 장을 만들어 봅니다.",
+   "en": [
+    "In this dictionary of names, Yu Hui wrote native Korean words in tiny script beside the Chinese headwords.",
+    "Only part of the first leaf has been transcribed so far. It is an unreviewed draft, and some of the small glosses remain uncertain."
+   ],
+   "docs": [
+    "EP.74#1"
+   ]
+  },
+  "EP.75": {
+   "ep": "EP.75",
+   "title": "병자호란 10년 뒤의 합격증 — 진사 3등 제18인 신채",
+   "collection": "의성 아주신씨 호계 신적도 가문",
+   "headline": "청 연호가 적힌 합격증, 그래도 집안의 자랑",
+   "core": [
+    "1646년 의성 선비 신채가 진사시(소과)에 3등 제18인으로 합격하고 받은 흰 종이 합격증, 백패입니다.",
+    "날짜에 청 연호 '순치'가 쓰였습니다. 병자호란 10년 뒤의 시대상이 드러납니다. 판독은 사람이 대조하지 않은 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "유학이 입격하다",
+     "quote": "敎旨 幼學申埰進士三等第十八人",
+     "why": "유학은 벼슬 없는 선비를 뜻합니다. 3등 안에서 18번째로 합격했다는 기록입니다."
+    },
+    {
+     "label": "청의 연호",
+     "quote": "入格者 順治三年三月初八日",
+     "why": "'순치 3년'은 청의 연호입니다. 남한산성 항복 10년 뒤의 날짜입니다."
+    },
+    {
+     "label": "비교: 간지만 쓴 백패",
+     "quote": "入格者 壬午二月二十四日",
+     "why": "1642년 정식의 백패(EP.118#3)는 연호 없이 간지만 썼습니다. 청 연호를 꺼린 예로 추정됩니다."
+    }
+   ],
+   "curator": "스무 남짓 글자뿐인 종이에 치욕의 시대와 한 사람의 성취가 함께 담겼습니다. 이 종이를 집안이 고이 간직했다는 사실이 관람객에게 깊은 물음을 던집니다.",
+   "classroom": "신채와 정식의 백패 날짜를 나란히 놓고, 누구의 연호를 쓰느냐가 어떤 뜻이었을지 토론합니다.",
+   "en": [
+    "In 1646 a young scholar named Sin Chae passed the classics licentiate exam and received this plain white certificate, ranked 18th in the third tier.",
+    "It is dated by the Qing emperor's reign, ten years after Joseon's surrender, yet his family kept it with pride."
+   ],
+   "docs": [
+    "EP.75#1"
+   ]
+  },
+  "EP.76": {
+   "ep": "EP.76",
+   "title": "\"역마를 타고 올라오라\" — 인조반정 직후 성주 선비를 부른 두 장의 유지",
+   "collection": "성주 명곡 벽진이씨 완석정 이언영 종가",
+   "headline": "인조반정 직후 성주 선비를 두 번 부른 역마 호출장",
+   "core": [
+    "1623년과 1624년, 승정원이 왕의 뜻을 전한 유지 두 장이 성주의 선비 이언영에게 역마를 타고 올라오라고 명했습니다.",
+    "첫 장은 사헌부 장령, 둘째 장은 승정원 동부승지에 임명했는데, 둘 다 같은 문구로 상경을 명했습니다. 판독은 사람 대조 전 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "첫 번째 부름",
+     "quote": "今以爾爲司憲府掌令 爾其乘馹上來事",
+     "why": "새 조정이 지방 선비를 정4품 장령에 앉히고 나라의 말(역마)로 서둘러 부른 대목입니다."
+    },
+    {
+     "label": "왕 곁으로",
+     "quote": "今以爾爲承政院同副承旨",
+     "why": "이듬해에는 왕명을 드나들게 하는 비서 기관의 정3품 당상관 자리로 불렀습니다."
+    },
+    {
+     "label": "날짜의 문제",
+     "quote": "天啓三年閏十月初三日",
+     "why": "해제는 3월 인조반정 직후라 했지만 원문 날짜는 윤10월이라 원문 이미지로 확인해야 합니다."
+    }
+   ],
+   "curator": "정권이 바뀐 순간 역사가 지방 선비의 문을 두드린 장면을 두 장으로 보여 줍니다. 승지 이름이 수결(서명)로만 남은 것까지 문서가 겪은 시간입니다.",
+   "classroom": "두 유지의 원문을 나란히 놓고 같은 글자와 다른 글자에 표시한 뒤, 관직이 어떻게 달라졌는지 활동지에 적습니다.",
+   "en": [
+    "After the 1623 coup, the new court twice summoned Yi Eon-yeong, a scholar in Seongju, ordering him to ride post horses to the capital.",
+    "Both orders use the exact same wording, showing how formulaic royal summonses were, even as his post rose to royal secretary."
+   ],
+   "docs": [
+    "EP.76#1",
+    "EP.76#2"
+   ]
+  },
+  "EP.77": {
+   "ep": "EP.77",
+   "title": "334년의 간격 — 성균관 임명장과 금융조합 빚 문서",
+   "collection": "칠곡 석전 광주이씨",
+   "headline": "성균관 임명장과 빚 문서, 한 집안이 함께 간직한 334년",
+   "core": [
+    "칠곡 석전 광주이씨 집안은 1608년 이윤우의 성균관 임명장(고신)과 1942년 왜관금융조합 차용증을 함께 간직해 왔다.",
+    "이 집안에는 자랑스러운 임명장 말고도, 땅을 담보로 200원을 빌려 옛 빚을 갚으려 한 기록이 함께 남아 있다."
+   ],
+   "readings": [
+    {
+     "label": "성균관 견습 임명",
+     "quote": "權知成均館學諭李潤雨爲從仕郞者",
+     "why": "문과 급제자를 성균관에서 수습시키던 권지 제도에 따라 정9품 종사랑 품계를 받았다."
+    },
+    {
+     "label": "빚으로 빚 갚기",
+     "quote": "借用金ハ舊債ノ爲ニ使用スル事",
+     "why": "빌린 돈을 옛 빚 갚는 데 쓴다고 적어, 빚을 빚으로 돌려막던 식민지 농촌 경제가 드러난다."
+    },
+    {
+     "label": "같은 마을, 흐린 이름",
+     "quote": "石田洞六十二番地 借主 李夏○",
+     "why": "석전동 주소가 두 문서를 잇지만, 차주 이름 끝 글자는 흘림이라 판독이 불확실하다."
+    }
+   ],
+   "curator": "집안은 영광의 문서만이 아니라 빚 문서도 버리지 않았다. 판독은 아직 사람 대조를 거치지 않은 초안이지만, 한문 임명장과 일본어 인쇄 서식을 나란히 걸어 334년의 거리를 보여 준다.",
+   "classroom": "두 문서를 발급한 곳·쓴 문자·내용으로 표에 비교한 뒤 '우리 집 빚 문서를 남길까, 버릴까?'를 토론한다.",
+   "en": [
+    "A family in Chilgok kept two very different papers: a 1608 royal appointment to the Seonggyungwan academy and a 1942 bank loan contract.",
+    "They borrowed 200 won against their land to pay off old debts, a sign that family archives preserve hard times as well as honors."
+   ],
+   "docs": [
+    "EP.77#1",
+    "EP.77#2"
+   ]
+  },
+  "EP.78": {
+   "ep": "EP.78",
+   "title": "전쟁의 길목을 지킨 역참 관리 — 정유재란 속 성현도 찰방 안담수",
+   "collection": "안동 갈전 순흥안씨 종가",
+   "headline": "칼 대신 길을 지킨 찰방, 안담수의 고신 세 장",
+   "core": [
+    "정유재란 중인 1597년 12월, 생원 안담수는 역참을 관리하는 성현도 찰방에 임명되었습니다.",
+    "1598년에는 품계를 특별히 더 받았고, 1617년에는 장악원 첨정이 되었습니다. 이 이력이 임명장 3장에 남아 있습니다."
+   ],
+   "readings": [
+    {
+     "label": "전쟁 중 임명",
+     "quote": "生員安聃壽爲宣務郎省峴道察訪者",
+     "why": "1597년 12월, 생원을 부산–서울 길목의 역참 관리로 보낸 첫 임명입니다."
+    },
+    {
+     "label": "관직은 그대로",
+     "quote": "察訪安聃壽爲宣敎郎省峴道察訪者",
+     "why": "같은 찰방 자리에서 품계만 선무랑에서 선교랑으로 올렸습니다."
+    },
+    {
+     "label": "20년 뒤",
+     "quote": "安聃壽爲通[訓]大夫行掌樂院僉正者",
+     "why": "궁중 음악 관청으로 옮긴 마지막 장면입니다. [訓]은 떨어진 자리를 보충한 글자입니다."
+    }
+   ],
+   "curator": "전쟁은 칼만이 아니라 길과 소식, 군량으로도 치렀다는 것을 임명장으로 보여 줍니다. '별가'가 전쟁 공로 때문이라는 해석은 추정이며, 판독도 아직 사람이 검토하지 않았습니다.",
+   "classroom": "고신 3장의 날짜·품계·관직을 표로 정리하고, 1598년 별가의 이유를 추정과 근거로 나누어 토론합니다.",
+   "en": [
+    "During the 1597 Japanese invasion, An Damsu was put in charge of a relay station on the road between Busan and Seoul.",
+    "His three appointment letters show that roads and messages mattered in the war as much as swords did."
+   ],
+   "docs": [
+    "EP.78#1",
+    "EP.78#2",
+    "EP.78#3"
+   ]
+  },
+  "EP.79": {
+   "ep": "EP.79",
+   "title": "제주의 종이 신분증 — 아버지와 아들의 지패",
+   "collection": "서귀포 사계 진주강씨",
+   "headline": "1676년 제주, 아버지와 아들이 받은 종이 신분증",
+   "core": [
+    "1676년 5월 제주목이 수류천 마을 제75호의 교생 강균황(44세)과 아들 강매(19세)에게 같은 날 내준 종이 호패(지패) 두 장입니다.",
+    "이 마을의 다섯 집을 묶은 통의 우두머리는 사섬시 노비 강생이었습니다. 아버지의 지패는 사진 복사본으로 보이며, 판독은 사람이 대조하기 전의 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "노비 통수",
+     "quote": "第十五統統首司贍寺奴姜生",
+     "why": "사섬시에 속한 노비가 향교 학생(교생) 집이 든 통을 이끌었습니다."
+    },
+    {
+     "label": "아버지의 호",
+     "quote": "第七十五戶校生姜鈞璜年肆拾肆",
+     "why": "호 번호, 신분, 이름, 나이를 차례로 적은 신분증 서식입니다."
+    },
+    {
+     "label": "거느린 아들",
+     "quote": "校生姜鈞璜率子校生姜邁年拾玖",
+     "why": "'솔자'라는 말로 호주와의 관계까지 지패에 적었음을 보여 줍니다."
+    }
+   ],
+   "curator": "나무 호패 대신 종이로 만든 섬의 신분증을 보여 줍니다. 아버지와 아들의 지패가 함께 남아 있어, 한 집의 남자들에게 같은 날 지패를 나누어 준 과정을 짐작할 수 있습니다.",
+   "classroom": "두 지패에서 주소, 통, 호, 신분, 나이를 찾아 표로 정리한 뒤 오늘의 주민등록증 항목과 비교해 봅니다.",
+   "en": [
+    "On a single day in 1676, Jeju officials gave paper ID tags to Kang Gyun-hwang, 44, and his son Kang Mae, 19.",
+    "Strikingly, the leader of their five-household unit was Kang Saeng, a slave attached to a government office."
+   ],
+   "docs": [
+    "EP.79#1",
+    "EP.79#2"
+   ]
+  },
+  "EP.80": {
+   "ep": "EP.80",
+   "title": "굶주린 백성을 먹인 상으로 말 한 필, 그리고 비밀 병부 제34부",
+   "collection": "익산 함열 임천조씨",
+   "headline": "곳간을 연 철원부사, 말 한 필과 밀부 제34부를 받다",
+   "core": [
+    "을해년(1815년으로 추정)에 사복시가 문서를 냈다. 자기 재물로 굶주린 백성을 먹인 철원부사 조운구에게 어린 말 한 필을 상으로 준다는 급마첩이다.",
+    "3년 뒤인 1818년, 순조는 충청도 병마절도사가 된 그에게 유서를 내렸다. 비상시 왕명을 확인하는 밀부 제34부를 맡기는 글이다."
+   ],
+   "readings": [
+    {
+     "label": "사진 수령 포상",
+     "quote": "私賑守令 鐵原府使趙雲衢 兒馬壹匹 賜給",
+     "why": "자기 재물로 백성을 구휼한 수령을 나라가 포상한 증거다. '衢' 자는 초서 획이 겹쳐 확인이 필요하다."
+    },
+    {
+     "label": "부신을 맞춰라",
+     "quote": "如有非常之命 合符無疑 然後當就命",
+     "why": "둘로 쪼갠 병부를 맞춰 의심이 없어진 뒤에야 비상 명령을 따르게 한 장치다."
+    },
+    {
+     "label": "제34부",
+     "quote": "故賜押第三十四符 卿其受之",
+     "why": "유서는 서식이 정해져 있어 판독이 비교적 확실하다. 내려 준 밀부의 번호까지 적혀 있다."
+    }
+   ],
+   "curator": "흉년에 곳간을 연 지방관이 3년 뒤 왕의 가장 은밀한 열쇠를 맡게 된 과정을 한 집안의 문서 두 장이 이어 준다. 판독·번역은 사람 대조 전 초안이고, 을해년을 1815년으로 본 것은 추정임을 함께 밝힌다.",
+   "classroom": "종이 병부를 반으로 잘라 나눠 갖고 비상 명령 전달 놀이를 한 뒤, 오늘의 '사진(私賑)'은 어떤 모습일지 토론한다.",
+   "en": [
+    "When famine struck Cheorwon, magistrate Jo Un-gu fed the hungry from his own stores, and the court rewarded him with a young horse.",
+    "Three years later, King Sunjo made him army commander of Chungcheong and gave him secret tally No. 34 to check emergency orders."
+   ],
+   "docs": [
+    "EP.80#1",
+    "EP.80#2"
+   ]
+  },
+  "EP.81": {
+   "ep": "EP.81",
+   "title": "이름 칸이 비어 있는 임명장 — 1891년의 공명첩",
+   "collection": "영암 남평문씨",
+   "headline": "이름 없이 남은 1891년 임명장 두 장",
+   "core": [
+    "공명첩은 받는 사람 이름 칸을 비운 임명장입니다. 곡식이나 돈을 바친 사람에게 주려고 미리 만들었습니다.",
+    "영암 남평문씨 집안에 1891년 8월과 9월에 만든 두 장이 전합니다. 두 장 모두 끝내 이름이 채워지지 않았습니다."
+   ],
+   "readings": [
+    {
+     "label": "비어 있는 이름 칸",
+     "quote": "敎旨 [ ] 奉列大夫貞陵院參奉第四等者",
+     "why": "받는 사람의 이름이 들어갈 자리가 비어 있습니다. 공명첩이라는 이름이 여기서 나왔습니다."
+    },
+    {
+     "label": "그럴듯한 무관 직함",
+     "quote": "行折衝將軍龍驤衛副護軍兼五衛將者",
+     "why": "정3품 당상관 직함이지만 실제로 맡는 일이 없는 명예직이었습니다."
+    },
+    {
+     "label": "한 달 차이",
+     "quote": "衛將者 光緖十七年九月 日",
+     "why": "8월에 만든 참봉 공명첩보다 한 달 늦게 만들었습니다. 같은 해에 여러 장을 찍었다는 증거입니다."
+    }
+   ],
+   "curator": "조선 말기에 벼슬을 사고팔던 현실을 한 장의 빈칸으로 보여 줍니다. 판독·번역은 사람이 대조하기 전의 초안이고, '제4등'의 뜻은 아직 확인하지 못했습니다.",
+   "classroom": "빈칸에 이름을 적었다면 그 사람의 삶이 정말 달라졌을지 모둠별로 토론하고 발표합니다.",
+   "en": [
+    "These are royal appointment letters from 1891 with the recipient's name left blank, meant for people who paid grain or money to the state.",
+    "Both survive unclaimed in the Nampyeong Mun family archive, a quiet record of how late Joseon put official titles up for sale."
+   ],
+   "docs": [
+    "EP.81#1",
+    "EP.81#2"
+   ]
+  },
+  "EP.82": {
+   "ep": "EP.82",
+   "title": "강화 협상의 사신, 다시 전쟁터로 — 황신의 1596·1597 교지",
+   "collection": "강화·부여 창원황씨",
+   "headline": "평화의 사신에서 전라도 지휘관으로 — 1년 사이 두 교지",
+   "core": [
+    "1596년 6월, 일본에 가는 강화 협상 통신사로 정해진 황신이 받은 임명장(고신)입니다.",
+    "협상이 깨지고 정유재란이 시작된 1597년 7월, 그는 전라도의 병마·수군 지휘를 맡게 됩니다."
+   ],
+   "readings": [
+    {
+     "label": "사신의 품계",
+     "quote": "黃愼爲通政大夫敦寧府都正知製敎者",
+     "why": "통신사로 떠나기 전 정3품 당상관인 통정대부로 올렸습니다."
+    },
+    {
+     "label": "전쟁의 직함",
+     "quote": "黃愼爲全羅道兼兵馬水軍節度使者",
+     "why": "육군(병마)과 수군의 지휘를 겸했습니다. 관찰사가 겸한 형식인지는 아직 확인이 필요합니다."
+    },
+    {
+     "label": "흐린 날짜",
+     "quote": "萬曆二十五年七月二十三日",
+     "why": "마지막 글자가 흐려 확인이 필요합니다. 해제에 따르면 칠천량 패전 무렵입니다."
+    }
+   ],
+   "curator": "외교와 전쟁이 한 사람 안에서 이어졌음을 두 장의 교지가 보여 줍니다. 판독은 사람 대조 전 초안입니다(미검토).",
+   "classroom": "두 교지의 직함과 날짜를 비교하고 '협상이 성공했다면 다음 교지는?'을 상상해 써 봅니다.",
+   "en": [
+    "In 1596, Hwang Sin was promoted before sailing to Japan as an envoy for peace talks.",
+    "A year later the talks had collapsed, and he was given command of Jeolla's land and naval forces."
+   ],
+   "docs": [
+    "EP.82#1",
+    "EP.82#2"
+   ]
+  },
+  "EP.83": {
+   "ep": "EP.83",
+   "title": "험천에서 쓰러진 현감, 180년 뒤의 제문 — 충민공 김홍익",
+   "collection": "서산 대교 경주김씨 충민공 김홍익 후손가",
+   "headline": "첫 벼슬 임명장과 180년 뒤 왕이 내린 제문",
+   "core": [
+    "1624년 이조가 진사 김홍익을 의금부 도사로 임명한 차첩, 그리고 1816년 순조가 내린 치제문 2건입니다.",
+    "김홍익은 병자호란 때 연기현감으로 군사를 이끌고 남한산성으로 가다 험천에서 싸우다 전사했습니다."
+   ],
+   "readings": [
+    {
+     "label": "이두로 쓴 임명",
+     "quote": "金弘翼弋只進叱使內良如",
+     "why": "'김홍익으로 하여금 나아가게 하라'는 뜻으로, 관청 문서가 우리말 토를 한자로 적었음을 보여 줍니다."
+    },
+    {
+     "label": "험천의 순간",
+     "quote": "一曲險川 前徒披靡 斷袂使身 杖劍疾追",
+     "why": "앞선 군사가 무너진 험천에서 칼을 짚고 급히 적을 쫓았다는 마지막 장면입니다."
+    },
+    {
+     "label": "네 번째 병자년",
+     "quote": "列朝崇褒 舊甲回四 益增愴懷",
+     "why": "1636년 뒤 병자년이 네 번째 돌아왔다는 말로, 180년의 기억을 담았습니다."
+    }
+   ],
+   "curator": "임명장과 제문 두 장으로 한 사람의 벼슬길 시작과 그 죽음을 나라가 기억한 일을 함께 보여 줍니다. 판독은 사람 대조 전 초안이며, 一時三節의 세 사람은 해석에 따른 것입니다.",
+   "classroom": "차첩의 이두와 제문의 '舊甲回四'를 찾아 표시하고, 1624·1636·1816년을 연표에 이어 보는 활동입니다.",
+   "en": [
+    "Two papers frame one life: Kim Hong-ik's first appointment in 1624, and a royal memorial sent to his family in 1816.",
+    "He died at Heomcheon in 1636 leading troops to relieve the besieged king, and 180 years on, the court still honored him."
+   ],
+   "docs": [
+    "EP.83#1",
+    "EP.83#2"
+   ]
+  },
+  "EP.84": {
+   "ep": "EP.84",
+   "title": "사또의 성적표 — 여덟 글자로 매긴 수령 평가 '포폄제목'",
+   "collection": "제주 조천 곡산강씨 강만식 후손가",
+   "headline": "관찰사가 여덟 글자와 등급 한 자로 매긴 사또 성적표",
+   "core": [
+    "조선 관찰사는 6월과 12월에 고을 수령(사또)을 평가해 임금에게 올렸습니다. 평가는 네 글자 두 구의 평어(題目)와 상·중·하 등급으로 적었습니다.",
+    "이 편의 문서는 1건뿐입니다. 병인년(1866년으로 추정) 전라도 포폄제목인데, 제주 문중에 남은 까닭은 알 수 없습니다. 판독은 사람이 대조하기 전 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "고사로 쓴 칭찬",
+     "quote": "羅州牧使 金佑鉉　偶遇錯節 何憂刃解 上",
+     "why": "반근착절과 포정해우 고사를 엮어 '어려운 일도 능숙하게 처리한다'고 칭찬했습니다."
+    },
+    {
+     "label": "맑은 마음",
+     "quote": "全州判官 趙容在　居(?)官無偏 心自本淸 上",
+     "why": "벼슬살이에 치우침이 없다는 평입니다. 居 자 뒤의 (?)는 판독이 불확실하다는 표시입니다."
+    },
+    {
+     "label": "평가 없는 이름",
+     "quote": "都事 金壽祺　未赴任",
+     "why": "부임하지 않은 사람은 평어 없이 '부임하지 않음'이라고만 적었습니다."
+    }
+   ],
+   "curator": "수령도 평가를 받았고, 그 평가는 고사를 빌린 짧은 문장이었다는 사실이 웃음과 긴장을 함께 줍니다. 여덟 글자 속 비유를 풀어 보면 관람객이 오늘날의 인사평가와 견주어 볼 수 있습니다.",
+   "classroom": "평어를 풀어 읽은 뒤 '내 직장이나 학교생활의 평가를 여덟 글자로 쓴다면?'을 주제로 직접 평어와 등급을 지어 봅니다.",
+   "en": [
+    "Twice a year, provincial governors graded every county magistrate in just eight characters, followed by a single mark: upper, middle, or lower.",
+    "One magistrate earned an 'upper' with a nod to classical tales: faced with tangled knots, why worry that his blade might dull?"
+   ],
+   "docs": [
+    "EP.84#1"
+   ]
+  },
+  "EP.85": {
+   "ep": "EP.85",
+   "title": "\"1년 대신 반년씩\" — 향교 우두머리 자리를 나눠 맡자는 1904년의 약속",
+   "collection": "합천 합천향교",
+   "headline": "자리다툼 대신 반년씩 교대한 1904년 합천향교 완문",
+   "core": [
+    "1904년(광무 8) 합천향교는 우두머리인 교수(校首)의 임기를 1년에서 반년으로 줄였습니다. 봄·가을에 번갈아 맡게 하고 합천군 관인을 찍어 이 결정을 확정한 완문(관의 확인 문서)입니다.",
+    "고을에 남인 선비가 많아 이 자리를 바라는 사람이 넘치자 '겸양의 풍속'을 규칙으로 만들었습니다. 이 편의 문서는 1건이며 판독·번역은 사람이 대조하기 전의 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "경쟁의 배경",
+     "quote": "第念吾鄕三色 南色最多",
+     "why": "'우리 고을 세 당색 가운데 남인이 가장 많다'는 구절로, 자리 경쟁이 심했던 까닭이 드러납니다."
+    },
+    {
+     "label": "핵심 제안",
+     "quote": "與其持久於一年 曷若迭代於半載",
+     "why": "'1년을 오래 맡기보다 반년씩 번갈아 맡는 것이 어떠한가'라는 제안이 이 편의 중심입니다."
+    },
+    {
+     "label": "영구 규칙",
+     "quote": "春秋兩薦 互相遞代 以爲相推輪任 永久勿替",
+     "why": "봄·가을 두 번 추천해 돌아가며 맡는 방식을 영구히 바꾸지 말라고 못 박았습니다."
+    }
+   ],
+   "curator": "자리를 늘리지 않고 임기를 나눠 갈등을 줄인 공동체의 지혜는 오늘의 조직에도 던지는 질문입니다. 다만 '望比而從年'은 판독과 해석이 불확실하다는 사실을 전시에서 함께 밝힙니다.",
+   "classroom": "우리 반 역할을 '1년 한 명'과 '반년씩 교대' 두 규칙으로 나눠 장단점을 토론하고, 완문처럼 약속문을 써서 서명해 봅니다.",
+   "en": [
+    "In 1904, so many scholars wanted to lead Hapcheon's Confucian school that it cut the term from one year to six months.",
+    "Instead of adding seats, they wrote modesty into the rules and stamped the deal with the county seal so it would last."
+   ],
+   "docs": [
+    "EP.85#1"
+   ]
+  },
+  "EP.86": {
+   "ep": "EP.86",
+   "title": "사슴포 세 가닥, 붓 한 자루 — 경주부윤이 보낸 제사 장보기 목록",
+   "collection": "경주 장산서원",
+   "headline": "1799년 경주부윤이 서원에 보낸 제사 장보기 목록",
+   "core": [
+    "1799년 3월 경주부윤 오(吳)가 장산사(장산서원)의 봄 제사에 쓸 제물을 적어 보낸 제수단자(祭需單子)입니다.",
+    "사슴포와 젓갈, 밤, 대추 다음에 축문 종이와 붓, 먹이 이어집니다. 판독과 번역은 사람이 원문과 대조하기 전의 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "사슴으로 차린 상",
+     "quote": "鹿脯參條 鹿醢壹升 魚醢壹升",
+     "why": "녹포(鹿脯)와 녹해(鹿醢)는 『국조오례의』 계열 제례에서 쓰는 제물입니다."
+    },
+    {
+     "label": "글로 완성한 제사",
+     "quote": "祝文紙壹張 黃筆壹柄 眞墨壹丁",
+     "why": "음식 목록 끝에 축문을 쓸 종이와 붓, 먹이 함께 적혀 있습니다."
+    },
+    {
+     "label": "이번에는 뺌",
+     "quote": "黃燭壹雙 除 己未三月初七日 府尹吳",
+     "why": "'除'는 누런 초 한 쌍을 이번에는 빼고 보낸다는 표시로 읽었습니다."
+    }
+   ],
+   "curator": "관청과 서원이 함께 제사를 꾸렸다는 사실을 물건 목록 한 장으로 보여 줍니다. 1817년 단자(EP.169#2)에서도 사슴포 세 가닥과 붓 한 자루가 그대로 이어집니다.",
+   "classroom": "1799년 목록과 우리 집 제사 목록을 나란히 놓고, 빠진 것과 더해진 것을 표로 정리해 봅니다.",
+   "en": [
+    "In 1799, the magistrate of Gyeongju sent a local academy a shopping list for its spring ancestral rite.",
+    "The list includes dried venison and pickled greens, and it ends with paper, a brush and ink for writing the prayer."
+   ],
+   "docs": [
+    "EP.86#1"
+   ]
+  },
+  "EP.87": {
+   "ep": "EP.87",
+   "title": "1만 일의 약속 — 1919년 옥천사 청련암 만일계 장부",
+   "collection": "고성 옥천사 청련암",
+   "headline": "1919년, 산 자와 떠난 이를 함께 적은 1만 일의 약속",
+   "core": [
+    "1919년 10월 경남 고성 옥천사의 부속 암자 청련암에서 만든 만일계(1만 일, 약 27년 동안 염불하기로 한 신앙 결사)의 계원 명부입니다.",
+    "가구마다 살아 있는 가족의 생년과 이름 곁에 돌아가신 조상의 영가를 적었습니다. 5책 가운데 1책이고, 이 편에 실린 문서는 1건이며 판독은 사람 대조 전 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "기미년 창립일",
+     "quote": "己未年十月十五日創立",
+     "why": "표지에 적힌 날짜로, 3·1운동이 일어난 해에 이 결사가 시작됐음을 보여 줍니다."
+    },
+    {
+     "label": "엎드려 위하는 이",
+     "quote": "鄭慶鍊 伏爲　亡父 鄭相彦 靈駕",
+     "why": "'伏爲(엎드려 ~를 위하여)' 아래 돌아가신 아버지를 적어 산 자와 죽은 이의 복을 함께 빌었습니다."
+    },
+    {
+     "label": "여성 계원 곤명",
+     "quote": "坤命 辛未生 宋氏 德雲華 伏爲",
+     "why": "여성을 '곤명'이라 부르고 법명 덕운화를 함께 적는 기록 방식을 볼 수 있습니다."
+    }
+   ],
+   "curator": "격동의 해에도 사람들이 긴 약속으로 서로를 붙잡았음을 장부 한 권으로 보여 줍니다. 실제 이름이 적힌 명부라서 개인 정보에 유의해 전시합니다.",
+   "classroom": "명부의 간지 생년(신해생·계축생)을 서기로 바꿔 보고, 1만 일이 끝났을 1946년 무렵의 세상을 상상해 적어 봅니다.",
+   "en": [
+    "In October 1919, families around Jinju joined a ten-thousand-day vow of prayer at Cheongnyeonam, a hermitage of Okcheonsa Temple.",
+    "On each page, living children and grandchildren are listed alongside departed parents, so that the blessings would reach them all."
+   ],
+   "docs": [
+    "EP.87#1"
+   ]
+  },
+  "EP.88": {
+   "ep": "EP.88",
+   "title": "상하이에서 온 그림 소설 — 1913년 석인본 『수상 후삼국연의』",
+   "collection": "서울 진주류씨 우강 유태영 후손가",
+   "headline": "1913년 상하이 석인본, 서울 서가에 꽂힌 삼국지 그다음 이야기",
+   "core": [
+    "1913년 상하이 선신서국이 석판 인쇄로 찍은 통속 역사소설 『수상 후삼국연의』 첫 권입니다. 서진 무제 태강 원년(280)부터 이야기가 시작됩니다.",
+    "서울 진주류씨 우강 유태영 후손가에 전합니다. 이 집안에 남은 중국 석인 소설 여러 종은 근대 전환기 선비 집안의 독서 취향을 보여 줍니다."
+   ],
+   "readings": [
+    {
+     "label": "간기",
+     "quote": "民國二年孟秋 善新書局石印",
+     "why": "민국 2년(1913) 초가을, 상하이 선신서국의 석판 인쇄본임을 밝힙니다."
+    },
+    {
+     "label": "서문 첫머리",
+     "quote": "一代擧興 必有一代之史 正史而外 更有野史",
+     "why": "정사 밖의 야사를 내세워 소설을 읽을 이유를 말합니다. 서문 날짜는 광서 19년(1893)입니다."
+    },
+    {
+     "label": "권1 첫 줄",
+     "quote": "起自西晉武帝太康元年庚子歲四月",
+     "why": "삼국 통일(280) 뒤 서진에서 이야기가 시작되는 '삼국지 그다음'임을 보여 줍니다."
+    }
+   ],
+   "curator": "책이 국경을 넘어 다녔고, 근대 독자가 삼국지 그다음 이야기를 궁금해했음을 한 권으로 보여 줍니다. 판독·번역은 사람 대조 전 초안이고 본문 세자는 판독을 생략했습니다.",
+   "classroom": "삽화 면의 유유·유의·왕진악 그림과 간기를 보고, 이 책이 상하이에서 서울까지 온 길을 지도에 그려 봅니다.",
+   "en": [
+    "Printed by lithograph in Shanghai in 1913, this illustrated novel picks up where the Three Kingdoms saga leaves off.",
+    "It ended up on a family bookshelf in Seoul, a small sign of how far cheap Chinese fiction travelled in early modern East Asia."
+   ],
+   "docs": [
+    "EP.88#1"
+   ]
+  },
+  "EP.89": {
+   "ep": "EP.89",
+   "title": "\"산꼭대기 덤불에 숨은 백성들\" — 1592년 안동 의병의 일지",
+   "collection": "안동 수곡 전주류씨 무실 종가",
+   "headline": "마을이 비었다 — 1592년 안동, 의병을 모으기는 쉽지 않았다",
+   "core": [
+    "임진왜란 때 안동 의병의 4~8월 활동을 날짜순으로 적은 『임난창의록』 가운데 류복기 관련 부분입니다. 이 편에는 이 문서 1건만 있습니다.",
+    "판독·번역은 사람 대조 전 초안입니다. 후대에 정리해 베낀 기록으로 보이고, 일부 글자는 흐려서 읽은 글자가 확실하지 않습니다."
+   ],
+   "readings": [
+    {
+     "label": "산으로 숨은 백성",
+     "quote": "裵龍吉向九勝村起軍 人民竄於山頂叢薄",
+     "why": "군사를 모으러 갔더니 백성들은 산꼭대기 덤불 속에 숨어 있었다는 대목입니다."
+    },
+    {
+     "label": "밤에 찾아가 모은 군사",
+     "quote": "因其夜下家宿之隙 縻其父兄 各招子弟",
+     "why": "밤에 집에 내려와 자는 틈을 타 아버지와 형을 붙들고 자제를 불러 대정 200여 명을 정했습니다."
+    },
+    {
+     "label": "약속에 온 두 사람",
+     "quote": "與金允明 允思往會 則惟柳復起 鄭溭赴約",
+     "why": "온 고을이 여강서원에 모이기로 했지만 약속대로 온 사람은 류복기와 정칙뿐이었습니다."
+    }
+   ],
+   "curator": "이 기록은 의병을 영웅담으로 그리지 않고, 두려움 속에서 사람을 모으는 일이 얼마나 어려웠는지 보여 줍니다. 같은 1592년 유성룡·황신 고신과 나란히 걸면 전쟁을 겪은 관료와 향촌의 모습을 함께 볼 수 있습니다.",
+   "classroom": "'약속에 오지 않은 사람들을 비난할 수 있을까?'를 두고 숨은 백성, 배용길, 류복기의 처지에서 각자 입장을 써 보는 활동입니다.",
+   "en": [
+    "When Andong's scholars went out to raise a militia in 1592, they found the villages empty. People were hiding in the brush on the hilltops.",
+    "The chronicle shows the hard work behind a volunteer army. When the whole county was called to Yeogang Seowon, only two men came."
+   ],
+   "docs": [
+    "EP.89#1"
+   ]
+  },
+  "EP.90": {
+   "ep": "EP.90",
+   "title": "황제가 기로소에 들던 날, 여든 살 백성들이 받은 품계",
+   "collection": "제주 제주고씨 종친회",
+   "headline": "1902년 황제의 기로소 입소, 제주 여든 노인이 받은 통정대부",
+   "core": [
+    "이 편은 문서 1건뿐입니다. 1902년 고종이 기로소(나이 든 원로 신하들의 기구)에 들어간 것을 기념해, 제주의 고장흥을 정3품 통정대부로 올린 칙명 관고(벼슬 임명장)입니다.",
+    "통정대부는 실제로 맡는 직책이 없는 노인직입니다. 80세 이상 사서인(선비와 백성)에게 내린 은전이었습니다. 판독과 번역은 아직 사람이 원문과 대조하지 않은 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "교지 대신 칙명",
+     "quote": "勅命 高章興陞正三品通政大夫者",
+     "why": "대한제국 시기에는 왕의 '교지' 대신 황제의 명령인 '칙명'으로 관고를 냈음을 보여 줍니다."
+    },
+    {
+     "label": "황제의 기로소 입소",
+     "quote": "光武六年十一月八日 大皇帝陛下入耆社時",
+     "why": "광무 6년(1902)의 연호와 함께 품계를 올려 준 계기가 문서에 그대로 적혀 있습니다."
+    },
+    {
+     "label": "여든 살 백성",
+     "quote": "士庶年八十人覃恩加資事奉",
+     "why": "은혜를 받는 대상이 신하가 아니라 나이 여든 된 선비와 백성이었음을 밝힙니다."
+    }
+   ],
+   "curator": "나라의 경사가 바다 건너 제주의 장수한 백성에게까지 품계로 나뉘었음을 문서 한 장이 보여 줍니다. 칙명지보가 찍힌 실물로 대한제국 문서 형식의 변화도 함께 볼 수 있습니다.",
+   "classroom": "원문에서 '勅命'·'光武'·'八十'을 찾아 표시하고, 여든 넘은 고장흥이 통정대부라는 이름을 어떻게 받아들였을지 글로 써 봅니다.",
+   "en": [
+    "In 1902, to mark Emperor Gojong's entry into the Office of Elders, the state granted honorary ranks to commoners aged eighty and over.",
+    "This edict raised Go Jang-heung of Jeju to the senior third rank—an honorary title for longevity that came with no actual office."
+   ],
+   "docs": [
+    "EP.90#1"
+   ]
+  },
+  "EP.91": {
+   "ep": "EP.91",
+   "title": "1945년 2월의 서원 제사 초대장 — 박만택 망기",
+   "collection": "봉화 꽃내 무안박씨 회이당 박한 종가",
+   "headline": "해방 여섯 달 전, 서원이 보낸 봄 제사 초대장",
+   "core": [
+    "을유년(1945) 2월, 봉화 삼계서원이 봄 제사(춘향)의 진행을 맡을 사람으로 유학 박만택을 정해 보낸 망기(제사 소임 위촉장)입니다.",
+    "이 편에는 문서가 1건뿐입니다. 판독과 번역은 사람이 대조하기 전의 초안이고, 을유년을 1945년으로 본 것은 목록 연대에 따른 것입니다."
+   ],
+   "readings": [
+    {
+     "label": "무엇을 맡겼나",
+     "quote": "三溪書院春享時執禮 望",
+     "why": "춘향은 봄 제사이고 집례는 의식 순서를 읽으며 진행하는 소임입니다. 첫 줄에 서원과 맡긴 일이 함께 적혀 있습니다."
+    },
+    {
+     "label": "간지만 쓴 날짜",
+     "quote": "望 幼學朴萬澤 乙酉二月",
+     "why": "연호 없이 '을유' 간지만 적혀 있어, 1945년이라는 연대는 같은 집안의 다른 망기와 목록 연대로 정한 것입니다."
+    },
+    {
+     "label": "8년 뒤 같은 서식",
+     "quote": "龜陽里社齋有司 望 幼學 朴萬澤",
+     "why": "1953년 망기(EP.167#1)도 같은 서식이어서, 이런 의례 문서가 전쟁 뒤에도 계속 쓰였음을 보여 줍니다."
+    }
+   ],
+   "curator": "징용과 징병이 이어지던 1945년 겨울에도 향촌 선비들은 봄 제사를 준비했습니다. 같은 집안에 박만택의 망기 14장이 남아 있어, 종이 한 장으로 의례가 끊기지 않고 이어졌음을 보여 줄 수 있습니다.",
+   "classroom": "1945년과 1953년 박만택의 망기를 나란히 놓고 같은 서식과 달라진 소임을 찾은 뒤, '그해 봄 제사는 무사히 치러졌을까?'를 토론합니다.",
+   "en": [
+    "In February 1945, six months before liberation, a Confucian academy in Bonghwa still appointed Pak Man-taek to lead its spring rite.",
+    "This single sheet shows village ritual life carrying on through wartime mobilization. Its transcription is still an unreviewed draft."
+   ],
+   "docs": [
+    "EP.91#1"
+   ]
+  },
+  "EP.92": {
+   "ep": "EP.92",
+   "title": "제사의 대본 — 오봉서원 묘소 홀기",
+   "collection": "밀양 창녕조씨 오봉서원",
+   "headline": "제사에도 대본이 있었다: 오봉서원 묘소 홀기",
+   "core": [
+    "홀기(笏記)는 제사 순서를 적은 진행표예요. 집례가 소리 내어 읽으면 헌관과 집사들이 그대로 따라 움직였어요.",
+    "밀양 오봉서원의 묘소 제사 순서를 담았고, 동작마다 △를 찍었어요. 연대는 목록을 따라 18세기 말~19세기 초로 봐요."
+   ],
+   "readings": [
+    {
+     "label": "첫 동작",
+     "quote": "謁者引初獻官點視陳設訖還出",
+     "why": "알자(안내 담당)가 초헌관을 이끌고 제물 차림을 살피며 제사가 시작돼요."
+    },
+    {
+     "label": "잔이 오가는 길",
+     "quote": "司尊以爵授獻官 △獻官執爵 △司尊斟酒",
+     "why": "술잔 하나를 건네는 일도 사람·동작별로 나눠 적었어요."
+    },
+    {
+     "label": "덕천서원과 비교",
+     "quote": "今用漆盤實以脯果",
+     "why": "EP.13#6 산천재 홀기는 '지금은 이렇게 한다'는 주석으로 실제 변화를 보여 줘요."
+    }
+   ],
+   "curator": "이 문서는 의례가 기억이 아니라 적힌 대본으로 이어졌음을 보여 줘요. △만 따라가도 그날의 순서를 다시 해 볼 수 있어요. 다만 판독과 번역은 사람이 대조하기 전 초안이에요.",
+   "classroom": "학생들이 알자·사준·축·헌관을 나눠 맡고, 집례가 △마다 한 줄씩 읽어 주면 그대로 움직여 봐요. 그다음 우리 행사의 큐시트와 비교해 봐요.",
+   "en": [
+    "Even Joseon rites ran on a script: an officiant read each line aloud, and the participants moved on cue.",
+    "This memorial-rite order from Obong Seowon marks every step with a small triangle, much like a modern cue sheet."
+   ],
+   "docs": [
+    "EP.92#1"
+   ]
+  },
+  "EP.93": {
+   "ep": "EP.93",
+   "title": "'판임관 7등'에서 '주임관 4등'으로 — 대한제국 관고와 이완용의 서명",
+   "collection": "서산 대교 경주김씨 학주 김홍욱 후손가",
+   "headline": "7등에서 4등으로, 김동일 관고와 이완용의 서명",
+   "core": [
+    "1894년 갑오개혁 뒤 관직 등급은 정·종 몇 품 대신 칙임·주임·판임관과 그 안의 '등'으로 바뀌었고, 임명장은 관고라 불렸습니다.",
+    "김동일은 1905년 융릉령(판임관 7등)에, 1908년 연천군수(주임관 4등)에 올랐습니다. 판독은 사람 대조 전 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "숫자로 된 등급",
+     "quote": "任隆陵令敍判任官七等者",
+     "why": "몇백 년 이어 온 품계 대신 판임관 7등이라는 숫자 등급이 쓰였습니다."
+    },
+    {
+     "label": "군수로 승진",
+     "quote": "任漣川郡守敍奏任官四等",
+     "why": "3년 사이 판임관에서 주임관으로 올라간 승진 과정이 보입니다."
+    },
+    {
+     "label": "이완용의 이름",
+     "quote": "太子少師大勳內閣總理大臣李完用",
+     "why": "통감부 통제 아래에서 이완용 내각이 인사를 장악하던 때를 보여 줍니다."
+    }
+   ],
+   "curator": "두 장의 임명장은 제도가 근대화되던 바로 그때 주권은 무너지고 있었음을 보여 줍니다. 1908년 문서의 연호는 떨어져 나가 隆熙로 보충했고, 1905년 문서의 대신 이름 끝 글자도 판독이 확실하지 않습니다.",
+   "classroom": "두 관고의 등급·관직·발급자를 표로 비교하고 '이 서명을 본 군수는 무엇을 생각했을까'를 글로 써 봅니다.",
+   "en": [
+    "In 1905 Kim Dong-il was ranked seventh grade of the lowest civil tier, and by 1908 he was a county magistrate at fourth grade.",
+    "His 1908 appointment bears the name of Prime Minister Yi Wan-yong, less than two years before Korea lost its sovereignty."
+   ],
+   "docs": [
+    "EP.93#1",
+    "EP.93#2"
+   ]
+  },
+  "EP.94": {
+   "ep": "EP.94",
+   "title": "문과 2등의 첫 자리는 '임금의 부엌' — 이하의 사옹원 직장 고신",
+   "collection": "김천 성산이씨 양계 이하 종가",
+   "headline": "임금의 부엌에서 왕의 글을 짓는 자리까지, 25년",
+   "core": [
+    "1654년 문과 갑과 제2인으로 급제한 김천 선비 이하는 정7품 무공랑 품계를 받고 사옹원 직장이 됐다.",
+    "25년 뒤인 1679년에는 왕의 글을 대신 짓는 지제교에 임명됐다. 두 고신(임명장)이 한 사람의 관직 생활 처음과 그 뒤를 보여 준다."
+   ],
+   "readings": [
+    {
+     "label": "첫 임명",
+     "quote": "新及第李𩡘爲務功郎司饔院直長者",
+     "why": "막 급제한 사람의 첫 자리가 궁중 음식과 그릇을 맡은 사옹원이었다."
+    },
+    {
+     "label": "작은 글씨의 이유",
+     "quote": "文科甲科第二人例加幷授",
+     "why": "갑과 합격자에게 품계를 더 주던 관례(예가)를 문서에 직접 밝혀 두었다."
+    },
+    {
+     "label": "왕의 문장가",
+     "quote": "李𩡘爲知製敎者 康熙十八年九月初六日",
+     "why": "문장이 뛰어난 문신에게만 맡기던 영예로운 직임에 임명됐다."
+    }
+   ],
+   "curator": "뜻밖의 첫 자리가 25년 뒤 영예로운 자리로 이어지는 흐름을 문서 두 장으로 보여 준다. 판독은 아직 사람이 대조하지 않았고 1679년 교지의 [敎旨]는 떨어져 나간 자리를 추정한 글자다.",
+   "classroom": "두 임명장의 연도·관직·품계를 표로 비교하고, 내 첫 직장이 꿈과 달랐던 경험을 짧게 써 보게 한다.",
+   "en": [
+    "In 1654, Yi Ha placed second in the civil service exam, yet his first post was in the royal kitchen.",
+    "Twenty-five years later, in 1679, he was appointed to draft documents in the king’s name."
+   ],
+   "docs": [
+    "EP.94#1",
+    "EP.94#2"
+   ]
+  },
+  "EP.95": {
+   "ep": "EP.95",
+   "title": "스물여덟 살 '학생'에서 전쟁의 군량 관리로 — 이정회의 첫 고신과 1593년 교지",
+   "collection": "안동 주촌 진성이씨 경류정",
+   "headline": "학생에서 군량 관리로, 이정회의 두 장 고신",
+   "core": [
+    "안동 경류정 진성이씨 종가에 전하는 이정회의 고신(임명장) 2건으로, 1569년 첫 품계와 1593년 임진왜란 중 임명을 담았습니다.",
+    "1569년 고신은 장인이 받을 품계를 대신 받은 '대가'로 보이고, 1593년 교지는 군량 관청인 군자감의 판관에 임명한 문서입니다."
+   ],
+   "readings": [
+    {
+     "label": "벼슬 없는 학생",
+     "quote": "學生李庭檜爲修義副尉者",
+     "why": "벼슬이 없던 스물여덟 살 '학생'이 종8품 무산계 수의부위가 되는 순간입니다."
+    },
+    {
+     "label": "장인의 선물?",
+     "quote": "妻父忠順衛 … 己巳 … 代加",
+     "why": "흐린 작은 글씨라 판독이 불확실하지만, 장인의 품계를 사위가 대신 받은 대가로 읽힙니다."
+    },
+    {
+     "label": "전쟁 속 군량직",
+     "quote": "通訓大夫行軍資監判官兼○城縣監者",
+     "why": "임진왜란 2년째에 군량을 맡은 자리입니다. 겸직한 고을 이름의 첫 글자 ○는 판독이 불확실합니다."
+    }
+   ],
+   "curator": "한 사람의 첫 벼슬과 전쟁 중 벼슬을 나란히 걸어, 품계가 가족의 선물이 되기도 하고 전쟁의 책임이 되기도 했음을 보여 줍니다. 칼 대신 곡식으로 싸운 사람의 자리를 관람객에게 묻습니다.",
+   "classroom": "두 고신에서 연도·품계·관직을 찾아 표로 비교하고, '군량 창고를 지키던 그는 어떤 결정을 내렸을까?'에 답을 써 봅니다.",
+   "en": [
+    "Two appointment certificates follow Yi Jeong-hoe from a 'student' with no rank in 1569 to a wartime grain official in 1593.",
+    "His first rank seems to have been handed down by his father-in-law, while his second put him in charge of army supplies in the Imjin War."
+   ],
+   "docs": [
+    "EP.95#1",
+    "EP.95#2"
+   ]
+  },
+  "EP.96": {
+   "ep": "EP.96",
+   "title": "한밤중의 몰래 무덤 — 1799년 의령남씨 문중의 산송 등장",
+   "collection": "밀양 사촌 의령남씨 종가 침류정",
+   "headline": "한밤중의 몰래 무덤, 문중이 함께 관에 호소하다",
+   "core": [
+    "1799년 3월(己未三月) 밀양 의령남씨 문중이 누군가 밤에 몰래 묘를 쓴 일(투장)을 고발하며 밀양 부사에게 올린 청원서입니다. 여러 사람이 함께 이름을 적은 등장(等狀)이고, 묘는 선산의 주룡(무덤 뒤로 이어지는 산줄기)에 있었습니다.",
+    "문중이 묘를 직접 파내는 것은 법으로 금지되어 있었습니다. 그래서 관에서 사람을 보내 무덤을 파서 옮기게 해 달라고 청했습니다. 부사가 초서로 쓴 처분은 판독하지 않았습니다."
+   ],
+   "readings": [
+    {
+     "label": "한밤의 투장",
+     "quote": "不知何許人乘夜偸葬于主龍要害處",
+     "why": "누구인지 모르는 사람이 밤을 틈타 주룡의 중요한 자리에 몰래 묻었다는 사건의 핵심입니다."
+    },
+    {
+     "label": "사사로이 못 파",
+     "quote": "切欲掘去而私自掘移 在乎法典",
+     "why": "당장 파내고 싶어도 사사로이 옮기는 것은 법전에 걸린다는, 분노와 절차가 부딪히는 대목입니다."
+    },
+    {
+     "label": "관에 청한 것",
+     "quote": "自官別遣將差 掘移敎是遣",
+     "why": "관에서 따로 장차를 보내 무덤을 파서 옮겨 달라는, 등장의 실제 요구입니다."
+    }
+   ],
+   "curator": "조선 후기에 가장 흔했던 소송인 산송을 다룬 문서로, 무덤이 땅이면서 집안의 운명이기도 했음을 보여 줍니다. 이 편의 문서는 1건뿐이고, 판독과 번역은 사람이 원문과 대조하기 전의 초안입니다. 연명자 일부의 이름도 확실하지 않습니다.",
+   "classroom": "‘몰래 묘를 쓴 사람에게도 사정이 있었을까?’를 주제로 문중과 투장한 사람의 처지를 나눠 소지(관에 올리는 청원서)를 써 봅니다.",
+   "en": [
+    "In the spring of 1799, the Uiryeong Nam clan of Miryang found that someone had secretly buried a body at night on the ridge behind their ancestral tombs.",
+    "The law did not let them dig up the grave themselves, so clan members signed a joint petition asking the magistrate to have it moved."
+   ],
+   "docs": [
+    "EP.96#1"
+   ]
+  },
+  "EP.97": {
+   "ep": "EP.97",
+   "title": "\"태수의 두 어버이도 이 자리에 계시다\" — 농암 이현보의 화산 양로연 시",
+   "collection": "대구 영천이씨 세효당 후손가",
+   "headline": "안동부사가 노인 수백 명 앞에서 색동옷 춤을 춘 날",
+   "core": [
+    "1519년 가을 안동부사 농암 이현보(1467–1555)가 화산(안동) 관아에서 연 양로연(노인 잔치) 시와 그 경위를 적은 시첩 첫 장이다.",
+    "사족부터 천한 종까지 남녀를 가리지 않고 80세 이상 노인 수백 명을 불렀고, 부사는 자기 부모 앞에서 색동옷을 입고 춤추었다."
+   ],
+   "readings": [
+    {
+     "label": "색동 춤의 변명",
+     "quote": "樽前綵戲人休怪 太守雙親亦在筵",
+     "why": "노래자 고사를 빌려 '태수의 두 어버이도 계시니 웃지 마오'라고 하며, 공적인 잔치를 효도의 자리로 바꾼다."
+    },
+    {
+     "label": "신분을 넘은 초대",
+     "quote": "自士族至賤隸 無問男女 苟准齒者 咸得與焉",
+     "why": "사족부터 종까지 남녀 구분 없이 나이만 차면 모두 참여하게 했다는 경위가 이 잔치의 핵심이다."
+    },
+    {
+     "label": "읽지 못한 글자",
+     "quote": "鬚雪鬢□扶携處 赤花黃葉爛熳邊",
+     "why": "3구 넷째 글자는 손상돼 □로 남겼다. 노인들이 서로 붙들고 오는 장면이지만 빈자리는 채우지 않는다."
+    }
+   ],
+   "curator": "효도가 한 집 안을 넘어 신분과 남녀를 가리지 않는 고을 잔치로 넓어진 장면을 시 한 수로 보여 준다. 이 편은 문서가 1건뿐이고, 판독과 번역은 사람이 아직 대조하지 않은 초안이다.",
+   "classroom": "번역문을 함께 읽고 '오늘 우리 동네에서 양로연을 연다면?'을 주제로 초대 명단·자리 배치·축하 공연을 모둠별로 기획한다.",
+   "en": [
+    "In autumn 1519, Andong magistrate Yi Hyeon-bo feasted hundreds of elders over eighty, gentry and servants, men and women alike.",
+    "His poem asks guests not to laugh at his dance in bright children's clothes: his own parents were at the feast too."
+   ],
+   "docs": [
+    "EP.97#1"
+   ]
+  },
+  "EP.98": {
+   "ep": "EP.98",
+   "title": "류성룡의 증손녀와 혼인한 선비 — 1699년 이만부의 호적 증명서",
+   "collection": "상주 연안이씨 식산 이만부 종가",
+   "headline": "영의정의 후손과 부모 모르는 노비가 한 장에",
+   "core": [
+    "1699년 상주목이 1696년 호적을 근거로 35세 이만부에게 발급한 준호구, 곧 호적 증명서입니다.",
+    "위쪽에는 처가 증조 류성룡까지 4조의 관직이, 아래쪽에는 노비 13명의 나이와 부모 신분이 적혀 있습니다."
+   ],
+   "readings": [
+    {
+     "label": "처가 증조 류성룡",
+     "quote": "豐原府院君 贈諡文忠公 成龍",
+     "why": "1592년 류성룡 고신(EP.18#1)에 적힌 칭호가 이만부 처가의 4조 칸에 다시 나옵니다."
+    },
+    {
+     "label": "부모를 모르는 노비",
+     "quote": "率奴 日男 年三十六甲辰 父母不知",
+     "why": "노비 명단 첫 줄부터 부모를 모른다고 적혀 있습니다."
+    },
+    {
+     "label": "어머니를 따르는 신분",
+     "quote": "婢 乙亥 年五乙亥 父不知 母班婢三德",
+     "why": "아버지는 모르고 어머니만 적혀 있어, 노비 신분이 어머니를 따르던 관행이 드러납니다."
+    }
+   ],
+   "curator": "한 장의 호적 안에 조선 사회의 위와 아래가 함께 살고 있었다는 사실을 보여 줍니다. 이 편의 문서는 1건뿐이고 판독은 사람이 대조하지 않은 초안이며, 노비 이름과 간지 일부는 판독이 불확실합니다.",
+   "classroom": "호적의 위쪽(4조)과 아래쪽(노비 13명)을 나눠 표로 옮겨 적고, '부모를 모름'이라고 적힌 사람의 마음을 글로 써 봅니다.",
+   "en": [
+    "In 1699, Sangju issued Yi Man-bu a household register naming his wife's great-grandfather, the famed minister Yu Seong-ryong.",
+    "Below that lineage, the same sheet lists thirteen enslaved people, several marked \"father unknown.\""
+   ],
+   "docs": [
+    "EP.98#1"
+   ]
+  },
+  "EP.99": {
+   "ep": "EP.99",
+   "title": "\"기한이 지났는데도 무덤을 파 가지 않습니다\" — 1906년 국한문 소지",
+   "collection": "진주 단목 진양하씨 창주 하증 후손가",
+   "headline": "판결 기한 40일이 지나도 무덤은 그대로였다",
+   "core": [
+    "1906년 진주 단목 진양하씨 문중이 경남관찰사에게 올린 산송 소지(관에 낸 청원서)입니다. 40일 안에 파 가라는 판결을 진태명이 지키지 않자 다시 호소했습니다.",
+    "본문은 한문 사이에 한글 토를 섞은 국한문체입니다. 이두로 쓴 1799년 등장(EP.96)과 견주면 공문서 문체가 바뀐 흐름이 보입니다."
+   ],
+   "readings": [
+    {
+     "label": "지나 버린 기한",
+     "quote": "法限이 已過而偸塚을 尙不掘去故로",
+     "why": "편 제목이 된 구절로, 한문 사이에 한글 토 '-이'·'-을'·'-로'가 들어가 있습니다."
+    },
+    {
+     "label": "앞선 판결",
+     "quote": "若限內不掘이어든 該塚은 斷當發訓官掘이고",
+     "why": "관찰사의 지령을 옮긴 구절로, 기한을 어기면 관에서 직접 파낸다고 정해 두었습니다."
+    },
+    {
+     "label": "1799년 이두",
+     "quote": "私自掘移 在乎法典 故玆敢仰籲爲去乎",
+     "why": "EP.96의 구절입니다. '爲去乎' 같은 이두로 문장을 이어 1906년의 한글 토와 대비됩니다."
+    }
+   ],
+   "curator": "107년을 사이에 둔 산송 문서 두 건으로, 소송의 내용은 그대로인데 글이 우리말 쪽으로 옮겨 간 모습을 한눈에 보여 줍니다. 판결이 지켜지지 않을 때 사람들이 무엇을 할 수 있었는지도 함께 묻게 합니다.",
+   "classroom": "EP.96 등장과 EP.99 소지를 나란히 놓고 이두와 한글 토에 색을 칠해 서로 비교해 봅니다.",
+   "en": [
+    "In 1906, the Ha family of Jinju petitioned the provincial governor again: a grave secretly dug on their ancestral hill was still there after the 40-day deadline.",
+    "Hangul particles now sit between the Chinese characters, so the legal fight hadn't changed but the language of petitions had."
+   ],
+   "docs": [
+    "EP.99#1"
+   ]
+  },
+  "EP.100": {
+   "ep": "EP.100",
+   "title": "\"장맛비 막 개고 녹음은 하늘 같은데\" — 1608년 열여섯 소년 하홍도의 편지",
+   "collection": "진주 안계 진양하씨 담헌 하우선 종가",
+   "headline": "장맛비 갠 날, 소년 하홍도가 쓴 그리움의 편지",
+   "core": [
+    "진주 진양하씨 담헌 종가에 전하는 하홍도의 간찰이다. 하홍도는 평생 벼슬하지 않은 처사이고, 무신년을 1608년으로 보면 열여섯 무렵에 쓴 편지다.",
+    "초서를 몹시 흘려 써서 일부만 읽어 냈고 1608년은 목록 연대를 따른 추정이다. 판독·번역은 사람 대조 전 초안이다."
+   ],
+   "readings": [
+    {
+     "label": "여름 문턱 인사",
+     "quote": "梅雨初晴 綠陰如天",
+     "why": "음력 4월 말 장마가 갠 풍경으로 편지를 여는 계절 인사다."
+    },
+    {
+     "label": "남쪽 하늘의 그리움",
+     "quote": "□遙望南天 悵恨益",
+     "why": "빈칸 □이 남아 있어도 멀리 있는 사람을 그리는 마음이 읽힌다."
+    },
+    {
+     "label": "어른 안부 정형",
+     "quote": "重堂上氣力康旺 □",
+     "why": "상대 집안 어른의 기력을 묻는 간찰의 정해진 형식을 보여 준다."
+    }
+   ],
+   "curator": "고문서는 결국 사람의 마음을 담은 종이라는 100편의 기획 의도를 편지 한 장으로 보여 준다. 이 편에 실린 문서는 1건이어서 이 한 장만 읽었다.",
+   "classroom": "'400년 뒤 누군가 읽을 편지를 쓴다면 첫 문장을 어떻게 쓰겠어요?'에 답해 계절 인사로 편지 첫 줄을 써 본다.",
+   "en": [
+    "On a day when the monsoon rain had just cleared, a young scholar opened his letter with green shade spreading like the sky.",
+    "The cursive is only partly legible, and dating it to 1608 follows the catalog, so the year still needs checking."
+   ],
+   "docs": [
+    "EP.100#1"
+   ]
+  },
+  "EP.101": {
+   "ep": "EP.101",
+   "title": "섬마을 훈장, 통정대부가 되다 — 제주 애월 강여규의 종이 세 장",
+   "collection": "제주 어도 진주강씨 강봉지 후손가",
+   "headline": "제주 애월의 훈장, 황제의 칙명을 받다",
+   "core": [
+    "1895년 제주향교는 강여규를 애월면 훈장(마을 글방의 선생)으로 천거했습니다. 이 천망문기(추천 문서)에서 이 편이 시작됩니다.",
+    "1899년 9월 11일 같은 날, 대한제국 황제는 칙명 두 장을 내렸습니다. 그를 정3품 통정대부로 올리고, 아내 진씨를 숙부인으로 봉했습니다."
+   ],
+   "readings": [
+    {
+     "label": "향교의 천거",
+     "quote": "己(乙?)未七月 日 涯月面訓長薦",
+     "why": "첫 글자가 己인지 乙인지 판독이 불확실합니다. 자료관 연대인 1895년 을미(乙未)를 따라 읽은 자리입니다."
+    },
+    {
+     "label": "당상관 품계",
+     "quote": "姜汝奎正三品通政大夫者",
+     "why": "교지가 아니라 황제의 '칙명'으로 내린 대한제국기 품계 문서입니다."
+    },
+    {
+     "label": "아내도 함께",
+     "quote": "孺人秦氏封淑夫人者 / 光武三年九月十一日",
+     "why": "법전에 따라 남편의 직품을 따랐습니다. 같은 날 아내의 호칭도 유인에서 숙부인으로 올라갔습니다."
+    }
+   ],
+   "curator": "변방의 섬에도 글을 가르치는 사람이 있었고, 나라가 그 이름을 기억했습니다. 종이 세 장이 이를 보여 줍니다. 판독·번역은 사람 대조 전 초안이며, 칙명 작은 글씨의 관청 이름은 불확실합니다.",
+   "classroom": "세 문서의 날짜·이름·직함을 표로 옮깁니다. 그리고 '우리 마을에서 선생님으로 불린 사람은 누구였을까'를 조사해 발표합니다.",
+   "en": [
+    "In 1895, Jeju's Confucian school put forward Kang Yeo-gyu to teach the village children of Aewol, on the island's far edge.",
+    "On a single day in 1899, two imperial decrees raised him to senior third rank and honored his wife alongside him."
+   ],
+   "docs": [
+    "EP.101#1",
+    "EP.101#2",
+    "EP.101#3"
+   ]
+  },
+  "EP.102": {
+   "ep": "EP.102",
+   "title": "\"많고 적음을 따지지 말라\" — 해남 김해김씨 아버지와 아들의 25년",
+   "collection": "해남 김해김씨",
+   "headline": "재산을 나누며 당부한 아버지, 몫만 남은 맏아들",
+   "core": [
+    "1593~1617년 해남 김해김씨 부자의 문서 3건으로, 아들의 무관 임명장(고신), 아버지의 생원 합격증(백패), 재산 분배 문서가 이어진다.",
+    "1617년 김안방은 여섯 자녀에게 재산을 나누며 많고 적음을 따지지 말라고 당부했고, 맏아들 몫은 그 아내 김씨 이름으로 적혔다."
+   ],
+   "readings": [
+    {
+     "label": "아버지의 당부",
+     "quote": "凡爲子女須體吾意 毋較多少",
+     "why": "집안이 매우 가난했다(家世甚貧)는 구절과 함께 읽으면, 자녀들이 다투지 않기를 바란 마음이 드러난다."
+    },
+    {
+     "label": "맏아들 대신 아내",
+     "quote": "一 長子銑之妻金氏衿",
+     "why": "선지 대신 아내 김씨가 몫을 받아, 선지가 이미 세상을 떠났음을 짐작하게 한다(추정)."
+    },
+    {
+     "label": "전쟁 중 받은 임명",
+     "quote": "敎守門將金銑之爲秉",
+     "why": "임진왜란 이듬해인 1593년에 병조가 김선지를 병절교위 용양위 좌부장으로 삼은 고신의 첫머리다."
+    }
+   ],
+   "curator": "메마른 행정 문서 석 장이 한 집안의 25년과 아들을 잃은 일을 드러낸다. 판독·번역은 사람이 대조하기 전의 초안이고, 허여명문 둘째 면은 판독하지 않았다.",
+   "classroom": "허여명문의 당부 구절을 함께 읽고, 내가 받고 싶은 부모의 한 줄 당부를 써서 서로 나눈다.",
+   "en": [
+    "Three documents from 1593 to 1617 follow a Gimhae Kim family in Haenam, from a son's wartime post to his father's exam success.",
+    "Dividing his estate among six children, Kim An-bang told them not to count who got more; the eldest son's share went to his wife."
+   ],
+   "docs": [
+    "EP.102#1",
+    "EP.102#2",
+    "EP.102#3"
+   ]
+  },
+  "EP.103": {
+   "ep": "EP.103",
+   "title": "\"그때 우리 군사를 먹인 이는 안 의사 한 사람뿐\" — 무신란 27년 뒤, 속오군의 호소",
+   "collection": "함안 두릉 순흥안씨",
+   "headline": "굶주린 군사를 먹인 안 의사, 27년 뒤에도 잊지 않은 병사들",
+   "core": [
+    "1728년 무신란 때 함안 속오군(양인·노비로 꾸린 지방 군대)에게 양식과 음식을 대 준 '안 생원'의 공을 알려 상을 내려 달라고 군사들이 올린 등장(여럿이 함께 올린 청원서) 2건입니다.",
+    "1755년 김립 등과 1759년 김천세 등이 올렸고, 두 문서는 순흥안씨 집안에 전합니다. 판독·번역은 사람이 대조하기 전 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "밥과 양식",
+     "quote": "一邊給料 一邊犒饋",
+     "why": "안 생원이 한편으로는 양식을 내주고 한편으로는 음식을 먹였다는, 은혜의 내용 그 자체입니다."
+    },
+    {
+     "label": "한 사람뿐",
+     "quote": "伊時爲 國家餉我軍者 杜谷安義士一人而已",
+     "why": "1755년의 '안 생원'을 1759년에는 '두곡의 안 의사'라 부르며 칭호를 높였습니다."
+    },
+    {
+     "label": "새 감사께 다시",
+     "quote": "更爲馳報于新 使道",
+     "why": "감사가 바뀌는 동안에도 호소가 되풀이되었음을 보여 줍니다."
+    }
+   ],
+   "curator": "이름 없는 병사들이 30년 가까이 한 사람의 은혜를 기억하고 거듭 관에 호소한 기록입니다. 이 집안에는 이런 등장·의송이 12건 전합니다. 다만 원님 처분의 흘림 글씨와 군사 이름 일부는 아직 읽기가 불확실합니다.",
+   "classroom": "두 문서에서 '안 생원'이 '안 의사'로 바뀐 대목을 찾아보고, 오래 잊지 못한 고마움을 담아 청원서를 직접 써 봅니다.",
+   "en": [
+    "Nearly thirty years after the 1728 Musin Rebellion, local soldiers in Haman still remembered the man who fed them when they were starving.",
+    "In 1755 and again in 1759, they petitioned the magistrate to report his deeds to higher officials so he could be honored."
+   ],
+   "docs": [
+    "EP.103#1",
+    "EP.103#2"
+   ]
+  },
+  "EP.104": {
+   "ep": "EP.104",
+   "title": "\"어버이를 사랑함을 효라 한다\" — 세상을 떠난 지 300년, 갈천 임훈이 받은 이름",
+   "collection": "거창 은진임씨",
+   "headline": "300년 뒤 나라가 내린 이름, 효간",
+   "core": [
+    "거창 은진임씨 문중에 전하는 교지 2장으로, 갈천 임훈(1500–1584)이 세상을 떠난 뒤 받은 벼슬과 시호를 보여 준다.",
+    "1859년에는 이조참판으로 높여 주었고, 1885년에는 '효간(孝簡)'이라는 시호를 내렸다. 판독과 번역은 아직 사람이 대조하지 않은 초안이다."
+   ],
+   "readings": [
+    {
+     "label": "죽은 뒤 높인 벼슬",
+     "quote": "通政大夫掌隷院判決事林薰贈嘉善大夫吏曹參判",
+     "why": "'贈' 앞은 살아서 지낸 벼슬이고, 뒤는 죽은 뒤에 높여 준 벼슬이다."
+    },
+    {
+     "label": "추증한 까닭",
+     "quote": "淵源學問卓異 贈職事承",
+     "why": "'학문의 연원이 뛰어나다'는 임금의 말을 받들어 벼슬을 높였다고 적었다."
+    },
+    {
+     "label": "시호의 뜻풀이",
+     "quote": "慈惠愛親曰孝 一德不懈曰簡",
+     "why": "어버이를 사랑함을 효라 하고, 한결같은 덕으로 게으르지 않음을 간이라 한다."
+    }
+   ],
+   "curator": "한 사람의 삶을 나라가 다시 평가하기까지 300년 가까이 걸렸고, 그 결론이 '어버이를 사랑했다'였다. 두 교지를 나란히 걸면 벼슬이 참판에서 판서로 오른 과정이 한눈에 보인다.",
+   "classroom": "시호 뜻풀이를 함께 읽은 뒤, 존경하는 사람의 삶을 두 글자 이름과 그 뜻풀이로 지어 보는 활동.",
+   "en": [
+    "Lim Hun had been dead for nearly three centuries when the court finally honored him, first with a promotion and then with a new name.",
+    "The name Hyogan was explained in small script on the decree: Hyo meant loving one's parents, and Gan meant virtue that never slackened."
+   ],
+   "docs": [
+    "EP.104#1",
+    "EP.104#2"
+   ]
+  },
+  "EP.105": {
+   "ep": "EP.105",
+   "title": "짚신 1,000켤레와 소 한 마리 — 1894년 5월, 낙안군수 신병우의 단자",
+   "collection": "거창 거창신씨",
+   "headline": "붓 들던 관리가 센 짚신 1,000켤레 — 1894년의 두 줄",
+   "core": [
+    "1884년 홍문관 부수찬 교지를 받은 신병우는 1894년 5월 낙안군수가 되어 초토영에 군수품 목록인 단자를 올렸습니다.",
+    "목록에는 큰 소 한 마리와 짚신 1,000켤레만 적혀 있습니다. 초토영은 동학농민군을 진압하던 군영으로 추정되며, 판독은 아직 사람이 검토하지 않았습니다."
+   ],
+   "readings": [
+    {
+     "label": "보낸 물목 두 줄",
+     "quote": "軍需大牛壹隻 草鞋壹千部",
+     "why": "짚신 1,000켤레라는 숫자 뒤에는 그것을 엮은 고을 사람들이 있습니다."
+    },
+    {
+     "label": "날짜와 서명",
+     "quote": "甲午五月初十日 樂安郡守愼炳佑",
+     "why": "1894년 5월 10일에 군수가 직접 이름과 도장으로 보낸 물건을 증언합니다."
+    },
+    {
+     "label": "10년 전 임명장",
+     "quote": "愼炳佑爲通訓大夫行弘文館副修撰",
+     "why": "학문과 문장을 맡던 관리가 10년 뒤에는 군수품을 세는 자리에 서 있었습니다."
+    }
+   ],
+   "curator": "두 줄짜리 단자는 큰 역사가 목록으로도 남는다는 것을 보여 줍니다. 같은 인물의 1884년 고신과 나란히 걸어 한 관리의 10년을 읽게 합니다.",
+   "classroom": "단자의 물목을 현대어로 옮겨 보고, 짚신을 엮은 사람들과 반대편에 섰던 사람들의 기록은 어디 있을지 토론합니다.",
+   "en": [
+    "In May 1894, Nagan magistrate Shin Byeong-u sent a military camp just two lines: one large ox, 1,000 pairs of straw sandals.",
+    "A decade earlier he was appointed a royal scholar-official; now the same hand was counting shoes for soldiers."
+   ],
+   "docs": [
+    "EP.105#1",
+    "EP.105#2"
+   ]
+  },
+  "EP.116": {
+   "ep": "EP.116",
+   "title": "같은 날, 두 장의 합격증 — 부여 함양박씨 집안의 백패와 홍패",
+   "collection": "부여 은산 함양박씨 구당 박세영 종가",
+   "headline": "같은 날 두 장, 그리고 6년 뒤 붉은 종이",
+   "core": [
+    "부여 함양박씨 종가에 1612~1675년 합격증 5장이 전합니다. 백패는 소과, 홍패는 대과 합격증입니다.",
+    "1612년 박유공은 하루에 생원·진사 두 시험에 붙었습니다. 1669년 같은 날 백패를 받은 박경후는 1675년 문과 홍패도 받았습니다."
+   ],
+   "readings": [
+    {
+     "label": "한 사람, 두 시험",
+     "quote": "幼學朴由恭進士三等第五十九人入格者",
+     "why": "같은 날짜의 생원 백패와 짝을 이뤄 두 시험에 모두 붙었음(양시)을 보여 줍니다."
+    },
+    {
+     "label": "57년 뒤 같은 날",
+     "quote": "幼學朴慶承進士二等第二人",
+     "why": "박경후 생원 백패와 날짜(康熙八年五月十一日)가 같습니다."
+    },
+    {
+     "label": "유학에서 통덕랑",
+     "quote": "通德郞朴慶後文科丙科",
+     "why": "6년 전 '유학'이던 박경후가 정5품 통덕랑으로 적혀 있습니다."
+    }
+   ],
+   "curator": "짧은 정형 문서 다섯 장이 한 집안의 두 세대와 '같은 날'을 보여 줍니다. 흰 종이와 붉은 종이를 나란히 걸면 소과에서 대과로 가는 길이 한눈에 보입니다.",
+   "classroom": "다섯 장의 날짜·등수·신분 칭호를 표로 옮겨 적고, 같은 날짜와 달라진 칭호를 찾아보게 합니다.",
+   "en": [
+    "Five exam certificates from one Buyeo family: white ones for the lower exams, a red one for the higher civil exam.",
+    "Two relatives passed on the same day in 1669, and one of them went on to earn the red certificate six years later."
+   ],
+   "docs": [
+    "EP.116#1",
+    "EP.116#2",
+    "EP.116#3",
+    "EP.116#4",
+    "EP.116#5"
+   ]
+  },
+  "EP.124": {
+   "ep": "EP.124",
+   "title": "붉은 종이 여섯 장 — 제주 애월 한 집안의 무과 64년",
+   "collection": "제주 애월 김해김씨 김희주 후손가",
+   "headline": "제주 애월 한 집안, 64년 동안 받은 무과 홍패 여섯 장",
+   "core": [
+    "홍패는 과거 합격 증서입니다. 1815년부터 1879년까지 제주 애월 김해김씨 집안 사람 여섯 명이 무과에 합격하고 받은 홍패가 전합니다.",
+    "여섯 장 모두 또박또박 쓴 글씨(정서)라 읽기는 쉬운 편입니다. 다만 판독은 아직 사람 대조를 거치지 않은 초안이고, 여섯 사람이 서로 어떤 관계인지도 확인하지 않았습니다."
+   ],
+   "readings": [
+    {
+     "label": "관직 없는 한량",
+     "quote": "閑良金鍾輨武科丙科",
+     "why": "관직 없이 무예를 닦던 한량이 무과에 합격해 벼슬길에 나섰음을 보여 줍니다."
+    },
+    {
+     "label": "확인할 등수",
+     "quote": "第八十七人及第出身者",
+     "why": "'十'이 '廿'에 가까운 모양이어서 87등으로 읽었지만 원문 대조가 필요합니다."
+    },
+    {
+     "label": "64년 뒤 보랏빛 종이",
+     "quote": "光緖五年六月 日",
+     "why": "1879년 홍패는 종이가 보랏빛으로 남았는데, 그 까닭은 확인하지 못했습니다."
+    }
+   ],
+   "curator": "섬의 한 집안이 대를 이어 같은 길을 걸었다는 것을 여섯 장의 붉은 종이가 보여 줍니다. 김계병과 김의병이 같은 돌림자 '柄'을 쓰지만, 가계 관계는 데이터로 확인되지 않아 열린 질문으로 남깁니다.",
+   "classroom": "여섯 장의 홍패에서 연호·이름·등수를 찾아 연표를 만들고, 한 집안이 왜 같은 길을 골랐을지 토론합니다.",
+   "en": [
+    "Over 64 years, six members of one Kim family from Aewol, Jeju, passed the military exam and kept their red certificates.",
+    "The last sheet, from 1879, has faded to purple, and no one has yet confirmed whether the color changed over time."
+   ],
+   "docs": [
+    "EP.124#1",
+    "EP.124#4",
+    "EP.124#6"
+   ]
+  },
+  "EP.125": {
+   "ep": "EP.125",
+   "title": "\"말 열 필을 바쳐 목장을 채우겠습니다\" — 국마장 안에 선산을 얻은 제주 강씨 집안",
+   "collection": "제주 조천 곡산강씨 강이진 후손가",
+   "headline": "말 열 필을 내고 나라 목장 안에 선산을 얻다",
+   "core": [
+    "1863~1888년 제주 곡산강씨 집안 문서 6건입니다. 군 직책 임명장과 목장 안 선산을 둘러싼 청원서·확인서가 함께 있습니다.",
+    "목장은 나라 땅이라 마음대로 쓸 수 없었습니다. 그래서 집안은 말 열 필을 바치겠다고 했고, 1888년 제주 목사는 묘 자리를 영영 떼어 준다는 입안(관청 확인서)을 내주었습니다."
+   ],
+   "readings": [
+    {
+     "label": "목장 안 선산",
+     "quote": "矣上典爲先占山於二所□場內",
+     "why": "묘 자리가 '이소' 목장 안에 있다고 밝힙니다. 흐려서 못 읽은 목장 이름 한 글자는 □로 남겼습니다."
+    },
+    {
+     "label": "말로 치른 값",
+     "quote": "係是公土 私難擅便 故代納于十匹馬 以補本場國畜",
+     "why": "나라 땅이라 마음대로 쓸 수 없으니 말 열 필로 나라 말을 채우겠다는 이 편의 핵심입니다."
+    },
+    {
+     "label": "영영 떼어 줌",
+     "quote": "此(?)場內占山處 永爲劃給 植松禁養之意",
+     "why": "목사가 묘 자리를 영구히 떼어 주고 소나무를 길러 지키게 했다는 결론입니다. (?) 표시는 불확실한 판독입니다."
+    }
+   ],
+   "curator": "조상의 땅을 지키는 데도 섬의 셈법이 있었다는 점을 문서 세 장이 차례로 보여 줍니다. 땅값을 말로 치른 일은 말의 섬 제주에서만 볼 수 있는 장면입니다.",
+   "classroom": "소지(청원서)의 사방 경계를 보고 목장과 선산의 지도를 그린 뒤, 말 열 필이라는 값이 공평했는지 토론합니다.",
+   "en": [
+    "In 1888 a family on Jeju asked to keep its ancestral graves inside a state horse ranch and offered ten horses in return.",
+    "The magistrate agreed and granted the plot permanently. On Jeju, horses could serve as currency even for land."
+   ],
+   "docs": [
+    "EP.125#1",
+    "EP.125#4",
+    "EP.125#5"
+   ]
+  },
+  "EP.129": {
+   "ep": "EP.129",
+   "title": "\"속히 역마를 타고 올라오라\" — 제주에서 사헌부 장령이 된 강봉서와, 일흔다섯 아버지의 품계",
+   "collection": "제주 어도 진주강씨 강수황 후손가",
+   "headline": "제주 선비의 벼슬길, 일흔다섯 아버지의 품계까지 높이다",
+   "core": [
+    "제주 어도 진주강씨 집안에 전하는 문서 6건(1777~1808)으로, 강봉서가 성균관 학유에서 사헌부 장령까지 오른 길을 보여 줍니다.",
+    "1793년 고신은 장령 강봉서의 일흔다섯 아버지 강시양에게 법전에 따라 통정대부 품계를 내린 문서입니다."
+   ],
+   "readings": [
+    {
+     "label": "역마로 올라오라",
+     "quote": "今以爾爲司憲府掌令爾其斯速乘馹上來",
+     "why": "1808년 유지입니다. 지방에 있던 강봉서를 서울 관직으로 부르며 역마를 내준 대목입니다."
+    },
+    {
+     "label": "아버지의 품계",
+     "quote": "年七十五侍從臣司憲府掌令姜鳳瑞父依法典加資事",
+     "why": "아들이 시종신이어서 늙은 아버지의 품계를 올렸다는, 품계를 내린 까닭이 적힌 작은 글씨입니다."
+    },
+    {
+     "label": "첫 벼슬",
+     "quote": "姜鳳瑞爲朝奉大夫行成均館學諭者",
+     "why": "1777년의 첫 고신입니다. 품계가 관직보다 높아 관직 앞에 '행(行)'을 붙였습니다."
+    }
+   ],
+   "curator": "섬에서 시작한 벼슬길이 나라의 한가운데에 닿았고, 그 길이 아버지의 이름까지 높였음을 정서로 쓴 문서 6장이 보여 줍니다. 판독은 사람 대조 전 초안이며, 승지 이름과 겉봉 첫 글자는 흐립니다.",
+   "classroom": "고신 4장과 유지 2장을 연도순으로 놓고 강봉서의 관직과 아버지의 품계를 연표로 그려 봅니다.",
+   "en": [
+    "Six documents kept by a Jeju family trace how Kang Bong-seo rose from a junior post at the royal academy to the office of censor.",
+    "In 1793, his father Kang Si-yang, then 75, was promoted in rank under the law simply because his son served close to the king."
+   ],
+   "docs": [
+    "EP.129#1",
+    "EP.129#4",
+    "EP.129#5"
+   ]
+  },
+  "EP.131": {
+   "ep": "EP.131",
+   "title": "\"해유에 흠이 없다\" — 391등 기병의 집안에서 정의 고을 원님이 나오기까지",
+   "collection": "제주 조천 곡산강씨 강만식 후손가",
+   "headline": "391등 마병의 홍패에서 '해유에 흠이 없다'까지",
+   "core": [
+    "제주 조천 곡산강씨 집안에 전하는 1845~1879년 문서 6건입니다. 홍패(과거 합격 증서), 고신(임명장), 추증교지, 해유관이 이어집니다.",
+    "강만식은 마병으로 391등, 강우진은 한량으로 64등에 급제했습니다. 두 사람의 관계는 아직 확인하지 않았고, 판독은 사람 대조 전 초안입니다."
+   ],
+   "readings": [
+    {
+     "label": "391등 마병",
+     "quote": "馬兵康萬埴武科丙科第三百九十一人及第出身者",
+     "why": "조선 후기 무과는 한 번에 수백 명을 뽑았습니다. 강만식은 이미 기병인 채로 급제했습니다."
+    },
+    {
+     "label": "정의 고을 군직",
+     "quote": "康祐鎭爲兼濟州鎭管旌義兵馬同僉節制使者",
+     "why": "수령이 군사 직함을 함께 맡았음을 보여 주는 1876년 고신입니다."
+    },
+    {
+     "label": "해유무탈",
+     "quote": "前旌義郡守康祐鎭 等內 解由無頉成出爲去乎",
+     "why": "맡은 장부를 넘기고 호조의 검사를 통과해야 다음 벼슬에 나아갈 수 있었습니다."
+    }
+   ],
+   "curator": "벼슬은 오르는 것만큼 깨끗하게 내려오는 것도 기록되었습니다. 임명장 옆에 해유관을 걸어 공직의 시작과 끝을 함께 보여 줍니다.",
+   "classroom": "6건을 연도순으로 늘어놓고, 수령이 물러날 때 넘긴 곡식·돈·물품 장부를 모둠별로 꾸며 해유 검사를 해 봅니다.",
+   "en": [
+    "Six papers from a Jeju family, dated 1845 to 1879, follow a cavalryman ranked 391st in the military exam and a later magistrate of Jeongui.",
+    "The highlight is an 1879 notice from the Ministry of Revenue stating his handover had no faults, proof that he left office with clean books."
+   ],
+   "docs": [
+    "EP.131#1",
+    "EP.131#3",
+    "EP.131#5",
+    "EP.131#6"
+   ]
+  }
+ }
+}

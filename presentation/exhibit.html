@@ -93,6 +93,24 @@ main{padding:18px 20px 80px;min-width:0}
 .quiz .ex b{color:#b9d3a6}
 .quiz .hint{font-size:12px;color:#8d9a7e}
 .glb{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;color:#e8c98a;background:#241d13;border:1px solid #4a3c22;border-radius:13px;padding:3px 10px;cursor:pointer;margin-top:4px}
+/* ⑥ 심층 큐레이션 — 12-07 (opus55_epdeck.json) */
+.dpd{border:1px solid #3d4a44;border-radius:10px;background:#161d1a;margin-top:6px}
+.dpd>summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;padding:9px 11px;min-height:44px;font-size:12.5px;color:#bfe3d6}
+.dpd>summary::-webkit-details-marker{display:none}
+.dpd>summary:after{content:"▾";margin-left:auto;color:#7fb5a2;font-size:11px}
+.dpd[open]>summary:after{content:"▴"}
+.dpd>summary:hover{background:#1c2521}
+.dpd .dpd-badge{font-family:var(--mono,monospace);font-size:10.5px;color:#0f1a16;background:#8acdbb;border-radius:999px;padding:1px 8px}
+.dpd .dpd-in{padding:2px 11px 11px;border-top:1px dashed #34433d}
+.dpd .dpd-hl{margin:8px 0 4px;font-family:'Noto Serif KR',serif;font-size:15px;line-height:1.5;color:#f2e8d5}
+.dpd .dpd-core{margin:0 0 6px;font-size:13px;line-height:1.72;color:#cfd8c8}
+.dpd .dpd-r{margin:6px 0 0;padding-left:9px;border-left:2px solid #3f5a50;font-size:12.5px;line-height:1.7}
+.dpd .dpd-r b{color:#e8c98a;font-weight:600}
+.dpd .dpd-r .q{font-family:'Noto Serif KR',serif;color:#f2e8d5;margin:2px 0;display:block}
+.dpd .dpd-r .w{color:#a9b6a2}
+.dpd .dpd-x{margin:6px 0 0;font-size:12.5px;line-height:1.7;color:#cfd8c8}
+.dpd .dpd-x .k{color:#8acdbb;font-family:var(--mono,monospace);font-size:10.5px;margin-right:5px}
+.dpd .dpd-en{margin:6px 0 0;font-size:12px;line-height:1.7;color:#9db0a4;font-style:italic}
 .glb:hover{border-color:var(--gold)}
 .glbox{display:none}
 .glbox.on{display:block;margin-top:6px;border:1px solid #4a3c22;border-radius:10px;background:#1e1911;padding:9px 11px}
@@ -460,6 +478,7 @@ footer .fbot a{color:#b9ae95}
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var DOC = null, EN = null, CO = null, docIdx = {}, enIdx = {};
   var EDU = null, GLOS = null, REPO = null, DIST = null, DIST_TRIED = false;
+  var DEEPE = null;
   var state = { lang: 'ko', tag: null, q: '', course: null, open: {}, mode: 'visit', holder: null, gq: '', gkind: null,
     favs: {}, ws: { open: false, scope: 'view', n: 3, course: null } };
 
@@ -535,8 +554,22 @@ footer .fbot a{color:#b9ae95}
     return h;
   }
 
-  function cardHtml(ep) {
-    var it = DOC.episodes[ep] || {}, en = (EN.episodes || {})[ep];
+  function epdeckHtml(ep) {
+    var x = (DEEPE && DEEPE.episodes) ? DEEPE.episodes[ep] : null;
+    if (!x) return '';
+    var h = '<details class="dpd" data-epdeck="' + esc(ep) + '"><summary><span class="dpd-badge">⑥ 6차</span><span>심층 큐레이션 · 2026-12-07 — 원문 인용 ' + ((x.readings || []).length) + '곳</span></summary><div class="dpd-in">';
+    if (x.headline) h += '<p class="dpd-hl">' + esc(x.headline) + '</p>';
+    (x.core || []).forEach(function (c) { h += '<p class="dpd-core">' + esc(c) + '</p>'; });
+    (x.readings || []).forEach(function (r) {
+      h += '<div class="dpd-r"><b>' + esc(r.label || '') + '</b><span class="q">' + esc(r.quote || '') + '</span><span class="w">' + esc(r.why || '') + '</span></div>';
+    });
+    if (x.curator) h += '<p class="dpd-x"><span class="k">학예사</span>' + esc(x.curator) + '</p>';
+    if (x.classroom) h += '<p class="dpd-x"><span class="k">수업</span>' + esc(x.classroom) + '</p>';
+    if (x.en && x.en.length) h += '<p class="dpd-en" lang="en">' + x.en.map(function (s) { return esc(s); }).join(' ') + '</p>';
+    return h + '</div></details>';
+  }
+
+  function cardHtml(ep) {    var it = DOC.episodes[ep] || {}, en = (EN.episodes || {})[ep];
     var ds = docsOf(ep, state.tag);
     if (!ds.length) return '';
     var open = state.open[ep] || state.tag;
@@ -559,6 +592,7 @@ footer .fbot a{color:#b9ae95}
       h += '<p class="cap" style="margin-top:6px">Document notes below stay in Korean (draft, unreviewed).</p></div>';
     }
     if (state.mode === 'class') h += eduHtml(ep);
+    h += epdeckHtml(ep);
     h += docHtml(ds[0], 1);
     if (ds.length > 1) {
       h += '<div class="docs">' + ds.slice(1).map(function (id, i) { return docHtml(id, i + 2); }).join('') + '</div>';
@@ -2073,10 +2107,11 @@ footer .fbot a{color:#b9ae95}
     Promise.all([
       getJSON('data/opus55_docent.json?v=20261205c'), getJSON('data/opus55_en.json?v=20261205c'), getJSON('data/opus55_courses.json?v=20261205c'),
       getJSON('data/opus55_edu.json?v=20261205c'), getJSON('data/opus55_repos.json?v=20261205c'), getJSON('data/opus55_glossary.json?v=20261205c'),
-      getJSON('data/opus55_distribution.json?v=20261205d')
+      getJSON('data/opus55_distribution.json?v=20261205d'), getJSON('data/opus55_epdeck.json?v=20261207a')
     ]).then(function (res) {
       DOC = res[0]; EN = res[1] || { episodes: {} }; CO = res[2] || { courses: [] };
       EDU = res[3] || null; REPO = res[4] || null; GLOS = res[5] || null; DIST = res[6] || null; DIST_TRIED = true;
+      DEEPE = res[7] || null;
       if (!DOC || !DOC.documents) {
         $('counts').textContent = '해설 데이터를 불러오지 못했습니다';
         $('grid').innerHTML = '<p class="empty">data/opus55_docent.json을 불러오지 못했습니다. <a href="data/opus55_docent.json">JSON으로 보기</a></p>';

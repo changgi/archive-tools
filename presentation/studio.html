@@ -692,6 +692,27 @@ body.tour-on{padding-top:76px}
 .ox-cc{margin:0 0 6px;padding-left:15px;font-size:12px;line-height:1.75;color:var(--paper-2)}
 .ox-cc li{margin:0 0 4px}
 .ox-cav{font-size:11.5px;color:rgba(224,180,120,.86);line-height:1.7;border-top:1px dotted rgba(224,180,120,.25);padding-top:6px;margin-top:8px}
+/* ⑥ 심층 교차검증 — 12-07 */
+.dp{margin:10px 0 0;border-top:1px dashed rgba(138,205,187,.24);padding-top:8px}
+.dp h4{margin:2px 0 6px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--jade);font-weight:600}
+.dp-sum{font-size:11.5px;line-height:1.7;color:var(--muted);margin:0 0 8px}
+.dp-run{margin:8px 0 0;padding:8px 10px;border:1px solid rgba(138,205,187,.22);border-radius:8px;background:rgba(138,205,187,.045)}
+.dp-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11.5px;color:var(--paper)}
+.dp-h b{font-family:var(--mono);font-weight:600;color:#C7F3E6}
+.dp-v{font-family:var(--mono);font-size:10.5px;border-radius:999px;padding:1px 8px;border:1px solid;white-space:nowrap}
+.dp-v.adopt{color:#C7F3E6;border-color:rgba(138,205,187,.7);background:rgba(138,205,187,.14)}
+.dp-v.hold{color:#F4D8A6;border-color:rgba(224,180,120,.6);background:rgba(224,180,120,.12)}
+.dp-v.open{color:var(--muted);border-color:rgba(200,200,200,.35);background:rgba(200,200,200,.07)}
+.dp-q{margin:5px 0 6px;font-family:var(--serif);font-size:14px;line-height:1.7;color:var(--paper)}
+.dp-g{margin:0 0 4px;font-size:12px;line-height:1.65;color:var(--paper-2)}
+.dp-g .k{display:inline-block;min-width:74px;color:var(--jade);font-family:var(--mono);font-size:10.5px}
+.dp-e{margin:4px 0 0;padding-left:0;list-style:none}
+.dp-e li{margin:0 0 4px;padding-left:9px;border-left:2px solid rgba(138,205,187,.3);font-size:11.5px;line-height:1.6;color:var(--muted)}
+.dp-e li .ch{color:var(--jade);font-family:var(--mono);font-size:10.5px;margin-right:5px}
+.dp-e li .unv{color:rgba(224,180,120,.8);font-size:10px;margin-left:4px}
+.dp-lim{margin:4px 0 0;font-size:11px;line-height:1.6;color:rgba(224,180,120,.82)}
+.dp-2{margin:6px 0 0;padding-top:5px;border-top:1px dotted rgba(138,205,187,.22);font-size:11.5px;line-height:1.6;color:var(--paper-2)}
+.dp-2 .k{color:var(--gold-l);font-family:var(--mono);font-size:10.5px}
 .ox-jump{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--jade);border:1px solid rgba(138,205,187,.32);
   border-radius:999px;padding:3px 9px;background:rgba(138,205,187,.07);margin-left:auto}
 .ox-jump:hover{color:#C7F3E6;border-color:var(--jade)}
@@ -4016,7 +4037,7 @@ Accept: application/json, text/event-stream
   };
 
   // ── 🤖 Claude Opus 5.5 심층 해설 — presentation/data/opus55_*.json (정적, 서버 대기 0) ──
-  var OPUSDATA = null, OPUSDOCS = null, opusDocReq = null, opusSorted = [];
+  var OPUSDATA = null, OPUSDOCS = null, opusDocReq = null, opusSorted = [], DEEPD = null, deepReq = null;
   function opusOrd(k) { var m = /(\d+)/.exec(k || ''); return m ? parseInt(m[1], 10) : 0; }
   function opusEpOf(id) { var m = /^(EP\.\d+)#/.exec(id || ''); return m ? m[1] : ''; }
   function opusGetJSON(url) {
@@ -4088,15 +4109,45 @@ Accept: application/json, text/event-stream
   }
   function opusDocDetail(did) {
     var body = $('opusDocBody'); if (!body || !did) return;
-    if (OPUSDOCS) { body.innerHTML = opusDocHtml(did); return; }
-    body.innerHTML = '<p class="empty">Opus 5.5 교차 검증 270건을 불러오는 중…</p>';
-    if (!opusDocReq) opusDocReq = opusGetJSON('data/opus55_documents.json').then(function (j) { OPUSDOCS = j; });
-    opusDocReq.then(function () { body.innerHTML = opusDocHtml(did); });
+    if (OPUSDOCS && DEEPD) { body.innerHTML = opusDocHtml(did); return; }
+    body.innerHTML = '<p class="empty">Opus 5.5 교차 검증과 심층 검증을 불러오는 중…</p>';
+    if (!opusDocReq) opusDocReq = opusGetJSON('data/opus55_documents.json?v=20261205c').then(function (j) { OPUSDOCS = j; });
+    if (!deepReq) deepReq = opusGetJSON('data/opus55_lacuna_deep.json?v=20261207a').then(function (j) { DEEPD = j; });
+    Promise.all([opusDocReq, deepReq]).then(function () { body.innerHTML = opusDocHtml(did); });
+  }
+  function deepHtml(did) {
+    var x = (DEEPD && DEEPD.documents) ? DEEPD.documents[did] : null;
+    if (!x) return '';
+    var VK = { '채택': 'adopt', '유보': 'hold', '미해결': 'open' };
+    var h = '<div class="dp"><h4>⑥ 심층 교차검증 · 2026-12-07 — □ ' + (x.runs || []).length + '자리</h4>';
+    h += '<p class="dp-sum">자리마다 1차 가설과 <b>기각한 반대 가설</b>, <b>행·글자 위치</b>, 엔진 후보 대조를 붙였습니다. 근거가 서지 않는 자리는 미해결로 두었습니다.</p>';
+    (x.runs || []).forEach(function (r, ri) {
+      if (ri >= 10) return;
+      var pk = VK[r.verdict] || 'open';
+      var tag = r.verdict + (r.primary && r.primary.char ? ' · ' + r.primary.char + ' ' + Number(r.primary.confidence).toFixed(2) : '');
+      h += '<div class="dp-run"><div class="dp-h"><b>' + r.line + '줄 ' + r.col + '자' + (r.span > 1 ? ' · ' + r.span + '자' : '') + '</b><span class="dp-v ' + pk + '">' + esc(tag) + '</span></div>';
+      if (r.quote) h += '<p class="dp-q">' + esc(r.quote) + '</p>';
+      if (r.primary && r.primary.why) h += '<div class="dp-g"><span class="k">1차 가설</span>' + esc(r.primary.why) + '</div>';
+      if (r.counter && (r.counter.char || r.counter.why_rejected)) h += '<div class="dp-g"><span class="k">반대 가설</span>' + (r.counter.char ? '<b>' + esc(r.counter.char) + '</b> — ' : '') + esc(r.counter.why_rejected) + '</div>';
+      if (r.engine && ((r.engine.candidates || []).length || r.engine.reason)) {
+        var cs = (r.engine.candidates || []).map(function (c) { return c.char + '(' + c.level + ' ' + Number(c.conf).toFixed(2) + ')'; }).join(' · ');
+        h += '<div class="dp-g"><span class="k">엔진 후보</span>' + esc(cs || ('없음 — ' + (r.engine.reason || ''))) + '</div>';
+      }
+      if (r.evidence && r.evidence.length) {
+        h += '<ul class="dp-e">' + r.evidence.map(function (e) {
+          return '<li><span class="ch">' + esc(e.channel || '') + '</span>「' + esc(e.quote || '') + '」 ' + esc(e.note || '') + (e.verified ? '' : '<span class="unv">원문 대조 미확인</span>') + '</li>';
+        }).join('') + '</ul>';
+      }
+      if (r.limit) h += '<p class="dp-lim">한계 · ' + esc(r.limit) + '</p>';
+      if (r.second_pass) h += '<div class="dp-2"><span class="k">2차 재검토</span> ' + esc(r.second_pass.verdict) + (r.second_pass.char ? ' · ' + esc(r.second_pass.char) : '') + (r.second_pass.why_unresolved ? ' — ' + esc(r.second_pass.why_unresolved) : '') + (r.second_pass.next_check ? '<br><span class="k">다음 확인</span> ' + esc(r.second_pass.next_check) : '') + '</div>';
+      h += '</div>';
+    });
+    if ((x.runs || []).length > 10) h += '<p class="dp-sum" style="margin-top:8px">…[] ' + (x.runs.length - 10) + '자리 더 있습니다 — 전체는 <a href="data/opus55_lacuna_deep.json">JSON</a>에 있습니다.</p>';
+    return h + '</div>';
   }
   function opusDocHtml(did) {
-    if (!OPUSDOCS || !OPUSDOCS.documents) return '<p class="empty">교차 검증 데이터를 불러오지 못했습니다 — <a href="data/opus55_documents.json">JSON으로 보기</a></p>';
-    var x = OPUSDOCS.documents[did];
-    if (!x) return '<p class="empty">이 문서(<b>' + esc(did) + '</b>)는 Opus 5.5 교차 검증 270건에 들지 않습니다 — 대상은 □가 있는 문서 188건과 편별 대표 문서 82건입니다. 위 3줄 해설은 이 문서가 든 편의 것입니다.</p>';
+    if (!OPUSDOCS || !OPUSDOCS.documents) return '<p class="empty">교차 검증 데이터를 불러오지 못했습니다 — <a href="data/opus55_documents.json">JSON으로 보기</a></p>';    var x = OPUSDOCS.documents[did];
+    if (!x) return '<p class="empty">이 문서(<b>' + esc(did) + '</b>)는 Opus 5.5 교차 검증 270건에 들지 않습니다 — 대상은 □가 있는 문서 188건과 편별 대표 문서 82건입니다. 위 3줄 해설은 이 문서가 든 편의 것입니다.</p>' + deepHtml(did);
     var h = '';
     if (x.title) h += '<p><b>' + esc(x.title) + '</b>' + (x.year ? ' · ' + esc(String(x.year)) : '') + (x.type ? ' · ' + esc(x.type) : '') + '</p>';
     if (x.context) h += '<h4>문맥</h4><p>' + esc(x.context) + '</p>';
@@ -4113,6 +4164,7 @@ Accept: application/json, text/event-stream
     if (x.cross_checks && x.cross_checks.length) h += '<h4>코퍼스 교차 확인</h4><ul class="ox-cc">' + x.cross_checks.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>';
     if (x.modern) h += '<h4>현대어</h4><p>' + esc(x.modern) + '</p>';
     if (x.caveat) h += '<div class="ox-cav">' + esc(x.caveat) + '</div>';
+    h += deepHtml(did);
     return h;
   }
   window.AT_OPUS = { render: renderOpus, data: function () { return OPUSDATA; } };
