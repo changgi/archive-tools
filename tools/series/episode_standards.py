@@ -3,7 +3,6 @@
 #   SERIES_REPO=<저장소> python3 tools/series/episode_standards.py            # 적용(여러 번 돌려도 같은 결과)
 #   SERIES_REPO=<저장소> python3 tools/series/episode_standards.py --check    # 바뀔 것이 있는지만 확인(CI)
 #   SERIES_REPO=<저장소> python3 tools/series/episode_standards.py --only anjeongbok,gwangju
-#   SERIES_REPO=<저장소> python3 tools/series/episode_standards.py --stats    # 쪽별 적용 결과만 출력
 #
 # 왜 생성기(studio.py)만 고치지 않고 여기서 한 번에 하나:
 #   · 203편은 이미 만들어진 결과물이고, 다시 만들려면 편마다 원본 이미지·작업 폴더(저장소 밖)가 필요하다.
@@ -23,7 +22,6 @@
 #   · canonical · theme-color · apple-touch-icon · og/twitter 절대 URL(정본 도메인)
 import _paths as P
 import base64
-import glob
 import os
 import re
 import struct
@@ -276,7 +274,6 @@ def episodes(only=None):
 
 def main():
     check = '--check' in sys.argv
-    stats = '--stats' in sys.argv
     only = None
     for a in sys.argv[1:]:
         if a.startswith('--only='):
