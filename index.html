@@ -11,7 +11,7 @@
 html{touch-action:manipulation;overflow-x:clip}
 body{overflow-x:clip}
 :focus-visible{outline:2px solid #C08B4C;outline-offset:3px}
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="고문서 한 장">
@@ -42,12 +42,14 @@ p.lead{color:#d5cab4;font-size:16px;margin:.6em 0 0}
 ul{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:10px}
 li a{display:block;padding:14px 18px;border:1px solid #4a3e2c;border-radius:10px;background:#221c14;color:var(--paper);text-decoration:none;transition:border-color .2s,background .2s}
 li a:hover,li a:focus-visible{border-color:var(--gold);background:#2c251b}
-li b{display:block;font-size:15px}
+li b,li h3{display:block;font-size:15px;font-weight:600;margin:0}
+.listhead{font-family:'Noto Serif KR',serif;font-size:18px;font-weight:400;color:#e6d9bd;margin:30px 0 10px;letter-spacing:.01em}
 li span{display:block;font-size:12.5px;color:var(--dim);margin-top:2px}
 .now{font-size:13px;color:#bfb39b;margin:26px 0 0}
+.now a{display:inline-flex;align-items:center;min-height:44px}
 footer{margin-top:44px;padding-top:20px;border-top:1px solid #4a3e2c;display:grid;gap:8px;font-size:12.5px;color:#b5a992}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
-footer a{color:#d8c7a4;text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+footer a{color:#d8c7a4;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 footer a:hover,footer a:focus-visible{color:var(--gold);text-decoration:underline}
 footer p{margin:0;line-height:1.7}
 a{color:var(--gold)}
@@ -61,11 +63,12 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
   <p class="k">ARCHIVE TOOLS · CHANGGI</p>
   <h1>「고문서 한 장」<br><em>200편</em>의 기록 이야기</h1>
   <p class="lead">원문으로 읽는 기록 이야기 — 갤러리 · 3D 전시관 · MCP 서버.</p>
+  <h2 class="listhead">바로 가는 길</h2>
   <ul>
-    <li><a href="examples/"><b>갤러리 — 「고문서 한 장」 200편</b><span>문서 726건 · 소장처 131곳 · 판독 · 번역 · 해제 · 전시 · 활동지 · 카드뉴스</span></a></li>
-    <li><a href="presentation/gallery-3d.html"><b>3D 전시관</b><span>한옥 서원 복도에 걸린 203점의 액자를 걸어서 만나는 가상 전시관</span></a></li>
-    <li><a href="presentation/3d.html"><b>3D 웹 필름</b><span>고문서 원문이 입체로 솟아오르는 7장면 파노라마</span></a></li>
-    <li><a href="https://archive-tools-mcp.vercel.app/"><b>MCP 서버</b><span>AI 비서에서 판독 · 번역 · 해제 726건을 바로 검색·인용 (도구 13종 · 읽기 전용)</span></a></li>
+    <li><a href="examples/"><h3>갤러리 — 「고문서 한 장」 200편</h3><span>문서 726건 · 소장처 131곳 · 판독 · 번역 · 해제 · 전시 · 활동지 · 카드뉴스</span></a></li>
+    <li><a href="presentation/gallery-3d.html"><h3>3D 전시관</h3><span>한옥 서원 복도에 걸린 203점의 액자를 걸어서 만나는 가상 전시관</span></a></li>
+    <li><a href="presentation/3d.html"><h3>3D 웹 필름</h3><span>고문서 원문이 입체로 솟아오르는 7장면 파노라마</span></a></li>
+    <li><a href="https://archive-tools-mcp.vercel.app/"><h3>MCP 서버</h3><span>AI 비서에서 판독 · 번역 · 해제 726건을 바로 검색·인용 (도구 13종 · 읽기 전용)</span></a></li>
   </ul>
   <p class="now">데이터 묶음은 <a href="examples/data.zip">data.zip</a>, 만드는 도구는 <a href="https://github.com/changgi/archive-tools">GitHub 저장소</a>에 있습니다.</p>
   <footer>
