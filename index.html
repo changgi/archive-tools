@@ -45,6 +45,11 @@ li a:hover,li a:focus-visible{border-color:var(--gold);background:#2c251b}
 li b{display:block;font-size:15px}
 li span{display:block;font-size:12.5px;color:var(--dim);margin-top:2px}
 .now{font-size:13px;color:#bfb39b;margin:26px 0 0}
+footer{margin-top:44px;padding-top:20px;border-top:1px solid #4a3e2c;display:grid;gap:8px;font-size:12.5px;color:#b5a992}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+footer a{color:#d8c7a4;text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+footer a:hover,footer a:focus-visible{color:var(--gold);text-decoration:underline}
+footer p{margin:0;line-height:1.7}
 a{color:var(--gold)}
 a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </style>
@@ -63,6 +68,16 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
     <li><a href="https://archive-tools-mcp.vercel.app/"><b>MCP 서버</b><span>AI 비서에서 판독 · 번역 · 해제 726건을 바로 검색·인용 (도구 13종 · 읽기 전용)</span></a></li>
   </ul>
   <p class="now">데이터 묶음은 <a href="examples/data.zip">data.zip</a>, 만드는 도구는 <a href="https://github.com/changgi/archive-tools">GitHub 저장소</a>에 있습니다.</p>
+  <footer>
+    <nav aria-label="바로가기">
+      <a href="presentation/">발표자료 허브</a>
+      <a href="examples/">갤러리 200편</a>
+      <a href="presentation/credit-report.html">크레딧 리포트</a>
+      <a href="https://github.com/changgi/archive-tools">GitHub</a>
+      <a href="https://github.com/changgi/archive-tools/blob/main/LICENSE">라이선스</a>
+    </nav>
+    <p>© 2026 창기 · 데이터 출처 국가유산청 한국고문서자료관 · archive-tools MCP v1.7.0 · 최종 갱신 2026-12-08</p>
+  </footer>
 </main>
 </body>
 </html>
