@@ -38,6 +38,24 @@ bash tools/series/site_build.sh
 
 `site_build.sh` 안의 순서(바꾸면 결과가 달라짐): gallery → readme_ex → analysis_build → about_build → share_apply → seo_apply → a11y_apply → a11y_all → en_build → readme_stats → `studio.py audit` → `record_build.py` → `check_links.py` → `gallery_index.py`.
 
+## 마지막 표준 마감 (3개 스크립트)
+
+생성기가 서로 달라도 화면 껍데기는 같아야 해서, `site_build.sh` 끝에서 세 스크립트가 한 번씩 돕니다. 셋 다 **여러 번 돌려도 같은 결과**이고 `--check`로 바뀔 것이 있는지만 볼 수 있습니다(CI).
+
+| 스크립트 | 대상 | 맡은 것 |
+|---|---|---|
+| `standards_apply.py` | `examples/` 최상위 17쪽 | 터치 44px · theme-color · reduced-motion · 본문 16px · 머리글 위계 · 바닥글 · canonical |
+| `episode_standards.py` | **`examples/<편>/{exhibit,handout,proof}.html` 203편 × 3쪽** | 같은 기준 + 연출 노트의 작은 제목(b)을 h3로 · 검토지 제목을 h1/h2로(글자는 그대로) · `<img>` width·height(CLS 0) · 검토지 공유 카드 |
+| `museum_standards.py` | `examples/museum.html` | 가상 전시관 h1 · 바닥글 · 44px(화면 파일과 `museum_build.py` 템플릿 양쪽) |
+
+`episode_standards.py`는 문서 데이터(판독 · 번역 · 해제 · 이야기 · □)를 한 글자도 고치지 않습니다. 손대는 곳은 머리(meta·style), 바닥글, 제목 태그의 단계, `<img>`의 width·height 속성뿐입니다 — `<!--EPS:…-->` 표식으로 지우고 다시 넣으므로 다시 돌려도 결과가 같습니다.
+
+```bash
+python3 tools/series/episode_standards.py            # 적용
+python3 tools/series/episode_standards.py --check    # CI — 바뀔 것이 있으면 0이 아닌 출력
+python3 tools/series/episode_standards.py --only anjeongbok   # 한 편만
+```
+
 `gallery_index.py`는 편마다 `index.html`(전시로 넘기는 한 장)을 둡니다 — MCP와 갤러리가 주는 편 폴더 주소 `examples/<편>/`가 GitHub Pages에서 404가 나지 않게. `--check`는 CI가 씁니다.
 
 ## 폴더 위치 바꾸기

@@ -84,20 +84,29 @@ PAGE = r'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>고문서 한 장 — 가상 전시관</title>
+<link rel="canonical" href="https://archive-tools-web.archives.ai.kr/examples/museum.html">
+<link rel="apple-touch-icon" sizes="180x180" href="https://archive-tools-web.archives.ai.kr/apple-touch-icon.png">
+<meta name="theme-color" content="#16130f">
+<style id="p1-standards">
+html{touch-action:manipulation;overflow-x:clip}
+body{overflow-x:clip}
+:focus-visible{outline:2px solid #C08B4C;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="고문서 한 장">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:url" content="https://changgi.github.io/archive-tools/examples/museum.html">
+<meta property="og:url" content="https://archive-tools-web.archives.ai.kr/examples/museum.html">
 <meta property="og:title" content="고문서 한 장 — 가상 전시관">
 <meta property="og:description" content="__NEPS__편의 고문서를 세기별 전시실에 걸었습니다. 걸어 다니며 액자를 누르면 원문 판독 · 번역 · 릴스가 열립니다">
-<meta property="og:image" content="https://changgi.github.io/archive-tools/presentation/files/og-card.png">
+<meta property="og:image" content="https://archive-tools-web.archives.ai.kr/presentation/files/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="한옥 서원 복도에 걸린 고문서 액자 — 「고문서 한 장」 3D 전시관">
+<meta property="og:image:alt" content="「고문서 한 장」 — 조선시대 고문서 726건 · 3D 전시관">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="고문서 한 장 — 가상 전시관">
 <meta name="twitter:description" content="__NEPS__편의 고문서를 세기별 전시실에 걸었습니다. 걸어 다니며 액자를 누르면 원문 판독 · 번역 · 릴스가 열립니다">
-<meta name="twitter:image" content="https://changgi.github.io/archive-tools/presentation/files/og-card.png">
+<meta name="twitter:image" content="https://archive-tools-web.archives.ai.kr/presentation/files/og-card.png">
 <meta name="description" content="「고문서 한 장」 __NEPS__편을 세기별 전시실에 걸었습니다. 걸어 다니며 액자를 누르면 원문 판독 · 번역 · 릴스를 볼 수 있습니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316130f'/%3E%3Crect x='14' y='10' width='36' height='44' rx='3' fill='%23efe4cc'/%3E%3C/svg%3E">
 <style>
@@ -150,7 +159,24 @@ PAGE = r'''<!DOCTYPE html>
 @media (max-width:560px){.hud{flex-wrap:wrap;gap:6px;padding:max(8px,env(safe-area-inset-top)) 8px 8px}.hud .t{flex:1 0 100%;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hud .bt{flex:1 1 100%;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}.hud .bt::-webkit-scrollbar{display:none}.hud a,.hud button{padding:6px 10px;font-size:12.5px;min-height:44px}.hud .t{flex-direction:column;gap:2px;align-items:flex-start}.hud .t h1{font-size:15px}.hud .t h2{font-size:11.5px}.hud .t h3{display:none}
 .prog{left:14px;right:14px}.pad{gap:6px}.pad button{min-width:48px;height:48px;padding:0 12px}.tip{font-size:12px;max-width:92vw;white-space:normal;text-align:center;line-height:1.5;overflow:hidden;text-overflow:ellipsis}}
 @media (max-width:820px){#ov.on{grid-template-columns:1fr;grid-template-rows:52vh auto;overflow:auto}#ov .im{padding:58px 8px 52px}#ov .tabs{left:0!important;right:0!important;bottom:6px!important;transform:none!important;justify-content:flex-start!important;flex-wrap:nowrap!important;overflow-x:auto;padding:0 8px;scrollbar-width:none}#ov .tabs::-webkit-scrollbar{display:none}#ov .tabs button{flex:0 0 auto;white-space:nowrap}#ov .tx{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}#ov .tx{border-left:0;border-top:1px solid var(--line);overflow:visible;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}.hud .t em{display:none}.hud a.hide-s{display:none}}
-</style></head><body>
+/* ── Opus 5.5 쉬운 1분 도슨트 (문서 오버레이) ── */
+#ov .dc{margin:14px 0 4px;border:1px solid #3a3225;border-radius:12px;background:#1b1610;padding:12px 13px}
+#ov .dc .dch{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+#ov .dc .dch h4{margin:0;font-size:12.5px;letter-spacing:.06em;color:var(--gold);font-weight:700}
+#ov .dc .dch button{margin-left:auto;font:inherit;font-size:11.5px;background:#231d15;border:1px solid var(--line);color:var(--dim);border-radius:11px;padding:2px 9px;cursor:pointer}
+#ov .dc .dch button[aria-pressed=true]{background:var(--gold);color:#1a150e;border-color:var(--gold);font-weight:700}
+#ov .dc .tg{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 9px}
+#ov .dc .tg a{font-size:11.5px;border:1px solid var(--line);border-radius:11px;padding:2px 8px;color:var(--dim);text-decoration:none;background:#231d15}
+#ov .dc .tg a:hover{border-color:var(--gold);color:#e8c98a}
+#ov .dc p{font-size:14px;line-height:1.75;margin:4px 0;color:#ded3bd;white-space:normal}
+#ov .dc .pt{font-size:13px;color:#cdbfa2;background:#221c13;border-left:2px solid var(--gold);padding:6px 9px;border-radius:0 7px 7px 0}
+#ov .dc .qk{font-size:13px;color:var(--dim)}#ov .dc .qk b{color:var(--gold)}
+#ov .dc .en p{font-size:14px;line-height:1.7;color:#e3d8c2}#ov .dc .cap{font-size:12px;color:var(--dim);font-style:italic}
+#ov .dc .go{display:inline-block;margin-top:7px;font-size:12.5px;color:var(--gold);text-decoration:none}
+#ov .dc details summary{font-size:12.5px;color:var(--dim);cursor:pointer;padding:3px 0}
+#ov .dc details summary:hover{color:#e8c98a}
+</style>
+</head><body>
 <canvas id="c" aria-label="가상 전시관 3D 화면 — 액자를 누르면 문서 정보가 열립니다"></canvas>
 <div id="load"><b>고문서 한 장 — 가상 전시관</b><span>전시실을 짓는 중…</span><noscript><span>이 전시관은 JavaScript와 WebGL이 필요합니다. <a href="viewer.html" style="color:#c4964a">연속 보기 뷰어</a>로 보세요.</span></noscript></div>
 <div class="hud"><div class="t"><h1>고문서 한 장 <span>— 가상 전시관</span></h1><h2 id="hallName">문서관</h2><h3 id="room">로비</h3></div>
@@ -348,6 +374,26 @@ $('bSnd').onclick=()=>setSnd(VID.muted);
 // ---------- 자세히 보기 ----------
 const ov=$('ov');let VD=null,curE=null,curD=0,ovVid=null;
 fetch('viewer-data.json').then(r=>r.json()).then(j=>{VD={};j.eps.forEach(e=>VD[e.f]=e.d);if(curE)renderOv()}).catch(()=>{});
+// ── Claude Opus 5.5 · 726건 쉬운 1분 도슨트 · KO/EN (정적 JSON) ──
+let DCD=null,DCE=null,DCP={},dcLang='ko';
+const dcGet=u=>DCP[u]||(DCP[u]=fetch(u,{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null));
+function dcEp(e,d){return (e&&e.ep!=null)?('EP.'+String(e.ep).padStart(2,'0')+'#'+(d+1)):''}
+function dcOv(e,d){const box=$('oDc');if(!box)return;const id=dcEp(e,d);if(!id){box.innerHTML='';return}
+  box.innerHTML='<div class="dch"><h4>🎧 쉬운 1분 도슨트 · Opus 5.5</h4><button type="button" id="dcLg" aria-pressed="'+(dcLang==='en')+'">'+(dcLang==='en'?'한국어':'EN')+'</button></div><p style="font-size:13px;color:#a99d86;margin:0">불러오는 중…</p>';
+  box.querySelector('#dcLg').onclick=()=>{dcLang=dcLang==='en'?'ko':'en';dcOv(curE,curD)};
+  Promise.all([dcGet('../presentation/data/opus55_docent.json?v=20261205b'),dcGet('../presentation/data/opus55_en.json?v=20261205b')]).then(a=>{DCD=a[0];DCE=a[1];if(curE===e&&box===document.getElementById('oDc'))dcPaint(e,d)})}
+function dcPaint(e,d){const box=$('oDc');if(!box)return;const id=dcEp(e,d),ep='EP.'+String(e.ep).padStart(2,'0');
+  const info=DCD&&DCD.episodes&&DCD.episodes[ep],doc=DCD&&DCD.documents&&DCD.documents[id];
+  let h='<div class="dch"><h4>🎧 쉬운 1분 도슨트 · Opus 5.5</h4><button type="button" id="dcLg" aria-pressed="'+(dcLang==='en')+'">'+(dcLang==='en'?'한국어':'EN')+'</button></div>';
+  if(!info||!doc){h+='<p style="font-size:13px;color:#a99d86;margin:0">이 문서는 도슨트 데이터 범위 밖입니다. <a class="go" href="../presentation/exhibit.html?ep='+e.ep+'">도슨트 전시관 →</a></p>';box.innerHTML=h;bindDc(e,d);return}
+  if(info.tags&&info.tags.length)h+='<div class="tg">'+info.tags.map(t=>'<a href="../presentation/exhibit.html?tag='+encodeURIComponent(t)+'">#'+esc(t)+'</a>').join('')+'</div>';
+  const en=DCE&&DCE.episodes&&DCE.episodes[ep];
+  if(dcLang==='en'&&en){h+='<div class="en"><p>'+en.l.map(esc).join(' ')+'</p>'+(en.c?'<p class="cap">'+esc(en.c)+'</p>':'')+'</div>'}
+  else{h+='<p>'+doc.e.map(esc).join(' ')+'</p>'+(doc.p?'<p class="pt">👀 '+esc(doc.p)+'</p>':'')+(doc.q?'<p class="qk"><b>Q.</b> '+esc(doc.q)+'</p>':'')
+    +(info.docs&&info.docs.length>1?'<details><summary>이 편 문서 '+info.docs.length+'건의 도슨트 모두 보기</summary>'+info.docs.filter(x=>x!==id).map(x=>{const o=DCD.documents[x];return o?('<p><b style="color:#e8c98a">'+esc(o.t||x)+'</b> '+o.e.map(esc).join(' ')+'</p>'):''}).join('')+'</details>':'')}
+  h+='<a class="go" href="../presentation/gallery-3d.html?ep='+e.ep+'">3D 전시관에서 이 편 보기 →</a>';
+  box.innerHTML=h;bindDc(e,d)}
+function bindDc(e,d){const b=$('dcLg');if(b)b.onclick=()=>{dcLang=dcLang==='en'?'ko':'en';dcPaint(e,d)}}
 function openOv(e,reel){if(!e)return;curE=e;curD=0;ov.classList.add('on');VID.pause();if(HALL==='vid'){setAct(null);setTour(false)}history.replaceState(null,'','#ep'+e.ep);renderOv(reel);flyTo(standFor(e));updLacuna()}
 function closeOv(){ov.classList.remove('on');if(ovVid){ovVid.pause();ovVid=null}$('ovIm').innerHTML='';if(curScreen&&HALL!=='vid')VID.play().catch(()=>{});updLacuna()}
 function stepOv(k){const i=curE.i+k;if(i>=0&&i<EPS.length)openOv(EPS[i])}
@@ -367,9 +413,10 @@ function renderOv(reel){const e=curE,ds=VD&&VD[e.f]||[],d=ds[curD]||{};if(ovVid)
   const man=`${D.base}${e.f}/manifest.json`;
   $('ovTx').innerHTML=`<div class="tg">EP.${e.ep} · ${esc(e.k)} · ${esc(ROOMS[e.room].name)}</div><h2 id="ovT">${esc(e.t)}</h2><div class="who">${esc(e.c)}${e.y?' · '+esc(e.y):''} · 문서 ${e.n}건${e.lc?` · <b style="color:var(--gold)">□ ${e.lc.n}자리</b>`:''}</div>
   <div class="btns">${e.lc?`<a class="pri lac" href="../presentation/lacuna.html?id=${esc(e.lc.r)}">빈칸(□) 추정 근거 보기 →</a>`:''}${e.reel?`<button type="button" class="pri" id="oReel">${reel?'문서 보기':'▶ 릴스 보기'}</button>`:''}<a class="pri" href="${esc(e.f)}/exhibit.html">전시 웹페이지</a><a href="viewer.html#${esc(e.f)}">연속 보기</a><a href="index.html#ep${e.ep}">갤러리</a><a href="https://projectmirador.org/embed/?iiif-content=${encodeURIComponent(man)}" target="_blank" rel="noopener">Mirador</a><a href="${esc(man)}" target="_blank" rel="noopener">IIIF manifest</a></div>
-  ${d.t?`<h3>${curD+1}. ${esc(d.t)}${d.y?' ('+esc(d.y)+')':''}</h3>`:''}${d.sm?`<p>${esc(d.sm)}</p>`:''}${d.tr?`<h3>번역</h3><p>${esc(d.tr)}</p>`:''}${d.src?`<h3>원문</h3><p class="src">${esc(d.src)}</p>`:''}
+  ${d.t?`<h3>${curD+1}. ${esc(d.t)}${d.y?' ('+esc(d.y)+')':''}</h3>`:''}${d.sm?`<p>${esc(d.sm)}</p>`:''}<div class="dc" id="oDc"></div>${d.tr?`<h3>번역</h3><p>${esc(d.tr)}</p>`:''}${d.src?`<h3>원문</h3><p class="src">${esc(d.src)}</p>`:''}
   ${!VD?'<p style="color:#a99d86">원문 · 번역을 불러오는 중…</p>':''}
   <p class="note">판독 · 번역은 원본 이미지에 근거한 초안입니다(검토 전). 고문서 이미지: 한국학중앙연구원 한국고문서자료관 소장 · 제공 — 다시 쓰려면 자료관을 통한 소장처 동의가 필요하며, 문제가 있으면 내립니다. 엮은이: Song Chang-gi (chgsong@naver.com, github.com/changgi)</p>`;
+  dcOv(e,curD);
   const rb=$('oReel');if(rb)rb.onclick=()=>renderOv(!reel)}
 // ---------- 목록 ----------
 function renderList(q){q=(q||'').trim().toLowerCase();$('lsL').innerHTML=ROOMS.map(r=>{const it=r.eps.filter(e=>!q||(`ep.${e.ep} ${e.t} ${e.c} ${e.k}`).toLowerCase().includes(q));
