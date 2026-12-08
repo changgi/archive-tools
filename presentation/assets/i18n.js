@@ -230,8 +230,10 @@
   var lang = 'ko';
   var touched = [];      // 번역한 요소 (되돌리기용)
   var saved = new WeakMap(); // el -> 원래 innerHTML
+  var origHTML = new WeakMap(); // el -> 번역 전 innerHTML (자식이 먼저 번역돼도 부모 원문을 잃지 않게)
   var attrSaved = new WeakMap();
   var origText = new WeakMap();   // 번역 전 원문 텍스트 (자식이 먼저 바뀌어도 부모 키를 잃지 않게)
+  var INV = null;                 // 영문 → 국문 역사전(되돌리기 잃어버린 조각 구제용)
   var observer = null, timer = null;
 
   function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
@@ -251,14 +253,14 @@
     if (skip(el) || !inlineOnly(el)) return;
     var keyId = el.getAttribute && el.getAttribute('data-i18n-key');
     if (keyId && BYID[keyId]) {
-      if (!saved.has(el)) saved.set(el, el.innerHTML);
+      if (!saved.has(el)) saved.set(el, origHTML.has(el) ? origHTML.get(el) : el.innerHTML);
       if (el.innerHTML !== BYID[keyId]) el.innerHTML = BYID[keyId];
       if (touched.indexOf(el) < 0) touched.push(el);
       return;
     }
     var k = origText.has(el) ? origText.get(el) : norm(el.textContent);
     if (!k || !DICT[k]) return;
-    if (!saved.has(el)) saved.set(el, el.innerHTML);
+    if (!saved.has(el)) saved.set(el, origHTML.has(el) ? origHTML.get(el) : el.innerHTML);
     if (el.innerHTML !== DICT[k]) el.innerHTML = DICT[k];
     if (touched.indexOf(el) < 0) touched.push(el);
   }
@@ -282,9 +284,11 @@
   function snapshot(root) {
     if (!root || root.nodeType !== 1) return;
     if (!origText.has(root)) origText.set(root, norm(root.textContent));
+    if (!origHTML.has(root)) origHTML.set(root, root.innerHTML);
     var kids = root.querySelectorAll ? root.querySelectorAll('*') : [];
     for (var i = 0; i < kids.length; i++) {
       if (!origText.has(kids[i])) origText.set(kids[i], norm(kids[i].textContent));
+      if (!origHTML.has(kids[i])) origHTML.set(kids[i], kids[i].innerHTML);
     }
   }
   function translateAll() {
@@ -315,14 +319,44 @@
   }
   function depth(el) { var d = 0; while (el && el.parentElement) { d++; el = el.parentElement; } return d; }
   function restore() {
-    for (var i = 0; i < touched.length; i++) {
+    // 부모부터 되돌린다 — 부모 innerHTML을 원문으로 되돌리면 그 안의 자식도 함께 돌아가고,
+    // 그때 사라진 자식은 isConnected/contains 검사에서 건너뛴다(자식부터 되돌리면 일부가 영문으로 남는다).
+    var restored = [];
+    for (var i = touched.length - 1; i >= 0; i--) {
       var el = touched[i];
       if (!el || !el.isConnected) continue;
+      var covered = false;
+      for (var k = 0; k < restored.length; k++) {
+        if (restored[k] !== el && restored[k].contains(el)) { covered = true; break; }
+      }
+      if (covered) continue;
       var orig = saved.get(el);
       if (orig !== undefined && el.innerHTML !== orig) el.innerHTML = orig;
+      restored.push(el);
     }
     touched = [];
+    // 부모 innerHTML 교체 뒤 새로 생긴 자식은 원문 스냅샷이 없다 — 영문→국문 역사전으로 남은 조각을 되돌린다
+    var inv = inverse();
+    if (document.body) {
+      var left = document.body.querySelectorAll('*');
+      for (var j = 0; j < left.length; j++) {
+        var e2 = left[j];
+        if (!e2 || e2.children.length > 80 || skip(e2) || !inlineOnly(e2)) continue;
+        var back = inv[norm(e2.textContent)];
+        if (back && e2.innerHTML !== back) e2.innerHTML = back;
+      }
+    }
     translateAttrs(document.body);
+  }
+  function inverse() {
+    if (INV) return INV;
+    INV = {};
+    for (var k in DICT) {
+      if (!DICT.hasOwnProperty(k)) continue;
+      var v = norm(String(DICT[k]).replace(/<[^>]*>/g, ' '));
+      if (v && !INV[v]) INV[v] = k;
+    }
+    return INV;
   }
   function setTitle() {
     var file = (location.pathname.split('/').pop() || '').toLowerCase();
