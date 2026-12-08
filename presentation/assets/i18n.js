@@ -22,6 +22,13 @@
 "🎯 심사위원 1분 투어": "🎯 1-minute judge tour",
 "🤖 Opus 5.5 해설": "🤖 Opus 5.5 commentary",
 "발표 허브": "Presentation hub",
+"도슨트 전시관에서 726건 전체 보기 →": "See all 726 documents in the docent gallery →",
+"도슨트 전시관에서 이 문서 보기 →": "Open this document in the docent gallery →",
+"도슨트 전시관에서 이 편 보기 →": "Open this episode in the docent gallery →",
+"이 전시": "This gallery",
+"전시 웹페이지": "Gallery page",
+"3D에서 보기": "View in 3D",
+"한국어 해설로": "Korean commentary",
 "빈칸 추론 퀴즈": "Lacuna quiz",
 "빈칸 체험관": "Lacuna explorer",
 "203편 3D 전시관": "3D gallery · 203 episodes",
@@ -341,8 +348,16 @@
     if (l === lang && !opts.force) { markButtons(); return; }
     lang = l;
     document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
     try { localStorage.setItem(KEY, l); } catch (e) {}
-    if (l === 'en') { translateAll(); } else { restore(); }
+    if (l === 'en') {
+      translateAll();
+      // <head> 선행 판별과 짝을 이루는 신호 — 이 속성이 붙어야 ?lang=en 본문이 보인다
+      document.documentElement.setAttribute('data-i18n-ready', '1');
+    } else {
+      restore();
+      document.documentElement.removeAttribute('data-i18n-ready');
+    }
     setTitle();
     markButtons();
     if (!opts.noEvent) {

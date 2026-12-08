@@ -4,12 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#16130f">
+<script id="lang-boot">/* KO/EN — 첫 페인트 전에 언어를 확정한다(?lang= → 저장값 at-lang → ko). 영문 요청은 번역이 붙기 전까지 본문을 감춰 국문 깜빡임을 남기지 않는다. */
+(function(){try{
+  var q=(location.search.match(/[?&]lang=(en|ko)\b/)||[,''])[1]||'', s='';
+  try{s=(localStorage.getItem('at-lang')||'').toLowerCase();}catch(e){}
+  var L=((q||s)==='en')?'en':'ko', r=document.documentElement;
+  r.setAttribute('lang',L); r.setAttribute('data-lang',L);
+  if(L==='en'){ setTimeout(function(){ if(!r.hasAttribute('data-i18n-ready')) r.setAttribute('data-i18n-ready','1'); }, 3000); }
+}catch(e){}})();</script>
 <title>도슨트 전시관 — 고문서 726건, 1분 해설 · 시대·유형·소장처 분포 · 코스 수업 패키지·교사용 수업 지도안(.doc)</title>
 <link rel="canonical" href="https://archive-tools-web.archives.ai.kr/presentation/exhibit.html">
 <link rel="apple-touch-icon" sizes="180x180" href="https://archive-tools-web.archives.ai.kr/apple-touch-icon.png">
 <style id="p1-standards">
 html{touch-action:manipulation;overflow-x:clip}
 body{overflow-x:clip}
+html[data-lang="en"]:not([data-i18n-ready]) body{visibility:hidden}
 :focus-visible{outline:2px solid #C08B4C;outline-offset:3px}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
@@ -465,7 +474,7 @@ footer .fbot a{color:#b9ae95}
     <p>고문서 이미지: 한국학중앙연구원 한국고문서자료관 소장·제공 — 다시 쓰려면 소장처의 동의가 필요하며, 문제가 있으면 내립니다.</p>
     <p>코드 MIT License · 콘텐츠는 원 소장처 귀속 · 운영 엔드포인트 <code>archive-tools-mcp.vercel.app/api/mcp</code></p>
   </div>
-  <p class="fbot">© 2026 송창기 Song Chang-gi · archive-tools v1.0.0 · 엮은이 github.com/changgi · 최종 갱신 2026-12-06</p>
+  <p class="fbot">© 2026 송창기 Song Chang-gi · archive-tools v1.0.0 · 엮은이 github.com/changgi · 최종 갱신 2026-12-09</p>
 </footer>
 
 <div id="memoBg" aria-hidden="true">
