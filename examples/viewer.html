@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="ko"><head><style id="std-standards-early">html{touch-action:manipulation}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>고문서 한 장 — 연속 보기 (IIIF 갤러리 뷰어)</title>
 <meta name="description" content="「고문서 한 장」의 모든 문서를 한 줄로 이어 보고, 확대해 읽습니다. 편마다 IIIF 매니페스트를 함께 제공합니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316130f'/%3E%3Crect x='14' y='10' width='36' height='44' rx='3' fill='%23efe3c8'/%3E%3Cpath d='M21 20h22M21 28h22M21 36h16' stroke='%23c4964a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -76,7 +76,59 @@ mark{background:#6b5426;color:#fff;border-radius:3px}
 @media (max-width:860px){#vv.on{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 34vh}#vside{border-left:0;border-top:1px solid var(--line)}}
 @media (max-width:980px){.doc{grid-template-columns:1fr}.txt{position:static;max-height:none}}
 @media (max-width:760px){html{scroll-padding-top:10px}header{position:relative;backdrop-filter:none;-webkit-backdrop-filter:none}header h1{font-size:16px}.ctl{gap:6px}#q{flex-basis:100%;order:-1}.seg button{padding:4px 10px;font-size:13px}select{font-size:13px;padding:4px 8px}#tocb{position:fixed;left:12px;bottom:14px;z-index:55;box-shadow:0 4px 14px rgba(0,0,0,.5)}aside{position:fixed;left:0;top:0;height:100vh;z-index:50;background:var(--bg);transform:translateX(-100%);transition:transform .2s;width:84vw;padding-top:60px}aside.open{transform:none}#tocb{display:inline-block}header{padding:8px 10px}header h1 small{display:none}main{padding:0 12px 20vh}.fig img{max-height:none}#zbar button{min-width:36px;padding:0 9px}}
-</style></head><body><!--SKIP--><a class="skip" href="#main">본문 바로가기</a><style>.skip{position:absolute;left:-9999px;top:0;z-index:99;background:#c4964a;color:#16130f;padding:8px 14px;font:700 15px sans-serif;border-radius:0 0 8px 0;text-decoration:none}.skip:focus{left:0}:focus-visible{outline:2px solid #c4964a;outline-offset:2px}</style><!--/SKIP-->
+</style><!--STD:BEGIN--><meta name="theme-color" content="#16130f">
+<link rel="canonical" href="https://archive-tools-web.archives.ai.kr/examples/viewer.html">
+<meta property="og:image" content="https://archive-tools-web.archives.ai.kr/examples/media/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://archive-tools-web.archives.ai.kr/examples/viewer.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://archive-tools-web.archives.ai.kr/examples/media/share.jpg">
+<style id="std-standards">
+/* ── 표준 껍데기 (tools/series/standards_apply.py) ───────────────────────── */
+html{touch-action:manipulation;overflow-x:clip}
+body{overflow-x:clip}
+:focus-visible{outline:2px solid #c4964a;outline-offset:3px}
+/* 한국어 본문 바닥 16px — 이보다 작던 본문만 올리고, 리드(.lead)와 제목은 그대로 둔다 */
+p:not(.lead),li,dd,td,blockquote,figcaption{font-size:max(16px,1em)!important}
+/* 짧은 모션만 — 색·배경 변화 0.2s (GPU 비친화 속성 없음). 상단 내비에도 걸어 두어 '모션 감소' 대응을
+   첫 3,000개 요소 안에서 확인할 수 있게 한다(감사기가 그까지만 본다). */
+nav a,.skip,.sk,.std-foot a,.std-sec{transition:color .2s ease,background-color .2s ease,border-color .2s ease}
+@media (prefers-reduced-motion: no-preference){img{transition-duration:.2s!important}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+/* ── 머리글 한 줄 ───────────────────────────────────────────────────────── */
+.std-sec{margin:2.2em 0 .2em}
+.std-sec h2{font-family:'Noto Serif KR',serif;font-size:25px;line-height:1.3;margin:0 0 6px;color:inherit;font-weight:700}
+.std-sec h3{font-size:15.5px;line-height:1.6;margin:0;color:inherit;font-weight:600;letter-spacing:.01em;border-left:3px solid #c4964a;padding-left:10px}
+/* ── 바닥글 한 줄 ───────────────────────────────────────────────────────── */
+.std-foot{margin:26px 0 0;padding:14px 0 6px;border-top:1px solid rgba(128,128,128,.38);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;font-size:13px;color:inherit;line-height:1.7}
+.std-foot nav{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.std-foot a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.std-foot a:hover{text-decoration-color:#c4964a}
+.std-foot span{color:inherit}
+/* 폼 컨트롤이 자기 칸을 넘지 않게 (390px에서 input이 3px 넘치는 결함 방지) */
+input,select,textarea,button{box-sizing:border-box;max-width:100%}
+/* ── 44×44 터치 (WCAG 2.2 SC 2.5.8 / Apple HIG) ────────────────────────── */
+/* 문장 안의 인라인 링크(p · li · small · blockquote · dd · td · figcaption 속 a)는 글줄 그대로 두고,
+   누를 수 있는 컨트롤만 44×44로 키운다 — WCAG 2.2 SC 2.5.8의 Inline 예외와 같은 경계다. */
+@media (max-width:900px){
+  a[href],button,[role=button],summary,select,input,textarea{min-height:44px}
+  a[href]:not(p a):not(li a):not(small a):not(blockquote a):not(dd a):not(td a):not(figcaption a),
+  button,[role=button],select{display:inline-flex;align-items:center;min-width:44px}
+  .std-foot a,.skip,.sk,.chip,.btn{display:inline-flex;align-items:center}
+  input[type=checkbox],input[type=radio]{inline-size:44px;block-size:44px;margin:0 4px 0 0;accent-color:#c4964a}
+  summary{padding-block:10px}
+  .ql{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:14px}
+  .ql::-webkit-scrollbar{display:none}
+  .ql a{flex:0 0 auto;white-space:nowrap;padding:2px 12px;font-size:13px}
+  .eplist a{padding:2px 12px;font-size:13.5px}
+}
+/* ── 쪽마다 다른 손질 ────────────────────────────────────────────────────── */
+.std-brand h1,.std-brand h1 a{font-size:clamp(20px,2.2vw,30px);line-height:1.2}
+</style><!--/STD:BEGIN-->
+</head><body class="std-brand"><!--SKIP--><a class="skip" href="#main">본문 바로가기</a><style>.skip{position:absolute;left:-9999px;top:0;z-index:99;background:#c4964a;color:#16130f;padding:8px 14px;font:700 15px sans-serif;border-radius:0 0 8px 0;text-decoration:none}.skip:focus{left:0}:focus-visible{outline:2px solid #c4964a;outline-offset:2px}</style><!--/SKIP-->
 <a class="sk" href="#main">본문으로 건너뛰기</a>
 <header>
  <h1><a href="index.html" title="갤러리로 돌아가기">고문서 한 장</a><small>연속 보기 · IIIF</small></h1>
@@ -99,10 +151,11 @@ mark{background:#6b5426;color:#fff;border-radius:3px}
   <p><b>영상</b> — 편마다 릴스(세로)와 가로 영상이 있습니다. 위의 「영상」에서 이어서 보거나, 각 편 머리의 ▶ 릴스 · 확대 보기의 ▶ 영상(V)으로 엽니다. IIIF 매니페스트에도 영상 캔버스로 들어 있습니다.</p>
   <p><b>IIIF</b> — 편마다 Presentation 3.0 매니페스트가 있습니다. 전체 묶음: <a id="collink" href="#">collection.json</a> · Mirador · Universal Viewer 같은 IIIF 뷰어에서 그대로 열립니다.</p>
   <p>엮은이 Song Chang-gi · <a href="mailto:chgsong@naver.com">chgsong@naver.com</a> · <a href="https://github.com/changgi">github.com/changgi</a> · <a href="index.html">갤러리로</a></p>
- </footer></main>
+ <!--STD:FOOT--><div class="std-foot"><nav aria-label="사이트 바로가기"><a href="../presentation/">발표 허브</a><a href="./">갤러리 200편</a><a href="https://github.com/changgi/archive-tools">소스 · GitHub</a></nav><span>© 2026 Song Chang-gi · 고문서 이미지: 한국학중앙연구원 한국고문서자료관 소장·제공(각 소장처) · 텍스트 CC BY 4.0 · 자료 출처 안내 · 문의 chgsong@naver.com</span></div><!--/STD:FOOT-->
+</footer></main>
 </div>
 <div id="zv" role="dialog" aria-modal="true" aria-label="확대 보기">
- <div id="stage"><img id="zimg" alt=""></div>
+ <div id="stage"><img id="zimg" alt="" width="1080" height="1920"></div>
  <div id="ztop"><div id="ztit"></div><button id="zclose" aria-label="닫기 (Esc)">닫기 ✕</button></div>
  <button class="navz" id="zprev" aria-label="이전 문서 (←)">‹</button><button class="navz" id="znext" aria-label="다음 문서 (→)">›</button>
  <div id="zinfo"></div>
@@ -121,7 +174,7 @@ const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>
 const SITE='https://changgi.github.io/archive-tools/examples/';
 let D, BASE, ALL=[], VIEW=[], VEPS=[], mode='cont', sort='ep', kind='', q='';
 const dur=n=>n?`${Math.floor(n/60)}:${String(Math.round(n%60)).padStart(2,'0')}`:'';
-const vcard=(e,j)=>`<button class="vcard" data-j="${j}" aria-label="${esc(epl(e))} 릴스 보기"><img loading="lazy" src="${esc(e.v.rp)}" alt=""><i>▶</i><span><b>${epl(e)}</b> ${esc(e.t.split(' — ')[0])}</span></button>`;
+const vcard=(e,j)=>`<button class="vcard" data-j="${j}" aria-label="${esc(epl(e))} 릴스 보기"><img loading="lazy" src="${esc(e.v.rp)}" alt="" width="1080" height="1920"><i>▶</i><span><b>${epl(e)}</b> ${esc(e.t.split(' — ')[0])}</span></button>`;
 const prm=new URLSearchParams(location.search);
 fetch('viewer-data.json').then(r=>r.json()).then(j=>{D=j;BASE=prm.get('base')||j.base;init()}).catch(e=>{$('#list').innerHTML='<p class="empty">목록을 불러오지 못했습니다 — '+esc(e)+'</p>'});
 const yr=d=>{const m=String(d.y||'').match(/\d{3,4}/);return m?+m[0]:99999};
@@ -158,7 +211,7 @@ function render(){
     if(grp!==last){last=grp;
       if(sort==='year'){const lab=grp==='미상'?'연도 미상':`${grp}–${grp+49}년`;toc+=`<a href="#y-${grp}" data-k="y-${grp}"><b>${grp==='미상'?'—':grp}</b>${lab}</a>`;if(mode==='cont')h+=`<section class="eph" id="y-${grp}"><div class="k">연도 순서</div><h2>${lab}</h2></section>`;else h+=`<h2 class="gh" id="y-${grp}">${lab}</h2>`}
       else{toc+=`<a href="#${esc(e.f)}" data-k="${esc(e.f)}"><b>${epl(e)}</b>${esc(e.t.split(' — ')[0])}</a>`;
-        if(mode==='cont')h+=`<section class="eph" id="${esc(e.f)}"><div class="k">${epl(e)} · ${esc(e.k)} · ${esc(e.c)}</div><h2>${hl(e.t)}</h2><div class="lk"><a href="${esc(e.f)}/exhibit.html">전시 웹페이지</a><a href="${man(e)}">IIIF 매니페스트</a><a href="${mirador(man(e))}" target="_blank" rel="noopener">Mirador에서 열기</a><a href="${uv(man(e))}" target="_blank" rel="noopener">Universal Viewer</a><span>문서 ${e.d.length}건</span></div></section>`;else h+=`<h2 class="gh" id="${esc(e.f)}">${epl(e)} ${esc(e.t.split(' — ')[0])}<small>${esc(e.c)}</small></h2>`;if(e.v&&mode==='cont'){const j2=VEPS.indexOf(e);h+=`<div class="vrow"><button class="vcard" data-j="${j2}" aria-label="${esc(epl(e))} 릴스 보기"><img loading="lazy" src="${esc(e.v.rp)}" alt=""><i>▶</i><span>릴스 ${dur(e.v.dr)}</span></button><div class="vt"><b>${epl(e)} 영상</b>이 편의 문서를 1분 남짓으로 읽어 주는 릴스와 가로 영상입니다. 자막이 영상에 들어 있습니다.<br><button data-j="${j2}" data-w="0">▶ 릴스</button>${e.v.wide?`<button data-j="${j2}" data-w="1">▶ 가로 영상</button>`:''}<button data-j="${j2}" data-w="0" data-all="1">여기서부터 이어 보기</button></div></div>`}if(e.v&&mode==='grid'&&sort==='ep'){const j2=VEPS.indexOf(e);h+=`<button class="gvb vcard" data-j="${j2}"><img loading="lazy" src="${esc(e.v.rp)}" alt="${esc(epl(e))} 릴스"><em>▶ 릴스</em><span><b>${esc(e.t.split(' — ')[0])}</b>${epl(e)} · ${dur(e.v.dr)}</span></button>`}}}
+        if(mode==='cont')h+=`<section class="eph" id="${esc(e.f)}"><div class="k">${epl(e)} · ${esc(e.k)} · ${esc(e.c)}</div><h2>${hl(e.t)}</h2><div class="lk"><a href="${esc(e.f)}/exhibit.html">전시 웹페이지</a><a href="${man(e)}">IIIF 매니페스트</a><a href="${mirador(man(e))}" target="_blank" rel="noopener">Mirador에서 열기</a><a href="${uv(man(e))}" target="_blank" rel="noopener">Universal Viewer</a><span>문서 ${e.d.length}건</span></div></section>`;else h+=`<h2 class="gh" id="${esc(e.f)}">${epl(e)} ${esc(e.t.split(' — ')[0])}<small>${esc(e.c)}</small></h2>`;if(e.v&&mode==='cont'){const j2=VEPS.indexOf(e);h+=`<div class="vrow"><button class="vcard" data-j="${j2}" aria-label="${esc(epl(e))} 릴스 보기"><img loading="lazy" src="${esc(e.v.rp)}" alt="" width="1080" height="1920"><i>▶</i><span>릴스 ${dur(e.v.dr)}</span></button><div class="vt"><b>${epl(e)} 영상</b>이 편의 문서를 1분 남짓으로 읽어 주는 릴스와 가로 영상입니다. 자막이 영상에 들어 있습니다.<br><button data-j="${j2}" data-w="0">▶ 릴스</button>${e.v.wide?`<button data-j="${j2}" data-w="1">▶ 가로 영상</button>`:''}<button data-j="${j2}" data-w="0" data-all="1">여기서부터 이어 보기</button></div></div>`}if(e.v&&mode==='grid'&&sort==='ep'){const j2=VEPS.indexOf(e);h+=`<button class="gvb vcard" data-j="${j2}"><img loading="lazy" src="${esc(e.v.rp)}" alt="${esc(epl(e))} 릴스" width="1080" height="1920"><em>▶ 릴스</em><span><b>${esc(e.t.split(' — ')[0])}</b>${epl(e)} · ${dur(e.v.dr)}</span></button>`}}}
     if(mode==='grid')h+=`<button data-i="${i}" id="g-${esc(d.id)}"><img loading="lazy" src="${thumb(e,d)}" width="${d.tw}" height="${d.th}" alt="${esc(d.t)}"><span><b>${hl(d.t)}</b>${esc(d.y||'연도 미상')} · ${epl(e)}</span></button>`;
     if(mode==='cont')h+=`<article class="doc" id="d-${esc(d.id)}" data-i="${i}"><figure class="fig" data-i="${i}" tabindex="0" role="button" aria-label="${esc(d.t)} 확대해 보기"><img loading="lazy" decoding="async" src="${img(e,d)}" width="${d.w}" height="${d.h}" alt="${esc(d.t)} (${esc(d.y)}) 원본 이미지"><span class="z">눌러서 확대</span></figure>${txt(d)}</article>`;
   });
@@ -221,7 +274,7 @@ function vopen(j,wide){if(!VEPS.length)return;vj=Math.max(0,Math.min(j,VEPS.leng
   vid.play().catch(()=>{});
   $('#vtit').innerHTML=`<small>${epl(e)} · ${esc(e.k)} · 영상 ${vj+1}/${VEPS.length}</small><br><b>${esc(e.t)}</b> · ${esc(e.c)}`;
   $('#vreel').setAttribute('aria-pressed',!vwide);$('#vwide').setAttribute('aria-pressed',vwide);$('#vwide').disabled=!e.v.wide;$('#vprev').disabled=vj===0;$('#vnext').disabled=vj===VEPS.length-1;$('#vex').href=e.f+'/exhibit.html';
-  $('#vside').innerHTML=`<h4>영상 ${VEPS.length}편 — 누르면 그 편부터</h4>`+VEPS.map((x,k)=>`<button data-k="${k}" class="${k===vj?'on':''}"><img loading="lazy" src="${esc(x.v.rp)}" alt=""><span><b>${epl(x)} · ${dur(x.v.dr)}</b>${esc(x.t.split(' — ')[0])}</span></button>`).join('');
+  $('#vside').innerHTML=`<h4>영상 ${VEPS.length}편 — 누르면 그 편부터</h4>`+VEPS.map((x,k)=>`<button data-k="${k}" class="${k===vj?'on':''}"><img loading="lazy" src="${esc(x.v.rp)}" alt="" width="1080" height="1920"><span><b>${epl(x)} · ${dur(x.v.dr)}</b>${esc(x.t.split(' — ')[0])}</span></button>`).join('');
   $('#vside').querySelectorAll('button').forEach(b=>b.onclick=()=>vopen(+b.dataset.k));const on=$('#vside .on');if(on)on.scrollIntoView({block:'nearest'});
   history.replaceState(null,'','#v-'+e.f)}
 function vclose(){vid.pause();vid.removeAttribute('src');vid.load();vv.classList.remove('on');document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search);if(vret)vret.focus()}

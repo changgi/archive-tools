@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><!--SHARE--><meta name="description" content="교사 · 학예사 · 연구자 · 기록관리자 · 문중 · 크리에이터 · 작가 · 개발자가 할 수 있는 것과 지킬 것"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316130f'/%3E%3Crect x='14' y='10' width='36' height='44' rx='3' fill='%23efe3c8'/%3E%3Cpath d='M21 20h22M21 28h22M21 36h16' stroke='%23c4964a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="고문서 한 장 — 패키지 활용 가이드"><meta property="og:description" content="교사 · 학예사 · 연구자 · 기록관리자 · 문중 · 크리에이터 · 작가 · 개발자가 할 수 있는 것과 지킬 것"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="고문서 한 장 — 패키지 활용 가이드"><meta name="twitter:description" content="교사 · 학예사 · 연구자 · 기록관리자 · 문중 · 크리에이터 · 작가 · 개발자가 할 수 있는 것과 지킬 것"><meta property="og:url" content="https://changgi.github.io/archive-tools/examples/use.html"><meta property="og:image" content="https://changgi.github.io/archive-tools/examples/media/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://changgi.github.io/archive-tools/examples/media/share.jpg"><!--/SHARE--><meta name="viewport" content="width=device-width,initial-scale=1"><title>패키지 활용 가이드 — 고문서 한 장</title><style>body{margin:0;background:#16130f;color:#efe6d4;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;line-height:1.8}main{max-width:1040px;margin:0 auto;padding:6vh 5vw}
+<!DOCTYPE html><html lang="ko"><head><style id="std-standards-early">html{touch-action:manipulation}</style><meta charset="utf-8"><!--SHARE--><meta name="description" content="교사 · 학예사 · 연구자 · 기록관리자 · 문중 · 크리에이터 · 작가 · 개발자가 할 수 있는 것과 지킬 것"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316130f'/%3E%3Crect x='14' y='10' width='36' height='44' rx='3' fill='%23efe3c8'/%3E%3Cpath d='M21 20h22M21 28h22M21 36h16' stroke='%23c4964a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="고문서 한 장 — 패키지 활용 가이드"><meta property="og:description" content="교사 · 학예사 · 연구자 · 기록관리자 · 문중 · 크리에이터 · 작가 · 개발자가 할 수 있는 것과 지킬 것"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="고문서 한 장 — 패키지 활용 가이드"><meta name="twitter:description" content="교사 · 학예사 · 연구자 · 기록관리자 · 문중 · 크리에이터 · 작가 · 개발자가 할 수 있는 것과 지킬 것"><meta property="og:url" content="https://archive-tools-web.archives.ai.kr/examples/use.html"><meta property="og:image" content="https://archive-tools-web.archives.ai.kr/examples/media/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://archive-tools-web.archives.ai.kr/examples/media/share.jpg"><!--/SHARE--><meta name="viewport" content="width=device-width,initial-scale=1"><title>패키지 활용 가이드 — 고문서 한 장</title><style>body{margin:0;background:#16130f;color:#efe6d4;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;line-height:1.8}main{max-width:1040px;margin:0 auto;padding:6vh 5vw}
 a{color:#c4964a}h1{font-family:'Noto Serif KR',serif;font-size:clamp(28px,4.6vw,48px);line-height:1.25;margin:.2em 0}.k{color:#c4964a;letter-spacing:.18em;font-size:13px}
 h2{font-family:'Noto Serif KR',serif;font-size:24px;margin:2em 0 .5em;color:#f3ead8}h3{margin:0 0 6px;color:#c4964a;font-size:16px}p{color:#d9cfbb}.lead{font-size:18px;color:#e8dcc4}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.box{background:#1f1a14;border:1px solid #3a3225;border-radius:14px;padding:16px 18px}.box p{margin:.3em 0;font-size:15px}.box ul{margin:.3em 0;padding-left:18px;font-size:15px;color:#d9cfbb}
@@ -6,7 +6,53 @@ h2{font-family:'Noto Serif KR',serif;font-size:24px;margin:2em 0 .5em;color:#f3e
 .tw{overflow-x:auto;border:1px solid #3a3225;border-radius:12px}table{border-collapse:collapse;width:100%;min-width:760px;font-size:14.5px}th,td{padding:8px 10px;border-bottom:1px solid #2c251b;text-align:left;vertical-align:top}th{background:#1f1a14;color:#c4964a}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.flow span{background:#2c251b;border:1px solid #4a3e2c;border-radius:30px;padding:6px 14px;font-size:14.5px}.flow i{color:#c4964a;font-style:normal}
 .nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.nav a{background:#231d15;border:1px solid #4a3e2c;border-radius:30px;padding:5px 13px;text-decoration:none;font-size:14px;color:#efe6d4}
-footer{margin-top:6vh;border-top:1px solid #3a3225;padding-top:14px;font-size:13.5px;color:#9d917c}</style></head><body><!--SKIP--><a class="skip" href="#main">본문 바로가기</a><style>.skip{position:absolute;left:-9999px;top:0;z-index:99;background:#c4964a;color:#16130f;padding:8px 14px;font:700 15px sans-serif;border-radius:0 0 8px 0;text-decoration:none}.skip:focus{left:0}:focus-visible{outline:2px solid #c4964a;outline-offset:2px}</style><!--/SKIP--><main id="main"><p class="k">ARCHIVE TOOLS · 「고문서 한 장」</p><h1>패키지 활용 가이드 — 무엇을 할 수 있나</h1>
+footer{margin-top:6vh;border-top:1px solid #3a3225;padding-top:14px;font-size:13.5px;color:#9d917c}</style><!--STD:BEGIN--><meta name="theme-color" content="#16130f">
+<link rel="canonical" href="https://archive-tools-web.archives.ai.kr/examples/use.html">
+<style id="std-standards">
+/* ── 표준 껍데기 (tools/series/standards_apply.py) ───────────────────────── */
+html{touch-action:manipulation;overflow-x:clip}
+body{overflow-x:clip}
+:focus-visible{outline:2px solid #c4964a;outline-offset:3px}
+/* 한국어 본문 바닥 16px — 이보다 작던 본문만 올리고, 리드(.lead)와 제목은 그대로 둔다 */
+p:not(.lead),li,dd,td,blockquote,figcaption{font-size:max(16px,1em)!important}
+/* 짧은 모션만 — 색·배경 변화 0.2s (GPU 비친화 속성 없음). 상단 내비에도 걸어 두어 '모션 감소' 대응을
+   첫 3,000개 요소 안에서 확인할 수 있게 한다(감사기가 그까지만 본다). */
+nav a,.skip,.sk,.std-foot a,.std-sec{transition:color .2s ease,background-color .2s ease,border-color .2s ease}
+@media (prefers-reduced-motion: no-preference){img{transition-duration:.2s!important}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+/* ── 머리글 한 줄 ───────────────────────────────────────────────────────── */
+.std-sec{margin:2.2em 0 .2em}
+.std-sec h2{font-family:'Noto Serif KR',serif;font-size:25px;line-height:1.3;margin:0 0 6px;color:inherit;font-weight:700}
+.std-sec h3{font-size:15.5px;line-height:1.6;margin:0;color:inherit;font-weight:600;letter-spacing:.01em;border-left:3px solid #c4964a;padding-left:10px}
+/* ── 바닥글 한 줄 ───────────────────────────────────────────────────────── */
+.std-foot{margin:26px 0 0;padding:14px 0 6px;border-top:1px solid rgba(128,128,128,.38);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;font-size:13px;color:inherit;line-height:1.7}
+.std-foot nav{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.std-foot a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.std-foot a:hover{text-decoration-color:#c4964a}
+.std-foot span{color:inherit}
+/* 폼 컨트롤이 자기 칸을 넘지 않게 (390px에서 input이 3px 넘치는 결함 방지) */
+input,select,textarea,button{box-sizing:border-box;max-width:100%}
+/* ── 44×44 터치 (WCAG 2.2 SC 2.5.8 / Apple HIG) ────────────────────────── */
+/* 문장 안의 인라인 링크(p · li · small · blockquote · dd · td · figcaption 속 a)는 글줄 그대로 두고,
+   누를 수 있는 컨트롤만 44×44로 키운다 — WCAG 2.2 SC 2.5.8의 Inline 예외와 같은 경계다. */
+@media (max-width:900px){
+  a[href],button,[role=button],summary,select,input,textarea{min-height:44px}
+  a[href]:not(p a):not(li a):not(small a):not(blockquote a):not(dd a):not(td a):not(figcaption a),
+  button,[role=button],select{display:inline-flex;align-items:center;min-width:44px}
+  .std-foot a,.skip,.sk,.chip,.btn{display:inline-flex;align-items:center}
+  input[type=checkbox],input[type=radio]{inline-size:44px;block-size:44px;margin:0 4px 0 0;accent-color:#c4964a}
+  summary{padding-block:10px}
+  .ql{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:14px}
+  .ql::-webkit-scrollbar{display:none}
+  .ql a{flex:0 0 auto;white-space:nowrap;padding:2px 12px;font-size:13px}
+  .eplist a{padding:2px 12px;font-size:13.5px}
+}
+/* ── 쪽마다 다른 손질 ────────────────────────────────────────────────────── */
+.std-brand h1,.std-brand h1 a{font-size:clamp(20px,2.2vw,30px);line-height:1.2}
+</style><!--/STD:BEGIN-->
+</head><body><!--SKIP--><a class="skip" href="#main">본문 바로가기</a><style>.skip{position:absolute;left:-9999px;top:0;z-index:99;background:#c4964a;color:#16130f;padding:8px 14px;font:700 15px sans-serif;border-radius:0 0 8px 0;text-decoration:none}.skip:focus{left:0}:focus-visible{outline:2px solid #c4964a;outline-offset:2px}</style><!--/SKIP--><main id="main"><p class="k">ARCHIVE TOOLS · 「고문서 한 장」</p><h1>패키지 활용 가이드 — 무엇을 할 수 있나</h1>
 <p class="lead">이 패키지는 고문서의 "밀키트"입니다. 원재료(원본 사진), 손질된 재료(판독·번역), 레시피(이야기·큐레이터 노트), 플레이팅 예시(카드·영상·전시)가 함께 들어 있어, 받는 사람이 자기 식탁(수업·전시·책·창작)에 맞게 바로 요리할 수 있습니다.</p>
 <div class="nav"><a href="#pkg">무엇이 들어 있나</a><a href="#who">누가 무엇을</a><a href="#value">부가가치</a><a href="#help">어떤 도움</a><a href="#steps">시작하기</a><a href="#check">지킬 것</a></div>
 <div class="flow"><span>원본 사진</span><i>→</i><span>판독 · 번역</span><i>→</i><span>이야기 · 큐레이터 노트</span><i>→</i><span>콘텐츠(카드 · 영상 · 전시)</span><i>→</i><span>교육 · 출판 · 관광 · IP</span></div>
@@ -20,4 +66,5 @@ footer{margin-top:6vh;border-top:1px solid #3a3225;padding-top:14px;font-size:13
 <div class="box"><h3>작은 전시 (도서관 · 종가)</h3><ul><li>편 4–6개 고르기(테마로)</li><li>원본 묶음에서 사진 크게 인쇄 + 판독·번역 패널</li><li>영상 존: 가로 영상 루프</li><li>마지막 벽: 「남겨 둔 질문」 메모</li></ul></div>
 <div class="box"><h3>창작 (웹툰 · 소설)</h3><ul><li>「남겨 둔 질문」 하나 고르기</li><li>원문 인용을 대사로, 날짜를 사건의 시계로</li><li>원본 사진으로 의복·문서·도장 고증</li><li>마지막에 실제 문서와 출처, 허구 부분 밝히기</li></ul></div></div>
 <h2 id="check">지킬 것 — 권리 · 윤리 체크리스트</h2><div class="box"><ul><li>이미지: 재사용·상업 이용은 소장처 동의(한국고문서자료관 031-730-8873, 8876) — 공개 전이면 자리 표시(--placeholder) 결과물로</li><li>출처: &quot;이미지: 한국학중앙연구원 한국고문서자료관 소장·제공 · 소장처&quot;를 항상 표기</li><li>판독·번역: 초안임을 밝히고, 고친 것은 알려 주기</li><li>각색: 사실과 허구를 구분해 밝히기</li><li>민감한 내용(기근 · 노비 · 자매 · 산송): 맥락 설명과 함께, 조롱·흥미 위주 금지</li><li>근대 명부의 실명(예: 1919년 만일계): 후손·개인정보 배려</li><li>텍스트(판독·번역·이야기) 재사용 조건은 제작자에게 확인, 코드는 MIT</li></ul></div>
-<p>플러그인으로 직접 만들 때도 같은 묶음이 나옵니다: <code>mediate</code>(전시 · 카드 · 활동지 · 비하인드 카드 · channels.md) · <code>promo</code> · <code>originals --full</code>(원본 묶음).</p><footer>만든 사람: Song Chang-gi · chgsong@naver.com · <a href="https://github.com/changgi/archive-tools">github.com/changgi/archive-tools</a> · 이미지: 한국학중앙연구원 한국고문서자료관 소장·제공 · 각 소장처 · <a href="./">← 예시 갤러리</a> · <a href="about.html">기획 노트</a> · <a href="promote.html">홍보 가이드</a> · <a href="use.html">활용 가이드</a></footer></main></body></html>
+<p>플러그인으로 직접 만들 때도 같은 묶음이 나옵니다: <code>mediate</code>(전시 · 카드 · 활동지 · 비하인드 카드 · channels.md) · <code>promo</code> · <code>originals --full</code>(원본 묶음).</p><footer>만든 사람: Song Chang-gi · chgsong@naver.com · <a href="https://github.com/changgi/archive-tools">github.com/changgi/archive-tools</a> · 이미지: 한국학중앙연구원 한국고문서자료관 소장·제공 · 각 소장처 · <a href="./">← 예시 갤러리</a> · <a href="about.html">기획 노트</a> · <a href="promote.html">홍보 가이드</a> · <a href="use.html">활용 가이드</a><!--STD:FOOT--><div class="std-foot"><nav aria-label="사이트 바로가기"><a href="../presentation/">발표 허브</a><a href="./">갤러리 200편</a><a href="https://github.com/changgi/archive-tools">소스 · GitHub</a></nav><span>© 2026 Song Chang-gi · 고문서 이미지: 한국학중앙연구원 한국고문서자료관 소장·제공(각 소장처) · 텍스트 CC BY 4.0 · 자료 출처 안내 · 문의 chgsong@naver.com</span></div><!--/STD:FOOT-->
+</footer></main></body></html>

@@ -12,5 +12,7 @@ python3 "$CODE/record_build.py"
 echo "· iiif_build (record.json 다음)"; python3 "$CODE/iiif_build.py" | tail -1
 echo "· milestone_build"; python3 "$CODE/milestone_build.py" | tail -1
 echo "· museum_build"; python3 "$CODE/museum_build.py" | tail -1
+echo "· standards_apply (예시 최상위 17쪽 표준 — 터치 44px · theme-color · 본문 16px · 머리글 위계 · 바닥글)"; python3 "$CODE/standards_apply.py" | tail -1
+echo "· museum_standards (가상 전시관 h1·바닥글·44px — 생성기 템플릿에도 같은 규칙)"; python3 "$CODE/museum_standards.py" | tail -1
 echo "· gallery_index (편 폴더 입구 — …/examples/<편>/ → exhibit.html)"; python3 "$CODE/gallery_index.py" | tail -1
 python3 "$REPO/tools/check_links.py" --all | tail -1
