@@ -32,8 +32,9 @@ nav a,.skip,.sk,.std-foot a,.std-sec{transition:color .2s ease,background-color 
 .std-foot a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .std-foot a:hover{text-decoration-color:#c4964a}
 .std-foot span{color:inherit}
-/* 폼 컨트롤이 자기 칸을 넘지 않게 (390px에서 input이 3px 넘치는 결함 방지) */
+/* 폼 컨트롤과 머리말 자식이 자기 칸을 넘지 않게 (390px에서 1~3px 넘치는 결함 방지) */
 input,select,textarea,button{box-sizing:border-box;max-width:100%}
+header>*,footer>*,nav>*{max-width:100%}
 /* ── 44×44 터치 (WCAG 2.2 SC 2.5.8 / Apple HIG) ────────────────────────── */
 /* 문장 안의 인라인 링크(p · li · small · blockquote · dd · td · figcaption 속 a)는 글줄 그대로 두고,
    누를 수 있는 컨트롤만 44×44로 키운다 — WCAG 2.2 SC 2.5.8의 Inline 예외와 같은 경계다. */
