@@ -15,7 +15,7 @@
 #   · 여러 번 돌려도 결과가 같다(STD:BEGIN/END 표식으로 지우고 다시 넣는다).
 #   · 문단 안의 인라인 링크(연표의 인용 링크 등)는 WCAG 2.2 SC 2.5.8 'Inline' 예외 그대로 문장으로 둔다.
 import _paths as P
-import glob, os, re, sys
+import os, re, sys
 
 BASE = 'https://archive-tools-web.archives.ai.kr/examples/'
 HUB = '../presentation/'
