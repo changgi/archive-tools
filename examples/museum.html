@@ -4,6 +4,13 @@
 <title>고문서 한 장 — 가상 전시관</title>
 <link rel="canonical" href="https://archive-tools-web.archives.ai.kr/examples/museum.html">
 <link rel="apple-touch-icon" sizes="180x180" href="https://archive-tools-web.archives.ai.kr/apple-touch-icon.png">
+<meta name="theme-color" content="#16130f">
+<style id="p1-standards">
+html{touch-action:manipulation;overflow-x:clip}
+body{overflow-x:clip}
+:focus-visible{outline:2px solid #C08B4C;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="고문서 한 장">
 <meta property="og:locale" content="ko_KR">
@@ -87,7 +94,6 @@
 #ov .dc details summary{font-size:12.5px;color:var(--dim);cursor:pointer;padding:3px 0}
 #ov .dc details summary:hover{color:#e8c98a}
 </style>
-<style id="p1-mobile-guard">html,body{overflow-x:clip}</style>
 </head><body>
 <canvas id="c" aria-label="가상 전시관 3D 화면 — 액자를 누르면 문서 정보가 열립니다"></canvas>
 <div id="load"><b>고문서 한 장 — 가상 전시관</b><span>전시실을 짓는 중…</span><noscript><span>이 전시관은 JavaScript와 WebGL이 필요합니다. <a href="viewer.html" style="color:#c4964a">연속 보기 뷰어</a>로 보세요.</span></noscript></div>
