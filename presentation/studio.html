@@ -1377,7 +1377,7 @@ Accept: application/json, text/event-stream
     // 인쇄·QR에는 https 주소를 쓴다 — 배포 호스트가 http로 열려도 스캔한 기기가 경고 없이 열리도록
     var base = location.protocol === 'https:'
       ? location.origin + location.pathname
-      : 'https://changgi.github.io/archive-tools/presentation/studio.html';
+      : 'https://archive-tools-web.archives.ai.kr/presentation/studio.html';
     return base + '?id=' + encodeURIComponent(id);
   }
 
@@ -3638,7 +3638,7 @@ Accept: application/json, text/event-stream
   function qLink() {
     var base = location.protocol === 'https:'
       ? location.origin + location.pathname
-      : 'https://changgi.github.io/archive-tools/presentation/studio.html';
+      : 'https://archive-tools-web.archives.ai.kr/presentation/studio.html';
     return base + '?quiz=1';
   }
   function qShuffle(a) {
