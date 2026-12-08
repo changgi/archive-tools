@@ -190,16 +190,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 948629,
-   "sha256": "7b30215c57c7d26703737a55b4d09057eb11e9faddc30f61b1ec82d054b8bc1f"
+   "bytes": 952564,
+   "sha256": "779c375c551624df20ffa4d6b53685d610a77b958020958e4d396aff638f6ee9"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 384427,
-   "sha256": "ca189d4d9dbc8affd305c76a17546ec1873af28e8159742650f4150393ba627f"
+   "bytes": 388379,
+   "sha256": "6cdcbc5c537a2ba1ca1a2a1fbc243436978ba51b2aee5d3e137070b9a52f743f"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep104-eunjin-im_reel.mp4",
@@ -230,8 +230,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 6213,
-   "sha256": "253c9fa3c5c7fde852182084ec3963f494fc4a46006ca3fd73879705ce0424b0"
+   "bytes": 11340,
+   "sha256": "6a1eb2b842cd8746ffcb5fab7b2da21cb7ea8b456e0167e51b02aa1da1c9d71b"
   },
   {
    "path": "selection.csv",
@@ -289,7 +289,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -347,6 +347,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

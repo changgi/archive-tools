@@ -250,16 +250,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1156533,
-   "sha256": "8ef640c327f8b15116e7dbc2a23e7f7f9e72f5a75bf75db8a3e66bdca43971d6"
+   "bytes": 1160546,
+   "sha256": "7a7b3da8a67ede713cdad7223b281adaa3b908bd650511f035595dccd618fdc3"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 539665,
-   "sha256": "bb46192a647106d82e521f66304794e74fdf5cc258d1d6002fa1d14bf3f5bb71"
+   "bytes": 543758,
+   "sha256": "43e375946908255622d12a374cbb4d66fca328657836b7aa643f2385966c422d"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep40-sajedang_reel.mp4",
@@ -290,8 +290,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9094,
-   "sha256": "fbbb86218308114aea2e5c49541e88389dce448078328e8be37355560460a538"
+   "bytes": 14158,
+   "sha256": "017ace5d35e751613f3b336e1170bbafe2f2c721ec2bcbb8f95efb5e7d573ecb"
   },
   {
    "path": "selection.csv",
@@ -352,7 +352,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -401,6 +401,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

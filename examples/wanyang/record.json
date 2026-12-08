@@ -170,16 +170,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 319181,
-   "sha256": "adb512e87de2f6c2fc76d63e8cd7139487ce7cda789557305d48650bd48c5f55"
+   "bytes": 323089,
+   "sha256": "553fc9455982b283570f4146a3c07cebcef66a6f29867faca40e2d7cc2d69c6f"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 150070,
-   "sha256": "93765b359ae0043eb03c3f19b97e179f7585eca2d6fe1fe7c287e8b6d58cd7d8"
+   "bytes": 153995,
+   "sha256": "146bd6085c89ed88f76e304836a392bfc7b4f61ce8b7812368eed5f7f5dc90a3"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep115-wanyang_reel.mp4",
@@ -210,8 +210,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 7025,
-   "sha256": "3eacf343c9274d3eeabf68dd7c04d7bed40c74c228a012a13ac1943e75012243"
+   "bytes": 12134,
+   "sha256": "f52fa55363db00e34829ad5d0fee66c5bb6e4531c02a9d6fca23723ef9e1ad47"
   },
   {
    "path": "selection.csv",
@@ -268,7 +268,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -326,6 +326,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

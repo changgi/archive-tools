@@ -169,16 +169,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 264140,
-   "sha256": "5eb627d1582890b8eff28785cfc0711c99a0742093314d8e6ec7d916ecc7683f"
+   "bytes": 268057,
+   "sha256": "d7567977785c29f39bac32874bf58ab0b52b54efd6c77a5d981c8c0684268e95"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 122796,
-   "sha256": "60acc33ed67963731101401f819727937b5486f57bf59a5b4bdccdb3045bb535"
+   "bytes": 126798,
+   "sha256": "032b8101fc4be654e37865ee750d942805332576c5fdf4eb155f73216a8eb3d9"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep85-hapcheon-hyanggyo_reel.mp4",
@@ -209,8 +209,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 4560,
-   "sha256": "0a4c43c2e4619db01de31c66d17fe3ab4c056c4d5930e01d94e31643879a1428"
+   "bytes": 9619,
+   "sha256": "34d0c2a07deb3770efa28d5313c537bf19a9770be92586beb937fd92828b7df8"
   },
   {
    "path": "selection.csv",
@@ -267,7 +267,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -316,6 +316,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

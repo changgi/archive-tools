@@ -250,16 +250,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 2034982,
-   "sha256": "2a97707e305e1f309fa6d67d12577bcc969c73ad743ff17002ae2c37c0fce53e"
+   "bytes": 2039002,
+   "sha256": "54e07492b71e36728c5b5f8ae1de349cd10bc0c4aa61c4e86adca5684f29212b"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 922095,
-   "sha256": "2b50f00cdf89a6ef64ce15092e1688d45eb99fdad4a313d1d0e32d4c9ab0893b"
+   "bytes": 926125,
+   "sha256": "673003beddfd7cc9a99b2ad36453f8d2ed7c1a5237926e10905c912f7a166af3"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep130-jeju-kim-mun_reel.mp4",
@@ -290,8 +290,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 11248,
-   "sha256": "6246deee83d7628a9fad6998ebbdafe6886820b110e1c0241cf8a65cbb98903d"
+   "bytes": 16448,
+   "sha256": "c7e5aaa089dfb1aabbe5cea243928b6b1cbb49eab4d10e50a0b7089a8ae557e2"
   },
   {
    "path": "selection.csv",
@@ -352,7 +352,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -410,6 +410,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

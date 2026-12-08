@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 753854,
-   "sha256": "88971155deaf1d30cf0543b402b59c75474fce0d3f97f4b9d3d4fb37d45ec0bc"
+   "bytes": 757855,
+   "sha256": "56595d09e63d70d9ad61971deee8483222299131cc15a0e1c07fc75a24af09d5"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 354707,
-   "sha256": "9d301a7f0f406d6f4a8d3552e1c040f50a70b268a8174aff6e46a4e0bcc75b06"
+   "bytes": 358723,
+   "sha256": "3cb3bade0dc8937c5446aec7d6683eb0f62a3a535e1ed5b27b48ac15e3ae2d55"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep194-sangnyeong-choi-yangssi_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9182,
-   "sha256": "1be25fd2f36a10a77e84d23ba5e3f5050c7ac3b302c158a4b959008d28395f92"
+   "bytes": 14569,
+   "sha256": "fea9070344e6796c9a3db786d12ea4a99294de1962b293b4ae54b47a84f9a406"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

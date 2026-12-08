@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1234475,
-   "sha256": "7ec8f712513a8d3a25fbbc39a6403de526cc40591b4e2b5451a9254c17ae23a6"
+   "bytes": 1238478,
+   "sha256": "99e169ca716838aee83524b68069ac9b89fb638b0d6526a6670f6dde753096de"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 529964,
-   "sha256": "d12fdcc9b8bd6e08561ec53183ed7e4b47d9e77b81db54f3886fc8877273a2f7"
+   "bytes": 533979,
+   "sha256": "d8cbe9239619c96e2e05dfc19ee63157f7ac3f691accdeaff5fdfcd79dd3073e"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep1-gyeongseongdang-gwango_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 8740,
-   "sha256": "244d30175973166b2fd1f6801ecf1e7f15d8095f664daf6c6fdd806e56165dd6"
+   "bytes": 14074,
+   "sha256": "e382b287fb1741f16cb6ca6754122f920dc1d132e78de4c3ff428fc130f436f1"
   },
   {
    "path": "selection.csv",
@@ -330,7 +330,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -369,6 +369,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

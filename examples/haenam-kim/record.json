@@ -210,16 +210,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 941611,
-   "sha256": "315a569cc418db2980a9280cee79f082b24c1a0b9bf457f6a9f81dc0b539cd06"
+   "bytes": 945573,
+   "sha256": "12c86c7a6b21922cc6a10013b56278222ec8a2bc40e89d44e18c02e63571add9"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 482607,
-   "sha256": "052c06f0a2ddcf1e5e6bee533552d84e4395a74496e5630a64692cccf9687bb9"
+   "bytes": 486585,
+   "sha256": "806bc981cbb3b6be689dab990e071baed0a4e570194a8e9ca3382dbbd6127ff7"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep102-haenam-kim_reel.mp4",
@@ -250,8 +250,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 8741,
-   "sha256": "11819dd6f8e34d6d7ee37d1dfd54dced716d3729feaf59c87b979d6027293f52"
+   "bytes": 13860,
+   "sha256": "db838d07e109d9f212c540688776fda0df01ea0c9378b4f843886bf82722b67e"
   },
   {
    "path": "selection.csv",
@@ -310,7 +310,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -359,6 +359,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

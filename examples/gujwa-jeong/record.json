@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 904510,
-   "sha256": "fcf59da5da2cab126408b359cceff501d75a11cb0666a4cc598d31972ad82aef"
+   "bytes": 908499,
+   "sha256": "9bcd271ee915a0fb05c43a5f57f2ce9fee6c11d7e360106221e5aa73f4a9791f"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 434681,
-   "sha256": "5be8e6d6ea56ef777424e8ad38831e8eaa5cbc8e670d36c936a1dcfa56453414"
+   "bytes": 438685,
+   "sha256": "580f8861dcbd3af9bfcae06efdaf08a8948c846673a04b9e5955d909387c07ee"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep127-gujwa-jeong_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 11080,
-   "sha256": "336174c9e6e9f4643926f4a6850491d5ae4991aa176ab106f9593ef760945e22"
+   "bytes": 16297,
+   "sha256": "c6cd9ef64382e27877208a97ba103ccb5cf23c7f9772c99fd6e599310a8c06f0"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -415,6 +415,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

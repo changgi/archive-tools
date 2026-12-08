@@ -188,16 +188,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 409500,
-   "sha256": "1b07841865aab39121cd05831d89d0ca08cf20751bf53bf4d2714f6d95c61ede"
+   "bytes": 413549,
+   "sha256": "a1bf40b9bb433a8a2f5b58caafa4e74a2de1cf69ab3b3a9be83aa30abfd953ac"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 188935,
-   "sha256": "8d60191c8ee9e6082a9827906289061db4a494c7173f899110b28b8c8fce9edc"
+   "bytes": 193068,
+   "sha256": "b85dd2f11fc8a45179194e07d1cee4e7f22401cf024e1c68ae5b77de6d3a7dad"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep50-gyeonggi-museum_reel.mp4",
@@ -228,8 +228,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 267622,
-   "sha256": "ae20a6a787246a7b159bc70b25c6211f0a4166cd58cb8a54af0705f155a21013"
+   "bytes": 272751,
+   "sha256": "d6eef61a2b738bee17cdda911f3a715932fcc1d5f9b9060484edc209e0360fd6"
   },
   {
    "path": "selection.csv",
@@ -287,7 +287,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -357,6 +357,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

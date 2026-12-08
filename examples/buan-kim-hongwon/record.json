@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 931476,
-   "sha256": "52ba67ac4b99799197ff8e7a67f5a6014c9ca31dbc5a211b5f9afc2a9233fad7"
+   "bytes": 935471,
+   "sha256": "8e1785470dbe89a04fb73d5e744f7c69a34dc5c6ea7a68650985ee90ac7d1fae"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 417403,
-   "sha256": "ffe1db9b43224ece53c2dd0fcf54e90639ba75d6058fe8b6e3fe16ca9f3a366b"
+   "bytes": 421412,
+   "sha256": "5cff4e944b559f25552d40522c73728787a30bef0922ce6b4715ec38c5a74ede"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep197-buan-kim-hongwon_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 8652,
-   "sha256": "dd5fa762e2156f4d23d2aa9859d7d8c006f2cd4a2cb63749434e83451b105ecc"
+   "bytes": 13942,
+   "sha256": "5b7919440ef404ecb6be41c25beb551899c725fce8b6fdcf118c83efba8773fb"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

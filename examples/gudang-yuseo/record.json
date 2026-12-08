@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 647159,
-   "sha256": "ecb94a515fadb92fb913d16b4ef035fb70ea68e3b2a09d651f068c4f656d19d8"
+   "bytes": 651149,
+   "sha256": "f4a99a8b99e26b824e41433c48c37df4a3ef6ae45eed715baf917b652f584467"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 323482,
-   "sha256": "35f701df1b1c6ce4dbae95437bc7af32cfc14e745525490b799e4377041536f6"
+   "bytes": 327487,
+   "sha256": "698efcc7c9515f11c889ec732890b8b3fcee035e5613efffd2b374531eb5a425"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep163-gudang-yuseo_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 11353,
-   "sha256": "270b561aa0d91adb09ebef8b424fbfc00ebf594b3a6c58218f8731f303f2fa81"
+   "bytes": 16612,
+   "sha256": "7ac472564c6a1b6840c40adaa775226c028e99ba435f7112bf6539242f0326f7"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-22",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-22",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

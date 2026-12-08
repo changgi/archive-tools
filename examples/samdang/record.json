@@ -208,16 +208,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 905712,
-   "sha256": "a6b0fb0d1198b799c79657aeae7ff5738b1d370e7f92f4c3b716ec40d1c3f3a6"
+   "bytes": 909671,
+   "sha256": "108e5004c6a0003e8c83f4fec1faac15529d5e3cfa2c625b44f51739d056c020"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 424726,
-   "sha256": "2d18117673254f8b2852b105cd14f18ba7af5a15662bc20e145d75db4961cfd9"
+   "bytes": 428701,
+   "sha256": "cea54cccb54a0477787c4e98df44610ff10870bac7fd7305db84893a350132bd"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep117-samdang_reel.mp4",
@@ -248,8 +248,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 8817,
-   "sha256": "403692a05f524a778494f2c1a5a23324feb06cad021ba28855cd6e5b86d2095e"
+   "bytes": 13904,
+   "sha256": "b422ac2f3920df4a5c440285b2838df3135d3dc266d5b4f34cba2c38e100c402"
   },
   {
    "path": "selection.csv",
@@ -308,7 +308,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -366,6 +366,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

@@ -226,16 +226,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 469841,
-   "sha256": "6dc3a9ab909841e20e0a67cccd64d344e68a7924d2fb1b0cdf01286867dd8141"
+   "bytes": 473839,
+   "sha256": "306136f1fd2f3e295e75a0325933e3ab181426433636aae0c6ee33e23a8d8daa"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 244401,
-   "sha256": "b3843f2c7dae0bb1e2f8151d5a53197c24d7409fa74accb6a7b83979f35ebefd"
+   "bytes": 248414,
+   "sha256": "dcebfe34045ff549d757ef87242e7dd49f69ae389547c7fbaee6e2aa969a7b2c"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep168-nampyeong-gongmyeong_reel.mp4",
@@ -266,8 +266,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 8695,
-   "sha256": "0e68c77e058ced95f09ad4c3070833c4b16e6c905bc019bb9d9b4b52f92945af"
+   "bytes": 14061,
+   "sha256": "a53a46b219a9d164d1253ecb249c0113649c1c39d0edd4a133358186f2995c91"
   },
   {
    "path": "selection.csv",
@@ -327,7 +327,7 @@
   ]
  },
  "created": "2026-11-22",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-22",
@@ -366,6 +366,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

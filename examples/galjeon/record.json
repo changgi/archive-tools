@@ -210,16 +210,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 927280,
-   "sha256": "aca3a2a9bf6ddf1fa22f6e38a04c960cad9af8c44c5115bed616b0c5799efc45"
+   "bytes": 931241,
+   "sha256": "5663a0f47eb6be26cdc7371f11409e127cecebce484861961fc1744af0e60ce4"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 428050,
-   "sha256": "f7e0a89af0da16accd82a823202c56ea6054067279ac857612e7a0512baf93d3"
+   "bytes": 432092,
+   "sha256": "e638c27877f510e7556b875ece71b91fcdbcbb4e76847c6c9f2b626b3cba733c"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep78-galjeon_reel.mp4",
@@ -250,8 +250,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 6700,
-   "sha256": "8d393393cb23afebf0086a634c73c842ffbdf992cf095173051aebc38af4568e"
+   "bytes": 11719,
+   "sha256": "eea0f98bcf998aea1acba6b9fbad886191e46fa5d2036095c59a400568d85aa6"
   },
   {
    "path": "selection.csv",
@@ -310,7 +310,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -359,6 +359,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

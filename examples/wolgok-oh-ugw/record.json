@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 687338,
-   "sha256": "1e52338ba54988924962b51be8d802be8b287319ac63c78b5c8b4b058ac5ad50"
+   "bytes": 691329,
+   "sha256": "3f24e6dde28f22ff48b9d66b303ff6203e14cf7da40cab656495573c888f4494"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 320429,
-   "sha256": "fdbd6fd61b7b85d86570feaa3b183ec2bda42c78f619c7e7f29e28bf895b9292"
+   "bytes": 324435,
+   "sha256": "91a7f1207d541eab17bb50e9d96269dfc12795c5848a67650ab95197adef3d1d"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep178-wolgok-oh-ugw_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9418,
-   "sha256": "62fdb8ec94e7475402c18be952d1b5fb3ef7c1697a86d8275fdf4334416f9099"
+   "bytes": 14876,
+   "sha256": "b91b4349a393435abd10f5d4bb325ba05aa653e335cfaeb0a25db6c3a957ca16"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

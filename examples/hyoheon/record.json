@@ -210,16 +210,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 782221,
-   "sha256": "6a6523d9c76900e250b40fc583c8fa92927e3bc7fffcfe14393d2980995aafa5"
+   "bytes": 786183,
+   "sha256": "c29df109288a768ca49498f5e4e7bd4dde3b4e0ae7e4a6a737b73e1e00268c18"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 352726,
-   "sha256": "7d234984ba53ff8430e821f8a3dfdacf13ebef4bc4cd8ccf07eea1409d3d1c10"
+   "bytes": 356701,
+   "sha256": "f6a8a14d04a3b0ef12e936973fcde2f75c2b41744b5ad657434f2eb0f9d7c0c0"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep121-hyoheon_reel.mp4",
@@ -250,8 +250,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 7648,
-   "sha256": "292bb504b4b769208712647755d32625310b820f219417173b36ccbad3ada2e1"
+   "bytes": 12727,
+   "sha256": "e9f1189dd3df732a9aa418e6bd1a51ecf34109c695f9e36d0d2221e48ec07a11"
   },
   {
    "path": "selection.csv",
@@ -310,7 +310,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -368,6 +368,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

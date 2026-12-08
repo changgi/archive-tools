@@ -270,16 +270,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1707580,
-   "sha256": "450ef8080a429328658d9491aa36ad3723db4e446da7b1ab8f6e209db478ad08"
+   "bytes": 1711630,
+   "sha256": "c0c210bd46444088bf5f43e266868f8bd65021fdfe58356a6f7c1ea845e84414"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 809877,
-   "sha256": "3a1d90cd8a62534b9586571185e18db0a2f64f671ca913c3ce23b6d6b3ac8d1c"
+   "bytes": 813935,
+   "sha256": "a085302e1bdc7bd1034c02e1dc48d6abee35243ad9958461ff9522cd4b29d758"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep131-jocheon-kang-ms_reel.mp4",
@@ -310,8 +310,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 12958,
-   "sha256": "83ffafbfdbd4609f64e31936e958e9c006f3285bd4f2a5ed96d84e673ef03f6c"
+   "bytes": 18214,
+   "sha256": "e765987404c6d38cfdbdf309b58e5033f6fdd4a0ccb4c68241eaec1e6d27eacc"
   },
   {
    "path": "selection.csv",
@@ -373,7 +373,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -431,6 +431,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

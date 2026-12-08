@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 876382,
-   "sha256": "e08bced59e4bb1df810f5c7da6c5e5e2cc8bfc4f53eb254ee2d6c55ecb13b810"
+   "bytes": 880384,
+   "sha256": "cde19815b0c7af51ebf0d510ab3957fe0953fe52aeb35093420fd8c855cd4fc1"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 412844,
-   "sha256": "d9298461a7dcf05e0d8e9e4e62230abb39ed9d3b9b1c069fd37558225799ca28"
+   "bytes": 416859,
+   "sha256": "3fa2c59f9d32be3c9e1a7518a99e13ca5fbee403f0ae0b498d5024eb20648a23"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep177-gyeongju-lee-cw-hojeok_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 11454,
-   "sha256": "3919e2485ca07b6bb3251f13d3f2d0629fefb14cf2d0213381dff490b0b29951"
+   "bytes": 16765,
+   "sha256": "64850beb91df73bdaccc9807c0451fda066a932e7752ff6e0988db96782efdc8"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

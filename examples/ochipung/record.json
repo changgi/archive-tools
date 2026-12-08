@@ -250,16 +250,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1334400,
-   "sha256": "6e7ef631ab4cf2c0e6b0129cdf92e4dd97a3a12a2e5bbdb6fc205e06754fec20"
+   "bytes": 1338413,
+   "sha256": "e4b22b1f0d78f40ba29f18791b000b942ebaa35c1d6adde91391e6f70eda5892"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 616865,
-   "sha256": "19021b06d77f2d801c2d6874f893fa4e26c76e86fbe1a05bdb169980992d6f20"
+   "bytes": 620958,
+   "sha256": "bcc7cde5478a4e8963002f2bca16554e0fe5ffcc6f54f5be4190c950b7c4f9bf"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep59-ochipung_reel.mp4",
@@ -290,8 +290,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 10140,
-   "sha256": "9daa8601ec4d678d99f2d262894d960011711e5286f0c31a4d76890254e20dd4"
+   "bytes": 15176,
+   "sha256": "9b51d93fa5eb7899e4d0ebef423bcff5db2644ac925a426baba055263a1e2cda"
   },
   {
    "path": "selection.csv",
@@ -352,7 +352,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -401,6 +401,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

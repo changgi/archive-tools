@@ -222,16 +222,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 697067,
-   "sha256": "78b9fea9ca035d83f83988bce57e7cf723a431c1844d90f4ef0089db55d8f24d"
+   "bytes": 701055,
+   "sha256": "29138d0f25f78469708e925b512b202125a5e96c72bfdd9488608a1feb17b00c"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 314815,
-   "sha256": "fcd09031e6811d35a41c3d10f758fd2b51e04a057408e1000547e14af989cd6a"
+   "bytes": 318818,
+   "sha256": "e08423d02eb4cb0eb217527a47cf70ea63bc401a9fdc96864f3fb0d3e00c694b"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep110-yeonbokgun_reel.mp4",
@@ -262,8 +262,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 8549,
-   "sha256": "eac941bc3265dd8b80565548509da29c8cd9e97af2c96c02c51fa091daf0f8bb"
+   "bytes": 13698,
+   "sha256": "1b8e69ff0b752c68d6c2d2e4e8c0dab810d21a457a200a1a5309cdeaea590287"
   },
   {
    "path": "selection.csv",
@@ -323,7 +323,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -381,6 +381,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

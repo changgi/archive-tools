@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1207019,
-   "sha256": "4ba7e888725e3f8d779bc36aa17769be43223e35d036f722c9dd9c06e9a44eba"
+   "bytes": 1211012,
+   "sha256": "3e6ee7d1e7ab9648a6827d8e310f5f66913c3268b6c631a1cd8cc04817a949ab"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 576953,
-   "sha256": "3dba6897139cba7d002106601e38d1855f14d5be85897894916483c36fc42122"
+   "bytes": 580960,
+   "sha256": "a62d57e8f6c7a984d0ac84011d167303d60a807b31bf4b4297591e4819f7dfd0"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep165-hyoheon-gwageo_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 10846,
-   "sha256": "5f227b94d5b07939723797aa4b51cbfc620f5dabb28da46e3146dde59e8b532b"
+   "bytes": 16072,
+   "sha256": "b56b04b780b1d2b99b4f81a2462bbf18f2c9609b99f0e504eea73a79767b22a3"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-22",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-22",
@@ -382,6 +382,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

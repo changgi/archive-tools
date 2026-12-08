@@ -222,16 +222,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 761026,
-   "sha256": "6eb6f8b6958b67723ccd36978e68c6af61d603bb46b650046ec06a1bf5fd5a83"
+   "bytes": 765020,
+   "sha256": "51a8005a408a7ec03f282ee8779620b5a3337b9a76c50978e2bc407454107acc"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 357814,
-   "sha256": "30714a5abac735147bf9e2d39f23b1a8f097c9fab720f26ea0ba6f9da9045618"
+   "bytes": 361822,
+   "sha256": "8bf92654917dce35847bb9c9044358113a8737467d25f99ce90a37be13e5d1ae"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep134-gyeongju-honseo_reel.mp4",
@@ -262,8 +262,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 10238,
-   "sha256": "a18f8f04a1d437f9790644051fbd23b789282e5a1ac29ad55bb97fba664987ff"
+   "bytes": 15522,
+   "sha256": "e2fdd46da08f044e03a96c1146186fcbc1a086010ec8b9b44b5f415aa660106b"
   },
   {
    "path": "selection.csv",
@@ -323,7 +323,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -381,6 +381,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

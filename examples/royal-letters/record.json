@@ -271,16 +271,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1182890,
-   "sha256": "6f62bf43a785b80b3ce5db17f03b81477e3a2b2ce42247f742ba81b95dce8ffc"
+   "bytes": 1187067,
+   "sha256": "ff3c256a6054ae6c7adfd353ba9d824c99f9b8b48a427fc5b54686cc1e08be43"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 531522,
-   "sha256": "c2d2a554a9f58559700143c3795bd4161d3b627b5b82fed44f2f4c70880261a1"
+   "bytes": 535778,
+   "sha256": "c665865d94b5042522397e001157a1311a62f51a49dbbeb10ce3a66db8d8473d"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep7-royal-letters_reel.mp4",
@@ -311,8 +311,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 276890,
-   "sha256": "55a5d819298e42f85b5898b34239462c4646315ba56f12b756fd38c5416acafe"
+   "bytes": 281991,
+   "sha256": "22d1048490b73d4f7b6414af6913cb149ce0c5b6f2133b4ca611e09121be554a"
   },
   {
    "path": "selection.csv",
@@ -375,7 +375,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -435,6 +435,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

@@ -190,16 +190,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 389284,
-   "sha256": "ebb09f2a46fa35ae758a1721fca65c09afd25eace5e53441d120293d44ee56e4"
+   "bytes": 393221,
+   "sha256": "29b025708fda920e110c6e89439272cb2a910e269aa5eb9e5d737e28a05bd725"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 189290,
-   "sha256": "61369b1b0541ce44b21f0e8884e233efb6e2978a8108fdde241e44166ea78163"
+   "bytes": 193312,
+   "sha256": "c35818ebe2cb2ae50e0aefcffae3e84255455c84de7c2680aab3a43537d09856"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep63-jangheung-im_reel.mp4",
@@ -230,8 +230,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 6668,
-   "sha256": "a0de3b56997689942d0e870db36627c9374ac4beb78d57889a5a422dc7a3e344"
+   "bytes": 11613,
+   "sha256": "5bf5d897bad4d838b26aa6cf3a33e0cbd65db613c58bda29b05a3fd82c5cdfd5"
   },
   {
    "path": "selection.csv",
@@ -289,7 +289,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -357,6 +357,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

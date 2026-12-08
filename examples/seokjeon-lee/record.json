@@ -189,16 +189,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 599660,
-   "sha256": "c1fba6593d1d8350cd566369a62f1a9d25a9f2a3b1d5e31ed489ee4eaf0c29dd"
+   "bytes": 603599,
+   "sha256": "d106705f9efeea7bae7e6d50b5ceabb0c6c7df2ab9665a633917cdd3f3334a4a"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 282983,
-   "sha256": "479d67269fc3864397b9676afcbd4e4337f6f91b467c53e713726a5b927fb200"
+   "bytes": 287005,
+   "sha256": "0f4dd610c6390ce1dd389d58e0a0e0ccb6536db2023f50a9f64b485f24cf0e77"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep77-seokjeon-lee_reel.mp4",
@@ -229,8 +229,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 6686,
-   "sha256": "2ef9efe65e1003d6ba248f8364ee284f76c067195bbd92dd05ed26a2e119cc8b"
+   "bytes": 11680,
+   "sha256": "dcb19891154110ba9f080b2c2ab3e9c580bee72823fe14bdd99acf7c1a844952"
   },
   {
    "path": "selection.csv",
@@ -288,7 +288,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -337,6 +337,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

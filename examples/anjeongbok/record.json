@@ -310,16 +310,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1787726,
-   "sha256": "2d6b1cea4496479080016a73969af88539b8f05c680a1d1bd7986ba659881491"
+   "bytes": 1791821,
+   "sha256": "7850e39349924c42aa2890b34c4b97f31916fea608cbc28b78d5c1f74935d586"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 843991,
-   "sha256": "e3e0146fa8284f648ac02f735ba1bc5a37b2bc951a09deb7976df3afd39f944b"
+   "bytes": 848161,
+   "sha256": "9a2500e9b923004fc6b8119130cd2bd331838548471b527860bb3030a451c7c2"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep16-anjeongbok_reel.mp4",
@@ -350,8 +350,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 15791,
-   "sha256": "93fbd80966a06e2d4743dbd9551e7ec8860eb3309c7757663ee77a9f45fa62be"
+   "bytes": 20812,
+   "sha256": "756753d92e83c0d562c0dde06b0ce48d712758f2f2c7fb37a28d4a302c7f6f0a"
   },
   {
    "path": "selection.csv",
@@ -415,7 +415,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -464,6 +464,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

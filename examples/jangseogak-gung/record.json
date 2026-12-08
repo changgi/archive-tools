@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 548821,
-   "sha256": "de280089f82168aced4967380eaff54848c3846c4df9e12b39c39aa593d9ccce"
+   "bytes": 552814,
+   "sha256": "9a924adbabe97d59fcd665f6850340dbb56adf0af19f42e0e33b13d2a537b1f6"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 280454,
-   "sha256": "9bde21f2c4b3f2b3c61c4be38833d88ee94f651f084b178cd554b8df1974af83"
+   "bytes": 284462,
+   "sha256": "b7bd4f25120c8759a783fd10979b80a6d1ef00c0d7e005e300639a25287dd05e"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep137-jangseogak-gung_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 8556,
-   "sha256": "20719db8d3fd792d8e93322af6aeeb553ff95326d82507fab09027d2cb8d16f0"
+   "bytes": 13783,
+   "sha256": "cdfa58ff0fbc0a7afa16e6d091a64555da91c546a9776f346e2670f24e8c45cb"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -389,6 +389,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

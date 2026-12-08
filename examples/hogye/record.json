@@ -170,16 +170,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 245381,
-   "sha256": "ba1625ad81f739fddf976e8c27a44dc2424c786d1e5f379770ea9f285adc4429"
+   "bytes": 249286,
+   "sha256": "b815c87794eaaafd8fa4e024b6c38d47945f742d8da39fb94b1dd9c57f673caf"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 121958,
-   "sha256": "682c33e4d162ca104d5737b30eb308c746bdb60dd82824e047182a3124c5f2ec"
+   "bytes": 125948,
+   "sha256": "607d937b0e0e0d29622b2c1e96dc524706e0970ca372614a830cb64aba7fccf5"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep75-hogye_reel.mp4",
@@ -210,8 +210,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 3286,
-   "sha256": "690afbd21759117d75669a414e4f3ad4f0c7f45c2ab524973f5ac74f0baf0db1"
+   "bytes": 8200,
+   "sha256": "e95a556fa6bd9e3300d65143f1bc95b4f8d774af25fed337af48f3b687bd04d5"
   },
   {
    "path": "selection.csv",
@@ -268,7 +268,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -317,6 +317,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

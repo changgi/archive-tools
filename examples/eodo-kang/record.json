@@ -207,16 +207,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 227871,
-   "sha256": "f9156509987e401e41f44aae66978317ed6b87d9ed8d9957625fbbcad2ba3900"
+   "bytes": 231829,
+   "sha256": "c12c38cf26bf1e8b92bacf1f2154db547711ef7d9951935c21787e8c61784a57"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 218904,
-   "sha256": "24912f4585f61ba302542c7d63319a76d4ae6147c320abd32fb9f5886f054e8b"
+   "bytes": 222881,
+   "sha256": "3d5d71024ae75e683c0f3fc580589f65ba5c63770d80e8b39864424036e7db97"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep101-eodo-kang_reel.mp4",
@@ -247,8 +247,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 7140,
-   "sha256": "3165fffef73cc242dcab0a56ca46f758c5ef89ff3fbfb255d51cbeb7640f235d"
+   "bytes": 12183,
+   "sha256": "63e0987f270ebd425df72c678d0e20532004ce9d4e8163f58fb6446173beac13"
   },
   {
    "path": "selection.csv",
@@ -307,7 +307,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -356,6 +356,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

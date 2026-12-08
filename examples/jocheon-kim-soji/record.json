@@ -226,16 +226,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 981047,
-   "sha256": "f351abb950aad73b7f3ced950c64d458f34b53bc58077c00b8e4c59a999bb9da"
+   "bytes": 985041,
+   "sha256": "8665b787303a1292c86eb62c73d98f0a7e36a8877a6804f20e831115ab41887f"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 473183,
-   "sha256": "ee9e1560c8b33c26c9bb50560b55a366a8779c9d8bc3d13199427ac1ae1518ec"
+   "bytes": 477192,
+   "sha256": "7fc99640983e85f29840f99210b9f1504d8cd014adac7b374fadb5b4468fb363"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep166-jocheon-kim-soji_reel.mp4",
@@ -266,8 +266,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 12760,
-   "sha256": "4a0fd38ff365baae1cfef3887c60fe8b93b85a87ae1eb845aef8c97d37d4805c"
+   "bytes": 18045,
+   "sha256": "b32d0521c8c3fcad5e375dbb63764054906170cbc29b00a3d2c57e4aee6a8f92"
   },
   {
    "path": "selection.csv",
@@ -327,7 +327,7 @@
   ]
  },
  "created": "2026-11-22",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-22",
@@ -366,6 +366,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

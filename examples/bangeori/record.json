@@ -184,16 +184,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1027474,
-   "sha256": "057ca16b284720539ad744fad0fdf22789be06145eff5f6af6b70392a109b156"
+   "bytes": 1031410,
+   "sha256": "90067da8e0fbcb6ad39f061326bc9d59765c143c58315c6b56fd6bb80a41b9cc"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 425145,
-   "sha256": "de1e1fbe6d51272acde25aed24a61ce719cdbd347d765e90990a8a77fe0c70f1"
+   "bytes": 429163,
+   "sha256": "670bfdc69d467934293e1cbbfa4f985bb3f2accb99a3ddde3d8388f49f688c53"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep48-bangeori_reel.mp4",
@@ -224,8 +224,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 7915,
-   "sha256": "31a4fb0fc196ae811d86255c87ce9de6bfeaa8d7bef7762b80aa565f30e0bc71"
+   "bytes": 12874,
+   "sha256": "e223a2f28481a88b29cc58ba4676d8d7e21ff525dc67c9fed04e49661dbbbaa9"
   },
   {
    "path": "selection.csv",
@@ -283,7 +283,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -343,6 +343,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

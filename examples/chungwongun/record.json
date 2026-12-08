@@ -169,16 +169,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 342650,
-   "sha256": "1a449697bd43c33ceba7a18de94d4a6a358eecc38522e2ea5b766aed7dbd7e12"
+   "bytes": 346561,
+   "sha256": "1451f0b27bb67ea2d0c42af7dafcce965bb33cf008ac0280d4d3afde7a1a6b78"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 144244,
-   "sha256": "546ecda789e0896d62264fc6178131129ed11228469b82c182bdbb0d161d2b02"
+   "bytes": 148240,
+   "sha256": "2daba98d740a1cb82e40a882977f1ef16233eef8509991d6dea320b83c7a4edd"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep72-chungwongun_reel.mp4",
@@ -209,8 +209,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 7794,
-   "sha256": "8bf9f6c3a8830155a06c538edc52dab42b470a8bc9b272d0c4d04b3e26cbef85"
+   "bytes": 12809,
+   "sha256": "2e88c96fbec383b6d4445c45562a144e54df2ec0e10ee066d961bbf5ffcc3760"
   },
   {
    "path": "selection.csv",
@@ -267,7 +267,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -327,6 +327,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

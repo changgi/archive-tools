@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1063021,
-   "sha256": "cb206dbde45f6a56b93669d6cfccc412d907cdc903b018d99aafd3f3d2776097"
+   "bytes": 1067014,
+   "sha256": "12efbdf393076bbd7f6a79a4fc32a3c52f6661f7c177c5b4eaa51bcd818659cb"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 525986,
-   "sha256": "2bea09fa88508e02b6af1bb71da2c163121650c18aa2f77f163896dae0ccef8b"
+   "bytes": 529993,
+   "sha256": "e2418fae97827e3184fcec14bdf4a8a9dff6d966bd6afa3ad3a7be615a543cf1"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep188-cheonsang-buin_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9645,
-   "sha256": "67472d8db3d0df5b9e16f42341a39673ff1d8e703aedb5062f49bfdea7c386a9"
+   "bytes": 14938,
+   "sha256": "77c79ee954a2ff89588c1bb4cabf41cb649e377533023e4148584a6a99adb2d3"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 910277,
-   "sha256": "2474e63149f75683c96e4e89583e37686f9e08b8a05b311335af41766c1dd46d"
+   "bytes": 914261,
+   "sha256": "8c361ffa0a65cdd6d761c94f7b42dc9352fceb7d58af932a9e71f5fd010ca340"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 422640,
-   "sha256": "2d6fe42b9337fa597a0fa29b3a252631b17ecb31577c6fae8c6392c01b93c15f"
+   "bytes": 426705,
+   "sha256": "4b4491533e121ae990c3d098aa403bdfeafb7134b3f5b4129d8c21848d9c7e53"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep37-hakju_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 8452,
-   "sha256": "2a4c8c17a82340a80bf6bb5eab24c8471d992280302777aeebd478e3b25971dd"
+   "bytes": 13444,
+   "sha256": "379e0c326885f0e48a177f8648f9ed6b0b3316b07c67e02e93e8515970b1cbdd"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -380,6 +380,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

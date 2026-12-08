@@ -210,16 +210,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1066155,
-   "sha256": "752c09c17907af6a0157c45d9e149749499fc340717492c9959f206013de0bee"
+   "bytes": 1070114,
+   "sha256": "147a7f7eb44c909bab7c049a531245776cb263571c701c577b81f461d841c7dc"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 531393,
-   "sha256": "6a2eef66ce94962f52ef6469819bb62f72566ff63253b1104c7573e04f293245"
+   "bytes": 535367,
+   "sha256": "4a6b1a065bf742a8cf203625e78429679899ae97785ae154a5f22ba4abc41043"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep120-jikgak_reel.mp4",
@@ -250,8 +250,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 10385,
-   "sha256": "4273fa3a281ab7885f10288962942244ea3e2f1f8e04f898a4044380c32ff9f3"
+   "bytes": 15502,
+   "sha256": "e77636c6530f8e69c9bc87f3a75984766633431efd880277e42e4f066d6d56a9"
   },
   {
    "path": "selection.csv",
@@ -310,7 +310,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -368,6 +368,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

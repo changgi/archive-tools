@@ -226,16 +226,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1205409,
-   "sha256": "03746759eaff4e5fc0026f1046b7a0724bc6451ace9381eac75644e2dffc315a"
+   "bytes": 1209406,
+   "sha256": "8d2aa2b9bb160be7588bfa13bf0528c37a243274944eafb4e38cd04b350990f9"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 557283,
-   "sha256": "e1948d94e39a48df72a278f49b09af6d0ce4ba3cbcc756d42f8e249de1167834"
+   "bytes": 561293,
+   "sha256": "3f9c99e421351bfc152bccab369c6904c764b9db94812afd9b7ab26c440aa81e"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep180-chunghyo-bak-imya_reel.mp4",
@@ -266,8 +266,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 13865,
-   "sha256": "3cd142d6efdf08c2fa4991fab996ea907c844be02e920be4def5c0da3cff9b2d"
+   "bytes": 19155,
+   "sha256": "acde4f85694a2665eb9836da606ff2608bdebbe5e290d19a711a9554357c14b4"
   },
   {
    "path": "selection.csv",
@@ -327,7 +327,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -366,6 +366,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

@@ -210,16 +210,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 606246,
-   "sha256": "2c829305328a2ab2a6c19ec1301bc36ff46abac56c9348b4dbc387dd32b12900"
+   "bytes": 610207,
+   "sha256": "1229433950b76cb22618444ca0d1455f90a6e68c1dcd8aa55156b8b05203ddb5"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 293792,
-   "sha256": "b8487d684308bfd3e91c1d51b6f762202e79500f952aeafe01d74907cfc9b9cf"
+   "bytes": 297769,
+   "sha256": "e306ad7a1f47148c6e40ba1e7641337a723da2d64a3deb16efa5ba75e1cd9eb7"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep113-jijokdang_reel.mp4",
@@ -250,8 +250,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9012,
-   "sha256": "0cc8d936088667eb045b4759c4838da063a081771338de12689a109f884d9fe4"
+   "bytes": 14161,
+   "sha256": "8d2683a467e79c6d7818a30a0dc0eee274d4adecc07854ebe5cec6c5bb706142"
   },
   {
    "path": "selection.csv",
@@ -310,7 +310,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -368,6 +368,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

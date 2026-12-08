@@ -190,16 +190,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 304221,
-   "sha256": "959ebe81f3857aed54966cd0db28c138477c73d7da9f083735998d4037a8be63"
+   "bytes": 308157,
+   "sha256": "6e5de05898304d3f0a1642ee500a28bdd16c06d8797893f56df69803087dc170"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 150805,
-   "sha256": "488e3f5ad3e16941d3db546e113798b9201f40bf8c5900114d8e2f75fb200ce1"
+   "bytes": 154827,
+   "sha256": "5baa29bfe81cee5c14913bc7dacde403e7bcb96bb7fef09b5309c8f59048a607"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep52-bakdongryang_reel.mp4",
@@ -230,8 +230,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9538,
-   "sha256": "7a222641d8106c0319473909f399adce2d42c126b9207b1106504ad7e04961d4"
+   "bytes": 14579,
+   "sha256": "34ea1ef8cb6de256f07a5bd00089268579982bdf713037ca1576430f0f3caab3"
   },
   {
    "path": "selection.csv",
@@ -289,7 +289,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -338,6 +338,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

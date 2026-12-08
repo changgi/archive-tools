@@ -170,16 +170,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 353445,
-   "sha256": "ae6489491ece8928b0128929e744ba6c0278f6a33468a3d67243aefb4434ca8e"
+   "bytes": 357351,
+   "sha256": "7439a6332d3d1f5b44796ebcaafed1fb0192c0135fbbe39758afc1a08ee26c61"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 191152,
-   "sha256": "7d125599857fad374a436bd9eb6c8f0ca4bab3382d61479f0fb7ce4ea6526f46"
+   "bytes": 195142,
+   "sha256": "d0032c27d0863080f5286e183482a830d18ed12d25381ef46c9f3dd42b90deed"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep89-musil_reel.mp4",
@@ -210,8 +210,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 5055,
-   "sha256": "b7d5172c0dbc59d3e9c2ef15d1b9271708a06a9e3780d37b6c4d3bf5087ad88a"
+   "bytes": 10023,
+   "sha256": "b3310f1508c452cc351c8fe6aeafa54bcd25014bc8cc2ac13ea7824bc6ddb8cf"
   },
   {
    "path": "selection.csv",
@@ -268,7 +268,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -317,6 +317,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

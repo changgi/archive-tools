@@ -190,16 +190,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 596062,
-   "sha256": "816645f05dab79684a5f674452a56fdea8dd0d00269bef02d0103da7fb680dbe"
+   "bytes": 599995,
+   "sha256": "b027e1afd223abf7a2388b3d8b0f82346574d893720873f54e4d540eb88f1f0f"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 314706,
-   "sha256": "2dc3c3541f65df9d352651f14f54e2a9abf45565c183190dd8866183f1d5e30f"
+   "bytes": 318724,
+   "sha256": "c1d93223c888c370fd4d5a5c6dcbff14f25aa8576c650ce33697e7477c3b0a12"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep43-danseong_reel.mp4",
@@ -230,8 +230,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9755,
-   "sha256": "caa326a11965fa23f8d1e2573b4504f28470ddb253d864e3c15ac72c071384af"
+   "bytes": 14793,
+   "sha256": "cdd4e56cd69f38679e0cd227230d05440fc3f95169efca394effe9878b158195"
   },
   {
    "path": "selection.csv",
@@ -289,7 +289,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -338,6 +338,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

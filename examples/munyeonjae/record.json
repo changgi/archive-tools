@@ -190,16 +190,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 532214,
-   "sha256": "a00df5850b64625d43f06a73f895acda43ba49df3ae10aca6cb7b9e68226e33c"
+   "bytes": 536152,
+   "sha256": "d4db9783d6da05abcb69d42af4d88688daa0b8be4fb18a0a2766bd0d738546d5"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 255955,
-   "sha256": "c639643d11faf156a54b094ef6630dd30c95307df83ca20323c65ec2cb7f9fa8"
+   "bytes": 259975,
+   "sha256": "264c7034d75da9f405db98fc960ddb308aba12781423345560e12366d9870b32"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep66-munyeonjae_reel.mp4",
@@ -230,8 +230,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 7116,
-   "sha256": "4cec0fd4971c254e8d219dca383054d7dbe375b4fc63a0bd02a5db2dacb561c2"
+   "bytes": 12109,
+   "sha256": "107be9e4a6f2840f597fce801f7a02f207932e8c61fe97f2d6c04ef729eea6ca"
   },
   {
    "path": "selection.csv",
@@ -289,7 +289,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

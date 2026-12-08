@@ -186,16 +186,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 525687,
-   "sha256": "ef5caaf8a2c79585016a5b321aeab378b85c55133d7ba9ee4af3291287752553"
+   "bytes": 529738,
+   "sha256": "c9b81b75ae1ae3f25b97c9618a4c6ca6afb428ec4b1487018b645aded1f7c0b2"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 266049,
-   "sha256": "8d27cbdf25be8e9c29d4233bb7a7be462eb3f0ed1ee77545db1b25797f651a27"
+   "bytes": 270182,
+   "sha256": "09415148d3b795dd038f5c57d2924b1b0c17cff4dd48030d87d5fc5b1e1eed98"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep49-cheongju-museum_reel.mp4",
@@ -226,8 +226,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 268273,
-   "sha256": "12428563b7d49bf57040d3f5fdb53ccf3895e9dd48e051c60dd3785717ac052f"
+   "bytes": 273458,
+   "sha256": "7dc64ffce7b796d9adccedeb323c1be21667662b779f5ce73c61a5ff2fb48826"
   },
   {
    "path": "selection.csv",
@@ -285,7 +285,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -355,6 +355,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

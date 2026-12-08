@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1344170,
-   "sha256": "14f9f62594c86a76db65bd4c7ba4b1469846a71d3d47485b3fc272f55152827f"
+   "bytes": 1348168,
+   "sha256": "9bcafb56a771d17f77b5e80f1c0eff8bdac9a75c263eebfb4883bdd54f13aa3b"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 635449,
-   "sha256": "0ed1fe5d8e43113d78e45ddb131cf96baa84f2fdeabb4ce9a6219c80193e5ffe"
+   "bytes": 639459,
+   "sha256": "0b972ebd8b651cbd3f6614d0ce4aa61a6ec4947952b50bfa283212feccaea70f"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep162-sareung-byeolgeup_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 12076,
-   "sha256": "b012d9ad8c8a2bd6a92b2458c063f0169fa203df6518d0d60eae29b779756dcc"
+   "bytes": 17308,
+   "sha256": "0636e993930e19a76d6ef36b8070ac83b5264cbb908bc38d2f2645132590e017"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-22",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-22",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

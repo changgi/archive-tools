@@ -208,16 +208,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 637685,
-   "sha256": "a8f05f00cb0193e0f65631cd8567b02284b77ccd23452450f1426e7f447b887f"
+   "bytes": 641642,
+   "sha256": "6a2db6e510961f9f06aa7c2f98c01298c8562c845efac028aef2e4af19fff280"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 294710,
-   "sha256": "86d90cbb40c889328b54cb38d555238f4bf4ac3ead4e8839fa6ebc37a049e5d2"
+   "bytes": 298752,
+   "sha256": "72e624ec8b7c7d645c923599cd93cc9228cb866c42940f8d5b332c8dae45c7cc"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep35-jungeom_reel.mp4",
@@ -248,8 +248,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 17345,
-   "sha256": "14e0db9e1eaaeca0da76ef7ce6a4c7c0b83167c5bcc4aa1ccbd3fcb8eb51cb84"
+   "bytes": 22395,
+   "sha256": "ba7cf7995c9ac71b110346873a5545e74c22ba4638e11f5b37ed4f5b14379be2"
   },
   {
    "path": "selection.csv",
@@ -308,7 +308,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -379,6 +379,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

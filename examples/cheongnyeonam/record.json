@@ -169,16 +169,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 201633,
-   "sha256": "ce602cedc65fb567c27e8757bbbd997266d274b704ab6c9c2ae2a3b44d1bad85"
+   "bytes": 205546,
+   "sha256": "a36a8f2d28ccc7fa734f3a6ca6b379b1dace15ff9185bd6790c5983af8021344"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 90595,
-   "sha256": "0064f03599641d673f2cdaa98c5ae8b9f7b7a670cffe9e85e83a80257b8184f3"
+   "bytes": 94593,
+   "sha256": "49e29c6a3a2a0ebff7be2ac1b6f7b679a5e79360b7ae76ca1df2f843a4a7e5ca"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep87-cheongnyeonam_reel.mp4",
@@ -209,8 +209,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 4861,
-   "sha256": "775d2861b719bc266d72c6369754120c681b28683c65620ff156e2c0071a64f7"
+   "bytes": 9797,
+   "sha256": "2b3256cd2f7a3ec74b281e321eafe55c127f857d8cef4011a4d689a16b401774"
   },
   {
    "path": "selection.csv",
@@ -267,7 +267,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -316,6 +316,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

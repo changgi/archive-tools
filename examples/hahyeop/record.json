@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1202202,
-   "sha256": "bae7c38de016098f45b37dd3339fd440878d1c346bdd2537ed4d1c1e038840ac"
+   "bytes": 1206188,
+   "sha256": "20454ce55f367a38328d0363e32010286fec04f677c244bf9e8addbbdf287a69"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 583946,
-   "sha256": "5245bc338dddb02aaf4cdfcdb880c4c37057818be085f6f7b7c097dca187beda"
+   "bytes": 588013,
+   "sha256": "cc9728be465705cb8c3b32011a01e6f1b7d56afdd3c5037f274a094bb415383a"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep32-hahyeop_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 28354,
-   "sha256": "b7ea559543796fd52bb92c015adc28a363c9fe425a981e19d7bca59ddca29ee3"
+   "bytes": 33475,
+   "sha256": "f755179a48045aa739fd05a220ab149d3d91c84774d03b374614315cd3b507ca"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -401,6 +401,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

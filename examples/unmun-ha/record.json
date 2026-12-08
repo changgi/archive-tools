@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 798119,
-   "sha256": "94eee540adf32ed85efabffd54186aa3c9de284e57dd98381eee99d152940ae5"
+   "bytes": 802108,
+   "sha256": "5d11206a3aa05454842af68b05af5210df70f8bcf2339193531d5b35a45c0be6"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 375528,
-   "sha256": "ad37f67d4e1d6f1e0231d1600db8c14ec00f622608de619f98c5fb5172975977"
+   "bytes": 379529,
+   "sha256": "16c58b20de91488ec22773263c0b9d5c68d1190568e3a496cbdfbc3e71931259"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep106-unmun-ha_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9366,
-   "sha256": "9b56bb3f9eb956cde2ef2482a7daa9032a935724f6bd23cfb990376808b79444"
+   "bytes": 14497,
+   "sha256": "51df27b2524c1251d42583439988139be17ae7a37436a3da989285a459b3345b"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -389,6 +389,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

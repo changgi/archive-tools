@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1318201,
-   "sha256": "9699d092f06e244c44f65e971b0eed03da082e4c83b4eced9c0ba3195f3300f7"
+   "bytes": 1322203,
+   "sha256": "1d1a54aac8a7798fefea5c73e4c0198678d7ecf5f47ba8c73be5423c783f8297"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 639588,
-   "sha256": "1422951bc6182d9577155464f28ac0840b478ad5b072ccdeab6963be9ef87c12"
+   "bytes": 643604,
+   "sha256": "cc9ddb520fb7b22ccafb8778045226a6bf0e2c629f01c8a06b16ceaa25db9bc7"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep192-changwon-hwang-hwangsin_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9523,
-   "sha256": "bcd1f634c7641737bac4c3cd10877dff009b8a11bed6e822833f9b2dccb78ea9"
+   "bytes": 14871,
+   "sha256": "642d493e69c554fee21e189db42158f982679a6afa8d0f91d32d5dea10929b1d"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

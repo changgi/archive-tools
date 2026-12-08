@@ -190,16 +190,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 596921,
-   "sha256": "5cc77a7e318d74acbeee862bdd8ac237ca309a89dbd8ba2563469c8b3b574597"
+   "bytes": 600856,
+   "sha256": "e1b0c05ca101d968e3dba3eb90324d2e766352bb5a6d54825933039431072c6d"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 274761,
-   "sha256": "a920279fbc2649771634c0b1067af6bf5db7490f40b4f9aedfde1962fc3bced7"
+   "bytes": 278782,
+   "sha256": "3093e3e07ae7da410dbe134282cbc9da5332add00982567017d650811a80c47b"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep53-seongju-lee_reel.mp4",
@@ -230,8 +230,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 6513,
-   "sha256": "e472b2aebe049ba7860393dd5f433a089ebbd9e69b3b7c1011addb1cf44180c9"
+   "bytes": 11546,
+   "sha256": "27e68da6fd5129ff43c40607ffa4f9b2bd43fb7cbf2ad2e665ba4a58764389c1"
   },
   {
    "path": "selection.csv",
@@ -289,7 +289,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -338,6 +338,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

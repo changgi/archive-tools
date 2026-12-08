@@ -226,16 +226,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1297308,
-   "sha256": "86a692569d9932775c846fe553c9b045df38a2133e09283d0f6b0888abf339e8"
+   "bytes": 1301305,
+   "sha256": "6e60e56ef23ac86c822945a6c83a143678c9970ccd801582b855645a65e0cd92"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 644692,
-   "sha256": "751def627ff61017964ef49948c3019440e7afaf51c8050f27c29af927f8112f"
+   "bytes": 648703,
+   "sha256": "d60e6ff951e9a74302ccefdd8d23741165109e0e0d7f2afdfe3472b75e13e9f8"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep170-aewol-kim-hj-gamun_reel.mp4",
@@ -266,8 +266,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 11605,
-   "sha256": "b02dfc81ba965107fb5672b0a8f2c1f236838c9223a022fda42e1143e648b64e"
+   "bytes": 16887,
+   "sha256": "68840be3d6355bf20c5f6686a1540d80509181203dbfdf295f51587edcf61783"
   },
   {
    "path": "selection.csv",
@@ -327,7 +327,7 @@
   ]
  },
  "created": "2026-11-22",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-22",
@@ -366,6 +366,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

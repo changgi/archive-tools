@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 505559,
-   "sha256": "84e15b6692c8f114ee9321d785292fcef25915022c5195b0fe86d2d995fc1104"
+   "bytes": 509549,
+   "sha256": "8f78baa44a55c14722193e38d7b1b8cfc619e036bab5eeb2bb423906ade0fde2"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 248785,
-   "sha256": "5aa6066386558dc4aca39341f55e3c964ac5b9891768b7249ed5148cbf68ee4c"
+   "bytes": 252790,
+   "sha256": "d33ad590cc7e6c87f3d2c97f4a71eba8ec6da53063089ae6fb274ade558238e1"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep169-jangsan-jesu_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 10753,
-   "sha256": "426f43e138fed8b38ea9fe6ae29419f5474f187e24843fd8fe0ddbe88163bea9"
+   "bytes": 16039,
+   "sha256": "ff13205788f406b166757a68cc14ef44fca83f361983e5647c542cd7f6f398c3"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-22",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-22",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

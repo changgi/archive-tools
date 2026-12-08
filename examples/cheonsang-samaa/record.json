@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 769502,
-   "sha256": "8fa9e72109be7df8f28fd2b3bf1bc345e48cd367476d1bd93b2a19c0f9562a3b"
+   "bytes": 773495,
+   "sha256": "1ef5932fa8f435e43d2e9150cd0f1695e73beff65e133f19762bf522ac26bb7b"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 374255,
-   "sha256": "9f827024133f44b9c29af39bcdb9c243015cb05c653d00afa0dd4cc272d6e3d6"
+   "bytes": 378263,
+   "sha256": "713b21c1e28c78a61969c908f4768ec98805d4ccde5499a1475ffbec70fb9556"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep186-cheonsang-samaa_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 8714,
-   "sha256": "aeb534154f6474cb60535257335785c1f20ab1db4121fcded410de26c7507abe"
+   "bytes": 13906,
+   "sha256": "7087a87fda6a3aa973cd575aa6ff44523e9ceaf965f4a80554b7718eb93fe3ab"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

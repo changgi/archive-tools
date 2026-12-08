@@ -226,16 +226,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1137872,
-   "sha256": "82b25e1814bf65e2cef04908573bbaed6c210eae967588e44e90e5f858d55ffb"
+   "bytes": 1141970,
+   "sha256": "ef86c74e27a16e4acd290ab331dd53e45a3a02c24fc2c5d5f6a4dab3e1185cf4"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 526461,
-   "sha256": "04abce7fe1eb5e6a7a0ded852a7b305fae4343e6f3f536ab58d1b808c70d54ca"
+   "bytes": 530640,
+   "sha256": "63b75242c0f9508f42b3ad6dbafdfd68aac5acf32141638b2d5ce3a5400bf010"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep27-seongyojang_reel.mp4",
@@ -266,8 +266,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 270957,
-   "sha256": "e45b9a10de4d1d9ac4c42d3045888048f31eb23c7a84f07447485de7c1ea417c"
+   "bytes": 276071,
+   "sha256": "ff57cc52e14542fafdce4b1f74070970074cb580ce67a1b7b6989514b04ae5e8"
   },
   {
    "path": "selection.csv",
@@ -327,7 +327,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -376,6 +376,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

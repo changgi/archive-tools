@@ -168,16 +168,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 431272,
-   "sha256": "cec5d43c445f75da89f20788a449278bc279da90a35e41ba553329b2ca4ffc42"
+   "bytes": 435178,
+   "sha256": "bc10b4f6877bc14ccb1ef0aa2b41ac0350470e6a3d5bb2051d629feeb7b2feaa"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 182650,
-   "sha256": "ef9b34d7cf3935b08af94af38189cb1cac82c3ab3f77270808384a199dd4c923"
+   "bytes": 186640,
+   "sha256": "d4e1afcc4d5a8458536e477e689ce114ca64cb8f3dbb0cdbe46e562027630637"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep74-seopa_reel.mp4",
@@ -208,8 +208,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 6103,
-   "sha256": "0dd4f3069e1e1b656cbf408d2042fd6553cdcffa1713abb9d3c930d24046dff4"
+   "bytes": 11022,
+   "sha256": "7b692c9477c5b7d4a14237b163e6d406abb34b2e945b7edbe5c260fa103ebd37"
   },
   {
    "path": "selection.csv",
@@ -266,7 +266,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -326,6 +326,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

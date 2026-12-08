@@ -190,16 +190,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 557441,
-   "sha256": "01869cfc8e68fd974c8260cee304f96b085b0754b1167d0743f9b7ad50240c08"
+   "bytes": 561377,
+   "sha256": "04e610e546c87ba925fc406fda96abcbd006e173cd13607a7be144414d972433"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 264631,
-   "sha256": "f00ac7c6baaeeba80cc9045bc771a69877f1fde9b168157bbf065d1e5845275b"
+   "bytes": 268650,
+   "sha256": "983fd10fd05b3a1ab8ac0af4c837f986a6272780a216e3fe06ab482d9dc5522c"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep83-kimhongik_reel.mp4",
@@ -230,8 +230,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 7614,
-   "sha256": "b2eceeaa089ee60cd96a90480af0ca92e52a54bfe2fc0d4cf4fb7b879be5a704"
+   "bytes": 12597,
+   "sha256": "6aa5e6c93955ae586cdf5ea472f84f4f9e26aade2e727dbe111143f35023ef17"
   },
   {
    "path": "selection.csv",
@@ -289,7 +289,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -338,6 +338,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

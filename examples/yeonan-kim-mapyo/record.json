@@ -226,16 +226,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 702272,
-   "sha256": "d965a284268dfcf862a370c5e3d2f5f2bfd7a109c5454445444ecf6687761a1a"
+   "bytes": 706266,
+   "sha256": "3b492bcc9266e6c58ebd83170bec639be525ad45c66fef2cc0b533b14fb9e597"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 373229,
-   "sha256": "eb68e40bea6d2d5d5f4879878e70c077e7237125f84b9f3b5de333c75786de0f"
+   "bytes": 377238,
+   "sha256": "652808245ec4a4a0980d600b965b72fc58df3d6ee791d5a2f47c5b72c94b1f06"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep175-yeonan-kim-mapyo_reel.mp4",
@@ -266,8 +266,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9096,
-   "sha256": "555e406177d46457b3a9af2cc094383e5a21ec3ef7a0a4f5e99816782a114e65"
+   "bytes": 14478,
+   "sha256": "93c809214edaa469452f0e5e7c95c4303aed04dc576e926158f0f08c82c72f2b"
   },
   {
    "path": "selection.csv",
@@ -327,7 +327,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -366,6 +366,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

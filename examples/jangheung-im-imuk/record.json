@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 909828,
-   "sha256": "5f7713447aef6deb0595725ecf14cb959a1ce5dab43d9dc14fcf49369c8f4429"
+   "bytes": 913825,
+   "sha256": "1f30a9d76011702767dff0d6a8886f18469179b4e3195645224e150bbc018f77"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 430391,
-   "sha256": "61c8b275d0715eb164c62fe13e733ab2996e3c6442f163c4ff7e7ba0e9cd7352"
+   "bytes": 434401,
+   "sha256": "b315ff793472fffb47c7634cf45c1832cafe5d469957c6ea48df971fe576fda9"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep172-jangheung-im-imuk_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 10076,
-   "sha256": "6ef0275025553b48f794c52c071ddead635a1d927d3c432165227212c429b446"
+   "bytes": 15357,
+   "sha256": "713973294e342abe293a3ed47392afb726361d4d0f47b81206cd18bf70cd03e5"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

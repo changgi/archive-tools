@@ -270,16 +270,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 2235272,
-   "sha256": "5c1973b9d378f6a87ff20f83f8e75f1baef6a16fc66cab2f4b77c5447b164f81"
+   "bytes": 2239319,
+   "sha256": "6e4a8b93d5b1aa5b286f71d201b116a0d0d1c1846d13a8b293905f0c13f78af3"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 1068532,
-   "sha256": "8e5096224d66d5000bf01b6a39d067b099fda2db915026d9d451ce0c352a922d"
+   "bytes": 1072587,
+   "sha256": "5039808677d0b8ca4a23013c8a9bca6b1b768f5627fe29d58a8c39d4669d694d"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep124-aewol-kim-hj_reel.mp4",
@@ -310,8 +310,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 12011,
-   "sha256": "8a359cc21a114d5e0b4990b7e61a12820ee85b1f434ef8d1a602ebd58cfec51c"
+   "bytes": 17136,
+   "sha256": "066622c8ebac5944eb4161b36a008e150dfca1e4cd275576636011cb14ab6f51"
   },
   {
    "path": "selection.csv",
@@ -373,7 +373,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -431,6 +431,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

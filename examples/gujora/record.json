@@ -306,16 +306,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1966949,
-   "sha256": "d71520ae62f3594aec61f5172767afe8e8f7a42d0acf98a1fd62808d8bdd3238"
+   "bytes": 1971038,
+   "sha256": "c1851de0b4368967a45dffa4041b466bf7ce100671e0347cbd77414eb23998d5"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 916002,
-   "sha256": "d69581f60f3b805ff8911e769fdbb0eaf3454f55dfc4657acaa61155e004f821"
+   "bytes": 920168,
+   "sha256": "a06884c9b9c49e772ffdf72bb3ab1e06b447bcf0360b3720cc8ddd2ddf0a3b9e"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep10-gujora_reel.mp4",
@@ -346,8 +346,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 29155,
-   "sha256": "a506034ba5f942ec2b51e140aff396ab158b99985286fcc9dbd5e02dcec305d2"
+   "bytes": 34154,
+   "sha256": "3e801d4db11c2b02b2eb39831cf81c73c7f4f3759f4d560d26658f4a2fabcd53"
   },
   {
    "path": "selection.csv",
@@ -411,7 +411,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -504,6 +504,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

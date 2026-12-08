@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1007478,
-   "sha256": "955b866b4eeabcd9ebe175b1e75fbe49013c8ebad61ddf18296d9ccb3d57afd5"
+   "bytes": 1011473,
+   "sha256": "e5266097d3350fe283cf8c7d5d9cb6a0e479121863b694a6ce3aee682e0c468c"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 470232,
-   "sha256": "9e3229361b5c14e1f1b1ca133eb141e16d7a4d9885448e4671968732a996f5cc"
+   "bytes": 474241,
+   "sha256": "7c0621bfae78884bd6fbfc066fd236e03bf1db9539fe07f4bd6f26d67dd9e3da"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep157-choi-ijo-yongjin_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 11579,
-   "sha256": "2543a7c114f1cc1b9e9ade3eef1675e43dd3d44e64ea4e0fe3b8d0c49bd9c1aa"
+   "bytes": 16709,
+   "sha256": "6788dfb984714e9b355536af2cd474093d7cec5cb7e0d329675de0d657c970d0"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-22",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-22",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

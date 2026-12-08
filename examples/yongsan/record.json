@@ -190,16 +190,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 718356,
-   "sha256": "88a0cf82ffea88e1e0b6d77e07d9ef7f9576228245e303666aa8eed6364cf8e4"
+   "bytes": 722287,
+   "sha256": "a4404ed1960f767037b0c406ab76b5d5ed2bd13763efc8a9b09f6fb5b5779631"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 354294,
-   "sha256": "a8e9d27864142ed1a1da2df7a6a559e47bb839cc95bc54535ce171dac9cc4f38"
+   "bytes": 358311,
+   "sha256": "e8085eefa0f635a4fc1e1f1f2e523910e81c7a59b8cc2b862dfc1145f3079470"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep45-yongsan_reel.mp4",
@@ -230,8 +230,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9809,
-   "sha256": "803a87793dfce59897ed4c1baaba71e9923b27f570e665bd4122179302302637"
+   "bytes": 14810,
+   "sha256": "0e6720fb3b2397ca4e2c84f8b566b83861678b80586db8d49b512c8b4eae4ead"
   },
   {
    "path": "selection.csv",
@@ -289,7 +289,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -349,6 +349,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

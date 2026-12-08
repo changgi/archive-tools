@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1025777,
-   "sha256": "88df42fda9604c182ea6b82bd4b4f018d86ef0605e2b450b93d5c974938fa0b8"
+   "bytes": 1029764,
+   "sha256": "b62ef964aa0988cf68e15f9c404f9cdd735177f1d3ce96529352f6677799ccd7"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 477228,
-   "sha256": "ad954c45b5cb8fbc2015474f2ea89d4a1179b7774a0004f91cb0b214bb07c29b"
+   "bytes": 481297,
+   "sha256": "81dea4382cf946e58a0f34caf28c14ce79bc474a1bd711d2d39cfb64810ef022"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep71-cheonsang_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 7725,
-   "sha256": "8db4774a16419b1bc59047147812c4e42753849cb4fbe0604e2480fdb1b84a18"
+   "bytes": 12730,
+   "sha256": "3a060cc34fac3357310a9a716be0260cd6e2128290af8158937cc9f1eeec8ace"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -380,6 +380,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

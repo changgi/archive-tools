@@ -188,16 +188,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 860450,
-   "sha256": "eb4fb1cfbb7be8048f7be5c87c9d16748411e9308243dbc27e8c90fa426cedb6"
+   "bytes": 864384,
+   "sha256": "9057616ef86b5f18a3c9148b6198704c0d9b063470a641d1b2f59365989a2eaf"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 401200,
-   "sha256": "318119a91e3c2f7a01a44b338bbb4dc6ab031a9798cdf6ce884c8e0cbc607dcb"
+   "bytes": 405149,
+   "sha256": "39eb84447a926033288b4d602c195acec8a90454183d58316a6ecac109b3d7bd"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep108-mukjae_reel.mp4",
@@ -228,8 +228,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 7554,
-   "sha256": "7759fdd928fda5ea74743dfca9371643095fd44e2758c7997ca8a9174c542567"
+   "bytes": 12662,
+   "sha256": "6346fd543d22583bc5296f181b66501e014c1a96404a91dd62abdc16ce846dc1"
   },
   {
    "path": "selection.csv",
@@ -286,7 +286,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -344,6 +344,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

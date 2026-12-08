@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1059025,
-   "sha256": "77a97034d62dd03294ba48014c2dd57ddc119d3a5eeec2626e1b1d86df25f6d9"
+   "bytes": 1063024,
+   "sha256": "e026b4607a72d97e68819c14af34a486db6174d8162444636dbfc5fb8e040dc9"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 487125,
-   "sha256": "81d3eb1a345d1500f1931b4806378fa9555d0542585789b5b2e14404bc08614b"
+   "bytes": 491135,
+   "sha256": "860735ca8073eec89ac6eb19a00b39f5657c40e82c778113d572f4e1ed965829"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep156-choi-ijo-chujeung_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9140,
-   "sha256": "49ea99629813063655e92f14ef78d0a33f05b9c59bea954da5bcf2022e6272c5"
+   "bytes": 14385,
+   "sha256": "2d9a44e8132b5ff0d6b53b750690eee695b325b9d55c3c65d95bcc6f667edee1"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-22",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-22",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

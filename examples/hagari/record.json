@@ -304,16 +304,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1157782,
-   "sha256": "701a56265452ed781c5596ac7661c4562473437375d9c12b6cb6d404a7092413"
+   "bytes": 1161978,
+   "sha256": "0b53aa401117b0f9eb9de3b11eccb19f31898a5f62466c535d990b18fe3ddcf9"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 538563,
-   "sha256": "a7a8dc077d9b4f093e06a8dd35db242f754f35f55a80a59f00e94ba77b54d579"
+   "bytes": 542837,
+   "sha256": "611c0b54f21189d8e002c6c1c88ac55221e1f57326ae77048fdccc67e80dd446"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep11-hagari_reel.mp4",
@@ -344,8 +344,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 282970,
-   "sha256": "a7d0a25a80b4d629403cf490fbbf791b894a045c5e91cb6297d510c59a68a4a7"
+   "bytes": 288121,
+   "sha256": "f890c83b29e97c9d0ff50f2702e4a28aa2344372438625fee84f68cbbe04672d"
   },
   {
    "path": "selection.csv",
@@ -409,7 +409,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -497,6 +497,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

@@ -250,16 +250,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1394945,
-   "sha256": "f28e561c54805df5cb5e3160c22910faac9bcfd18f300ddc409df186e4e5484c"
+   "bytes": 1398957,
+   "sha256": "7c6bca78b7a4ef9b6f92211e9ddc709f0ebc508b1eff5d6799697038253a1f27"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 650011,
-   "sha256": "7f1039c96760cffbbad0751e95105c8b6420350ca79c5447873a67ee5f3882b6"
+   "bytes": 654103,
+   "sha256": "ac38050bb9ee53a623ad7d4b473a10441d7fc9852efb32a871ff56d5022f6bcf"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep31-uiijang_reel.mp4",
@@ -290,8 +290,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 13374,
-   "sha256": "ea45e9661a7b7e97bac6c2c6196139410ba838c46472ecbb0b425fbd2631f1b4"
+   "bytes": 18454,
+   "sha256": "c851fee1bc026586be9265efc052d9b3d3da44a28c8a719214d48cade4440d61"
   },
   {
    "path": "selection.csv",
@@ -352,7 +352,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -412,6 +412,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

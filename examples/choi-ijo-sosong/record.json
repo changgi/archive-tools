@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1452767,
-   "sha256": "7a1f5b83b1d9831a8b18a3b0593215f1065cec976208b83e68d926ed990925bc"
+   "bytes": 1456872,
+   "sha256": "19718bc99801b609afd0e1e46ce631e93f6513971e427042debe8b0cd17dcf56"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 711929,
-   "sha256": "aaf59dbb263a2e22531ed8168e0ff077b0a953231300f46bd4f91b4bbf1f05a8"
+   "bytes": 716045,
+   "sha256": "404d87a1c27eb0d414500b3268a574345c6bfeb66248e2f1a5d338bf79cbe7d6"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep158-choi-ijo-sosong_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 271052,
-   "sha256": "8808b99c160bf32b31c2b16d5d6a6c090174453f9ea257b4fa3735ef8b7418a0"
+   "bytes": 276454,
+   "sha256": "73aeb74c48700a530d80e0017979d4b93f3770ce2750ec2ef4af537bf0db93f8"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-22",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-22",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

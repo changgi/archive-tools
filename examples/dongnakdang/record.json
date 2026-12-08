@@ -269,16 +269,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1545755,
-   "sha256": "f64a220b47be13b52a831b69924eb56498cfc1783ca95a1bdd8895a83e0b2a99"
+   "bytes": 1549800,
+   "sha256": "3e7208bde1ef7fcc4a01e0230e0fdae9edb7e8d43e034a79773e959d6fbeae52"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 708687,
-   "sha256": "6230cb3dc440737d88cf438f7b7a2275e64f87af2145fdd0feaa5ad8334a7c5a"
+   "bytes": 712808,
+   "sha256": "0a08714a577d99857a787da5974869146ea73c723c0193f4b023551a3a76651b"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep17-dongnakdang_reel.mp4",
@@ -309,8 +309,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 18188,
-   "sha256": "179dfa057920dae76537c045be4d3ebd80309bc58c714a31ffa2c617fcf1e5fd"
+   "bytes": 23236,
+   "sha256": "63c94b89d4c7f90851f90fe3bec2568705ab303588eec6acdd4335ad6056af15"
   },
   {
    "path": "selection.csv",
@@ -372,7 +372,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -432,6 +432,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

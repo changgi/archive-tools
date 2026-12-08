@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1009615,
-   "sha256": "7b11881d7a4f46cf2ae375ff35bb63092694fb25d642f2652569cf3e4be5025b"
+   "bytes": 1013609,
+   "sha256": "8b125d536b9305c99595f2b770ff2527514044702771f87342ee8d9a6d77af2b"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 460895,
-   "sha256": "72b27e2bf962e7eaabde9a8dd94e22516479da814c40c494cbe5f4235d9bec2b"
+   "bytes": 464903,
+   "sha256": "a1d3482882474cc88c3dea8aa534bb7159cc3afd16e9e17eb9045c3c42596971"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep155-choi-ijo-gosin2_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 8608,
-   "sha256": "cae3077da777eaf4807780a009c2b89ebaf28c6ed94656f50b6facd020d4950e"
+   "bytes": 13860,
+   "sha256": "df8c31c4babb39f6e9b484c360574d916ed929a00b0746f7cda5a2b71988ac97"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-22",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-22",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

@@ -226,16 +226,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1014588,
-   "sha256": "35a06726cf78d96b17e7c25b3d98b1c6a64eebaca92f869b291740ef0a946c54"
+   "bytes": 1018586,
+   "sha256": "05d0cedf9b7f52064ff042583a106fc14177737703734d73f0b2f6f3aac60e64"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 480781,
-   "sha256": "d8a9db780828f2a605f6d0a9fb97071a81beb169976a7ec053113b66208d38af"
+   "bytes": 484794,
+   "sha256": "207c188af81cfaf23e5cc34e4fb1c855e04f29c3fba62b3c909f4aa976889087"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep179-gujwa-jeong-chacheop_reel.mp4",
@@ -266,8 +266,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9392,
-   "sha256": "59a997bfaa0b02290a995fea8506f30e2ab97c0e90e9971af6d88982bc5306b3"
+   "bytes": 14697,
+   "sha256": "93dc2ce0d89c1428e2cb4b01c99fbcfaa4d4353e4a5aa9515f16f2dc45b05042"
   },
   {
    "path": "selection.csv",
@@ -327,7 +327,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -366,6 +366,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

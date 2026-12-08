@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1290153,
-   "sha256": "f684b0dbe8f1dac06c76f800ec4383b7fdbb2b6c503d9440eff1c64e265dff41"
+   "bytes": 1294141,
+   "sha256": "690e16f6fed68475c3accf7f92572b455ca4fd2662246f6bc48048ac1a3ae139"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 629125,
-   "sha256": "656552865101fdc6ae226bf9988b131d4a3f1b86303497520a829ba67ca36f26"
+   "bytes": 633197,
+   "sha256": "6bbaacfbc04224dd1edeb61eb66e0447c4ca9e0162fab7e8d3261dd3b6be60b8"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep56-pungcheon-im_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 18334,
-   "sha256": "381e5e162517aea20ff40a17e0ed9b3214b9885af0865c97ac8a6f159c1413c3"
+   "bytes": 23429,
+   "sha256": "0eda6caae58877d135eacfbca4269de6438e86111bb8052fe24520effed9c77a"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -401,6 +401,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

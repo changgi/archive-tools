@@ -170,16 +170,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 291945,
-   "sha256": "b726c1a2c01370477e311efb8403235d556fa90f28da9cc59bd514942f73eb7b"
+   "bytes": 295851,
+   "sha256": "d6f388dfb7476e2d596f0e71fef33f185e8752885ab36b1fbd0faac69eacd342"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 149861,
-   "sha256": "14e50d675b14b65aecf79e85a7c532bcb77379a99d08c6bb4dc4f65f51bbb13d"
+   "bytes": 153852,
+   "sha256": "80a2e922f27ed2bbd713630cc0eda6a6c29090d80957773310c392b69224c316"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep98-siksan_reel.mp4",
@@ -210,8 +210,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 6555,
-   "sha256": "63289a2e42f9adc870544240e3b4c48f6b56eef4789bfe0b5c810aa5134cb023"
+   "bytes": 11507,
+   "sha256": "0844c5a092a155712265f81101c1d09dfe0893be135e8a12c20b8bed6f549f3f"
   },
   {
    "path": "selection.csv",
@@ -268,7 +268,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -317,6 +317,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

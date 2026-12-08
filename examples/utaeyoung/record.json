@@ -169,16 +169,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 495372,
-   "sha256": "32fd1c1b1fea0e091b66d0d18c5c01f6606532428ec51ee6846cd98f38962fb8"
+   "bytes": 499282,
+   "sha256": "286701a76de5037e02f44eca13f591f4e8db146d1f09aa30f00db4a2ae688178"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 222085,
-   "sha256": "9f47f0c3c3a4234b3a5866bfb9378008be59233f4efc538a195e2ef26a8ae22d"
+   "bytes": 226079,
+   "sha256": "8614f3feeef15c7773c593ae1b66dd7f5cb705c658aafd060ebc29bf21c7edb9"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep88-utaeyoung_reel.mp4",
@@ -209,8 +209,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 3975,
-   "sha256": "d46efc3b1fe2370e0f9992e8d71fbe272ce2e66e0653a2e23f934bf1af4814cd"
+   "bytes": 8980,
+   "sha256": "f2e1a0ff9fded410e1dc33e1af56cf56605ff0ad7012d297cc75d52ac1d4840a"
   },
   {
    "path": "selection.csv",
@@ -267,7 +267,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -316,6 +316,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

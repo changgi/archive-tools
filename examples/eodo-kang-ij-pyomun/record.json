@@ -220,16 +220,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1379838,
-   "sha256": "0a7102e77c2362db90346ab5a5d867723a61909cab836c96347702d65216c08d"
+   "bytes": 1383839,
+   "sha256": "b79d5f2ee31f8c3b7283e820614a9f9d387c0da8cbdf69dfcb67ec4389475926"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 683311,
-   "sha256": "f0053eab148ad36ad499dbeddd4f927052551df3ecc792e95d22efcf19c948b6"
+   "bytes": 687323,
+   "sha256": "dede2195c150f9b36f2a47911e2bb14673f9fd051434375ea85dd7d23f338653"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep153-eodo-kang-ij-pyomun_reel.mp4",
@@ -260,8 +260,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 10207,
-   "sha256": "13a99dc4a532e2ac9b3793cace645c5d184f7662209c540a2c45cee977024761"
+   "bytes": 15460,
+   "sha256": "dd9f24c24197c279c904d25ce65f75a9dc13ab0f43b8a6d9983a4047e15ca352"
   },
   {
    "path": "selection.csv",
@@ -321,7 +321,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -360,6 +360,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

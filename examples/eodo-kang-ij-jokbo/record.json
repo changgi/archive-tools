@@ -218,16 +218,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 892689,
-   "sha256": "7fc88a8964eeccf50e79590bcf4dcf72c52792d6146fa0a3a51d9d7c03df22dd"
+   "bytes": 896685,
+   "sha256": "61b5cda1a9fba50616814311b900ffc0f9512907115be47fe4ef1145e9f6af09"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 442113,
-   "sha256": "75330c37fdcf97ac4f3e60a4df2cc8d52986d3fc678dfc9f530a35d887935710"
+   "bytes": 446124,
+   "sha256": "29512668d5c6950a12d0c4ad731553755e90cfa60b757f572a2992355ef05af5"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep152-eodo-kang-ij-jokbo_reel.mp4",
@@ -258,8 +258,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 12791,
-   "sha256": "6e271db3191b8d20aacb2a529fd0abd0d745a60cfccd3ddbe2f97889831fcaa4"
+   "bytes": 17972,
+   "sha256": "d4cb97a102c322f384950e5dd3a7ea8e1f8283383a74d929f4a46ab3a76f6ca9"
   },
   {
    "path": "selection.csv",
@@ -319,7 +319,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -358,6 +358,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

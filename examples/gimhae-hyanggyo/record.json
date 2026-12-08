@@ -190,16 +190,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 534803,
-   "sha256": "615385f383dd94134c46b83ea3b08acd4efb3a902b76468d22a09740799e5597"
+   "bytes": 538742,
+   "sha256": "ec788b005658d20fe2301986ffc2d91a4078bc69ae84660d63ef8a690ac743e2"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 279181,
-   "sha256": "85b278b8c69495f2ff641c69aaa9c4bc9f22f963a7abffb61207b2b79d163350"
+   "bytes": 283206,
+   "sha256": "66caa4ddc71df07b88e5d1590acb73371afa7d25fbaf0e3e745da3f352155f37"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep47-gimhae-hyanggyo_reel.mp4",
@@ -230,8 +230,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 11435,
-   "sha256": "66e4c94e10878702e43ae39c85238e2a5cc1c5fd4b28405e933947a37ef0a6a3"
+   "bytes": 16459,
+   "sha256": "e9ca8a58659a9f328294950d9f99d09c25990b18fc42df9779475a37073a88fa"
   },
   {
    "path": "selection.csv",
@@ -289,7 +289,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -349,6 +349,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

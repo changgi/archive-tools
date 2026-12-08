@@ -190,16 +190,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 660280,
-   "sha256": "278ed04781236a165c1d295a074441c4ed84b4a49633247da0c9adfda5e92774"
+   "bytes": 664215,
+   "sha256": "548f5d2c81bbda9c83011a4ac8507ff3e139a8fefa755f39689f577b159381d9"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 323314,
-   "sha256": "56795a2d54468a4699b477c9af187a917da42aa352f3eb7c0e4684ced8b26e11"
+   "bytes": 327335,
+   "sha256": "ee176aae15e312fb03cea7c7284b304d9170c4ad3abb988a03a8ca709c63ef0f"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep64-sojeong-lee_reel.mp4",
@@ -230,8 +230,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 12385,
-   "sha256": "54ab85b3773eb477d66feee819f98fd9f5cbda370791cb2d3fd084bdc4061378"
+   "bytes": 17365,
+   "sha256": "610de113eee651c617f8ac90b3da1f7ce2ca38f573c4bf9dc6bba42e58049b40"
   },
   {
    "path": "selection.csv",
@@ -289,7 +289,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -360,6 +360,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

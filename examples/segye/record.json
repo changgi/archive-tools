@@ -250,16 +250,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1370061,
-   "sha256": "936dbef25a7226fa11042fe22c7ba7d6bb85cce971ced4a824870884ff943b28"
+   "bytes": 1374073,
+   "sha256": "ede8a5d4e0afa73b79a858fe86a679f21fca91f163fa526874b50084d7f80577"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 635210,
-   "sha256": "bdbccf326e55c45b69517a855a8adbe76ddebec00883265653a7df3d6d1579e0"
+   "bytes": 639300,
+   "sha256": "1af5c702f3603858aba76ab7bd933e0f7dfccea05edad605fd64b537aedb7a4a"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep22-segye_reel.mp4",
@@ -290,8 +290,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 11310,
-   "sha256": "f8ef328de370a0dfec06761d023bb55a37372cd205c4e4c34693bfc127201f2e"
+   "bytes": 16260,
+   "sha256": "0e8c296d4fe03d81084ae9d5d8794e95937a888d7ad7b2ffef801a3d922f28cc"
   },
   {
    "path": "selection.csv",
@@ -352,7 +352,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -412,6 +412,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

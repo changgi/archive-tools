@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1483328,
-   "sha256": "880bb4b63bc1081f5b3a0f5b085f2d7424a0e0bdbb7a8a5876b2eeef3186ddd8"
+   "bytes": 1487331,
+   "sha256": "c244a1545704b7eddeb3940460abb7c5198bf25cbe46a97b074a8d3f64fde7cd"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 648399,
-   "sha256": "ba25577940faf11f72ef4647c833844bccefb7bbf020cc413d4c8bdd146769b1"
+   "bytes": 652413,
+   "sha256": "a2d99bdbf92f9a5caca88048f8aab67c81b5b65b1604157ed0b084263286b1d4"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep182-gyeongseongdang-gamok_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9087,
-   "sha256": "08f58f69a2293c83c4d7c82e04bfc336bf7e443ffe9d113823bc8b3150145f34"
+   "bytes": 14491,
+   "sha256": "fccf5c17147bd572918e37c4c9c875071c732601fd06dd7d4b820eac4fe8e2e7"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

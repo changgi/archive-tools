@@ -190,16 +190,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 536704,
-   "sha256": "4fb92683743a90b16c48eac7c8c7de5377d74a5a471c151b560ae862f317b4cc"
+   "bytes": 540646,
+   "sha256": "87c85af5f44d33d682ea3a2dd96852eb3462c513226863894fe23f68e8b66082"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 261427,
-   "sha256": "4c9422d3836b89c7dfd3fabc3ba6e7c9ab75916fe016ff47a420c50d889f3ccb"
+   "bytes": 265451,
+   "sha256": "08a5e3ca85a60800e0526323b4cfd539bdc5e43bacc87f964f4bb70678a005aa"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep82-changwon-hwang_reel.mp4",
@@ -230,8 +230,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 4881,
-   "sha256": "78e819cc55641c34615423c60d77cc9afc61e6d99c31edf6646a55fec12e20e6"
+   "bytes": 9915,
+   "sha256": "9b9f8cf122e62a7cda599d2fdd35410bfd04bc3f3df2486306b720943888b939"
   },
   {
    "path": "selection.csv",
@@ -289,7 +289,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -338,6 +338,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 950389,
-   "sha256": "c7ee8d4c28b53ab3ce973496ab4a18e47edfa12b65850c747519f40be5a2beae"
+   "bytes": 954392,
+   "sha256": "01c490c6537a1b255b9a9905234a6a8389c8a27b8f17309ebdca34923c396815"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 445846,
-   "sha256": "9d72c30988bf63d8b3418c82a3110fe5bef3254a04b6618f236bb9eb469f55ce"
+   "bytes": 449863,
+   "sha256": "622571f0efe83d2e7cc2c9ffccaa428c8015115d4a2d51099eff5ecab273bb6a"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep199-sangnyeong-choi-baekhong_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 8807,
-   "sha256": "002089a16fdbd4671bf6d455033ecd70160b9d41e8c313d3e43895105389533f"
+   "bytes": 14172,
+   "sha256": "a353aea54301cd51f5911039d228eb8cd1e35aa81a668f1af4b17a9eb4e53b19"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -396,6 +396,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

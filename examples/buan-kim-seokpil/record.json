@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1015603,
-   "sha256": "376cf9ebf153d98b0af4fea837fe344e7602765773703da9151034ffbbd682e2"
+   "bytes": 1019597,
+   "sha256": "22c75a50b0e3fd2bf62e20f88db6ebed659621f67d7c2f5299e5fc9d36f949a2"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 470505,
-   "sha256": "f89c10c0173a5d11be2162f354b173fbace0b95021f79bb6f5c2c363a81a71c5"
+   "bytes": 474514,
+   "sha256": "f7fd5eb34b8f40c9f4103f3ce22f27639cb854836bbeb9e17fa0d0a4a0daa02e"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep196-buan-kim-seokpil_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9508,
-   "sha256": "de75676d86a131a3118ef08c54db1e2ce7fbfedb6bae2e2c8576a0f8433b7ed1"
+   "bytes": 14744,
+   "sha256": "c5ba9651e98286ff12cb1edb1a2304388588f8d9930450eca7d5f84b2adf6d83"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

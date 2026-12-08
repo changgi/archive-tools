@@ -208,16 +208,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 707065,
-   "sha256": "6470e6696526a9416c1f15b0bb20652d0484cfdb18de48f46abaad53ca209e55"
+   "bytes": 711029,
+   "sha256": "4c8b5d85b1effa21fa905700c20a1e8107c5c29e6e3b39a1b26c20bb991819b2"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 319311,
-   "sha256": "a3e5468c129b40d0c8d3b0a51466c993a5e86dffb5f1643f57e8283ac4302911"
+   "bytes": 323356,
+   "sha256": "ee729d1aa458789dc1845bc4ed33ba2ab77a64de8afba86d45df0ad0f3dde81b"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep73-hambak-kim_reel.mp4",
@@ -248,8 +248,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 6371,
-   "sha256": "e68a1441f2d0b75f6a0410f102f7f8e4fc998b0fa6b406bcf1a63bcdb8b732a3"
+   "bytes": 11443,
+   "sha256": "60995c69d3b85ad63b3257b2ec5da71b26e7689d7d37d5b5710c3f333dee33d6"
   },
   {
    "path": "selection.csv",
@@ -308,7 +308,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -357,6 +357,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

@@ -310,16 +310,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 2055091,
-   "sha256": "0b10e00e1e6477fa1860bc27a26d020d647d23fb28aa9b08a3e57b4705f17777"
+   "bytes": 2059188,
+   "sha256": "b0ae4a6a101dffb1b8cceeb315d56f198396c432c54174f39ba0f5767ee01fb6"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 987092,
-   "sha256": "af6f4d516758219d6940f97c013acd437d4532587a194476123fe3436cab5c41"
+   "bytes": 991260,
+   "sha256": "faa2e28131c6fd350351e753ba1472e56d3f1814990dae4511a9603ed00ef849"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep14-yunjeung_reel.mp4",
@@ -350,8 +350,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 18473,
-   "sha256": "21e6274938aacc284efd9f79a11b624bcacc8711df6087d374cc9037662d8ada"
+   "bytes": 23496,
+   "sha256": "e50787c5e1d340f45505f292232a38fe1997e20087e232b9e5d83767523a50e0"
   },
   {
    "path": "selection.csv",
@@ -415,7 +415,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -481,6 +481,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

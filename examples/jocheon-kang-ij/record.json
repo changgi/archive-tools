@@ -270,16 +270,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 2005935,
-   "sha256": "df166cfaab7dee65c2d8840b9a27d16ce703d74ba9f9c5a8347a479b693bca37"
+   "bytes": 2009984,
+   "sha256": "ed5f838de59b2f2cffd8a998919a77710bffb25395c0831d9380abccffb926b0"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 983609,
-   "sha256": "ee66e90d108749c91220bc4246f1fdd225f7e8cc9b7d73ed6891dc08623c4fa5"
+   "bytes": 987667,
+   "sha256": "141fb6c073cd4c473c3a9aa00cafd78ac86b3e941e49937a104f71d4baff81ec"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep125-jocheon-kang-ij_reel.mp4",
@@ -310,8 +310,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 15518,
-   "sha256": "cddff33bcfd8986e8c69122c78db2b4bfd7f6608ee3306d98fcd30e2fd7fe375"
+   "bytes": 20803,
+   "sha256": "4cc94d45989538bbc3d0a4ba10d64656f2dca1c497d5266822419633ee366db6"
   },
   {
    "path": "selection.csv",
@@ -373,7 +373,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -458,6 +458,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

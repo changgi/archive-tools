@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1820252,
-   "sha256": "6857726e62d87209130a8a8b451d86c95745abef3d512848e490afee4867b666"
+   "bytes": 1824258,
+   "sha256": "bea22f1dd884a1bf52b27674c2330b846b34208342bf203e5047036f900d916e"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 830608,
-   "sha256": "a5340bdd4cf75ded400b68503c9d6be7362f9d8729a2ab2054c89028bd54b8c6"
+   "bytes": 834625,
+   "sha256": "209c72a593bdeaa13dafe802170d0608502eb672d08481f327a3449bd5ce2642"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep2-gyeongseongdang-chajeong_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9565,
-   "sha256": "b06166da2b34279f843ba7e717d90b86d32060ff3ff92298f2926739b63a07da"
+   "bytes": 14917,
+   "sha256": "25ae063032a8890fd92f25429d404dd0f4e041af2021dbe610dfd35579121318"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

@@ -190,16 +190,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 620471,
-   "sha256": "d8905058d1dcf919d0c75e5b664863bfb82bf2e4a970b06543564ed44812624e"
+   "bytes": 624402,
+   "sha256": "1314adf0d9b699b5e268e55e83470f6a22d9f18866e50f3367268547ddeb35d4"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 286645,
-   "sha256": "343ca2da81c81c176912e1539ec330471e962a5939d47e5dcea58c9258939ae5"
+   "bytes": 290662,
+   "sha256": "3c8a688693c0407665da120c9fa160c98465951d82744ff5b54999a98123bbf3"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep44-deoknam_reel.mp4",
@@ -230,8 +230,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 13975,
-   "sha256": "7beb39aeecf6c9aabfe971cba5f39480804e6807b5b6cedeb879be7538eac9db"
+   "bytes": 18972,
+   "sha256": "452d225f1e6a7a9e59ed79f8a8c054e83c7f4383a9d8aa60cba4008c4fa22310"
   },
   {
    "path": "selection.csv",
@@ -289,7 +289,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -359,6 +359,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

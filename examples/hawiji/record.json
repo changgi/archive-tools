@@ -190,16 +190,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 642834,
-   "sha256": "46ac5bee93ca0a158a02b80efffca716839103cf1a3d2b10c92dc99ef834cf17"
+   "bytes": 646765,
+   "sha256": "3acfe1b91e6cbaa5eb67036121864c100ce520f3363a71956a11bfe831318f08"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 310788,
-   "sha256": "2733da5f37aabc5e8964b3393935ad0d55b5efe9d2281e2449070f0debde25ab"
+   "bytes": 314804,
+   "sha256": "919897666d588f796cc747bb6e67b4c9724cf90e7c2c30d210baff6ad15e6502"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep42-hawiji_reel.mp4",
@@ -230,8 +230,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 10386,
-   "sha256": "af98c101dc31cb31e320fed5c593c68b4a4e232fcd907545ba9e75fe312665ff"
+   "bytes": 15389,
+   "sha256": "48f52443f8101195fb5eeb2e6fb42e27bf5188a18a729fc64700509b3743ac12"
   },
   {
    "path": "selection.csv",
@@ -289,7 +289,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -349,6 +349,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

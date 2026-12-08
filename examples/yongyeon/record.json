@@ -190,16 +190,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 495164,
-   "sha256": "a494dea36c0374c40c2191a8852c82c2c15483498d1aca39c1d2ae06ac461a1f"
+   "bytes": 499096,
+   "sha256": "6cbcda2352001521e81bf5990452b174992a8106263494549211f3e600060935"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 258436,
-   "sha256": "cb4a84362d57708b68c9013783e1390c3154f439d37818fd03bfd0db25cc5272"
+   "bytes": 262454,
+   "sha256": "6e641ddcfabbeb6d716a5952a6db1d0953def73f6ecc3a9ca25d15269e3f5a9f"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep46-yongyeon_reel.mp4",
@@ -230,8 +230,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 11064,
-   "sha256": "73fcc449695e08aff46267b2c45dcabce3b173633945ad781d1a7e7a49b2b6e4"
+   "bytes": 16053,
+   "sha256": "45a1bceec84d6fd676457fa0cb23c56b73935d6d66eb2abfafa7c822e93aecec"
   },
   {
    "path": "selection.csv",
@@ -289,7 +289,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -359,6 +359,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

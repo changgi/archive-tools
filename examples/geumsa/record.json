@@ -210,16 +210,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 934638,
-   "sha256": "e640eee1cd40335b170bbdafa503d44894561f9622ad56aeeae03a0ad60e1717"
+   "bytes": 938597,
+   "sha256": "f3a324e53577b87910a561754fab50279ed479f73919ff08bf08b2e24feefe56"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 448740,
-   "sha256": "6c2b23ee9f179f1c9865c912a12d015d901cf60c9ea49f6a6c1c51b116f448a8"
+   "bytes": 452714,
+   "sha256": "ccb9aa85f94ede1dfa3caa7ebd2de3da424a47ab26c7389ea6bb9459f9dbe45c"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep109-geumsa_reel.mp4",
@@ -250,8 +250,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 8198,
-   "sha256": "196a5cb1dd54f64cb65f95bebdd3d62e3ba52d920979d563c0c3643e33c20589"
+   "bytes": 13347,
+   "sha256": "3b41279442369eeeaaa66fb2a4dd0883cee13b79d810b78af1b57909cd0aca4e"
   },
   {
    "path": "selection.csv",
@@ -310,7 +310,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -368,6 +368,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

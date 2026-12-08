@@ -190,16 +190,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 414056,
-   "sha256": "f4024d5be17def7868c8be046c4d9176876cfebb242d35479150968c77ae252b"
+   "bytes": 417992,
+   "sha256": "95e97bbede3f8b1d589ca565ee385a725ba7a517b4f97e6685330dcf3b902969"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 219511,
-   "sha256": "20440a668b3aa8985cd1bf77dad1181ae1c23478d606d67f8516ac6f0360e0f9"
+   "bytes": 223464,
+   "sha256": "c9a00573fd147b41b3b976a38cde8b93e362c3330f59366ecf5142bd018fc2e1"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep103-hamahn-ahn_reel.mp4",
@@ -230,8 +230,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 8565,
-   "sha256": "5b85ad1f52a00f1258fbddd9769a0f04e89e1e2d67703f2420d01617a3711467"
+   "bytes": 13657,
+   "sha256": "4fdf18d6c1dafb917b4a6b6594a3f27c0850b4d8fac40deece03a374158f74a4"
   },
   {
    "path": "selection.csv",
@@ -289,7 +289,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -347,6 +347,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

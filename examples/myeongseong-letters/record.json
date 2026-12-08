@@ -260,16 +260,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 3163099,
-   "sha256": "32e22aea9e4d9d6d9dd6f868e84a018b2e9b80bfb426e034a7f0721782fe01d4"
+   "bytes": 3167313,
+   "sha256": "84b2654a4c3cb5cf98b46980967db4fe362461fa4bb5ca95b1ae885bcb576afa"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 1235774,
-   "sha256": "1a7a8286e7d8fdeed59c3a401744f5bd9fd67b00cb5c56179f123a39d12bce61"
+   "bytes": 1240061,
+   "sha256": "1bff14c0378ea32487d907e27df25669758d3895879d5fd8a163f379fa116ff7"
   },
   {
    "path": "promo.md",
@@ -284,8 +284,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 277759,
-   "sha256": "eb0baba74ed92f725a3bb60e84057673f83557ad0557bd3da86238c193b5e86e"
+   "bytes": 282907,
+   "sha256": "991c5f94de7ef683c0291dcb302a51c8630340467e7f2dbb6791339c66eb6b8e"
   },
   {
    "path": "selection.csv",
@@ -349,7 +349,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -445,6 +445,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

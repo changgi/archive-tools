@@ -190,16 +190,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 542202,
-   "sha256": "971405fc6947d70c3ac264a26aea7b2fa3ca49d6f6d27c928e8b4be2d558913c"
+   "bytes": 546132,
+   "sha256": "afc897b3094d1e0fcc507098b8536754f706dee5a67bb5f3437d54dc3a3bb4bd"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 255454,
-   "sha256": "05d8c00240017d1bae21e2692837060ddc320785518e06e347fe2a49b63dba21"
+   "bytes": 259469,
+   "sha256": "0b6834814f59e4202b61cef122b65acd886178ccd1d1aa33de910e665e89d369"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep67-chiam_reel.mp4",
@@ -230,8 +230,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 7275,
-   "sha256": "1a676daae80c760e26f9d475ed77fc9210193d60dc121b8bbb65433c27489f33"
+   "bytes": 12303,
+   "sha256": "3a2bb45a5d9040b28b19b0da8e9c0dd64d97c17c063c678d10bc661fffdaf738"
   },
   {
    "path": "selection.csv",
@@ -289,7 +289,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -349,6 +349,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

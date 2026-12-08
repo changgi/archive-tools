@@ -226,16 +226,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 862550,
-   "sha256": "4933d5e7e32b0b384feaf9c3206040018636d9949d8a6fbc37814477cd64c4cd"
+   "bytes": 866549,
+   "sha256": "9d63da94a6f5eedaf5f50eaa5ebce1b20ce0fcaf24dd522f447ae40203fbe877"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 421009,
-   "sha256": "203c5ff4008a8d126519799d3ead1ff2306e8b70bdd843a2f0872599463d6390"
+   "bytes": 425021,
+   "sha256": "053dad6d280d10b22f5b93d4b8eb9470da80c6c13d56f81cb7fff924437abf04"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep149-eodo-kang-ij-jangsa_reel.mp4",
@@ -266,8 +266,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 10139,
-   "sha256": "2ab9b8481cfc953853c7fecc0b495ae3b1a200acbb1805d4e8ca3d20f677cae6"
+   "bytes": 15381,
+   "sha256": "236e7d8bae312d6df9c4e3ad96397f84ebae7594dc4993da019a57149093fd89"
   },
   {
    "path": "selection.csv",
@@ -327,7 +327,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -366,6 +366,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

@@ -270,16 +270,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 2036754,
-   "sha256": "71aca2f7e676251c4591b16f1448e88795c7a9447c97f5cc77c12f937715c3f7"
+   "bytes": 2040795,
+   "sha256": "410dc734dadc1c563d2c9471c42c5b52cf1a77c8382164bf6ac5f47c979ccb37"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 936112,
-   "sha256": "95f0c8114810f81be604cb024657f50ae42b8133d94617821209642e6b944125"
+   "bytes": 940229,
+   "sha256": "111dddd21b67fb00b796da69259fb16c94fef9e3c7b67a7036498398baab896f"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep9-jeongon_reel.mp4",
@@ -310,8 +310,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 15839,
-   "sha256": "11d94b1c458f628db266f9376dce4298316ae11ae24acbe80b254fba3d291483"
+   "bytes": 20788,
+   "sha256": "bdc0a25a98f46854888e3049707e6b6d74fb44868b01b473d1df1bdd3400003a"
   },
   {
    "path": "selection.csv",
@@ -373,7 +373,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -433,6 +433,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

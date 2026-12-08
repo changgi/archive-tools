@@ -190,16 +190,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 761758,
-   "sha256": "e8ca8b01cdab60355090f3e917ae46d70c362fa5b7ae2a6bb39621ca623dee4f"
+   "bytes": 765696,
+   "sha256": "7e314ca7be2f371e682d87295da7f173d46941ae78169655118a96ceb34947bc"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 366910,
-   "sha256": "52d887d2e1fa101ff86aeb4f100389b678d54fd15649fe65ddeb95ab1d38df26"
+   "bytes": 370933,
+   "sha256": "2db045afabb7593bd61f908aeaa861296d077e23c19b26e43c0f1adb17115a48"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep68-yeongwol-shin_reel.mp4",
@@ -230,8 +230,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 11617,
-   "sha256": "97ac86382537236d4c8ed9cf06e7291a8d263c8bf27f23eacd5efab38fec84dc"
+   "bytes": 16715,
+   "sha256": "6f3007312d9560c261c6d4479800c26b217609a5e8c7a2f4c9cf2a805fefa9a7"
   },
   {
    "path": "selection.csv",
@@ -289,7 +289,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -360,6 +360,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

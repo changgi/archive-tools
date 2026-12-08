@@ -210,16 +210,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 892265,
-   "sha256": "1cb231499cb6b3ba8682f890be6590edb7b068a9551360d91478a08ed25a49aa"
+   "bytes": 896220,
+   "sha256": "2c76456d3cb85f3200e5c335d2d42bfac502e082b1d066014e327e0eecff1197"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 393258,
-   "sha256": "c1f3cb896457f74cd9392b811432d9642e3e54edee0bf088c99cc2854f2fa85f"
+   "bytes": 397298,
+   "sha256": "ede29b548c2325dc4a8d9954ba9935cd6d27fe6dc0f8ac798e77b0c2dea2e27d"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep65-hakam_reel.mp4",
@@ -250,8 +250,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 10640,
-   "sha256": "96450004ffd81e2f94d80ec2087ab71fb0ec26ba5ea940a056505beffc002fe3"
+   "bytes": 15660,
+   "sha256": "8bb33fec4de5ba9ff04cd36853e2b6f4f3082e6b06ce4aaed6c757baa215ed69"
   },
   {
    "path": "selection.csv",
@@ -310,7 +310,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

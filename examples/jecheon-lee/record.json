@@ -250,16 +250,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1244823,
-   "sha256": "e584d62852c36122a1c013f7e8b2c949dd2e23916fab9b639a222f5ddeaba8d1"
+   "bytes": 1248838,
+   "sha256": "544becaff48804feabb3e035dd3d779cd40549c78759e0720b052d3f314f8f4a"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 594485,
-   "sha256": "4d407f2a7e48bb21160b115a921f142b3c0a7bc2ae8d77e2a4e29c80cf1381d7"
+   "bytes": 598581,
+   "sha256": "7bc3199c5ff8798c6914e5d861d0ed4d6967fa3ba3b404a086b94eb9b7d58a13"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep58-jecheon-lee_reel.mp4",
@@ -290,8 +290,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9854,
-   "sha256": "629014fadacdb6dbe653318035a15d94b05565c9e9ac90ea54f55cf72384d652"
+   "bytes": 14939,
+   "sha256": "a0404d159773b07c4d1be4a2c64a1290d347c6b1fb3e0ac06e32469a96f7f48e"
   },
   {
    "path": "selection.csv",
@@ -352,7 +352,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -401,6 +401,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

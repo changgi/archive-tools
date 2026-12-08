@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 960893,
-   "sha256": "945614b786ba2cf912dd8de36aaca1d3b85ea789f5556fe79657c39b3c0be540"
+   "bytes": 964878,
+   "sha256": "96adea0fad8d3a1db67a5b9e1c818defdb58b83bc8f1fee08a6a111ad949d41a"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 467461,
-   "sha256": "17e9cfabffe3895297f1134937c8e8e4a2b96cc607b4bf74957190a7454ba1d8"
+   "bytes": 471527,
+   "sha256": "eb02164f3ede8492f47edbcd32dc55d8ed22e13f4ce6f480aabeea2a27fd1664"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep38-chutan_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 8131,
-   "sha256": "e43d8e4569248e1b8a691a28881daa93d3ec8e515d3528c0d855b2d2dd8638a5"
+   "bytes": 13157,
+   "sha256": "f6b0c67eb693eab17f3e983a7692d4f5a8723fc6aece9869c72b3b2bbe3de46a"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -380,6 +380,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

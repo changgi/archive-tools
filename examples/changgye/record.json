@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1221027,
-   "sha256": "edc70042f8ad306dc67b0a5fbeb7b5d51aa970126e97cfd6b8eb8dbc25c05ec9"
+   "bytes": 1225014,
+   "sha256": "ce8592dce89543b8baba99864ca549c1009f3081b93922fc6907405f696d8d60"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 553004,
-   "sha256": "aa2fac63322a67f96eeddda1cc0149edf3d9963639fffed45a52d439c2f4a2ff"
+   "bytes": 557072,
+   "sha256": "4273ebc08d9418af18e8b8a6355946b802fc7f74e2ab5686ee3c0153562e791a"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep41-changgye_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 12848,
-   "sha256": "fb1fb57d5f01a23abf4c9c1cd4d69f6916c1baf62586e57c0fb59802dc00617d"
+   "bytes": 17894,
+   "sha256": "488738c210ddf4a5f18629199a5200e16c216e84fb75bfaab8ef5904cf31895d"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -397,6 +397,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

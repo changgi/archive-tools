@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1257513,
-   "sha256": "8ba2aab8e3471b72cef798b2a66b478c42bbe0b3d6bc4465080d36bacb864a12"
+   "bytes": 1261497,
+   "sha256": "7c3ecd6c39ae9a21b83a22b2a57b8125733023b942462698254f158cc347c924"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 566490,
-   "sha256": "e118a2e93ae5033b9e40c82f0e445f082bae572642f33d3c9e55dd84097ac2ab"
+   "bytes": 570554,
+   "sha256": "c8fb57f550a9919d27af6af778231326466a23111363207b7c5f6b58635a0605"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep23-ubok_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9649,
-   "sha256": "561aad277ad4dda8448913c283fb3c1690b6cd84d5a741fde26c17bac9c92338"
+   "bytes": 14657,
+   "sha256": "c45e0d01ea1986f8ba78370aba87f22862c5c3b21f0c2d19d263c1ff6827d4f6"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -380,6 +380,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

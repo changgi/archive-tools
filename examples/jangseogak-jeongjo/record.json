@@ -226,16 +226,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1044231,
-   "sha256": "34377f41e3656bb787c77a5efdb085eceb78f8923389a71ecd153d726228a336"
+   "bytes": 1048227,
+   "sha256": "e96b0f37699dc2aae6bf83dd5e6547153538d9de91618ca74d1f2bca243e4b3d"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 558279,
-   "sha256": "a26db3c44257ad66e5e5ffb4bc2e780c9574dc8fcde3fc725b74da78af97aaca"
+   "bytes": 562290,
+   "sha256": "68c75b46b6c9f4246e811dfc370639fba39316bd13e5c86616f2f80d33298efe"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep135-jangseogak-jeongjo_reel.mp4",
@@ -266,8 +266,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 14456,
-   "sha256": "ae5f3039f79755bba3cf659eb8b9814b945350ead95fad6b05f375bb4363aa0a"
+   "bytes": 19703,
+   "sha256": "eb7d67cd31bacb882b989dbc43e1a8f9ebe2db7fa9d72a8e7dbfa696f263ad53"
   },
   {
    "path": "selection.csv",
@@ -325,7 +325,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -405,6 +405,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

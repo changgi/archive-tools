@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1114096,
-   "sha256": "96e9673e18d2a3696ea1e33d85c7b34016818f1ccc4de50418213a86ca99882b"
+   "bytes": 1118096,
+   "sha256": "8f83e565c069399c0c145713cdc88582bb1c9027158d50955456868bb60a1f5a"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 516126,
-   "sha256": "85ac23d422a60144491d7af0b4ede9b38dd096fcb5dfb16176d202f82f6f0553"
+   "bytes": 520137,
+   "sha256": "86d560397f73cacaff1fb33ad4445bb0f1be006d79659f2ba6d528c51c5c6143"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep187-cheonsang-seongtak_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9037,
-   "sha256": "7dcf2765267fdbc2c3e79559e8d0d50b35b39195c12c2eb14e76bfec245e05e3"
+   "bytes": 14366,
+   "sha256": "961fe32438de564b1305e0753926f574ac901c3a852964d8a40cbd46a33d8b93"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

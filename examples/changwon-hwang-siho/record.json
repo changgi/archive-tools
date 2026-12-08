@@ -223,16 +223,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 761930,
-   "sha256": "0823286b54416accac070e8569646f61dc79d744ae6b514134a8272b4538b3f2"
+   "bytes": 765927,
+   "sha256": "51c6c9eaff5db9ddc2ef1918b43ce1e61bf38480a0b9278db3e8454004315d21"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 389620,
-   "sha256": "b30de49ada95670c35371ff97ade11dedccd4cb02cbd6872b23f8221206daeda"
+   "bytes": 393632,
+   "sha256": "d113e3abe37c6fe0241436805853e49731ebc72fe066e144e98f1015f5c64389"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep190-changwon-hwang-siho_reel.mp4",
@@ -263,8 +263,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9553,
-   "sha256": "c7a181572a105cc764501f4300c6bd85ab3320352f49a22d957dca25c6802b00"
+   "bytes": 14978,
+   "sha256": "c2ac3d70588d5560ee370b5854e5ed17c339f0d0714591b27375dff4d72a9800"
   },
   {
    "path": "selection.csv",
@@ -324,7 +324,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -363,6 +363,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

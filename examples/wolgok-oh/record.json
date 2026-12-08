@@ -210,16 +210,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 719172,
-   "sha256": "06a84fcdfa8c5c06fe64436bf7d70c70f533715bf9030247535f302e058c2fc9"
+   "bytes": 723134,
+   "sha256": "044e68160594e1b4f2d7f3892564c187695273c9d8382e3b931ea664f9cdcefc"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 331224,
-   "sha256": "486f1f34b77547a200dc410fdf2b806e189ba09dac0bebee0fabca6e4904e841"
+   "bytes": 335201,
+   "sha256": "7752949b647774267589c3059da17fc35ad60eae2f99c119d8328f187f28b7af"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep122-wolgok-oh_reel.mp4",
@@ -250,8 +250,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 7752,
-   "sha256": "83e9ac9a94a64c6af7efa1723878ab9fadb2beb76381408ed1d67ce34218f529"
+   "bytes": 12898,
+   "sha256": "ebbcf7d57bc84f01136da3f342e97df7a35100debf2fbb594445af0aaafd9f3b"
   },
   {
    "path": "selection.csv",
@@ -310,7 +310,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -368,6 +368,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

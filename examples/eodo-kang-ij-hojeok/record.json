@@ -226,16 +226,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1971609,
-   "sha256": "efdd4690270aeda0763c9462127bc1acf2f091f44dd8ddb3262eafd51e9b79fe"
+   "bytes": 1975608,
+   "sha256": "68b5052668c90bbcb2cdc2aadaa2e2ccb4b81ca32a8a833cde507ff2cd71eff3"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 980671,
-   "sha256": "3549fa35b10d530a183e67a932aad39d4f40b2d02b2bdefa36f47f242ef4c4d6"
+   "bytes": 984683,
+   "sha256": "d73fbafd6485a9d8c45c0d98e52b9e5035576518df7e852933b72b0d966c6ce5"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep140-eodo-kang-ij-hojeok_reel.mp4",
@@ -266,8 +266,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 12205,
-   "sha256": "a22284b5b40235e2fb9b2d89992bebfc4bd2e6d0ab1fd5902df7deb2d85d14e1"
+   "bytes": 17443,
+   "sha256": "94b50ae2f74893599d702b67de9b454b69ee00bf132038f5223b562c148c733d"
   },
   {
    "path": "selection.csv",
@@ -327,7 +327,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -366,6 +366,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

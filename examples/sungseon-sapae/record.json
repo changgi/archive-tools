@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1189618,
-   "sha256": "9c3e841ba212331e1c92f93bbfa39231f1e7d79a236e84b8714f0683c7a9895c"
+   "bytes": 1193613,
+   "sha256": "152231833343b3138b4b5fdbfa3de0fd5010988ddb96b9c46efd3b6c2b045e52"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 566776,
-   "sha256": "a494afae41694733399cdbca4f46b0c757d74921ffedd88fed801725c3bd546a"
+   "bytes": 570783,
+   "sha256": "493907098ca39c7b3937460e7ea71e838067e812d1ff15588bda8e260f9b10b6"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep164-sungseon-sapae_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 10249,
-   "sha256": "36b68a331e6cd539173b09c017527d9dad543ae1f7698e548eee3e3f88663b69"
+   "bytes": 15511,
+   "sha256": "cd3fe31853f074e048db4fe4279d19ee8509d1e5ab273fb21fd4a24f0fbc3b46"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-22",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-22",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

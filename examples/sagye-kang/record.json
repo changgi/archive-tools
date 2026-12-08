@@ -188,16 +188,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 547809,
-   "sha256": "e2f95472d82da0f08a74d8b5bef39d5e4154734e89f97420437e6f6034003160"
+   "bytes": 551745,
+   "sha256": "93a957edbc240e7d93ae349dec1e2314208beff95ab6c4308d5c98e4f7d311a4"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 260005,
-   "sha256": "dbf075f4db9e758910603332ce1506fc358ab11cd9f4f7a7dcac797bd2806b36"
+   "bytes": 264025,
+   "sha256": "5202aa387ae45cbb1539b72460b97494911c4a6153331a93d8aabf17bf7b4478"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep79-sagye-kang_reel.mp4",
@@ -228,8 +228,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 4995,
-   "sha256": "1c01db750e8d236c110af00ab4caf87d52ced09b9124646464d0eea6e96fbca0"
+   "bytes": 9978,
+   "sha256": "f85e75cebfcdbc0f841ac188912bfac87fd593ee72f350a0e548d5e834e95b71"
   },
   {
    "path": "selection.csv",
@@ -287,7 +287,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -336,6 +336,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

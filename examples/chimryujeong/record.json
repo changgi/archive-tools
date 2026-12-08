@@ -170,16 +170,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 235694,
-   "sha256": "bba4101e12b45537822bd0dd898146df9db0a20b3b13e933bc8e020512c3df0d"
+   "bytes": 239606,
+   "sha256": "56802d4ff80d9577d1d54e6790567a7df745647006d897f1d893d7eec6e2ca0b"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 124857,
-   "sha256": "4aad7eb74e412ef6761922aca8756c19f8d4fa4aeb0b28b77c5a0e3636c09114"
+   "bytes": 128854,
+   "sha256": "d2bc1b7e1951c1f3f18e10dc6475c595b53d4efe1af63500a4129ef358fe4978"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep96-chimryujeong_reel.mp4",
@@ -210,8 +210,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 6088,
-   "sha256": "0392996b874cdcfc98d0b22e996488ab6eb0f5c59dac67270e1593755d0c3293"
+   "bytes": 11059,
+   "sha256": "469433b40c564c6e680ca5b77e820ed9ab1d66c960af16a509e708e64f80d978"
   },
   {
    "path": "selection.csv",
@@ -268,7 +268,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -317,6 +317,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

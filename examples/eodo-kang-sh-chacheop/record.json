@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 784954,
-   "sha256": "3daf34d3d7a82dacaafcac713880290e4c7e7d088f237f8b8708eb501950e044"
+   "bytes": 788953,
+   "sha256": "699be9594605761f0c970c10474f1550c77c9a571f27ffd867fe274f9193497d"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 465972,
-   "sha256": "293ba4d342e3f092434bba8063e721ccf6ec1b1f5574f357efbb12a5e6f2ab3e"
+   "bytes": 469986,
+   "sha256": "2c935a61738548f4d5c87f6cf2a3379385fd62c1930120eae56da22404139a98"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep138-eodo-kang-sh-chacheop_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9844,
-   "sha256": "dca6d71c05e1be44ecee891b4b0477d3f9ee29acd66e9bf1eb37dd05628a4333"
+   "bytes": 15073,
+   "sha256": "576da3a7859c48c29de490480d3a64d3b9b5ce83540716edd9cd0484187e1eb3"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -389,6 +389,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

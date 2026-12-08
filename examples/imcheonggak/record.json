@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1089643,
-   "sha256": "c9a3099b8ef99949f6490b5a805a742ff36cc5a6fa6ed542a23976ba929740df"
+   "bytes": 1093633,
+   "sha256": "e7e82093baecb9d95ff3e68ceee092c42cca348cc2465b3ec72e1527bdeb2b48"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 561405,
-   "sha256": "1953d8381e99e992fcb58fe3c1a774e8202b924b580ede49324762a549d3a65c"
+   "bytes": 565476,
+   "sha256": "9710aee959d7c7b89bb133a41157a52bda22e0da6a6d2ebb78c6481da647fc9e"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep20-imcheonggak_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 15403,
-   "sha256": "afa5fff0026813094524e73efe7406dd77fdd3e7438d89a1a58eafc0e1626761"
+   "bytes": 20385,
+   "sha256": "e9a58a335eec84bfe22ad9cbdfa0f93d15eb2aed48e126fb8f247a1e4b6e7a13"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -401,6 +401,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

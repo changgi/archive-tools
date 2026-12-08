@@ -190,16 +190,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 339428,
-   "sha256": "6fec8417144900a17dbb65ddac5ce5c9453e7d51061b26113a2c40de46b1f27c"
+   "bytes": 343367,
+   "sha256": "b5ec6c3d709155ea551e1d02f2720de3f2f2ce3a1e71821fd8e3da2233042aa9"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 177822,
-   "sha256": "b18d170f30e67c9e16cd25d860e9dfe883586d94b8a370e27468e5fffdc1cc50"
+   "bytes": 181778,
+   "sha256": "5db1be684403950f6e3bc5efd6e91f214d8a1faab28ba2d219aaf4d1a1cc569d"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep105-geochang-shin_reel.mp4",
@@ -230,8 +230,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 5656,
-   "sha256": "f0f18e1f3c7669fe8fe58409e11351a6f2d4faaedb1a9287252d8ae25221c0af"
+   "bytes": 10699,
+   "sha256": "b3ded2871e91e2fe30e069f589d51b0056d11201f50e4acfab3cfc9aadf48d56"
   },
   {
    "path": "selection.csv",
@@ -289,7 +289,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -347,6 +347,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

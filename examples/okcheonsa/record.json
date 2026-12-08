@@ -210,16 +210,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 995462,
-   "sha256": "01099659b94eedaa5e5dcfe53c38c08bf84ee54194a11fb52602030f1a404a9a"
+   "bytes": 999425,
+   "sha256": "135716fd10c1628decd399189d3201c0d9ce32464eb875aa9db51b86bb2440f3"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 470022,
-   "sha256": "5833dc1f8815d40ce62351d7ae65c2e51ac96122a4a5aaf1178a0c9c501cdd9a"
+   "bytes": 474066,
+   "sha256": "187fa7f612706f98182221ecb458ab71de10b150e06642427662008c32e2e164"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep34-okcheonsa_reel.mp4",
@@ -250,8 +250,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 13915,
-   "sha256": "7e2f56bf321bf35595b6ae0674c2345f383ff63d0c85b9cdf3d0bc8b6d2b1391"
+   "bytes": 18915,
+   "sha256": "c79232f3c4ac2c3355c33083c464f348593a914d847d0ca6454c550b989a459f"
   },
   {
    "path": "selection.csv",
@@ -310,7 +310,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -381,6 +381,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

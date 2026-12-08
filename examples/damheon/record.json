@@ -170,16 +170,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 259104,
-   "sha256": "245ab80fce00abd14c4d8d4f29364f2fd912270171bd107a252cb7f9b056c843"
+   "bytes": 263011,
+   "sha256": "1a88675e91e602d84fa01b7cb09c6b80aa9606bbfdacad94454f16ce8ff78185"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 123653,
-   "sha256": "ed77d8a1b62537682d97a72708a329f8e7c1e5bb55b04e94e81ef493f8972d4d"
+   "bytes": 127645,
+   "sha256": "9f047e3073ca37844e2de0e1ba588b7953b84bd520e36a8cf1374b6254875977"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep100-damheon_reel.mp4",
@@ -210,8 +210,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 4059,
-   "sha256": "37d6abb8fda90b90ee62147f7c485a4582b956538ea2d516f39c0e2fa182c773"
+   "bytes": 9076,
+   "sha256": "9ea308684fbdafc4f3dd298ed57da4863afd8c40b9b67fc1e68c58067fac510f"
   },
   {
    "path": "selection.csv",
@@ -268,7 +268,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -317,6 +317,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

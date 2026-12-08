@@ -250,16 +250,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 928774,
-   "sha256": "00be6db1bdf06b52904ada8ab75abc82b8f45fb8fbf211711d20e9d36514ad4f"
+   "bytes": 932788,
+   "sha256": "c4f31df677911f798e949733139d99ae62876e8bcd4c31ef2238454a300bf4b8"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 492556,
-   "sha256": "d16527a1eb0e322bfc2a3089950c0208416b32aabc03fa29a20f5fed7e258e03"
+   "bytes": 496584,
+   "sha256": "e914af661e4e6d7beeab3c2f7bed9e76690b410c652deae659dfedcd3484d62a"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep132-jangseogak_reel.mp4",
@@ -290,8 +290,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 13538,
-   "sha256": "2bc43c51a44c20a11316fd6082e0ad07f57032bf9ffb14eb5c81e84b796a2fa6"
+   "bytes": 18703,
+   "sha256": "7eb5e64b7af8c87b56525277ec0425caaa333c59f09cdc4beaeac0b31166ab6b"
   },
   {
    "path": "selection.csv",
@@ -352,7 +352,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -410,6 +410,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

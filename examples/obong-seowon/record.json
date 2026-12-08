@@ -168,16 +168,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 235295,
-   "sha256": "82f1531477547098d9e435fee6c908243325dac82cffad6e85dd39152e86c138"
+   "bytes": 239207,
+   "sha256": "ab3b53201f9335e934e5b5b6a42ce7e49519c8bb875dc913bdccb946519965d9"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 127541,
-   "sha256": "da137b0e3cd64744ef639e2e7ad11c4f801df5537c065b528d36e620153e3602"
+   "bytes": 131538,
+   "sha256": "dd106587934ab73f3c3fdf3b188221c7414501c16dfc3d62e4c81d2e2fb18021"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep92-obong-seowon_reel.mp4",
@@ -208,8 +208,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 4676,
-   "sha256": "c21937a1c4b08e114df05adcc68b0632d8d38c2ce1cef2645468b40d44c7d254"
+   "bytes": 9594,
+   "sha256": "0a2a90521875ca7c11fbebf8d5767aaa98daac50a051a596cbbe115875ad30ba"
   },
   {
    "path": "selection.csv",
@@ -266,7 +266,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -315,6 +315,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

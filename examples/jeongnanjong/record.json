@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1116643,
-   "sha256": "4ab32adc6c8c6d49f7f01db0718015da1a41388468a8e2fd7ab7b31b2898d143"
+   "bytes": 1120633,
+   "sha256": "b90fbb9fa0a08671d590df63804853233570793c4693774a5c0b699a497bb4e6"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 530923,
-   "sha256": "8e36f52cc84bd97b9532e204bdc97a066102adae7eb477bc57c5bdc3d803945b"
+   "bytes": 534995,
+   "sha256": "f33123fb0cdb5a99691423635e025169b5b687172996d082d6c0204939eea24a"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep39-jeongnanjong_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 15056,
-   "sha256": "166e2f55940937cdd12c3020de848e1e1171cb4612a302a72e7a77e3a642adac"
+   "bytes": 20181,
+   "sha256": "fdcd8ba2e55c6d85da7a28c3024acc22e1ec0fd4e6ee504279e57bf1ab7c1eb4"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -401,6 +401,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 811996,
-   "sha256": "3479dfc5160a18041ea0f416d635390bb2b02e72c13967d02ce1f933a69e5f1b"
+   "bytes": 815996,
+   "sha256": "628987ac61700987a7a62fd4b8574958ef78a32b80d7378ca480bc3d8ac76fe0"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 389241,
-   "sha256": "75dd8210bc4848a269c7e9bd6e6ec1cb12b1faac3258164f5d50a9f859a7c8da"
+   "bytes": 393253,
+   "sha256": "763521aac303239f7e30e1756654e2cd33e19ee22e78458b08920a4977aef0d7"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep171-jangheung-im-honseo_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 10616,
-   "sha256": "0ca7de2ebc2adeb10331c04fa1edb053a8cbfacb1cdfc1295803eb7ca38eb4d4"
+   "bytes": 15886,
+   "sha256": "040f22211e4af2e8d9a755c184678e002451497727cdada0cc3cb1e1cb412aa6"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-22",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-22",
@@ -391,6 +391,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

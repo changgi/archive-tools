@@ -167,16 +167,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 268191,
-   "sha256": "df7e413a285ebd457c8a2d77239a253dc96d64d916e4c94013f1c435cc117040"
+   "bytes": 272100,
+   "sha256": "05a0fe99fbbd300f7a047381c1f8922beeb89149c14201d4a53e05d39caf1281"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 128881,
-   "sha256": "842324c731f7c0df7b5340260884c716cc04fbb0ef72ccf9a09f08023e6dc75d"
+   "bytes": 132808,
+   "sha256": "4971a0a5b4ca908de644713d8b56ea2fd1711ca5777dfb040aebb7a91bc57b3a"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep112-cheongeum_reel.mp4",
@@ -207,8 +207,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 6539,
-   "sha256": "460e65db58a4e27ba0ebabbc51379bccb4b908db9cb3cb664f812f0825efab10"
+   "bytes": 11583,
+   "sha256": "27c6cdca73b43e72f264386dec65b4dcdc4dae8fb225936822e6d1c90b7603d4"
   },
   {
    "path": "selection.csv",
@@ -265,7 +265,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -323,6 +323,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

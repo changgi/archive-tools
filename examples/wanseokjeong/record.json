@@ -190,16 +190,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 516677,
-   "sha256": "722b0bf4970dcafffa0afc0d13bde8ba1d802684941ce406344ce9619476adb4"
+   "bytes": 520617,
+   "sha256": "c49c11e3a07a8ca5f10a4be90615298177589b4b559f27a0ab6c5fefc5cde186"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 240253,
-   "sha256": "8aa5597a27284d76106ae4b1a8f1cdb17b053d6db43eb6885717fb77a83a7b08"
+   "bytes": 244275,
+   "sha256": "a215e206d862b8e92842099998a4a2628250680e5511f28b65cd090de1ae7a35"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep76-wanseokjeong_reel.mp4",
@@ -230,8 +230,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 4964,
-   "sha256": "9d45410daef52ed8fd57173a7ec464e8ab687a7904848edfdf8db93cbad14b5e"
+   "bytes": 10015,
+   "sha256": "af78dd68fc9d276a54c38ce28cbd19c84bfe9448360c60fcdeef6f5a565c790c"
   },
   {
    "path": "selection.csv",
@@ -289,7 +289,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -338,6 +338,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1243744,
-   "sha256": "6bd6cbe5dc55ba13a9050fc9e9ac0bf312581c3b5c07cd6747625684c139b441"
+   "bytes": 1247729,
+   "sha256": "8ea9af0ef5ae3cf1bbc7e1933e8448548c84bde0ced30ed8330558dfe512c346"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 591959,
-   "sha256": "e7b5603fcff8d4b51c8c1a5d7678e9283fdc48366b691f806b60f1b3f2b65fac"
+   "bytes": 596025,
+   "sha256": "b48f14ed34a32aa454c0b0e1af9f4c48ac294a1dd68c57c83bf3bff07683b3db"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep33-sudang_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 13956,
-   "sha256": "dd8aed5671eb0b63e0a7b500f723b36c8a00bc90ea6f2c6e8032bc75d954d56d"
+   "bytes": 19043,
+   "sha256": "8f38674e07698538327fb0420333f327c653b187bfbed66a241886e5e96eccef"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -401,6 +401,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

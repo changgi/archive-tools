@@ -188,16 +188,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 449412,
-   "sha256": "e67c553e926e59c5f0da310e07b9aed91dde07a93b69bf4b78c21c0420c8d95e"
+   "bytes": 453349,
+   "sha256": "91b07b1f24363fd20f92d9d35825e41393b692ab4142fe2de9cd1f16ca277f71"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 216265,
-   "sha256": "bc234ecaf75b904c27c93b1649f2bf5904c7aa64a726ef8bc3f60f116a6e42b1"
+   "bytes": 220285,
+   "sha256": "45dc6a67f8b2bd7e6fc7aba0334d93ca337a6d9d0b87d728611d81c631bad706"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep80-imcheon-jo_reel.mp4",
@@ -228,8 +228,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 5820,
-   "sha256": "919c4f0a9ff2288a5c87f0c5708a54c1adb604debadb5a988c4532670a01bea6"
+   "bytes": 10814,
+   "sha256": "25b1a3babbcf97907e584eae82eff2f88167cf7233dc7745b4222fbc2433889e"
   },
   {
    "path": "selection.csv",
@@ -287,7 +287,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -336,6 +336,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

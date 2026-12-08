@@ -186,16 +186,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 669996,
-   "sha256": "d25b156451314b457295e63710f9b71c535dfbfe74409033df40492f4778cbb0"
+   "bytes": 674037,
+   "sha256": "bf71cc7c003032588079faf0d752ed4c3b647a83c7d05a4ea89c219f8dc82a09"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 323286,
-   "sha256": "6a8b897876f603c8908fe7135863909c5c5544472b296e85061c25cbc463e433"
+   "bytes": 327410,
+   "sha256": "527d7be167b247ff506e5b8f4b184b04ba74429bb56e3614090563e077806678"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep60-seogok_reel.mp4",
@@ -226,8 +226,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 270699,
-   "sha256": "bf2fab07943f181a445165003e9eecb6613769870803db63e84d697344cca8ea"
+   "bytes": 275778,
+   "sha256": "10ea2ad244c3c92cc844f8dde9d0dc6a0bd7cad6e23adc567d435db509d6834a"
   },
   {
    "path": "selection.csv",
@@ -285,7 +285,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -356,6 +356,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

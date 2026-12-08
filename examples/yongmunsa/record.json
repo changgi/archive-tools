@@ -300,16 +300,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 2321999,
-   "sha256": "04ba58af3a98a86d1a295c014c112e5eba52c7ca48994c99e5673b56c1823df4"
+   "bytes": 2326092,
+   "sha256": "d3a59fbcb23e9f61314fb93b7671e4ee29c93fb0b0a3e493b5a475743dfbcfe2"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 1070750,
-   "sha256": "15d87727e7a83de351f133f75fd8a2b9e08aeaea482db056adf59f9ef5a0cdda"
+   "bytes": 1074919,
+   "sha256": "12e61ce38c0b3c9e72c753cdacfa39ecfe43046e145d4bc9cb6623f34418064b"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep12-yongmunsa_reel.mp4",
@@ -340,8 +340,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 21036,
-   "sha256": "8466423a9d502db11307b54407b49de8e325c2e0cd6817f0b1c89a28afb3c71f"
+   "bytes": 26066,
+   "sha256": "dee55e2d785f236c982227bbf46e70e91a4e7f8b9c35f972f22f197fd90c89d3"
   },
   {
    "path": "selection.csv",
@@ -418,7 +418,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -478,6 +478,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

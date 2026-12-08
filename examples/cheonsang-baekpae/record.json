@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1236086,
-   "sha256": "a5370153a2dce5851d56782ac2c3b1b37cd8ef372e5634e11a0a930f6073591b"
+   "bytes": 1240083,
+   "sha256": "c0f062f63052be8f348754b4335bbf75a85ee2090799f2ca13dfa52b5529abd1"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 598764,
-   "sha256": "3683708d3b5b3136bb56e9e1017021ac02b948c94a79989230d8f26e0ceb470a"
+   "bytes": 602774,
+   "sha256": "e6ce369021063aa7675579758ba5bff55285b8a1b529f675b9a01d925d02ceb6"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep185-cheonsang-baekpae_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9569,
-   "sha256": "21df7a7361308a1322efea192a328b8119e1e3aee36292da6a3e53b8aedfc1ef"
+   "bytes": 14857,
+   "sha256": "80072e59ef6cbb4bb929726679fcfdb37584e729f706292fe97b0d7f75b8ead2"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

@@ -209,16 +209,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 999646,
-   "sha256": "217165315121f84fcac9f46b6ec740b3dfdd22653eccd2e6f77348f348d7ceaf"
+   "bytes": 1003606,
+   "sha256": "e31614a3b06c9b266a8c59036c0527a2cb250c584f704106e6fe2a7576086ae1"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 439448,
-   "sha256": "fa4082d5f03a2bb411c9e33c905fae35f54ccb8bbb40ee71824fd97a15afcd08"
+   "bytes": 443422,
+   "sha256": "c2a2fbf2d3f9cf7683ec41fcd6a731988755b762f9076832a27c3adc9da27b33"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep107-nogaje_reel.mp4",
@@ -249,8 +249,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 7979,
-   "sha256": "ea953544de58dc4cc94eee67e7cd964722ac592aff5e0ed712f3271a47f996fb"
+   "bytes": 13092,
+   "sha256": "09e632b6dab67562f9f906590529a641d43fcac1f0ae7467b1fc46a3909c8a62"
   },
   {
    "path": "selection.csv",
@@ -309,7 +309,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -367,6 +367,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

@@ -229,16 +229,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1468472,
-   "sha256": "bfd4c8bdc4706faa7c1b44d0a929582f6b492d7f9ec7a89e8571a2710c1098b6"
+   "bytes": 1472463,
+   "sha256": "164709723a8cf6786ada8326f7c2489e3d56be920e2a37c3f30888efd35663d2"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 672349,
-   "sha256": "d8c769084f5d9ef59a1715feec6846fe00313ddb7393e17ef51488822a606e7e"
+   "bytes": 676420,
+   "sha256": "5d6be38cc199d9eb6a63e1e1bc6f74998979f851ea6c5ebac5123bdb07f22a35"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep30-bukchondaek_reel.mp4",
@@ -269,8 +269,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 12393,
-   "sha256": "8d8ef8538920475066bcfc40c358d9f4663649663f4529d0f38b051e60f1216e"
+   "bytes": 17453,
+   "sha256": "be3e145e741dcdddf5e7be4e51fde73dfe73a7c1219552bab43b49da6d48cddd"
   },
   {
    "path": "selection.csv",
@@ -330,7 +330,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -390,6 +390,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

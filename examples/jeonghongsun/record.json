@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1132876,
-   "sha256": "7e66d7ff5d474f0a2345d30d1b598ff23c54119e927f6e60e7f0bcc7b0a5fae2"
+   "bytes": 1136865,
+   "sha256": "d5f42c86edf62d3cd58b8563ecb4f30953f4ec8f5a900c88cec69c2ac17e81aa"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 495782,
-   "sha256": "1bccbb2b6519eda13ea0427e99e2bf6282b949ada8e4c02e3ed66bc421886878"
+   "bytes": 499854,
+   "sha256": "96ed39bb0bc337b3a959c486eb282268aae43aa143f48cd1901234cec368d6ce"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep51-jeonghongsun_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 13356,
-   "sha256": "d08a1bf849bcafacf945fcdaeccebe5b31b0bba5638bd2606bb19cc56ab35c4f"
+   "bytes": 18423,
+   "sha256": "fd0937a28817e5c703ca49eb5e518dbb1604633fbc4a87dcafaa663de6d28a19"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -401,6 +401,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

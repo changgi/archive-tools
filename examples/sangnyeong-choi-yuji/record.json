@@ -230,16 +230,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 1030339,
-   "sha256": "fd655a97089aa971d0eedf3b6d7d24bcede4e7548efbe12cc89cc82eb3074653"
+   "bytes": 1034339,
+   "sha256": "b2001b15c99be8475e85c7a8b123b36740d346761697ec476182c346ba3bcf0d"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 488860,
-   "sha256": "dd47fb0c12b5702e736c4c8fa206642d40dea833b9a5085531373c059fb6ca51"
+   "bytes": 492873,
+   "sha256": "4133aa3e42d03479ec78117b396e64cd47fd2a44c0fec27ccf24263938a3914f"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep193-sangnyeong-choi-yuji_reel.mp4",
@@ -270,8 +270,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9127,
-   "sha256": "426d7dea2a21b8c463724005f29275d625ceec6946eb6f9c7c157fef5473fe8f"
+   "bytes": 14464,
+   "sha256": "5e0f1c1f81d96715fee0d16e6f6e786fca6f034875416ce8a7ecb8fb63d38ea3"
   },
   {
    "path": "selection.csv",
@@ -331,7 +331,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -370,6 +370,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

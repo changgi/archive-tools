@@ -210,16 +210,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 707678,
-   "sha256": "deba158156f83a98136e3cae2edeb05c6545208d91b0d304fb0ccddf634d857a"
+   "bytes": 711645,
+   "sha256": "11549793c1929ececaabf1a05c9299baf183c4ae5a7c7ce963822791f29bba01"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 324956,
-   "sha256": "603dd1fae5e8799cd7e50894d87d8683f23015d93a44de6654d7e76f68df65d4"
+   "bytes": 328939,
+   "sha256": "1f5c39ee4fd4d721a188f6e0c5f9583e40a262c8c02d832707b4dc77e37c9ab9"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep136-gyeongju-hojeok_reel.mp4",
@@ -250,8 +250,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 8824,
-   "sha256": "209a4c90f185772eb61279334e28623ff9d7ec2a9a9063955b7cb8f168202b05"
+   "bytes": 13994,
+   "sha256": "93b98db55c3de97cb68fbd5057d36eed52f45b03dab32bd2dcdb8d62fdd92cdb"
   },
   {
    "path": "selection.csv",
@@ -310,7 +310,7 @@
   ]
  },
  "created": "2026-11-21",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-21",
@@ -368,6 +368,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

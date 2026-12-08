@@ -226,16 +226,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 634033,
-   "sha256": "757b486663448dd4493d91398e6f28a1bb08112da292461efb21e1e51ec20ac6"
+   "bytes": 638027,
+   "sha256": "c83264d95b78341ac633d47219ff2648dd42a3bd14a943ab8bc31625d71f1c19"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 330938,
-   "sha256": "cc3af3d282277c8eede64d0c8061314f1d4a029d728ac4d2623c2adf830aa525"
+   "bytes": 334947,
+   "sha256": "c81a34f3607768e0ebee78a018312b1aff0a7c6234ce74cc552ae05f7246ee74"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep181-yeonan-kim-gomok_reel.mp4",
@@ -266,8 +266,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9174,
-   "sha256": "c87e8fdb87b2e7170325ae0524bbb07bb6b8037e2cdbfb90f6a1b581a2acb4b8"
+   "bytes": 14439,
+   "sha256": "01a3d6704f34dd5f751be07086c6f8bc5715d1fe44be1fd2d6f214cf2414e8a0"
   },
   {
    "path": "selection.csv",
@@ -327,7 +327,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -366,6 +366,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

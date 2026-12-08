@@ -226,16 +226,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 813968,
-   "sha256": "107690eabb1246574fa1e3deec049b7fc2793ae813beed6847259d3ce504b87a"
+   "bytes": 817964,
+   "sha256": "bae466fc5b0ed5a751e457b9a7de452cb11a293de4e213706b4998a571d3ae89"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 360280,
-   "sha256": "8cc938d5acc9a8ff48f214ce2a1848d6599b50168c021fd54a117600892ebf67"
+   "bytes": 364291,
+   "sha256": "bc620a1b1650a1aea277159894ac000f0243805ebaabdf827ab23a17fd3f2824"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep161-jeompiljae-balgwal_reel.mp4",
@@ -266,8 +266,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 10131,
-   "sha256": "b7a108a9c6bf533768703bf383fb1f93f11544490de72b082b16e296676f718f"
+   "bytes": 15384,
+   "sha256": "a9c9d21ec00458a9a7bb38b44c19954450d2993c288ff9693d1225b5dd9a89d0"
   },
   {
    "path": "selection.csv",
@@ -327,7 +327,7 @@
   ]
  },
  "created": "2026-11-22",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-22",
@@ -366,6 +366,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]

@@ -226,16 +226,16 @@
    "role": "온라인 전시",
    "kind": "exhibit",
    "format": "text/html",
-   "bytes": 624619,
-   "sha256": "02759b20789060d2eae28a6b6987b0e4f171eec698446f5f2a887d1d10207e7f"
+   "bytes": 628612,
+   "sha256": "3843689a691c8fc4970b2cfd4e6fcf56b0b61f66c70f42a76f6414389fc03c1b"
   },
   {
    "path": "handout.html",
    "role": "수업 활동지",
    "kind": "education",
    "format": "text/html",
-   "bytes": 327831,
-   "sha256": "2ac642df6c2d8f51851072feb5d79a800b943f27c8d65bb3ec83f6a65d0ceac3"
+   "bytes": 331839,
+   "sha256": "9bb5e538d97d6bb7a4eeea7c3e7a429a03d51077c092b4983dc5c54c344b9e55"
   },
   {
    "path": "https://changgi.github.io/archive-tools-next/media/ep174-yeonan-kim-yuji_reel.mp4",
@@ -266,8 +266,8 @@
    "role": "검토지(원본 대조용)",
    "kind": "review",
    "format": "text/html",
-   "bytes": 9126,
-   "sha256": "d08f07c10875269201ec69ae25ff70d0f362225bf263901d79cad68e313e4951"
+   "bytes": 14526,
+   "sha256": "6d60f261b382c518fc0469669ce3676e0a2fadaf126af140131201d27b399a61"
   },
   {
    "path": "selection.csv",
@@ -327,7 +327,7 @@
   ]
  },
  "created": "2026-11-24",
- "modified": "2026-12-01",
+ "modified": "2026-12-08",
  "events": [
   {
    "date": "2026-11-24",
@@ -366,6 +366,17 @@
    "detail": "파생물 바뀜 1 · 새로 0 · 빠짐 0",
    "changed": [
     "exhibit.html"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "type": "modification",
+   "agent": "Claude (Anthropic) — 편 하위 페이지 표준 마감(design-17 · ui-craft 100점): 머리글 위계 · 바닥글 · 44px 터치 · CLS 0 · 공유 카드",
+   "detail": "파생물 바뀜 3 · 새로 0 · 빠짐 0",
+   "changed": [
+    "exhibit.html",
+    "handout.html",
+    "proof.html"
    ]
   }
  ]
