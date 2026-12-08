@@ -63,3 +63,38 @@ GitHub 이슈에 `reviews.csv`를 붙여 보내 주셔도 됩니다. 검토는 �
 - 추정은 추정이라고, 못 읽은 글자는 □, 불확실한 글자는 (?)로
 
 코드는 MIT 라이선스(LICENSE), 판독 · 번역 · 해제 등 텍스트는 CC BY 4.0, 이미지는 소장처 동의가 필요합니다 — [LICENSE-CONTENT.md](LICENSE-CONTENT.md). 보내 주신 고침 · 기여도 같은 조건으로 공개됩니다.
+
+## 처음 오셨다면 — 3분 요약
+
+| 하고 싶은 일 | 어디로 |
+|---|---|
+| 판독·번역이 틀린 곳 알리기 | 「판독 고침 제보 ↗」(문서마다) 또는 [이슈](../../issues/new/choose) |
+| 원본과 대조한 검토 남기기 | 「검토 현황」에서 표시 → `reviews.csv`를 이슈에 첨부 |
+| 코드·도구 고치기 | 아래 「코드 기여 절차」 → PR |
+| 보안 문제 | 공개 이슈 대신 [SECURITY.md](SECURITY.md) |
+| 이용 조건·인용 | [LICENSE-CONTENT.md](LICENSE-CONTENT.md) · [NOTICE.md](NOTICE.md) |
+
+## 코드 기여 절차
+
+```bash
+git clone https://github.com/changgi/archive-tools.git
+cd archive-tools
+S=plugins/aks-archive-harvester/skills/aks-archive-harvester/scripts
+
+python3 $S/selftest.py                 # 인터넷 없이 전 과정 시험 (--video: 영상까지)
+python3 tools/check_links.py --all     # 예시 사이트 깨진 링크
+python3 tools/check_version.py         # 버전 세 곳 일치
+node tools/check_a11y.js               # 접근성 (처음 한 번 npm i --no-save playwright axe-core && npx playwright install chromium)
+```
+
+1. `main`에서 브랜치를 땁니다(`fix/reading-ep12`, `feat/studio-export` 등).
+2. 고치고 위 검사를 돌립니다. 판독·번역을 고쳤다면 `studio.py audit --in examples --exclude tutorial --fail-on date,quote`도 함께.
+3. 커밋 메시지는 `fix(reading): EP.12 셋째 줄 번역`, `docs(contributing): …`처럼 **종류(범위): 무엇을**로 씁니다.
+4. PR 본문에 ① 무엇을 ② 왜(제보 번호·근거) ③ 어떻게 확인했는지(검사 결과)를 적습니다. CI(Windows·macOS·Linux)가 초록이어야 합칩니다.
+5. 판독을 고칠 때는 **원본 사진에서 그 줄을 확인**한 근거를 함께 적어 주세요. 추정은 추정이라고 밝힙니다.
+
+고치기 전에 저장소 구조를 먼저 보고 싶다면: `plugins/aks-archive-harvester/skills/aks-archive-harvester/SKILL.md`(도구 사용법), `examples/`(예시 사이트), `tools/`(검사 스크립트), `dist/`(배포본 — 직접 고치지 말고 `tools/build_dist.py`로 다시 만듭니다).
+
+## English summary
+
+`archive-tools` is an MCP server and toolchain for reading Korean classical documents (*고문서*): 200 episodes, 726 documents from 131 holding institutions (1403–2000). Two ways to contribute — **report a misreading or mistranslation** (the 「판독 고침 제보 ↗」 link on any document, or an issue; please cite the line on the original image), and **improve the code** (clone, run `python3 $S/selftest.py`, `tools/check_links.py --all`, `tools/check_version.py`, open a pull request with what/why/how-verified; CI runs on Windows, macOS and Linux). Code is **MIT**; the transcriptions, translations and notes are **CC BY 4.0**; document images remain with their holding institutions and need permission for reuse — see [LICENSE-CONTENT.md](LICENSE-CONTENT.md) and [NOTICE.md](NOTICE.md). Security reports: [SECURITY.md](SECURITY.md). Contact: **chgsong@naver.com**.
