@@ -31,7 +31,7 @@ REPO = P.REPO
 EX = os.path.join(REPO, 'examples')
 SITE = 'https://archive-tools-web.archives.ai.kr/'
 BASE = SITE + 'examples/'
-HUB = '../presentation/'
+HUB = '../../presentation/'   # 편 폴더(examples/<편>/)에서 허브까지 두 단계
 ICON = SITE + 'apple-touch-icon.png'
 
 PAGES = ('exhibit.html', 'handout.html', 'proof.html')
@@ -86,7 +86,7 @@ header>*,footer>*,nav>*{max-width:100%}
 
 FOOT_LINKS = ('<nav aria-label="사이트 바로가기">'
               f'<a href="{HUB}">발표 허브</a>'
-              '<a href="./">갤러리 200편</a>'
+              '<a href="../">갤러리 200편</a>'
               '<a href="https://github.com/changgi/archive-tools">소스 · GitHub</a>'
               '</nav>')
 FOOT_CREDIT = ('<span>© 2026 Song Chang-gi · 고문서 이미지: 한국학중앙연구원 한국고문서자료관 소장·제공(각 소장처) · '
