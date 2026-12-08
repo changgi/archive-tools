@@ -8,6 +8,7 @@
 <meta property="og:site_name" content="고문서 한 장">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://changgi.github.io/archive-tools/presentation/">
+<link rel="canonical" href="https://changgi.github.io/archive-tools/presentation/">
 <meta property="og:title" content="「고문서 한 장」 archive-tools MCP — 발표자료">
 <meta property="og:description" content="판독·번역·해제가 붙은 조선시대 고문서 726건 — 3D 전시 발표 · 웹 덱 · 기획서 · 시연 대본">
 <meta property="og:image" content="https://changgi.github.io/archive-tools/presentation/files/og-card.png">
@@ -224,6 +225,52 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
   background:linear-gradient(100deg,#f0cf9b,#e0b478)}
 .cbgo:hover{background:linear-gradient(100deg,#ffe4bb,#eec287);color:#1a140c}
 .cbgo:after{content:"→"}
+
+/* ── 6계층 에이전트 아키텍처 (2026-12-08) — 외부 CDN·이미지 0, CSS+텍스트로만 ── */
+.a6{margin:0 0 8px}
+.a6-flowbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin:0 0 26px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted)}
+.a6-flowbar b{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:0;color:var(--paper-2)}
+.a6-flowbar i{font-style:normal;color:rgba(224,180,120,.5)}
+.a6-stack{list-style:none;padding:0;margin:0}
+.a6-row{position:relative;display:grid;grid-template-columns:74px minmax(0,1fr);
+  border:1px solid rgba(224,180,120,.22);border-radius:5px;
+  background:linear-gradient(150deg,rgba(32,27,20,.62),rgba(14,12,10,.5));
+  transition:border-color .3s,background .3s,transform .3s}
+.a6-row:hover{border-color:rgba(244,216,166,.5);background:rgba(34,28,21,.7);transform:translateY(-2px)}
+.a6-row+.a6-row{margin-top:40px}
+.a6-row+.a6-row:before{content:attr(data-flow);position:absolute;left:0;top:-28px;padding-left:48px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--gold);opacity:.9;white-space:nowrap}
+.a6-row+.a6-row:after{content:"";position:absolute;left:37px;top:-22px;width:1px;height:20px;
+  background:linear-gradient(180deg,rgba(224,180,120,.12),rgba(224,180,120,.7))}
+.a6-no{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:18px 0;border-right:1px solid rgba(224,180,120,.16);border-radius:5px 0 0 5px;
+  background:rgba(224,180,120,.045)}
+.a6-row+.a6-row .a6-no:before{content:"";position:absolute;left:34px;top:-9px;width:7px;height:7px;
+  border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:rotate(45deg)}
+.a6-no b{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1;color:var(--gold-l)}
+.a6-no span{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:rgba(224,180,120,.62)}
+.a6-body{padding:18px clamp(15px,2.2vw,22px);min-width:0}
+.a6-k{margin:0 0 5px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.a6-body h3{margin:0 0 7px;font-family:var(--serif);font-weight:600;font-size:clamp(16.5px,2.1vw,19.5px);
+  line-height:1.42;letter-spacing:-.01em;color:var(--paper)}
+.a6-d{margin:0 0 12px;font-size:14.5px;line-height:1.78;color:var(--paper-2);max-width:74ch}
+.a6-d b{color:var(--paper);font-weight:600}
+.a6-d code{font-size:12px}
+.a6-chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0}
+.a6-chips li{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;
+  border:1px solid rgba(224,180,120,.24);background:rgba(224,180,120,.06);
+  font-size:12.5px;line-height:1.5;color:var(--paper-2)}
+.a6-chips li b{font-weight:600;color:var(--gold-l)}
+@media (max-width:560px){
+  .a6-row{grid-template-columns:54px minmax(0,1fr)}
+  .a6-row+.a6-row{margin-top:42px}
+  .a6-row+.a6-row:after{left:27px}
+  .a6-row+.a6-row .a6-no:before{left:24px}
+  .a6-row+.a6-row:before{padding-left:36px;font-size:10px;letter-spacing:.04em}
+  .a6-no b{font-size:18px}
+  .a6-no span{font-size:7.5px;letter-spacing:.1em}
+}
 
 /* 히어로 오른쪽 장식 — 겹친 한지와 금테 */
 .hero{min-height:0}
@@ -477,6 +524,7 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
       <a href="lacuna.html?id=EP.145#1">빈칸(□) 체험관</a>
       <a href="gallery-3d.html">203편 3D 전시관</a>
       <a href="claude-blender.html">🛠 만든 방법 — Claude × Blender</a>
+      <a href="#arch">6계층 에이전트 아키텍처 ↓</a>
     </p>
   </header>
 
@@ -582,6 +630,68 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
       <li><span>⑤</span> 1프롬프트 = 1부품, 최대 3바퀴</li>
     </ul>
     <a class="cbgo" href="claude-blender.html">전체 소개 — 연결 2갈래 · 숫자 5원칙 · 역할 분담 · 처방전 4</a>
+
+    <div class="sec-head" id="arch"><h2>6계층 에이전트 아키텍처 — 고문서 한 장이 답이 되기까지</h2><span>ARCHITECTURE</span></div>
+    <p class="sec-note">LLM·RAG·MCP·가드레일을 이야기할 때 쓰는 여섯 층을, 이 서버가 <b>실제로 도는 구성</b>으로 옮겼습니다. 위에서 아래로 흐르는 것은 한 사람의 질문 한 줄이고, 아래 세 층은 그 질문이 근거 있는 답이 되도록 받치는 자리입니다.</p>
+    <div class="a6">
+      <p class="a6-flowbar"><b>질문</b><i>→</i>판단<i>→</i>도구 호출<i>→</i>근거 조회<i>→</i>검증<i>→</i>공개</p>
+      <ol class="a6-stack" aria-label="archive-tools 6계층 에이전트 아키텍처">
+        <li class="a6-row">
+          <div class="a6-no" aria-hidden="true"><b>01</b><span>GOAL</span></div>
+          <div class="a6-body">
+            <p class="a6-k">User Goal · 사용자 목표</p>
+            <h3>「이 고문서, 무슨 뜻인가요」 — 한문을 몰라도 한 장을 읽는다</h3>
+            <p class="a6-d">문서 한 장을 고르면 원문 이미지 · 현대어 번역 · 빈칸(□) 복원 근거 · A4 해설 카드까지 한 화면에서 끝납니다. 목표는 기능 목록이 아니라 <b>한 사람이 문서를 이해하는 일</b> 하나입니다.</p>
+            <ul class="a6-chips"><li><b>1분</b> 실전 체험실</li><li>726건 낱말 검색</li><li>해설 카드 · 활동지</li></ul>
+          </div>
+        </li>
+        <li class="a6-row" data-flow="↓ 질문 한 줄이 판단으로">
+          <div class="a6-no" aria-hidden="true"><b>02</b><span>CORE</span></div>
+          <div class="a6-body">
+            <p class="a6-k">Core · LLM + 추론</p>
+            <h3>생성은 모델이, 판정은 데이터가</h3>
+            <p class="a6-d">모델은 읽고 설명하는 자리에만 씁니다. 빈칸 추정은 모델의 감이 아니라 <b>10채널 근거(관용구·연호·전거·잔획·국역 대조 등) · 규칙 86종 · 후보 373자리</b>가 판정하고, 근거가 없으면 이유 코드와 함께 비워 둡니다.</p>
+            <ul class="a6-chips"><li>Claude Opus 5.5 도슨트 <b>726건</b></li><li><code>curation_lacuna</code> v1.7.0 · 10채널</li><li>억지 추측 <b>0건</b></li></ul>
+          </div>
+        </li>
+        <li class="a6-row" data-flow="↓ 판단이 도구를 부른다">
+          <div class="a6-no" aria-hidden="true"><b>03</b><span>INFRA</span></div>
+          <div class="a6-body">
+            <p class="a6-k">Infra · Tools &amp; MCP</p>
+            <h3>MCP 세 서버 — 43채널과 12도구, 그리고 13도구</h3>
+            <p class="a6-d">「고문서 한 장」은 <code>korea-archive-mcp</code>(8개국 43채널 연합 검색)와 <code>archive-bm-tools</code>(보존기간·처분 판정 12도구)를 곁에 두고, 자기 13도구를 더해 씁니다. 셋 다 <b>읽기 전용</b>이라 잘못된 답이 데이터를 바꾸지 않습니다.</p>
+            <ul class="a6-chips"><li><b>13</b> 도구 · readOnly</li><li>43채널 · 8개국</li><li>BM 판정 <b>12</b> 도구</li></ul>
+          </div>
+        </li>
+        <li class="a6-row" data-flow="↓ 도구가 근거를 찾는다">
+          <div class="a6-no" aria-hidden="true"><b>04</b><span>RAG</span></div>
+          <div class="a6-body">
+            <p class="a6-k">Knowledge · RAG</p>
+            <h3>코퍼스와 기준표 — 726건 · 44,093자 · 10,084건</h3>
+            <p class="a6-d">748건 코퍼스 가운데 전시·체험용 <b>200편 726건</b>을 서비스하고, 소장처 131곳 · 판독 한자 44,093자 · 원문 인용 763곳을 붙였습니다. 판정의 기준선은 국가기록원 기록물관리기준표(BRM)의 <b>법정 보존기간 10,084건 · 28개 법령</b>입니다.</p>
+            <ul class="a6-chips"><li>726건 · 131 소장처</li><li>원문 인용 763곳</li><li>BRM <b>10,084</b>건</li></ul>
+          </div>
+        </li>
+        <li class="a6-row" data-flow="↓ 근거를 검증한다">
+          <div class="a6-no" aria-hidden="true"><b>05</b><span>EVAL</span></div>
+          <div class="a6-body">
+            <p class="a6-k">Safety &amp; Eval · 검증</p>
+            <h3>근거 없으면 답하지 않는다 — 검증 다섯 겹</h3>
+            <p class="a6-d">계약 39/39 · 골든 20/20 + 도구 계약 5/5 · 엣지 84/84, 연합 채널 골든 <b>180/180 오류 0</b>. 원문의 □를 한 글자도 바꾸지 않았는지는 CI가 매번 검사하고, 공개 전 마지막 판단은 사람이 합니다(읽기 전용 · Human Review).</p>
+            <ul class="a6-chips"><li>골든 <b>180/180</b></li><li>계약 39/39</li><li>□ 변경 <b>0건</b></li><li>Human Review</li></ul>
+          </div>
+        </li>
+        <li class="a6-row" data-flow="↓ 검증을 통과한 답만 공개">
+          <div class="a6-no" aria-hidden="true"><b>06</b><span>DEPLOY</span></div>
+          <div class="a6-body">
+            <p class="a6-k">Deployment · 배포</p>
+            <h3>오늘 접속되는 세 주소</h3>
+            <p class="a6-d">같은 데이터·같은 도구를 세 표면에서 씁니다. 심사위원이 부르는 <b>Be My Agent Builder</b> 에이전트, 이 발표 허브의 <b>GitHub Pages</b>, 원격 MCP가 도는 <b>Vercel</b> — 어느 쪽으로 들어와도 같은 근거가 나옵니다.</p>
+            <ul class="a6-chips"><li>Be My Agent Builder</li><li>GitHub Pages</li><li>Vercel <code>/api/mcp</code></li></ul>
+          </div>
+        </li>
+      </ol>
+    </div>
 
     <div class="sec-head" id="try"><h2>심사위원·이용자 1클릭 대표 체험 4종</h2><span>TRY IN 10 SEC</span></div>
     <div class="tourtry">
