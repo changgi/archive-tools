@@ -31,7 +31,7 @@ PAGES = {
     'viewer.html': {'brand': True, 'imgs': (1080, 1920)},
     'quotes.html': {'h2': '종이에 적힌 문장 763곳', 'h3': '찾기 · 인용 · 수업에 쓰기'},
     '200.html': {},
-    'en.html': {'h2': 'The whole series in one place', 'h3': '200 episodes · 726 documents · 6 exhibition rooms'},
+    'en.html': {'lang': 'en', 'h2': 'The whole series in one place', 'h3': '200 episodes · 726 documents · 6 exhibition rooms'},
     'use.html': {},
     'promote.html': {},
     'questions.html': {'h2': '남겨 둔 질문 200개', 'h3': '인쇄해서 모둠 토론 · 글쓰기 · 전시 참여 벽에'},
@@ -97,6 +97,18 @@ FOOT = ('<div class="std-foot">'
         '<span>© 2026 Song Chang-gi · 고문서 이미지: 한국학중앙연구원 한국고문서자료관 소장·제공(각 소장처) · '
         '텍스트 CC BY 4.0 · 자료 출처 안내 · 문의 chgsong@naver.com</span>'
         '</div>')
+FOOT_EN = ('<div class="std-foot">'
+           '<nav aria-label="Site links">'
+           f'<a href="{HUB}">Presentation hub</a>'
+           '<a href="./">Gallery — 200 episodes</a>'
+           '<a href="https://github.com/changgi/archive-tools">Source · GitHub</a>'
+           '</nav>'
+           '<span>© 2026 Song Chang-gi · Document images: Korean Old Documents Archive, '
+           'The Academy of Korean Studies (by each holding institution) · Text CC BY 4.0 · '
+           'Source notes · Contact chgsong@naver.com</span>'
+           '</div>')
+FOOT_ONLY_EN = ('<footer class="std-foot" aria-label="Site information">'
+                + FOOT_EN.replace('<div class="std-foot">', '').replace('</div>', '') + '</footer>')
 FOOT_ONLY = '<footer class="std-foot" aria-label="사이트 정보">' + FOOT.replace('<div class="std-foot">', '').replace('</div>', '') + '</footer>'
 
 BLOCK = re.compile(r'<!--STD:(?:BEGIN|HEAD|FOOT)-->.*?<!--/STD:(?:BEGIN|HEAD|FOOT)-->\n?', re.S)
@@ -150,13 +162,15 @@ def put_section(s, cfg):
     return s
 
 
-def put_foot(s):
+def put_foot(s, lang='ko'):
+    foot = FOOT_EN if lang == 'en' else FOOT
+    foot_only = FOOT_ONLY_EN if lang == 'en' else FOOT_ONLY
     if '<footer' in s:
         i = s.index('</footer>')
-        return s[:i] + '<!--STD:FOOT-->' + FOOT + '<!--/STD:FOOT-->\n' + s[i:]
+        return s[:i] + '<!--STD:FOOT-->' + foot + '<!--/STD:FOOT-->\n' + s[i:]
     for anchor in ('</main>', '</body>'):
         if anchor in s:
-            return s.replace(anchor, '<!--STD:FOOT-->' + FOOT_ONLY + '<!--/STD:FOOT-->\n' + anchor, 1)
+            return s.replace(anchor, '<!--STD:FOOT-->' + foot_only + '<!--/STD:FOOT-->\n' + anchor, 1)
     return s
 
 
@@ -218,7 +232,7 @@ def apply_page(path, cfg):
         out = img_dims(out, cfg['imgs'])
     out = put_head(out, os.path.basename(path))
     out = put_section(out, cfg)
-    out = put_foot(out)
+    out = put_foot(out, cfg.get('lang', 'ko'))
     if cfg.get('brand'):
         out = brand(out)
     return out, out != s
