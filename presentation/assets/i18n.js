@@ -376,6 +376,25 @@
       one.setAttribute('title', (lang === 'en') ? '한국어로 보기' : 'View in English');
     }
   }
+  /* 접속환경 자동 판별(2026-12-09) — 12-08 전 사이트 공통 방식과 같게 맞춘다.
+   *   주소 ?lang= → 사용자가 고른 값(localStorage) → 시간대가 서울이거나 브라우저 언어가 ko면 한국어,
+   *   그 밖은 영어. 자동 판별값은 저장하지 않는다(다음 방문에서 접속환경을 다시 본다). */
+  function auto() {
+    try {
+      var tz = (window.Intl && Intl.DateTimeFormat && Intl.DateTimeFormat().resolvedOptions().timeZone) || '';
+      var nl = String((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      if (tz === 'Asia/Seoul' || tz === 'Asia/Pyongyang' || nl.indexOf('ko') === 0) return 'ko';
+    } catch (e) {}
+    return 'en';
+  }
+  function resolve() {
+    var q = new URL(location.href).searchParams.get('lang');
+    if (q === 'en' || q === 'ko') return q;
+    var s = null;
+    try { s = localStorage.getItem(KEY); } catch (e) {}
+    if (s === 'en' || s === 'ko') return s;
+    return auto();
+  }
   function set(l, opts) {
     opts = opts || {};
     l = (l === 'en') ? 'en' : 'ko';
@@ -383,7 +402,7 @@
     lang = l;
     document.documentElement.lang = l;
     document.documentElement.setAttribute('data-lang', l);
-    try { localStorage.setItem(KEY, l); } catch (e) {}
+    if (!opts.noStore) { try { localStorage.setItem(KEY, l); } catch (e) {} }
     if (l === 'en') {
       translateAll();
       // <head> 선행 판별과 짝을 이루는 신호 — 이 속성이 붙어야 ?lang=en 본문이 보인다
@@ -423,7 +442,7 @@
     var fromUrl = new URL(location.href).searchParams.get('lang');
     var stored = null;
     try { stored = localStorage.getItem(KEY); } catch (e) {}
-    var l = fromUrl || stored || 'ko';
+    var l = resolve();
     if (fromUrl) { try { localStorage.setItem(KEY, fromUrl === 'en' ? 'en' : 'ko'); } catch (e) {} }
     var btns = document.querySelectorAll('[data-lang-btn]');
     for (var i = 0; i < btns.length; i++) {
@@ -432,10 +451,10 @@
     var one = document.getElementById('langTog');
     if (one) one.addEventListener('click', toggle);
     observe();
-    set(l, { force: true, noUrl: !fromUrl, noEvent: true });
+    set(l, { force: true, noUrl: !fromUrl, noEvent: true, noStore: !fromUrl && !stored });
   }
   window.ATI18N = {
-    set: set, get: function () { return lang; }, toggle: toggle,
+    set: set, get: function () { return lang; }, toggle: toggle, resolve: resolve,
     apply: function () { if (lang === 'en') translateAll(); },
     count: function () { return Object.keys(DICT).length + Object.keys(BYID).length; },
     dict: DICT, attr: ATTR, byId: BYID

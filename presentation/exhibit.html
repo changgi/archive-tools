@@ -8,7 +8,11 @@
 (function(){try{
   var q=(location.search.match(/[?&]lang=(en|ko)\b/)||[,''])[1]||'', s='';
   try{s=(localStorage.getItem('at-lang')||'').toLowerCase();}catch(e){}
-  var L=((q||s)==='en')?'en':'ko', r=document.documentElement;
+  var L=(function(){ if(q==='en'||q==='ko')return q; if(s==='en'||s==='ko')return s;
+    try{var tz=(window.Intl&&Intl.DateTimeFormat&&Intl.DateTimeFormat().resolvedOptions().timeZone)||'',
+      nl=String((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();
+      if(tz==='Asia/Seoul'||tz==='Asia/Pyongyang'||nl.indexOf('ko')===0)return 'ko';}catch(e){}
+    return 'en';})(), r=document.documentElement;   /* 2026-12-09 접속환경 자동 판별 */
   r.setAttribute('lang',L); r.setAttribute('data-lang',L);
   if(L==='en'){ setTimeout(function(){ if(!r.hasAttribute('data-i18n-ready')) r.setAttribute('data-i18n-ready','1'); }, 3000); }
 }catch(e){}})();</script>
@@ -1194,11 +1198,11 @@ footer .fbot a{color:#b9ae95}
     });
   }
 
-  function setLang(l) {
+  function setLang(l, opts) {
     state.lang = l;
     $('btnKo').setAttribute('aria-pressed', String(l === 'ko'));
     $('btnEn').setAttribute('aria-pressed', String(l === 'en'));
-    if (window.ATI18N) window.ATI18N.set(l, { noEvent: true, noUrl: true });
+    if (window.ATI18N) window.ATI18N.set(l, { noEvent: true, noUrl: true, noStore: !!(opts && opts.noStore) });
     render();
     if (history.replaceState) history.replaceState(null, '', qs() ? '?' + qs() : location.pathname);
   }
@@ -2131,7 +2135,13 @@ footer .fbot a{color:#b9ae95}
     var params = new URLSearchParams(location.search);
     var hash = (location.hash || '').replace(/^#/, '');
     if (hash.indexOf('=') > 0) { new URLSearchParams(hash).forEach(function (v, k) { if (!params.get(k)) params.set(k, v); }); }
-    if (params.get('lang') === 'en') state.lang = 'en';
+    var qlang = params.get('lang');
+    if (qlang === 'en' || qlang === 'ko') state.lang = qlang;
+    else {
+      var bl = document.documentElement.getAttribute('data-lang');   // <head> lang-boot이 접속환경으로 확정한 값
+      if (bl === 'en' || bl === 'ko') state.lang = bl;
+      else if (window.ATI18N && window.ATI18N.resolve) state.lang = window.ATI18N.resolve();
+    }
     Promise.all([
       getJSON('data/opus55_docent.json?v=20261205c'), getJSON('data/opus55_en.json?v=20261205c'), getJSON('data/opus55_courses.json?v=20261205c'),
       getJSON('data/opus55_edu.json?v=20261205c'), getJSON('data/opus55_repos.json?v=20261205c'), getJSON('data/opus55_glossary.json?v=20261205c'),
@@ -2160,7 +2170,7 @@ footer .fbot a{color:#b9ae95}
       if (params.get('tag')) state.tag = params.get('tag');
       if (params.get('q')) { state.q = params.get('q'); $('q').value = state.q; }
       if (params.get('gq')) { state.gq = params.get('gq'); $('gq').value = state.gq; renderGl(); }
-      setLang(state.lang);
+      setLang(state.lang, { noStore: !qlang });
       if (params.get('course')) openCourse(params.get('course'));
       if (params.get('ws') === '1') openWs();
       if (params.get('ep')) {

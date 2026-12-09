@@ -7,7 +7,11 @@
 (function(){try{
   var q=(location.search.match(/[?&]lang=(en|ko)\b/)||[,''])[1]||'', s='';
   try{s=(localStorage.getItem('at-lang')||'').toLowerCase();}catch(e){}
-  var L=((q||s)==='en')?'en':'ko', r=document.documentElement;
+  var L=(function(){ if(q==='en'||q==='ko')return q; if(s==='en'||s==='ko')return s;
+    try{var tz=(window.Intl&&Intl.DateTimeFormat&&Intl.DateTimeFormat().resolvedOptions().timeZone)||'',
+      nl=String((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();
+      if(tz==='Asia/Seoul'||tz==='Asia/Pyongyang'||nl.indexOf('ko')===0)return 'ko';}catch(e){}
+    return 'en';})(), r=document.documentElement;   /* 2026-12-09 접속환경 자동 판별 */
   r.setAttribute('lang',L); r.setAttribute('data-lang',L);
   if(L==='en'){ setTimeout(function(){ if(!r.hasAttribute('data-i18n-ready')) r.setAttribute('data-i18n-ready','1'); }, 3000); }
 }catch(e){}})();</script>
@@ -383,6 +387,8 @@ footer a:hover{color:var(--gold-l)}
   .navlinks a,.navlinks button,.tourstart,#builderBadge,#builderBadgeText,.btn,.btn.small,
   .search .btn,.cardacts .btn,.qmode button,.qcta .btn,summary,.modeBtn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
   .navlinks a{padding:0 4px}
+  /* 심사위원 1분 투어 바 단추도 44px — 2026-12-09 (design-17 ⑥ 터치 타겟) */
+  .tourbar .tour-acts button{min-height:44px;min-width:44px;padding:9px 12px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
