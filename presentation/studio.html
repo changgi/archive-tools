@@ -108,9 +108,10 @@ h1 small{display:block;margin-top:12px;font-family:var(--sans);font-weight:400;f
   letter-spacing:0;color:var(--paper-2);line-height:1.65}
 .lede{max-width:64ch;color:var(--paper-2);font-size:clamp(13.5px,1.7vw,15.5px);margin:0 0 18px}
 .lede b{color:var(--paper);font-weight:600}
-.facts{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0 0 clamp(22px,3.4vw,34px)}
-.facts li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;
-  color:var(--paper-2);background:rgba(224,180,120,.04)}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(236px,1fr));gap:0 26px;padding:4px 0;
+  margin:0 0 clamp(22px,3.4vw,34px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts li{border:0;border-radius:0;padding:8px 0;font-size:12px;
+  color:var(--paper-2);background:none}
 .facts b{color:var(--gold-l);font-weight:600}
 
 /* 단계 안내 */
@@ -210,8 +211,9 @@ code{font-family:var(--mono);font-size:.9em;color:var(--paper);background:rgba(2
 .docimg .ph{display:grid;place-items:center;aspect-ratio:3/4;color:var(--muted);font-size:12px;text-align:center;padding:16px}
 .docmeta{margin:0 0 12px}
 .docmeta h3{font-family:var(--serif);font-weight:600;font-size:clamp(17px,2.2vw,21px);line-height:1.45;margin:0 0 8px;letter-spacing:-.01em}
-.kv{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
-.kv li{font-size:11.5px;color:var(--paper-2);border:1px solid rgba(224,180,120,.2);border-radius:999px;padding:3px 10px;background:rgba(224,180,120,.05)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 24px;margin:0;padding:4px 0;
+  list-style:none;border-top:1px solid rgba(224,180,120,.18);border-bottom:1px solid rgba(224,180,120,.18)}
+.kv li{font-size:11.5px;color:var(--paper-2);border:0;border-radius:0;padding:7px 0;background:none}
 .kv b{color:var(--gold-l);font-weight:600}
 .hook{margin:0 0 14px;padding:10px 0 10px 13px;border-left:1px solid rgba(224,180,120,.4);font-size:13.5px;line-height:1.85;color:var(--paper)}
 .block{margin:0 0 12px}
@@ -607,13 +609,13 @@ footer a:hover{color:var(--gold-l)}
 .speaknote{margin:8px 0 0;font-size:11.5px;line-height:1.75;color:var(--muted)}
 
 /* ── Builder v1.0 운영 상태 배지 — 실시간 확인, 실패하면 정적 표시 ────────── */
-.bbadge{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 12px;border-radius:999px;
+.bbadge{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 10px;border-radius:2px;
   border:1px solid rgba(138,205,187,.34);background:rgba(9,19,15,.55);color:var(--paper-2);text-decoration:none;
   font-family:var(--mono);font-size:11px;letter-spacing:.02em;white-space:nowrap}
 .bbadge:hover{color:var(--paper);border-color:rgba(138,205,187,.62)}
-.bbadge .bdot{width:6px;height:6px;border-radius:50%;background:var(--jade);box-shadow:0 0 8px rgba(138,205,187,.9);flex:none}
+.bbadge .bdot{width:5px;height:5px;border-radius:50%;background:var(--jade);flex:none}
 .bbadge .btag{font-size:11px;letter-spacing:.12em;color:#8FE0B4;border-left:1px solid rgba(138,205,187,.3);padding-left:7px}
-.bbadge[data-state="checking"] .bdot{background:var(--gold);box-shadow:0 0 8px rgba(224,180,120,.85);animation:bdotpulse 1.1s ease-in-out infinite}
+.bbadge[data-state="checking"] .bdot{background:var(--gold)}
 .bbadge[data-state="checking"] .btag{color:var(--gold)}
 .bbadge[data-state="static"]{border-color:rgba(224,180,120,.26);color:var(--muted)}
 .bbadge[data-state="static"] .bdot{background:var(--gold-d);box-shadow:none}
@@ -622,12 +624,12 @@ footer a:hover{color:var(--gold-l)}
 
 /* ── 심사위원 1분 투어 — 화면의 기존 버튼을 대신 눌러 주는 순수 클라이언트 바 ── */
 .tourstart{appearance:none;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
-  min-height:34px;padding:5px 13px;border-radius:999px;border:1px solid rgba(244,216,166,.55);
-  background:linear-gradient(160deg,rgba(224,180,120,.24),rgba(224,180,120,.06));color:var(--gold-l);
+  min-height:34px;padding:5px 12px;border-radius:2px;border:1px solid rgba(224,180,120,.5);
+  background:transparent;color:var(--gold-l);
   font-size:12px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
-.tourstart:hover{background:rgba(224,180,120,.3);color:#fff}
+.tourstart:hover{background:rgba(224,180,120,.16);border-color:rgba(244,216,166,.8);color:#ffedc8}
 .tourcta{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:-6px 0 clamp(20px,3.2vw,30px);
-  padding:11px 14px;border:1px dashed rgba(224,180,120,.42);border-radius:4px;background:rgba(224,180,120,.055)}
+  padding:11px 0 11px 14px;border:0;border-left:2px solid rgba(224,180,120,.5);border-radius:0;background:none}
 .tourcta span{font-size:12.5px;color:var(--paper-2);line-height:1.65;min-width:0}
 .tourcta span b{color:var(--gold-l);font-weight:600}
 .tourbar{position:fixed;left:50%;transform:translateX(-50%);top:10px;z-index:90;
