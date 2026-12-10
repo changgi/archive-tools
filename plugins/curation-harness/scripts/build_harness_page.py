@@ -135,7 +135,7 @@ body{{overflow-x:clip}}
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://archive-tools-web.archives.ai.kr/presentation/harness.html">
 <meta property="og:title" content="전 기능 하네스 — 13도구 × 5단계 · 3라운드 교차검증">
-<meta property="og:description" content="고문서 MCP 13도구를 탐색→근거→3라운드 반론→검증→확정 흐름으로 엮어, □ 있는 사료 191건 전수(573회)와 문서 154건 3중 대조(154회)를 실호출로 검증했습니다. 도구 호출 2,372회 · 자리 판정 471개(채택 29·유보 103·미해결 339) · 게이트 190/191 · 커버리지 13/13.">
+<meta property="og:description" content="고문서 MCP 13도구를 탐색→근거→3라운드 반론→검증→확정 흐름으로 엮어, □ 있는 사료 191건 전수(573회)와 문서 154건 3중 대조(154회)를 실호출로 검증했습니다. 도구 호출 2,372회 · 자리 판정 471개(채택 {V['채택']}·유보 {V['유보']}·미해결 {V['미해결']}) · 게이트 190/191 · 커버리지 13/13.">
 <meta property="og:image" content="https://archive-tools-web.archives.ai.kr/presentation/files/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">

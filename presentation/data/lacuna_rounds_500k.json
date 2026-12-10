@@ -14,9 +14,9 @@
   "tool_calls_in_agent": 2372,
   "judged_slots": 471,
   "verdicts": {
-   "채택": 29,
-   "유보": 103,
-   "미해결": 339
+   "채택": 16,
+   "유보": 110,
+   "미해결": 345
   },
   "gate_pass": 190,
   "gate_total": 191,
@@ -1266,8 +1266,8 @@
    "ep": "EP.08",
    "prior_positions": 1,
    "verdicts": {
-    "채택": 1,
-    "유보": 0,
+    "채택": 0,
+    "유보": 1,
     "미해결": 0
    },
    "judged_slots": 1,
@@ -1683,9 +1683,9 @@
    "ep": "EP.10",
    "prior_positions": 1,
    "verdicts": {
-    "채택": 1,
+    "채택": 0,
     "유보": 0,
-    "미해결": 0
+    "미해결": 1
    },
    "judged_slots": 1,
    "pass": true,
@@ -3268,8 +3268,8 @@
    "prior_positions": 1,
    "verdicts": {
     "채택": 0,
-    "유보": 1,
-    "미해결": 0
+    "유보": 0,
+    "미해결": 1
    },
    "judged_slots": 1,
    "pass": true,
@@ -3595,8 +3595,8 @@
    "ep": "EP.145",
    "prior_positions": 1,
    "verdicts": {
-    "채택": 1,
-    "유보": 0,
+    "채택": 0,
+    "유보": 1,
     "미해결": 0
    },
    "judged_slots": 1,
@@ -4116,9 +4116,9 @@
    "ep": "EP.15",
    "prior_positions": 1,
    "verdicts": {
-    "채택": 1,
+    "채택": 0,
     "유보": 0,
-    "미해결": 0
+    "미해결": 1
    },
    "judged_slots": 1,
    "pass": true,
@@ -4904,8 +4904,8 @@
    "ep": "EP.172",
    "prior_positions": 1,
    "verdicts": {
-    "채택": 1,
-    "유보": 0,
+    "채택": 0,
+    "유보": 1,
     "미해결": 0
    },
    "judged_slots": 1,
@@ -4996,8 +4996,8 @@
    "ep": "EP.176",
    "prior_positions": 1,
    "verdicts": {
-    "채택": 1,
-    "유보": 0,
+    "채택": 0,
+    "유보": 1,
     "미해결": 0
    },
    "judged_slots": 1,
@@ -5044,8 +5044,8 @@
    "ep": "EP.182",
    "prior_positions": 1,
    "verdicts": {
-    "채택": 1,
-    "유보": 0,
+    "채택": 0,
+    "유보": 1,
     "미해결": 0
    },
    "judged_slots": 1,
@@ -5781,9 +5781,9 @@
    "ep": "EP.195",
    "prior_positions": 1,
    "verdicts": {
-    "채택": 1,
+    "채택": 0,
     "유보": 0,
-    "미해결": 0
+    "미해결": 1
    },
    "judged_slots": 1,
    "pass": true,
@@ -7714,8 +7714,8 @@
    "ep": "EP.53",
    "prior_positions": 1,
    "verdicts": {
-    "채택": 1,
-    "유보": 0,
+    "채택": 0,
+    "유보": 1,
     "미해결": 0
    },
    "judged_slots": 1,
@@ -8317,8 +8317,8 @@
    "ep": "EP.97",
    "prior_positions": 1,
    "verdicts": {
-    "채택": 1,
-    "유보": 0,
+    "채택": 0,
+    "유보": 1,
     "미해결": 0
    },
    "judged_slots": 1,
@@ -8594,9 +8594,9 @@
    "ep": "",
    "prior_positions": 0,
    "verdicts": {
-    "채택": 1,
+    "채택": 0,
     "유보": 0,
-    "미해결": 0
+    "미해결": 1
    },
    "judged_slots": 1,
    "pass": true,
@@ -8641,9 +8641,9 @@
    "ep": "",
    "prior_positions": 0,
    "verdicts": {
-    "채택": 1,
+    "채택": 0,
     "유보": 0,
-    "미해결": 0
+    "미해결": 1
    },
    "judged_slots": 1,
    "pass": true,
@@ -8831,8 +8831,8 @@
    "ep": "",
    "prior_positions": 0,
    "verdicts": {
-    "채택": 1,
-    "유보": 0,
+    "채택": 0,
+    "유보": 1,
     "미해결": 0
    },
    "judged_slots": 1,

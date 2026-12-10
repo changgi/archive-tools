@@ -22,25 +22,42 @@ def verdicts_of(text):
         if not line.strip().startswith("|"):
             continue
         cells = [c.strip().strip("*").strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) < 3:
+        if len(cells) < 2 or set("".join(cells)) <= set("-: "):
             continue
-        for c in cells[2:]:
-            head = c[:3]
+        # (a) 두 칸 표 — '| ③ 판정 | **유보**. … |'
+        if len(cells) == 2 and "판정" in cells[0]:
             for v in VERDICTS:
-                if head.startswith(v):
+                if cells[1].startswith(v):
                     tally[v] += 1
                     rows += 1
                     break
-            else:
-                continue
-            break
-    if rows == 0:
-        # 표가 아니면 결론 문장에서 하나만 센다
-        for v in VERDICTS:
-            if v in text:
-                tally[v] += 1
-                rows += 1
+            continue
+        # (b) 여러 칸 표 — '③ 판정' 다음 칸이 판정
+        for i, c in enumerate(cells[:-1]):
+            if c.startswith("③") and "판정" in c:
+                nxt = cells[i + 1]
+                for v in VERDICTS:
+                    if nxt.startswith(v):
+                        tally[v] += 1
+                        rows += 1
+                        break
                 break
+        else:
+            # (c) 판정 머리글이 없는 표 — 칸이 판정어로 시작하면 그 칸을 센다
+            for c in cells[2:]:
+                hit = next((v for v in VERDICTS if c.startswith(v)), None)
+                if hit:
+                    tally[hit] += 1
+                    rows += 1
+                    break
+    if rows == 0:
+        # 결론 문장 — '판정' 가까운 곳의 판정어를 먼저 본다
+        m = re.search(r"판정[^\n]{0,60}?(채택|유보|미해결)", text)
+        if not m:
+            m = re.search(r"(채택|유보|미해결)", text)
+        if m:
+            tally[m.group(1)] += 1
+            rows += 1
     return tally, rows
 
 

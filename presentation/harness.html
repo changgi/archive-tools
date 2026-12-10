@@ -17,7 +17,7 @@ body{overflow-x:clip}
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://archive-tools-web.archives.ai.kr/presentation/harness.html">
 <meta property="og:title" content="전 기능 하네스 — 13도구 × 5단계 · 3라운드 교차검증">
-<meta property="og:description" content="고문서 MCP 13도구를 탐색→근거→3라운드 반론→검증→확정 흐름으로 엮어, □ 있는 사료 191건 전수(573회)와 문서 154건 3중 대조(154회)를 실호출로 검증했습니다. 도구 호출 2,372회 · 자리 판정 471개(채택 29·유보 103·미해결 339) · 게이트 190/191 · 커버리지 13/13.">
+<meta property="og:description" content="고문서 MCP 13도구를 탐색→근거→3라운드 반론→검증→확정 흐름으로 엮어, □ 있는 사료 191건 전수(573회)와 문서 154건 3중 대조(154회)를 실호출로 검증했습니다. 도구 호출 2,372회 · 자리 판정 471개(채택 16·유보 110·미해결 345) · 게이트 190/191 · 커버리지 13/13.">
 <meta property="og:image" content="https://archive-tools-web.archives.ai.kr/presentation/files/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -155,7 +155,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;margin-top:8px;font-siz
         <li><b>191</b><span>빈칸 사료 3라운드 완주</span><small>□ 있는 문서 전수</small></li>
         <li><b>573</b><span>에이전트 실호출</span><small>R1+R2+R3 · 실패 0</small></li>
         <li><b>2,372</b><span>도구 호출(에이전트 내부)</span><small>호출당 평균 4.1회</small></li>
-        <li><b>471</b><span>자리별 최종 판정</span><small>채택 29 · 유보 103 · 미해결 339</small></li>
+        <li><b>471</b><span>자리별 최종 판정</span><small>채택 16 · 유보 110 · 미해결 345</small></li>
         <li><b>190/191</b><span>검증 게이트 통과</span><small>문서ID 실재·도구·판정 형식</small></li>
         <li><b>13/13</b><span>MCP 도구 커버리지</span><small>aks_* 포함 직접 실호출</small></li>
       </ul>
@@ -272,10 +272,10 @@ footer{border-top:1px solid var(--line);padding-top:20px;margin-top:8px;font-siz
 
     <section aria-labelledby="t4">
       <h2 id="t4"><span class="no">03 · 결과</span>471개 자리에 판정이 붙었습니다</h2>
-      <div class="vchart" role="img" aria-label="판정 분포 — 채택 29, 유보 103, 미해결 339">
-        <div class="vrow a"><span>채택</span><span class="track"><span class="fill" style="--w:6.2%"></span></span><b>29</b></div>
-        <div class="vrow b"><span>유보</span><span class="track"><span class="fill" style="--w:21.9%"></span></span><b>103</b></div>
-        <div class="vrow c"><span>미해결</span><span class="track"><span class="fill" style="--w:72.0%"></span></span><b>339</b></div>
+      <div class="vchart" role="img" aria-label="판정 분포 — 채택 16, 유보 110, 미해결 345">
+        <div class="vrow a"><span>채택</span><span class="track"><span class="fill" style="--w:3.4%"></span></span><b>16</b></div>
+        <div class="vrow b"><span>유보</span><span class="track"><span class="fill" style="--w:23.4%"></span></span><b>110</b></div>
+        <div class="vrow c"><span>미해결</span><span class="track"><span class="fill" style="--w:73.2%"></span></span><b>345</b></div>
       </div>
       <p style="margin-top:14px">채택이 적은 것은 실패가 아니라 규율입니다. 2라운드가 같은 편의 다른 문서에서 반대 정형(예: 「兼節制使」)을 찾아내면
       1순위 후보의 신뢰도를 내리고 유보로 돌립니다. 원문 이미지를 보지 않은 가설을 '확정'으로 만들지 않는 것이 이 하네스의 목적입니다.</p>
@@ -289,16 +289,16 @@ footer{border-top:1px solid var(--line);padding-top:20px;margin-top:8px;font-siz
         <td class="t2">상량문 · 1688</td><td class="num">1 / 4</td></tr>
       <tr><td><code>EP.04#7</code></td><td>1880년 오면황우혁파설치본전절목(五面黃牛革罷設置本錢節目)－1</td>
         <td class="t2">황우혁파설치본전절목 · 1880</td><td class="num">1 / 2</td></tr>
-      <tr><td><code>EP.08#7</code></td><td>1784년 유이주(柳爾胄) 고신(告身)</td>
-        <td class="t2">고신 · 1784</td><td class="num">1 / 1</td></tr>
-      <tr><td><code>EP.10#6</code></td><td>1912년 김재진(金再鎭) 토지소유권보존증명신청(土地所有權保存證明申請)</td>
-        <td class="t2">토지소유권보존증명신청 · 1912</td><td class="num">1 / 1</td></tr>
       <tr><td><code>EP.128#2</code></td><td>1681년 강세건(姜世建) 준호구(準戶口)</td>
         <td class="t2">준호구 · 1681</td><td class="num">1 / 2</td></tr>
       <tr><td><code>EP.130#2</code></td><td>1710년 김명산(金明山) 통정대부 고신(告身)</td>
         <td class="t2">고신 · 1710</td><td class="num">1 / 2</td></tr>
       <tr><td><code>EP.132#1</code></td><td>1699년 연잉군(延礽君) 이금(李昑) 봉작 고신(告身)</td>
         <td class="t2">고신 · 1699</td><td class="num">1 / 1</td></tr>
+      <tr><td><code>EP.148#2</code></td><td>혼례택일기(婚禮擇日記)－1</td>
+        <td class="t2">혼례택일기 · 1800</td><td class="num">1 / 3</td></tr>
+      <tr><td><code>EP.191#2</code></td><td>1654년 이하(李𩡘) 문과 홍패(文科紅牌)</td>
+        <td class="t2">홍패 · 1654</td><td class="num">1 / 1</td></tr>
         </tbody>
       </table>
     </section>
@@ -308,7 +308,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;margin-top:8px;font-siz
       <p>아래는 실제 응답에서 그대로 가져온 문장입니다(전문은 데이터 파일에 있습니다). 후보가 어떻게 세워지고, 어떻게 반론에 깎이고, 어떻게 판정되는지 보입니다.</p>
     <article class="case">
       <header><code>EP.145#1</code><span>차첩(差帖)－03</span></header>
-      <div class="vs"><span>채택 1</span><span>유보 0</span><span>미해결 0</span><span class="dim">도구 13회 · 58.2s</span></div>
+      <div class="vs"><span>채택 0</span><span>유보 1</span><span>미해결 0</span><span class="dim">도구 13회 · 58.2s</span></div>
       <p class="q">R1 — **EP.145#1의 빈칸은 1자리(2글자)이고, 가장 유력한 후보는 &#x27;防禦&#x27;(방어)입니다. 다만 확정된 글자는 아닙니다.** 판독·번역은 아직 사람이 원문과 대조하지 않은 초안입니다(검토 0/726). 문서는 1705년(숙종 31) 제주목사가 천총 강세건에게 내린 차첩(하급 직임 임명장)이며, 소장처는 제주 어도 진주강씨 강익진 후손가입니다.</p>
       <p class="q">R3 — **판정: 「EP.145#1」의 빈칸은 1자리이고, 1순위 후보 防禦(방어)는 &#x27;유보&#x27;입니다.** 두 라운드 근거가 서로 갈려 채택 기준에 맞지 않습니다. 판독·번역은 사람이 원문과 대조하기 전의 초안입니다(검토 0/726).</p>
     </article>
