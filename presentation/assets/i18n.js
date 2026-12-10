@@ -197,6 +197,25 @@
 "⬇ 연구 패키지": "⬇ Research package",
 "즐겨찾기 요약서(.doc)": "Favorites summary (.doc)",
 "「통합 연구 패키지」는 지금 문서(두 문서를 나란히 보고 있으면 두 건 모두)를 다섯 파일로 묶어 한 번에 내려받습니다 — 00-안내.txt(읽는 순서·출처), 01-고문서-인용목록.csv(UTF-8 BOM · Excel에서 바로 열림), 02-서지.bib·03-서지.ris(참고문헌 관리), 04-체험-연구-요약서.doc(A4 · UTF-8 BOM). ZIP은 무압축(store)으로 브라우저 안에서 직접 만들고 파일 이름은 UTF-8 플래그(0x0800)를 세우며, CRC-32를 헤더와 중앙 디렉터리에 함께 적습니다. 서버로 보내는 바이트는 0입니다.": "“Integrated research package” bundles the current document (both documents when you are comparing two) into <b>five files<\/b> in <b>one click<\/b> — <code>00-안내.txt<\/code> (reading order and sources), <code>01-고문서-인용목록.csv<\/code> (UTF-8 BOM · opens straight in Excel), <code>02-서지.bib<\/code> and <code>03-서지.ris<\/code> (reference managers), <code>04-체험-연구-요약서.doc<\/code> (A4 · UTF-8 BOM). The ZIP is written in the browser with <b>store (no compression)<\/b>, file names carry the <b>UTF-8 flag (0x0800)<\/b>, and CRC-32 is written into both the local header and the central directory. <b>Zero bytes are sent to the server.<\/b>"
+,
+"한국어": "KO",
+"한국어 해설로": "Korean commentary",
+"★ 즐겨찾기": "★ Favourites",
+"☆ 즐겨찾기에 모으기": "☆ Add to favourites",
+"© 2026 송창기 Song Chang-gi · archive-tools v1.0.0 · 엮은이 github.com/changgi · 최종 갱신 2026-12-09": "© 2026 Song Chang-gi · archive-tools v1.0.0 · compiled by github.com/changgi · last updated 2026-12-09",
+"1,256개 어휘 · 420문서": "1,256 terms · 420 documents",
+"v1.0 운영 중 · 13도구": "v1.0 live · 13 tools",
+"OPUS 5.5 · 200편 전수": "OPUS 5.5 · all 200 episodes",
+"Opus 5.5 해설 데이터를 불러오지 못했습니다 —": "Could not load the Opus 5.5 commentary —",
+"JSON으로 보기": "View as JSON",
+"운영 서버에 EP.24#2 전문을 묻는 중…": "Asking the live server for the full text of EP.24#2…",
+"빈칸 추정 라이브": "Blank inference, live",
+"정답": "Right",
+"후보 없음": "no candidate",
+"미검토": "not reviewed",
+"서버 응답 합계": "server response total",
+"답하는 방식": "How it answers",
+"v1.7.0 근거 채널 10종": "v1.7.0 · 10 evidence channels"
 };
   var ATTR = {
 "지금 화면의 문서(즐겨찾기가 있으면 즐겨찾기)를 A4 한 쪽 연구·체험 요약 브리핑(.doc)으로 내려받습니다 — 범위·체험 조건·핵심 수치·문서 요약·빈칸 근거·KCI 인용, 브라우저 안에서만 생성": "Downloads the documents on screen (your favourites if you have starred any) as a one-page A4 research and hands-on brief (.doc) — scope, session conditions, key figures, document summary, blank evidence and the KCI citation, built inside the browser only",
@@ -204,6 +223,7 @@
 "인물 · 지역 · 문서 종류 (예: 제주, 혼서)": "person · region · document type (e.g. Jeju, marriage letter)",
 "한글 · 漢字 · 뜻풀이 (예: 판임관, 官誥)": "Hangul · 漢字 · meaning (e.g. 判任官, 官誥)",
 "언어 전환": "Language",
+"한국어": "KO",
 "문서 검색": "Search documents",
 "고문서 어휘·한자 통합 검색": "Search glossary and Hanja",
 "이전 편 보기": "Previous episode",
@@ -212,9 +232,19 @@
 "심사위원 1분 투어": "1-minute judge tour",
 "이전 단계": "Previous step",
 "투어 종료": "End the tour",
-"Builder v1.0 운영 상태 — 확인 중": "Builder v1.0 status — checking"
+"Builder v1.0 운영 상태 — 확인 중": "Builder v1.0 status — checking",
+"지금 화면에 걸린 문서(최대 60건)를 통합 연구 패키지(.zip) 다섯 파일로 묶어 내려받습니다 — 안내·CSV·BibTeX·RIS·요약서(.doc), 브라우저 안에서만 생성": "Downloads the documents on screen (up to 60) as a five-file research package (.zip) — guide, CSV, BibTeX, RIS and a summary (.doc), built inside the browser only",
+"고른 편이나 테마 코스로 학생용 활동지·교사용 해설 정답지(.doc)를 만듭니다": "Builds a student worksheet and a teacher key (.doc) for the chosen episode or theme course",
+"☆로 모은 문헌을 한 번에 비교하고 요약서(.doc)로 내려받습니다": "Compares the starred documents at once and downloads a summary (.doc)",
+"학생 눈높이 설명·4지선다 퀴즈·교사 발문을 카드에 켭니다": "Turns on the student-level explanation, four-choice quiz and teacher prompts on each card",
+"학술 인용과 연구 메모": "Citations and research memo",
+"편별 도슨트": "Docent by episode"
 };
-  var BYID = {};
+  var BYID = {
+"lead": "This is a gallery you can read in a minute without knowing Classical Chinese. Every document carries a <b>three-sentence commentary</b>, a <b>viewing point</b> and <b>one question</b> put to the visitor. Look things up in your own everyday words — marriage, tax, contract, exile. The <b>📊 distribution bars for 726 documents</b> at the top recount period, type and collection for whatever filter is on screen. Turn on <b>🎓 teacher &amp; student mode</b> and each episode opens a <b>student-level explanation, a four-choice quiz and teacher prompts</b>; pick one of the <b>131 holding institutions</b> on the left and the documents that household has kept come first, with their viewing points. The <b>🔍 glossary</b> finds any of the <b>1,256 terms</b> by Hangul, Hanja or meaning and jumps straight to that episode's <b>1-minute studio</b>. <b>📚 Worksheets</b> builds a <b>student worksheet</b> and a <b>teacher key</b> (<code>.doc</code>, A4 official-document form) for the chosen episode or theme course, and a theme course opens a <b>📦 course pack (.doc)</b> with its outline, documents, 1-minute docent, student quiz and teacher prompts. The <b>📖 10-card book and 50-minute lesson plan (.doc)</b> bundles ten cards and a full lesson plan (achievement standards, objectives, 5·35·10 minutes, prompts and model answers, glossary, rubric) into one A4 file. <b>❝ Cite</b> on any document opens <b>KCI · BibTeX · RIS</b> at once (copy, <code>.bib</code>, <code>.ris</code>, 0 B sent). <b>📄 Research memo (.doc)</b> gathers the transcription, translation, commentary and blank (□) evidence with the KCI citation and BibTeX appendix into one A4 file. Press <b>☆</b> to collect a document into <b>★ favourites</b> (this browser only, 0 B sent) and <b>★ favourites</b> compares their date, type, collection and commentary side by side and downloads a <b>favourites summary (.doc)</b>.",
+"favLabel": "★ Favourites",
+"favTitle": "Collect the documents you want and download a summary (.doc)"
+};
   var TITLES = {
 "studio.html": [
 "고문서 한 장 · 1분 실전 체험실 — archive-tools MCP",
