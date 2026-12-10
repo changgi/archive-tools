@@ -3200,7 +3200,12 @@ Accept: application/json, text/event-stream
   // ── 🖨 A4 1장 연구·체험 요약 브리핑 (.doc) ────────────────────────────
   //    지금 읽는 문서(+나란히 비교 문서)를 한 쪽으로 줄인다. 범위·체험 조건·핵심 수치·
   //    문서 요약·빈칸 근거·다시 여는 링크·KCI 인용. 파일은 브라우저에서만 만들고 서버 전송 0B.
-  function UI(ko, en) { return (window.ATI18N && window.ATI18N.get() === 'en') ? en : ko; }
+  function UI(ko, en) {
+    var q = (location.search.match(/[?&]lang=(en|ko)\b/) || [])[1];
+    var l = q || (document.documentElement.getAttribute('data-lang')) ||
+            (window.ATI18N && window.ATI18N.get && window.ATI18N.get()) || 'ko';
+    return l === 'en' ? en : ko;
+  }
   function briefLang() { return (window.ATI18N && window.ATI18N.get() === 'en') ? 'en' : 'ko'; }
   function briefLabels() {
     var en = briefLang() === 'en';
