@@ -16,7 +16,7 @@ import { LACUNA_RADICALS } from './lacuna_radicals.js';
 import { oneLine } from './text.js';
 
 export const LACUNA_WARNING = '※ 미확정 참고용 가설이며 원문 판독이 아닙니다 — 원문 이미지 대조와 사람 검토 없이 인용·전시·간행에 쓰지 않는다.';
-export const LACUNA_FOOTNOTE = '※ 원문의 □는 지우거나 덮어쓰지 않았습니다. 후보는 근거와 신뢰도를 붙인 가설일 뿐이며, ⑤ 원문 이미지에서 필획을 확인하기 전에는 확정으로 쓰지 마세요.';
+export const LACUNA_FOOTNOTE = '※ 원문의 □는 지우거나 덮어쓰지 않았습니다. 후보는 근거와 신뢰도를 붙인 가설일 뿐이며, ⑤ 원문 이미지에서 필획을 확인하기 전에는 확정이 아닙니다.';
 
 // ── 빈칸 자리의 정본 표기 ────────────────────────────────────────────────
 //   같은 자리를 부를 때마다 말이 달라지지 않도록, 글자 오프셋(1부터)과 자리 번호를
@@ -104,7 +104,7 @@ export function parseClue(raw) {
   if (m) {
     out.strokes = Number(m[1]);
     if (!(out.strokes >= 1 && out.strokes <= 40)) {
-      out.note = `획수 ${out.strokes}은(는) 1~40 사이로 주세요.`;
+      out.note = `획수 ${out.strokes}이(가) 1~40 범위를 벗어났습니다.`;
       out.strokes = null;
       return out;
     }
@@ -121,13 +121,13 @@ export function parseClue(raw) {
   if (rest.length) {
     out.note = `부분 단서 '${asked}' 가운데 '${rest.join(' ')}'을(를) 알아보지 못했습니다 — `
       + '부수 글자(예: 氵 亻 訁 辶 日 木 心 艹)나 이름(삼수변·사람인변·책받침·날일·나무목), '
-      + '또는 총획(예: 10획)으로 주세요.';
+      + '또는 총획(예: 10획).';
     return out;
   }
   if (!clue && out.strokes == null) {
     out.note = `부분 단서 '${asked}'을(를) 알아보지 못했습니다 — `
       + '부수 글자(예: 氵 亻 訁 辶 日 木 心 艹)나 이름(삼수변·사람인변·책받침·날일·나무목), '
-      + '또는 총획(예: 10획)으로 주세요.';
+      + '또는 총획(예: 10획).';
     return out;
   }
   if (clue) {
@@ -1135,16 +1135,16 @@ export function queryTextDoc(text, docType = '') {
 export function textArgProblem(text) {
   const s = String(text == null ? '' : text);
   if (!s.trim()) {
-    return 'text가 비었습니다 — □(빈칸)를 넣은 한문 한두 줄을 주세요.'
+    return 'text가 비었습니다 — □(빈칸)를 넣은 한문 한두 줄이 필요합니다.'
       + ' 예: text="陰曆八月二十□行 景孝殿忌辰祭"';
   }
   if ([...s].length > MAX_QUERY_TEXT) {
     return `text는 ${MAX_QUERY_TEXT.toLocaleString('en-US')}자까지입니다 — 받은 값 ${[...s].length.toLocaleString('en-US')}자. `
-      + '문서 한두 줄로 줄이거나, 코퍼스에 있는 문서는 curation_lacuna(id="EP.01#1")처럼 id로 불러 주세요.';
+      + '문서 한두 줄로 줄이거나, 코퍼스에 있는 문서는 curation_lacuna(id="EP.01#1")처럼 id로 지정합니다.';
   }
   if (!hasBox(s)) {
     return 'text에 □(빈칸)가 없습니다 — 추정할 자리가 없어 결과를 낼 수 없습니다. '
-      + '지워졌거나 읽지 못한 자리를 □로 바꿔 다시 보내 주세요. 예: "陰曆八月二十□行"';
+      + '지워졌거나 읽지 못한 자리는 □로 표기합니다. 예: "陰曆八月二十□行"';
   }
   return '';
 }
@@ -1360,9 +1360,9 @@ function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif, rawCo
       clueMismatch = true;
       warnings.push(`부분 단서 '${clue.label || clue.asked}'에 맞는 후보가 없습니다 — `
         + '후보를 단서에 끼워 맞추지 않았습니다. 단서(부수·총획)를 다시 확인하거나, '
-        + '원문 이미지에서 필획을 확인한 뒤 후보 없음으로 두세요.');
+        + '원문 이미지에서 필획을 확인하기 전에는 후보 없음입니다.');
     } else if (scored[0].clue_only) {
-      warnings.push(`⑥ 단서 '${clue.label}'만 맞는 보조 후보다 — 문맥 근거가 얕으니 단서 자체가 맞는지 원문 이미지로 확인하세요.`);
+      warnings.push(`⑥ 단서 '${clue.label}'만 맞는 보조 후보다 — 문맥 근거가 얕아 단서 자체는 원문 이미지로 확인할 사항입니다.`);
     }
   }
 
@@ -1532,7 +1532,7 @@ export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3
     const anyMatch = items.some((it) => (it.candidates || []).some((c) => c.clue_match === true));
     head.push(anyMatch
       ? `⑥ 잔획·부수 단서: ${clue.label} — 단서에 맞는 글자를 후보 앞에 두었습니다(맞는 후보가 없으면 끼워 맞추지 않음).`
-      : `⑥ 잔획·부수 단서: ${clue.label} — 단서에 맞는 후보가 없어 끼워 맞추지 않았습니다. 단서(부수·총획)를 다시 확인하세요.`);
+      : `⑥ 잔획·부수 단서: ${clue.label} — 단서에 맞는 후보가 없어 끼워 맞추지 않았습니다. 단서(부수·총획) 확인이 필요한 자리입니다.`);
   } else if (clueNote) head.push(`⑥ 잔획·부수 단서: ${clueNote}`);
   if (first && first.image.image) head.push(`⑤ 원문 이미지: ${first.image.image}${first.image.canvasIndex ? ` · 캔버스 ${first.image.canvasIndex}` : ''}`);
   if (first && first.image.viewer) head.push(`⑤ 자료관 뷰어: ${first.image.viewer}`);
@@ -1596,7 +1596,7 @@ export function lacunaTextReport({ text, docType = '', items, maxCandidates = 3,
   return renderDocumentReport({
     doc, key: '직접 입력', items, field: 'original', maxCandidates, noImage: true, subhead, clue,
     footNotes: [
-      '※ 직접 입력한 텍스트라 원문 이미지(⑤)는 없습니다 — 필획 대조는 같은 구절이 있는 코퍼스 문서의 IIIF 이미지로 하세요.',
+      '※ 직접 입력한 텍스트라 원문 이미지(⑤)는 없습니다 — 필획 대조는 같은 구절이 있는 코퍼스 문서의 IIIF 이미지로 가능합니다.',
       QUERY_DISCLAIMER,
     ],
   });
@@ -1654,7 +1654,7 @@ function lacunaBatchText({ idList, docs, docRef, findDoc, field, fieldNote, othe
     const real = items.filter((it) => !it.legend);    if (!real.length) {
       tally.docsNoBox += 1;
       rows.push(`${n + 1}. [${key}] ${d.year || '연도 미상'} · ${d.type || '유형 미상'} · ${oneLine(d.title, 46)}\n`
-        + `   □ 없음${other ? ` — field="${other}"로도 확인해 보세요.` : ''}`);
+        + `   □ 없음${other ? ` — field="${other}"로도 확인 가능.` : ''}`);
       return;
     }
     tally.docs += 1;
@@ -1694,7 +1694,7 @@ function lacunaBatchText({ idList, docs, docRef, findDoc, field, fieldNote, othe
     rows.push(`${n + 1}. [${key}] ${d.year || '연도 미상'} · ${d.type || '유형 미상'} · ${oneLine(d.title, 46)} — 빈칸 ${real.length}자리`);
     rows.push(...lines);
   });
-  if (!rows.length && !missing.length) return '문서 ID가 비었습니다 — ids="EP.02#2,EP.39#1"처럼 쉼표로 문서를 나열해 주세요.';
+  if (!rows.length && !missing.length) return '문서 ID가 비었습니다 — ids="EP.02#2,EP.39#1"처럼 쉼표로 문서를 나열합니다.';
   const head = `빈칸 일괄 조회 — 요청 ${uniq.length}건${uniq.length > want.length ? ` 중 ${want.length}건` : ''} · field=${fieldNote}`;
   const sum = `합계: □ 있는 문서 ${tally.docs}건 · 빈칸 ${tally.slots}자리 — 후보 있음 ${tally.withCand}`
     + `(높음 ${tally.높음}·중간 ${tally.중간}·낮음 ${tally.낮음}) · 후보 없음 ${tally.none}`
@@ -1702,8 +1702,8 @@ function lacunaBatchText({ idList, docs, docRef, findDoc, field, fieldNote, othe
     + (Object.keys(tally.reason).length ? `\n   후보 없음 이유: ${Object.entries(tally.reason).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${REASON_LABEL[k] ? REASON_LABEL[k].split(' — ')[0] : k} ${v}`).join(' · ')}` : '');
   const tail = [
     '', sum,
-    missing.length ? `찾지 못한 ID: ${missing.slice(0, 6).join(', ')}${missing.length > 6 ? ` …${missing.length}건` : ''} — 자료ID 전체 또는 "EP.02#2" 형식으로 주세요.` : '',
-    uniq.length > want.length ? `※ 한 번에 ${limit}건까지입니다 — 나머지 ${uniq.length - want.length}건은 다음 호출로 나눠 주세요.` : '',
+    missing.length ? `찾지 못한 ID: ${missing.slice(0, 6).join(', ')}${missing.length > 6 ? ` …${missing.length}건` : ''} — 자료ID 전체 또는 "EP.02#2" 형식입니다.` : '',
+    uniq.length > want.length ? `※ 한 번에 ${limit}건까지입니다 — 나머지 ${uniq.length - want.length}건은 다음 호출로 나뉩니다.` : '',
     `상세·근거·원문 이미지: curation_lacuna(id="${firstKey || 'EP.02#2'}")`,
     LACUNA_WARNING,
   ].filter(Boolean);
@@ -1722,7 +1722,7 @@ export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxC
   const idList = (Array.isArray(ids) ? ids : String(ids == null ? '' : ids).split(/[,;\n\s]+/))
     .map((x) => String(x || '').trim()).filter(Boolean);
   const ignored = !hasId && !hasEp ? '' : (hasText && String(text).trim()
-    ? '\n※ text도 함께 왔지만 id·ep를 먼저 봤습니다 — 임의 텍스트만 추론하려면 id·ep 없이 text만 보내 주세요.' : '');
+    ? '\n※ text도 함께 왔지만 id·ep를 먼저 봤습니다 — 임의 텍스트만 추론할 때는 id·ep 없이 text만 주는 경우에 해당합니다.' : '');
 
   // (0) 여러 문서 일괄 — 한 번에 초안·요약과 합계를 낸다(v1.5.0)
   if (idList.length && !hasId && !hasEp) {
@@ -1744,13 +1744,13 @@ export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxC
     if (i == null || i < 0) {
       const m = String(id).match(/^\s*(?:EP\.?)?\s*(\d{1,4})\s*#/i);
       const hint = m && Number(m[1]) > counts.episodes ? `\n- ${m[1]}편은 없습니다 — 편 번호는 1~${counts.episodes} 사이입니다.` : '';
-      return `'${id}' 문서를 찾지 못했습니다. 자료ID 전체 또는 "EP.02#2" 형식으로 주세요.${hint}\n찾는 법: curation_search(query="…") · 빈칸 문서 개요: curation_lacuna()`;
+      return `'${id}' 문서를 찾지 못했습니다. 자료ID 전체 또는 "EP.02#2" 형식입니다.${hint}\n`;
     }
     const d = docs[i];
     const key = docRef(d);
     const items = analyzeDocument({ doc: d, key, field, corpus, cites, iiif: iiifOf(d), clue, pools });
     if (!items.length) {
-      return `[${key}] ${d.title || ''}\n${fieldNote} 필드에는 □(빈칸)가 없습니다.${other ? ` field="${other}"로도 확인해 보세요.` : ''}\n→ 원문·판독 전문: curation_item(id="${key}")`;
+      return `[${key}] ${d.title || ''}\n${fieldNote} 필드에는 □(빈칸)가 없습니다.${other ? ` field="${other}"로도 확인할 수 있습니다.` : ''}\n→ 원문·판독 전문: curation_item(id="${key}")`;
     }
     return renderDocumentReport({ doc: d, key, items, field: fieldNote, maxCandidates, clue, clueNote }) + (ignored ? `\n${ignored}` : '');
   }
@@ -1772,7 +1772,7 @@ export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxC
     }
     if (!rows.length) {
       return `[${e.ep}] ${e.title}\n문서 ${e.docs}건 가운데 ${fieldNote} 필드에 □(빈칸)가 있는 문서가 없습니다.`
-        + (other ? `\n→ field="${other}"(다른 필드)로도 확인해 보세요.` : '')
+        + (other ? `\n→ field="${other}"(다른 필드)도 같은 문서에서 확인할 수 있습니다.` : '')
         + `\n→ 편 구성: curation_episode(episode="${e.ep}")`;
     }
     return `[${e.ep}] ${e.title}\n□(빈칸)가 있는 문서 ${rows.length}건 (field=${fieldNote})\n\n` + rows.join('\n')

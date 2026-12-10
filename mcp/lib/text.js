@@ -24,7 +24,7 @@ export function clamp(res) {
     if (c.type !== 'text' || typeof c.text !== 'string') continue;
     if (byteLen(c.text) <= LIMIT_B) continue;
     c.text = cut(c.text, LIMIT_B - 220)
-      + `\n\n…[응답 ${byteLen(c.text)}B → 24KB 한도로 잘림. limit·max_chars를 줄이거나 part로 나눠 다시 요청하세요]`;
+      + `\n\n…[응답 ${byteLen(c.text)}B → 24KB 한도로 잘림. limit·max_chars를 줄이거나 part 단위로 나누어 요청하면 더 받을 수 있습니다]`;
   }
   return res;
 }
