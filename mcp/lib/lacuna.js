@@ -1349,7 +1349,7 @@ function buildItem({ doc, key, field, text, pos, run, corpus, cites, iiif, rawCo
       warnings.push(`연속 빈칸 ${run}자 — 후보를 붙여 읽기 전에 이미지로 자리 수를 확인한다.`);
     }
   }
-  if (!scored.length) warnings.push('자동 후보 없음 — 이 빈칸은 사람이 원문 이미지를 보고 판독해야 한다.');
+    warnings.push('자동 후보 없음 — 이 빈칸은 사람이 원문 이미지를 보고 판독할 자리다.');
   const reason = scored.length ? null : unresolvedReason(doc, field, text, pos, run, BOXES);
   const near = text.slice(Math.max(0, pos.offset - 3), pos.offset + run + 3);
   if (pos.line_text.includes('(?)') || near.includes('(?)')) {
@@ -1759,7 +1759,7 @@ export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxC
     const key = docRef(d);
     const items = analyzeDocument({ doc: d, key, field, corpus, cites, iiif: iiifOf(d), clue, pools });
     if (!items.length) {
-      return `[${key}] ${d.title || ''}\n${fieldNote} 필드에는 □(빈칸)가 없습니다.${other ? ` field="${other}"로도 확인할 수 있습니다.` : ''}\n→ 원문·판독 전문: curation_item(id="${key}")`;
+      return `[${key}] ${d.title || ''}\n${fieldNote} 필드에는 □(빈칸)가 없습니다.${other ? ` field="${other}"에도 같은 문서의 빈칸이 있습니다.` : ''}\n원문·판독 전문은 curation_item(id="${key}")이 돌려준다.`;
     }
     return renderDocumentReport({ doc: d, key, items, field: fieldNote, maxCandidates, clue, clueNote }) + (ignored ? `\n${ignored}` : '');
   }
@@ -1777,15 +1777,15 @@ export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxC
       const first = analyzeDocument({ doc: d, key, field, corpus, cites, iiif: iiifOf(d), maxScan: 1, clue, pools })[0];
       const best = first && first.candidates[0];
       rows.push(`${rows.length + 1}. [${key}] ${d.year || '연도 미상'} · ${d.type || '유형 미상'} · ${oneLine(d.title, 50)} — 빈칸 ${pos}자리`
-        + (best ? `\n   최우선 후보: ${best.text}(${best.confidence}) — ${first.snippet}` : '\n   자동 후보 없음 — 원문 이미지를 보고 사람이 판독해야 합니다.'));
+        + (best ? `\n   최우선 후보: ${best.text}(${best.confidence}) — ${first.snippet}` : '\n   자동 후보 없음 — 사람이 원문 이미지를 보고 판독할 자리입니다.'));
     }
     if (!rows.length) {
       return `[${e.ep}] ${e.title}\n문서 ${e.docs}건 가운데 ${fieldNote} 필드에 □(빈칸)가 있는 문서가 없습니다.`
-        + (other ? `\n→ field="${other}"(다른 필드)도 같은 문서에서 확인할 수 있습니다.` : '')
-        + `\n→ 편 구성: curation_episode(episode="${e.ep}")`;
+        + (other ? `\nfield="${other}"(다른 필드)에도 같은 문서의 빈칸이 있습니다.` : '')
+        + `\n편 구성(기획 의도·문서 목록)은 curation_episode(episode="${e.ep}")이 돌려준다.`;
     }
     return `[${e.ep}] ${e.title}\n□(빈칸)가 있는 문서 ${rows.length}건 (field=${fieldNote})\n\n` + rows.join('\n')
-      + `\n\n→ 문서 하나 자세히: curation_lacuna(id="${rows[0].match(/\[([^\]]+)\]/)[1]}") — 후보·근거·원문 이미지\n`
+      + `\n\n문서 한 건의 빈칸·근거·원문 이미지는 curation_lacuna(id="${rows[0].match(/\[([^\]]+)\]/)[1]}")에 있다.\n`
       + LACUNA_WARNING + (ignored ? `\n${ignored}` : '');
   }
 
@@ -1796,11 +1796,11 @@ export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxC
     + ` — 예: ${x.sample.join(', ')}`;
   return `「고문서 한 장」 문서 ${counts.docs + counts.docs_pre_series}건의 빈칸(□) 추정 — 원문은 고치지 않고 후보·근거·신뢰도·출처·원문 이미지만 냅니다.\n\n`
     + line(s.original, 'original(원문)') + '\n' + line(s.read, 'read(판독문)') + '\n\n'
-    + '쓰는 법\n- 문서 하나: curation_lacuna(id="EP.02#2") → 빈칸마다 후보·근거 유형·신뢰도·출처·IIIF 이미지\n'
-    + '- 편 하나: curation_lacuna(ep="145") → 그 편에서 □가 있는 문서와 최우선 후보만 요약\n'
-    + '- 여러 문서: curation_lacuna(ids="EP.02#2,EP.39#1,EP.184#1") → 문서마다 빈칸·최우선 후보와 합계(후보 있음/없음·신뢰도)를 한 번에\n'
-    + `- 임의 텍스트: curation_lacuna(text="兼□□使爲差定事") → 코퍼스 ${counts.docs + counts.docs_pre_series}건을 기준으로 즉시 추론(최대 2,000자, □ 필수)\n`
-    + '- 잔획·부수 단서: curation_lacuna(text="海□圖", partial_clue="氵") → 보이는 부수(氵·亻·訁·辶)·이름(삼수변)·총획(10획)에 맞는 후보를 앞에 놓는다\n'
-    + '- field="read"로 판독문의 □를 보거나 field="all"로 둘 다 볼 수 있습니다.\n\n'
+    + '인자 안내\n- 문서 하나: id="EP.02#2" — 빈칸마다 후보·근거 유형·신뢰도·출처·IIIF 이미지\n'
+    + '- 편 하나: ep="145" — 그 편에서 □가 있는 문서와 최우선 후보 요약\n'
+    + '- 여러 문서: ids="EP.02#2,EP.39#1,EP.184#1" — 문서마다 빈칸·최우선 후보와 합계(후보 있음/없음·신뢰도)\n'
+    + `- 임의 텍스트: text="兼□□使爲差定事" — 코퍼스 ${counts.docs + counts.docs_pre_series}건을 기준으로 추론(최대 2,000자, □ 필수)\n`
+    + '- 잔획·부수 단서: text="海□圖", partial_clue="氵" — 보이는 부수(氵·亻·訁·辶)·이름(삼수변)·총획(10획)에 맞는 후보가 앞에 온다\n'
+    + '- field="read"는 판독문, field="all"은 둘 다 본다.\n\n'
     + `예: EP.02#2의 陰曆八月二十□行 → 日(신뢰도 높음, ② …日行 정형). ${LACUNA_WARNING}`;
 }

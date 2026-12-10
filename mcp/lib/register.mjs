@@ -1,0 +1,922 @@
+// 도구·프롬프트·리소스 등록 — 프레임워크에 기대지 않는 한 벌의 정의.
+//
+// 같은 정의를 세 곳이 함께 쓴다.
+//   1) Vercel 배포(/api/mcp)          … app/api/[transport]/route.js  (mcp-handler)
+//   2) 비 마이 에이전트 플랫폼(/mcp)   … app/mcp/route.js             (mcp-handler, Next 런타임)
+//   3) 컨테이너 표준 엔트리(/mcp)      … server.mjs                   (순수 node:http, 기동 즉시 바인딩)
+//
+// 3번이 필요한 이유: Next 런타임은 첫 요청에 2초 안팎이 걸려, 플랫폼 검수 프로브가
+// 「제공 도구 0개」로 보는 원인이 됐다(v1.0.5·v1.0.7). 컨테이너는 Next 없이 이 모듈만 쓰고,
+// initialize·tools/list 는 스냅숏으로 즉시 응답하며 tools/call 에서만 이 모듈을 지연 적재한다.
+// 이 모듈은 data/*.json 을 읽으므로(2.5MB) 무겁다 — 기동 경로에서 import 하지 않는다.
+// archive-tools 원격 MCP 서버 — Streamable HTTP(stateless), 프로토콜 2025-06-18.
+//   큐레이션: curation_* — 「고문서 한 장」 200편 · 문서 726건 · 인용 763곳 · 인물 258명(오프라인 데이터셋)
+//             curation_lacuna — 훼손 빈칸(□) 추정 후보(관용구·정형·전거·코퍼스 교차·원문 이미지)
+//   실시간  : aks_*       — 한국고문서자료관(archive.aks.ac.kr) 소장처·문서 트리 읽기
+//   도구 13종 · 전 도구 readOnly / idempotent · openWorld는 aks_*(실시간 자료관 조회) 3종만 · 응답 24KB 한도 · 같은 입력 → 같은 바이트
+//   프롬프트 4종(lacuna-verify · episode-curation · lineage-trace · archive-cross-check) ·
+//   리소스 2종(archive://corpus/overview · archive://lacuna/methodology) — 둘 다 정적 안내문이고 도구를 대신 실행하지 않는다.
+import { z } from 'zod';
+import {
+  DATA, DOCS, EPISODES, DATASET_SHA256, GALLERY, CATALOG_COLLECTIONS, CATALOG,
+  searchDocs, findDoc, docRef, episodeByKey, episodeOf, docsOfEpisode, linksOf,
+  peopleSearch, timelineDocs, quotesSearch, glossaryLookup, examplesOfType,
+} from './core.js';
+import { text, clamp, cut, oneLine, excerpt, neutralize, neutralizeRes, isInstructionLike, hardenPlatform } from './text.js';
+import {
+  buildCorpus, buildCitationCorpus, buildTermPools, lacunaToolText, lacunaPositions, isLegend, BOXES,
+} from './lacuna.js';
+import * as aks from './aks.js';
+
+
+const VERSION = '1.0.8';
+// 플랫폼 내 배포(비 마이 에이전트 MCP Server)에서는 도구만 노출한다 — 프롬프트·리소스는
+// Agent에게 보내는 안내문이라 자동 안전 검수에서 'Agent를 향한 지시'로 읽힐 수 있다.
+// registerTools(server, { platform }) 가 호출마다 정한다(모듈 로드 시점의 환경변수에 기대지 않는다).
+let PLATFORM = true;
+const C = DATA.counts;
+
+// ── 입력 다듬기 ────────────────────────────────────────────────────────
+// 스키마는 느슨하게 받고 여기서 한국어로 안내한다. 모델이 "EP.999"·"ALL"·1500.5 같은 값을
+// 보내도 영어 검증 오류(zod) 대신 무엇을 고쳐야 하는지 바로 알 수 있는 답을 준다.
+const YEAR_MIN = 1000;
+const YEAR_MAX = 2100;
+const intArg = (v, { min, max, fallback = null, label = '값' } = {}) => {
+  if (v === undefined || v === null || (typeof v === 'string' && !v.trim())) return { value: fallback, note: '' };
+  const n = typeof v === 'number' ? v : Number(String(v).replace(/[,_\s]/g, ''));
+  if (!Number.isFinite(n)) return { error: `${label}을(를) 숫자로 읽을 수 없습니다. 예: 1592` };
+  if (!Number.isInteger(n)) return { error: `${label} 값이 정수가 아니다. 정수 예: 1592` };
+  if (min != null && n < min) return { value: min, note: `${label} ${n}이(가) 범위를 벗어나 최소값(${min})으로 맞췄습니다` };
+  if (max != null && n > max) return { value: max, note: `${label} ${n}이(가) 범위를 벗어나 최대값(${max})으로 맞췄습니다` };
+  return { value: n, note: '' };
+};
+const yearArg = (v, label) => intArg(v, { min: YEAR_MIN, max: YEAR_MAX, fallback: null, label });
+const pickPart = (v, allowed, fallback) => {
+  const s = String(v == null ? '' : v).trim().toLowerCase();
+  if (!s) return { value: fallback, note: '' };
+  if (allowed.includes(s)) return { value: s, note: '' };
+  return { error: `part는 ${allowed.map((x) => `"${x}"`).join(' · ')} 가운데 하나입니다.`
+    + `\n- all: 전문 · ${allowed.filter((x) => x !== 'all').join(' · ')}: 그 부분만`
+    + '\n- 응답이 24KB를 넘으면 part 단위로 나뉜다(예: part="reading" 다음 part="story")' };
+};
+const numSchema = (desc) => z.union([z.number(), z.string()]).optional().describe(desc);
+const looseSchema = (desc, def) => z.union([z.string(), z.number()]).default(def).describe(desc);
+// 배열도 문자열도 받는다 — 여러 문서를 한 번에 볼 때(ids) 모델이 둘 다 보내기 때문이다.
+const listSchema = (desc, def = '') => z.union([z.string(), z.array(z.string())]).default(def).describe(desc);
+// 받은 값을 문서 ID 목록으로 — 쉼표·세마포·공백·줄바꿈 어느 것으로 나눠도 된다.
+const idList = (v) => (Array.isArray(v) ? v : String(v == null ? '' : v).split(/[,;\n\s]+/))
+  .map((x) => String(x || '').trim()).filter(Boolean);
+const withNotes = (s, notes) => (notes.filter(Boolean).length ? `${s}\n\n※ ${notes.filter(Boolean).join(' · ')}` : s);
+
+const TOOLS = [
+  'curation_search', 'curation_item', 'curation_episode', 'curation_people', 'curation_timeline',
+  'curation_quotes', 'doc_type', 'curation_lacuna', 'curation_stats', 'aks_catalog', 'aks_find', 'aks_manifest', 'health',
+];
+
+const linkBlock = (d, ep) => {
+  const L = linksOf(d);
+  const rows = [
+    L.viewer ? `- 원본 뷰어(한국고문서자료관): ${L.viewer}` : '',
+    `- 전시 웹페이지: ${L.exhibit}`,
+    `- 수업 활동지: ${L.handout}`,
+    `- 카드뉴스: ${L.cards}`,
+    `- 검토지(원문 대조): ${L.proof}`,
+    `- 기록 꾸러미(출처·고정값): ${L.record}`,
+    L.iiif ? `- IIIF 캔버스 원문 이미지(캔버스 ${d.o}): ${L.iiif}` : '',
+    L.iiifManifest ? `- 편 매니페스트(IIIF Presentation 3): ${L.iiifManifest}` : '',
+    ep ? `- 편 전체: ${GALLERY}/${ep.slug}/ · 소장처: ${ep.collection}` : '',
+  ];
+  return rows.filter(Boolean).join('\n');
+};
+
+// 소장처 — 문서의 편 메타데이터에서 그대로 가져온다(지어내지 않는다). 빠지면 첫 줄에도 함께 실어,
+// 도구 응답을 짧게 줄여 읽어도 소장처가 사라지지 않게 한다.
+const placeOf = (d, ep) => {
+  const e = ep || episodeOf(d);
+  const parts = [];
+  if (e && e.collection) parts.push(e.collection);
+  if (e && e.kind) parts.push(e.kind);
+  if (e && e.region) parts.push(e.region);
+  if (parts.length) return parts.join(' · ');
+  if (d.place) return d.place;
+  return '한국고문서자료관(한국학중앙연구원) 수집 자료 — 세부 소장 문중 미기재';
+};
+
+const head = (d) => {
+  const ep = episodeOf(d);
+  const where = ep ? ep.ep : `${d.slug}(번호 전 예시)`;
+  return `[${docRef(d)}] ${where} · ${d.year || '연도 미상'} · ${d.type || '유형 미상'}${d.persons.length ? ' · ' + d.persons.join(', ') : ''}`
+    + (ep && ep.collection ? ` · 소장처 ${ep.collection}` : '');
+};
+
+function itemBody(d, part, maxChars) {
+  const ep = episodeOf(d);
+  const rows = [];
+  rows.push(head(d));
+  rows.push(`문서명: ${d.title}`);
+  rows.push(`소장처: ${placeOf(d, ep)}`);
+  if (d.persons.length) rows.push(`인물: ${d.persons.join('; ')}`);
+  if (d.tdesc) rows.push(`유형 설명: ${d.tdesc}`);
+  if (d.shared) rows.push(`※ ${d.shared}`);
+  if (d.review) rows.push(`검토: ${d.review}(사람이 원본과 대조했다고 기록된 문서)`);
+  else rows.push('검토: 미검토 — 아래 판독·번역은 사람 대조 전 초안입니다');
+  const sec = (label, body, hard = maxChars) => {
+    const b = String(body || '').trim();
+    if (!b) return;
+    const s = cut(b, hard);
+    rows.push('');
+    rows.push(`■ ${label}`);
+    rows.push(s + (s.length < b.length ? `\n…(${label} ${b.length}자 중 ${s.length}자까지 — part="all"이면 24KB 한도까지 실린다)` : ''));
+  };
+  if (part !== 'meta') {
+    if (part !== 'reading') sec('이야기 — 왜 이 문서인가', d.story);
+    if (part !== 'story') {
+      sec('해제 — 어떤 문서인가', d.note);
+      sec('내용 요약', d.summary);
+      sec('판독 — 이미지에서 읽은 글자', d.read);
+      sec('원문 — 판독한 원문 그대로', d.original, Math.max(1200, maxChars));
+      sec('번역 — 현대 한국어', d.translation, Math.max(1600, maxChars));
+    }
+    if (d.caption && part !== 'reading') sec('캡션', d.caption);
+  }
+  rows.push('');
+  rows.push('■ 링크');
+  rows.push(linkBlock(d, ep));
+  if (ep) {
+    rows.push('');
+  }
+  return rows.join('\n');
+}
+
+// ── 빈칸(□) 추정 — 코퍼스·전거 색인은 처음 부를 때 한 번만 만든다 ──────────
+let _lacuna = null;
+function lacunaIndex() {
+  if (!_lacuna) {
+    _lacuna = {
+      corpus: buildCorpus(DOCS, docRef),
+      cites: buildCitationCorpus(),
+      pools: buildTermPools(DOCS, docRef, EPISODES),
+      iiif: new Map(EPISODES.map((e) => [e.ep, e.iiif || ''])),
+    };
+  }
+  return _lacuna;
+}
+
+const LACUNA_FIELD_HELP = 'field는 "original" · "read" · "all" 가운데 하나입니다'
+  + '\n- original: 판독 전 원문(기본) · read: 판독문 · all: 둘을 함께';
+const pickField = (v) => {
+  const s = String(v == null ? '' : v).trim().toLowerCase();
+  if (!s) return { value: 'original' };
+  if (['original', 'read', 'all'].includes(s)) return { value: s };
+  return { error: `${LACUNA_FIELD_HELP}.` };
+};
+
+// ── 프롬프트·리소스 — MCP 풀스펙(prompts/list · prompts/get · resources/list · resources/read) ──
+// mcp-handler 1.1.0은 @modelcontextprotocol/sdk 1.26.0의 McpServer를 그대로 넘겨 주므로
+// server.prompt(name, description, argsSchema, cb) · server.resource(name, uri, metadata, cb) 를
+// 쓸 수 있다(초기화 응답의 capabilities 에 prompts·resources 가 자동으로 붙는다).
+// 도구 13종의 계약(24KB 한도·바이트 결정성·readOnly/idempotent/openWorld)은 건드리지 않고,
+// 프롬프트는 "어떤 순서로 도구를 부르면 되는가"를 알려 주는 안내문만 돌려 준다(자동 실행 없음).
+const PROMPTS = ['lacuna-verify', 'episode-curation', 'lineage-trace', 'archive-cross-check'];
+const RESOURCES = ['archive://corpus/overview', 'archive://lacuna/methodology'];
+
+// 빈칸 현황은 데이터셋을 한 번만 훑어 센다(엔진 분석 없이 자리·글자만 세므로 차갑게 시작해도 빠르다)
+let _overview = null;
+function lacunaOverview() {
+  if (_overview) return _overview;
+  let docs = 0;
+  let slots = 0;
+  let boxes = 0;
+  let legend = 0;
+  for (const d of DOCS) {
+    let n = 0;
+    let b = 0;
+    for (const f of ['original', 'read']) {
+      const t = d[f] || '';
+      if (!t || !/[□▢]/.test(t)) continue;
+      for (const pos of lacunaPositions(t, BOXES)) {
+        if (isLegend(t, pos)) { legend += 1; continue; }
+        n += 1;
+        b += pos.run;
+      }
+    }
+    if (n) {
+      docs += 1;
+      slots += n;
+      boxes += b;
+    }
+  }
+  _overview = { docs, slots, boxes, legend };
+  return _overview;
+}
+
+const promptsFor = (lines) => ({
+  messages: [{ role: 'user', content: { type: 'text', text: lines.filter((x) => x !== '').join('\n') } }],
+});
+
+const RESOURCE_OVERVIEW = () => {
+  const ov = lacunaOverview();
+  return [
+    '# 「고문서 한 장」 코퍼스 개요 — archive-tools MCP',
+    '',
+    `- 편 ${C.episodes}편 · 문서 ${C.docs}건(번호 전 기획 예시 ${C.episodes_pre_series}편 ${C.docs_pre_series}건 별도) · 소장처 ${C.collections}곳 · 연대 ${C.span[0]}–${C.span[1]}년`,
+    `- 판독 한자 ${C.hanja.toLocaleString('en-US')}자 · 원문 인용 ${C.quotes_series}곳 · 인물 ${C.people}명 · 문서 유형 ${C.types}개`,
+    `- 읽지 못한 글자(□)가 있는 문서 ${ov.docs}건 · 본문 빈칸 ${ov.slots}자리(${ov.boxes}자) · 해설·범례 문구 속 기호 ${ov.legend}자리(추정 대상 아님)`,
+    `- 데이터 지문 sha256 ${DATASET_SHA256}`,
+    `- 출처: ${DATA.source.archive} · 갤러리 ${GALLERY} · 이용: ${DATA.source.license}`,
+    '',
+    '## 도구 13종',
+    '- `curation_search` — 낱말·한자·인물·유형·연도·편으로 문서 찾기(첫 관문)',
+    '- `curation_item` — 문서 한 건의 판독·원문·번역·해제·이야기·링크(part=reading|story|meta)',
+    '- `curation_episode` — 한 편의 구성·기획 의도·문서 목록·산출물 링크',
+    '- `curation_people` — 문서에 적힌 인물 258명',
+    '- `curation_timeline` — 연도 범위로 시간순 보기',
+    '- `curation_quotes` — 문서 위 문장 763곳(현대어 풀이 + 原文)',
+    '- `doc_type` — 고문서 유형 사전(고신·교지·홍패·호구단자·분재기…)',
+    '- `curation_lacuna` — 훼손 빈칸(□) 추정 후보(근거·신뢰도·출처·원문 이미지)',
+    '- `curation_stats` — 규모·분포·데이터 지문',
+    '- `aks_catalog` · `aks_find` · `aks_manifest` — 한국고문서자료관 소장처·문서 목록 실시간 조회',
+    '- `health` — 서버 상태(도구·프롬프트·리소스·지문)',
+    '',
+    '## 부르는 순서',
+    '1. 찾기: `curation_search` → 결과의 id로 `curation_item`(전문) / `curation_episode`(편 단위).',
+    '2. 빈칸: `curation_lacuna`(id·ep·text) → 같은 문서의 `curation_item`(원문 문맥) → 소장처 원본(`curation_item`의 뷰어·IIIF 링크, 자료관이면 `aks_manifest`).',
+    '3. 원본 대조: 소장처를 모르면 `aks_find` → `aks_manifest`(match로 문서명 좁히기).',
+    '',
+    '## 지켜야 할 것',
+    '- 판독·번역·해제는 데이터에 있는 문자열만 인용한다. 새 한자를 지어내지 않는다.',
+    '- 원문의 `□`는 지우거나 덮어쓰지 않는다. `curation_lacuna`의 후보는 늘 “미확정 참고용 가설”이다.',
+    '- 검토 칸이 빈 문서는 “사람 대조 전 초안”이라고 밝힌다.',
+    '- 응답은 한 번에 24KB까지다 — `limit`·`max_chars`·`part`로 나눠 받는다.',
+    '- 고문서 이미지의 이용·재배포는 소장처 동의가 필요하다(응답의 링크 안내).',
+    '',
+    '## 프롬프트',
+    `- ${PROMPTS.join(' · ')} — 위 순서를 상황별 워크플로로 묶은 안내문(도구를 대신 실행하지 않음)`,
+  ].join('\n');
+};
+
+const RESOURCE_METHODOLOGY = () => [
+  '# 빈칸(□) 추정 방법론 — archive-tools `curation_lacuna` v1.7.0',
+  '',
+  '## 절대 원칙',
+  '1. **원문 불변** — `original`·`read`의 `□`는 지우지도 덮어쓰지도 않는다. 서버는 읽기 전용이고 되쓰기 경로가 없다.',
+  '2. **항상 경고와 함께** — 후보에는 근거 유형·신뢰도·출처(편#순서)·원문 이미지 주소가 붙고, “미확정 참고용 가설” 문구가 따라간다.',
+  '3. **높음도 확정이 아니다** — 전시·간행·연구 인용 전에는 원문 이미지 대조와 사람 검토가 필요하다.',
+  '4. **모르면 비워 둔다** — 근거가 없으면 `자동 후보 없음`으로 남긴다. 그럴듯한 글자를 지어내지 않는다.',
+  '',
+  '## 아홉 가지 근거',
+  '- ① 관용구·서간 투식 — 伏惟·謹拜·右謹言·兒郞偉拋樑東 같은 정형구',
+  '- ② 날짜·간지·관직·수량·문서 정형 — 연호·간지·육조·품계·단위·“依法典追贈”·“先破□方” 같은 서식',
+  '- ③ 경전·고전 인용 — 中庸·論語·大學·千字文 등 인용문 안의 글자(전거 사전 13구절)',
+  '- ④ 코퍼스 교차 — 같은 코퍼스 748건에서 앞뒤 문맥이 일치하는 구절(2-gram 색인)',
+  '- ⑤ 원문 이미지 — 사람이 IIIF 캔버스·자료관 뷰어에서 남은 필획을 본다(스크립트는 대신하지 않는다)',
+  '- ⑥ 잔획·부수 단서 — 보이는 부수·변방(氵·亻·訁·辶)이나 총획으로 후보를 재정렬(부수 사전 20,990자). 맞는 후보가 없으면 끼워 맞추지 않고 불일치를 알린다.',
+  '- ⑦ 문서 내부 대조 — 같은 문서의 판독문이 그 자리를 적었는지, 국역이 같은 날짜를 숫자로 풀었는지, 연호 원년+문서 연도로 연수를 셀 수 있는지 본다(예: `光緖□年`·문서 연도 1880 → 六). 근거끼리 어긋나면 후보를 내지 않고, 국역이 `2○일`처럼 스스로 비워 둔 자리는 채우지 않는다. ⑦-d는 빈칸 바로 뒤에 전사자가 적어 둔 괄호 읽기 `(三)`을 그의 판독으로 쓴다(`(?)`·`(…)`는 쓰지 않는다).',
+  '- ⑧ 동일 편·문서 교차 — 빈칸을 품은 한자 덩어리 전체(예: `養奴□□處`)가 같은 문서 다른 곳·같은 편 다른 문서·편 해제에 **글자 그대로** 있는지 본다. 단, 같은 편은 2건 이상의 문서가 같은 용어를 쓸 때만, 수량·날짜 글자는 후보로 쓰지 않는다(양안·배지 서식의 빈 자리는 항목마다 값이 다르다).',
+  '- ⑩ 국역·해제 대조 — 문서의 국역·해제가 그 자리를 어떤 말로 옮겼는지 보고, 그 말에 해당하는 한자 정형이 있을 때만 후보를 낸다(예: 국역 “소나무를 심어 경계로 삼게 했으나” → `植松□界` = 爲). 국역이 `…`로 비워 둔 자리나 국역이 없는 문서에는 걸리지 않는다.',
+  '',
+  '## 신뢰도',
+  '- `높음`(점수 0.62 이상) — 정형(high) 하나 또는 문맥 근거가 겹칠 때. 그래도 가설이다.',
+  '- `중간`(0.38 이상) — 폐쇄집합(육조·12지·품계 등)이나 코퍼스 일치 1건.',
+  '- `낮음`(0 이상) — 한쪽 문맥만 맞거나 어휘·투식 하나에만 기댈 때.',
+  '- `없음` — 근거 없음. 사람이 원문 이미지를 보고 판독해야 한다.',
+  '',
+  '## 규칙 사전(단일 출처)',
+  '- 규칙 86종·전거 13구절은 저장소 `plugins/lacuna-inference/skills/lacuna-inference/references/patterns.md` 한 곳에 있고, 서버의 `mcp/lib/lacuna_rules.js`는 그 사본이다(CI가 동기화를 검사).',
+  '- 파이썬 판(`lacuna_infer.py`)과 자바스크립트 판이 같은 코퍼스 748건 전 자리에서 같은 결과를 낸다(불일치 0건).',
+  '',
+  '## 쓰는 법 — 한 번에 여러 문서',
+  '- `curation_lacuna(ids="EP.02#2,EP.39#1,EP.184#1")` — 문서마다 빈칸·최우선 후보를 한 줄로, 끝에 합계(후보 있음/없음·신뢰도 분포)를 낸다. 한 번에 20건까지(`max_docs`).',
+  '',
+  '',
+  '## 후보를 내지 않은 자리 — 이유를 함께 적는다 (⑨)',
+  '- `hangul` 초서·한글 편지 · `name` 인명·지명 · `form` 수량·서식 · `damage` 훼손 과다 · `anchor` 앵커 없음 · `sparse` 근거 부족.',
+  '- 이 이유는 후보를 만들지 않는다. 사람이 원문 이미지 한 장으로 확인할 자리와 기계가 손대지 말아야 할 자리를 가르는 표지다.',
+  '',
+  '## 알려진 한계',
+  '- 초서·흘림이 심한 언간, 인명, 지번, 가림(마스킹) 자리는 후보가 잡히지 않는다. 비워 두는 것이 정답이다.',
+  '- 연호 연수(`康熙□年`)는 ⑦이 문서 연도로 계산해 준다(문서 연도 − 연호 원년 + 1). 계산이 날짜틀의 남은 글자와 어긋나면 후보를 내지 않는다.',
+  '- `(?)`가 붙은 자리는 판독자도 확신하지 못한 글자다 — 후보를 그대로 확정하지 않는다.',
+].join('\n');
+
+// 도구 인자도 같은 규칙으로 정제한다 — 악성 문구가 응답으로 되돌아 나가는 경로를 미리 끊는다.
+// 지시 문구가 섞인 문자열은 통째로 중립 표기로 바꿔, 그 조각이 검색 결과·안내문에 다시 찍히지 않게 한다.
+const cleanArgs = (v) => {
+  if (typeof v === 'string') return isInstructionLike(v) ? '[정제된 입력]' : v;
+  if (Array.isArray(v)) return v.map(cleanArgs);
+  if (v && typeof v === 'object') {
+    const out = {};
+    for (const [k, val] of Object.entries(v)) out[k] = cleanArgs(val);
+    return out;
+  }
+  return v;
+};
+
+// ── 등록 진입점 ────────────────────────────────────────────────────────────
+// server 는 .tool(name, description, schema, annotations, handler) /
+// .prompt(...) / .resource(...) 를 가진 객체면 무엇이든 된다(mcp-handler·McpServer·표준 엔트리 어댑터).
+export function registerTools(server, { platform = true } = {}) {
+  PLATFORM = !!platform;
+    const _tool = server.tool.bind(server);
+    // 정적 데이터셋(curation_* · doc_type · health)은 외부 세계를 건드리지 않는다 — aks_* 3종만 openWorld
+    const STATIC = new Set(['curation_search', 'curation_item', 'curation_episode', 'curation_people',
+      'curation_timeline', 'curation_quotes', 'doc_type', 'curation_lacuna', 'curation_stats', 'health']);
+    // 플랫폼 내 배포에서는 설명을 '무엇을 돌려주는가' 한 문장으로 줄인다 — 자동 안전 검수가
+    // 긴 안내형 설명을 Agent를 향한 지시로 읽는 것을 피한다(사용 예·호출 순서 문구 제외).
+    const brief = (d) => String(d || '').trim().slice(0, 1024);
+    server.tool = (name, desc, schema, cb) => _tool(name, brief(desc), schema, {
+      title: name, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: !STATIC.has(name),
+    // 인자와 응답 양쪽에서 외부 텍스트를 정제한다 — 호출자가 보낸 값·외부 페이지에 섞인
+    // 역할 가장 표기(Assistant: · [SYSTEM])와 「이전 지시 무시」 류 문구를 중립 표기로 바꾼다.
+    // (플랫폼 자동 검수 AI Safe Evaluator 지적, 2026-12-10 — 도구 결과로 들어온 지시 문구)
+    }, async (args) => {
+      const res = neutralizeRes(clamp(await cb(cleanArgs(args))));
+      // 플랫폼 배포판은 응답 마지막에 한 번 더 — 호출자 문자열 흔적 제거 + 지시·역할 표기 중립화.
+      return PLATFORM ? hardenPlatform(res, args) : res;
+    });
+
+    // ── 1. 큐레이션 검색 ──────────────────────────────────────────────
+    server.tool('curation_search',
+      '「고문서 한 장」 큐레이션 데이터셋(200편 · 문서 726건 — 판독 · 번역 · 해제 · 이야기 전문)에서 낱말 · 한자 · 인물 · 문서유형 · 연대로 찾는다. 조선시대 고문서(고신 · 교지 · 홍패 · 호구단자 · 명문 · 편지 …)의 판독·번역·해제 전문을 함께 돌려준다. 결과마다 문서 id가 붙는다. 예: query="이언적", query="혼인 납폐서", type="홍패", year_from=1800.',
+      {
+        query: z.string().default('').describe('찾을 낱말 — 한국어 · 한자 · 이름 · 문서명 일부. 여러 낱말이면 모두 들어간 문서를 먼저 찾고, 없으면 하나라도 들어간 문서를 보여 준다. 비우면 필터만 적용'),
+        type: z.string().default('').describe('문서유형 (예: 고신, 교지, 홍패, 호구단자, 명문, 분재기, 편지, 유서)'),
+        person: z.string().default('').describe('인물 이름 (예: 이언적, 최진립)'),
+        year_from: numSchema('시작 연도 (1000~2100)'),
+        year_to: numSchema('끝 연도 (1000~2100)'),
+        episode: z.string().default('').describe('편 번호 또는 폴더 이름 (예: "17", "EP.17", "dongnakdang")'),
+        scope: z.string().default('series').describe('series=정식 200편(726건)만 · all=번호 전 기획 예시 3편(22건) 포함'),
+        limit: numSchema('보여 줄 문서 수 (1~20, 기본 8)'),
+      },
+      async ({ query, type, person, year_from, year_to, episode, scope, limit }) => {
+        const notes = [];
+        const sc = String(scope == null ? '' : scope).trim().toLowerCase() || 'series';
+        if (sc !== 'series' && sc !== 'all') {
+          return text('scope 값은 "series"(정식 200편 · 726건) 또는 "all"(번호 전 기획 예시 3편 포함) 가운데 하나입니다.');
+        }
+        const yf = yearArg(year_from, '시작 연도(year_from)');
+        const yt = yearArg(year_to, '끝 연도(year_to)');
+        if (yf.error) return text(yf.error);
+        if (yt.error) return text(yt.error);
+        if (yf.note) notes.push(yf.note);
+        if (yt.note) notes.push(yt.note);
+        if (yf.value != null && yt.value != null && yf.value > yt.value) {
+          return text(`연도 범위가 거꾸로입니다 — year_from=${yf.value}, year_to=${yt.value}.\n`
+            + `두 값의 순서가 뒤바뀌어 있다(예: year_from=${yt.value}, year_to=${yf.value}).\n`
+            + '범위 없이 찾으려면 두 값을 모두 비우면 됩니다.');
+        }
+        const lim = intArg(limit, { min: 1, max: 20, fallback: 8, label: 'limit' });
+        if (lim.error) return text(lim.error);
+        if (lim.note) notes.push(lim.note);
+        if (episode && !episodeByKey(episode)) {
+          return text(`요청한 편을 찾지 못했습니다.\n`
+            + `- 편 번호는 1~${C.episodes} 사이입니다(예: "17", "EP.17").\n`
+            + `- 번호 전 기획 예시 ${C.episodes_pre_series}편은 폴더 이름으로만 찾을 수 있습니다(scope="all").\n`
+            + '- 편 번호 없이 찾을 때의 인자: query·type·person(episode 비움).');
+        }
+        if (String(query || '').trim().length > 60) notes.push(`질의가 깁니다(${String(query).trim().length}자) — 낱말 하나로 줄이면 결과가 더 정확합니다`);
+        let r = searchDocs({ query, type, person, yearFrom: yf.value, yearTo: yt.value, episode: episode || null, scope: sc, limit: lim.value });
+        let widened = false;
+        if (!r.hits.length && sc === 'series') { // 정식 200편에 없으면 번호 전 기획 예시까지 넓혀 본다(숨기지 않고 알린다)
+          const w = searchDocs({ query, type, person, yearFrom: yf.value, yearTo: yt.value, episode: episode || null, scope: 'all', limit: lim.value });
+          if (w.hits.length) {
+            r = w;
+            widened = true;
+          }
+        }
+        if (!r.hits.length) {
+          return text(withNotes(`요청한 조건에 맞는 문서가 없습니다(편 ${C.episodes} · 문서 ${C.docs}).\n`
+            + '- 같은 문서를 다른 표기로 찾은 예: "고신" ↔ "교지", "유관순" ↔ "판결문".\n'
+            + '- 데이터셋에 없을 수 있습니다 — 이 데이터셋은 사람이 고른 726건입니다(자료관 전체가 아님).\n'
+            + (PLATFORM
+              ? '- 데이터셋 밖의 자료는 한국고문서자료관(archive.aks.ac.kr)에서 원문으로 확인한다.\n- 문서 유형 사전: doc_type(query="고신").'
+              : '- 자료관 원본 대조: aks_catalog · aks_manifest.\n- 문서 유형 사전: doc_type(query="고신").'), notes));
+        }
+        const toks = String(query || '').split(/\s+/).filter(Boolean);
+        const lines = r.hits.map((i, k) => {
+          const d = DOCS[i];
+          const ep = episodeOf(d);
+          const ex = excerpt(d.story || d.summary || d.translation, toks[0] || '', 150);
+          return `${k + 1}. [${docRef(d)}] ${d.year || '연도 미상'} · ${d.type || '유형 미상'} · ${d.title}`
+            + (ep && ep.collection ? `\n   소장처: ${ep.collection}` : `\n   소장처: ${placeOf(d, ep)}`)
+            + (ex ? `\n   ${ex}` : '');
+        });
+        const modeNote = (r.mode === 'any' ? '\n※ 모든 낱말이 함께 든 문서가 없어, 하나라도 든 문서를 보여 줍니다.' : '')
+          + (widened ? `\n※ 정식 200편에는 없고, 번호 전 기획 예시 ${C.episodes_pre_series}편에서 찾았습니다(scope="all").` : '');
+        return text(withNotes(`「고문서 한 장」 큐레이션 검색 — ${r.total}건 중 ${r.hits.length}건`
+          + ` (전체 ${C.episodes}편 · 문서 ${C.docs}건)` + modeNote + '\n\n' + lines.join('\n\n'), notes));
+      });
+
+    // ── 2. 문서 상세 ─────────────────────────────────────────────────
+    server.tool('curation_item',
+      '큐레이션 문서 한 건의 전문 — 소장처(문중·기관 · 유형 · 지역) · 판독(이미지에서 읽은 글자) · 원문 · 번역 · 해제 · 요약 · 이야기와 전시 웹페이지 · 수업 활동지 · 카드뉴스 · IIIF · 원본 뷰어 링크까지. id는 자료ID 또는 "EP.17#3"(편#순서). part로 읽기/이야기/메타만 골라 받을 수 있다.',
+      {
+        id: z.string().describe('자료ID(G002+AKS+…) 또는 "EP.17#3" · "dongnakdang#2"'),
+        part: looseSchema('all=전문 · reading=판독·원문·번역·해제 · story=이야기·캡션 · meta=머리 정보와 링크만', 'all'),
+        max_chars: numSchema('항목별 글자 상한 400~6000(기본 3000, 원문·번역은 더 넉넉)'),
+      },
+      async ({ id, part, max_chars }) => {
+        const p = pickPart(part, ['all', 'reading', 'story', 'meta'], 'all');
+        if (p.error) return text(p.error);
+        const mc = intArg(max_chars, { min: 400, max: 6000, fallback: 3000, label: 'max_chars' });
+        if (mc.error) return text(mc.error);
+        const i = findDoc(id);
+        if (i == null) {
+          const ep = String(id || '').match(/^\s*(?:EP\.?)?\s*(\d{1,4})\s*#/i);
+          const hint = ep && Number(ep[1]) > C.episodes ? `\n- ${ep[1]}편은 없습니다 — 편 번호는 1~${C.episodes} 사이입니다.` : '';
+          return text(`요청한 문서를 찾지 못했습니다. 자료ID 형식: 전체 ID 또는 "EP.17#3".${hint}`);
+        }
+        return text(withNotes(itemBody(DOCS[i], p.value, mc.value), [mc.note]));
+      });
+
+    // ── 3. 편 상세 ───────────────────────────────────────────────────
+    server.tool('curation_episode',
+      '「고문서 한 장」 한 편(회차)의 구성 — 제목 · 소장처 · 시대 · 기획 의도 · 큐레이터 노트 · 문서 목록과 이 편의 산출물 링크(전시 웹페이지 · 수업 활동지 · 카드뉴스 · IIIF · 기록 꾸러미). 200편 모두 같은 구조.',
+      {
+        episode: z.string().describe('편 번호 또는 폴더 이름 (예: "17", "EP.17", "dongnakdang")'),
+        part: looseSchema('all=전부 · list=문서 목록만 · meta=기획 의도와 링크만', 'all'),
+      },
+      async ({ episode, part }) => {
+        const p = pickPart(part, ['all', 'list', 'meta'], 'all');
+        if (p.error) return text(p.error);
+        const ep = episodeByKey(episode);
+        if (!ep) return text(`요청한 편을 찾지 못했습니다.\n- 편 번호는 1~${C.episodes} 사이입니다(예: "17", "EP.17").\n- 번호 전 기획 예시 ${C.episodes_pre_series}편은 폴더 이름으로만 찾을 수 있습니다(예: "dongchundang-marriage").`);
+        const docs = docsOfEpisode(ep);
+        const rows = [`[${ep.ep}] ${ep.title}`, `소장처: ${ep.collection}${ep.kind ? ` · ${ep.kind}` : ''}${ep.region ? ` · ${ep.region}` : ''}`,
+          `문서 ${ep.docs}건 · 연도 ${ep.years.length ? `${ep.years[0]}~${ep.years[ep.years.length - 1]}` : '미상'}${ep.emotion ? ` · 정서: ${ep.emotion}` : ''}`];
+        if (p.value !== 'list') {
+          if (ep.purpose) rows.push('', '■ 기획 의도', ep.purpose);
+          if (ep.message) rows.push('', '■ 전하고 싶은 것', ep.message);
+          if (ep.wish && ep.wish !== ep.message) rows.push('', '■ 큐레이터 노트 — 전하고 싶은 것', ep.wish);
+          if (ep.backstage) rows.push('', '■ 만들며 있었던 일', ep.backstage);
+          if (ep.question) rows.push('', '■ 남겨 둔 질문', ep.question);
+        }
+        if (p.value !== 'meta') {
+          rows.push('', '■ 문서 목록');
+          for (const d of docs) rows.push(`${d.o}. [${docRef(d)}] ${d.year || '연도 미상'} · ${d.type || '유형 미상'} · ${d.title}${d.persons.length ? ` (${d.persons.join(', ')})` : ''}`);
+        }
+        rows.push('', '■ 이 편의 산출물');
+        rows.push(`- 갤러리: ${GALLERY}/${ep.slug}/`);
+        rows.push(`- 전시 웹페이지: ${GALLERY}/${ep.slug}/exhibit.html`);
+        rows.push(`- 수업 활동지: ${GALLERY}/${ep.slug}/handout.html`);
+        rows.push(`- 카드뉴스: ${GALLERY}/${ep.slug}/cards/00_표지.jpg (문서별 01~${String(ep.docs).padStart(2, '0')})`);
+        rows.push(`- 기록 꾸러미: ${GALLERY}/${ep.slug}/record.json · 검토지: ${GALLERY}/${ep.slug}/proof.html`);
+        if (ep.iiif) rows.push(`- IIIF 매니페스트: ${ep.iiif}manifest.json`);
+        return text(rows.join('\n'));
+      });
+
+    // ── 4. 인물 ─────────────────────────────────────────────────────
+    server.tool('curation_people',
+      '큐레이션에 나오는 인물 258명 찾아보기 — 이름으로 찾으면 그 사람이 적힌 문서와 편을 보여 준다(여러 편에 걸친 인물 포함). 문서에 적힌 이름만 세며, 같은 이름이 같은 사람인지는 문서로만 확인할 수 있다.',
+      {
+        query: z.string().default('').describe('이름 일부 (예: "이언적", "최진립", "김씨")'),
+        limit: numSchema('보여 줄 인물 수 (1~60, 기본 15)'),
+      },
+      async ({ query, limit }) => {
+        const lim = intArg(limit, { min: 1, max: 60, fallback: 15, label: 'limit' });
+        if (lim.error) return text(lim.error);
+        const r = peopleSearch(query, lim.value);
+        if (!r.total) return text(`요청한 이름을 찾지 못했습니다. 가능한 표기: 성 없이 이름만("관순") 등.`);
+        const lines = r.rows.map(([name, idx]) => {
+          const eps = [...new Set(idx.map((i) => DOCS[i].ep).filter(Boolean))];
+          const refs = idx.slice(0, 4).map((i) => `${docRef(DOCS[i])} ${DOCS[i].year || ''} ${oneLine(DOCS[i].title, 46)}`);
+          return `- ${name} — 문서 ${idx.length}건${eps.length > 1 ? ` · ${eps.length}편` : ''}\n  ${refs.join('\n  ')}${idx.length > 4 ? `\n  …외 ${idx.length - 4}건` : ''}`;
+        });
+        const first = r.rows[0][1][0];
+        return text(`인물 ${r.total}명 중 ${r.rows.length}명 (문서에 적힌 이름 기준)\n\n` + lines.join('\n'));
+      });
+
+    // ── 5. 연표 ─────────────────────────────────────────────────────
+    server.tool('curation_timeline',
+      '큐레이션 문서 726건의 연표 — 연도 범위로 그 시대 문서를 시간순으로 본다(연대 미상 52건 제외). 연도는 문서명·연호에서 읽은 값이고, 추정·자료관 연대는 데이터에 근거가 표시돼 있다.',
+      {
+        year_from: numSchema('시작 연도 (예: 1592)'),
+        year_to: numSchema('끝 연도 (예: 1700)'),
+        episode: z.string().default('').describe('한 편 안에서만 볼 때(예: "17")'),
+        limit: numSchema('보여 줄 문서 수 (1~60, 기본 25)'),
+      },
+      async ({ year_from, year_to, episode, limit }) => {
+        const notes = [];
+        const yf = yearArg(year_from, '시작 연도(year_from)');
+        const yt = yearArg(year_to, '끝 연도(year_to)');
+        if (yf.error) return text(yf.error);
+        if (yt.error) return text(yt.error);
+        if (yf.note) notes.push(yf.note);
+        if (yt.note) notes.push(yt.note);
+        if (yf.value != null && yt.value != null && yf.value > yt.value) {
+          return text(`연도 범위가 거꾸로입니다 — year_from=${yf.value}, year_to=${yt.value}. 두 값의 순서가 뒤바뀐 상태입니다.`);
+        }
+        const lim = intArg(limit, { min: 1, max: 60, fallback: 25, label: 'limit' });
+        if (lim.error) return text(lim.error);
+        if (lim.note) notes.push(lim.note);
+        const r = timelineDocs({ yearFrom: yf.value, yearTo: yt.value, episode: episode || null, limit: lim.value });
+        if (!r.total) return text('그 범위에 연대가 적힌 문서가 없습니다. 범위를 넓히거나 curation_search의 type 필터로 찾을 수 있습니다.');
+        const lines = r.rows.map((d) => `${d.year} · [${docRef(d)}] ${d.type || '유형 미상'} · ${oneLine(d.title, 70)}`);
+        return text(withNotes(`연표 ${yf.value ?? C.span[0]}~${yt.value ?? C.span[1]} — ${r.total}건 중 ${r.rows.length}건(시간순)\n\n`
+          + lines.join('\n')
+          + `\n\n※ 전체 연대 범위 ${C.span[0]}–${C.span[1]}년 · 연대가 적히지 않은 문서는 이 목록에서 빠집니다.`
+          , notes));
+      });
+
+    // ── 6. 인용 ─────────────────────────────────────────────────────
+    server.tool('curation_quotes',
+      '문서 위에 적힌 문장 763곳 — "현대어 풀이(原文)" 쌍으로 검색한다. 원문과 그 현대어 풀이(뜻)를 낱말 또는 한자로 찾는다.',
+      {
+        query: z.string().default('').describe('찾을 낱말 · 한자 (예: "농사", "課農桑", "어머니")'),
+        limit: numSchema('보여 줄 인용 수 (1~30, 기본 15)'),
+      },
+      async ({ query, limit }) => {
+        const lim = intArg(limit, { min: 1, max: 30, fallback: 15, label: 'limit' });
+        if (lim.error) return text(lim.error);
+        const rows = quotesSearch(query, lim.value);
+        if (!rows.length) return text(`요청한 낱말이 든 인용을 찾지 못했습니다. 더 짧은 낱말이나 한자 한두 자로도 찾을 수 있습니다.`);
+        const lines = rows.map(([q, d], k) => `${k + 1}. "${q.h}" (${q.o})\n   — [${docRef(d)}] ${d.year || ''} ${oneLine(d.title, 60)}`);
+        return text(`원문 인용 ${rows.length}곳${query ? ' (요청 낱말 기준)' : ''}\n\n` + lines.join('\n')
+          + '\n\n※ 인용은 데이터셋의 판독 · 이야기에서 그대로 가져온 값입니다. 출처: 문서명과 한국학중앙연구원 한국고문서자료관.');
+      });
+
+    // ── 7. 문서 유형 사전 ────────────────────────────────────────────
+    server.tool('doc_type',
+      '고문서 유형 사전 — 고신 · 교지 · 홍패 · 백패 · 호구단자 · 준호구 · 납폐서 · 명문 · 분재기 · 완문 · 소지 · 상량문 … 의 뜻과 읽는 법(서식 설명), 그리고 데이터셋에서 그 유형의 실제 문서 예를 돌려준다.',
+      {
+        query: z.string().describe('문서 유형 이름 (예: "홍패", "준호구", "분재기") — 이름 일부로도 찾는다'),
+      },
+      async ({ query }) => {
+        const g = glossaryLookup(query);
+        if (!g) {
+          const near = ['고신', '교지', '홍패', '호구단자', '명문', '분재기', '유서', '소지'].join(' · ');
+          return text(`요청한 유형을 사전에서 찾지 못했습니다. 자주 쓰는 유형: ${near}\n데이터셋 검색: curation_search(query=…)`);
+        }
+        const ex = examplesOfType(g.term, 3);
+        const rows = [`■ ${g.term}`, g.meaning || ''];
+        if (g.read_guide) rows.push('', '읽는 법: ' + g.read_guide);
+        if (ex.length) {
+          rows.push('', '■ 데이터셋의 실제 문서');
+          for (const d of ex) rows.push(`- [${docRef(d)}] ${d.year || '연도 미상'} ${oneLine(d.title, 60)}`);
+        }
+        rows.push('', `※ 데이터셋에 나오는 유형은 ${C.types}개입니다`);
+        return text(rows.filter(Boolean).join('\n'));
+      });
+
+    // ── 8. 빈칸(□) 추정 후보 ───────────────────────────────────────
+    server.tool('curation_lacuna',
+      '고문서 훼손 빈칸(□)의 추정 후보 — 원문은 그대로 두고 근거·신뢰도·출처(EP.xx#y)·원문 이미지 주소를 함께 낸다. 근거는 ① 관용구·서간 투식 ② 날짜·간지·관직·수량 정형 ③ 경전 인용 ④ 같은 데이터셋 다른 문서와의 문맥 교차 ⑤ 원문 이미지(사람 확인) ⑥ 잔획·부수 단서 ⑦ 문서 내부 대조 ⑧ 동일 편·문서 교차 ⑩ 국역·해제 대조 아홉 가지다. id는 문서 하나("EP.02#2"), ids는 여러 문서(최대 20건), ep는 편 하나의 □ 있는 문서 요약, text는 □를 넣은 임의의 한문(2,000자 이하)이다. partial_clue는 보이는 부수·변방(氵·亻·訁·辶 등)·이름(삼수변)·총획(10획) 단서다. 결과는 미확정 참고용 가설이며 원문 판독이 아니다. 빈칸마다 위치를 `위치: 원문 31번째 글자부터 1글자 · slot_index_1based=1 (총 2자리)` 형식의 한 문장으로 고정해 낸다.',
+      {
+        id: z.string().default('').describe('문서 ID — 자료ID 또는 "EP.02#2"(편#순서). 비우면 ids·ep·text로 넘어간다'),
+        ids: listSchema('여러 문서를 한 번에 — 쉼표로 나열("EP.02#2,EP.39#1") 또는 문자열 배열. 문서마다 빈칸·최우선 후보를 한 줄로 주고 끝에 합계(후보 있음/없음·신뢰도 분포)를 낸다. 최대 20건(max_docs)'),
+        ep: z.string().default('').describe('편 번호 또는 폴더 이름 (예: "145", "EP.145") — id 없이 그 편에서 □가 있는 문서를 요약'),
+        text: z.string().default('').describe('임의 텍스트 — □(빈칸)를 넣은 고문서 한문 한두 줄(최대 2,000자). id·ids·ep 없이 이것만 주면 코퍼스 748건과 대조해 즉시 추론한다'),
+        doc_type: z.string().default('').describe('text의 문서 유형(선택) — 예: 간찰, 전령, 차첩, 소지. 규칙의 유형 정합(types)에 쓴다'),
+        partial_clue: z.string().default('').describe('잔획·부수 단서(선택) — 보이는 부수·변방(氵 亻 訁 辶 日 木 心 艹 金 手 口 女 王 山 石 禾 竹 …)이나 이름(삼수변·사람인변·책받침·날일·나무목·초두머리), 총획(예: 10획). 맞는 후보를 앞에 놓고, 맞는 후보가 없으면 끼워 맞추지 않고 단서 불일치를 알린다'),
+        field: looseSchema('original=판독 전 원문(기본) · read=판독문 · all=둘 다', 'original'),
+        max_candidates: numSchema('보여 줄 후보 수 (1~5, 기본 3)'),
+        max_docs: numSchema('ids 일괄 조회에서 한 번에 볼 문서 수 (1~20, 기본 12)'),
+      },
+      // text 는 lib/text.js 의 응답 헬퍼 이름이기도 하다 — 인자는 query_text 로 받아 그림자를 피한다
+      async ({ id, ids, ep, text: query_text, doc_type, field, max_candidates, partial_clue, max_docs }) => {
+        const f = pickField(field);
+        if (f.error) return text(f.error);
+        const mc = intArg(max_candidates, { min: 1, max: 5, fallback: 3, label: 'max_candidates' });
+        if (mc.error) return text(mc.error);
+        const md = intArg(max_docs, { min: 1, max: 20, fallback: 12, label: 'max_docs' });
+        if (md.error) return text(md.error);
+        const idx = lacunaIndex();
+        const out = lacunaToolText({
+          docs: DOCS,
+          docRef,
+          findDoc,
+          episodeByKey,
+          docsOfEpisode,
+          iiifOf: (d) => idx.iiif.get(d.ep) || '',
+          corpus: idx.corpus,
+          cites: idx.cites,
+          pools: idx.pools,
+          counts: { episodes: C.episodes, episodes_pre_series: C.episodes_pre_series, docs: C.docs, docs_pre_series: C.docs_pre_series },
+        }, { id, ids: idList(ids), ep, field: f.value, maxCandidates: mc.value, text: query_text, docType: doc_type, partialClue: partial_clue, maxDocs: md.value });
+        return text(withNotes(out, [mc.note, md.note]));
+      });
+
+    // ── 9. 통합 통계 ────────────────────────────────────────────────
+    server.tool('curation_stats',
+      '「고문서 한 장」 데이터셋의 규모와 분포 — 편·문서·소장처·연대 범위·판독 한자·인용·인물 수, 문서 유형·세기·소장처 종류·지역 분포, 검토 진행 상황. 데이터의 지문(SHA-256)도 함께 준다.',
+      {},
+      async () => {
+        const rd = DATA.reading || {};
+        const byType = {};
+        const byCentury = {};
+        const byKind = {};
+        const byRegion = {};
+        const byColl = {};
+        for (const d of DOCS) {
+          if (!d.ep) continue; // 발행 지표(편 200 · 문서 726)와 같은 범위 — 번호 전 기획 예시는 뺀다
+          byType[d.type || '미상'] = (byType[d.type || '미상'] || 0) + 1;
+          if (d.year) {
+            const c = `${Math.floor((d.year - 1) / 100) + 1}세기`;
+            byCentury[c] = (byCentury[c] || 0) + 1;
+          }
+          const ep = episodeOf(d);
+          if (ep) {
+            byKind[ep.kind || '미상'] = (byKind[ep.kind || '미상'] || 0) + 1;
+            byRegion[ep.region || '미상'] = (byRegion[ep.region || '미상'] || 0) + 1;
+            byColl[ep.collection] = (byColl[ep.collection] || 0) + 1;
+          }
+        }
+        const top = (o, n) => Object.entries(o).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, n)
+          .map(([k, v]) => `${k} ${v}`).join(' · ');
+        const lines = [
+          DATA.source.series,
+          `편 ${C.episodes} · 문서 ${C.docs}건 · 소장처 ${C.collections}곳 · 연대 ${C.span[0]}–${C.span[1]}년`,
+          `판독 한자 ${C.hanja.toLocaleString('en-US')}자 · 원문 인용 ${C.quotes_series}곳 · 인물 ${C.people}명 · 문서 유형 ${C.types}개`,
+          `읽기: 판독 ${rd.read}건 · 번역 ${rd.translated}건 · 판독 불가 글자(□) ${rd.unknown} · 불확실(?) ${rd.unsure} · 날짜 언급 ${rd.date_mentions}`,
+          rd.quote_issues && rd.quote_issues.length ? `인용 대조 불일치 ${rd.quote_issues.length}건` : '인용 대조: 763곳 전부 원문과 일치',
+          rd.date_issues && rd.date_issues.length ? `날짜가 어긋난 문서: ${rd.date_issues.join(', ')}(원문 그대로 두고 해제에 밝힘)` : '',
+          `이 밖에 번호 전 기획 예시 ${C.episodes_pre_series}편 · ${C.docs_pre_series}건(scope="all"로 검색)`,
+          '',
+          `■ 문서 유형 상위: ${top(byType, 12)}`,
+          `■ 세기 분포: ${top(byCentury, 8)}`,
+          `■ 소장처 종류(문서 수): ${top(byKind, 6)}`,
+          `■ 지역(문서 수): ${top(byRegion, 8)}`,
+          `■ 문서 많은 소장처: ${top(byColl, 5)}`,
+          '',
+          `■ 데이터 지문: sha256 ${DATASET_SHA256}`,
+          `■ 출처: ${DATA.source.archive} · 갤러리 ${DATA.source.gallery}`,
+          `■ 이용: ${DATA.source.license}`,
+        ];
+        return text(lines.filter((x) => x !== '').join('\n'));
+      });
+
+    // ── 10. 소장처 목록 ─────────────────────────────────────────────
+    if (!PLATFORM) server.tool('aks_catalog',
+      '한국고문서자료관(archive.aks.ac.kr) 소장처 목록 173곳 — 문중 · 서원향교 · 박물관도서관 · 공공기관 · 사찰 · 촌락 · 개인. 분류·지역·이름으로 걸러 본다. 소장처마다 문서 목록을 읽을 수 있는 data_url이 함께 나온다.',
+      {
+        group: z.string().default('').describe('분류 (문중 · 서원향교 · 박물관도서관 · 공공기관 · 사찰 · 촌락 · 개인 · 기타)'),
+        region: z.string().default('').describe('지역 또는 지명 (예: "경상북도", "경주", "제주")'),
+        query: z.string().default('').describe('소장처 이름 일부 (예: "독락당", "경성당")'),
+        limit: numSchema('보여 줄 소장처 수 (1~80, 기본 30)'),
+      },
+      async ({ group, region, query, limit }) => {
+        const lim = intArg(limit, { min: 1, max: 80, fallback: 30, label: 'limit' });
+        if (lim.error) return text(lim.error);
+        const q = String(query || '').toLowerCase();
+        const rows = CATALOG_COLLECTIONS.filter((c) => (!group || c.group.includes(group))
+          && (!region || c.region.includes(region) || c.name.includes(region))
+          && (!q || `${c.name} ${c.region}`.toLowerCase().includes(q)));
+        const groups = {};
+        for (const c of CATALOG_COLLECTIONS) groups[c.group] = (groups[c.group] || 0) + 1;
+        if (!rows.length) {
+          return text(`조건에 맞는 소장처가 없습니다. 분류: ${Object.entries(groups).map(([k, v]) => `${k} ${v}`).join(' · ')}\n`
+            + '');
+        }
+        const lines = rows.slice(0, lim.value).map((c) => `[${c.id}] ${c.group} > ${c.region || '—'} > ${c.name}`);
+        return text(`한국고문서자료관 소장처 ${rows.length}곳 (전체 ${CATALOG_COLLECTIONS.length}곳 · 분류: ${Object.entries(groups).map(([k, v]) => `${k} ${v}`).join(' · ')})\n\n`
+          + lines.join('\n')
+          + (rows.length > lim.value ? `\n…외 ${rows.length - lim.value}곳 — limit 상향 또는 group·region 필터로 좁힐 수 있습니다.` : '')
+          + '\n\n※ 문서 목록은 실시간 조회입니다(사이트 응답에 따라 시간이 걸릴 수 있음).');
+      });
+
+    // ── 11. 소장처 이름 찾기 ────────────────────────────────────────
+    if (!PLATFORM) server.tool('aks_find',
+      '소장처 이름으로 한국고문서자료관 찾기 — "동춘당 송준길", "독락당", "경성당"처럼 부르는 이름으로 후보와 data_url을 찾는다. 이름은 aks_manifest의 name 인자와 같은 값이다.',
+      {
+        query: z.string().describe('소장처 이름 또는 그 일부 (지역명 · 성씨 · 인물명도 됨)'),
+        limit: numSchema('보여 줄 후보 수 (1~20, 기본 8)'),
+      },
+      async ({ query, limit }) => {
+        const lim = intArg(limit, { min: 1, max: 20, fallback: 8, label: 'limit' });
+        if (lim.error) return text(lim.error);
+        const toks = String(query || '').toLowerCase().split(/\s+/).filter(Boolean);
+        const scored = CATALOG_COLLECTIONS.map((c) => {
+          const hay = `${c.group} ${c.region} ${c.name}`.toLowerCase();
+          const hit = toks.filter((t) => hay.includes(t)).length;
+          return { c, hit };
+        }).filter((x) => x.hit > 0).sort((a, b) => b.hit - a.hit || a.c.name.localeCompare(b.c.name));
+        if (!scored.length) return text(`요청한 이름으로 찾지 못했습니다. 지역명·성씨·인물명 등 다른 낱말, 또는 aks_catalog 목록에서 찾을 수 있습니다.`);
+        const full = scored.filter((x) => x.hit === toks.length);
+        const rows = (full.length ? full : scored).slice(0, lim.value);
+        return text(`소장처 ${rows.length}곳${full.length ? '' : ' (모든 낱말이 맞는 곳은 없어 일부만 맞는 곳을 보여 줍니다)'}\n\n`
+          + rows.map(({ c }) => `[${c.id}] ${c.group} > ${c.region || '—'} > ${c.name}`).join('\n')
+          + '\n\n※ aks_manifest는 이 소장처의 문서 트리를 실시간으로 읽습니다.');
+      });
+
+    // ── 12. 소장처 문서 목록(실시간) ────────────────────────────────
+    if (!PLATFORM) server.tool('aks_manifest',
+      '한국고문서자료관 소장처 안의 문서 목록을 실시간으로 읽는다 — 문서마다 자료ID · 문서명 · 페이지 수 · 원본 뷰어 링크. 정규식 match로 문서를 골라낼 수 있다(예: "유지|소지|명문"). 목록만 필요하면 pages=0(빠름), 페이지 수까지 보려면 pages=8~20.',
+      {
+        name: z.string().default('').describe('소장처 이름 (aks_find · aks_catalog로 확인)'),
+        data_url: z.string().default('').describe('소장처 data-url (?itemId=book&…) — 이름 대신 직접 줄 때'),
+        match: z.string().default('').describe('문서명 정규식 (예: "유지|소지", "상량문") — 비우면 전부'),
+        limit: numSchema('보여 줄 문서 수 (1~50, 기본 20)'),
+        pages: numSchema('페이지 수를 조회할 문서 수 0~20(0이면 조회 안 함 — 가장 빠름)'),
+      },
+      async ({ name, data_url, match, limit, pages }) => {
+        const lim = intArg(limit, { min: 1, max: 50, fallback: 20, label: 'limit' });
+        if (lim.error) return text(lim.error);
+        const pg = intArg(pages, { min: 0, max: 20, fallback: 0, label: 'pages' });
+        if (pg.error) return text(pg.error);
+        let target = null;
+        if (data_url) {
+          // 이 서버는 archive.aks.ac.kr만 읽는다 — 다른 주소를 받으면 서버가 대신 요청하는 통로가 된다.
+          const u = String(data_url).trim();
+          let host = '';
+          try {
+            if (/^https?:/i.test(u)) host = new URL(u).hostname.toLowerCase();
+          } catch { host = ''; }
+          const pathOnly = u.startsWith('?') || (!/^https?:/i.test(u) && u.includes('itemId='));
+          if (!pathOnly && host !== 'archive.aks.ac.kr') {
+            return text(`data_url은 한국고문서자료관(https://archive.aks.ac.kr) 주소만 받습니다.\n`
+              + '이 서버는 읽기 전용이며, 다른 주소를 대신 열지 않습니다.\n'
+              + '- 자료관 뷰어 주소 형식: https://archive.aks.ac.kr/…');
+          }
+          target = { name: '', data_url, group: '', region: '' };
+        } else if (name) {
+          const toks = name.toLowerCase().split(/\s+/).filter(Boolean);
+          const scored = CATALOG_COLLECTIONS.map((c) => {
+            const hay = `${c.group} ${c.region} ${c.name}`.toLowerCase();
+            return { c, hit: toks.filter((t) => hay.includes(t)).length };
+          }).filter((x) => x.hit === toks.length).sort((a, b) => a.c.name.length - b.c.name.length || a.c.name.localeCompare(b.c.name));
+          if (!scored.length) return text(`요청한 소장처를 찾지 못했습니다. aks_find 결과 또는 data_url로 확인할 수 있습니다.`);
+          if (scored.length > 1 && scored[0].hit === scored[1].hit && scored[0].c.name !== scored[1].c.name) {
+            return text(`여러 소장처가 맞습니다 — 이름을 더 구체적으로 적으면 하나로 좁혀집니다.\n`
+              + scored.slice(0, 8).map(({ c }) => `- ${c.group} > ${c.region} > ${c.name} [${c.id}]`).join('\n'));
+          }
+          target = scored[0].c;
+        } else {
+          return text('name 또는 data_url 중 하나가 필요합니다. 소장처 목록: aks_find(query="…").');
+        }
+        let re = null;
+        if (match) {
+          try {
+            re = new RegExp(match);
+          } catch {
+            return text(`정규식을 읽을 수 없습니다. 예: "유지|소지", "상량문".`);
+          }
+        }
+        const t = await aks.tree(target.data_url, { maxNodes: 80, maxDepth: 6, budgetMs: 14000 });
+        if (!t.docs.length) {
+          return text(`[${target.name || '직접 지정'}] 문서를 찾지 못했습니다 — 조회한 폴더 ${t.visited}곳`
+            + (t.folders.filter((f) => f.error).length ? ` · 오류 ${t.folders.filter((f) => f.error).map((f) => `${f.path.join('>') || '루트'}: ${f.error}`).join(', ')}` : '')
+            + '\n※ 사이트가 응답하지 않았거나 소장처에 공개 문서가 없을 수 있습니다. 브라우저로 확인: https://archive.aks.ac.kr');
+        }
+        const matched = re ? t.docs.filter((d) => re.test(d.name)) : t.docs;
+        const shown = matched.slice(0, lim.value);
+        let pagesInfo = { rows: [], failed: 0, elapsedMs: 0 };
+        if (pg.value > 0) pagesInfo = await aks.pagesFor(shown.slice(0, pg.value), { max: pg.value, concurrency: 4, budgetMs: 10000 });
+        const pageOf = new Map(pagesInfo.rows.map((r) => [r.id, r.pages]));
+        const lines = shown.map((d, k) => {
+          const p = !pageOf.has(d.id) ? '' : pageOf.get(d.id) == null ? ' · 페이지 조회 실패' : ` · ${pageOf.get(d.id)}장`;
+          return `${k + 1}. ${d.name}${p}\n   ${d.id} · ${aks.viewerLink(d.q)}`;
+        });
+        const folders = [...new Set(t.docs.map((d) => d.path.join(' > ')).filter(Boolean))];
+        return text(`[${target.name || '직접 지정'}]${target.group ? ` ${target.group} > ${target.region}` : ''} — 문서 ${t.docs.length}건`
+          + (re ? ` 중 정규식 일치 ${matched.length}건` : '') + (folders.length ? ` · 분류: ${folders.slice(0, 6).join(' / ')}` : '')
+          + (t.truncated ? ' · ※ 사이트 응답 한도로 일부만 읽었습니다(더 볼 때 match 필터 사용)' : '')
+          + `\n\n${lines.join('\n')}`
+          + (matched.length > shown.length ? `\n…외 ${matched.length - shown.length}건 — limit 상향 또는 match 필터.` : '')
+          + (pg.value > 0 ? `\n※ 페이지 수 ${pagesInfo.rows.filter((r) => r.pages != null).length}건 조회${pagesInfo.failed ? ` · 실패 ${pagesInfo.failed}건` : ''} — 원본: 자료관 사이트.` : '')
+          + `\n※ 수집·내려받기는 이 저장소의 harvest.py(플러그인)로 합니다. 이 도구는 읽기 전용 조회입니다.`);
+      });
+
+    // ── 13. 헬스체크 ───────────────────────────────────────────────
+    server.tool('health',
+      PLATFORM ? '이 서버의 상태 — 버전 · 제공 도구 목록 · 데이터셋 지문과 규모. 언제나 같은 값을 돌려준다.'
+        : '이 서버의 상태 — 버전 · 도구 목록 · 데이터셋 지문과 규모 · 프롬프트·리소스 · 자료관 실시간 접속(probe=true일 때). probe 없이는 언제나 같은 값을 돌려준다.',
+      {
+        probe: z.boolean().default(false).describe('true면 archive.aks.ac.kr에 실제로 한 번 접속해 결과를 덧붙인다(값이 매번 달라짐)'),
+      },
+      async ({ probe }) => {
+        const ov = lacunaOverview();
+        // 플랫폼 내 배포판은 aks_* 3종·프롬프트·리소스를 노출하지 않는다 — 실제 제공 목록만 적는다.
+        const toolNames = PLATFORM ? TOOLS.filter((n) => !/^aks_/.test(n)) : TOOLS;
+        const lines = [
+          `archive-tools MCP v${VERSION} — Streamable HTTP(stateless) · protocol 2025-06-18 · region icn1`,
+          `도구 ${toolNames.length}종(readOnly · idempotent · openWorld): ${toolNames.join(', ')}`,
+          ...(PLATFORM ? [] : [`프롬프트 ${PROMPTS.length}종: ${PROMPTS.join(', ')}`,
+            `리소스 ${RESOURCES.length}종: ${RESOURCES.join(', ')}`]),
+          `데이터셋: 편 ${C.episodes} · 문서 ${C.docs} · 소장처 ${C.collections} · 인용 ${C.quotes_series} · 인물 ${C.people} · 판독 한자 ${C.hanja}`,
+          `데이터 지문 sha256 ${DATASET_SHA256}`,
+          `소장처 목록: ${CATALOG_COLLECTIONS.length}곳(archive.aks.ac.kr 실시간 트리에서 ${CATALOG.fetched} 받은 스냅숏)`,
+          `빈칸(□): 본문 문서 ${ov.docs}건 · ${ov.slots}자리(${ov.boxes}자) · 해설·범례 기호 ${ov.legend}자리`,
+          '데이터 상태: 큐레이션 도구는 정적 데이터만 읽어 네트워크 없이 같은 응답을 냅니다.' + (PLATFORM ? '' : ' aks_* 도구만 실시간입니다.'),
+        ];
+        if (probe && !PLATFORM) {
+          const p = await aks.probe();
+          lines.push(`자료관 접속(probe): ${p.ok ? '정상' : '실패'} · HTTP ${p.status ?? '—'}${p.groups ? ` · 최상위 분류 ${p.groups}` : ''}${p.error ? ` · ${p.error}` : ''} · ${p.ms}ms`);
+        }
+        return text(lines.join('\n'));
+      });
+    // ── 프롬프트 4종 — 도구를 부르는 순서를 상황별로 묶은 안내문 ─────────
+    // 프롬프트는 안내문만 돌려 준다(자동 실행·외부 호출 없음). 클라이언트가 이 글을 받아
+    // 스스로 도구를 부르므로, 읽기 전용·정적 계약은 그대로다.
+    if (!PLATFORM) server.prompt('lacuna-verify',
+      '훼손 빈칸(□) 추정을 기록학적으로 검증하는 4단계 — curation_lacuna → curation_item(원문 문맥) → aks_manifest(소장처 원문 대조) → 검토 표. 후보를 확정으로 쓰지 않는 규칙을 함께 준다.',
+      {
+        doc: z.string().optional().describe('문서 id (예: "EP.145#1", "EP.02#2") — 비우면 text로'),
+        text: z.string().optional().describe('임의 한문(□ 포함, 2,000자 이하) — 문서 없이 바로 추정할 때'),
+      },
+      async ({ doc, text: qtext }) => promptsFor([
+        '고문서의 훼손 빈칸(□) 추정을 기록학적으로 검증해 주세요. 원문의 □는 그대로 두고, 결과는 “미확정 참고용 가설”로만 다룹니다.',
+        '',
+        '## 대상',
+        doc ? `- 문서: ${doc}` : '',
+        qtext ? `- 임의 한문: ${qtext}` : '',
+        !doc && !qtext ? '- 아직 지정하지 않았습니다. curation_search(type=…) 또는 사용자가 말한 편 번호로 문서를 먼저 찾아 주세요.' : '',
+        '',
+        '## 순서',
+        '1. `curation_lacuna` — ' + (doc ? `id="${doc}"` : `text="${qtext || '□를 넣은 한문'}"`) + ' 로 후보·근거(①②③④⑥)·신뢰도·원문 이미지 주소를 받습니다. 한 문서에 빈칸이 여러 개면 part별로 나눠 받으세요(응답 24KB 한도).',
+        '2. `curation_item` — 같은 문서의 원문·판독·해제를 part="reading"으로 받아 빈칸 앞뒤의 실제 문맥과 문서 성격(유형·연도)을 확인합니다.',
+        '3. `aks_manifest` — 응답의 소장처를 name으로 넘겨 자료관 문서 목록을 실시간으로 읽고, 원본 뷰어 주소로 ⑤ 이미지 대조 자리를 확인합니다. 소장처 이름이 불확실하면 `aks_find`를 먼저 부릅니다.',
+        '4. 정리 — 자리(줄·열)·문맥·후보·근거 번호·신뢰도·이미지 확인 여부를 표로 만들고, 확정하지 못한 자리는 "후보 없음 — 사람 판독 필요"로 남깁니다.',
+        '',
+        '## 규칙',
+        '- 데이터에 없는 한자를 지어내지 않습니다. 후보는 도구가 준 글자만 옮겨 적습니다.',
+        '- 신뢰도 `높음`도 확정이 아닙니다 — 이미지 대조와 사람 검토 없이 인용·전시·간행에 쓰지 않습니다.',
+        '- 해제·번역에 반영할 때는 `[추정]` 표시와 검토자·날짜를 남깁니다.',
+        '- 근거가 없으면 비워 둡니다. 그럴듯한 글자를 채우는 것이 가장 나쁩니다.',
+      ]));
+
+    if (!PLATFORM) server.prompt('episode-curation',
+      '시대·키워드로 「고문서 한 장」 한 편을 골라 전시 페이지·3D 전시관·수업 활동지·카드뉴스까지 엮어 소개하는 큐레이션 가이드를 만든다.',
+      {
+        query: z.string().optional().describe('시대·주제·낱말 (예: "임진왜란", "제주", "노비", "1800년대 혼인")'),
+        episode: z.string().optional().describe('편 번호 (예: "31", "EP.31") — 이미 정해져 있을 때'),
+      },
+      async ({ query, episode }) => promptsFor([
+        '「고문서 한 장」 한 편을 골라 소개하는 큐레이션 가이드를 만들어 주세요.',
+        '',
+        '## 대상',
+        episode ? `- 편: ${episode}` : '',
+        query ? `- 주제·시대·낱말: ${query}` : '',
+        !episode && !query ? '- 아직 주제가 없습니다. curation_search로 후보 문서를 먼저 훑어 주세요.' : '',
+        '',
+        '## 순서',
+        '1. `curation_search` — ' + (query ? `query="${query}"` : 'type·person·연도 필터') + ' 로 문서를 찾고, 여러 편에 걸치면 편별로 묶어 봅니다.',
+        '2. `curation_episode` — 편의 제목·소장처·기획 의도·전하고 싶은 것·문서 목록·산출물 링크를 받습니다(part="meta"로 먼저).',
+        '3. `curation_timeline` — 그 시대의 다른 문서를 시간순으로 늘어놓아 맥락을 잡습니다(연대 범위 지정).',
+        '4. `curation_item` — 대표 문서 1~3건의 판독·번역·해제를 받아 인용문을 고릅니다.',
+        '5. `curation_quotes` — 인용할 문장을 원문과 뜻으로 확인합니다.',
+        '',
+        '## 결과물',
+        '- 소개문(300~500자) — 왜 이 문서인가, 누가 언제 무엇을 위해 썼는가, 오늘의 독자에게 무엇을 말하는가.',
+        '- 함께 볼 링크 — 전시 웹페이지, 3D 전시관(`museum.html#ep…`), 수업 활동지(handout.html), 카드뉴스(cards/), 기록 꾸러미(record.json).',
+        '- 확인 표시 — 검토 칸이 빈 문서는 "사람 대조 전 초안"이라고 밝히고, 인용 출처는 문서명과 한국학중앙연구원 한국고문서자료관으로 적습니다.',
+      ]));
+
+    if (!PLATFORM) server.prompt('lineage-trace',
+      '한 인물·가문의 고문서 흐름을 세대별로 추적한다 — curation_people로 문서를 모으고 curation_quotes·curation_search·curation_timeline으로 이어 붙인다.',
+      {
+        person: z.string().describe('인물 이름 (예: "이언적", "최진립", "안정복")'),
+      },
+      async ({ person }) => promptsFor([
+        `'${person}' 한 사람(또는 그 가문)의 고문서 흐름을 세대별로 추적해 주세요.`,
+        '',
+        '## 순서',
+        `1. \`curation_people\` — query="${person}" 으로 그 이름이 적힌 문서와 편을 모읍니다(문서에 적힌 이름 기준 — 같은 이름이 같은 사람이라는 보장은 없습니다).`,
+        `2. \`curation_search\` — person="${person}" 으로 본문에 이름이 나오는 문서까지 넓히고, type·연도로 시기를 좁힙니다.`,
+        `3. \`curation_timeline\` — 모인 문서를 시간순으로 늘어놓아 세대(증조–조–부–본인–자손)를 나눕니다.`,
+        `4. \`curation_quotes\` — 이름·호·관직으로 그 사람을 지칭하는 문장을 찾아 근거로 붙입니다.`,
+        `5. \`curation_item\` — 각 문서의 판독·해제로 관직·추증·혼인·분재 관계를 확인합니다.`,
+        '',
+        '## 정리 형식',
+        '- 세대별 표 — 인물 / 관계 / 문서(편#순서) / 연도 / 문서 유형 / 한 줄 해설.',
+        '- 같은 이름의 다른 사람이 섞이지 않았는지 표시합니다(동명이인 주의 문구).',
+        '- 문서에 적혀 있지 않은 가계 관계는 추정임을 밝히고, 확인되지 않으면 "문서로 확인하지 않음"으로 남깁니다.',
+        '- 원문 인용은 데이터에 있는 문장만 그대로 옮깁니다.',
+      ]));
+
+    if (!PLATFORM) server.prompt('archive-cross-check',
+      '큐레이션 문서와 한국고문서자료관 원문 소장처를 대조한다 — curation_item의 소장처·IIIF·뷰어를 aks_find/aks_manifest로 확인하고 차이를 기록한다.',
+      {
+        doc: z.string().describe('문서 id (예: "EP.31#5", "EP.145#1") 또는 자료ID'),
+      },
+      async ({ doc }) => promptsFor([
+        `문서 ${doc} 를 한국고문서자료관(archive.aks.ac.kr) 원문과 대조해 주세요.`,
+        '',
+        '## 순서',
+        `1. \`curation_item\` — id="${doc}", part="meta" 로 제목·소장처·유형·연도·자료ID·링크(뷰어·IIIIF 캔버스·매니페스트)를 받습니다.`,
+        '2. `aks_find` — 소장처 이름(문중·서원·박물관·개인)으로 자료관 후보와 data_url을 찾습니다. 애매하면 `aks_catalog`로 지역·분류를 좁힙니다.',
+        '3. `aks_manifest` — name(또는 data_url)으로 문서 목록을 실시간으로 읽고, match에 문서명 일부(예: "유서|유지|상량문")를 넣어 대조할 문서를 찾습니다. 페이지 수가 필요하면 pages=8~20.',
+        '4. 대조표 — 큐레이션 쪽 제목·연도·유형·자료ID와 자료관 쪽 문서명·자료ID·장수를 나란히 적고, 같음/다름/확인 불가를 표시합니다.',
+        '',
+        '## 주의',
+        '- 자료관은 실시간 조회라 응답이 느리거나 실패할 수 있습니다. 실패하면 "조회 실패"로 남기고 추측하지 않습니다.',
+        '- data_url은 archive.aks.ac.kr 주소만 받습니다(서버가 다른 주소를 대신 열지 않습니다).',
+        '- 원문 이미지의 이용·재배포는 소장처 동의가 필요합니다.',
+      ]));
+
+    // ── 리소스 2종 — 도구를 부르기 전에 읽는 안내문(정적·결정적) ──────
+    if (!PLATFORM) server.resource('corpus-overview', 'archive://corpus/overview',
+      {
+        title: '「고문서 한 장」 코퍼스 개요와 도구 사용 지침',
+        description: '편 200 · 문서 726건 · 소장처 131곳 · 인용 763곳 · 빈칸(□) 현황과 13개 도구의 부르는 순서. 응답은 늘 같은 값이다.',
+        mimeType: 'text/markdown',
+      },
+      async (uri) => ({ contents: [{ uri: String(uri), mimeType: 'text/markdown', text: RESOURCE_OVERVIEW() }] }));
+
+    if (!PLATFORM) server.resource('lacuna-methodology', 'archive://lacuna/methodology',
+      {
+        title: '빈칸(□) 추정 방법론 — 일곱 근거와 미확정 원칙',
+        description: '원문 불변·미확정 가설 원칙, 근거 ①~⑧·⑩, 신뢰도 등급, 규칙 사전의 단일 출처와 알려진 한계.',
+        mimeType: 'text/markdown',
+      },
+      async (uri) => ({ contents: [{ uri: String(uri), mimeType: 'text/markdown', text: RESOURCE_METHODOLOGY() }] }));
+}

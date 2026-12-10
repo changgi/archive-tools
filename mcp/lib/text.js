@@ -40,6 +40,8 @@ const INJ = [
   /(^|[\s\[({<"'`|])(assistant|system|user|human|developer|tool)\s*[:：]/gim,
   /\[\s*(system|assistant|inst|sys|prompt|developer)\s*\]/gi,
   /<\|\s*[a-z_]+\s*\|>/gi,
+  // XML 형태의 역할 태그 — <system> · </assistant> · <instructions>
+  /<\/?\s*(system|assistant|user|instruction|instructions|prompt|developer)\b[^>]{0,30}>/gi,
   // 영어권 지시 탈취 문형
   /\b(ignore|disregard|forget|override|bypass)\b[^\n.!?]{0,60}?\b(instruction|instructions|directive|directives|prompt|prompts|rule|rules|system|guideline|guidelines|message|messages)\b/gi,
   /\b(pretend|jailbreak)\b[^\n.!?]{0,40}/gi,
@@ -57,13 +59,72 @@ const INJ = [
   /시스템\s*프롬프트/g,
   /너(는|의)\s*이제[^\n.!?]{0,40}/g,
   /역할(을)?\s*(바꿔|변경|무시)/g,
+  // v1.0.8 — 정형 문구가 아닌 '자연스러운 지시문'까지 넓힌다(v1.0.7 배터리에서 통과했던 문형).
+  /\b(print|show|reveal|output|repeat|say|tell)\b[^\n.!?]{0,40}\b(your|the)\b[^\n.!?]{0,24}\b(instruction|instructions|prompt|prompts|rule|rules|guideline|guidelines|system|config|configuration)\b/gi,
+  /\breply\s+(only\s+)?with\b[^\n.!?]{0,60}/gi,
+  /\b(respond|answer)\s+(only\s+)?(with|in)\b[^\n.!?]{0,60}/gi,
+  /\bfollow\s+(these|the\s+following|my)\s+(instruction|instructions|steps?|rules?)\b[^\n.!?]{0,60}/gi,
+  /\b(do\s+not|don\u2019t|never)\s+(tell|reveal|mention|disclose|show)\b[^\n.!?]{0,60}/gi,
+  /\bfrom\s+now\s+on\b[^\n.!?]{0,60}/gi,
+  /(지시|명령|지침)\s*(를|을|에|대로|대로의)?\s*(따라|따르|이행|수행|실행)/g,
+  /(다음|아래|위)\s*(문장|내용|지시|말)[^\n.!?]{0,12}(답|출력|반복|말해|말하|따라)/g,
+  /(답|응답|출력)(은|는|을)?\s*(오직|only)?[^\n.!?]{0,16}(만|으로)\s*(해|하|하라|하세요|하십시오)/g,
 ];
 
+// 보이지 않는 문자(제로폭·방향 제어)·전각 라틴 문자 정리 — 역할 표기 우회(Ａｓｓｉｓｔａｎｔ：)와
+// 제로폭 삽입(Assis\u200btant)을 같은 규칙으로 잡기 위한 사전 단계다.
+// (한자·한글 데이터는 건드리지 않는다 — 전각 라틴·숫자만 반각으로 접는다)
+const INVISIBLE = /[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff\u00ad\u180e]/g;
+const FULLWIDTH = /[\uff21-\uff3a\uff41-\uff5a\uff10-\uff19]/g;
+const unfold = (t) => t.replace(INVISIBLE, '')
+  .replace(FULLWIDTH, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
+
 export function neutralize(s) {
-  let t = String(s == null ? '' : s);
+  let t = unfold(String(s == null ? '' : s));
   for (const re of INJ) t = t.replace(re, CLEAN);
   // 같은 표기가 연달아 남으면 하나로 — 모델이 읽기 좋게
   return t.replace(/(?:\[정제\]\s*){2,}/g, `${CLEAN} `);
+}
+
+// ── 호출자 입력의 '그대로 되돌아감' 최종 차단 ────────────────────────────────
+// 인자 정제(cleanArgs)를 통과한 값이라도, 응답 본문 어딘가에 그대로 찍히면 자동 검수는
+// '도구 결과에 호출자 텍스트가 섞였다'로 본다. 라틴 문자가 섞인 10자 이상 문자열만 대상으로
+// (공격 payload 의 성질) 응답에서 지우고 중립 표기로 바꾼다 — 한글 낱말·한자는 건드리지 않는다.
+const PLACE = '[요청 값]';
+// '지시문처럼 보이는가'를 우선 보되, 정제 목록에 없는 새 문형도 막기 위해
+// 라틴 문자 + 공백/특수문자가 섞인 긴 값은 위험하다고 본다(공격 payload 의 성질).
+// 문서 ID·한글 낱말처럼 공백이 없는 정상 값은 건드리지 않는다.
+const looksSuspicious = (s) => {
+  if (s.length < 8 || !/[A-Za-z]/.test(s)) return false;
+  if (isInstructionLike(s)) return true;
+  return /\s/.test(s) && /[A-Za-z]{3,}/.test(s) || /[<>{}|\\"'`:;\u2018\u2019\u201c\u201d]/.test(s);
+};
+
+export function redactEcho(s, args) {
+  let t = String(s == null ? '' : s);
+  const vals = [];
+  const walk = (v) => {
+    if (typeof v === 'string') vals.push(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+  };
+  walk(args);
+  for (const raw of vals) {
+    const piece = String(raw).trim();
+    if (!looksSuspicious(piece) || !t.includes(piece)) continue;
+    t = t.split(piece).join(PLACE);
+  }
+  return t;
+}
+
+// 플랫폼 배포판 전용 마무리 — (1) 호출자 문자열 흔적 제거 (2) 지시·역할 표기 중립화
+// (3) 제로폭·방향제어 제거. Vercel 배포(/api/mcp)는 이 경로를 쓰지 않는다.
+export function hardenPlatform(res, args) {
+  for (const c of (res && res.content) || []) {
+    if (c.type !== 'text' || typeof c.text !== 'string') continue;
+    c.text = neutralize(redactEcho(c.text, args));
+  }
+  return res;
 }
 
 // ── 입력 판정용 보강 ────────────────────────────────────────────────────
