@@ -393,7 +393,7 @@ footer .fbot a{color:#b9ae95}
   <button type="button" class="modeBtn brief" id="btnBrief" title="지금 화면의 문서(즐겨찾기가 있으면 즐겨찾기)를 A4 한 쪽 연구·체험 요약 브리핑(.doc)으로 내려받습니다 — 범위·체험 조건·핵심 수치·문서 요약·빈칸 근거·KCI 인용, 브라우저 안에서만 생성">🖨 A4 브리핑</button>
   <button type="button" class="modeBtn pkg" id="btnPkg" title="지금 화면에 걸린 문서(최대 60건)를 통합 연구 패키지(.zip) 다섯 파일로 묶어 내려받습니다 — 안내·CSV·BibTeX·RIS·요약서(.doc), 브라우저 안에서만 생성">⬇ 연구 패키지</button>
   <button type="button" class="modeBtn ws" id="btnWs" aria-pressed="false" title="고른 편이나 테마 코스로 학생용 활동지·교사용 해설 정답지(.doc)를 만듭니다">📚 활동지</button>
-  <button type="button" class="modeBtn fav" id="btnFav" aria-pressed="false" title="☆로 모은 문헌을 한 번에 비교하고 요약서(.doc)로 내려받습니다">★ 즐겨찾기 <span id="favN">0</span></button>
+  <button type="button" class="modeBtn fav" id="btnFav" aria-pressed="false" title="☆로 모은 문헌을 한 번에 비교하고 요약서(.doc)로 내려받습니다"><span data-i18n-key="favLabel">★ 즐겨찾기</span> <span id="favN">0</span></button>
   <button type="button" class="modeBtn" id="btnMode" aria-pressed="false" title="학생 눈높이 설명·4지선다 퀴즈·교사 발문을 카드에 켭니다">🎓 교사·학생 모드</button>
   <nav class="links">
     <a href="gallery-3d.html">3D 전시관</a>
@@ -409,7 +409,7 @@ footer .fbot a{color:#b9ae95}
 
 <div class="wrap">
   <aside id="rail">
-    <h2 id="favH">★ 즐겨찾기 <span id="favCount" style="color:var(--dim);font-weight:400">0</span></h2>
+    <h2 id="favH"><span data-i18n-key="favLabel">★ 즐겨찾기</span> <span id="favCount" style="color:var(--dim);font-weight:400">0</span></h2>
     <p class="fempty" id="favHint">문서마다 <b>☆</b>를 누르면 여기에 모입니다 — 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
     <div class="glist" id="favList"></div>
     <button type="button" class="gmore" id="favOpen" hidden>비교표 · 요약서(.doc) 열기 →</button>
@@ -1066,6 +1066,20 @@ footer .fbot a{color:#b9ae95}
       return '<span><i style="background:' + colors[i] + '"></i>' + esc(s.n) + ' <b>' + nfmt(s.c) + '</b> <em>' + pctTxt(s.c, total) + '</em></span>';
     }).join('') + '</div>';
   }
+  /* 시대·문서유형 라벨은 사이트의 분류 이름이다 — 영문판에서는 영문 이름으로 보여 준다.
+     (고문서 원문·한자 제목·소장처 이름은 어느 언어에서도 원문 그대로 둔다.) */
+  var LBL_EN = {
+    '1600년 이전': 'before 1600', '17세기': '17th century', '18세기': '18th century',
+    '19세기': '19th century', '1900년 이후': 'from 1900', '연대 미상': 'date unknown',
+    '임명·왕명': 'Appointment & royal order', '과거·시험': 'Examinations',
+    '청원·소송': 'Petitions & litigation', '호적·신분': 'Household & status',
+    '토지·재산': 'Land & property', '혼인·의례': 'Marriage & rites',
+    '편지·기록': 'Letters & records', '서원·향촌': 'Academies & localities', '기타': 'Other',
+    '소장처 미상': 'holder unknown'
+  };
+  function lab(n) { return (state.lang === 'en' && LBL_EN[n]) ? LBL_EN[n] : n; }
+  function S(ko, en) { return state.lang === 'en' ? en : ko; }
+
   function renderDist(eps) {
     var box = $('distCard'); if (!box) return;
     if (!DIST || !DIST.docs) {
@@ -1075,8 +1089,8 @@ footer .fbot a{color:#b9ae95}
     var ids = distIds(eps), total = ids.length;
     var filtered = !!(state.holder || state.tag || String(state.q || '').trim());
     var era = [], grp = [], hold = {}, tset = {}, years = [];
-    (DIST.eras || []).forEach(function (e) { era.push({ n: e.label, c: 0 }); });
-    (DIST.groups || []).forEach(function (g) { grp.push({ n: g.label, c: 0 }); });
+    (DIST.eras || []).forEach(function (e) { era.push({ n: lab(e.label), c: 0 }); });
+    (DIST.groups || []).forEach(function (g) { grp.push({ n: lab(g.label), c: 0 }); });
     ids.forEach(function (id) {
       var v = DIST.docs[id]; if (!v) return;
       if (era[v[0]]) era[v[0]].c++;
@@ -1092,35 +1106,44 @@ footer .fbot a{color:#b9ae95}
       .sort(function (a, b) { return b.c - a.c; });
     var holdSegs = hk.slice(0, 6).map(function (x) { return { n: x.n, c: x.c }; });
     var restN = hk.length > 6 ? hk.slice(6).reduce(function (s, x) { return s + x.c; }, 0) : 0;
-    if (restN) holdSegs.push({ n: '나머지 ' + (hk.length - 6) + '곳', c: restN });
+    if (restN) holdSegs.push({ n: S('나머지 ' + (hk.length - 6) + '곳', 'other ' + (hk.length - 6)), c: restN });
 
     var m = DIST.meta || {};
-    var h = '<div class="dh"><span class="dk">📊 코퍼스 분포</span><h2>726건 고문서 — 시대 · 유형 · 소장처</h2>' +
-      '<span class="dnow">' + (filtered ? '지금 화면 <b>' + eps.length + '편 · ' + nfmt(total) + '건</b> 기준' : '전체 <b>' + nfmt(m.documents || 726) + '건</b> 기준') +
-      (filtered ? ' <button type="button" class="dreset" id="dReset">전체 726건으로</button>' : '') + '</span></div>';
-    h += '<div class="dnum"><span>' + (filtered ? '지금 화면' : '문서') + ' <b>' + nfmt(total) + '</b>건</span>' +
-      '<span>편 <b>' + (filtered ? eps.length : nfmt(m.episodes || 200)) + '</b></span>' +
-      '<span>소장처 <b>' + nfmt(hk.length) + '</b>곳</span><span>문서유형 <b>' + nfmt(nTypes) + '</b>종 → <b>' + grp.filter(function (g) { return g.c; }).length + '</b>계열</span>' +
-      '<span>연대 <b>' + (years.length ? ymin + '–' + ymax : '—') + '</b></span>' +
-      '<span>연대 미상 <b>' + nfmt(era[5] ? era[5].c : 0) + '</b></span>' +
-      (filtered ? '<span>코퍼스 <b>726</b>건</span>' : '') + '</div>';
+    var famN = grp.filter(function (g) { return g.c; }).length;
+    var h = '<div class="dh"><span class="dk">' + S('📊 코퍼스 분포', '📊 Corpus distribution') + '</span><h2>' +
+      S('726건 고문서 — 시대 · 유형 · 소장처', '726 documents — period · type · collection') + '</h2>' +
+      '<span class="dnow">' + (filtered
+        ? S('지금 화면 <b>' + eps.length + '편 · ' + nfmt(total) + '건</b> 기준', 'on screen now — <b>' + eps.length + ' episodes · ' + nfmt(total) + ' records</b>')
+        : S('전체 <b>' + nfmt(m.documents || 726) + '건</b> 기준', 'all <b>' + nfmt(m.documents || 726) + ' records</b>')) +
+      (filtered ? ' <button type="button" class="dreset" id="dReset">' + S('전체 726건으로', 'Back to all 726 records') + '</button>' : '') + '</span></div>';
+    h += '<div class="dnum"><span>' + S(filtered ? '지금 화면' : '문서', filtered ? 'on screen' : 'documents') + ' <b>' + nfmt(total) + '</b>' + S('건', ' records') + '</span>' +
+      '<span>' + S('편 ', 'episodes ') + '<b>' + (filtered ? eps.length : nfmt(m.episodes || 200)) + '</b></span>' +
+      '<span>' + S('소장처 ', 'collections ') + '<b>' + nfmt(hk.length) + '</b>' + S('곳', '') + '</span>' +
+      '<span>' + S('문서유형 ', 'document types ') + '<b>' + nfmt(nTypes) + '</b>' + S('종 → ', ' → ') + '<b>' + famN + '</b>' + S('계열', ' families') + '</span>' +
+      '<span>' + S('연대 ', 'dates ') + '<b>' + (years.length ? ymin + '–' + ymax : '—') + '</b></span>' +
+      '<span>' + S('연대 미상 ', 'undated ') + '<b>' + nfmt(era[5] ? era[5].c : 0) + '</b></span>' +
+      (filtered ? '<span>' + S('코퍼스 ', 'corpus ') + '<b>726</b>' + S('건', ' records') + '</span>' : '') + '</div>';
 
     if (!total) {
-      h += '<p class="dempty">지금 조건에 맞는 문서가 없어 분포를 셀 수 없습니다. 필터를 풀어 보세요.</p>';
+      h += '<p class="dempty">' + S('지금 조건에 맞는 문서가 없어 분포를 셀 수 없습니다. 필터를 풀어 보세요.',
+        'No document matches the current filter, so the distribution cannot be counted. Clear a filter and try again.') + '</p>';
       box.innerHTML = h; bindDist(); return;
     }
 
-    h += '<div class="drow"><div class="dt">시대 <em>세기 경계 · 연대 미상</em></div>' +
-      dbarHtml(era, DCOL.era, total, '시대 분포') + dlegendHtml(era, DCOL.era, total) + '</div>';
-    h += '<div class="drow"><div class="dt">문서유형 <em>' + nfmt(nTypes) + '종 → ' + grp.filter(function (g) { return g.c; }).length + '계열</em></div>' +
-      dbarHtml(grp, DCOL.grp, total, '문서유형 분포') + dlegendHtml(grp, DCOL.grp, total) + '</div>';
-    h += '<div class="drow"><div class="dt">소장처 <em>' + nfmt(hk.length) + '곳' + (hk.length > 6 ? ' 가운데 상위 6곳' + (restN ? ' + 나머지 ' + (hk.length - 6) + '곳' : '') : ' 전체') + '</em></div>' +
-      dbarHtml(holdSegs, DCOL.holder, total, '소장처 분포') + dlegendHtml(holdSegs, DCOL.holder, total) + '</div>';
+    h += '<div class="drow"><div class="dt">' + S('시대', 'Period') + ' <em>' + S('세기 경계 · 연대 미상', 'century boundary · undated') + '</em></div>' +
+      dbarHtml(era, DCOL.era, total, S('시대 분포', 'Period distribution')) + dlegendHtml(era, DCOL.era, total) + '</div>';
+    h += '<div class="drow"><div class="dt">' + S('문서유형', 'Document type') + ' <em>' + nfmt(nTypes) + S('종 → ' + famN + '계열', ' types → ' + famN + ' families') + '</em></div>' +
+      dbarHtml(grp, DCOL.grp, total, S('문서유형 분포', 'Type distribution')) + dlegendHtml(grp, DCOL.grp, total) + '</div>';
+    h += '<div class="drow"><div class="dt">' + S('소장처', 'Collections') + ' <em>' + nfmt(hk.length) + S('곳', '') +
+      (hk.length > 6 ? S(' 가운데 상위 6곳', ' — top 6') + (restN ? S(' + 나머지 ' + (hk.length - 6) + '곳', ' + ' + (hk.length - 6) + ' more') : '') : S(' 전체', ' — all')) + '</em></div>' +
+      dbarHtml(holdSegs, DCOL.holder, total, S('소장처 분포', 'Collection distribution')) + dlegendHtml(holdSegs, DCOL.holder, total) + '</div>';
 
     var te = era.slice().sort(function (a, b) { return b.c - a.c; })[0] || { n: '', c: 0 };
     var tg = grp.slice().sort(function (a, b) { return b.c - a.c; })[0] || { n: '', c: 0 };
     var th = hk[0] || { n: '', c: 0 };
-    h += '<p class="dsum">가장 많은 시대는 <b>' + esc(te.n) + ' ' + nfmt(te.c) + '건(' + pctTxt(te.c, total) + ')</b>, 유형은 <b>' + esc(tg.n) + ' ' + nfmt(tg.c) + '건(' + pctTxt(tg.c, total) + ')</b>, 소장처는 <b>' + esc(th.n) + ' ' + nfmt(th.c) + '건(' + pctTxt(th.c, total) + ')</b>입니다. 막대에 마우스를 올리면 건수와 비율이 보입니다.</p>';
+    h += '<p class="dsum">' + (state.lang === 'en'
+      ? 'The largest period is <b>' + esc(te.n) + ' with ' + nfmt(te.c) + ' records (' + pctTxt(te.c, total) + ')</b>, the largest type <b>' + esc(tg.n) + ' with ' + nfmt(tg.c) + ' (' + pctTxt(tg.c, total) + ')</b>, and the largest holding institution <b>' + esc(th.n) + ' with ' + nfmt(th.c) + ' (' + pctTxt(th.c, total) + ')</b>. Hover a bar to see its count and share.'
+      : '가장 많은 시대는 <b>' + esc(te.n) + ' ' + nfmt(te.c) + '건(' + pctTxt(te.c, total) + ')</b>, 유형은 <b>' + esc(tg.n) + ' ' + nfmt(tg.c) + '건(' + pctTxt(tg.c, total) + ')</b>, 소장처는 <b>' + esc(th.n) + ' ' + nfmt(th.c) + '건(' + pctTxt(th.c, total) + ')</b>입니다. 막대에 마우스를 올리면 건수와 비율이 보입니다.</p>';
     box.innerHTML = h;
     bindDist();
   }
