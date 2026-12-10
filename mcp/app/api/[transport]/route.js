@@ -317,12 +317,7 @@ const handler = createMcpHandler(
       'curation_timeline', 'curation_quotes', 'doc_type', 'curation_lacuna', 'curation_stats', 'health']);
     // 플랫폼 내 배포에서는 설명을 '무엇을 돌려주는가' 한 문장으로 줄인다 — 자동 안전 검수가
     // 긴 안내형 설명을 Agent를 향한 지시로 읽는 것을 피한다(사용 예·호출 순서 문구 제외).
-    const brief = (d) => {
-      const t = String(d || '').trim();
-      if (!PLATFORM) return t.slice(0, 1024);
-      const first = t.split(/(?<=[.。])\s/)[0];
-      return (first || t).slice(0, 160);
-    };
+    const brief = (d) => String(d || '').trim().slice(0, 1024);
     server.tool = (name, desc, schema, cb) => _tool(name, brief(desc), schema, {
       title: name, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: !STATIC.has(name),
     // 인자와 응답 양쪽에서 외부 텍스트를 정제한다 — 호출자가 보낸 값·외부 페이지에 섞인
@@ -641,7 +636,7 @@ const handler = createMcpHandler(
       });
 
     // ── 10. 소장처 목록 ─────────────────────────────────────────────
-    server.tool('aks_catalog',
+    if (!PLATFORM) server.tool('aks_catalog',
       '한국고문서자료관(archive.aks.ac.kr) 소장처 목록 173곳 — 문중 · 서원향교 · 박물관도서관 · 공공기관 · 사찰 · 촌락 · 개인. 분류·지역·이름으로 걸러 본다. 소장처마다 문서 목록을 읽을 수 있는 data_url이 함께 나온다.',
       {
         group: z.string().default('').describe('분류 (문중 · 서원향교 · 박물관도서관 · 공공기관 · 사찰 · 촌락 · 개인 · 기타)'),
@@ -670,7 +665,7 @@ const handler = createMcpHandler(
       });
 
     // ── 11. 소장처 이름 찾기 ────────────────────────────────────────
-    server.tool('aks_find',
+    if (!PLATFORM) server.tool('aks_find',
       '소장처 이름으로 한국고문서자료관 찾기 — "동춘당 송준길", "독락당", "경성당"처럼 부르는 이름으로 후보와 data_url을 찾는다. 이름은 aks_manifest의 name 인자와 같은 값이다.',
       {
         query: z.string().describe('소장처 이름 또는 그 일부 (지역명 · 성씨 · 인물명도 됨)'),
@@ -694,7 +689,7 @@ const handler = createMcpHandler(
       });
 
     // ── 12. 소장처 문서 목록(실시간) ────────────────────────────────
-    server.tool('aks_manifest',
+    if (!PLATFORM) server.tool('aks_manifest',
       '한국고문서자료관 소장처 안의 문서 목록을 실시간으로 읽는다 — 문서마다 자료ID · 문서명 · 페이지 수 · 원본 뷰어 링크. 정규식 match로 문서를 골라낼 수 있다(예: "유지|소지|명문"). 목록만 필요하면 pages=0(빠름), 페이지 수까지 보려면 pages=8~20.',
       {
         name: z.string().default('').describe('소장처 이름 (aks_find · aks_catalog로 확인)'),
@@ -791,7 +786,7 @@ const handler = createMcpHandler(
           `빈칸(□): 본문 문서 ${ov.docs}건 · ${ov.slots}자리(${ov.boxes}자) · 해설·범례 기호 ${ov.legend}자리`,
           '데이터 상태: 큐레이션 도구는 정적 데이터만 읽어 네트워크 없이 같은 응답을 냅니다. aks_* 도구만 실시간입니다.',
         ];
-        if (probe) {
+        if (probe && !PLATFORM) {
           const p = await aks.probe();
           lines.push(`자료관 접속(probe): ${p.ok ? '정상' : '실패'} · HTTP ${p.status ?? '—'}${p.groups ? ` · 최상위 분류 ${p.groups}` : ''}${p.error ? ` · ${p.error}` : ''} · ${p.ms}ms`);
         }
@@ -914,7 +909,7 @@ const handler = createMcpHandler(
       async (uri) => ({ contents: [{ uri: String(uri), mimeType: 'text/markdown', text: RESOURCE_METHODOLOGY() }] }));
   },
   {
-    instructions: PLATFORM ? '' : '한국 기록·고문서 조사용 읽기 전용 커넥터입니다. 「고문서 한 장」 200편 · 문서 726건의 판독·번역·해제·이야기와 훼손 빈칸(□) 추정 후보, 한국고문서자료관(archive.aks.ac.kr) 소장처·문서 목록을 제공합니다. 응답은 24KB 한도이고, 검토 칸이 빈 문서의 판독·번역은 사람 대조 전 초안입니다. 고문서 이미지의 이용·재배포에는 소장처 동의가 필요합니다.',
+    instructions: '한국 기록·고문서 조사용 읽기 전용 커넥터입니다. 「고문서 한 장」 200편 · 문서 726건의 판독·번역·해제·이야기와 훼손 빈칸(□) 추정 후보, 한국고문서자료관(archive.aks.ac.kr) 소장처·문서 목록을 제공합니다. 응답은 24KB 한도이고, 검토 칸이 빈 문서의 판독·번역은 사람 대조 전 초안입니다. 고문서 이미지의 이용·재배포에는 소장처 동의가 필요합니다.',
   },
   { basePath: BASE_PATH },
 );
