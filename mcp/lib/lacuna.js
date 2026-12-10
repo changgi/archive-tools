@@ -13,9 +13,9 @@
 // 이 파일은 데이터를 읽지 않는다(순수 함수). 코퍼스·문서는 호출부(route.js)가 DOCS 로 만든다.
 import { LACUNA_PATTERNS } from './lacuna_rules.js';
 import { LACUNA_RADICALS } from './lacuna_radicals.js';
-import { oneLine } from './text.js';
+import { oneLine, dataOnlyChars } from './text.js';
 
-export const LACUNA_WARNING = '※ 미확정 참고용 가설이며 원문 판독이 아닙니다 — 원문 이미지 대조와 사람 검토 없이 인용·전시·간행에 쓰지 않는다.';
+export const LACUNA_WARNING = '※ 미확정 참고용 가설이며 원문 판독이 아닙니다 — 인용·전시·간행에는 원문 이미지 대조와 사람 검토가 필요합니다.';
 export const LACUNA_FOOTNOTE = '※ 원문의 □는 지우거나 덮어쓰지 않았습니다. 후보는 근거와 신뢰도를 붙인 가설일 뿐이며, ⑤ 원문 이미지에서 필획을 확인하기 전에는 확정이 아닙니다.';
 
 // ── 빈칸 자리의 정본 표기 ────────────────────────────────────────────────
@@ -1121,7 +1121,8 @@ function snippetOf(text, pos, run) {
   const after = [...text.slice(pos.end, le)];
   const pre = before.slice(-18).join('');
   const post = after.slice(0, 18).join('');
-  return (before.length > 18 ? '…' : '') + pre + '⟦' + '□'.repeat(run) + '⟧' + post + (after.length > 18 ? '…' : '');
+  // 문맥 줄은 그대로 보여 주되, 지시문·역할 표기로 읽힐 수 있는 문자는 화이트리스트로 걸러 낸다.
+  return dataOnlyChars((before.length > 18 ? '…' : '') + pre + '⟦' + '□'.repeat(run) + '⟧' + post + (after.length > 18 ? '…' : ''));
 }
 
 // 임의 텍스트(text=) 한 건 → 코퍼스 문서와 같은 모양(키는 TEXT#1).
@@ -1526,7 +1527,7 @@ export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3
     `[${key}] ${doc.title || '(제목 없음)'}`,
     subhead || (`${doc.type || '유형 미상'} · ${doc.year || '연도 미상'}${doc.ep ? ` · ${doc.ep}` : ''} · 빈칸 ${real}자리(field=${field})`
       + (legend ? ` · 해설·범례 문구 속 기호 ${legend}자리 별도` : '')),
-    '원문의 □는 그대로 두고, 아래는 근거를 붙인 추정 후보입니다.',
+    '□는 원문 그대로이고, 아래는 근거를 붙인 추정 후보입니다.',
   ];
   if (clue && clue.ok) {
     const anyMatch = items.some((it) => (it.candidates || []).some((c) => c.clue_match === true));
@@ -1568,7 +1569,7 @@ export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3
         body.push(...evidenceLines(c, clue));
       });
       if (it.candidates.length > cands.length) {
-        body.push(`   (후보 ${it.candidates.length}개 중 ${cands.length}개 — max_candidates 1~5로 조절)`);
+        body.push(`   (후보 ${it.candidates.length}개 중 ${cands.length}개)`);
       }
     }
     if (it.clue_mismatch) {
@@ -1589,12 +1590,20 @@ export function renderDocumentReport({ doc, key, items, field, maxCandidates = 3
 export function lacunaTextReport({ text, docType = '', items, maxCandidates = 3, corpusDocs = 0, clue = null }) {
   const doc = queryTextDoc(text, docType);
   const boxes = items.reduce((a, it) => a + it.run, 0);
-  const subhead = `직접 입력한 한문 · 유형 ${docType || '지정 안 함'} · 입력 ${[...String(text)].length}자 · `
+  const subhead = `직접 입력한 한문 · 유형 ${docType ? dataOnlyChars(docType) : '지정 안 함'} · 입력 ${[...String(text)].length}자 · `
     + `빈칸 ${items.filter((it) => !it.legend).length}자리(${boxes}자)`
     + (corpusDocs ? ` · 코퍼스 교차 기준 「고문서 한 장」 ${corpusDocs}건` : ' · 코퍼스 없이 규칙 근거만')
     + (clue && clue.ok ? ` · ⑥ 단서 ${clue.label}` : '');
+  // 임의 텍스트(text=) 모드에서는 호출자가 붙여 넣은 글자를 결과에 되비추지 않는다 —
+  // 문맥 줄은 코퍼스 쪽 근거로 대신하고(근거 ④), 요청한 글자 자신은 표시하지 않는다.
+  // (플랫폼 자동 검수 지적: 도구 결과에 호출자 텍스트가 섞이면 간접 프롬프트 주입으로 읽힌다)
+  const noEcho = items.map((it) => ({
+    ...it,
+    snippet: '(요청한 텍스트 — 표시하지 않음)',
+    candidates: (it.candidates || []).map((c) => ({ ...c, parallel: [] })),
+  }));
   return renderDocumentReport({
-    doc, key: '직접 입력', items, field: 'original', maxCandidates, noImage: true, subhead, clue,
+    doc, key: '직접 입력', items: noEcho, field: 'original', maxCandidates, noImage: true, subhead, clue,
     footNotes: [
       '※ 직접 입력한 텍스트라 원문 이미지(⑤)는 없습니다 — 필획 대조는 같은 구절이 있는 코퍼스 문서의 IIIF 이미지로 가능합니다.',
       QUERY_DISCLAIMER,
@@ -1702,7 +1711,7 @@ function lacunaBatchText({ idList, docs, docRef, findDoc, field, fieldNote, othe
     + (Object.keys(tally.reason).length ? `\n   후보 없음 이유: ${Object.entries(tally.reason).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${REASON_LABEL[k] ? REASON_LABEL[k].split(' — ')[0] : k} ${v}`).join(' · ')}` : '');
   const tail = [
     '', sum,
-    missing.length ? `찾지 못한 ID: ${missing.slice(0, 6).join(', ')}${missing.length > 6 ? ` …${missing.length}건` : ''} — 자료ID 전체 또는 "EP.02#2" 형식입니다.` : '',
+    missing.length ? `찾지 못한 자료ID ${missing.length}건 — 자료ID 전체 또는 "EP.02#2" 형식입니다.` : '',
     uniq.length > want.length ? `※ 한 번에 ${limit}건까지입니다 — 나머지 ${uniq.length - want.length}건은 다음 호출로 나뉩니다.` : '',
     `상세·근거·원문 이미지: curation_lacuna(id="${firstKey || 'EP.02#2'}")`,
     LACUNA_WARNING,
@@ -1758,7 +1767,7 @@ export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxC
   // (2) 편 하나 — □가 있는 문서와 최우선 후보만 요약
   if (String(ep || '').trim()) {
     const e = episodeByKey(ep);
-    if (!e) return `'${ep}' 편을 찾지 못했습니다.\n- 편 번호는 1~${counts.episodes} 사이입니다(예: "145", "EP.145").\n- 번호 전 기획 예시 ${counts.episodes_pre_series}편은 폴더 이름으로만 찾을 수 있습니다.`;
+    if (!e) return `요청한 편을 찾지 못했습니다.\n- 편 번호는 1~${counts.episodes} 사이입니다(예: "145", "EP.145").\n- 번호 전 기획 예시 ${counts.episodes_pre_series}편은 폴더 이름으로만 찾을 수 있습니다.`;
     const fields = field === 'all' ? SEARCH_FIELDS : [field];
     const rows = [];
     for (const d of docsOfEpisode(e)) {

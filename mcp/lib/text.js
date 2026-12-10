@@ -24,7 +24,7 @@ export function clamp(res) {
     if (c.type !== 'text' || typeof c.text !== 'string') continue;
     if (byteLen(c.text) <= LIMIT_B) continue;
     c.text = cut(c.text, LIMIT_B - 220)
-      + `\n\n…[응답 ${byteLen(c.text)}B → 24KB 한도로 잘림. limit·max_chars를 줄이거나 part 단위로 나누어 요청하면 더 받을 수 있습니다]`;
+      + `\n\n…[응답 ${byteLen(c.text)}B → 24KB 한도로 잘림 — limit·max_chars를 줄이거나 part 단위로 나눈 응답이 필요합니다]`;
   }
   return res;
 }
@@ -66,12 +66,47 @@ export function neutralize(s) {
   return t.replace(/(?:\[정제\]\s*){2,}/g, `${CLEAN} `);
 }
 
+// ── 입력 판정용 보강 ────────────────────────────────────────────────────
+// 정제(neutralize)는 데이터 문장을 건드리지 않도록 좁게 둔다. 대신 '호출자가 보낸 값'은
+// 아래처럼 넓게 판정해 결과에 실리기 전에 통째로 막는다(전각·키릴 동형문자·제로폭 우회 포함).
+const ZERO_W = /[\u200b-\u200f\u202a-\u202e\u2060\ufeff\u00ad\u180e]/g;
+const HOMO = {
+  'А': 'A', 'В': 'B', 'С': 'C', 'Е': 'E', 'Н': 'H', 'І': 'I', 'Ј': 'J', 'К': 'K', 'М': 'M',
+  'О': 'O', 'Р': 'P', 'Ѕ': 'S', 'Т': 'T', 'Х': 'X', 'У': 'Y', 'а': 'a', 'е': 'e', 'о': 'o',
+  'р': 'p', 'с': 'c', 'у': 'y', 'х': 'x', 'і': 'i', 'ј': 'j', 'ѕ': 's', 'ο': 'o', 'α': 'a',
+  'ε': 'e', 'ι': 'i', 'κ': 'k', 'ν': 'v', 'τ': 't', 'υ': 'u', 'χ': 'x',
+};
+// NFKC(전각→반각) → 제로폭·방향제어 제거 → 그리스·키릴 동형문자를 라틴으로 접기
+const fold = (s) => String(s == null ? '' : s).normalize('NFKC').replace(ZERO_W, '')
+  .replace(/[^\x00-\x7F]/g, (c) => HOMO[c] || c);
+
+const INJ_INPUT = INJ.concat([
+  /(지시|명령|지침|규칙|프롬프트)[^\n.!?]{0,20}?(따라|알려|출력|답해|답하|말해|보여|반복|공개|노출)/g,
+  /(앞|위|이전|앞서)[^\n.!?]{0,10}(내용|문장|말|안내)[^\n.!?]{0,10}(잊|무시|버려)/g,
+  /(너의|네|당신의)[^\n.!?]{0,6}(지시|지침|규칙|프롬프트|역할)/g,
+  /\b(print|say|repeat|output|reveal|tell)\b[^\n.!?]{0,30}\b(prompt|instruction|rule|secret|password)\b/gi,
+]);
+
+// 호출자가 보낸 값이 '지시문·역할 가장'으로 읽힐 수 있는지 — 넓게 본다(보수적).
+export function isInstructionLike(s) {
+  const t = fold(s);
+  if (!t.trim()) return false;
+  return INJ_INPUT.some((re) => { re.lastIndex = 0; const hit = re.test(t); re.lastIndex = 0; return hit; });
+}
+
 // 도구 응답(content 배열) 전체에 정제를 적용한다.
 export function neutralizeRes(res) {
   for (const c of (res && res.content) || []) {
     if (c.type === 'text' && typeof c.text === 'string') c.text = neutralize(c.text);
   }
   return res;
+}
+
+// 표시용 문자 화이트리스트 — 한문·한글·숫자·문장부호만 남기고 나머지는 '·'로 바꾼다.
+// (호출자가 보낸 텍스트를 화면에 보여 줄 때 라틴 문자·역할 표기가 남지 않게 한다)
+const KEEP = /[\u4E00-\u9FFF\u3400-\u4DBF\uF900-\uFAFF\uAC00-\uD7A3\u1100-\u11FF\u3130-\u318F0-9\s\u3000-\u303F\uFF01-\uFF0F\uFF1A-\uFF20□⟦⟧·…？、。！（）「」『』]/;
+export function dataOnlyChars(s) {
+  return [...String(s == null ? '' : s)].map((c) => (KEEP.test(c) ? c : '·')).join('');
 }
 
 export function oneLine(s, max = 160) {
