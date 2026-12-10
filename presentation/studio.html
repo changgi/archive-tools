@@ -1643,14 +1643,14 @@ Accept: application/json, text/event-stream
     }
     var view = linkOf(it.links, '원본 뷰어');
     var cap = el('figcaption');
-    cap.innerHTML = '원문 이미지 · IIIF' + (view ? ' · <a href="' + esc(view) + '" target="_blank" rel="noopener">자료관 원본 뷰어</a>' : '');
+    cap.innerHTML = UI('원문 이미지 · IIIF', 'Original image · IIIF') + (view ? ' · <a href="' + esc(view) + '" target="_blank" rel="noopener">' + UI('자료관 원본 뷰어', 'archive original viewer') + '</a>' : '');
     fig.appendChild(cap);
 
     var right = el('div');
     var meta = el('div', 'docmeta');
     meta.appendChild(el('h3', null, it.name || it.id));
     var kv = el('ul', 'kv');
-    [[it.year, '연대'], [it.type, ''], [it.place, '소장처'], [it.id, '자료ID']].forEach(function (p) {
+    [[it.year, UI('연대', 'Date')], [it.type, ''], [it.place, UI('소장처', 'Collection')], [it.id, UI('자료ID', 'Document ID')]].forEach(function (p) {
       if (!p[0]) return;
       var li = el('li');
       li.innerHTML = (p[1] ? esc(p[1]) + ' ' : '') + esc(p[0]);
@@ -1659,25 +1659,25 @@ Accept: application/json, text/event-stream
     meta.appendChild(kv);
     right.appendChild(meta);
 
-    if (it.story) right.appendChild(pblock('이야기 — 왜 이 문서인가', it.story, 'hook'));
-    if (it.original) right.appendChild(pblock('원문 — 판독한 그대로 (□ 포함)', it.original, 'hanja'));
-    if (it.translation) right.appendChild(pblock('현대어 — 번역', it.translation, 'trans'));
-    if (it.summary) right.appendChild(pblock('한 줄 요약', it.summary, ''));
+    if (it.story) right.appendChild(pblock(UI('이야기 — 왜 이 문서인가', 'The story — why this document'), it.story, 'hook'));
+    if (it.original) right.appendChild(pblock(UI('원문 — 판독한 그대로 (□ 포함)', 'Original — as transcribed (□ included)'), it.original, 'hanja'));
+    if (it.translation) right.appendChild(pblock(UI('현대어 — 번역', 'Modern Korean — translation'), it.translation, 'trans'));
+    if (it.summary) right.appendChild(pblock(UI('한 줄 요약', 'One-line summary'), it.summary, ''));
 
     if (it.reading && it.reading !== it.original) {
       var m2 = document.createElement('details'); m2.className = 'more';
-      var s2 = document.createElement('summary'); s2.textContent = '판독 메모 — 이미지에서 읽은 글자·기재 순서';
+      var s2 = document.createElement('summary'); s2.textContent = UI('판독 메모 — 이미지에서 읽은 글자·기재 순서', 'Reading note — the characters and the order they are written in');
       var p2 = el('p', null, it.reading);
       m2.appendChild(s2); m2.appendChild(p2); right.appendChild(m2);
     }
     if (it.note) {
       var m3 = document.createElement('details'); m3.className = 'more';
-      var s3 = document.createElement('summary'); s3.textContent = '해제 — 어떤 문서인가 (전문)';
+      var s3 = document.createElement('summary'); s3.textContent = UI('해제 — 어떤 문서인가 (전문)', 'Description — what this document is (full text)');
       var p3 = el('p', null, it.note);
       m3.appendChild(s3); m3.appendChild(p3); right.appendChild(m3);
     }
     if (it.review) {
-      var lim = el('p', 'lim', it.review + ' · 원문 대조 전 초안이므로 인용 전 검토가 필요합니다.');
+      var lim = el('p', 'lim', it.review + UI(' · 원문 대조 전 초안이므로 인용 전 검토가 필요합니다.', ' · a draft before collation with the original — review before citing.'));
       lim.style.cssText = 'font-size:11.5px;color:var(--muted);margin:10px 0 0;line-height:1.7';
       right.appendChild(lim);
     }
@@ -1688,7 +1688,7 @@ Accept: application/json, text/event-stream
       if (u) parts.push('<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(nm) + '</a>');
     });
     if (parts.length) {
-      links.innerHTML = '함께 딸려오는 것: ' + parts.join(' · ');
+      links.innerHTML = UI('함께 딸려오는 것: ', 'Also attached: ') + parts.join(' · ');
       links.style.cssText = 'font-size:11.5px;color:var(--muted);margin:8px 0 0;line-height:1.8';
       right.appendChild(links);
     }
@@ -3198,6 +3198,7 @@ Accept: application/json, text/event-stream
   // ── 🖨 A4 1장 연구·체험 요약 브리핑 (.doc) ────────────────────────────
   //    지금 읽는 문서(+나란히 비교 문서)를 한 쪽으로 줄인다. 범위·체험 조건·핵심 수치·
   //    문서 요약·빈칸 근거·다시 여는 링크·KCI 인용. 파일은 브라우저에서만 만들고 서버 전송 0B.
+  function UI(ko, en) { return (window.ATI18N && window.ATI18N.get() === 'en') ? en : ko; }
   function briefLang() { return (window.ATI18N && window.ATI18N.get() === 'en') ? 'en' : 'ko'; }
   function briefLabels() {
     var en = briefLang() === 'en';
@@ -4314,17 +4315,18 @@ Accept: application/json, text/event-stream
   function goLive(n, ms, health) {
     if (settled) return;
     settled = true;
-    paint('live', 'v1.0 운영 중 · ' + n + '도구',
-      'Builder v1.0 운영 중 — MCP tools/list 실호출 ' + n + '도구 · ' + ms + 'ms · ' + hhmmss() + ' KST'
-      + (health ? ' · Builder /health 응답' : ' · Builder /health 무응답')
-      + ' · 클릭하면 ' + HEALTH + ' 응답이 열립니다',
+    paint('live', UI('v1.0 운영 중 · ', 'v1.0 live · ') + n + UI('도구', 'tools'),
+      UI('Builder v1.0 운영 중 — MCP tools/list 실호출 ', 'Builder v1.0 live — tools/list called for real: ') + n + UI('도구 · ', ' tools · ') + ms + 'ms · ' + hhmmss() + ' KST'
+      + (health ? UI(' · Builder /health 응답', ' · Builder /health answered') : UI(' · Builder /health 무응답', ' · Builder /health did not answer'))
+      + UI(' · 클릭하면 ' + HEALTH + ' 응답이 열립니다', ' · click to open ' + HEALTH),
       'LIVE');
   }
   function goStatic() {
     if (settled) return;
     settled = true;
-    paint('static', 'v1.0 운영 중 · ' + TOOLS + '도구',
-      '실시간 확인 실패 — 마지막 배포 기준(Builder v1.0 · 13도구)으로 표시합니다. ' + HEALTH + ' 에서 직접 확인하세요.',
+    paint('static', UI('v1.0 운영 중 · ', 'v1.0 live · ') + TOOLS + UI('도구', 'tools'),
+      UI('실시간 확인 실패 — 마지막 배포 기준(Builder v1.0 · 13도구)으로 표시합니다. ' + HEALTH + ' 에서 직접 확인하세요.',
+         'Live check failed — showing the last deployment (Builder v1.0 · 13 tools). Check ' + HEALTH + ' yourself.'),
       'STATIC');
   }
   paint('checking', 'Builder v1.0 확인 중…', 'Builder v1.0 운영 상태를 확인하는 중입니다', 'LIVE');
