@@ -23,13 +23,14 @@ import {
   peopleSearch, timelineDocs, quotesSearch, glossaryLookup, examplesOfType,
 } from './core.js';
 import { text, clamp, cut, oneLine, excerpt, neutralize, neutralizeRes, isInstructionLike, hardenPlatform } from './text.js';
+import { registerLayers } from '../harness/register.mjs';
 import {
   buildCorpus, buildCitationCorpus, buildTermPools, lacunaToolText, lacunaPositions, isLegend, BOXES,
 } from './lacuna.js';
 import * as aks from './aks.js';
 
 
-const VERSION = '1.0.8';
+const VERSION = '1.3.0';
 // 플랫폼 내 배포(비 마이 에이전트 MCP Server)에서는 도구만 노출한다 — 프롬프트·리소스는
 // Agent에게 보내는 안내문이라 자동 안전 검수에서 'Agent를 향한 지시'로 읽힐 수 있다.
 // registerTools(server, { platform }) 가 호출마다 정한다(모듈 로드 시점의 환경변수에 기대지 않는다).
@@ -71,6 +72,7 @@ const withNotes = (s, notes) => (notes.filter(Boolean).length ? `${s}\n\n※ ${n
 const TOOLS = [
   'curation_search', 'curation_item', 'curation_episode', 'curation_people', 'curation_timeline',
   'curation_quotes', 'doc_type', 'curation_lacuna', 'curation_stats', 'aks_catalog', 'aks_find', 'aks_manifest', 'health',
+  'curation_skill', 'curation_script', 'curation_harness',
 ];
 
 const linkBlock = (d, ep) => {
@@ -320,7 +322,8 @@ export function registerTools(server, { platform = true } = {}) {
     const _tool = server.tool.bind(server);
     // 정적 데이터셋(curation_* · doc_type · health)은 외부 세계를 건드리지 않는다 — aks_* 3종만 openWorld
     const STATIC = new Set(['curation_search', 'curation_item', 'curation_episode', 'curation_people',
-      'curation_timeline', 'curation_quotes', 'doc_type', 'curation_lacuna', 'curation_stats', 'health']);
+      'curation_timeline', 'curation_quotes', 'doc_type', 'curation_lacuna', 'curation_stats', 'health',
+      'curation_skill', 'curation_script', 'curation_harness']);
     // 플랫폼 내 배포에서는 설명을 '무엇을 돌려주는가' 한 문장으로 줄인다 — 자동 안전 검수가
     // 긴 안내형 설명을 Agent를 향한 지시로 읽는 것을 피한다(사용 예·호출 순서 문구 제외).
     const brief = (d) => String(d || '').trim().slice(0, 1024);
@@ -902,6 +905,11 @@ export function registerTools(server, { platform = true } = {}) {
         '- data_url은 archive.aks.ac.kr 주소만 받습니다(서버가 다른 주소를 대신 열지 않습니다).',
         '- 원문 이미지의 이용·재배포는 소장처 동의가 필요합니다.',
       ]));
+
+    // ── 11~13. 스킬 · 스크립트 · 하네스 — 세 계층을 도구로 등록한다(v1.3.0).
+    // 플랫폼 판에서는 프롬프트·리소스를 노출하지 않으므로(자동 안전 검수) 도구로만 싣는다.
+    // 등록은 같은 server.tool 래퍼를 지나므로 설명 축약·응답 정제(hardenPlatform)가 그대로 적용된다.
+    registerLayers(server, { platform: PLATFORM });
 
     // ── 리소스 2종 — 도구를 부르기 전에 읽는 안내문(정적·결정적) ──────
     if (!PLATFORM) server.resource('corpus-overview', 'archive://corpus/overview',

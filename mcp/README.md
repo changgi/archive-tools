@@ -8,11 +8,18 @@ Claude 플러그인(`plugins/aks-archive-harvester`)은 그대로입니다.
 |---|---|
 | 엔드포인트 | `https://archive-tools-mcp.vercel.app/api/mcp` |
 | 프로토콜 | MCP **2025-06-18** · Streamable HTTP · **stateless**(세션 없이 매 요청 독립) |
-| 도구 | **13종** — 전부 `readOnlyHint` · `idempotentHint` · `openWorldHint`는 `aks_*` 3종만 true |
+| 도구 | **13종**(플랫폼 판: 기본 10 + `curation_skill`·`curation_script`·`curation_harness`) — 전부 `readOnlyHint` · `idempotentHint`, `openWorld`는 실시간 3종만 |
 | 프롬프트 · 리소스 | **프롬프트 4종**(`prompts/list`·`prompts/get`) · **리소스 2종**(`resources/list`·`resources/read`) — 둘 다 정적 안내문이며 도구를 대신 실행하지 않음 |
 | 응답 | 24KB 이내 · 같은 입력 → 같은 바이트(정렬 고정 · 시각 값 없음) |
 | 실행 리전 | 서울(icn1) — 국내 공공 사이트 정상 접근용 |
 | 실측 기록 | [VERIFICATION.md](VERIFICATION.md) — 데이터 재생성 바이트 일치 · 정적 26건 · 엔드포인트 23건 · MCP 클라이언트 13종 · **프롬프트 4종·리소스 2종** · **골든 평가 18문항 18/18 + 도구 계약 3/3** · **엣지케이스 71건 71/71** · **동시 부하 45/45 · 퍼징 19/19** |
+
+## v1.3.1 — 스킬 · 스크립트 · 하네스 계층 (플랫폼 판 v130 후보)
+
+같은 세 계층을 플랫폼 판(비 마이 에이전트 MCP Server)에도 싣습니다. **도구 10 → 13종**(프롬프트·리소스는 노출하지 않음 — 자동 안전 검수 대응).
+스킬 12종 · 스크립트 8종 · 하네스 8단계(3중 게이트 · 다건 모드 `batch_synthesis`·`exhibition_pack`)이며, 하네스 커버리지는 플랫폼 판에서 **기본 도구 10/10**으로 표시됩니다.
+- 스냅숏: `node scripts/tools-snapshot-handler.mjs --write` (핸들러를 직접 적재해 13도구를 굽는다 — server.mjs 는 스냅숏으로 tools/list 를 즉답)
+- 검증: `node harness/selftest.mjs` 100/100 · `node tests/harness-golden/run.mjs` 30/30 · 컨테이너 프로브 13도구 · 지시문형 입력 반사 0 · 64자리 16진 0
 
 ## 도구
 
@@ -31,6 +38,9 @@ Claude 플러그인(`plugins/aks-archive-harvester`)은 그대로입니다.
 | | `aks_find` | 이름으로 소장처 찾기 |
 | | `aks_manifest` | 소장처 안의 문서 목록(자료ID · 문서명 · 페이지 수 · 원본 뷰어) — 실시간 |
 | 상태 | `health` | 버전 · 도구 목록 · 데이터 지문 · (선택) 자료관 접속 |
+| 스킬 | `curation_skill` | 과업별 플레이북 12종(입력·도구 체인·출력 규격·금지·점검) |
+| 스크립트 | `curation_script` | 결정론 8종(정규화·교차 채점·인용·출처·연호/간지·이칭·다건 교차·내보내기 검사) |
+| 하네스 | `curation_harness` | 8단계 오케스트레이터 · 3중 게이트 · 다건 모드 · 기본 도구 10종 커버리지 |
 
 ## 프롬프트 · 리소스 (MCP 풀스펙)
 

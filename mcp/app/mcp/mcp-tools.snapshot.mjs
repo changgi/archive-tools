@@ -1,8 +1,8 @@
 // app/mcp/mcp-tools.snapshot.mjs — tools/list · initialize 응답의 빌드 시점 고정본.
-// (2026-12-10 v1.0.8) 플랫폼 프로브가 컨테이너 직후 tools/list 를 던질 때 데이터 2.5MB 적재를
+// (2026-12-10 v1.3.1) 플랫폼 프로브가 컨테이너 직후 tools/list 를 던질 때 데이터 2.5MB 적재를
 // 기다리지 않도록, 실제 핸들러가 돌려주는 값을 그대로 저장해 둔다.
-// 이 파일은 손으로 쓰지 않는다 — `node scripts/tools-snapshot.mjs --write <포트>` 로 생성하고
-// `--check` 로 실제 핸들러와 같은지 대조한다(다르면 exit 1).
+// 이 파일은 손으로 쓰지 않는다 — `node scripts/tools-snapshot-handler.mjs --write` 로 생성하고
+// `node scripts/tools-snapshot.mjs --check <포트>` 로 실제 핸들러와 같은지 대조한다.
 export default {
   "serverInfo": {
     "name": "mcp-typescript server on vercel",
@@ -416,6 +416,239 @@ export default {
       },
       "annotations": {
         "title": "health",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "curation_skill",
+      "description": "과업별 표준 실행 스킬(플레이북) 12종을 보여 준다 — 입력 · 도구 체인(순서와 인자) · 출력 규격 · 금지 사항 · 자기 점검. 스킬: doc-read · lacuna-restore · exhibit-plan · lesson-plan · rights-check · cross-check · docent_script · academic_citation · bilingual_edition · quiz_worksheet · rights_clearance_letter · timeline_chronology. skill을 비우면 목록, skill을 주면 그 스킬의 전문.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "skill": {
+            "type": "string",
+            "default": "",
+            "description": "스킬 id (doc-read · lacuna-restore · exhibit-plan · lesson-plan · rights-check · cross-check · docent_script · academic_citation · bilingual_edition · quiz_worksheet · rights_clearance_letter · timeline_chronology) — 비우면 전체 목록"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "curation_skill",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "curation_script",
+      "description": "결정론 스크립트 8종을 직접 실행한다. normalize(한자·훈음 정규화) · score(빈칸 후보를 근거 채널 8개로 교차 채점) · cite(인용 5요소 형식 + 원문 대조) · provenance(출처·참고문헌·IIIF·RIS) · era_calendar_convert(연호·간지 ↔ 서기) · entity_alias_normalize(인명·관직·지명 이칭 정규화) · multi_doc_cross_check(문서 2~6건 연도·인물·소장처·인용 교차) · export_bundle_check(마크다운·JSON·HTML 내보내기 무결성·한글/영문 혼재).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "스크립트 이름 (normalize · score · cite · provenance · era_calendar_convert · entity_alias_normalize · multi_doc_cross_check · export_bundle_check)"
+          },
+          "id": {
+            "type": "string",
+            "default": "",
+            "description": "문서 ID (예: \"EP.145#1\") — text와 함께 쓰지 않는다"
+          },
+          "text": {
+            "type": "string",
+            "default": "",
+            "description": "임의 한문(□ 포함 가능, 2,000자 이하) — normalize·score에서 문서 없이 실행"
+          },
+          "doc_type": {
+            "type": "string",
+            "default": "",
+            "description": "text의 문서 유형(선택) — 예: 간찰, 전령, 차첩"
+          },
+          "quotes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ],
+            "default": "",
+            "description": "cite에서 대조할 인용문 — 문자열 배열 또는 줄바꿈으로 구분"
+          },
+          "field": {
+            "type": "string",
+            "default": "",
+            "description": "normalize에서 훈음 표기로 읽어 볼 값 (예: \"날 일\", \"날(일)\", \"日(날 일)\")"
+          },
+          "ids": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ],
+            "default": "",
+            "description": "multi_doc_cross_check에서 교차할 문서 ID 2~6건 (쉼표 또는 배열)"
+          },
+          "value": {
+            "type": "string",
+            "default": "",
+            "description": "era_calendar_convert에 넣을 표기 (예: \"康熙四十四年\", \"乙酉\", \"1705\")"
+          },
+          "near": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "era_calendar_convert에서 간지를 좁힐 기준 연도 (예: 1700)"
+          },
+          "format": {
+            "type": "string",
+            "default": "",
+            "description": "export_bundle_check에서 검사할 형식(json · html · markdown) — 비우면 자동 판별"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "curation_script",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "curation_harness",
+      "description": "전 기능 오케스트레이터 — 한 번의 호출로 8단계(계획 · 탐색 · 전문 · 빈칸 · 스크립트 · 근거 · 게이트 · 고지)를 강제 실행한다. 탐색(검색·편·연표·통계·유형·인물) · 전문(판독·번역·해제·검토 상태) · 빈칸(□ 후보·근거·신뢰도) · 스크립트(교차 채점·정규화·인용·출처) · 근거 게이트(후보·인용 원문 대조) · 환각 게이트(보고서 한자가 데이터셋 안인지) · 안전 게이트(64자리 16진·입력 반사·민감 패턴 0건) · 미검토 고지. 도구 13종 커버리지를 표로 남겨 빠진 기능이 없음을 보이고, 하나라도 빠지면 판정이 '미완주'가 된다.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string",
+            "default": "",
+            "description": "사용자의 요청 한 줄(선택) — 보고서 머리에 안전하게 정리해 싣는다"
+          },
+          "doc": {
+            "type": "string",
+            "default": "",
+            "description": "문서 ID (예: \"EP.145#1\") 또는 자료ID"
+          },
+          "query": {
+            "type": "string",
+            "default": "",
+            "description": "문서를 모를 때 찾을 낱말"
+          },
+          "ep": {
+            "type": "string",
+            "default": "",
+            "description": "편 번호 (예: \"145\") — 그 편에서 문서를 골라 시작"
+          },
+          "text": {
+            "type": "string",
+            "default": "",
+            "description": "임의 한문(□ 포함, 2,000자 이하) — 문서 없이 코퍼스 대조"
+          },
+          "skill": {
+            "type": "string",
+            "default": "",
+            "description": "스킬 id (doc-read · lacuna-restore · exhibit-plan · lesson-plan · rights-check · cross-check · docent_script · academic_citation · bilingual_edition · quiz_worksheet · rights_clearance_letter · timeline_chronology) — 비우면 대상에서 추론"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "single",
+              "batch_synthesis",
+              "exhibition_pack"
+            ],
+            "default": "single",
+            "description": "single=문서 한 건 · batch_synthesis=여러 문서를 엮어 종합 · exhibition_pack=전시 패키지(구성안·도슨트·연표·권리·내보내기 검사)"
+          },
+          "docs": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ],
+            "default": "",
+            "description": "다건 모드에서 엮을 문서 ID 2~8건 (쉼표 또는 배열)"
+          },
+          "max_docs": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "다건 모드 문서 상한 (1~12, 기본 6)"
+          },
+          "timing": {
+            "type": "boolean",
+            "default": false,
+            "description": "true면 단계별 소요시간을 붙인다(시각 값 — 실행마다 달라짐). 기본은 끔(결정성 유지)"
+          },
+          "stage": {
+            "type": "string",
+            "default": "",
+            "description": "한 단계만 보기: plan·resolve·read·lacuna·scripts·evidence·gate·notice · 비우면 전 단계"
+          },
+          "remote": {
+            "type": "boolean",
+            "default": false,
+            "description": "true면 aks_*(한국고문서자료관) 원본 목록을 실제 조회 — 값이 매번 달라지고 느려진다"
+          },
+          "max_slots": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "보여 줄 빈칸 자리 수 (1~12, 기본 4)"
+          },
+          "max_candidates": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "자리마다 보여 줄 후보 수 (1~3, 기본 2)"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "curation_harness",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
