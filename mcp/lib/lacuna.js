@@ -1744,7 +1744,7 @@ export function lacunaToolText(ctx, { id = '', ep = '', field = 'original', maxC
     if (i == null || i < 0) {
       const m = String(id).match(/^\s*(?:EP\.?)?\s*(\d{1,4})\s*#/i);
       const hint = m && Number(m[1]) > counts.episodes ? `\n- ${m[1]}편은 없습니다 — 편 번호는 1~${counts.episodes} 사이입니다.` : '';
-      return `'${id}' 문서를 찾지 못했습니다. 자료ID 전체 또는 "EP.02#2" 형식입니다.${hint}\n`;
+      return `요청한 문서를 찾지 못했습니다. 자료ID 전체 또는 "EP.02#2" 형식입니다.${hint}\n`;
     }
     const d = docs[i];
     const key = docRef(d);

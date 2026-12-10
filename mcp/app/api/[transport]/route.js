@@ -352,7 +352,7 @@ const handler = createMcpHandler(
         if (lim.error) return text(lim.error);
         if (lim.note) notes.push(lim.note);
         if (episode && !episodeByKey(episode)) {
-          return text(`'${episode}' 편을 찾지 못했습니다.\n`
+          return text(`요청한 편을 찾지 못했습니다.\n`
             + `- 편 번호는 1~${C.episodes} 사이입니다(예: "17", "EP.17").\n`
             + `- 번호 전 기획 예시 ${C.episodes_pre_series}편은 폴더 이름으로만 찾을 수 있습니다(scope="all").\n`
             + '- 편 번호 없이 찾을 때의 인자: query·type·person(episode 비움).');
@@ -407,7 +407,7 @@ const handler = createMcpHandler(
         if (i == null) {
           const ep = String(id || '').match(/^\s*(?:EP\.?)?\s*(\d{1,4})\s*#/i);
           const hint = ep && Number(ep[1]) > C.episodes ? `\n- ${ep[1]}편은 없습니다 — 편 번호는 1~${C.episodes} 사이입니다.` : '';
-          return text(`'${id}' 문서를 찾지 못했습니다. 자료ID 형식: 전체 ID 또는 "EP.17#3".${hint}`);
+          return text(`요청한 문서를 찾지 못했습니다. 자료ID 형식: 전체 ID 또는 "EP.17#3".${hint}`);
         }
         return text(withNotes(itemBody(DOCS[i], p.value, mc.value), [mc.note]));
       });
@@ -423,7 +423,7 @@ const handler = createMcpHandler(
         const p = pickPart(part, ['all', 'list', 'meta'], 'all');
         if (p.error) return text(p.error);
         const ep = episodeByKey(episode);
-        if (!ep) return text(`'${episode}' 편을 찾지 못했습니다.\n- 편 번호는 1~${C.episodes} 사이입니다(예: "17", "EP.17").\n- 번호 전 기획 예시 ${C.episodes_pre_series}편은 폴더 이름으로만 찾을 수 있습니다(예: "dongchundang-marriage").`);
+        if (!ep) return text(`요청한 편을 찾지 못했습니다.\n- 편 번호는 1~${C.episodes} 사이입니다(예: "17", "EP.17").\n- 번호 전 기획 예시 ${C.episodes_pre_series}편은 폴더 이름으로만 찾을 수 있습니다(예: "dongchundang-marriage").`);
         const docs = docsOfEpisode(ep);
         const rows = [`[${ep.ep}] ${ep.title}`, `소장처: ${ep.collection}${ep.kind ? ` · ${ep.kind}` : ''}${ep.region ? ` · ${ep.region}` : ''}`,
           `문서 ${ep.docs}건 · 연도 ${ep.years.length ? `${ep.years[0]}~${ep.years[ep.years.length - 1]}` : '미상'}${ep.emotion ? ` · 정서: ${ep.emotion}` : ''}`];
@@ -460,7 +460,7 @@ const handler = createMcpHandler(
         const lim = intArg(limit, { min: 1, max: 60, fallback: 15, label: 'limit' });
         if (lim.error) return text(lim.error);
         const r = peopleSearch(query, lim.value);
-        if (!r.total) return text(`'${query}' 이름을 찾지 못했습니다. 가능한 표기: 성 없이 이름만("관순") 등.`);
+        if (!r.total) return text(`요청한 이름을 찾지 못했습니다. 가능한 표기: 성 없이 이름만("관순") 등.`);
         const lines = r.rows.map(([name, idx]) => {
           const eps = [...new Set(idx.map((i) => DOCS[i].ep).filter(Boolean))];
           const refs = idx.slice(0, 4).map((i) => `${docRef(DOCS[i])} ${DOCS[i].year || ''} ${oneLine(DOCS[i].title, 46)}`);
@@ -514,9 +514,9 @@ const handler = createMcpHandler(
         const lim = intArg(limit, { min: 1, max: 30, fallback: 15, label: 'limit' });
         if (lim.error) return text(lim.error);
         const rows = quotesSearch(query, lim.value);
-        if (!rows.length) return text(`'${query}'가 든 인용을 찾지 못했습니다. 더 짧은 낱말이나 한자 한두 자로도 찾을 수 있습니다.`);
+        if (!rows.length) return text(`요청한 낱말이 든 인용을 찾지 못했습니다. 더 짧은 낱말이나 한자 한두 자로도 찾을 수 있습니다.`);
         const lines = rows.map(([q, d], k) => `${k + 1}. "${q.h}" (${q.o})\n   — [${docRef(d)}] ${d.year || ''} ${oneLine(d.title, 60)}`);
-        return text(`원문 인용 ${rows.length}곳${query ? ` — '${query}'` : ''}\n\n` + lines.join('\n')
+        return text(`원문 인용 ${rows.length}곳${query ? ' (요청 낱말 기준)' : ''}\n\n` + lines.join('\n')
           + '\n\n※ 인용은 데이터셋의 판독 · 이야기에서 그대로 가져온 값입니다. 인용할 때 출처는 문서명과 한국학중앙연구원 한국고문서자료관입니다.'
           + `\n→ 문서 전문: curation_item(id="${docRef(rows[0][1])}")`);
       });
@@ -531,7 +531,7 @@ const handler = createMcpHandler(
         const g = glossaryLookup(query);
         if (!g) {
           const near = ['고신', '교지', '홍패', '호구단자', '명문', '분재기', '유서', '소지'].join(' · ');
-          return text(`'${query}' 유형을 사전에서 찾지 못했습니다. 자주 쓰는 유형: ${near}\n데이터셋 검색: curation_search(query="${query}")`);
+          return text(`요청한 유형을 사전에서 찾지 못했습니다. 자주 쓰는 유형: ${near}\n데이터셋 검색: curation_search(query=…)`);
         }
         const ex = examplesOfType(g.term, 3);
         const rows = [`■ ${g.term}`, g.meaning || ''];
@@ -677,10 +677,10 @@ const handler = createMcpHandler(
           const hit = toks.filter((t) => hay.includes(t)).length;
           return { c, hit };
         }).filter((x) => x.hit > 0).sort((a, b) => b.hit - a.hit || a.c.name.localeCompare(b.c.name));
-        if (!scored.length) return text(`'${query}'로 찾지 못했습니다. 지역명·성씨·인물명 등 다른 낱말, 또는 aks_catalog 목록에서 찾을 수 있습니다.`);
+        if (!scored.length) return text(`요청한 이름으로 찾지 못했습니다. 지역명·성씨·인물명 등 다른 낱말, 또는 aks_catalog 목록에서 찾을 수 있습니다.`);
         const full = scored.filter((x) => x.hit === toks.length);
         const rows = (full.length ? full : scored).slice(0, lim.value);
-        return text(`'${query}' — ${rows.length}곳${full.length ? '' : ' (모든 낱말이 맞는 곳은 없어 일부만 맞는 곳을 보여 줍니다)'}\n\n`
+        return text(`소장처 ${rows.length}곳${full.length ? '' : ' (모든 낱말이 맞는 곳은 없어 일부만 맞는 곳을 보여 줍니다)'}\n\n`
           + rows.map(({ c }) => `[${c.id}] ${c.group} > ${c.region || '—'} > ${c.name}\n   → aks_manifest(name="${c.name}")`).join('\n')
           + '\n\n※ aks_manifest는 이 소장처의 문서 트리를 실시간으로 읽습니다.');
       });
@@ -710,21 +710,21 @@ const handler = createMcpHandler(
           } catch { host = ''; }
           const pathOnly = u.startsWith('?') || (!/^https?:/i.test(u) && u.includes('itemId='));
           if (!pathOnly && host !== 'archive.aks.ac.kr') {
-            return text(`data_url은 한국고문서자료관(https://archive.aks.ac.kr) 주소만 받습니다 — 받은 값: ${u.slice(0, 80)}\n`
+            return text(`data_url은 한국고문서자료관(https://archive.aks.ac.kr) 주소만 받습니다.\n`
               + '이 서버는 읽기 전용이며, 다른 주소를 대신 열지 않습니다.\n'
               + '- 소장처 이름으로 찾기: aks_find(query="…") → name.\n'
               + '- 자료관 뷰어 주소 형식: https://archive.aks.ac.kr/…');
           }
-          target = { name: name || '(직접 지정)', data_url, group: '', region: '' };
+          target = { name: '', data_url, group: '', region: '' };
         } else if (name) {
           const toks = name.toLowerCase().split(/\s+/).filter(Boolean);
           const scored = CATALOG_COLLECTIONS.map((c) => {
             const hay = `${c.group} ${c.region} ${c.name}`.toLowerCase();
             return { c, hit: toks.filter((t) => hay.includes(t)).length };
           }).filter((x) => x.hit === toks.length).sort((a, b) => a.c.name.length - b.c.name.length || a.c.name.localeCompare(b.c.name));
-          if (!scored.length) return text(`'${name}' 소장처를 찾지 못했습니다. aks_find(query="${name}") 결과 또는 data_url로 확인할 수 있습니다.`);
+          if (!scored.length) return text(`요청한 소장처를 찾지 못했습니다. aks_find 결과 또는 data_url로 확인할 수 있습니다.`);
           if (scored.length > 1 && scored[0].hit === scored[1].hit && scored[0].c.name !== scored[1].c.name) {
-            return text(`'${name}'에 여러 소장처가 맞습니다 — 이름을 더 구체적으로 적으면 하나로 좁혀집니다.\n`
+            return text(`여러 소장처가 맞습니다 — 이름을 더 구체적으로 적으면 하나로 좁혀집니다.\n`
               + scored.slice(0, 8).map(({ c }) => `- ${c.group} > ${c.region} > ${c.name} [${c.id}]`).join('\n'));
           }
           target = scored[0].c;
@@ -736,12 +736,12 @@ const handler = createMcpHandler(
           try {
             re = new RegExp(match);
           } catch {
-            return text(`정규식 '${match}'을 읽을 수 없습니다. 예: "유지|소지", "상량문".`);
+            return text(`정규식을 읽을 수 없습니다. 예: "유지|소지", "상량문".`);
           }
         }
         const t = await aks.tree(target.data_url, { maxNodes: 80, maxDepth: 6, budgetMs: 14000 });
         if (!t.docs.length) {
-          return text(`[${target.name}] 문서를 찾지 못했습니다 — 조회한 폴더 ${t.visited}곳`
+          return text(`[${target.name || '직접 지정'}] 문서를 찾지 못했습니다 — 조회한 폴더 ${t.visited}곳`
             + (t.folders.filter((f) => f.error).length ? ` · 오류 ${t.folders.filter((f) => f.error).map((f) => `${f.path.join('>') || '루트'}: ${f.error}`).join(', ')}` : '')
             + '\n※ 사이트가 응답하지 않았거나 소장처에 공개 문서가 없을 수 있습니다. 브라우저로 확인: https://archive.aks.ac.kr');
         }
@@ -755,8 +755,8 @@ const handler = createMcpHandler(
           return `${k + 1}. ${d.name}${p}\n   ${d.id} · ${aks.viewerLink(d.q)}`;
         });
         const folders = [...new Set(t.docs.map((d) => d.path.join(' > ')).filter(Boolean))];
-        return text(`[${target.name}]${target.group ? ` ${target.group} > ${target.region}` : ''} — 문서 ${t.docs.length}건`
-          + (re ? ` 중 '${match}' ${matched.length}건` : '') + (folders.length ? ` · 분류: ${folders.slice(0, 6).join(' / ')}` : '')
+        return text(`[${target.name || '직접 지정'}]${target.group ? ` ${target.group} > ${target.region}` : ''} — 문서 ${t.docs.length}건`
+          + (re ? ` 중 정규식 일치 ${matched.length}건` : '') + (folders.length ? ` · 분류: ${folders.slice(0, 6).join(' / ')}` : '')
           + (t.truncated ? ' · ※ 사이트 응답 한도로 일부만 읽었습니다(더 볼 때 match 필터 사용)' : '')
           + `\n\n${lines.join('\n')}`
           + (matched.length > shown.length ? `\n…외 ${matched.length - shown.length}건 — limit 상향 또는 match 필터.` : '')
