@@ -687,9 +687,9 @@ footer .fin{font-family:var(--serif);color:var(--paper-2);font-size:15px;line-he
     $('donutTitle').textContent = '지원 크레딧 ' + fmt(d.grant.total_krw) + '원 가운데 집행 '
       + pct(t.spent_pct_min, t.spent_pct_max) + ', 보존 ' + pct(t.reserve_pct_min, t.reserve_pct_max);
     $('dlegend').innerHTML =
-      '<li><span class="sw" style="background:linear-gradient(135deg,#F4D8A6,#A87C46)"></span>투자 완료 ①~⑤'
+      '<li><span class="sw" style="background:linear-gradient(135deg,#F4D8A6,#A87C46)"></span>집행 ①~⑥ · 점검 ⑥-2'
       + '<span class="amt">' + range(t.spent_min, t.spent_max) + '원</span></li>'
-      + '<li><span class="sw" style="background:rgba(138,205,187,.55)"></span>심사 보존 ⑥'
+      + '<li><span class="sw" style="background:rgba(138,205,187,.55)"></span>심사·시연 보존 ⑦'
       + '<span class="amt">' + range(t.reserve_min, t.reserve_max) + '원</span></li>'
       + '<li style="border-top:1px solid rgba(243,235,219,.14)"><span class="sw" style="background:transparent"></span>지원 크레딧 합계'
       + '<span class="amt">' + fmt(d.grant.total_krw) + '원</span></li>';
