@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>전 기능 하네스 — 고문서 MCP 13도구 × 5단계 · 고난도 빈칸 3라운드 교차검증</title>
+<title>전 기능 하네스 — 고문서 MCP 16도구 × 5단계 · 고난도 빈칸 3라운드 교차검증</title>
 <link rel="canonical" href="https://archive-tools-web.archives.ai.kr/presentation/harness.html">
 <link rel="apple-touch-icon" sizes="180x180" href="https://archive-tools-web.archives.ai.kr/apple-touch-icon.png">
 <style id="p1-standards">
@@ -16,17 +16,17 @@ body{overflow-x:clip}
 <meta property="og:site_name" content="고문서 한 장">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://archive-tools-web.archives.ai.kr/presentation/harness.html">
-<meta property="og:title" content="전 기능 하네스 — 13도구 × 5단계 · 3라운드 교차검증">
-<meta property="og:description" content="고문서 MCP 13도구를 탐색→근거→3라운드 반론→검증→확정 흐름으로 엮어, □ 있는 사료 191건 전수(573회)와 문서 154건 3중 대조(154회)를 실호출로 검증했습니다. 도구 호출 2,372회 · 자리 판정 471개(채택 16·유보 110·미해결 345) · 게이트 190/191 · 커버리지 13/13.">
+<meta property="og:title" content="전 기능 하네스 — 16도구 × 5단계 · 3라운드 교차검증">
+<meta property="og:description" content="고문서 MCP 16도구를 탐색→근거→3라운드 반론→검증→확정 흐름으로 엮어, □ 있는 사료 191건 전수(573회)와 문서 154건 3중 대조(154회)를 실호출로 검증했습니다. 도구 호출 2,372회 · 자리 판정 471개(채택 16·유보 110·미해결 345) · 게이트 190/191 · 커버리지 16/16.">
 <meta property="og:image" content="https://archive-tools-web.archives.ai.kr/presentation/files/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="「고문서 한 장」 — 조선시대 고문서 726건 · 3D 전시관">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="전 기능 하네스 — 13도구 × 5단계 · 3라운드 교차검증">
-<meta name="twitter:description" content="191건 사료 3라운드 교차검증(573회) · 도구 호출 2,372회 · 판정 471자리 · 게이트 190/191 · 13도구 커버리지 13/13.">
+<meta name="twitter:title" content="전 기능 하네스 — 16도구 × 5단계 · 3라운드 교차검증">
+<meta name="twitter:description" content="191건 사료 3라운드 교차검증(573회) · 도구 호출 2,372회 · 판정 471자리 · 게이트 190/191 · 16도구 커버리지 16/16.">
 <meta name="twitter:image" content="https://archive-tools-web.archives.ai.kr/presentation/files/og-card.png">
-<meta name="description" content="고문서 MCP의 13개 도구를 스킬·스크립트·하네스로 엮어 전 기능을 실증한 페이지. 3라운드 교차검증 191건(573회), 문서 3중 대조 154건, 판정 471자리, 게이트 190/191, 커버리지 13/13.">
+<meta name="description" content="고문서 MCP의 16개 도구를 스킬·스크립트·하네스로 엮어 전 기능을 실증한 페이지. 3라운드 교차검증 191건(573회), 문서 3중 대조 154건, 판정 471자리, 게이트 190/191, 커버리지 16/16.">
 <meta name="theme-color" content="#07080B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307080B'/%3E%3Crect x='13' y='9' width='38' height='46' rx='2' fill='%23EFE3C8'/%3E%3Cpath d='M20 19h24M20 27h24M20 35h17' stroke='%23C08B4C' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -145,7 +145,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;margin-top:8px;font-siz
   <main id="main">
     <section class="hero" aria-labelledby="t1">
       <p class="eyebrow">Feature-complete harness · 2026-12-10</p>
-      <h1 id="t1">도구를 하나씩 부르는 데서 멈추지 않고,<br><em>13도구를 하나의 추론 흐름으로</em> 엮었습니다</h1>
+      <h1 id="t1">도구를 하나씩 부르는 데서 멈추지 않고,<br><em>16도구를 하나의 추론 흐름으로</em> 엮었습니다</h1>
       <p class="lede">고문서 MCP의 모든 기능 — 검색·전문·편·인물·연표·인용·유형·빈칸·통계·소장처 조회 — 을
       <b>탐색 → 근거 수집 → 3라운드 교차 반론 → 검증 게이트 → 확정</b>의 한 흐름에 배치하고,
       □(빈칸)이 있는 사료 <b>191건 전수</b>와 문서 <b>154건</b>을 실제 Agent v1.2 호출로 검증했습니다.
@@ -157,7 +157,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;margin-top:8px;font-siz
         <li><b>2,372</b><span>도구 호출(에이전트 내부)</span><small>호출당 평균 4.1회</small></li>
         <li><b>471</b><span>자리별 최종 판정</span><small>채택 16 · 유보 110 · 미해결 345</small></li>
         <li><b>190/191</b><span>검증 게이트 통과</span><small>문서ID 실재·도구·판정 형식</small></li>
-        <li><b>13/13</b><span>MCP 도구 커버리지</span><small>aks_* 포함 직접 실호출</small></li>
+        <li><b>16/16</b><span>MCP 도구 커버리지</span><small>aks_* 포함 직접 실호출</small></li>
       </ul>
     </section>
 
@@ -167,7 +167,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;margin-top:8px;font-siz
       3라운드는 두 답변을 함께 놓고 판정합니다. 판정 기준도 문장으로 박아 두어(채택=두 라운드 근거 일치 + 코퍼스 교차·정형 확인)
       모델이 매번 다른 잣대를 쓰지 않게 했습니다.</p>
       <ol class="stages">
-      <li><span class="n">0</span><div><b>커버리지 게이트</b><p>13도구를 각 1회 실제 호출해 이름·입력·응답·지연을 남긴다</p><code>verify_coverage.py</code></div></li>
+      <li><span class="n">0</span><div><b>커버리지 게이트</b><p>16도구를 각 1회 실제 호출해 이름·입력·응답·지연을 남긴다</p><code>verify_coverage.py</code></div></li>
       <li><span class="n">1</span><div><b>탐색</b><p>유형·규모·코퍼스 분포를 먼저 잡는다</p><code>curation_search · doc_type · curation_stats</code></div></li>
       <li><span class="n">2</span><div><b>근거 수집</b><p>대상 문서의 원문·판독·해제와 자리별 후보를 받는다</p><code>curation_item · curation_lacuna · curation_episode</code></div></li>
       <li><span class="n">3</span><div><b>3라운드 교차 반론</b><p>후보 → 역사·문맥 반론 → 최종 합의</p><code>curation_quotes · people · timeline · search</code></div></li>
@@ -175,12 +175,12 @@ footer{border-top:1px solid var(--line);padding-top:20px;margin-top:8px;font-siz
       <li><span class="n">5</span><div><b>확정·산출</b><p>판정을 데이터·페이지·리포트로 접는다</p><code>build_report_data.py</code></div></li>
       </ol>
       <div class="note">운영 표면은 두 가지입니다 — <b>플랫폼 내 MCP(v1.2.0)</b>는 외부 전송이 없는 정적 10도구,
-      <b>공개 MCP</b>(<code>archive-tools.archives.ai.kr/api/mcp</code>)는 자료관 실시간 조회 3종을 포함한 13도구.
-      이 페이지의 커버리지 표는 두 표면을 합쳐 13/13을 확인한 결과입니다.</div>
+      <b>공개 MCP</b>(<code>archive-tools.archives.ai.kr/api/mcp</code>)는 자료관 실시간 조회 3종과 서버 내 계층(스킬·스크립트·하네스) 3종을 포함한 16도구.
+      이 페이지의 커버리지 표는 공개 MCP 16도구를 직접 호출해 16/16을 확인한 결과입니다.</div>
     </section>
 
     <section aria-labelledby="t3">
-      <h2 id="t3"><span class="no">02 · 전 기능</span>도구 13종, 각각 실제로 불렸는가</h2>
+      <h2 id="t3"><span class="no">02 · 전 기능</span>도구 16종, 각각 실제로 불렸는가</h2>
       <p>왼쪽 숫자는 3라운드·문서 대조 과정에서 에이전트가 실제로 부른 횟수, 오른쪽은 커버리지 게이트에서 직접 호출한 결과입니다.</p>
       <table>
         <caption class="t2" style="text-align:left;padding-bottom:6px">도구별 호출 실적과 커버리지</caption>
@@ -189,80 +189,98 @@ footer{border-top:1px solid var(--line);padding-top:20px;margin-top:8px;font-siz
       <tr>
         <td><code>curation_search</code><span class="t2">검색 · 낱말·한자·인물·유형·연도로 문서 찾기</span></td>
         <td><span class="bar" style="--w:56.1%"></span><b>338</b></td>
-        <td class="num">OK<span class="t2">1,576B · 0.21s</span></td>
+        <td class="num">OK<span class="t2">1,576B · 0.57s</span></td>
         <td class="t2">플랫폼 10도구</td>
       </tr>
       <tr>
         <td><code>curation_item</code><span class="t2">전문 · 판독·원문·번역·해제·이야기·링크</span></td>
         <td><span class="bar" style="--w:100.0%"></span><b>603</b></td>
-        <td class="num">OK<span class="t2">3,100B · 0.81s</span></td>
+        <td class="num">OK<span class="t2">3,100B · 0.21s</span></td>
         <td class="t2">플랫폼 10도구</td>
       </tr>
       <tr>
         <td><code>curation_episode</code><span class="t2">편 · 한 편의 구성·기획 의도·문서 목록</span></td>
         <td><span class="bar" style="--w:32.2%"></span><b>194</b></td>
-        <td class="num">OK<span class="t2">2,201B · 0.2s</span></td>
+        <td class="num">OK<span class="t2">2,201B · 0.28s</span></td>
         <td class="t2">플랫폼 10도구</td>
       </tr>
       <tr>
         <td><code>curation_people</code><span class="t2">인물 · 258명 — 그 사람이 적힌 문서</span></td>
         <td><span class="bar" style="--w:34.2%"></span><b>206</b></td>
-        <td class="num">OK<span class="t2">524B · 0.33s</span></td>
+        <td class="num">OK<span class="t2">524B · 0.2s</span></td>
         <td class="t2">플랫폼 10도구</td>
       </tr>
       <tr>
         <td><code>curation_timeline</code><span class="t2">연표 · 연도 범위로 시간순</span></td>
         <td><span class="bar" style="--w:30.7%"></span><b>185</b></td>
-        <td class="num">OK<span class="t2">384B · 0.2s</span></td>
+        <td class="num">OK<span class="t2">384B · 0.22s</span></td>
         <td class="t2">플랫폼 10도구</td>
       </tr>
       <tr>
         <td><code>curation_quotes</code><span class="t2">인용 · 원문 763곳 — 현대어+원문</span></td>
         <td><span class="bar" style="--w:43.1%"></span><b>260</b></td>
-        <td class="num">OK<span class="t2">856B · 0.2s</span></td>
+        <td class="num">OK<span class="t2">856B · 0.22s</span></td>
         <td class="t2">플랫폼 10도구</td>
       </tr>
       <tr>
         <td><code>doc_type</code><span class="t2">유형 · 고문서 유형 사전</span></td>
         <td><span class="bar" style="--w:0.3%"></span><b>2</b></td>
-        <td class="num">OK<span class="t2">234B · 0.19s</span></td>
+        <td class="num">OK<span class="t2">234B · 0.2s</span></td>
         <td class="t2">플랫폼 10도구</td>
       </tr>
       <tr>
         <td><code>curation_lacuna</code><span class="t2">빈칸 · □ 추정 후보·근거·신뢰도</span></td>
         <td><span class="bar" style="--w:96.8%"></span><b>584</b></td>
-        <td class="num">OK<span class="t2">2,161B · 0.19s</span></td>
+        <td class="num">OK<span class="t2">2,161B · 0.21s</span></td>
         <td class="t2">플랫폼 10도구</td>
       </tr>
       <tr>
         <td><code>curation_stats</code><span class="t2">통계 · 규모·분포·데이터 지문</span></td>
         <td><span class="bar z" style="--w:0%"></span><b>0</b></td>
-        <td class="num">OK<span class="t2">1,704B · 0.26s</span></td>
+        <td class="num">OK<span class="t2">1,704B · 0.25s</span></td>
         <td class="t2">플랫폼 10도구</td>
       </tr>
       <tr>
         <td><code>aks_catalog</code><span class="t2">소장처 · 자료관 173곳</span></td>
         <td><span class="bar z" style="--w:0%"></span><b>0</b></td>
-        <td class="num">OK<span class="t2">4,392B · 0.19s</span></td>
+        <td class="num">OK<span class="t2">4,392B · 0.23s</span></td>
         <td class="t2">공개 MCP 전용</td>
       </tr>
       <tr>
         <td><code>aks_find</code><span class="t2">찾기 · 소장처 이름으로 자료관 조회</span></td>
         <td><span class="bar z" style="--w:0%"></span><b>0</b></td>
-        <td class="num">OK<span class="t2">234B · 0.21s</span></td>
+        <td class="num">OK<span class="t2">234B · 0.2s</span></td>
         <td class="t2">공개 MCP 전용</td>
       </tr>
       <tr>
         <td><code>aks_manifest</code><span class="t2">문서목록 · 소장처 문서·뷰어 실시간</span></td>
         <td><span class="bar z" style="--w:0%"></span><b>0</b></td>
-        <td class="num">OK<span class="t2">7,093B · 4.59s</span></td>
+        <td class="num">OK<span class="t2">7,093B · 3.0s</span></td>
         <td class="t2">공개 MCP 전용</td>
       </tr>
       <tr>
         <td><code>health</code><span class="t2">상태 · 버전·도구·지문·접속</span></td>
         <td><span class="bar z" style="--w:0%"></span><b>0</b></td>
-        <td class="num">OK<span class="t2">1,023B · 0.71s</span></td>
+        <td class="num">OK<span class="t2">1,394B · 0.35s</span></td>
         <td class="t2">플랫폼 10도구</td>
+      </tr>
+      <tr>
+        <td><code>curation_skill</code><span class="t2">스킬 · 과업별 실행 플레이북 12종 — 입력·도구 체인·출력 규격</span></td>
+        <td><span class="bar z" style="--w:0%"></span><b>0</b></td>
+        <td class="num">OK<span class="t2">1,783B · 0.2s</span></td>
+        <td class="t2">서버 내 계층</td>
+      </tr>
+      <tr>
+        <td><code>curation_script</code><span class="t2">스크립트 · 결정론 8종 — 정규화·교차 채점·인용·출처</span></td>
+        <td><span class="bar z" style="--w:0%"></span><b>0</b></td>
+        <td class="num">OK<span class="t2">874B · 0.32s</span></td>
+        <td class="t2">서버 내 계층</td>
+      </tr>
+      <tr>
+        <td><code>curation_harness</code><span class="t2">하네스 · 8단계 오케스트레이터 · 3중 게이트</span></td>
+        <td><span class="bar z" style="--w:0%"></span><b>0</b></td>
+        <td class="num">OK<span class="t2">5,993B · 0.29s</span></td>
+        <td class="t2">서버 내 계층</td>
       </tr>
         </tbody>
       </table>

@@ -25,9 +25,12 @@ TOOL_LABEL = {
     "aks_find": ("찾기", "소장처 이름으로 자료관 조회"),
     "aks_manifest": ("문서목록", "소장처 문서·뷰어 실시간"),
     "health": ("상태", "버전·도구·지문·접속"),
+    "curation_skill": ("스킬", "과업별 실행 플레이북 12종 — 입력·도구 체인·출력 규격"),
+    "curation_script": ("스크립트", "결정론 8종 — 정규화·교차 채점·인용·출처"),
+    "curation_harness": ("하네스", "8단계 오케스트레이터 · 3중 게이트"),
 }
 STAGES = [
-    ("0", "커버리지 게이트", "13도구를 각 1회 실제 호출해 이름·입력·응답·지연을 남긴다", "verify_coverage.py"),
+    ("0", "커버리지 게이트", "16도구를 각 1회 실제 호출해 이름·입력·응답·지연을 남긴다", "verify_coverage.py"),
     ("1", "탐색", "유형·규모·코퍼스 분포를 먼저 잡는다", "curation_search · doc_type · curation_stats"),
     ("2", "근거 수집", "대상 문서의 원문·판독·해제와 자리별 후보를 받는다", "curation_item · curation_lacuna · curation_episode"),
     ("3", "3라운드 교차 반론", "후보 → 역사·문맥 반론 → 최종 합의", "curation_quotes · people · timeline · search"),
@@ -53,7 +56,9 @@ def tool_rows():
             bar = f'<span class="bar" style="--w:{min(100, used / max(1, max(TOOLS.values())) * 100):.1f}%"></span><b>{used:,}</b>'
         else:
             bar = '<span class="bar z" style="--w:0%"></span><b>0</b>'
-        plat = "플랫폼 10도구" if name not in ("aks_catalog", "aks_find", "aks_manifest") else "공개 MCP 전용"
+        plat = ("공개 MCP 전용" if name in ("aks_catalog", "aks_find", "aks_manifest")
+                else "서버 내 계층" if name in ("curation_skill", "curation_script", "curation_harness")
+                else "플랫폼 10도구")
         out.append(f"""      <tr>
         <td><code>{name}</code><span class="t2">{esc(short)} · {esc(desc)}</span></td>
         <td>{bar}</td>
@@ -121,7 +126,7 @@ HTML = f"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>전 기능 하네스 — 고문서 MCP 13도구 × 5단계 · 고난도 빈칸 3라운드 교차검증</title>
+<title>전 기능 하네스 — 고문서 MCP 16도구 × 5단계 · 고난도 빈칸 3라운드 교차검증</title>
 <link rel="canonical" href="https://archive-tools-web.archives.ai.kr/presentation/harness.html">
 <link rel="apple-touch-icon" sizes="180x180" href="https://archive-tools-web.archives.ai.kr/apple-touch-icon.png">
 <style id="p1-standards">
@@ -134,17 +139,17 @@ body{{overflow-x:clip}}
 <meta property="og:site_name" content="고문서 한 장">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://archive-tools-web.archives.ai.kr/presentation/harness.html">
-<meta property="og:title" content="전 기능 하네스 — 13도구 × 5단계 · 3라운드 교차검증">
-<meta property="og:description" content="고문서 MCP 13도구를 탐색→근거→3라운드 반론→검증→확정 흐름으로 엮어, □ 있는 사료 191건 전수(573회)와 문서 154건 3중 대조(154회)를 실호출로 검증했습니다. 도구 호출 2,372회 · 자리 판정 471개(채택 {V['채택']}·유보 {V['유보']}·미해결 {V['미해결']}) · 게이트 190/191 · 커버리지 13/13.">
+<meta property="og:title" content="전 기능 하네스 — 16도구 × 5단계 · 3라운드 교차검증">
+<meta property="og:description" content="고문서 MCP 16도구를 탐색→근거→3라운드 반론→검증→확정 흐름으로 엮어, □ 있는 사료 191건 전수(573회)와 문서 154건 3중 대조(154회)를 실호출로 검증했습니다. 도구 호출 2,372회 · 자리 판정 471개(채택 {V['채택']}·유보 {V['유보']}·미해결 {V['미해결']}) · 게이트 190/191 · 커버리지 16/16.">
 <meta property="og:image" content="https://archive-tools-web.archives.ai.kr/presentation/files/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="「고문서 한 장」 — 조선시대 고문서 726건 · 3D 전시관">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="전 기능 하네스 — 13도구 × 5단계 · 3라운드 교차검증">
-<meta name="twitter:description" content="191건 사료 3라운드 교차검증(573회) · 도구 호출 2,372회 · 판정 471자리 · 게이트 190/191 · 13도구 커버리지 13/13.">
+<meta name="twitter:title" content="전 기능 하네스 — 16도구 × 5단계 · 3라운드 교차검증">
+<meta name="twitter:description" content="191건 사료 3라운드 교차검증(573회) · 도구 호출 2,372회 · 판정 471자리 · 게이트 190/191 · 16도구 커버리지 16/16.">
 <meta name="twitter:image" content="https://archive-tools-web.archives.ai.kr/presentation/files/og-card.png">
-<meta name="description" content="고문서 MCP의 13개 도구를 스킬·스크립트·하네스로 엮어 전 기능을 실증한 페이지. 3라운드 교차검증 191건(573회), 문서 3중 대조 154건, 판정 471자리, 게이트 190/191, 커버리지 13/13.">
+<meta name="description" content="고문서 MCP의 16개 도구를 스킬·스크립트·하네스로 엮어 전 기능을 실증한 페이지. 3라운드 교차검증 191건(573회), 문서 3중 대조 154건, 판정 471자리, 게이트 190/191, 커버리지 16/16.">
 <meta name="theme-color" content="#07080B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307080B'/%3E%3Crect x='13' y='9' width='38' height='46' rx='2' fill='%23EFE3C8'/%3E%3Cpath d='M20 19h24M20 27h24M20 35h17' stroke='%23C08B4C' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -263,7 +268,7 @@ footer{{border-top:1px solid var(--line);padding-top:20px;margin-top:8px;font-si
   <main id="main">
     <section class="hero" aria-labelledby="t1">
       <p class="eyebrow">Feature-complete harness · 2026-12-10</p>
-      <h1 id="t1">도구를 하나씩 부르는 데서 멈추지 않고,<br><em>13도구를 하나의 추론 흐름으로</em> 엮었습니다</h1>
+      <h1 id="t1">도구를 하나씩 부르는 데서 멈추지 않고,<br><em>16도구를 하나의 추론 흐름으로</em> 엮었습니다</h1>
       <p class="lede">고문서 MCP의 모든 기능 — 검색·전문·편·인물·연표·인용·유형·빈칸·통계·소장처 조회 — 을
       <b>탐색 → 근거 수집 → 3라운드 교차 반론 → 검증 게이트 → 확정</b>의 한 흐름에 배치하고,
       □(빈칸)이 있는 사료 <b>191건 전수</b>와 문서 <b>154건</b>을 실제 Agent v1.2 호출로 검증했습니다.
@@ -288,12 +293,12 @@ footer{{border-top:1px solid var(--line);padding-top:20px;margin-top:8px;font-si
 {stage_rows()}
       </ol>
       <div class="note">운영 표면은 두 가지입니다 — <b>플랫폼 내 MCP(v1.2.0)</b>는 외부 전송이 없는 정적 10도구,
-      <b>공개 MCP</b>(<code>archive-tools.archives.ai.kr/api/mcp</code>)는 자료관 실시간 조회 3종을 포함한 13도구.
-      이 페이지의 커버리지 표는 두 표면을 합쳐 13/13을 확인한 결과입니다.</div>
+      <b>공개 MCP</b>(<code>archive-tools.archives.ai.kr/api/mcp</code>)는 자료관 실시간 조회 3종과 서버 내 계층(스킬·스크립트·하네스) 3종을 포함한 16도구.
+      이 페이지의 커버리지 표는 공개 MCP 16도구를 직접 호출해 16/16을 확인한 결과입니다.</div>
     </section>
 
     <section aria-labelledby="t3">
-      <h2 id="t3"><span class="no">02 · 전 기능</span>도구 13종, 각각 실제로 불렸는가</h2>
+      <h2 id="t3"><span class="no">02 · 전 기능</span>도구 16종, 각각 실제로 불렸는가</h2>
       <p>왼쪽 숫자는 3라운드·문서 대조 과정에서 에이전트가 실제로 부른 횟수, 오른쪽은 커버리지 게이트에서 직접 호출한 결과입니다.</p>
       <table>
         <caption class="t2" style="text-align:left;padding-bottom:6px">도구별 호출 실적과 커버리지</caption>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""전 기능 커버리지 게이트 — MCP 13도구를 실제로 호출해 증거를 남긴다.
+"""전 기능 커버리지 게이트 — MCP 16도구를 실제로 호출해 증거를 남긴다.
 
 공개 MCP(13도구)를 직접 부른다(과금 없음). 플랫폼 내 MCP(v1.2.0)는 정적 10도구만 싣기 때문에,
 `aks_*` 3종은 이 게이트에서만 확인된다. 결과: out/coverage.json
@@ -28,6 +28,9 @@ CASES = [
     ("aks_catalog", {"q": "제주"}),
     ("aks_find", {"name": "경성당"}),
     ("aks_manifest", {"name": "경성당", "match": "관고"}),
+    ("curation_skill", {"skill": "lacuna-restore"}),
+    ("curation_script", {"name": "score", "id": "EP.145#1"}),
+    ("curation_harness", {"doc": "EP.145#1", "skill": "lacuna-restore", "max_slots": 2}),
 ]
 
 
