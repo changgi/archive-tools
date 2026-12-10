@@ -1191,13 +1191,18 @@ function cropDoc(img) {
   return o;
 }
 
-function loadImage(src) {
+function loadImageOnce(src) {
   return new Promise(function (res, rej) {
     var im = new Image();
     im.decoding = 'async';
     im.onload = function () { res(im); };
     im.onerror = function () { rej(new Error('img ' + src)); };
     im.src = src;
+  });
+}
+function loadImage(src) {
+  return loadImageOnce(src).catch(function () {
+    return loadImageOnce(src + (src.indexOf('?') < 0 ? '?retry=1' : '&retry=1'));
   });
 }
 
