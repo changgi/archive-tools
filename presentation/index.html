@@ -439,7 +439,7 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}}
 
-/* ── Builder v1.0 운영 상태 배지 — 실시간 확인, 실패하면 정적 표시 ──────── */
+/* ── Builder v1.2 운영 상태 배지 — 실시간 확인, 실패하면 정적 표시 ──────── */
 .topright{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
 .bbadge{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 12px;border-radius:2px;
   border:1px solid rgba(224,180,120,.24);background:rgba(255,255,255,.015);color:var(--paper-2);text-decoration:none;
@@ -524,7 +524,7 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
       <div><b>고문서 한 장</b><i>ARCHIVE-TOOLS MCP</i></div>
     </div>
     <div class="topright">
-      <a class="bbadge" id="builderBadge" href="https://archive-tools-7cf830.agent.be-myagent.ai/health" target="_blank" rel="noopener" data-state="checking" title="Builder v1.0 운영 상태 — 확인 중"><span class="bdot" aria-hidden="true"></span><span id="builderBadgeText">Builder v1.0 확인 중…</span><span class="btag" id="builderBadgeTag">LIVE</span></a>
+      <a class="bbadge" id="builderBadge" href="https://archive-tools-20bd21.agent.be-myagent.ai/health" target="_blank" rel="noopener" data-state="checking" title="Builder v1.2 운영 상태 — 확인 중"><span class="bdot" aria-hidden="true"></span><span id="builderBadgeText">Builder v1.2 확인 중…</span><span class="btag" id="builderBadgeTag">LIVE</span></a>
       <a class="back" href="https://github.com/changgi/archive-tools">GITHUB · CHANGGI/ARCHIVE-TOOLS</a>
     </div>
   </div>
@@ -1559,14 +1559,14 @@ Accept: application/json, text/event-stream
 })();
 </script>
 <script>
-/* Builder v1.0 운영 상태 배지 — 브라우저가 읽을 수 있으면 실시간, 아니면 정적 표시 */
+/* Builder v1.2 운영 상태 배지 — 브라우저가 읽을 수 있으면 실시간, 아니면 정적 표시 */
 (function () {
   'use strict';
   var box = document.getElementById('builderBadge');
   if (!box) return;
   var txt = document.getElementById('builderBadgeText');
   var tag = document.getElementById('builderBadgeTag');
-  var HEALTH = 'https://archive-tools-7cf830.agent.be-myagent.ai/health';
+  var HEALTH = 'https://archive-tools-20bd21.agent.be-myagent.ai/health';
   var MCP = 'https://archive-tools.archives.ai.kr/api/mcp';
   var TOOLS = 13, settled = false;
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -1621,7 +1621,7 @@ Accept: application/json, text/event-stream
     if (settled) return;
     settled = true;
     paint('live', 'v1.0 운영 중 · ' + n + '도구',
-      'Builder v1.0 운영 중 — MCP tools/list 실호출 ' + n + '도구 · ' + ms + 'ms · ' + hhmmss() + ' KST'
+      'Builder v1.2 운영 중 — MCP tools/list 실호출 ' + n + '도구 · ' + ms + 'ms · ' + hhmmss() + ' KST'
       + (health ? ' · Builder /health 응답' : ' · Builder /health 무응답')
       + ' · 클릭하면 ' + HEALTH + ' 응답이 열립니다',
       'LIVE');
@@ -1630,10 +1630,10 @@ Accept: application/json, text/event-stream
     if (settled) return;
     settled = true;
     paint('static', 'v1.0 운영 중 · ' + TOOLS + '도구',
-      '실시간 확인 실패 — 마지막 배포 기준(Builder v1.0 · 13도구)으로 표시합니다. ' + HEALTH + ' 에서 직접 확인하세요.',
+      '실시간 확인 실패 — 마지막 배포 기준(Builder v1.2 · 13도구)으로 표시합니다. ' + HEALTH + ' 에서 직접 확인하세요.',
       'STATIC');
   }
-  paint('checking', 'Builder v1.0 확인 중…', 'Builder v1.0 운영 상태를 확인하는 중입니다', 'LIVE');
+  paint('checking', 'Builder v1.2 확인 중…', 'Builder v1.2 운영 상태를 확인하는 중입니다', 'LIVE');
   var healthP = reachHealth();
   Promise.all([healthP, readMcp()]).then(function (r) {
     goLive(r[1].n, r[1].ms, r[0]);

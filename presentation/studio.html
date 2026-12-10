@@ -608,7 +608,7 @@ footer a:hover{color:var(--gold-l)}
 .cardacts .btn[data-state="on"]{border-color:rgba(138,205,187,.6);background:rgba(138,205,187,.16);color:#DFF6EE}
 .speaknote{margin:8px 0 0;font-size:11.5px;line-height:1.75;color:var(--muted)}
 
-/* ── Builder v1.0 운영 상태 배지 — 실시간 확인, 실패하면 정적 표시 ────────── */
+/* ── Builder v1.2 운영 상태 배지 — 실시간 확인, 실패하면 정적 표시 ────────── */
 .bbadge{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 10px;border-radius:2px;
   border:1px solid rgba(138,205,187,.34);background:rgba(9,19,15,.55);color:var(--paper-2);text-decoration:none;
   font-family:var(--mono);font-size:11px;letter-spacing:.02em;white-space:nowrap}
@@ -814,7 +814,7 @@ details.more p{font-size:15px;line-height:1.85}
       </div>
       <button type="button" class="tourstart" id="tourStart">심사위원 1분 투어</button>
       <a href="#opus">Opus 5.5 해설</a>
-      <a class="bbadge" id="builderBadge" href="https://archive-tools-7cf830.agent.be-myagent.ai/health" target="_blank" rel="noopener" data-state="checking" title="Builder v1.0 운영 상태 — 확인 중"><span class="bdot" aria-hidden="true"></span><span id="builderBadgeText">Builder v1.0 확인 중…</span><span class="btag" id="builderBadgeTag">LIVE</span></a>
+      <a class="bbadge" id="builderBadge" href="https://archive-tools-20bd21.agent.be-myagent.ai/health" target="_blank" rel="noopener" data-state="checking" title="Builder v1.2 운영 상태 — 확인 중"><span class="bdot" aria-hidden="true"></span><span id="builderBadgeText">Builder v1.2 확인 중…</span><span class="btag" id="builderBadgeTag">LIVE</span></a>
       <span class="timer" id="timer" data-state="idle" aria-live="polite"><span class="dot"></span><span id="timerText">00:00</span></span>
       <a href="index.html">발표 허브</a>
       <span class="sep">·</span>
@@ -4263,7 +4263,7 @@ Accept: application/json, text/event-stream
   quizInit();
 })();
 
-/* Builder v1.0 운영 상태 배지 — 브라우저가 읽을 수 있으면 실시간, 아니면 정적 표시 */
+/* Builder v1.2 운영 상태 배지 — 브라우저가 읽을 수 있으면 실시간, 아니면 정적 표시 */
 (function () {
   'use strict';
   var box = document.getElementById('builderBadge');
@@ -4278,7 +4278,7 @@ Accept: application/json, text/event-stream
   };
   var txt = document.getElementById('builderBadgeText');
   var tag = document.getElementById('builderBadgeTag');
-  var HEALTH = 'https://archive-tools-7cf830.agent.be-myagent.ai/health';
+  var HEALTH = 'https://archive-tools-20bd21.agent.be-myagent.ai/health';
   var MCP = 'https://archive-tools.archives.ai.kr/api/mcp';
   var TOOLS = 13, settled = false;
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -4333,7 +4333,7 @@ Accept: application/json, text/event-stream
     if (settled) return;
     settled = true;
     paint('live', UI('v1.0 운영 중 · ', 'v1.0 live · ') + n + UI('도구', ' tools'),
-      UI('Builder v1.0 운영 중 — MCP tools/list 실호출 ', 'Builder v1.0 live — tools/list called for real: ') + n + UI('도구 · ', ' tools · ') + ms + 'ms · ' + hhmmss() + ' KST'
+      UI('Builder v1.2 운영 중 — MCP tools/list 실호출 ', 'Builder v1.2 live — tools/list called for real: ') + n + UI('도구 · ', ' tools · ') + ms + 'ms · ' + hhmmss() + ' KST'
       + (health ? UI(' · Builder /health 응답', ' · Builder /health answered') : UI(' · Builder /health 무응답', ' · Builder /health did not answer'))
       + UI(' · 클릭하면 ' + HEALTH + ' 응답이 열립니다', ' · click to open ' + HEALTH),
       'LIVE');
@@ -4342,11 +4342,11 @@ Accept: application/json, text/event-stream
     if (settled) return;
     settled = true;
     paint('static', UI('v1.0 운영 중 · ', 'v1.0 live · ') + TOOLS + UI('도구', ' tools'),
-      UI('실시간 확인 실패 — 마지막 배포 기준(Builder v1.0 · 13도구)으로 표시합니다. ' + HEALTH + ' 에서 직접 확인하세요.',
-         'Live check failed — showing the last deployment (Builder v1.0 · 13 tools). Check ' + HEALTH + ' yourself.'),
+      UI('실시간 확인 실패 — 마지막 배포 기준(Builder v1.2 · 13도구)으로 표시합니다. ' + HEALTH + ' 에서 직접 확인하세요.',
+         'Live check failed — showing the last deployment (Builder v1.2 · 13 tools). Check ' + HEALTH + ' yourself.'),
       'STATIC');
   }
-  paint('checking', UI('Builder v1.0 확인 중…', 'Builder v1.0 checking…'), UI('Builder v1.0 운영 상태를 확인하는 중입니다', 'Checking whether Builder v1.0 is live'), 'LIVE');
+  paint('checking', UI('Builder v1.2 확인 중…', 'Builder v1.2 checking…'), UI('Builder v1.2 운영 상태를 확인하는 중입니다', 'Checking whether Builder v1.2 is live'), 'LIVE');
   var healthP = reachHealth();
   Promise.all([healthP, readMcp()]).then(function (r) {
     goLive(r[1].n, r[1].ms, r[0]);
