@@ -145,9 +145,9 @@ a:hover{color:var(--gold2)}
 #panel .pb{overflow-y:auto;overscroll-behavior:contain;padding:18px 20px 26px;flex:1 1 auto}
 #panel .pf{flex:0 0 auto;border-top:1px solid var(--line2);padding:10px 20px 14px;
   display:flex;gap:8px;justify-content:space-between;align-items:center}
-#panel .pf span{font-size:10.5px;color:var(--muted2);line-height:1.4}
-#panel .pf button{min-height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:2px;
-  background:transparent;color:var(--paper2);font-size:12px;cursor:pointer}
+#panel .pf span{font-size:10.5px;color:var(--muted2);line-height:1.4;flex:1 1 auto;min-width:0}
+#panel .pf button{flex:0 0 auto;white-space:nowrap;min-height:44px;padding:0 12px;border:1px solid var(--line2);
+  border-radius:2px;background:transparent;color:var(--paper2);font-size:12px;cursor:pointer}
 #panel .pf button:hover{border-color:var(--line);color:var(--gold2)}
 
 .meta{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:2px 0 16px;font-size:12.5px}
@@ -2241,8 +2241,14 @@ function candidatesHTML(doc) {
   if (deep && deep.runs && deep.runs.length) {
     deep.runs.forEach(function (run) {
       var eng = run.engine || {};
+      var seen = 0;
       (eng.candidates || []).forEach(function (c) {
-        rows.push({ ch: c.char, conf: c.conf, lvl: c.level || '', note: run.primary && run.primary.why ? run.primary.why : (run.limit || '') });
+        var note = '';
+        if (seen === 0 && run.primary && run.primary.why) note = run.primary.why;
+        else if (seen === 1 && run.counter && run.counter.why_rejected) note = run.counter.why_rejected;
+        else note = run.limit || '';
+        seen++;
+        rows.push({ ch: c.char, conf: c.conf, lvl: c.level || '', note: note });
       });
       if (!(eng.candidates || []).length && run.primary) {
         rows.push({ ch: run.primary.char, conf: run.primary.confidence || 0, lvl: '', note: run.primary.why || '' });
