@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { LACUNA_PATTERNS } from '../lib/lacuna_rules.js';
 import { analyzeDocument, analyzeQuery, buildCorpus, buildCitationCorpus, buildTermPools, textArgProblem, parseClue } from '../lib/lacuna.js';
+import { SKILLS, SKILL_IDS } from '../skills/index.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..'); // mcp/
@@ -61,11 +62,19 @@ const cat = readJson(join(ROOT, 'data/aks_catalog.json'));
 cat.collections.length >= 100 ? ok(`소장처 목록 ${cat.collections.length}곳`) : bad(`소장처 목록 ${cat.collections.length}곳(100 미만)`);
 cat.collections.every((x) => x.name && x.data_url && x.group) ? ok('소장처 항목 완전') : bad('소장처 항목 누락');
 
-// 5) 도구 정의 — 13종 · 이름 고유 · 읽기 전용 표시
+// 5) 도구 정의 — 13 + 계층 3 = 16종 · 이름 고유 · 읽기 전용 표시
 const route = readFileSync(join(ROOT, 'app/api/[transport]/route.js'), 'utf8');
-const names = [...route.matchAll(/server\.tool\('([a-z_]+)'/g)].map((m) => m[1]);
-names.length === 13 ? ok(`도구 ${names.length}종`) : bad(`도구 ${names.length}종(13 아님): ${names.join(',')}`);
-new Set(names).size === 13 ? ok('도구 이름 고유') : bad('도구 이름 중복');
+const layerSrc = readFileSync(join(ROOT, 'harness/register.mjs'), 'utf8');
+const registerLayersWired = /registerLayers\(server\)/.test(route);
+const routeNames = [...route.matchAll(/server\.tool\('([a-z_]+)'/g)].map((m) => m[1]);
+const layerNames = [...layerSrc.matchAll(/server\.tool\('([a-z_]+)'/g)].map((m) => m[1]);
+const names = [...routeNames, ...layerNames];
+routeNames.length === 13 ? ok(`기본 도구 ${routeNames.length}종(route.js)`) : bad(`기본 도구 ${routeNames.length}종(13 아님): ${routeNames.join(',')}`);
+JSON.stringify(layerNames) === JSON.stringify(['curation_skill', 'curation_script', 'curation_harness'])
+  ? ok(`계층 도구 ${layerNames.length}종(harness/register.mjs)`)
+  : bad(`계층 도구 선언 불일치: ${JSON.stringify(layerNames)}`);
+names.length === 16 ? ok(`도구 합계 ${names.length}종`) : bad(`도구 합계 ${names.length}종(16 아님): ${names.join(',')}`);
+new Set(names).size === names.length ? ok('도구 이름 고유') : bad('도구 이름 중복');
 names.includes('curation_lacuna') ? ok('curation_lacuna 포함') : bad('curation_lacuna 없음');
 // 도구 annotation — readOnly/idempotent 는 전 도구 true, openWorld 는 aks_*(실시간 자료관 조회) 3종만 true
 const staticBlock = route.match(/const STATIC = new Set\(\[([\s\S]*?)\]\)/);
@@ -239,10 +248,11 @@ LACUNA_PATTERNS.rules.length >= 50
 const promptDecl = [...route.matchAll(/server\.prompt\('([^']+)'/g)].map((m) => m[1]);
 const resourceDecl = [...route.matchAll(/server\.resource\('[^']+',\s*'(archive:\/\/[^']+)'/g)].map((m) => m[1]);
 const wantPrompts = ['lacuna-verify', 'episode-curation', 'lineage-trace', 'archive-cross-check'];
-const wantResources = ['archive://corpus/overview', 'archive://lacuna/methodology'];
-JSON.stringify(promptDecl) === JSON.stringify(wantPrompts)
-  ? ok(`MCP 프롬프트 ${promptDecl.length}종 선언(${promptDecl.join(', ')})`)
-  : bad(`프롬프트 선언 불일치: ${JSON.stringify(promptDecl)}`);
+const wantResources = ['archive://corpus/overview', 'archive://lacuna/methodology', 'archive://skills/index', 'archive://harness/contract'];
+const skillPromptLoop = /for \(const s of SKILLS\) \{\s*\n\s*server\.prompt\(`skill-\$\{s\.id\}`/.test(route);
+JSON.stringify(promptDecl) === JSON.stringify(wantPrompts) && skillPromptLoop
+  ? ok(`MCP 프롬프트 ${promptDecl.length}+${SKILLS.length}종 선언(고정 ${promptDecl.length} + skill-<id> ${SKILLS.length})`)
+  : bad(`프롬프트 선언 불일치: ${JSON.stringify(promptDecl)} · skill 루프 ${skillPromptLoop}`);
 JSON.stringify(resourceDecl) === JSON.stringify(wantResources)
   ? ok(`MCP 리소스 ${resourceDecl.length}종 선언(${resourceDecl.join(', ')})`)
   : bad(`리소스 선언 불일치: ${JSON.stringify(resourceDecl)}`);
@@ -254,6 +264,32 @@ wantPrompts.every((n) => PROMPTS_DECL.includes(`'${n}'`)) && wantResources.every
 /server\.prompt\(/.test(route) && !/server\.resourceTemplate\(/.test(route)
   ? ok('프롬프트·리소스는 정적 안내문만(리소스 템플릿 없음)')
   : bad('리소스 템플릿 또는 프롬프트 경로 점검 필요');
+
+// 5-d) 스킬 · 스크립트 · 하네스 세 계층 — 정의·모듈·연결이 모두 있는가
+SKILLS.length === 6 && SKILL_IDS.join(',') === 'doc-read,lacuna-restore,exhibit-plan,lesson-plan,rights-check,cross-check'
+  ? ok(`스킬 ${SKILLS.length}종 정의(${SKILL_IDS.join(' · ')})`)
+  : bad(`스킬 정의 불일치: ${SKILL_IDS.join(',')}`);
+SKILLS.every((s) => s.id && s.name && s.when && (s.inputs || []).length && (s.chain || []).length >= 3
+  && (s.output.sections || []).length >= 3 && (s.rules || []).length >= 3 && (s.checks || []).length >= 2)
+  ? ok('스킬 여섯 칸(입력·체인·출력·금지·점검) 완비')
+  : bad('스킬 정의에 빈 칸이 있음');
+const chainTools = [...new Set(SKILLS.flatMap((s) => s.chain.map((c) => c.tool)))];
+chainTools.every((t) => names.includes(t)) ? ok(`스킬 체인 도구 실재(${chainTools.length}종)`) : bad(`없는 도구를 부르는 스킬: ${chainTools.filter((t) => !names.includes(t)).join(',')}`);
+const scriptMods = ['normalize', 'score', 'cite', 'provenance', 'doc'];
+const missingMods = scriptMods.filter((m) => {
+  try { statSync(join(ROOT, 'scripts/ops', `${m}.mjs`)); return false; } catch { return true; }
+});
+missingMods.length === 0 ? ok(`스크립트 모듈 ${scriptMods.length}종(scripts/ops)`) : bad(`스크립트 모듈 없음: ${missingMods.join(',')}`);
+registerLayersWired ? ok('라우트가 계층 3도구를 등록(registerLayers)') : bad('route.js 에 registerLayers 연결 없음');
+const gateSrc = readFileSync(join(ROOT, 'harness/gate.mjs'), 'utf8');
+/hex64/.test(gateSrc) && /scanEcho/.test(gateSrc) && /scanSensitive/.test(gateSrc)
+  ? ok('안전 게이트 규칙(64자리 16진 · 입력 반사 · 민감 패턴)')
+  : bad('안전 게이트 규칙 누락');
+try {
+  statSync(join(ROOT, 'harness/selftest.mjs')) && statSync(join(ROOT, 'harness/engine.mjs')) && statSync(join(ROOT, 'harness/register.mjs'))
+    ? ok('하네스 모듈 3종(engine · register · selftest)')
+    : bad('하네스 모듈 누락');
+} catch { bad('하네스 모듈 누락'); }
 
 // 6) 예절 — 브라우저 위장 UA 금지(정직 UA)
 const walk = (dir) => readdirSync(dir).flatMap((f) => {

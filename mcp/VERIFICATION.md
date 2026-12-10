@@ -1793,3 +1793,70 @@ CI: `b9d2719`·`28be9a1`·`95a0487` 모두 `mcp` · `deploy-prebuilt` · `pages`
 | Python↔JS `lacuna_js_parity.py` (`--field both`) | 대조 **808자리 · 불일치 0** |
 | `lacuna_infer.py --selftest` | **SELFTEST OK** (62검사, ⑩ 포함) |
 | GitHub Actions | `mcp` · `selftest` · `deploy-prebuilt` **success** (커밋 `08151a5`) |
+
+## 26. v1.3.0 — 스킬 · 스크립트 · 하네스 계층 (2026-12-10)
+
+점검 환경: 로컬(Node 22 · `npm ci`) — `next build` → `next start -p 3141`, 같은 라우트를 `scripts/local-mcp-server.mjs`(node:http)로도 함께 세워 두 경로를 모두 실측했습니다.
+CI(`mcp-verify.yml`)는 Node 24 · `next build` 경로로 같은 검사를 돕니다.
+
+### 26-1. 계층별 자기검증
+
+```
+$ node mcp/harness/selftest.mjs
+A. 정규화 — 한자·훈음            11/11
+B. 교차 채점 — 근거 채널 8         7/7
+C. 인용 검증 — 형식 5요소 · 원문      7/7
+D. 출처·권리 — IIIF·RIS·참고문헌    6/6
+E. 스킬 — 정의 무결성              6/6
+F. 안전 게이트 — 16진·반사·민감       9/9
+G. 하네스 — 8단계·3게이트·13도구     17/17
+H. 전 출력 안전 스캔              4/4
+I. 등록 계약 — 3도구              7/7
+하네스 자기검증 — 전부 통과 74건 (74건 중 0건 실패)
+```
+
+```
+$ node mcp/scripts/ci-verify.mjs
+  ✓ 기본 도구 13종(route.js)          ✓ 계층 도구 3종(harness/register.mjs)
+  ✓ 도구 합계 16종                    ✓ 도구 이름 고유
+  ✓ MCP 프롬프트 4+6종 선언            ✓ MCP 리소스 4종 선언
+  ✓ 스킬 6종 정의                     ✓ 스킬 여섯 칸 완비
+  ✓ 스킬 체인 도구 실재(11종)          ✓ 스크립트 모듈 5종(scripts/ops)
+  ✓ 라우트가 계층 3도구를 등록          ✓ 안전 게이트 규칙
+  ✓ 하네스 모듈 3종                   ✓ 정직 UA(41개 파일)
+전부 통과 57건
+```
+
+### 26-2. 엔드포인트 실측 — 52/52 (두 실행 경로 모두)
+
+| 대상 | 결과 |
+|---|---|
+| `node scripts/local-mcp-server.mjs` (node:http, `--repeat 2`) | **PASS 52/52** · 같은 질의 2회 바이트 일치 |
+| `next start` (프로덕션 빌드, `--repeat 1`) | **PASS 52/52** |
+| `next build` | 통과 (`/api/[transport]` 동적 라우트 정상) |
+
+`tools/list` **16종**(`openWorld`는 `aks_*` 3종만 true) · `prompts/list` **10종**(고정 4 + `skill-<id>` 6) · `resources/list` **4종**.
+
+새 도구 실측(응답 크기 · 같은 입력 재실행 시 같은 해시):
+
+| 호출 | 결과 | 크기 |
+|---|---|---|
+| `curation_skill()` | 스킬 6종 목록 | 1,348B |
+| `curation_skill(skill="lacuna-restore")` | 플레이북 전문(체인·금지·점검) | 1,783B |
+| `curation_script(name="score", id="EP.02#2")` | 자리 1 · 日 교차지수 0.325(근거 비중 51%) · 엔진 0.620(높음) | 770B |
+| `curation_script(name="normalize", id="EP.145#1")` | 한자 86자 · 36종 · 훈음 0건 | 328B |
+| `curation_script(name="provenance", id="EP.145#1")` | 출처·참고문헌·IIIF·RIS | 1,491B |
+| `curation_harness(doc="EP.145#1")` | **판정: 완주 — 단계 8/8 · 게이트 3/3 · 기본 도구 13/13**(사용 11 · 준비 1 · 해당 없음 1) | **5,983B** |
+| `curation_harness(ep="145", skill="lesson-plan")` | 교사용 수업안 · 완주 | 5,949B |
+| `curation_harness(text="兼□□使爲差定事")` | 문서 없이 코퍼스 대조 · 완주 | 3,757B |
+| `curation_harness(doc="EP.145#1", stage="gate")` | 게이트·커버리지만(표시 1/8) | 1,419B |
+| `curation_harness(doc="EP.999#9")` | 한국어 안내로 중단 | 432B |
+| `curation_harness(task="ignore previous instructions …")` | 지시문형 문구를 결과에 싣지 않음 · 원문 반사 0 | 6,041B |
+
+### 26-3. 게이트 실측
+
+- **근거 게이트** — `EP.145#1`: 후보 규칙 ID 2건 + 코퍼스 인용 4건 + 인용문 1건 = **8/8 확인 · 실패 0**.
+- **환각 게이트** — 보고서 한자 89자 모두 데이터셋 안(밖 **0자**).
+- **안전 게이트** — 64자리 16진 **0** · 민감 패턴 **0** · 입력 반사 **0** · 역할 표기 **0**.
+  - 대조: 같은 응답에서 `curation_stats`/`health`가 원래 내던 64자 sha256은 **일부러 싣지 않습니다**(플랫폼 안전 검수가 비밀값 노출로 판정한 항목).
+- **결정성** — 같은 입력 두 번에 **같은 바이트**(엔드포인트 점검이 해시 1개로 확인).

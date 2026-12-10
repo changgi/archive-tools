@@ -5,6 +5,10 @@
 //   도구 13종 · 전 도구 readOnly / idempotent · openWorld는 aks_*(실시간 자료관 조회) 3종만 · 응답 24KB 한도 · 같은 입력 → 같은 바이트
 //   프롬프트 4종(lacuna-verify · episode-curation · lineage-trace · archive-cross-check) ·
 //   리소스 2종(archive://corpus/overview · archive://lacuna/methodology) — 둘 다 정적 안내문이고 도구를 대신 실행하지 않는다.
+//
+// v1.3.0 — MCP 가 스킬 · 스크립트 · 하네스 세 계층을 스스로 갖는다(하네스/register.mjs 가 등록).
+//   도구 +3: curation_skill(플레이북 6종) · curation_script(결정론 스크립트 4종) · curation_harness(전 기능 오케스트레이터)
+//   프롬프트 +6(skill-<id>) · 리소스 +2(archive://skills/index · archive://harness/contract)
 import { z } from 'zod';
 import { createMcpHandler } from 'mcp-handler';
 import {
@@ -17,12 +21,15 @@ import {
   buildCorpus, buildCitationCorpus, buildTermPools, lacunaToolText, lacunaPositions, isLegend, BOXES,
 } from '../../../lib/lacuna.js';
 import * as aks from '../../../lib/aks.js';
+import { registerLayers } from '../../../harness/register.mjs';
+import { SKILLS, SKILL_IDS, skillText } from '../../../skills/index.mjs';
+import { STAGES, TOOL_NAMES, HARNESS_VERSION } from '../../../harness/engine.mjs';
 
 export const maxDuration = 60;
 export const preferredRegion = 'icn1'; // 국내 공공 사이트(archive.aks.ac.kr) 접근 — 해외 IP 차단 회피가 아니라 정상 접근을 위한 고정
 export const dynamic = 'force-dynamic';
 
-const VERSION = '0.1.0';
+const VERSION = '1.3.0';
 const C = DATA.counts;
 
 // ── 입력 다듬기 ────────────────────────────────────────────────────────
@@ -60,6 +67,7 @@ const withNotes = (s, notes) => (notes.filter(Boolean).length ? `${s}\n\n※ ${n
 const TOOLS = [
   'curation_search', 'curation_item', 'curation_episode', 'curation_people', 'curation_timeline',
   'curation_quotes', 'doc_type', 'curation_lacuna', 'curation_stats', 'aks_catalog', 'aks_find', 'aks_manifest', 'health',
+  'curation_skill', 'curation_script', 'curation_harness',
 ];
 
 const linkBlock = (d, ep) => {
@@ -167,8 +175,9 @@ const pickField = (v) => {
 // 쓸 수 있다(초기화 응답의 capabilities 에 prompts·resources 가 자동으로 붙는다).
 // 도구 13종의 계약(24KB 한도·바이트 결정성·readOnly/idempotent/openWorld)은 건드리지 않고,
 // 프롬프트는 "어떤 순서로 도구를 부르면 되는가"를 알려 주는 안내문만 돌려 준다(자동 실행 없음).
-const PROMPTS = ['lacuna-verify', 'episode-curation', 'lineage-trace', 'archive-cross-check'];
-const RESOURCES = ['archive://corpus/overview', 'archive://lacuna/methodology'];
+const PROMPTS = ['lacuna-verify', 'episode-curation', 'lineage-trace', 'archive-cross-check',
+  ...SKILL_IDS.map((id) => `skill-${id}`)];
+const RESOURCES = ['archive://corpus/overview', 'archive://lacuna/methodology', 'archive://skills/index', 'archive://harness/contract'];
 
 // 빈칸 현황은 데이터셋을 한 번만 훑어 센다(엔진 분석 없이 자리·글자만 세므로 차갑게 시작해도 빠르다)
 let _overview = null;
@@ -215,7 +224,7 @@ const RESOURCE_OVERVIEW = () => {
     `- 데이터 지문 sha256 ${DATASET_SHA256}`,
     `- 출처: ${DATA.source.archive} · 갤러리 ${GALLERY} · 이용: ${DATA.source.license}`,
     '',
-    '## 도구 13종',
+    '## 도구 16종',
     '- `curation_search` — 낱말·한자·인물·유형·연도·편으로 문서 찾기(첫 관문)',
     '- `curation_item` — 문서 한 건의 판독·원문·번역·해제·이야기·링크(part=reading|story|meta)',
     '- `curation_episode` — 한 편의 구성·기획 의도·문서 목록·산출물 링크',
@@ -227,11 +236,15 @@ const RESOURCE_OVERVIEW = () => {
     '- `curation_stats` — 규모·분포·데이터 지문',
     '- `aks_catalog` · `aks_find` · `aks_manifest` — 한국고문서자료관 소장처·문서 목록 실시간 조회',
     '- `health` — 서버 상태(도구·프롬프트·리소스·지문)',
+    `- \`curation_skill\` — 과업별 표준 스킬 ${SKILLS.length}종(${SKILL_IDS.join(' · ')}) — 입력·도구 체인·출력 규격·금지 사항`,
+    '- `curation_script` — 결정론 스크립트 4종(normalize · score · cite · provenance)',
+    `- \`curation_harness\` — ${STAGES.length}단계 전 기능 오케스트레이터(3중 게이트 · 도구 ${TOOL_NAMES.length}종 커버리지)`,
     '',
     '## 부르는 순서',
     '1. 찾기: `curation_search` → 결과의 id로 `curation_item`(전문) / `curation_episode`(편 단위).',
     '2. 빈칸: `curation_lacuna`(id·ep·text) → 같은 문서의 `curation_item`(원문 문맥) → 소장처 원본(`curation_item`의 뷰어·IIIF 링크, 자료관이면 `aks_manifest`).',
     '3. 원본 대조: 소장처를 모르면 `aks_find` → `aks_manifest`(match로 문서명 좁히기).',
+    '4. 한 번에 끝내기: `curation_harness(doc=…, skill=…)` — 위 순서를 단계로 강제하고 게이트까지 통과시킨다.',
     '',
     '## 지켜야 할 것',
     '- 판독·번역·해제는 데이터에 있는 문자열만 인용한다. 새 한자를 지어내지 않는다.',
@@ -289,12 +302,41 @@ const RESOURCE_METHODOLOGY = () => [
   '- `(?)`가 붙은 자리는 판독자도 확신하지 못한 글자다 — 후보를 그대로 확정하지 않는다.',
 ].join('\n');
 
+const RESOURCE_SKILLS = () => [
+  `# 스킬 목록 — archive-tools MCP (${SKILLS.length}종)`,
+  '',
+  ...SKILLS.map((s) => [`## \`${s.id}\` — ${s.name}`, `언제: ${s.when}`, `체인: ${s.chain.map((c) => c.tool).join(' → ')}`, ''].join('\n')),
+  '전문은 `curation_skill(skill="<id>")` 로, 실행은 `curation_harness(doc=…, skill="<id>")` 로 합니다.',
+].join('\n');
+
+const RESOURCE_HARNESS = () => [
+  `# 하네스 계약 — archive-tools MCP (v${HARNESS_VERSION})`,
+  '',
+  '## 단계(건너뛸 수 없음 — 건너뛴 단계는 이유와 함께 “해당 없음”으로 남는다)',
+  ...STAGES.map((s, i) => `${i + 1}. \`${s.id}\` ${s.label} — ${s.gives}`),
+  '',
+  '## 게이트 3종(모두 통과해야 판정 “완주”)',
+  '- 근거 게이트: 후보의 규칙 ID·코퍼스 인용·인용문이 데이터에서 확인되는가',
+  '- 환각 게이트: 보고서의 한자가 데이터셋 안의 글자인가(밖의 글자 0)',
+  '- 안전 게이트: 64자리 16진 0 · 입력 반사 0 · 민감 패턴 0 · 역할 표기 0',
+  '',
+  '## 커버리지',
+  `- 도구 ${TOOL_NAMES.length}종(${TOOL_NAMES.join(', ')})이 모두 표에 나타나야 하며, “실패”가 하나라도 있으면 미완주다.`,
+  '- aks_* 3종은 기본이 “준비”다 — remote=true일 때만 한국고문서자료관을 실제로 조회한다(값이 매번 달라진다).',
+  '',
+  '## 정직 원칙',
+  '- 검토 기록이 없는 문서는 “사람 대조 전 초안”으로 밝힌다.',
+  '- 후보가 없는 자리는 “후보 없음 — 사람 판독 필요”로 남긴다(지어내지 않는다).',
+  '- 후보는 언제나 “미확정 참고용 가설”이다.',
+].join('\n');
+
 const handler = createMcpHandler(
   (server) => {
     const _tool = server.tool.bind(server);
     // 정적 데이터셋(curation_* · doc_type · health)은 외부 세계를 건드리지 않는다 — aks_* 3종만 openWorld
     const STATIC = new Set(['curation_search', 'curation_item', 'curation_episode', 'curation_people',
-      'curation_timeline', 'curation_quotes', 'doc_type', 'curation_lacuna', 'curation_stats', 'health']);
+      'curation_timeline', 'curation_quotes', 'doc_type', 'curation_lacuna', 'curation_stats', 'health',
+      'curation_skill', 'curation_script', 'curation_harness']);
     server.tool = (name, desc, schema, cb) => _tool(name, desc.slice(0, 1024), schema, {
       title: name, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: !STATIC.has(name),
     }, async (args) => clamp(await cb(args)));
@@ -766,7 +808,12 @@ const handler = createMcpHandler(
         }
         return text(lines.join('\n'));
       });
-    // ── 프롬프트 4종 — 도구를 부르는 순서를 상황별로 묶은 안내문 ─────────
+
+    // ── 14~16. 스킬 · 스크립트 · 하네스 — 세 계층을 도구로 등록한다(정의는 mcp/skills · mcp/scripts/ops · mcp/harness).
+    // 이 세 도구도 readOnly·idempotent 다(데이터를 쓰지 않고, 같은 입력에 같은 응답).
+    registerLayers(server);
+
+    // ── 프롬프트 4 + 스킬 6종 — 도구를 부르는 순서를 상황별로 묶은 안내문 ─────────
     // 프롬프트는 안내문만 돌려 준다(자동 실행·외부 호출 없음). 클라이언트가 이 글을 받아
     // 스스로 도구를 부르므로, 읽기 전용·정적 계약은 그대로다.
     server.prompt('lacuna-verify',
@@ -865,6 +912,32 @@ const handler = createMcpHandler(
         '- 원문 이미지의 이용·재배포는 소장처 동의가 필요합니다.',
       ]));
 
+    // ── 스킬 프롬프트 6종 — 스킬 정의(skills/index.mjs)를 그대로 안내문으로 돌려 준다 ──────
+    // 하네스(curation_harness)와 같은 정의를 쓰므로, 프롬프트로 읽은 절차와 실행 결과가 어긋나지 않는다.
+    for (const s of SKILLS) {
+      server.prompt(`skill-${s.id}`,
+        `[스킬] ${s.name} — ${s.when}`,
+        {
+          doc: z.string().optional().describe('문서 ID (예: "EP.145#1")'),
+          ep: z.string().optional().describe('편 번호 (예: "145")'),
+          query: z.string().optional().describe('찾을 낱말 — 문서를 아직 모를 때'),
+        },
+        async ({ doc, ep, query }) => promptsFor([
+          skillText(s),
+          '',
+          '## 이번 요청',
+          doc ? `- 문서: ${doc}` : '',
+          ep ? `- 편: ${ep}` : '',
+          query ? `- 낱말: ${query}` : '',
+          !doc && !ep && !query ? '- 아직 대상이 없습니다. 위 입력 칸을 채우거나 doc·ep·query 중 하나를 정해 주세요.' : '',
+          '',
+          '## 실행',
+          `- 한 번에 끝내려면 \`curation_harness\`(doc/ep/query + skill="${s.id}")를 부릅니다 — 위 체인을 순서대로 돌리고 게이트까지 통과시킵니다.`,
+          `- 단계별로 보려면 stage="plan|resolve|read|lacuna|scripts|evidence|gate|notice"를 씁니다.`,
+          `- 이 안내문은 도구를 대신 실행하지 않습니다 — 위 체인을 클라이언트가 직접 부릅니다.`,
+        ]));
+    }
+
     // ── 리소스 2종 — 도구를 부르기 전에 읽는 안내문(정적·결정적) ──────
     server.resource('corpus-overview', 'archive://corpus/overview',
       {
@@ -881,9 +954,25 @@ const handler = createMcpHandler(
         mimeType: 'text/markdown',
       },
       async (uri) => ({ contents: [{ uri: String(uri), mimeType: 'text/markdown', text: RESOURCE_METHODOLOGY() }] }));
+
+    server.resource('skills-index', 'archive://skills/index',
+      {
+        title: '스킬 목록 — 과업별 표준 실행 스킬 6종',
+        description: '고문서 판독 · 빈칸 복원 · 전시 기획 · 교사용 수업안 · 소장처 권리 확인 · 원문 대조의 입력·도구 체인·출력 규격. 응답은 늘 같은 값이다.',
+        mimeType: 'text/markdown',
+      },
+      async (uri) => ({ contents: [{ uri: String(uri), mimeType: 'text/markdown', text: RESOURCE_SKILLS() }] }));
+
+    server.resource('harness-contract', 'archive://harness/contract',
+      {
+        title: '하네스 계약 — 8단계 · 3중 게이트 · 16도구 커버리지',
+        description: 'curation_harness가 강제하는 단계·게이트·커버리지 규칙과 정직 원칙. 응답은 늘 같은 값이다.',
+        mimeType: 'text/markdown',
+      },
+      async (uri) => ({ contents: [{ uri: String(uri), mimeType: 'text/markdown', text: RESOURCE_HARNESS() }] }));
   },
   {
-    instructions: '한국 기록·고문서 조사용 커넥터입니다. (1) 「고문서 한 장」 200편 · 문서 726건의 판독·번역·해제·이야기를 찾을 때는 curation_search → curation_item 순서로 부르고, 원문 인용은 curation_quotes를 쓰세요. (2) 훼손·마모로 읽지 못한 □(빈칸)은 curation_lacuna로 근거·신뢰도·출처·원문 이미지가 붙은 추정 후보를 받으세요 — 원문의 □는 그대로 두고, 후보는 “미확정 참고용 가설”로만 쓰세요. (3) 한국고문서자료관(archive.aks.ac.kr) 원본을 직접 훑을 때는 aks_find/aks_catalog로 소장처를 찾고 aks_manifest로 문서 목록을 읽으세요. (4) 판독·번역·해제는 데이터에 있는 문자열만 인용하고 새로 지어내지 마세요. 특히 한자 원문은 데이터에 있는 것만 옮기세요. (5) 검토 칸이 비어 있는 문서는 "사람 대조 전 초안"이라고 밝히세요. (6) 고문서 이미지의 이용·재배포는 소장처 동의가 필요합니다(응답의 링크 안내). (7) 응답은 24KB 한도라 limit·max_chars·part로 나눠 받으세요. (8) 같은 순서를 프롬프트(lacuna-verify · episode-curation · lineage-trace · archive-cross-check)와 리소스(archive://corpus/overview · archive://lacuna/methodology)로도 안내받을 수 있습니다 — 둘 다 안내문이며 도구를 대신 실행하지 않습니다.',
+    instructions: '한국 기록·고문서 조사용 커넥터입니다. (1) 「고문서 한 장」 200편 · 문서 726건의 판독·번역·해제·이야기를 찾을 때는 curation_search → curation_item 순서로 부르고, 원문 인용은 curation_quotes를 쓰세요. (2) 훼손·마모로 읽지 못한 □(빈칸)은 curation_lacuna로 근거·신뢰도·출처·원문 이미지가 붙은 추정 후보를 받으세요 — 원문의 □는 그대로 두고, 후보는 “미확정 참고용 가설”로만 쓰세요. (3) 한국고문서자료관(archive.aks.ac.kr) 원본을 직접 훑을 때는 aks_find/aks_catalog로 소장처를 찾고 aks_manifest로 문서 목록을 읽으세요. (4) 판독·번역·해제는 데이터에 있는 문자열만 인용하고 새로 지어내지 마세요. 특히 한자 원문은 데이터에 있는 것만 옮기세요. (5) 검토 칸이 비어 있는 문서는 "사람 대조 전 초안"이라고 밝히세요. (6) 고문서 이미지의 이용·재배포는 소장처 동의가 필요합니다(응답의 링크 안내). (7) 응답은 24KB 한도라 limit·max_chars·part로 나눠 받으세요. (8) 같은 순서를 프롬프트(lacuna-verify · episode-curation · lineage-trace · archive-cross-check · skill-<id>)와 리소스(archive://corpus/overview · archive://lacuna/methodology · archive://skills/index · archive://harness/contract)로도 안내받을 수 있습니다 — 둘 다 안내문이며 도구를 대신 실행하지 않습니다. (9) 과업을 처음부터 끝까지 끝내야 하면 curation_harness(doc 또는 query 또는 ep 또는 text, skill=…)를 부르세요 — 탐색·전문·빈칸·스크립트·근거/환각/안전 게이트·미검토 고지를 8단계로 강제하고 도구 16종 커버리지를 표로 남깁니다. (10) 스킬 정의는 curation_skill, 결정론 스크립트(정규화·교차 채점·인용 검증·출처 생성)는 curation_script로 직접 실행할 수 있습니다.',
   },
   { basePath: '/api' },
 );
