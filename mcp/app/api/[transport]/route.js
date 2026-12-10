@@ -23,6 +23,10 @@ export const preferredRegion = 'icn1'; // 국내 공공 사이트(archive.aks.ac
 export const dynamic = 'force-dynamic';
 
 const VERSION = '0.1.0';
+// 엔드포인트 경로 — Vercel 배포는 /api/mcp, 비 마이 에이전트 플랫폼의 「MCP Server 배포」(컨테이너)는
+// 서버를 https://{slug}.{domain}/mcp 로 호출한다. 컨테이너에서 MCP_PLATFORM=1 을 주면
+// 이 핸들러가 /mcp 에서 응답하고(app/mcp/route.js), 주지 않으면 지금 그대로 /api/mcp 다.
+const BASE_PATH = process.env.MCP_PLATFORM ? '' : '/api';
 const C = DATA.counts;
 
 // ── 입력 다듬기 ────────────────────────────────────────────────────────
@@ -885,7 +889,7 @@ const handler = createMcpHandler(
   {
     instructions: '한국 기록·고문서 조사용 커넥터입니다. (1) 「고문서 한 장」 200편 · 문서 726건의 판독·번역·해제·이야기를 찾을 때는 curation_search → curation_item 순서로 부르고, 원문 인용은 curation_quotes를 쓰세요. (2) 훼손·마모로 읽지 못한 □(빈칸)은 curation_lacuna로 근거·신뢰도·출처·원문 이미지가 붙은 추정 후보를 받으세요 — 원문의 □는 그대로 두고, 후보는 “미확정 참고용 가설”로만 쓰세요. (3) 한국고문서자료관(archive.aks.ac.kr) 원본을 직접 훑을 때는 aks_find/aks_catalog로 소장처를 찾고 aks_manifest로 문서 목록을 읽으세요. (4) 판독·번역·해제는 데이터에 있는 문자열만 인용하고 새로 지어내지 마세요. 특히 한자 원문은 데이터에 있는 것만 옮기세요. (5) 검토 칸이 비어 있는 문서는 "사람 대조 전 초안"이라고 밝히세요. (6) 고문서 이미지의 이용·재배포는 소장처 동의가 필요합니다(응답의 링크 안내). (7) 응답은 24KB 한도라 limit·max_chars·part로 나눠 받으세요. (8) 같은 순서를 프롬프트(lacuna-verify · episode-curation · lineage-trace · archive-cross-check)와 리소스(archive://corpus/overview · archive://lacuna/methodology)로도 안내받을 수 있습니다 — 둘 다 안내문이며 도구를 대신 실행하지 않습니다.',
   },
-  { basePath: '/api' },
+  { basePath: BASE_PATH },
 );
 
 // ── 본문 먼저 검사 — 깨진 JSON·빈 본문은 60초 뒤 504가 되던 자리 ─────────────
