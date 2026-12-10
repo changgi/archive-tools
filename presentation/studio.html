@@ -807,7 +807,7 @@ details.more p{font-size:15px;line-height:1.85}
     </div>
     <div class="navlinks">
       <div class="lang" role="group" aria-label="언어 전환">
-        <button type="button" data-lang-btn="ko" aria-pressed="true">한국어</button>
+        <button type="button" data-lang-btn="ko" aria-pressed="true" aria-label="한국어">KO</button>
         <button type="button" data-lang-btn="en" aria-pressed="false">English</button>
       </div>
       <button type="button" class="tourstart" id="tourStart">🎯 심사위원 1분 투어</button>
@@ -4097,7 +4097,7 @@ Accept: application/json, text/event-stream
       }
       if ($('opusPrev')) $('opusPrev').addEventListener('click', function () { opusStep(-1); });
       if ($('opusNext')) $('opusNext').addEventListener('click', function () { opusStep(1); });
-      if ($('opusNote') && j.meta) $('opusNote').textContent = 'OPUS 5.5 · ' + opusSorted.length + '편 전수 · ' + (j.meta.calls || opusSorted.length) + '회 실호출';
+      if ($('opusNote') && j.meta) $('opusNote').textContent = 'OPUS 5.5 · ' + UI(opusSorted.length + '편 전수', 'all ' + opusSorted.length + ' episodes') + ' · ' + UI((j.meta.calls || opusSorted.length) + '회 실호출', (j.meta.calls || opusSorted.length) + ' live calls');
       renderOpus(state.opusEp || opusEpOf(state.id) || 'EP.01', state.id || null);
     });
     clsLoad();
