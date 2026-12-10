@@ -1142,8 +1142,8 @@ footer .fbot a{color:#b9ae95}
     var tg = grp.slice().sort(function (a, b) { return b.c - a.c; })[0] || { n: '', c: 0 };
     var th = hk[0] || { n: '', c: 0 };
     h += '<p class="dsum">' + (state.lang === 'en'
-      ? 'The largest period is <b>' + esc(te.n) + ' with ' + nfmt(te.c) + ' records (' + pctTxt(te.c, total) + ')</b>, the largest type <b>' + esc(tg.n) + ' with ' + nfmt(tg.c) + ' (' + pctTxt(tg.c, total) + ')</b>, and the largest holding institution <b>' + esc(th.n) + ' with ' + nfmt(th.c) + ' (' + pctTxt(th.c, total) + ')</b>. Hover a bar to see its count and share.'
-      : '가장 많은 시대는 <b>' + esc(te.n) + ' ' + nfmt(te.c) + '건(' + pctTxt(te.c, total) + ')</b>, 유형은 <b>' + esc(tg.n) + ' ' + nfmt(tg.c) + '건(' + pctTxt(tg.c, total) + ')</b>, 소장처는 <b>' + esc(th.n) + ' ' + nfmt(th.c) + '건(' + pctTxt(th.c, total) + ')</b>입니다. 막대에 마우스를 올리면 건수와 비율이 보입니다.</p>';
+      ? 'The largest period is <b>' + esc(te.n) + ' with ' + nfmt(te.c) + ' records (' + pctTxt(te.c, total) + ')</b>, the largest type <b>' + esc(tg.n) + ' with ' + nfmt(tg.c) + ' (' + pctTxt(tg.c, total) + ')</b>, and the largest holding institution <b>' + esc(th.n) + ' with ' + nfmt(th.c) + ' (' + pctTxt(th.c, total) + ')</b>. Hover a bar to see its count and share.</p>'
+      : '가장 많은 시대는 <b>' + esc(te.n) + ' ' + nfmt(te.c) + '건(' + pctTxt(te.c, total) + ')</b>, 유형은 <b>' + esc(tg.n) + ' ' + nfmt(tg.c) + '건(' + pctTxt(tg.c, total) + ')</b>, 소장처는 <b>' + esc(th.n) + ' ' + nfmt(th.c) + '건(' + pctTxt(th.c, total) + ')</b>입니다. 막대에 마우스를 올리면 건수와 비율이 보입니다.</p>');
     box.innerHTML = h;
     bindDist();
   }
