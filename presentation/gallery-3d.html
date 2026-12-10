@@ -1014,8 +1014,17 @@ function buildLights() {
 }
 
 /* ── 반사 바닥 (평면 반사 — 석재 위 은은한 반사광) ───────────────────── */
+function isSoftwareGL(gl) {
+  try {
+    var ext = gl.getExtension('WEBGL_debug_renderer_info');
+    var name = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '') : '';
+    return /swiftshader|llvmpipe|software|basic render/i.test(name);
+  } catch (e) { return false; }
+}
+
 function buildMirror() {
   if (RM || window.innerWidth < 900) return null;
+  if (isSoftwareGL(G.renderer.getContext())) return null;
   if (/[?&]nomirror=1/.test(location.search)) return null;
   var S = G.scene;
   var size = new THREE.Vector2();
