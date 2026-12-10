@@ -27,6 +27,8 @@ import { runSafetyGate, gateLine, safeEcho } from './gate.mjs';
 export const HARNESS_VERSION = '1.0.0';
 export const TOOL_NAMES = ['curation_search', 'curation_item', 'curation_episode', 'curation_people', 'curation_timeline',
   'curation_quotes', 'doc_type', 'curation_lacuna', 'curation_stats', 'aks_catalog', 'aks_find', 'aks_manifest', 'health'];
+// 플랫폼 판(비 마이 에이전트)은 aks_* 3종을 노출하지 않는다 — 커버리지는 10종이 기준.
+export const TOOL_NAMES_PLATFORM = TOOL_NAMES.filter((n) => !n.startsWith('aks_'));
 
 export const STAGES = [
   { id: 'plan', label: '계획', gives: '스킬·대상·단계·출력 규격 확정' },
@@ -152,9 +154,16 @@ export function documentOf(id) {
 
 // ── 본체 ────────────────────────────────────────────────────────────────
 export async function runHarness({
-  task = '', doc = '', query = '', ep = '', text = '', skill: skillId = '', stage = '', remote = false, maxSlots = 4, maxCands = 2,
+  task = '', doc = '', docs = [], query = '', ep = '', text = '', skill: skillId = '', stage = '', remote = false, maxSlots = 4, maxCands = 2,
+  platform = false, mode = 'single', timing = false, maxDocs = 6,
 } = {}) {
+  // 다건 모드 — 문서 여러 건을 엮는 파이프라인은 batch.mjs 로 넘긴다(순환 import 를 피해 지연 적재).
+  if (mode && mode !== 'single') {
+    const { runBatch } = await import('./batch.mjs');
+    return runBatch({ task, docs, query, ep, mode, remote, timing, maxDocs, platform });
+  }
   const idx = index();
+  const table = platform ? TOOL_NAMES_PLATFORM : TOOL_NAMES;
   const want = String(stage || '').split(/[,;|\s]+/).map((s) => s.trim().toLowerCase()).filter(Boolean);
   const wanted = (id) => !want.length || want.includes(id) || want.includes('all');
   const skillGuess = skillById(skillId);
@@ -398,7 +407,7 @@ export async function runHarness({
 
   // 커버리지 — 13개 도구가 모두 표에 나타난다
   const remoteRes = await remoteCheck(e, { remote });
-  const coverage = TOOL_NAMES.map((name) => {
+  const coverage = table.map((name) => {
     if (used.has(name)) return { tool: name, state: '사용', note: '' };
     if (name === 'aks_catalog') return { tool: name, state: remoteRes.match ? '사용' : '준비', note: `소장처 목록 ${remoteRes.catalog}곳 · 일치 ${remoteRes.match ? remoteRes.match.name : '없음'}` };
     if (name === 'aks_find') return { tool: name, state: remoteRes.match ? '사용' : '준비', note: remoteRes.collection ? `'${clampStr(remoteRes.collection, 30)}'로 찾기` : '소장처 미기재' };
@@ -407,7 +416,7 @@ export async function runHarness({
     if (name === 'curation_episode') return { tool: name, state: '해당 없음', note: '편 정보 없음(번호 전 기획 예시)' };
     if (name === 'curation_people') return { tool: name, state: '해당 없음', note: '문서에 인물 이름 없음' };
     if (name === 'curation_lacuna') return { tool: name, state: '해당 없음', note: '□(빈칸) 없음' };
-    if (name === 'health') return { tool: name, state: '사용', note: `v${HARNESS_VERSION} · 기본 도구 ${TOOL_NAMES.length}종` };
+    if (name === 'health') return { tool: name, state: '사용', note: `v${HARNESS_VERSION} · 기본 도구 ${table.length}종` };
     return { tool: name, state: '해당 없음', note: '' };
   });
   used.add('health');
@@ -422,7 +431,7 @@ export async function runHarness({
   const complete = stageCount === STAGES.length && evidenceOk && hallucinationOk && safety.ok && covFail === 0;
   const verdict = `판정: ${complete ? '완주' : '미완주'} — 단계 ${stageCount}/${STAGES.length}(표시 ${shown})`
     + ` · 게이트 ${[evidenceOk, hallucinationOk, safety.ok].filter(Boolean).length}/3`
-    + ` · 기본 도구 ${TOOL_NAMES.length}/${TOOL_NAMES.length} 커버리지(사용 ${covUsed} · 준비 ${covPrep} · 해당 없음 ${covNone}${covFail ? ` · 실패 ${covFail}` : ''})`;
+    + ` · 기본 도구 ${table.length}/${table.length} 커버리지(사용 ${covUsed} · 준비 ${covPrep} · 해당 없음 ${covNone}${covFail ? ` · 실패 ${covFail}` : ''})`;
 
   const head2 = [
     `[하네스 v${HARNESS_VERSION}] ${skill.name} (${skill.id}) — ${d ? docRef(d) : '임의 한문'}`,
@@ -432,7 +441,8 @@ export async function runHarness({
   ].filter((x) => x !== '');
 
   const cov = [
-    `■ 도구 커버리지 ${TOOL_NAMES.length}/${TOOL_NAMES.length} — 기본 도구 13종(스킬·스크립트·하네스가 실행 주체)`,
+    `■ 도구 커버리지 ${table.length}/${table.length} — 기본 도구 ${table.length}종(스킬·스크립트·하네스가 실행 주체)`
+      + (platform ? ' · aks_* 3종은 Vercel 배포판에만 있습니다' : ''),
     ...coverage.map((c) => `  ${c.tool}${' '.repeat(Math.max(1, 18 - c.tool.length))}${c.state}${c.note ? ` — ${c.note}` : ''}`),
     '',
     verdict,
@@ -451,7 +461,7 @@ export async function runHarness({
       target: d ? docRef(d) : 'text',
       stages: stageCount,
       gates: { evidence: evidenceOk, hallucination: hallucinationOk, safety: final.ok },
-      coverage: { used: covUsed, prep: covPrep, none: covNone, fail: covFail, total: TOOL_NAMES.length },
+      coverage: { used: covUsed, prep: covPrep, none: covNone, fail: covFail, total: table.length },
       safetyAction: final.action,
       notes,
     },

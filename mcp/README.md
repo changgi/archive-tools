@@ -10,7 +10,7 @@ Claude 플러그인(`plugins/aks-archive-harvester`)은 그대로입니다.
 | 프로토콜 | MCP **2025-06-18** · Streamable HTTP · **stateless**(세션 없이 매 요청 독립) |
 | 도구 | **16종** — 기본 13종 + 스킬·스크립트·하네스 3종. 전부 `readOnlyHint` · `idempotentHint` · `openWorldHint`는 `aks_*` 3종만 true |
 | 프롬프트 · 리소스 | **프롬프트 10종**(고정 4 + `skill-<id>` 6) · **리소스 4종** — 정적 안내문이며 도구를 대신 실행하지 않음 |
-| 계층 구조 | **스킬 6종 · 스크립트 4종 · 하네스 8단계/3게이트** — `curation_skill` · `curation_script` · `curation_harness` |
+| 계층 구조 | **스킬 12종 · 스크립트 8종 · 하네스 8단계/3게이트(다건 모드 포함)** — `curation_skill` · `curation_script` · `curation_harness` |
 | 응답 | 24KB 이내 · 같은 입력 → 같은 바이트(정렬 고정 · 시각 값 없음) |
 | 실행 리전 | 서울(icn1) — 국내 공공 사이트 정상 접근용 |
 | 실측 기록 | [VERIFICATION.md](VERIFICATION.md) — 데이터 재생성 바이트 일치 · 정적 26건 · 엔드포인트 23건 · MCP 클라이언트 13종 · **프롬프트 4종·리소스 2종** · **골든 평가 18문항 18/18 + 도구 계약 3/3** · **엣지케이스 71건 71/71** · **동시 부하 45/45 · 퍼징 19/19** |
@@ -32,8 +32,8 @@ Claude 플러그인(`plugins/aks-archive-harvester`)은 그대로입니다.
 | | `aks_find` | 이름으로 소장처 찾기 |
 | | `aks_manifest` | 소장처 안의 문서 목록(자료ID · 문서명 · 페이지 수 · 원본 뷰어) — 실시간 |
 | 상태 | `health` | 버전 · 도구 목록 · 데이터 지문 · (선택) 자료관 접속 |
-| 스킬 | `curation_skill` | 과업별 플레이북 6종 — 입력 · 도구 체인 · 출력 규격 · 금지 사항 |
-| 스크립트 | `curation_script` | 결정론 실행 4종 — 정규화(normalize) · 교차 채점(score) · 인용 검증(cite) · 출처 생성(provenance) |
+| 스킬 | `curation_skill` | 과업별 플레이북 12종 — 입력 · 도구 체인 · 출력 규격 · 금지 사항 |
+| 스크립트 | `curation_script` | 결정론 실행 8종 — 정규화 · 교차 채점 · 인용 검증 · 출처 · 연호/간지 · 이칭 · 다건 교차 · 내보내기 검사 |
 | 하네스 | `curation_harness` | 8단계 전 기능 오케스트레이션 — 근거·환각·안전 3중 게이트 · 기본 도구 13종 커버리지 |
 
 ## 스킬 · 스크립트 · 하네스 (v1.3.0)
@@ -42,11 +42,11 @@ MCP 서버가 도구 나열을 넘어 **과업 단위로 완주하는 구조**�
 
 | 계층 | 자리 | 무엇을 갖고 있나 | 노출 |
 |---|---|---|---|
-| **스킬** | `mcp/skills/index.mjs` | 과업별 플레이북 6종 — 여섯 칸(언제 · 입력 · 도구 체인 · 출력 규격 · 금지 사항 · 자기 점검) | `curation_skill` 도구 · 프롬프트 `skill-<id>` · 리소스 `archive://skills/index` |
-| **스크립트** | `mcp/scripts/ops/*.mjs` | 결정론 모듈 — `normalize`(한자·훈음 정규화) · `score`(후보 교차 채점) · `cite`(인용 형식·원문 대조) · `provenance`(IIIF·RIS·참고문헌) | `curation_script` 도구 · 각 모듈은 `node`에서 직접 import |
-| **하네스** | `mcp/harness/*.mjs` | 8단계 오케스트레이터 · 3중 게이트(근거·환각·안전) · 도구 커버리지 · 자기검증(74건) | `curation_harness` 도구 · 리소스 `archive://harness/contract` |
+| **스킬** | `mcp/skills/index.mjs` | 과업별 플레이북 12종 — 여섯 칸(언제 · 입력 · 도구 체인 · 출력 규격 · 금지 사항 · 자기 점검) | `curation_skill` 도구 · 프롬프트 `skill-<id>` · 리소스 `archive://skills/index` |
+| **스크립트** | `mcp/scripts/ops/*.mjs` | 결정론 모듈 8종 — 정규화 · 교차 채점 · 인용 검증 · 출처 · 연호/간지 · 이칭 · 다건 교차 · 내보내기 검사 | `curation_script` 도구 · 각 모듈은 `node`에서 직접 import |
+| **하네스** | `mcp/harness/*.mjs` | 8단계 오케스트레이터 · 다건 모드(batch_synthesis·exhibition_pack) · 3중 게이트 · 도구 커버리지 · 자기검증(100건) · 골든 30문항 | `curation_harness` 도구 · 리소스 `archive://harness/contract` |
 
-### 스킬 6종
+### 스킬 12종
 
 | id | 이름 | 언제 |
 |---|---|---|
@@ -56,6 +56,12 @@ MCP 서버가 도구 나열을 넘어 **과업 단위로 완주하는 구조**�
 | `lesson-plan` | 교사용 수업안 | 한 편으로 45~50분 수업(발문·정답·유의점) |
 | `rights-check` | 소장처 권리 확인 | 이미지 사용 전 소장처·출처·열람 경로 정리 |
 | `cross-check` | 원문 대조 | 큐레이션 문서와 한국고문서자료관 원문 대조 |
+| `docent_script` | 도슨트·3D 전시 해설 대본 | 편 하나로 3~8분 해설·음성 대본(동선·시간 배분) |
+| `academic_citation` | 논문·학술 서지 | 각주·참고문헌·서지 요소·RIS/BibTeX |
+| `bilingual_edition` | 한영 병기 출판·전시 조판 | 도록·패널의 KO/EN 병기와 용어 대조 |
+| `quiz_worksheet` | 체험·교육용 퀴즈·문항 | 4지선다·단답 문항과 정답·해설 |
+| `rights_clearance_letter` | 소장처 게재 허락 문의 초안 | 책·전시·웹 이용 허락 메일 초안 |
+| `timeline_chronology` | 연표·사건 편년 재구성 | 연도·간지와 함께 시간순 재구성 |
 
 ### 하네스 8단계 · 3게이트
 
@@ -75,12 +81,27 @@ MCP 서버가 도구 나열을 넘어 **과업 단위로 완주하는 구조**�
 
 ```bash
 curation_harness(doc="EP.145#1")                       # 8단계 완주 · 게이트 3/3
-curation_harness(ep="145", skill="lesson-plan")         # 교사용 수업안
+curation_harness(ep="145", skill="docent_script")       # 도슨트 해설 대본
 curation_harness(text="兼□□使爲差定事")                  # 문서 없이 코퍼스 대조
 curation_harness(doc="EP.145#1", stage="gate")          # 한 단계만 보기
+curation_harness(mode="batch_synthesis", docs="EP.145#1,EP.145#2,EP.31#5")   # 다건 종합
+curation_harness(mode="exhibition_pack", ep="145")      # 전시 패키지(구성안·도슨트·연표·권리·내보내기 검사)
 curation_skill(skill="lacuna-restore")                  # 플레이북 전문
 curation_script(name="score", id="EP.02#2")             # 교차 채점(근거 채널 8개)
+curation_script(name="era_calendar_convert", value="康熙四十四年")   # 1705 · 乙酉
 ```
+
+### 다건 모드 · 계측 · 폴백
+
+| 모드 | 하는 일 | 출력 |
+|---|---|---|
+| `single`(기본) | 문서 한 건 8단계 | 판독·빈칸·스크립트·게이트·고지 |
+| `batch_synthesis` | 문서 2~8건을 엮어 종합 | 대상 목록 · 문서별 □/후보 · 공통 인물 · 소장처·유형 · **근거 밀도** · 폴백 내역 |
+| `exhibition_pack` | 한 편·여러 문서를 전시로 묶음 | **구성안 · 점별 도슨트 초안 · 연표 · 출처·권리 · 내보내기 검사** · 게이트 |
+
+- **계측** — `timing=true`면 단계별 소요시간·호출 수를 붙입니다(기본은 끔 — 같은 입력에 같은 바이트를 지키기 위해). 소요시간·근거 밀도는 `meta.metrics`로도 돌려줍니다.
+- **폴백** — 없는 ID는 검색으로 다시 찾고, 그래도 없으면 "제외"로 기록하며 나머지 문서로 끝까지 갑니다(판독 실패 문서도 목록에 남김).
+- **골든 벤치마크** — `mcp/tests/harness-golden/` **30문항**(스킬 12 · 스크립트 8 · 다건 3 · 안전 3 · 결정성)이 회귀를 잡습니다.
 
 ## 프롬프트 · 리소스 (MCP 풀스펙)
 
@@ -143,8 +164,9 @@ python3 mcp/scripts/build_dataset.py      # examples/*/selection.csv + record.js
 cd mcp
 npm ci
 python3 scripts/build_dataset.py     # 데이터셋 재생성(같은 저장소 상태면 같은 바이트)
-node scripts/ci-verify.mjs           # 정적 검증 57건(도구 16종 · 스킬·스크립트·하네스 계층 포함)
-node harness/selftest.mjs            # 하네스 자기검증 74건(단위·통합·게이트·결정성·안전 스캔)
+node scripts/ci-verify.mjs           # 정적 검증 60건(도구 16종 · 스킬 12 · 스크립트 8 · 골든 30문항)
+node harness/selftest.mjs            # 하네스 자기검증 100건(단위·통합·다건·게이트·결정성·안전 스캔)
+node tests/harness-golden/run.mjs    # 골든 벤치마크 30문항(회귀)
 node scripts/local-mcp-server.mjs --port 3111   # Next 빌드 없이 같은 라우트를 로컬에서(선택)
 npx next build && npx next start -p 3111
 python3 scripts/verify_endpoint.py --url http://127.0.0.1:3111/api/mcp --repeat 3

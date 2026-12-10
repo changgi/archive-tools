@@ -266,7 +266,7 @@ wantPrompts.every((n) => PROMPTS_DECL.includes(`'${n}'`)) && wantResources.every
   : bad('리소스 템플릿 또는 프롬프트 경로 점검 필요');
 
 // 5-d) 스킬 · 스크립트 · 하네스 세 계층 — 정의·모듈·연결이 모두 있는가
-SKILLS.length === 6 && SKILL_IDS.join(',') === 'doc-read,lacuna-restore,exhibit-plan,lesson-plan,rights-check,cross-check'
+SKILLS.length === 12 && SKILL_IDS.join(',') === 'doc-read,lacuna-restore,exhibit-plan,lesson-plan,rights-check,cross-check,docent_script,academic_citation,bilingual_edition,quiz_worksheet,rights_clearance_letter,timeline_chronology'
   ? ok(`스킬 ${SKILLS.length}종 정의(${SKILL_IDS.join(' · ')})`)
   : bad(`스킬 정의 불일치: ${SKILL_IDS.join(',')}`);
 SKILLS.every((s) => s.id && s.name && s.when && (s.inputs || []).length && (s.chain || []).length >= 3
@@ -275,7 +275,7 @@ SKILLS.every((s) => s.id && s.name && s.when && (s.inputs || []).length && (s.ch
   : bad('스킬 정의에 빈 칸이 있음');
 const chainTools = [...new Set(SKILLS.flatMap((s) => s.chain.map((c) => c.tool)))];
 chainTools.every((t) => names.includes(t)) ? ok(`스킬 체인 도구 실재(${chainTools.length}종)`) : bad(`없는 도구를 부르는 스킬: ${chainTools.filter((t) => !names.includes(t)).join(',')}`);
-const scriptMods = ['normalize', 'score', 'cite', 'provenance', 'doc'];
+const scriptMods = ['normalize', 'score', 'cite', 'provenance', 'era', 'entity', 'crossdoc', 'bundle', 'doc'];
 const missingMods = scriptMods.filter((m) => {
   try { statSync(join(ROOT, 'scripts/ops', `${m}.mjs`)); return false; } catch { return true; }
 });
@@ -286,10 +286,25 @@ const gateSrc = readFileSync(join(ROOT, 'harness/gate.mjs'), 'utf8');
   ? ok('안전 게이트 규칙(64자리 16진 · 입력 반사 · 민감 패턴)')
   : bad('안전 게이트 규칙 누락');
 try {
-  statSync(join(ROOT, 'harness/selftest.mjs')) && statSync(join(ROOT, 'harness/engine.mjs')) && statSync(join(ROOT, 'harness/register.mjs'))
-    ? ok('하네스 모듈 3종(engine · register · selftest)')
+  statSync(join(ROOT, 'harness/selftest.mjs')) && statSync(join(ROOT, 'harness/engine.mjs'))
+    && statSync(join(ROOT, 'harness/register.mjs')) && statSync(join(ROOT, 'harness/batch.mjs'))
+    && statSync(join(ROOT, 'harness/gate.mjs'))
+    ? ok('하네스 모듈 5종(engine · batch · register · gate · selftest)')
     : bad('하네스 모듈 누락');
 } catch { bad('하네스 모듈 누락'); }
+const goldenCases = (() => {
+  try { return JSON.parse(readFileSync(join(ROOT, 'tests/harness-golden/cases.json'), 'utf8')); } catch { return []; }
+})();
+goldenCases.length >= 20 && goldenCases.every((c) => c.id && c.kind && c.expect)
+  ? ok(`골든 벤치마크 ${goldenCases.length}문항(cases.json)`)
+  : bad(`골든 벤치마크 문항 없음/불완전(${goldenCases.length})`);
+(() => { try { statSync(join(ROOT, 'tests/harness-golden/run.mjs')); return true; } catch { return false; } })()
+  ? ok('골든 실행기(tests/harness-golden/run.mjs)')
+  : bad('골든 실행기 없음');
+/era_calendar_convert/.test(readFileSync(join(ROOT, 'harness/register.mjs'), 'utf8'))
+  && /multi_doc_cross_check/.test(readFileSync(join(ROOT, 'harness/register.mjs'), 'utf8'))
+  ? ok('스크립트 8종 연결(신규 4종 포함)')
+  : bad('신규 스크립트 연결 누락');
 
 // 6) 예절 — 브라우저 위장 UA 금지(정직 UA)
 const walk = (dir) => readdirSync(dir).flatMap((f) => {

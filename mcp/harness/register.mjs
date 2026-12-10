@@ -12,20 +12,25 @@ import { text, clamp, cut } from '../lib/text.js';
 import { SKILLS, SKILL_IDS, skillById, skillText } from '../skills/index.mjs';
 import { hanjaInventory, hunEumNotes, parseHunEum, parseHanjaNote } from '../scripts/ops/normalize.mjs';
 import { scoreItems, rankTable } from '../scripts/ops/score.mjs';
+import { convertText } from '../scripts/ops/era.mjs';
+import { entityReport } from '../scripts/ops/entity.mjs';
+import { crossCheck } from '../scripts/ops/crossdoc.mjs';
+import { bundleReport, buildBundle } from '../scripts/ops/bundle.mjs';
+import { DOCS, findDoc, docRef, episodeOf, DATA } from '../lib/core.js';
 import { formatCitation, checkCitation, checkQuotes } from '../scripts/ops/cite.mjs';
 import { provenanceBlock, sourceLine, iiif, ris } from '../scripts/ops/provenance.mjs';
 import { placeOf, reviewOf } from '../scripts/ops/doc.mjs';
 import { runHarness, analyzeItems, HARNESS_VERSION, STAGES, TOOL_NAMES } from './engine.mjs';
 import { runSafetyGate, gateLine } from './gate.mjs';
 
-const SCRIPT_NAMES = ['normalize', 'score', 'cite', 'provenance'];
+const SCRIPT_NAMES = ['normalize', 'score', 'cite', 'provenance', 'era_calendar_convert', 'entity_alias_normalize', 'multi_doc_cross_check', 'export_bundle_check'];
 const listSchema = (desc, def = '') => z.union([z.string(), z.array(z.string())]).default(def).describe(desc);
 const numSchema = (desc) => z.union([z.number(), z.string()]).optional().describe(desc);
 
 const skillIndex = () => SKILLS.map((s, i) => `${String(i + 1).padStart(2, ' ')}. \`${s.id}\` — ${s.name}\n    언제: ${s.when}`).join('\n');
 
 // 스크립트 한 번 실행 — 결과 문자열만 돌려준다.
-function runScript(name, { id = '', text: raw = '', docType = '', quotes = [], field = '' } = {}) {
+function runScript(name, { id = '', text: raw = '', docType = '', quotes = [], field = '', ids = [], value = '', near = '', format = '' } = {}) {
   const key = String(name || '').trim().toLowerCase();
   if (!SCRIPT_NAMES.includes(key)) {
     return `'${cut(String(name || ''), 40)}' 스크립트가 없습니다. 다음 넷 가운데 하나입니다 — ${SCRIPT_NAMES.join(' · ')}\n`
@@ -33,9 +38,10 @@ function runScript(name, { id = '', text: raw = '', docType = '', quotes = [], f
       + '- cite: 인용 형식·원문 대조\n- provenance: 출처·IIIF·RIS 생성';
   }
   const parsed = analyzeItems({ doc: id, text: raw, docType });
-  if (parsed.error) return parsed.error;
+  const needDoc = () => parsed.error || null;
 
   if (key === 'normalize') {
+    if (parsed.error) return parsed.error;
     const source = parsed.d ? `${parsed.d.original || ''}\n${parsed.d.read || ''}\n${parsed.d.summary || ''}` : raw;
     const inv = hanjaInventory([source]);
     const notes = hunEumNotes(source);
@@ -55,12 +61,14 @@ function runScript(name, { id = '', text: raw = '', docType = '', quotes = [], f
   }
 
   if (key === 'score') {
+    if (parsed.error) return parsed.error;
     if (!parsed.items.length) return `${parsed.d ? id : '임의 한문'}에는 □(빈칸)가 없습니다 — 채점할 자리가 없습니다.`;
     const result = scoreItems(parsed.items, { max: 3 });
     return `교차 채점 — ${parsed.d ? id : '임의 한문'}\n${rankTable(result)}`;
   }
 
   if (key === 'cite') {
+    if (parsed.error) return parsed.error;
     if (!parsed.d) return 'cite 스크립트는 문서가 필요합니다 — id를 주세요(임의 한문은 인용 대조 대상이 아닙니다).';
     const d = parsed.d;
     const line = formatCitation(d, parsed.ep);
@@ -83,7 +91,48 @@ function runScript(name, { id = '', text: raw = '', docType = '', quotes = [], f
     return rows.join('\n');
   }
 
+  if (key === 'era_calendar_convert') {
+    const years = DOCS.map((d) => d.year).filter((y) => Number.isInteger(y));
+    return convertText(value || raw || id, { near: Number(near) || null, dataYears: years });
+  }
+
+  if (key === 'entity_alias_normalize') {
+    const idx = {
+      people: DATA.people.map(([n]) => n),
+      collections: [...new Set(DATA.episodes.map((e) => e.collection).filter(Boolean))],
+      types: DATA.docs.map((d) => d.type).filter(Boolean),
+    };
+    if (raw) return entityReport(raw, idx);
+    if (!parsed.d) return 'entity_alias_normalize 는 text(이름·직함·지명) 또는 id 가 필요합니다.';
+    const d = parsed.d;
+    const rows = [entityReport(`${(d.persons || []).join(' · ') || d.title}`, idx)];
+    rows.push('', `- 문서 ${docRef(d)}의 인물 ${(d.persons || []).length}명 · 소장처 ${placeOf(d, parsed.ep)}`);
+    return rows.join('\n');
+  }
+
+  if (key === 'multi_doc_cross_check') {
+    const list = [].concat(ids && ids.length ? ids : [], id ? [id] : []).map((x) => String(x).trim()).filter(Boolean);
+    if (list.length < 2) return 'multi_doc_cross_check 는 문서 2건 이상이 필요합니다 — ids="EP.145#1,EP.145#2" 또는 id + ids.';
+    return crossCheck(list).text;
+  }
+
+  if (key === 'export_bundle_check') {
+    if (parsed.d) {
+      const bundles = buildBundle(parsed.d, parsed.ep);
+      const parts = [`export_bundle_check — ${docRef(parsed.d)} · 3형식`];
+      for (const [k, v] of Object.entries(bundles)) {
+        const r = bundleReport(v, { format: k === 'json' ? 'json' : k === 'html' ? 'html' : 'markdown' });
+        parts.push(`\n[${k}] ${r.ok ? '통과' : '보완 필요'} — ${r.bytes}B · ${r.lines}줄 · 한글 ${r.lang.koRatio}%`
+          + (r.issues.length ? `\n- ${r.issues.join('\n- ')}` : ''));
+      }
+      return parts.join('\n');
+    }
+    if (!raw) return 'export_bundle_check 는 id(문서를 3형식으로 만들어 검사) 또는 text(검사할 산출물) 가 필요합니다.';
+    return bundleReport(raw, { format }).text;
+  }
+
   // provenance
+  if (parsed.error) return needDoc();
   if (!parsed.d) return 'provenance 스크립트는 문서가 필요합니다 — id를 주세요.';
   const d = parsed.d;
   const review = reviewOf(d);
@@ -128,10 +177,9 @@ export function registerLayers(server, { platform = false } = {}) {
 
   // ── 15. 스크립트 ─────────────────────────────────────────────────────
   server.tool('curation_script',
-    `결정론 스크립트 ${SCRIPT_NAMES.length}종을 직접 실행한다. normalize: 문서(또는 임의 한문)의 한자 인벤터리·훈음 표기 정규화, 이체자·호환 한자는 대조 키로만 접는다. `
-    + 'score: 빈칸(□) 후보를 근거 채널 8개(①② 정형 · ④ 코퍼스 · ⑦ 문서 내부 · ③ 전거 · ⑧ 같은 편 · ⑫ 병렬 · ⑥ 잔획 · ④-b 느슨함)로 교차 채점해 종합점수·등급·엔진 점수와의 차이를 낸다. '
-    + 'cite: 표준 인용 형식(문서명·연도·소장처·출처·편#순서 5요소) 검사와 인용문의 원문 대조(글자 단위). provenance: 출처 한 줄·참고문헌·IIIF 주소·RIS 생성. '
-    + '예: curation_script(name="score", id="EP.145#1") · curation_script(name="cite", id="EP.02#2", quotes=["陰曆八月二十日行"]) · curation_script(name="normalize", id="EP.01#1"). 같은 입력 → 같은 출력.',
+    `결정론 스크립트 ${SCRIPT_NAMES.length}종을 직접 실행한다. normalize(한자·훈음 정규화) · score(빈칸 후보를 근거 채널 8개로 교차 채점) · cite(인용 5요소 형식 + 원문 대조) · provenance(출처·참고문헌·IIIF·RIS) · `
+    + 'era_calendar_convert(연호·간지 ↔ 서기) · entity_alias_normalize(인명·관직·지명 이칭 정규화) · multi_doc_cross_check(문서 2~6건 연도·인물·소장처·인용 교차) · export_bundle_check(마크다운·JSON·HTML 내보내기 무결성·한글/영문 혼재). '
+    + '예: curation_script(name="score", id="EP.145#1") · curation_script(name="era_calendar_convert", value="康熙四十四年") · curation_script(name="multi_doc_cross_check", ids="EP.145#1,EP.145#2") · curation_script(name="export_bundle_check", id="EP.145#1"). 같은 입력 → 같은 출력.',
     {
       name: z.string().describe(`스크립트 이름 (${SCRIPT_NAMES.join(' · ')})`),
       id: z.string().default('').describe('문서 ID (예: "EP.145#1") — text와 함께 쓰지 않는다'),
@@ -139,10 +187,15 @@ export function registerLayers(server, { platform = false } = {}) {
       doc_type: z.string().default('').describe('text의 문서 유형(선택) — 예: 간찰, 전령, 차첩'),
       quotes: listSchema('cite에서 대조할 인용문 — 문자열 배열 또는 줄바꿈으로 구분'),
       field: z.string().default('').describe('normalize에서 훈음 표기로 읽어 볼 값 (예: "날 일", "날(일)", "日(날 일)")'),
+      ids: listSchema('multi_doc_cross_check에서 교차할 문서 ID 2~6건 (쉼표 또는 배열)'),
+      value: z.string().default('').describe('era_calendar_convert에 넣을 표기 (예: "康熙四十四年", "乙酉", "1705")'),
+      near: numSchema('era_calendar_convert에서 간지를 좁힐 기준 연도 (예: 1700)'),
+      format: z.string().default('').describe('export_bundle_check에서 검사할 형식(json · html · markdown) — 비우면 자동 판별'),
     },
-    async ({ name, id, text: raw, doc_type, quotes, field }) => {
+    async ({ name, id, text: raw, doc_type, quotes, field, ids, value, near, format }) => {
       const q = typeof quotes === 'string' ? quotes.split(/\n+/) : quotes;
-      return text(runScript(name, { id, text: raw, docType: doc_type, quotes: q, field }));
+      const list = typeof ids === 'string' ? ids.split(/[,;\n\s]+/).filter(Boolean) : ids;
+      return text(runScript(name, { id, text: raw, docType: doc_type, quotes: q, field, ids: list, value, near, format }));
     });
 
   // ── 16. 하네스 ───────────────────────────────────────────────────────
@@ -150,7 +203,7 @@ export function registerLayers(server, { platform = false } = {}) {
     `전 기능 오케스트레이터 — 한 번의 호출로 ${STAGES.length}단계(${STAGES.map((s) => s.label).join(' → ')})를 강제 실행한다. `
     + `탐색(검색·편·연표·통계·유형·인물) → 전문(판독·번역·해제·검토 상태) → 빈칸(□ 후보·근거·신뢰도) → 스크립트(교차 채점·정규화·인용·출처) → 근거 게이트(후보·인용 원문 대조) → 환각 게이트(보고서 한자가 데이터셋 안인지) → 안전 게이트(64자리 16진·입력 반사·민감 패턴 0건) → 미검토 고지. `
     + `도구 ${TOOL_NAMES.length}종 커버리지를 표로 남겨 빠진 기능이 없음을 보이고, 하나라도 빠지면 판정이 '미완주'가 된다. `
-    + 'stage로 한 단계만 볼 수 있다(plan·resolve·read·lacuna·scripts·evidence·gate·notice). aks_* 원본 대조는 remote=true일 때만 실제 조회(기본은 준비). '
+    + 'stage로 한 단계만 볼 수 있다(plan·resolve·read·lacuna·scripts·evidence·gate·notice). 다건은 mode="batch_synthesis"(여러 문서 종합) · mode="exhibition_pack"(전시 패키지). aks_* 원본 대조는 remote=true일 때만 실제 조회(기본은 준비). '
     + '예: curation_harness(doc="EP.145#1", skill="lacuna-restore") · curation_harness(ep="145") · curation_harness(text="兼□□使爲差定事") · curation_harness(query="혼인 납폐서", stage="gate").',
     {
       task: z.string().default('').describe('사용자의 요청 한 줄(선택) — 보고서 머리에 안전하게 정리해 싣는다'),
@@ -159,20 +212,27 @@ export function registerLayers(server, { platform = false } = {}) {
       ep: z.string().default('').describe('편 번호 (예: "145") — 그 편에서 문서를 골라 시작'),
       text: z.string().default('').describe('임의 한문(□ 포함, 2,000자 이하) — 문서 없이 코퍼스 대조'),
       skill: z.string().default('').describe(`스킬 id (${SKILL_IDS.join(' · ')}) — 비우면 대상에서 추론`),
+      mode: z.enum(['single', 'batch_synthesis', 'exhibition_pack']).default('single').describe('single=문서 한 건 · batch_synthesis=여러 문서를 엮어 종합 · exhibition_pack=전시 패키지(구성안·도슨트·연표·권리·내보내기 검사)'),
+      docs: listSchema('다건 모드에서 엮을 문서 ID 2~8건 (쉼표 또는 배열)'),
+      max_docs: numSchema('다건 모드 문서 상한 (1~12, 기본 6)'),
+      timing: z.boolean().default(false).describe('true면 단계별 소요시간을 붙인다(시각 값 — 실행마다 달라짐). 기본은 끔(결정성 유지)'),
       stage: z.string().default('').describe('한 단계만 보기: plan·resolve·read·lacuna·scripts·evidence·gate·notice · 비우면 전 단계'),
       remote: z.boolean().default(false).describe('true면 aks_*(한국고문서자료관) 원본 목록을 실제 조회 — 값이 매번 달라지고 느려진다'),
       max_slots: numSchema(`보여 줄 빈칸 자리 수 (1~12, 기본 ${4})`),
       max_candidates: numSchema('자리마다 보여 줄 후보 수 (1~3, 기본 2)'),
     },
-    async ({ task, doc, query, ep, text: raw, skill, stage, remote, max_slots, max_candidates }) => {
+    async ({ task, doc, docs, query, ep, text: raw, skill, stage, remote, mode, max_docs, timing, max_slots, max_candidates }) => {
       const nSlots = Math.min(12, Math.max(1, Number(max_slots) || 4));
       const nCand = Math.min(3, Math.max(1, Number(max_candidates) || 2));
+      const nDocs = Math.min(12, Math.max(1, Number(max_docs) || 6));
+      const docList = typeof docs === 'string' ? docs.split(/[,;\n\s]+/).filter(Boolean) : docs;
       const r = await runHarness({
-        task, doc, query, ep, text: raw, skill, stage, remote: !!remote, maxSlots: nSlots, maxCands: nCand,
+        task, doc, docs: docList, query, ep, text: raw, skill, stage, remote: !!remote, maxSlots: nSlots, maxCands: nCand,
+        mode: mode || 'single', timing: !!timing, maxDocs: nDocs, platform,
       });
       return text(r.text);
     });
 }
 
-export { runHarness, HARNESS_VERSION, STAGES, TOOL_NAMES, SCRIPT_NAMES, SKILL_IDS };
+export { runHarness, runScript, HARNESS_VERSION, STAGES, TOOL_NAMES, SCRIPT_NAMES, SKILL_IDS };
 export default registerLayers;

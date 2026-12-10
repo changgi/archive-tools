@@ -147,11 +147,13 @@ def main():
     prompts = res.get('prompts') or []
     want_prompts = {'lacuna-verify', 'episode-curation', 'lineage-trace', 'archive-cross-check',
                     'skill-doc-read', 'skill-lacuna-restore', 'skill-exhibit-plan', 'skill-lesson-plan',
-                    'skill-rights-check', 'skill-cross-check'}
+                    'skill-rights-check', 'skill-cross-check', 'skill-docent_script', 'skill-academic_citation',
+                    'skill-bilingual_edition', 'skill-quiz_worksheet', 'skill-rights_clearance_letter',
+                    'skill-timeline_chronology'}
     got_prompts = {q.get('name') for q in prompts}
     print(f'prompts/list: {len(prompts)}종 — {sorted(got_prompts)}')
-    p.results.append(('prompts/list (10종 · 고정 4 + skill 6 · 설명 있음 · 인자 스키마)',
-                      len(prompts) == 10 and got_prompts == want_prompts
+    p.results.append(('prompts/list (16종 · 고정 4 + skill 12 · 설명 있음 · 인자 스키마)',
+                      len(prompts) == 16 and got_prompts == want_prompts
                       and all(q.get('description') and isinstance(q.get('arguments', []), list) for q in prompts),
                       0, dt, 1, ','.join(sorted(want_prompts - got_prompts))))
 
@@ -208,8 +210,8 @@ def main():
     p.check('health()', lambda: p.tool('health'), N, expect='데이터 지문')
 
     # 2-d) 스킬 · 스크립트 · 하네스 — v1.3.0 계층 도구 3종
-    p.check('curation_skill() — 스킬 6종 목록', lambda: p.tool('curation_skill'), N,
-            expect=('스킬 6종', 'lacuna-restore', 'exhibit-plan', 'lesson-plan'))
+    p.check('curation_skill() — 스킬 12종 목록', lambda: p.tool('curation_skill'), N,
+            expect=('스킬 12종', 'lacuna-restore', 'exhibit-plan', 'lesson-plan', 'docent_script', 'timeline_chronology'))
     p.check('curation_skill(skill="lacuna-restore") — 플레이북 전문', lambda: p.tool('curation_skill', {'skill': 'lacuna-restore'}), N,
             expect=('■ 도구 체인', '■ 금지 사항', '■ 내보내기 전 자기 점검', 'curation_script'))
     p.check('curation_skill(모르는 스킬) — 목록 안내', lambda: p.tool('curation_skill', {'skill': 'nope'}), N, expect='스킬이 없습니다')
@@ -231,6 +233,29 @@ def main():
     p.check('curation_harness(stage="gate") — 단계별 실행', lambda: p.tool('curation_harness', {'doc': 'EP.145#1', 'stage': 'gate'}), N,
             expect=('■ 게이트', '표시 1', '■ 도구 커버리지'))
     p.check('curation_harness(없는 문서) — 한국어로 멈춤', lambda: p.tool('curation_harness', {'doc': 'EP.999#9'}), N, expect='실행 중단')
+    p.check('curation_script(era_calendar_convert, 康熙四十四年) — 1705·乙酉',
+            lambda: p.tool('curation_script', {'name': 'era_calendar_convert', 'value': '康熙四十四年'}), N,
+            expect=('1705', '乙酉'))
+    p.check('curation_script(entity_alias_normalize, "천총 강세건") — 관직 접두',
+            lambda: p.tool('curation_script', {'name': 'entity_alias_normalize', 'text': '천총 강세건'}), N,
+            expect=('관직·신분 접두', '강세건'))
+    p.check('curation_script(multi_doc_cross_check, 2건) — 축별 대조',
+            lambda: p.tool('curation_script', {'name': 'multi_doc_cross_check', 'ids': 'EP.145#1,EP.145#2'}), N,
+            expect=('축별 대조', '소장처: 같음'))
+    p.check('curation_script(export_bundle_check, "EP.145#1") — 3형식',
+            lambda: p.tool('curation_script', {'name': 'export_bundle_check', 'id': 'EP.145#1'}), N,
+            expect=('[md]', '[json]', '[html]'))
+    p.check('curation_harness(mode=batch_synthesis, 3건) — 다건 종합',
+            lambda: p.tool('curation_harness', {'mode': 'batch_synthesis', 'docs': 'EP.145#1,EP.145#2,EP.31#5'}), N,
+            expect=('다건 종합', '근거 밀도', '판정: 완주'))
+    p.check('curation_harness(mode=exhibition_pack, ep=145) — 전시 패키지',
+            lambda: p.tool('curation_harness', {'mode': 'exhibition_pack', 'ep': '145'}), N,
+            expect=('전시 패키지', '전시 구성안', '도슨트 초안', '출처·권리', '판정: 완주'))
+    p.check('curation_harness(timing=true) — 계측 절',
+            lambda: p.tool('curation_harness', {'docs': 'EP.145#1', 'mode': 'batch_synthesis', 'timing': True}), N,
+            expect=('■ 계측', 'ms'), stable=False)
+    p.check('curation_harness(없는 문서, batch) — 한국어로 멈춤',
+            lambda: p.tool('curation_harness', {'mode': 'batch_synthesis', 'docs': 'EP.999#9'}), N, expect='실행 중단')
 
     # 2-e) 안전 규칙 — 새 도구 응답에 64자리 16진 · 입력 반사 · 민감 패턴 0
     import re as _re

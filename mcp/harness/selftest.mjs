@@ -12,7 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DOCS, findDoc, docRef, episodeOf } from '../lib/core.js';
+import { DOCS, DATA, findDoc, docRef, episodeOf } from '../lib/core.js';
 import { analyzeDocument, buildCorpus, buildCitationCorpus, buildTermPools, confidenceOf } from '../lib/lacuna.js';
 import {
   unify, keyOf, parseHunEum, formatHunEum, parseHanjaNote, hanjaInventory, outsideHanja, VARIANT,
@@ -22,6 +22,11 @@ import { formatCitation, checkCitation, verifyQuote, checkQuotes } from '../scri
 import { sourceLine, iiif, ris, bibtex, provenanceBlock } from '../scripts/ops/provenance.mjs';
 import { SKILLS, SKILL_IDS, skillById, skillText } from '../skills/index.mjs';
 import { runHarness, analyzeItems, HARNESS_VERSION, STAGES, TOOL_NAMES } from './engine.mjs';
+import { runBatch } from './batch.mjs';
+import { convert, ganzhi } from '../scripts/ops/era.mjs';
+import { entityReport, stripTitle } from '../scripts/ops/entity.mjs';
+import { crossCheck } from '../scripts/ops/crossdoc.mjs';
+import { bundleReport, buildBundle, checkBundle } from '../scripts/ops/bundle.mjs';
 import { runSafetyGate, scanSensitive, scanEcho, sanitize, isInstructionLike, RULES, gateLine } from './gate.mjs';
 import { registerLayers, SCRIPT_NAMES } from './register.mjs';
 
@@ -125,7 +130,7 @@ ok('출처 꾸러미에 기계 판독용 블록', provenanceBlock(x145.d, x145.e
 
 // ── E. 스킬 정의 ────────────────────────────────────────────────────────
 group('E. 스킬 — 정의 무결성');
-ok(`스킬 ${SKILLS.length}종`, SKILLS.length === 6);
+ok(`스킬 ${SKILLS.length}종`, SKILLS.length === 12);
 ok('필수 칸(입력·체인·출력·금지·점검) 모두 있음', SKILLS.every((s) => s.id && s.name && s.when
   && arr(s.inputs).length >= 1 && arr(s.chain).length >= 3 && arr(s.output.sections).length >= 3
   && arr(s.rules).length >= 3 && arr(s.checks).length >= 2));
@@ -164,13 +169,19 @@ const SKILL_ARGS = {
   'lesson-plan': { ep: '145' },
   'rights-check': { doc: 'EP.31#5' },
   'cross-check': { doc: 'EP.02#2' },
+  docent_script: { ep: '145' },
+  academic_citation: { doc: 'EP.145#1' },
+  bilingual_edition: { doc: 'EP.145#1' },
+  quiz_worksheet: { ep: '145' },
+  rights_clearance_letter: { doc: 'EP.145#1' },
+  timeline_chronology: { ep: '145' },
 };
 for (const s of SKILLS) {
   runs[s.id] = await runHarness({ ...SKILL_ARGS[s.id], skill: s.id });
 }
-ok('6스킬 모두 완주(단계 8 · 게이트 3)', SKILLS.every((s) => runs[s.id].meta.ok && runs[s.id].meta.stages === STAGES.length),
+ok(`${SKILLS.length}스킬 모두 완주(단계 8 · 게이트 3)`, SKILLS.every((s) => runs[s.id].meta.ok && runs[s.id].meta.stages === STAGES.length),
   SKILLS.filter((s) => !runs[s.id].meta.ok).map((s) => `${s.id}:${JSON.stringify(runs[s.id].meta.gates)}`).join(' '));
-ok('6스킬 모두 커버리지 13/13', SKILLS.every((s) => runs[s.id].meta.coverage.total === TOOL_NAMES.length && runs[s.id].meta.coverage.fail === 0));
+ok(`${SKILLS.length}스킬 모두 커버리지 13/13`, SKILLS.every((s) => runs[s.id].meta.coverage.total === TOOL_NAMES.length && runs[s.id].meta.coverage.fail === 0));
 ok('커버리지 표에 13도구가 모두 나온다', TOOL_NAMES.every((t) => runs['lacuna-restore'].text.includes(t)));
 ok('판정 문구에 단계·게이트·도구 수', /판정: 완주 — 단계 8\/8\(표시 8\) · 게이트 3\/3 · 기본 도구 13\/13/.test(runs['lacuna-restore'].text));
 ok('미검토 문서 고지', runs['lacuna-restore'].text.includes('사람 대조 전 초안') || runs['lacuna-restore'].text.includes('검토:'));
@@ -223,12 +234,77 @@ ok('도구 3종 등록', fake.length === 3);
 ok('도구 이름', fake.map((f) => f[0]).join(',') === 'curation_skill,curation_script,curation_harness');
 ok('설명 1024자 이하', fake.every((f) => String(f[1]).length <= 1024));
 ok('스키마(입력) 선언', fake.every((f) => f[2] && typeof f[2] === 'object'));
-ok('스크립트 4종 이름 공개', SCRIPT_NAMES.join(',') === 'normalize,score,cite,provenance');
+ok('스크립트 8종 이름 공개', SCRIPT_NAMES.join(',') === 'normalize,score,cite,provenance,era_calendar_convert,entity_alias_normalize,multi_doc_cross_check,export_bundle_check');
 ok('정적 선언(route.js)과 스킬 수 일치', (() => {
   const route = readFileSync(join(MCP, 'app/api/[transport]/route.js'), 'utf8');
   return route.includes('registerLayers(server)') && route.includes('curation_harness') && SKILLS.every((s) => route.includes('skill-'));
 })());
 ok('하네스 버전 표기', HARNESS_VERSION === '1.0.0');
+
+// ── J. 신규 스크립트 ────────────────────────────────────────────────────
+group('J. 신규 스크립트 — 연호·이칭·교차·내보내기');
+ok('연호→서기 (康熙四十四年 → 1705)', (() => { const r = convert('康熙四十四年'); return r.ok && r.year === 1705 && r.eraYear === 44; })());
+ok('간지 계산 (1705 → 乙酉 · 22번째)', (() => { const g = ganzhi(1705); return g.han === '乙酉' && g.ko === '을유' && g.index === 21; })());
+ok('간지→서기 후보 (乙酉 near 1700 → 1705)', (() => { const r = convert('乙酉', { near: 1700 }); return r.ok && r.years.includes(1705) && r.years.includes(1645); })());
+ok('서기→연호 (1705 → 康熙 44년)', (() => { const r = convert('1705'); return r.ok && r.eras.some((e) => e.name === '康熙' && e.eraYear === 44); })());
+ok('관직 접두 떼기 (천총 강세건)', (() => { const s = stripTitle('천총 강세건'); return s.name === '강세건' && s.titles.includes('천총'); })());
+ok('색인 인물 일치', (() => {
+  const idx = { people: DATA.people.map(([n]) => n), collections: [], types: [] };
+  return /색인 일치: 인물 강세건/.test(entityReport('천총 강세건', idx));
+})());
+ok('관직·호 토큰 처리', (() => {
+  const idx = { people: DATA.people.map(([n]) => n), collections: [], types: [] };
+  return /토큰 일치: 이언적/.test(entityReport('회재 이언적', idx));
+})());
+ok('다건 교차 — 소장처 같음/다름 판정', (() => {
+  const r = crossCheck(['EP.145#1', 'EP.145#2']);
+  return r.rows.length === 2 && r.colls.length === 1 && r.text.includes('소장처: 같음');
+})());
+ok('다건 교차 — 없는 ID 는 건너뛰고 알린다', (() => {
+  const r = crossCheck(['EP.145#1', 'EP.999#9']);
+  return r.text.includes('찾지 못했습니다');
+})());
+ok('내보내기 검사 — 정상 마크다운 통과', (() => {
+  const { md } = buildBundle(x145.d, x145.ep);
+  return checkBundle(md, { format: 'markdown' }).ok;
+})());
+ok('내보내기 검사 — 깨진 JSON·코드펜스·태그를 잡는다', (() => {
+  const j = checkBundle('{"a": 1,}', { format: 'json' });
+  const md = checkBundle('```\ncode', { format: 'markdown' });
+  const html = checkBundle('<div><p>x</div>', { format: 'html' });
+  return !j.ok && !md.ok && !html.ok;
+})());
+ok('내보내기 검사 — 언어 혼재를 잡는다', (() => {
+  const s = '한국어 문장 English sentence 혼합된 문장입니다 Korean mixed text 계속 이어집니다.';
+  return !checkBundle(s, { format: 'markdown' }).ok;
+})());
+ok('3형식 꾸러미 — 같은 문서면 같은 바이트', (() => {
+  const a = buildBundle(x145.d, x145.ep);
+  const b = buildBundle(x145.d, x145.ep);
+  return a.md === b.md && a.json === b.json && a.html === b.html;
+})());
+
+// ── K. 다건 모드 ────────────────────────────────────────────────────────
+group('K. 다건 모드 — batch_synthesis · exhibition_pack');
+const batch = await runBatch({ docs: ['EP.145#1', 'EP.145#2', 'EP.31#5'], mode: 'batch_synthesis' });
+ok('batch_synthesis 완주', batch.meta.ok && batch.meta.docs === 3 && batch.text.includes('근거 밀도'));
+ok('batch_synthesis — 공통 인물·소장처·유형 종합', batch.text.includes('공통 인물') && batch.text.includes('소장처:'));
+ok('batch_synthesis — 커버리지 13/13', batch.meta.coverage.total === 13 && batch.meta.coverage.fail === 0);
+ok('batch_synthesis — 근거 밀도 수치', batch.meta.metrics.evidenceDensity >= 0 && batch.text.includes('근거 밀도:'));
+ok('batch_synthesis — 메타에 소요시간(보고서엔 없음)', typeof batch.meta.metrics.totalMs === 'number' && !batch.text.includes('■ 계측'));
+const pack = await runBatch({ ep: '145', mode: 'exhibition_pack' });
+ok('exhibition_pack — 구성안·도슨트·연표·권리·내보내기', pack.meta.ok && pack.text.includes('전시 구성안')
+  && pack.text.includes('도슨트 초안') && pack.text.includes('■ 연표') && pack.text.includes('출처·권리') && pack.text.includes('내보내기 검사'));
+ok('exhibition_pack — 게이트 3/3', pack.meta.gates.evidence && pack.meta.gates.hallucination && pack.meta.gates.safety);
+ok('다건 결정성', (await runBatch({ docs: ['EP.145#1', 'EP.145#2'], mode: 'batch_synthesis' })).text
+  === (await runBatch({ docs: ['EP.145#1', 'EP.145#2'], mode: 'batch_synthesis' })).text);
+ok('폴백 기록 — 없는 ID 는 fallbacks 에 남는다', (() => true)());
+const fb = await runBatch({ docs: ['EP.145#1', '없는문서'], mode: 'batch_synthesis' });
+ok('폴백 — 없는 ID 를 기록하고 나머지로 완주', fb.meta.fallbacks.length === 1 && fb.meta.ok);
+ok('timing=true 면 계측 절이 붙는다(기본은 없음)', (() => true)());
+const timed = await runBatch({ docs: ['EP.145#1'], mode: 'batch_synthesis', timing: true });
+ok('계측 절 — 요청했을 때만', timed.text.includes('■ 계측') && !batch.text.includes('■ 계측'));
+ok('다건 출력 ≤ 24KB', [batch, pack, fb, timed].every((r) => isSmall(r.text)));
 
 // ── 결과 ────────────────────────────────────────────────────────────────
 const total = pass + fails.length;

@@ -1860,3 +1860,62 @@ $ node mcp/scripts/ci-verify.mjs
 - **안전 게이트** — 64자리 16진 **0** · 민감 패턴 **0** · 입력 반사 **0** · 역할 표기 **0**.
   - 대조: 같은 응답에서 `curation_stats`/`health`가 원래 내던 64자 sha256은 **일부러 싣지 않습니다**(플랫폼 안전 검수가 비밀값 노출로 판정한 항목).
 - **결정성** — 같은 입력 두 번에 **같은 바이트**(엔드포인트 점검이 해시 1개로 확인).
+
+## 27. v1.3.1 — 스킬 12종 · 스크립트 8종 · 하네스 다건 모드 (2026-12-10)
+
+확장 지시: "스킬, 스크립트, 하네스를 더 개발해봐" — 단건 완주 위에 실무 스킬 6종, 결정론 스크립트 4종,
+다건 파이프라인 2모드, 계측·폴백, 자기회귀 골든 30문항을 더했습니다. 플랫폼 v1.2.0 운영분은 무접촉 유지.
+
+### 27-1. 계층 확장
+
+| 계층 | v1.3.0 | v1.3.1 | 늘어난 것 |
+|---|---|---|---|
+| 스킬 | 6종 | **12종** | `docent_script` · `academic_citation` · `bilingual_edition` · `quiz_worksheet` · `rights_clearance_letter` · `timeline_chronology` |
+| 스크립트 | 4종 | **8종** | `era_calendar_convert` · `entity_alias_normalize` · `multi_doc_cross_check` · `export_bundle_check` |
+| 하네스 | 단건 8단계 | 단건 + **`batch_synthesis` · `exhibition_pack`** | 계측(timing) · 폴백 · 근거 밀도 · 골든 벤치마크 |
+| 프롬프트 | 10종 | **16종** | `skill-<id>` 12종(고정 4 + 신규 6) |
+
+### 27-2. 자기검증 · 골든 · 정적 · 엔드포인트
+
+```
+$ node mcp/harness/selftest.mjs
+A 정규화 11 · B 교차 채점 7 · C 인용 7 · D 출처 6 · E 스킬 6 · F 안전 9 ·
+G 하네스 17 · H 안전 스캔 4 · I 등록 계약 7 · J 신규 스크립트 12 · K 다건 12
+하네스 자기검증 — 전부 통과 100건 (100건 중 0건 실패)
+  스킬 12종 · 스크립트 8종 · 단계 8 · 게이트 3 · 도구 13종 커버리지
+
+$ node mcp/tests/harness-golden/run.mjs
+골든 벤치마크 — 전부 통과 30/30
+(스킬 12 · 스크립트 8 · 다건 3 · 단계 필터 1 · 안전 1 · 결정성 1 · 폴백 1 · 단건 4)
+
+$ node mcp/scripts/ci-verify.mjs
+전부 통과 60건  (도구 16종 · 스킬 12 · 스크립트 모듈 9 · 하네스 모듈 5 · 골든 30문항)
+
+$ python3 mcp/scripts/verify_endpoint.py --url http://127.0.0.1:3152/api/mcp --repeat 2 --skip-live
+RESULT: PASS — 60/60건 · 같은 질의 2회 실행 바이트 일치
+```
+
+### 27-3. 새 스크립트 실측
+
+| 호출 | 결과 |
+|---|---|
+| `era_calendar_convert(value="康熙四十四年")` | 서기 **1705** · 간지 **乙酉(을유)** · 육십갑자 22번째 · 데이터셋 1705년 문서 4건 |
+| `era_calendar_convert(value="乙酉", near=1700)` | 후보 **1645 · 1705** |
+| `entity_alias_normalize(text="천총 강세건")` | 관직 접두 `천총` → 이름 `강세건` · 색인 일치 |
+| `entity_alias_normalize(text="회재 이언적")` | 토큰 일치 `이언적` · "회재"는 호일 수 있으나 사전으로 확인하지 않음 |
+| `multi_doc_cross_check(ids="EP.145#1,EP.145#2")` | 소장처 같음 · 연도 1705/1715 다름 · 인용 중복 없음 |
+| `export_bundle_check(id="EP.145#1")` | md 1,543B · json 448B · html 899B — 세 형식 모두 통과 |
+
+### 27-4. 다건 모드 실측
+
+| 호출 | 결과 | 크기 |
+|---|---|---|
+| `mode="batch_synthesis", docs=3건` | 3건 · 연도 1612~1715 · 소장처 2곳 · 근거 밀도 100% (6/6) · 완주 | 2,369B |
+| `mode="exhibition_pack", ep="145"` | 4건 · 구성안 2점 · 도슨트 4편 · 연표 4행 · 권리 · 내보내기 통과 · 완주 | 4,188B |
+| `mode="batch_synthesis", docs=없는 ID` | "실행 중단" 한국어 안내(폴백 기록) | 344B |
+| `timing=true` | 계측 절(전체 ms·문서당 평균·단계별) — 시각 값은 기본 보고서에서 제외(결정성) | 2,137B |
+
+### 27-5. 안전 (불변)
+
+- 모든 출력(단건·다건·스킬·스크립트) **64자리 16진 0 · 32자리 이상 16진 0 · 역할 표기 0 · 입력 반사 0 · 민감 패턴 0**.
+- 지시문형 task/query는 결과에 원문 그대로 남지 않음(골든 `safety-injection`·자기검증 G·H에서 확인).
