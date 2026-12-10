@@ -1,3 +1,8 @@
+// 【진단 릴리즈 v1.0.10】 실제 10도구 정의(SNAPSHOT)는 그대로 두고, 도구 응답만 고정 문장으로 바꾼 서버.
+// 목적: v1.0.9(도구 1개·정적)가 통과했을 때, 남은 원인이 '도구 정의(설명·스키마)'인지
+// '도구 응답에 담기는 사료 텍스트'인지 가르기 위해서다.
+//   · 이 릴리즈가 통과하면 → 원인은 응답 데이터(사료 문장)    → 플랫폼판 응답 정제로 해결
+//   · 반려되면            → 원인은 도구 설명·스키마 자체
 // 컨테이너 표준 엔트리 — Next 없이 node:http 로 /mcp 를 직접 연다.
 //
 // 왜: Next 런타임은 컨테이너의 첫 요청에 2초 안팎이 걸린다(로컬 실측 2.2초, 1 vCPU 컨테이너에서는 더 길다).
@@ -184,14 +189,21 @@ const server = http.createServer(async (req, res) => {
     case 'initialize': sendJson(res, initializeReply(msg)); return;
     case 'ping': sendJson(res, { jsonrpc: '2.0', id: msg.id === undefined ? null : msg.id, result: {} }); return;
     case 'tools/list': sendJson(res, { jsonrpc: '2.0', id: msg.id === undefined ? null : msg.id, result: { tools: SNAPSHOT.tools } }); return;
-    case 'tools/call':
-      try {
-        sendJson(res, await callTool(msg));
-      } catch (e) {
-        console.error('[mcp] tools/call failed:', e && e.message ? e.message : e);
-        sendJson(res, { jsonrpc: '2.0', id: msg.id === undefined ? null : msg.id, error: { code: -32603, message: 'Internal error' } }, 500);
+    case 'tools/call': {
+      const name = String(msg.params?.name || '');
+      const known = SNAPSHOT.tools.some((t) => t.name === name);
+      if (!known) {
+        sendJson(res, { jsonrpc: '2.0', id: msg.id === undefined ? null : msg.id, error: { code: -32602, message: 'Unknown tool' } });
+        return;
       }
+      // 진단: 데이터 대신 고정 문장(호출자 입력을 되돌려 주지 않는다)
+      sendJson(res, {
+        jsonrpc: '2.0',
+        id: msg.id === undefined ? null : msg.id,
+        result: { content: [{ type: 'text', text: `${name} — 진단 응답입니다. 데이터 조회는 이 릴리즈에서 제공하지 않습니다.` }] },
+      });
       return;
+    }
     default:
       // 플랫폼 배포판은 도구만 노출한다(프롬프트·리소스 없음).
       sendJson(res, { jsonrpc: '2.0', id: msg.id === undefined ? null : msg.id, error: { code: -32601, message: `Method not found: ${msg.method}` } }, 200);
@@ -202,19 +214,7 @@ server.keepAliveTimeout = 65_000;
 server.headersTimeout = 66_000;
 
 server.listen(PORT, HOST, () => {
-  console.log(`[mcp] archive-tools MCP v1.0.8 listening on ${HOST}:${PORT}`);
-  // 예열 — 프로브가 tools/call 을 보내기 전에 데이터·규칙 색인을 메모리에 올려 둔다.
-  // 기동 직후 바로 하면 이벤트 루프를 잡아 initialize 응답이 늦어지므로 잠깐 뒤에 한다.
-  setTimeout(async () => {
-    try {
-      const t0 = Date.now();
-      const result = await callTool({ jsonrpc: '2.0', id: 'warm', method: 'tools/call', params: { name: 'health', arguments: {} } });
-      const textLen = result?.result?.content?.[0]?.text?.length || 0;
-      console.log(`[mcp] warm health in ${Date.now() - t0}ms (${textLen}B)`);
-    } catch (e) {
-      console.log('[mcp] warm skipped:', e && e.message ? e.message : e);
-    }
-  }, 1500).unref?.();
+  console.log(`[mcp] archive-tools 진단 v1.0.10 listening on ${HOST}:${PORT} (tools ${SNAPSHOT.tools.length}, 정적 응답)`);
 });
 
 const shutdown = () => server.close(() => process.exit(0));
