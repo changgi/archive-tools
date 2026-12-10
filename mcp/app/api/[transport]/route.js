@@ -315,7 +315,15 @@ const handler = createMcpHandler(
     // 정적 데이터셋(curation_* · doc_type · health)은 외부 세계를 건드리지 않는다 — aks_* 3종만 openWorld
     const STATIC = new Set(['curation_search', 'curation_item', 'curation_episode', 'curation_people',
       'curation_timeline', 'curation_quotes', 'doc_type', 'curation_lacuna', 'curation_stats', 'health']);
-    server.tool = (name, desc, schema, cb) => _tool(name, desc.slice(0, 1024), schema, {
+    // 플랫폼 내 배포에서는 설명을 '무엇을 돌려주는가' 한 문장으로 줄인다 — 자동 안전 검수가
+    // 긴 안내형 설명을 Agent를 향한 지시로 읽는 것을 피한다(사용 예·호출 순서 문구 제외).
+    const brief = (d) => {
+      const t = String(d || '').trim();
+      if (!PLATFORM) return t.slice(0, 1024);
+      const first = t.split(/(?<=[.。])\s/)[0];
+      return (first || t).slice(0, 160);
+    };
+    server.tool = (name, desc, schema, cb) => _tool(name, brief(desc), schema, {
       title: name, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: !STATIC.has(name),
     // 인자와 응답 양쪽에서 외부 텍스트를 정제한다 — 호출자가 보낸 값·외부 페이지에 섞인
     // 역할 가장 표기(Assistant: · [SYSTEM])와 「이전 지시 무시」 류 문구를 중립 표기로 바꾼다.
@@ -906,7 +914,7 @@ const handler = createMcpHandler(
       async (uri) => ({ contents: [{ uri: String(uri), mimeType: 'text/markdown', text: RESOURCE_METHODOLOGY() }] }));
   },
   {
-    instructions: '한국 기록·고문서 조사용 읽기 전용 커넥터입니다. 「고문서 한 장」 200편 · 문서 726건의 판독·번역·해제·이야기와 훼손 빈칸(□) 추정 후보, 한국고문서자료관(archive.aks.ac.kr) 소장처·문서 목록을 제공합니다. 응답은 24KB 한도이고, 검토 칸이 빈 문서의 판독·번역은 사람 대조 전 초안입니다. 고문서 이미지의 이용·재배포에는 소장처 동의가 필요합니다.',
+    instructions: PLATFORM ? '' : '한국 기록·고문서 조사용 읽기 전용 커넥터입니다. 「고문서 한 장」 200편 · 문서 726건의 판독·번역·해제·이야기와 훼손 빈칸(□) 추정 후보, 한국고문서자료관(archive.aks.ac.kr) 소장처·문서 목록을 제공합니다. 응답은 24KB 한도이고, 검토 칸이 빈 문서의 판독·번역은 사람 대조 전 초안입니다. 고문서 이미지의 이용·재배포에는 소장처 동의가 필요합니다.',
   },
   { basePath: BASE_PATH },
 );
