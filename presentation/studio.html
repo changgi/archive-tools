@@ -1677,7 +1677,7 @@ Accept: application/json, text/event-stream
       m3.appendChild(s3); m3.appendChild(p3); right.appendChild(m3);
     }
     if (it.review) {
-      var lim = el('p', 'lim', it.review + UI(' · 원문 대조 전 초안이므로 인용 전 검토가 필요합니다.', ' · a draft before collation with the original — review before citing.'));
+      var lim = el('p', 'lim', UI(it.review, { '미검토': 'not reviewed', '검토됨': 'reviewed', '초안': 'draft' }[it.review] || it.review) + UI(' · 원문 대조 전 초안이므로 인용 전 검토가 필요합니다.', ' · a draft before collation with the original — review before citing.'));
       lim.style.cssText = 'font-size:11.5px;color:var(--muted);margin:10px 0 0;line-height:1.7';
       right.appendChild(lim);
     }
@@ -1685,7 +1685,8 @@ Accept: application/json, text/event-stream
     var parts = [];
     ['전시 웹페이지', '수업 활동지', '카드뉴스', 'IIIF 캔버스'].forEach(function (nm) {
       var u = linkOf(it.links, nm);
-      if (u) parts.push('<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(nm) + '</a>');
+      var label = UI(nm, { '전시 웹페이지': 'Gallery page', '수업 활동지': 'class worksheet', '카드뉴스': 'card news', 'IIIF 캔버스': 'IIIF canvas' }[nm]);
+      if (u) parts.push('<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(label) + '</a>');
     });
     if (parts.length) {
       links.innerHTML = UI('함께 딸려오는 것: ', 'Also attached: ') + parts.join(' · ');
@@ -1792,11 +1793,12 @@ Accept: application/json, text/event-stream
 
     var head = el('p', 'pnote');
     head.style.margin = '0 0 8px';
-    head.innerHTML = '<b>' + esc(id) + '의 □ ' + lac.count + '자리</b> — 아래는 서버가 붙인 후보입니다. 신뢰도가 낮거나 비어 있는 자리는 사람이 원문을 볼 자리입니다.';
+    head.innerHTML = UI('<b>' + esc(id) + '의 □ ' + lac.count + '자리</b> — 아래는 서버가 붙인 후보입니다. 신뢰도가 낮거나 비어 있는 자리는 사람이 원문을 볼 자리입니다.',
+      '<b>' + esc(id) + ' — ' + lac.count + ' blank slot(s)</b> — the candidates below come from the server. Any slot whose confidence is low or empty is left for a person to read against the original.');
     pane.appendChild(head);
 
     if (!lac.items.length) {
-      var p0 = el('p', 'empty', '해설 문구 속 기호 등 본문이 아닌 □만 있어 추정 대상이 없습니다.');
+      var p0 = el('p', 'empty', UI('해설 문구 속 기호 등 본문이 아닌 □만 있어 추정 대상이 없습니다.', 'Every □ here sits in the commentary rather than the text, so there is nothing to infer.'));
       pane.appendChild(p0);
     }
 
@@ -1812,21 +1814,21 @@ Accept: application/json, text/event-stream
       }
       if (it.hint) {
         var hh = el('p', 'alts');
-        hh.innerHTML = '<b>해제 단서</b> · ' + esc(it.hint);
+        hh.innerHTML = UI('<b>해제 단서</b> · ', '<b>Description clue</b> · ') + esc(it.hint);
         box.appendChild(hh);
       }
       if (it.none) {
         var nb = el('p', 'cand');
         nb.innerHTML = '<span class="conf no">후보 없음</span> <span style="font-size:12px;color:var(--paper-2)">' + esc(it.none) + '</span>';
         box.appendChild(nb);
-        var why0 = el('p', 'alts', '→ 후보를 지어내지 않고, 사람이 원문 이미지를 볼 자리로 넘깁니다.');
+        var why0 = el('p', 'alts', UI('→ 후보를 지어내지 않고, 사람이 원문 이미지를 볼 자리로 넘깁니다.', '→ rather than invent a candidate, the slot is handed back for a person to read from the image.'));
         box.appendChild(why0);
       }
       it.cands.forEach(function (c, ci) {
         var row = el('p', 'cand');
-        row.innerHTML = '<span style="font-size:11.5px;color:var(--gold);font-family:var(--mono)">' + (c.alt ? '대안' : '후보') + '</span>'
+        row.innerHTML = '<span style="font-size:11.5px;color:var(--gold);font-family:var(--mono)">' + UI(c.alt ? '대안' : '후보', c.alt ? 'alternative' : 'candidate') + '</span>'
           + '<b>' + esc(c.ch) + '</b>'
-          + '<span class="' + confClass(c.level) + '">' + esc(c.level || '신뢰도') + (c.score ? ' ' + esc(c.score) : '') + '</span>';
+          + '<span class="' + confClass(c.level) + '">' + esc(c.level || UI('신뢰도', 'confidence')) + (c.score ? ' ' + esc(c.score) : '') + '</span>';
         box.appendChild(row);
         if (c.reasons.length) {
           var ul2 = el('ul', 'why');
@@ -1834,14 +1836,14 @@ Accept: application/json, text/event-stream
             var li = el('li');
             var mm = r.match(/^([①-⑨][-a-z]?)\s*([^:]{0,40}):?\s*(.*)$/);
             if (mm) {
-              li.innerHTML = '<b>근거 ' + esc(mm[1]) + '</b> ' + esc(cleanHead(mm[2])) + (mm[3] ? ' · ' + esc(mm[3]) : '');
-            } else li.textContent = '근거 ' + r;
+              li.innerHTML = UI('<b>근거 ', '<b>evidence ') + esc(mm[1]) + '</b> ' + esc(cleanHead(mm[2])) + (mm[3] ? ' · ' + esc(mm[3]) : '');
+            } else li.textContent = UI('근거 ', 'evidence ') + r;
             ul2.appendChild(li);
           });
           box.appendChild(ul2);
         }
         if (!c.alt && ci < it.cands.length - 1) {
-          var al = el('p', 'alts', '↓ 아래는 대안 — 점수가 낮은 순서대로 참고.');
+          var al = el('p', 'alts', UI('↓ 아래는 대안 — 점수가 낮은 순서대로 참고.', '↓ alternatives below, lowest score last.'));
           box.appendChild(al);
         }
       });
@@ -1849,12 +1851,12 @@ Accept: application/json, text/event-stream
     });
 
     var warn = el('p', 'warn');
-    warn.textContent = '미확정 참고용 가설입니다 — 원문 판독이 아니며, 원문 이미지 대조와 사람 검토 없이 인용·전시·간행에 쓰지 않습니다. 원문의 □는 한 글자도 지우거나 덮어쓰지 않았습니다.';
+    warn.textContent = UI('미확정 참고용 가설입니다 — 원문 판독이 아니며, 원문 이미지 대조와 사람 검토 없이 인용·전시·간행에 쓰지 않습니다. 원문의 □는 한 글자도 지우거나 덮어쓰지 않았습니다.', 'This is an unconfirmed working hypothesis, not a reading of the original. Do not cite, exhibit or publish it without checking the image and a person\'s review. Not one character of the original □ has been erased or overwritten.');
     pane.appendChild(warn);
 
     var more = el('p', 'alts');
-    more.innerHTML = '원문 이미지에서 필획을 직접 확인하세요 — <a href="' + esc(lac.image || imageFromLinks((state.item || {}).links || [])) + '" target="_blank" rel="noopener">이 문서의 원문 이미지</a> · '
-      + '<a href="lacuna.html?id=' + encodeURIComponent(id) + '">빈칸 체험관에서 더 보기</a>';
+    more.innerHTML = UI('원문 이미지에서 필획을 직접 확인하세요 — ', 'Check the strokes against the original image yourself — ') + '<a href="' + esc(lac.image || imageFromLinks((state.item || {}).links || [])) + '" target="_blank" rel="noopener">' + UI('이 문서의 원문 이미지', 'original image of this document') + '</a> · '
+      + '<a href="lacuna.html?id=' + encodeURIComponent(id) + '">' + UI('빈칸 체험관에서 더 보기', 'open in the blank workshop') + '</a>';
     pane.appendChild(more);
   }
 
@@ -3868,7 +3870,7 @@ Accept: application/json, text/event-stream
       topCand.reasons.slice(0, 4).forEach(function (r) {
         var mm = String(r).match(/^([①-⑩][-a-z]?)\s*([^:]{0,44}):?\s*(.*)$/);
         var li = el('li');
-        if (mm) li.innerHTML = '<b>근거 ' + esc(mm[1]) + '</b> ' + esc(cleanHead(mm[2])) + (mm[3] ? ' · ' + esc(mm[3]) : '');
+        if (mm) li.innerHTML = UI('<b>근거 ', '<b>evidence ') + esc(mm[1]) + '</b> ' + esc(cleanHead(mm[2])) + (mm[3] ? ' · ' + esc(mm[3]) : '');
         else li.textContent = '근거 ' + r;
         ul2.appendChild(li);
       });
