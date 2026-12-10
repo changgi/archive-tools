@@ -345,7 +345,7 @@ a:hover{color:var(--gold2)}
   #mapbox .ft{font-size:9.5px}
   #hintbar{max-width:calc(100vw - 24px)}
 }
-@media (max-width:760px), (max-height:540px) and (min-width:560px){
+@media (max-width:860px), (max-height:540px) and (min-width:560px){
   :root{--head:33px}
   #topbar{padding:calc(6px + env(safe-area-inset-top)) 10px 6px;gap:8px;flex-wrap:nowrap;
     background:linear-gradient(180deg,rgba(5,5,8,.95) 0%,rgba(5,5,8,.6) 72%,rgba(5,5,8,0) 100%)}
@@ -425,7 +425,7 @@ a:hover{color:var(--gold2)}
   #mapbox.show{bottom:calc(76px + env(safe-area-inset-bottom))}
   #menuSheet{display:flex}
 }
-@media (max-width:760px) and (min-width:600px){
+@media (max-width:860px) and (min-width:600px){
   .istop h3{font-size:13.5px}
 }
 @media (max-width:400px){
@@ -2564,7 +2564,7 @@ function setScrim(owner) {
   scrimOwner = owner || null;
   /* 데스크톱은 사이드 패널이라 화면을 가리지 않는다 — 모바일 시트에서만 스크림 */
   var mm = window.matchMedia;
-  var allow = !mm || mm('(max-width:760px)').matches ||
+  var allow = !mm || mm('(max-width:860px)').matches ||
     (mm('(max-height:540px)').matches && mm('(min-width:560px)').matches);
   if (owner && allow) scrimAt = now();
   s.classList.toggle('on', !!owner && allow);
@@ -2591,7 +2591,7 @@ function bindSheetSwipe() {
   if (!ph) return;
   var y0 = null, dy = 0;
   ph.addEventListener('touchstart', function (e) {
-    if (e.touches.length !== 1 || !(window.matchMedia && window.matchMedia('(max-width:760px)').matches)) { y0 = null; return; }
+    if (e.touches.length !== 1 || !(window.matchMedia && window.matchMedia('(max-width:860px)').matches)) { y0 = null; return; }
     y0 = e.touches[0].clientY; dy = 0;
   }, { passive: true });
   ph.addEventListener('touchmove', function (e) {
