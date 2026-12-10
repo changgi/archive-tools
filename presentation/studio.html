@@ -4331,7 +4331,7 @@ Accept: application/json, text/event-stream
          'Live check failed — showing the last deployment (Builder v1.0 · 13 tools). Check ' + HEALTH + ' yourself.'),
       'STATIC');
   }
-  paint('checking', 'Builder v1.0 확인 중…', 'Builder v1.0 운영 상태를 확인하는 중입니다', 'LIVE');
+  paint('checking', UI('Builder v1.0 확인 중…', 'Builder v1.0 checking…'), UI('Builder v1.0 운영 상태를 확인하는 중입니다', 'Checking whether Builder v1.0 is live'), 'LIVE');
   var healthP = reachHealth();
   Promise.all([healthP, readMcp()]).then(function (r) {
     goLive(r[1].n, r[1].ms, r[0]);
