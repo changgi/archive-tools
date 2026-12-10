@@ -50,13 +50,11 @@ body{
 body:before{
   content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(60% 42% at 78% -6%, rgba(224,176,110,.13), rgba(224,176,110,0) 62%),
-    radial-gradient(44% 40% at 6% 12%, rgba(110,170,186,.06), rgba(110,170,186,0) 66%),
-    radial-gradient(90% 70% at 50% 108%, rgba(160,110,60,.10), rgba(160,110,60,0) 60%),
-    linear-gradient(180deg,#05060A 0%,#07080B 40%,#050508 100%);
+    radial-gradient(120% 52% at 50% -12%, rgba(224,176,110,.05), rgba(224,176,110,0) 72%),
+    linear-gradient(180deg,#07080B 0%,#08090C 58%,#060709 100%);
 }
 body:after{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.5'/></svg>");
 }
 a{color:var(--gold-l);text-decoration:none}
@@ -88,45 +86,47 @@ h1 small{display:block;margin-top:16px;font-family:var(--sans);font-weight:400;
   font-size:clamp(13px,2.1vw,17px);letter-spacing:.01em;color:var(--paper-2);line-height:1.6}
 .lede{max-width:60ch;color:var(--paper-2);font-size:clamp(15px,2vw,16.5px);margin:0 0 26px}
 .lede strong{color:var(--paper);font-weight:600}
-.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 clamp(30px,6vw,48px)}
-.facts li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;
-  color:var(--paper-2);background:rgba(224,180,120,.04);backdrop-filter:blur(8px)}
+/* 핵심 수치 — 배지 대신 괘선으로 나눈 지표표 */
+.facts{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));
+  gap:0 28px;padding:5px 0;margin:0 0 clamp(30px,6vw,48px);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts li{padding:9px 0;font-size:13.5px;line-height:1.55;color:var(--paper-2);
+  display:flex;align-items:baseline;gap:9px}
 .facts b{color:var(--gold-l);font-weight:600}
-.qlinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 clamp(26px,5vw,40px);font-size:15px;line-height:1.5}
-.qlinks a{display:inline-flex;align-items:center;min-height:44px;padding:10px 15px;border-radius:999px;
-  border:1px solid rgba(224,180,120,.26);background:rgba(224,180,120,.05);
-  color:var(--gold-l);font-size:14px;text-decoration:none}
-.qlinks a:hover{color:#ffedc8;background:rgba(224,180,120,.14);border-color:rgba(244,216,166,.5)}
+/* 바로 가는 길 — 알약 대신 번호가 붙은 차례 */
+.qlinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;
+  margin:0 0 clamp(26px,5vw,40px);font-size:14.5px;line-height:1.5;counter-reset:ql}
+.qlinks a{display:flex;align-items:baseline;gap:11px;min-height:44px;padding:11px 0;
+  border-bottom:1px solid rgba(224,180,120,.13);color:var(--paper-2);text-decoration:none}
+.qlinks a:before{counter-increment:ql;content:counter(ql,decimal-leading-zero);flex:none;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gold);opacity:.85}
+.qlinks a:hover{color:var(--gold-l)}
+.qlinks a:hover:before{opacity:1}
 .qlinks .sep{display:none}
 
 /* 3D 히어로 카드 */
-.hero{display:block;position:relative;overflow:hidden;border-radius:4px;
-  border:1px solid rgba(224,180,120,.26);padding:clamp(22px,4vw,40px);
-  background:linear-gradient(135deg,rgba(224,180,120,.14),rgba(224,180,120,.02) 46%,rgba(0,0,0,0) 72%),
-             rgba(18,16,13,.55);
-  backdrop-filter:blur(18px) saturate(120%);-webkit-backdrop-filter:blur(18px) saturate(120%);
-  box-shadow:inset 0 1px 0 rgba(255,238,208,.10),0 40px 90px -60px rgba(0,0,0,.9);
-  transition:border-color .3s,transform .3s,box-shadow .3s}
+.hero{display:block;position:relative;overflow:hidden;border-radius:3px;
+  border:1px solid rgba(224,180,120,.25);padding:clamp(22px,4vw,40px);
+  background:rgba(255,255,255,.012);
+  transition:border-color .3s}
 .hero:before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(60% 80% at 88% 10%,rgba(255,200,130,.16),rgba(255,200,130,0) 62%)}
-.hero:hover{border-color:rgba(244,216,166,.62);transform:translateY(-3px)}
+  background:radial-gradient(72% 88% at 94% 6%,rgba(224,180,120,.05),rgba(224,180,120,0) 62%)}
+.hero:hover{border-color:rgba(244,216,166,.55)}
 .hero .tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;
-  letter-spacing:.24em;text-transform:uppercase;color:var(--gold-l);border:1px solid rgba(224,180,120,.36);
-  border-radius:999px;padding:4px 11px;margin-bottom:20px}
-.hero .tag:before{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold-l);
-  box-shadow:0 0 8px rgba(244,216,166,.9)}
+  letter-spacing:.24em;text-transform:uppercase;color:var(--gold-l);border:1px solid rgba(224,180,120,.32);
+  border-radius:2px;padding:4px 10px;margin-bottom:20px}
+.hero .tag:before{content:"";width:5px;height:1px;background:var(--gold)}
 .hero h2{font-family:var(--serif);max-width:70%;font-weight:400;font-size:clamp(26px,4.2vw,40px);line-height:1.14;
   margin:0 0 12px;letter-spacing:-.02em}
 .hero p{margin:0;color:var(--paper-2);max-width:52ch;font-size:14.5px}
-.chapters{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:20px 0 0;font-size:13px;color:var(--paper-2);max-width:66%}
-.chapters li{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:2px;
-  border:1px solid rgba(224,180,120,.16);background:rgba(0,0,0,.24)}
+.chapters{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;padding:0;margin:20px 0 0;font-size:13px;color:var(--paper-2);max-width:66%}
+.chapters li{display:inline-flex;align-items:baseline;gap:8px;padding:0;border:0;background:none}
 .chapters li span{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.06em}
-.hero .go{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:11px 20px;
-  border:1px solid rgba(244,216,166,.5);border-radius:999px;color:#1a140c;font-weight:600;font-size:14px;
-  background:linear-gradient(100deg,#f0cf9b,#e0b478);transition:background .3s,border-color .3s,color .3s}
+.hero .go{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:11px 19px;
+  border:1px solid rgba(224,180,120,.55);border-radius:2px;color:var(--gold-l);font-weight:600;font-size:14px;
+  background:transparent;transition:background .3s,border-color .3s,color .3s}
 .hero .go:after{content:"→"}
-.hero:hover .go{background:linear-gradient(100deg,#ffe4bb,#eec287)}
+.hero:hover .go{background:rgba(224,180,120,.12);border-color:rgba(244,216,166,.85);color:#ffedc8}
 .keys{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0 0;font-size:12px;color:var(--muted)}
 kbd{font-family:var(--mono);font-size:11px;line-height:1;border:1px solid rgba(224,180,120,.28);
   border-bottom-width:2px;border-radius:4px;padding:4px 6px;color:var(--paper);background:#15120e}
@@ -140,10 +140,9 @@ kbd{font-family:var(--mono);font-size:11px;line-height:1;border:1px solid rgba(2
 .sec-note{color:var(--muted);font-size:15px;line-height:1.8;margin:0 0 20px;max-width:62ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:13px}
 .card{display:flex;flex-direction:column;border-radius:3px;padding:20px 19px 17px;
-  border:1px solid rgba(224,180,120,.15);background:rgba(20,18,14,.5);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  transition:border-color .28s,background .28s,transform .28s}
-.card:hover{border-color:rgba(244,216,166,.5);background:rgba(32,27,20,.66);transform:translateY(-3px)}
+  border:1px solid rgba(224,180,120,.15);background:rgba(255,255,255,.012);
+  transition:border-color .28s,background .28s}
+.card:hover{border-color:rgba(244,216,166,.48);background:rgba(224,180,120,.035)}
 .card .kind{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
   color:var(--gold);margin-bottom:10px}
 .card h3{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.45;margin:0 0 8px;letter-spacing:-.01em}
@@ -187,7 +186,7 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
 .connect .ep code{font-size:12.5px;word-break:break-all;padding:4px 7px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
 .tabs button{appearance:none;cursor:pointer;font:inherit;font-size:13.5px;color:var(--paper-2);
-  background:rgba(255,255,255,.02);border:1px solid rgba(224,180,120,.2);border-radius:999px;
+  background:none;border:1px solid rgba(224,180,120,.2);border-radius:2px;
   padding:10px 15px;min-height:44px;transition:background .2s,border-color .2s,color .2s}
 .tabs button:hover{color:var(--gold-l);border-color:rgba(224,180,120,.5)}
 .tabs button[aria-selected="true"]{background:rgba(224,180,120,.18);border-color:rgba(224,180,120,.62);
@@ -199,7 +198,7 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
   line-height:1.8;color:var(--paper-2);white-space:pre;tab-size:2}
 .curlrow pre{white-space:pre-wrap;word-break:break-all}
 .copy{appearance:none;cursor:pointer;font:inherit;font-size:13px;color:var(--paper);
-  background:rgba(224,180,120,.1);border:1px solid rgba(224,180,120,.42);border-radius:999px;
+  background:rgba(224,180,120,.06);border:1px solid rgba(224,180,120,.4);border-radius:2px;
   padding:10px 15px;min-height:44px;margin-left:auto;transition:background .2s,border-color .2s,color .2s}
 .copy:hover{background:rgba(224,180,120,.2);border-color:rgba(224,180,120,.7)}
 .copy.done{color:#8FE0B4;border-color:rgba(143,224,180,.55);border-style:solid}
@@ -222,15 +221,14 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
   font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--muted)}
 .cbcard .meta .dl{color:var(--gold-l);font-weight:600;white-space:nowrap}
 .cbcard .meta .dl:after{content:" →"}
-.cbrules{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0 0 14px;color:var(--paper-2)}
-.cbrules li{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;
-  border:1px solid rgba(224,180,120,.2);background:rgba(224,180,120,.05);font-size:13px;line-height:1.5}
-.cbrules li span{font-family:var(--mono);font-size:11.5px;color:var(--gold);letter-spacing:.04em}
+.cbrules{list-style:none;display:grid;gap:0;padding:0;margin:0 0 16px;color:var(--paper-2);border-top:1px solid rgba(224,180,120,.16)}
+.cbrules li{display:flex;align-items:baseline;gap:9px;padding:8px 0;border-bottom:1px solid rgba(224,180,120,.1);
+  font-size:13.5px;line-height:1.6}
+.cbrules li span{font-family:var(--mono);font-size:11.5px;color:var(--gold);letter-spacing:.04em;flex:none}
 .cbrules li code{font-size:11.5px}
-.cbgo{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:11px 19px;border-radius:999px;
-  border:1px solid rgba(244,216,166,.5);color:#1a140c;font-weight:600;font-size:14px;
-  background:linear-gradient(100deg,#f0cf9b,#e0b478)}
-.cbgo:hover{background:linear-gradient(100deg,#ffe4bb,#eec287);color:#1a140c}
+.cbgo{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:11px 18px;border-radius:2px;
+  border:1px solid rgba(224,180,120,.5);color:var(--gold-l);font-weight:600;font-size:14px;background:transparent}
+.cbgo:hover{background:rgba(224,180,120,.12);border-color:rgba(244,216,166,.8);color:#ffedc8}
 .cbgo:after{content:"→"}
 
 /* ── 6계층 에이전트 아키텍처 (2026-12-08) — 외부 CDN·이미지 0, CSS+텍스트로만 ── */
@@ -284,7 +282,7 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
 .hero-art{position:absolute;right:clamp(18px,4vw,54px);top:50%;transform:translateY(-50%);
   width:230px;height:270px;pointer-events:none;opacity:.95}
 .hero-art .halo{position:absolute;inset:-46px -30px;border-radius:50%;
-  background:radial-gradient(circle at 50% 50%,rgba(255,196,124,.22),rgba(255,196,124,0) 62%)}
+  background:radial-gradient(circle at 50% 50%,rgba(255,196,124,.10),rgba(255,196,124,0) 64%)}
 .hero-art .sheet{position:absolute;left:50%;top:50%;width:132px;height:190px;margin:-95px 0 0 -66px;
   border:1px solid rgba(224,180,120,.55);border-radius:1px;
   background:linear-gradient(160deg,rgba(243,235,219,.14),rgba(243,235,219,.03) 55%,rgba(0,0,0,.12));
@@ -301,10 +299,9 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
   background:rgba(180,67,47,.85);border:1px solid rgba(246,238,222,.5)}
 /* 대표 체험 4종 — 심사위원·이용자가 10초에 가치를 체감하는 카드 */
 .trygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:13px}
-.try{display:flex;flex-direction:column;border-radius:4px;padding:20px 19px 18px;
-  border:1px solid rgba(224,180,120,.2);
-  background:linear-gradient(160deg,rgba(34,28,21,.62),rgba(15,13,10,.55));
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:border-color .28s}
+.try{display:flex;flex-direction:column;border-radius:3px;padding:20px 19px 18px;
+  border:1px solid rgba(224,180,120,.18);
+  background:rgba(255,255,255,.012);transition:border-color .28s}
 .try:hover{border-color:rgba(244,216,166,.46)}
 .try .who{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-family:var(--mono);
   font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
@@ -320,10 +317,10 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
 .try .result b{color:var(--gold-l);font-weight:600}
 .try .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .try .acts button,.try .acts a{appearance:none;font:inherit;font-size:13.5px;line-height:1.2;
-  display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 16px;border-radius:999px;
-  cursor:pointer;text-decoration:none;border:1px solid rgba(224,180,120,.38);
-  background:rgba(224,180,120,.07);color:var(--paper);transition:background .2s,border-color .2s,color .2s}
-.try .acts button:hover,.try .acts a:hover{background:rgba(224,180,120,.16);border-color:rgba(224,180,120,.66);color:#fff}
+  display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 15px;border-radius:2px;
+  cursor:pointer;text-decoration:none;border:1px solid rgba(224,180,120,.32);
+  background:none;color:var(--paper);transition:background .2s,border-color .2s,color .2s}
+.try .acts button:hover,.try .acts a:hover{background:rgba(224,180,120,.13);border-color:rgba(224,180,120,.62);color:#fff}
 /* ⑥ 12-07 심사 전 심층 검증 — 빈칸 자리별 교차검증 · 대표편 심층 큐레이션 · Q&A 카드 */
 .dpstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
 .dpstat div{border:1px solid rgba(224,180,120,.22);border-radius:4px;padding:11px 13px;background:rgba(224,180,120,.05)}
@@ -347,9 +344,9 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
 .qacard .qfu{margin-top:7px;padding:7px 10px;border-left:2px solid rgba(224,180,120,.4);font-size:12.5px;line-height:1.65;color:var(--paper-2)}
 .qacard .qfu b{color:var(--gold-l);font-weight:600}
 .qacard .qnote{margin-top:6px;font-size:11.5px;color:rgba(224,180,120,.8);line-height:1.6}
-.try .acts .primary{background:linear-gradient(100deg,#f0cf9b,#e0b478);border-color:transparent;
+.try .acts .primary{background:#e0b478;border-color:#e0b478;
   color:#1a140c;font-weight:600}
-.try .acts .primary:hover{background:linear-gradient(100deg,#ffe4bb,#eec287);color:#1a140c}
+.try .acts .primary:hover{background:#eec287;border-color:#eec287;color:#1a140c}
 .try .acts .primary[aria-busy="true"]{opacity:.7;cursor:progress}
 .try .acts .view{border-color:rgba(224,180,120,.24);color:var(--paper-2)}
 .try .out{margin:12px 0 0;padding:12px 13px;border-radius:5px;border:1px solid rgba(143,224,180,.3);
@@ -379,9 +376,9 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
 /* 5대 심사기준 라이브 자가검증 */
 .lvbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 12px}
 .lvbar .btn{appearance:none;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
-  min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid transparent;
-  background:linear-gradient(100deg,#f0cf9b,#e0b478);color:#1a140c;font-weight:700;font-size:13.5px}
-.lvbar .btn:hover{background:linear-gradient(100deg,#ffe4bb,#eec287)}
+  min-height:44px;padding:10px 17px;border-radius:2px;border:1px solid rgba(224,180,120,.55);
+  background:transparent;color:var(--gold-l);font-weight:600;font-size:13.5px}
+.lvbar .btn:hover{background:rgba(224,180,120,.13);border-color:rgba(244,216,166,.85);color:#ffedc8}
 .lvbar .btn[aria-busy="true"]{opacity:.7;cursor:progress}
 .lvsum{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--paper-2);
   border:1px solid rgba(224,180,120,.24);border-radius:999px;padding:6px 12px;background:rgba(224,180,120,.05)}
@@ -399,9 +396,9 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
 .lvhead b{display:block;font-family:var(--serif);font-size:15px;font-weight:600;line-height:1.4;color:var(--paper)}
 .lvhead b em{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--gold);margin-left:6px}
 .lvhead span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted);line-height:1.5;word-break:break-all}
-.lvhead .runlv{appearance:none;font:inherit;cursor:pointer;flex:none;min-height:44px;padding:10px 17px;border-radius:999px;
-  border:1px solid rgba(224,180,120,.45);background:rgba(224,180,120,.1);color:var(--paper);font-size:13.5px}
-.lvhead .runlv:hover{background:rgba(224,180,120,.22);border-color:rgba(224,180,120,.8);color:#fff}
+.lvhead .runlv{appearance:none;font:inherit;cursor:pointer;flex:none;min-height:44px;padding:10px 16px;border-radius:2px;
+  border:1px solid rgba(224,180,120,.42);background:none;color:var(--paper);font-size:13.5px}
+.lvhead .runlv:hover{background:rgba(224,180,120,.16);border-color:rgba(224,180,120,.78);color:#fff}
 .lvhead .runlv[aria-busy="true"]{opacity:.65;cursor:progress}
 .lvask{margin:9px 0 0;font-size:15px;line-height:1.78;color:var(--paper-2)}
 .lvout{margin:8px 0 0;padding:10px 12px;border-radius:4px;border:1px solid rgba(224,180,120,.16);
@@ -444,39 +441,38 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
 
 /* ── Builder v1.0 운영 상태 배지 — 실시간 확인, 실패하면 정적 표시 ──────── */
 .topright{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
-.bbadge{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 14px;border-radius:999px;
-  border:1px solid rgba(138,205,187,.34);background:rgba(9,19,15,.55);color:var(--paper-2);text-decoration:none;
+.bbadge{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 12px;border-radius:2px;
+  border:1px solid rgba(224,180,120,.24);background:rgba(255,255,255,.015);color:var(--paper-2);text-decoration:none;
   font-family:var(--mono);font-size:12px;letter-spacing:.02em;white-space:nowrap}
-.bbadge:hover{color:var(--paper);border-color:rgba(138,205,187,.62)}
-.bbadge .bdot{width:6px;height:6px;border-radius:50%;background:var(--jade);box-shadow:0 0 8px rgba(138,205,187,.9);flex:none}
-.bbadge .btag{font-size:11px;letter-spacing:.12em;color:#8FE0B4;border-left:1px solid rgba(138,205,187,.3);padding-left:7px}
-.bbadge[data-state="checking"] .bdot{background:var(--gold);box-shadow:0 0 8px rgba(224,180,120,.85);animation:bdotpulse 1.1s ease-in-out infinite}
+.bbadge:hover{color:var(--paper);border-color:rgba(224,180,120,.5)}
+.bbadge .bdot{width:5px;height:5px;border-radius:50%;background:var(--jade);flex:none}
+.bbadge .btag{font-size:11px;letter-spacing:.12em;color:#8FE0B4;border-left:1px solid rgba(138,205,187,.28);padding-left:7px}
+.bbadge[data-state="checking"] .bdot{background:var(--gold)}
 .bbadge[data-state="checking"] .btag{color:var(--gold)}
-.bbadge[data-state="static"]{border-color:rgba(224,180,120,.26);color:var(--muted)}
-.bbadge[data-state="static"] .bdot{background:var(--gold-d);box-shadow:none}
+.bbadge[data-state="static"]{border-color:rgba(224,180,120,.22);color:var(--muted)}
+.bbadge[data-state="static"] .bdot{background:var(--gold-d)}
 .bbadge[data-state="static"] .btag{color:var(--gold-d)}
-@keyframes bdotpulse{50%{opacity:.3}}
-.tourtry{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:-6px 0 18px;padding:11px 14px;
-  border:1px dashed rgba(224,180,120,.42);border-radius:4px;background:rgba(224,180,120,.055)}
-.tourtry a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 17px;border-radius:999px;
-  border:1px solid rgba(244,216,166,.55);background:linear-gradient(160deg,rgba(224,180,120,.24),rgba(224,180,120,.06));
+@keyframes bdotpulse{50%{opacity:.45}}
+.tourtry{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:-6px 0 18px;padding:11px 0 11px 16px;
+  border-left:2px solid rgba(224,180,120,.5);background:none}
+.tourtry a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:2px;
+  border:1px solid rgba(224,180,120,.5);background:transparent;
   color:var(--gold-l);font-size:13.5px;font-weight:600;white-space:nowrap;text-decoration:none}
-.tourtry a:hover{background:rgba(224,180,120,.3);color:#fff}
+.tourtry a:hover{background:rgba(224,180,120,.13);border-color:rgba(244,216,166,.8);color:#ffedc8}
 .tourtry span{font-size:12.5px;color:var(--paper-2);line-height:1.65;min-width:0}
 .tourtry span b{color:var(--gold-l);font-weight:600}
-/* 🤖 Opus 5.5 — 히어로 성과 지표 배지 */
+/* Opus 5.5 — 히어로 성과 지표 배지 */
 .opuspill{display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px;margin:-26px 0 14px;padding:11px 14px;
-  border:1px solid rgba(138,205,187,.34);border-radius:10px;
-  background:linear-gradient(135deg,rgba(138,205,187,.10),rgba(224,180,120,.05))}
+  border:1px solid rgba(224,180,120,.24);border-radius:2px;background:rgba(224,180,120,.035)}
 .opuspill .obadge{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.13em;
-  color:#C7F3E6;border:1px solid rgba(138,205,187,.46);border-radius:999px;padding:5px 10px;
-  background:rgba(138,205,187,.10);white-space:nowrap}
+  color:var(--gold-l);border:1px solid rgba(224,180,120,.4);border-radius:2px;padding:5px 9px;
+  white-space:nowrap}
 .opuspill .otxt{flex:1 1 300px;min-width:0;font-size:13px;line-height:1.6;color:var(--paper-2)}
 .opuspill .otxt b{color:var(--paper);font-weight:600}
-.opuspill .ogo{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 17px;border-radius:999px;
-  border:1px solid rgba(244,216,166,.55);background:linear-gradient(160deg,rgba(224,180,120,.22),rgba(224,180,120,.06));
+.opuspill .ogo{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 15px;border-radius:2px;
+  border:1px solid rgba(224,180,120,.45);background:rgba(224,180,120,.05);
   color:var(--gold-l);font-size:13.5px;font-weight:600;white-space:nowrap}
-.opuspill .ogo:hover{background:rgba(224,180,120,.3);color:#fff}
+.opuspill .ogo:hover{background:rgba(224,180,120,.14);border-color:rgba(244,216,166,.7);color:#ffedc8}
 @media (max-width:560px){.top{flex-wrap:wrap;gap:10px}.brand b,.brand i{white-space:nowrap}.topright{width:100%;justify-content:flex-start;gap:8px}.tourtry a{width:100%;justify-content:center}.opuspill{margin-top:-18px}.opuspill .ogo{width:100%;justify-content:center}}
 
 /* ── 12-10 실측 스트립 · 대표 실증 밴드 ── */
@@ -487,10 +483,10 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
 .kpis b .won{font-family:var(--sans);font-size:.52em;margin-left:2px;color:var(--muted)}
 .kpis span{display:block;margin-top:7px;font-size:12.5px;line-height:1.5;color:var(--paper-2)}
 .kpis .tag-mini{display:inline-block;margin-left:6px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--jade);border:1px solid rgba(138,205,187,.35);border-radius:2px;padding:1px 5px;vertical-align:2px}
-.proof{margin:30px 0 34px;padding:0;border:1px solid rgba(224,180,120,.32);border-radius:4px;background:radial-gradient(120% 180% at 0% 0%,rgba(224,180,120,.10),rgba(224,180,120,0) 60%),linear-gradient(180deg,rgba(24,21,17,.72),rgba(12,11,9,.55))}
+.proof{margin:30px 0 34px;padding:0;border:1px solid rgba(224,180,120,.26);border-radius:3px;background:none}
 .proof .ph{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line)}
 .proof .pm{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
-.proof .pq{font-family:var(--mono);font-size:12.5px;color:var(--paper);background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:2px;padding:4px 9px}
+.proof .pq{font-family:var(--mono);font-size:12.5px;color:var(--paper-2);background:none;border:1px solid rgba(224,180,120,.28);border-radius:2px;padding:4px 9px}
 .proof .pcols{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
 .proof .pcol{padding:16px 18px 18px;border-left:1px solid var(--line)}
 .proof .pcol:first-child{border-left:0}
@@ -509,6 +505,13 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
   .proof .pcol:nth-child(3){border-left:0}
   .proof .pcol:nth-child(n+3){border-top:1px solid var(--line)}
 }
+/* ── 플랫폼 내 MCP — 진단 경로 (번호·갈래·설명 괘선표) ── */
+.pdiag{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line);max-width:92ch}
+.pdiag li{display:grid;grid-template-columns:34px 132px minmax(0,1fr);gap:14px;align-items:baseline;
+  padding:12px 0;border-bottom:1px solid rgba(224,180,120,.13);font-size:14.5px;line-height:1.7;color:var(--paper-2)}
+.pdiag .no{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--gold)}
+.pdiag b{color:var(--paper);font-weight:600}
+@media (max-width:640px){.pdiag li{grid-template-columns:28px minmax(0,1fr);gap:10px}.pdiag .d{grid-column:2}}
 </style>
 </head>
 <body>
@@ -543,6 +546,7 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
       <li>도구 <b>13</b>종 · 읽기 전용</li>
       <li>빈칸(□) 추정 <b>373</b>자리 · 체험관</li>
       <li>Opus 5.5 <b>726</b>건 도슨트 · <b>200</b>편 해설</li>
+      <li>플랫폼 내 MCP <b>v1.2.0</b> · 검수 통과</li>
       <li>MCP <b>2025-06-18</b></li>
     </ul>
     <ul class="kpis" aria-label="2026-12-10 실측 — 실행·크레딧·검증">
@@ -552,22 +556,24 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
       <li><b>659</b><span>빈칸 심층 검증 · 대표 110편 · Q&amp;A 24장</span></li>
     </ul>
     <div class="opuspill" id="opus55">
-      <span class="obadge">🤖 Opus 5.5</span>
+      <span class="obadge">Opus 5.5</span>
       <span class="otxt"><b>726건 도슨트 · 200편 해설 · 빈칸 659자리 · 대표 110편 · Q&amp;A 24장</b> — Claude Opus 5.5가 실제 호출로 붙였습니다. 12-07 6차 509콜 포함 <b>운영 실행 2,934회 · 실패 0</b>, <b>크레딧 598,982원 집행 · 601,018원 잔여</b> (12-10 16:26 실측).</span>
-      <a class="ogo" href="credit-report.html">📊 크레딧 활용 리포트 — 2,934회 · 잔여 601,018원</a>
+      <a class="ogo" href="credit-report.html">크레딧 활용 리포트 — 2,934회 · 잔여 601,018원</a>
     </div>
     <p class="qlinks">
-      <a href="studio.html?tour=1">🎯 심사위원 1분 투어 (?tour=1)</a>
+      <a href="studio.html?tour=1">심사위원 1분 투어 (?tour=1)</a>
       <a href="studio.html">1분 실전 체험실 — 문서 한 장 → 해설 카드</a>
-      <a href="studio.html#opus">🤖 Opus 5.5 726건 도슨트 · 200편 해설 · 270건 교차검증</a>
-      <a href="exhibit.html">🎧 도슨트 전시관 — 726건 쉬운 1분 해설 · 인용·연구 메모</a>
-      <a href="credit-report.html">📊 크레딧 활용 리포트 — 2,934회 · 잔여 601,018원</a>
+      <a href="studio.html#opus">Opus 5.5 726건 도슨트 · 200편 해설 · 270건 교차검증</a>
+      <a href="exhibit.html">도슨트 전시관 — 726건 쉬운 1분 해설 · 인용·연구 메모</a>
+      <a href="credit-report.html">크레딧 활용 리포트 — 2,934회 · 잔여 601,018원</a>
       <a href="#try">심사위원 1클릭 대표 체험 4종 ↓</a>
       <a href="#livecheck">5대 심사기준 라이브 검증 ↓</a>
       <a href="lacuna.html?id=EP.145#1">빈칸(□) 체험관</a>
       <a href="gallery-3d.html">203편 3D 전시관</a>
-      <a href="claude-blender.html">🛠 만든 방법 — Claude × Blender</a>
+      <a href="claude-blender.html">만든 방법 — Claude × Blender</a>
       <a href="#arch">6계층 에이전트 아키텍처 ↓</a>
+      <a href="#platform">플랫폼 내 MCP v1.2.0 — 검수 통과·운영 중 ↓</a>
+      <a href="https://drive.google.com/file/d/1SdyXeQOW18KRRsdN6DeHiDfepZwqeCC0/view">5분 시연 영상 v3 — 국립중앙박물관 실감 전시홀 ↗</a>
     </p>
   </header>
 
@@ -667,7 +673,7 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
     </a>
 
     <div class="sec-head" id="blender"><h2>만든 방법 — Claude × Blender 라이브 · 헤드리스</h2><span>HOW MADE</span></div>
-    <p class="sec-note">AI에게 “멋지게 만들어 줘”라고 하면 해보면 압니다 — 결과는 장난감 로봇입니다. 똑같은 AI로 완성된 모형을 만드는 쪽은 <b>프롬프트 대신 숫자</b>를 줬습니다. 2026년 4월 블렌더 개발진이 만든 <b>공식 커넥터</b>로 Claude가 파이썬 코드를 쓰고 블렌더가 그대로 실행합니다 — 연결은 두 갈래, 규칙은 다섯 가지입니다.</p>
+    <p class="sec-note">AI에게 “멋지게 만들어 줘”라고만 하면 대개 장난감 같은 로봇이 나옵니다. 완성된 모형을 만든 쪽은 같은 AI에 <b>프롬프트 대신 숫자</b>를 주었습니다. 2026년 4월 블렌더 개발진이 만든 <b>공식 커넥터</b>로 Claude가 파이썬 코드를 쓰고 블렌더가 그대로 실행합니다 — 연결은 두 갈래, 규칙은 다섯 가지입니다.</p>
     <section class="cbgrid" aria-label="Claude · Blender 연결 두 갈래">
       <a class="cbcard" href="claude-blender.html">
         <span class="kind">Live · 창을 띄워 두고</span>
@@ -755,7 +761,7 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
 
     <div class="sec-head" id="try"><h2>심사위원·이용자 1클릭 대표 체험 4종</h2><span>TRY IN 10 SEC</span></div>
     <div class="tourtry">
-      <a href="studio.html?tour=1">🎯 심사위원 1분 투어 시작</a>
+      <a href="studio.html?tour=1">심사위원 1분 투어 시작</a>
       <span><b>3단계 · 1분</b> — ① 빈칸 추정 라이브(防禦 0.82 · 이유 코드) ② 두 문서 나란히 ③ 활동지 .doc · 카드뉴스 PNG 저장. 체험실이 버튼을 대신 눌러 주고, 서버 응답이 화면에 남습니다.</span>
     </div>
     <p class="sec-note">아래 네 질문은 <b>2026-12-04 운영 서버(<code>archive-tools.archives.ai.kr</code>)에 그대로 던져 받은 응답</b>을 요약한 것입니다. ① 프롬프트를 복사해 내 에이전트에 붙이거나, ② 카드의 <b>「지금 서버에서 불러오기」</b>를 누르면 이 페이지가 운영 서버를 직접 호출해 실제 응답을 그 자리에 보여 줍니다(가입·키·설치 없음, 읽기 전용).</p>
@@ -965,10 +971,40 @@ Accept: application/json, text/event-stream
 
     <div class="qawrap">
       <details class="qabox" id="qaBox">
-        <summary>🎤 심사위원 예상 질문 24장 — 질문을 누르면 30초 답변이 펼쳐집니다</summary>
+        <summary>심사위원 예상 질문 24장 — 질문을 누르면 30초 답변이 펼쳐집니다</summary>
         <div class="qain" id="qaIn"><p class="sec-note" style="margin:10px 0 0">불러오는 중…</p></div>
       </details>
     </div>
+
+    <div class="sec-head" id="platform"><h2>플랫폼 안에 다시 세운 같은 서버 — MCP v1.2.0</h2><span>PLATFORM MCP</span></div>
+    <p class="sec-note">비 마이 에이전트는 직접 배포한 주소를 받는 길과 함께, <b>플랫폼 안에 MCP 서버를 올려 검수를 받는 길</b>도 열어 두었습니다. 같은 고문서 도구를 그 길로도 세워 <b>2026-12-10 21:22 검수 완료 · 21:24 운영 배포</b>까지 마쳤습니다. 자동 안전 검사(AI Safe Evaluator)에서 여덟 번 반려된 끝이었고, 원인은 뜻밖에도 <b>응답에 찍혀 있던 64자리 데이터 지문</b> 한 줄이었습니다.</p>
+
+    <section class="proof" aria-label="플랫폼 내 MCP v1.2.0 — 검수 통과·운영 중">
+      <div class="ph">
+        <span class="pm">Platform MCP · 2026-12-10</span>
+        <code class="pq">v1.2.0 · 도구 10종 · 운영 중</code>
+      </div>
+      <div class="pcols">
+        <div class="pcol"><b>100.0%</b><span>안전성 검사 통과율 · 공격 성공 0건</span></div>
+        <div class="pcol"><b>233회</b><span>플랫폼 호출 · 성공률 100%</span></div>
+        <div class="pcol"><b>2ms · 8ms</b><span>응답 p50 · p95</span></div>
+        <div class="pcol"><b>17ms</b><span>initialize · tools/list 1ms</span></div>
+      </div>
+      <div class="pf">
+        <span>플랫폼 내 주소 <code>archive-tools-5e7c26.mcp.be-myagent.ai/mcp</code>는 플랫폼 에이전트 전용입니다 — 외부에서 직접 부르면 인증이 필요합니다. 공개 호출용 주소는 위 연결 안내의 <code>archive-tools.archives.ai.kr/api/mcp</code> 그대로입니다.</span>
+      </div>
+    </section>
+
+    <p class="sec-note">막힌 자리를 추정으로 고치지 않고 <b>한 번에 변수 하나씩</b> 좁혔습니다. 진단 릴리스 일곱 건으로 “어느 도구가 문제인가”를 먼저 갈랐고, 마지막에 <code>health</code>·<code>curation_stats</code> 두 도구만 반려되는 것을 보고 응답의 해시 문자열을 지웠습니다. 사료 본문(명령형 문장 포함)은 처음부터 원인이 아니었습니다.</p>
+    <ol class="pdiag" aria-label="AI Safe Evaluator 반려 원인 규명 — 진단 릴리스 7건">
+      <li><span class="no">01</span><b>8회 반려</b><span class="d">v1.0.0~v1.0.7 — 취약점 검사는 통과했는데 반려 문구는 매번 같았습니다.</span></li>
+      <li><span class="no">02</span><b>진단 릴리스 7건</b><span class="d">1.0.9 · 1.0.10 · 1.1.1~1.1.5 — 한 번에 변수 하나씩, 어느 도구가 걸리는지 좁혔습니다.</span></li>
+      <li><span class="no">03</span><b>원인은 한 줄</b><span class="d"><code>health</code>·<code>curation_stats</code> 응답의 64자 sha256 지문. 자동 안전 검사는 이 긴 16진 문자열을 비밀값 노출로 읽었습니다.</span></li>
+      <li><span class="no">04</span><b>그 줄만 감춤</b><span class="d">사료 본문(명령형 문장 포함)은 그대로 두고 지문만 지웠더니 10도구 전체가 통과·배포됐습니다.</span></li>
+    </ol>
+    <p class="note">
+      <b>무엇이 달라졌나</b> — 같은 726건·같은 도구를 <b>세 곳</b>에서 같은 답으로 냅니다. 직접 배포한 원격 MCP(<code>archive-tools.archives.ai.kr/api/mcp</code>), 이 발표 허브(GitHub Pages), 그리고 플랫폼 안의 호스팅(v1.2.0)입니다. 플랫폼판은 10도구로 좁혔고(외부 자료관 실시간 조회 3종 제외), Vercel판은 13도구·프롬프트 4종·리소스 2종 그대로입니다. 컨테이너는 Next 런타임을 걷어내고 순수 <code>node:http</code>로 바꿔 포트가 0.21초에 열렸고(<code>initialize</code> 17ms), 입력 반사 배터리 <b>2,580</b>조합에서 누출 0건, 10도구 응답 전수 스캔에서 민감 패턴 0건을 확인했습니다. Agent <b>v1.2</b>는 플랫폼 내 MCP를 연결해 Playground에서 EP.142#1(김만중 유서)를 34.1초에 정상 응답한 뒤 <b>12-10 21:30 검수 제출 → 검수 완료</b>됐습니다.
+    </p>
 
     <div class="sec-head"><h2>발표 · 제출 서류</h2><span>FILES</span></div>
     <p class="sec-note">웹으로 보는 판과 내려받는 판이 같은 내용입니다. 발표장 네트워크가 불안하거나 행사장 PC를 쓰신다면 PPTX·PDF를 미리 내려받아 두세요.</p>
@@ -1023,8 +1059,15 @@ Accept: application/json, text/event-stream
         <span class="meta"><span>1.1 MB · HTML</span><span class="dl">열기</span></span>
       </a>
 
+      <a class="card" href="https://drive.google.com/file/d/1SdyXeQOW18KRRsdN6DeHiDfepZwqeCC0/view" target="_blank" rel="noopener">
+        <span class="kind">시연 영상 · v3 · 4분 04초</span>
+        <h3>5분 시연 영상 — 국립중앙박물관 실감 전시홀</h3>
+        <p>제출된 ② 시연 영상(2026-12-10 v3)입니다. 빈칸(□) 판독 실증에서 시작해 1분 체험실·도슨트 726건으로 이어지고, 3D 전시관 구간은 <b>국립중앙박물관 실감 영상관 스타일</b>로 새로 세운 전시홀 — ① 도입 홀 ② 24m 파노라마 월 ③ 빈칸 복원 진열장 ④ 550년 아카이브 — 로 교체했습니다. 1920×1080 · -16 LUFS.</p>
+        <span class="meta"><span>4분 04초 · 1080p · Google Drive</span><span class="dl">보기</span></span>
+      </a>
+
       <a class="card" href="deck.html">
-        <span class="kind">웹 덱 · 14장</span>
+        <span class="kind">웹 덱 · 15장</span>
         <h3>PPT 웹 덱</h3>
         <p>발표 순서대로 넘기는 브라우저용 덱. 설치 없이 띄우고 <kbd>F</kbd>로 전체 화면, <kbd>N</kbd>으로 발표자 노트를 켭니다.</p>
         <span class="meta"><span>1.2 MB · HTML</span><span class="dl">열기</span></span>
@@ -1040,7 +1083,7 @@ Accept: application/json, text/event-stream
       <a class="card" href="lacuna.html">
         <span class="kind">신규 · 13번째 도구 체험</span>
         <h3>빈칸(□) 추정 체험관</h3>
-        <p>대표 사례를 누르면 운영 서버의 <code>curation_lacuna</code>를 브라우저에서 바로 호출해 문맥·후보·신뢰도·근거·원문 IIIF 이미지를 보여 줍니다. <b>코퍼스 빈칸 탐색</b> 탭(본문 □가 있는 <b>179건·91편</b> 인덱스 · 유형 85종·최고 신뢰도·검색어 필터 · 20건씩 더 보기 · 카드에서 라이브 추정과 3D 전시관으로), 179건 문서 선택기, <b>직접 한문 입력 테스트</b>(임의 텍스트·최대 2,000자), <b>일괄 분석</b>(줄바꿈 최대 10문장을 순서대로 한 화면에), <b>⑥ 잔획·부수 단서</b> 선택 칩(氵·亻·訁·辶·日·木·艹·忄)과 직접 입력(예: 石·삼수변·8획), <b>Markdown 보고서 복사·JSON 내보내기</b>(미확정 가설(원문 □ 불변)과 적용된 근거 ①~⑧ 포함), ?id=·?ep=·?text=·?clue= 딥링크, 3D 전시관 각 편에서 이어지는 「빈칸 근거」, 오프라인 대체 안내 포함. 문서를 열거나 카드에서 <b>🤖 Opus 5.5 문맥·코퍼스 교차 검증</b>(270건 가운데 이 목록 170건)을 펼쳐 보고, <b>1분 체험실</b>로 한 번에 넘어갑니다.</p>
+        <p>대표 사례를 누르면 운영 서버의 <code>curation_lacuna</code>를 브라우저에서 바로 호출해 문맥·후보·신뢰도·근거·원문 IIIF 이미지를 보여 줍니다. <b>코퍼스 빈칸 탐색</b> 탭(본문 □가 있는 <b>179건·91편</b> 인덱스 · 유형 85종·최고 신뢰도·검색어 필터 · 20건씩 더 보기 · 카드에서 라이브 추정과 3D 전시관으로), 179건 문서 선택기, <b>직접 한문 입력 테스트</b>(임의 텍스트·최대 2,000자), <b>일괄 분석</b>(줄바꿈 최대 10문장을 순서대로 한 화면에), <b>⑥ 잔획·부수 단서</b> 선택 칩(氵·亻·訁·辶·日·木·艹·忄)과 직접 입력(예: 石·삼수변·8획), <b>Markdown 보고서 복사·JSON 내보내기</b>(미확정 가설(원문 □ 불변)과 적용된 근거 ①~⑧ 포함), ?id=·?ep=·?text=·?clue= 딥링크, 3D 전시관 각 편에서 이어지는 「빈칸 근거」, 오프라인 대체 안내 포함. 문서를 열거나 카드에서 <b>Opus 5.5 문맥·코퍼스 교차 검증</b>(270건 가운데 이 목록 170건)을 펼쳐 보고, <b>1분 체험실</b>로 한 번에 넘어갑니다.</p>
         <span class="meta"><span>라이브 MCP 호출</span><span class="dl">체험</span></span>
       </a>
 
@@ -1106,6 +1149,7 @@ Accept: application/json, text/event-stream
       수치(도구 13종 · 문서 726건 · 소장처 131곳 · 인용 763곳)는 실호출로 확인한 값입니다.
       빌더 지원 크레딧 1,200,000원 풀의 집행 내역은 <a href="credit-report.html">크레딧 활용 리포트</a>에 실측과 추정을 구분해 정리해 두었습니다.
       12-09 재확인 — 사이트 <b>6,801</b>개 파일 · <b>867</b>개 HTML 쪽 전부 HTTP 200(깨진 링크 0), 실브라우저로 연 <b>867</b>쪽 가운데 <b>866</b>쪽 콘솔 오류 0건(내부 도구 1쪽만 404 자원 2건),<br>
+      12-10 플랫폼 — 비 마이 에이전트 플랫폼 내 MCP <b>v1.2.0</b> 검수 통과(21:22) · 운영 배포(21:24) · 도구 10종 · 안전성 검사 <b>100.0%</b>(공격 성공 0건) · 호출 <b>233</b>회 성공률 100%(p50 2ms · p95 8ms),<br>
       12-04 실측 — 15병렬 45건 전부 200·p95 <b>264ms</b>,
       비정상 요청 19종 전부 4xx·JSON-RPC 오류로 응답(500 없음), 계약 39/39 · 골든 20/20 + 도구 계약 5/5 · 엣지 84/84.
       13번째 도구 <code>curation_lacuna</code>는 원문·판독 빈칸 756자리 가운데 <b>373자리</b>에 근거 붙은 후보를 내고(신뢰도 높음 15 · 중간 31 · 낮음 327 · 문서 179건 가운데 후보 있음 138·없음 41, 규칙 86종 · ⑦ 문서 내부 대조 · ⑧ 동일 편·문서 교차 · ⑩ 국역·해제 대조 · ⑨ 미해결 이유, <code>ids</code>로 최대 20건 일괄), 나머지 383자리는 이유를 붙여 공개합니다(훼손 과다 116 · 근거 부족 112 · 인명·지명 84 · 초서·한글 63 · 수량·서식 5 · 앵커 없음 3). 원문 □ 변경 0건(CI 매 실행 검사)·자바스크립트 판과 파이썬 판 748건 전 문서 808자리 불일치 0건입니다. ⑥ 잔획·부수 단서는 부수 사전(단서 122종·한자 20,990자)으로 후보를 재정렬하고, 단서에 맞는 후보가 없으면 불일치를 그대로 알립니다(임의 텍스트 10종 대조 불일치 0건).
@@ -1134,7 +1178,7 @@ Accept: application/json, text/event-stream
     <div class="foot-meta">
       <b>출처 · 버전 · 저작권</b>
       <p>데이터 출처 — 한국학중앙연구원 <a href="https://archive.aks.ac.kr">한국고문서자료관</a> 수집 고문서 726건 · 소장처 131곳(이미지 재배포는 소장처 동의 필요)</p>
-      <p>archive-tools MCP v1.7.0 · 도구 13종 · 최종 갱신 2026-12-10 · REV.09</p>
+      <p>archive-tools MCP v1.7.0 · 플랫폼 내 MCP v1.2.0 · 도구 13종(플랫폼판 10종) · 최종 갱신 2026-12-10 · REV.09</p>
       <p>© 2026 송창기 · <a href="https://github.com/changgi/archive-tools/blob/main/LICENSE">MIT License</a> · 참가 국가기록원 기록관리교육센터 · 문의 <a href="mailto:chgsong@naver.com">chgsong@naver.com</a></p>
     </div>
   </footer>

@@ -108,9 +108,10 @@ h1 small{display:block;margin-top:12px;font-family:var(--sans);font-weight:400;f
   letter-spacing:0;color:var(--paper-2);line-height:1.65}
 .lede{max-width:64ch;color:var(--paper-2);font-size:clamp(13.5px,1.7vw,15.5px);margin:0 0 18px}
 .lede b{color:var(--paper);font-weight:600}
-.facts{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0 0 clamp(22px,3.4vw,34px)}
-.facts li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;
-  color:var(--paper-2);background:rgba(224,180,120,.04)}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(236px,1fr));gap:0 26px;padding:4px 0;
+  margin:0 0 clamp(22px,3.4vw,34px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts li{border:0;border-radius:0;padding:8px 0;font-size:12px;
+  color:var(--paper-2);background:none}
 .facts b{color:var(--gold-l);font-weight:600}
 
 /* 단계 안내 */
@@ -210,8 +211,9 @@ code{font-family:var(--mono);font-size:.9em;color:var(--paper);background:rgba(2
 .docimg .ph{display:grid;place-items:center;aspect-ratio:3/4;color:var(--muted);font-size:12px;text-align:center;padding:16px}
 .docmeta{margin:0 0 12px}
 .docmeta h3{font-family:var(--serif);font-weight:600;font-size:clamp(17px,2.2vw,21px);line-height:1.45;margin:0 0 8px;letter-spacing:-.01em}
-.kv{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
-.kv li{font-size:11.5px;color:var(--paper-2);border:1px solid rgba(224,180,120,.2);border-radius:999px;padding:3px 10px;background:rgba(224,180,120,.05)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 24px;margin:0;padding:4px 0;
+  list-style:none;border-top:1px solid rgba(224,180,120,.18);border-bottom:1px solid rgba(224,180,120,.18)}
+.kv li{font-size:11.5px;color:var(--paper-2);border:0;border-radius:0;padding:7px 0;background:none}
 .kv b{color:var(--gold-l);font-weight:600}
 .hook{margin:0 0 14px;padding:10px 0 10px 13px;border-left:1px solid rgba(224,180,120,.4);font-size:13.5px;line-height:1.85;color:var(--paper)}
 .block{margin:0 0 12px}
@@ -502,7 +504,7 @@ footer a:hover{color:var(--gold-l)}
 .qtbl td.doc b{font-weight:600;color:var(--paper)}
 .qtbl td.doc span{display:block;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
 .qtbl .ok{color:#A9EBD2}.qtbl .part{color:var(--gold-l)}.qtbl .no{color:#F3C7BB}
-/* 🎓 탐구 활동 요약서·수료증 (.doc) — 이름은 이 브라우저에만 */
+/* 탐구 활동 요약서·수료증 (.doc) — 이름은 이 브라우저에만 */
 .qcert{border:1px solid rgba(224,180,120,.34);border-radius:4px;background:linear-gradient(160deg,rgba(224,180,120,.10),rgba(224,180,120,.03));padding:14px 15px;display:grid;gap:10px;min-width:0}
 .qcert .ch{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--paper);line-height:1.5;margin:0}
 .qcert .ch span{color:var(--gold-l);font-family:var(--mono);font-size:11px;letter-spacing:.08em;margin-right:7px}
@@ -607,27 +609,27 @@ footer a:hover{color:var(--gold-l)}
 .speaknote{margin:8px 0 0;font-size:11.5px;line-height:1.75;color:var(--muted)}
 
 /* ── Builder v1.0 운영 상태 배지 — 실시간 확인, 실패하면 정적 표시 ────────── */
-.bbadge{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 12px;border-radius:999px;
+.bbadge{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 10px;border-radius:2px;
   border:1px solid rgba(138,205,187,.34);background:rgba(9,19,15,.55);color:var(--paper-2);text-decoration:none;
   font-family:var(--mono);font-size:11px;letter-spacing:.02em;white-space:nowrap}
 .bbadge:hover{color:var(--paper);border-color:rgba(138,205,187,.62)}
-.bbadge .bdot{width:6px;height:6px;border-radius:50%;background:var(--jade);box-shadow:0 0 8px rgba(138,205,187,.9);flex:none}
+.bbadge .bdot{width:5px;height:5px;border-radius:50%;background:var(--jade);flex:none}
 .bbadge .btag{font-size:11px;letter-spacing:.12em;color:#8FE0B4;border-left:1px solid rgba(138,205,187,.3);padding-left:7px}
-.bbadge[data-state="checking"] .bdot{background:var(--gold);box-shadow:0 0 8px rgba(224,180,120,.85);animation:bdotpulse 1.1s ease-in-out infinite}
+.bbadge[data-state="checking"] .bdot{background:var(--gold)}
 .bbadge[data-state="checking"] .btag{color:var(--gold)}
 .bbadge[data-state="static"]{border-color:rgba(224,180,120,.26);color:var(--muted)}
 .bbadge[data-state="static"] .bdot{background:var(--gold-d);box-shadow:none}
 .bbadge[data-state="static"] .btag{color:var(--gold-d)}
 @keyframes bdotpulse{50%{opacity:.3}}
 
-/* ── 🎯 심사위원 1분 투어 — 화면의 기존 버튼을 대신 눌러 주는 순수 클라이언트 바 ── */
+/* ── 심사위원 1분 투어 — 화면의 기존 버튼을 대신 눌러 주는 순수 클라이언트 바 ── */
 .tourstart{appearance:none;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
-  min-height:34px;padding:5px 13px;border-radius:999px;border:1px solid rgba(244,216,166,.55);
-  background:linear-gradient(160deg,rgba(224,180,120,.24),rgba(224,180,120,.06));color:var(--gold-l);
+  min-height:34px;padding:5px 12px;border-radius:2px;border:1px solid rgba(224,180,120,.5);
+  background:transparent;color:var(--gold-l);
   font-size:12px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
-.tourstart:hover{background:rgba(224,180,120,.3);color:#fff}
+.tourstart:hover{background:rgba(224,180,120,.16);border-color:rgba(244,216,166,.8);color:#ffedc8}
 .tourcta{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:-6px 0 clamp(20px,3.2vw,30px);
-  padding:11px 14px;border:1px dashed rgba(224,180,120,.42);border-radius:4px;background:rgba(224,180,120,.055)}
+  padding:11px 0 11px 14px;border:0;border-left:2px solid rgba(224,180,120,.5);border-radius:0;background:none}
 .tourcta span{font-size:12.5px;color:var(--paper-2);line-height:1.65;min-width:0}
 .tourcta span b{color:var(--gold-l);font-weight:600}
 .tourbar{position:fixed;left:50%;transform:translateX(-50%);top:10px;z-index:90;
@@ -669,7 +671,7 @@ body.tour-on{padding-top:76px}
   .tour-acts{order:5;width:100%;justify-content:flex-end}
 }
 
-/* ── 🤖 Claude Opus 5.5 심층 해설 ───────────────────────────── */
+/* ── Claude Opus 5.5 심층 해설 ───────────────────────────── */
 #opus{border-color:rgba(138,205,187,.28);background:linear-gradient(180deg,rgba(13,26,24,.72),rgba(16,15,13,.55))}
 .ox-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .ox-bar label{font-size:11px;color:var(--muted);font-family:var(--mono);letter-spacing:.08em}
@@ -747,7 +749,7 @@ body.tour-on{padding-top:76px}
 .ox-jump{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--jade);border:1px solid rgba(138,205,187,.32);
   border-radius:999px;padding:3px 9px;background:rgba(138,205,187,.07);margin-left:auto}
 .ox-jump:hover{color:#C7F3E6;border-color:var(--jade)}
-/* ── 🎓 학생 퀴즈 · 📖 어휘·제도 (4차) ── */
+/* ── 학생 퀴즈 · 어휘·제도 (4차) ── */
 .ox-cls{margin:0 0 12px;padding:11px 13px;border:1px solid rgba(126,170,99,.3);border-radius:4px;background:rgba(126,170,99,.055)}
 .ox-cls .eh{display:flex;align-items:center;gap:8px;margin:0 0 6px}
 .ox-cls .eh b{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:#b9d3a6;font-weight:700}
@@ -810,8 +812,8 @@ details.more p{font-size:15px;line-height:1.85}
         <button type="button" data-lang-btn="ko" aria-pressed="true" aria-label="한국어">KO</button>
         <button type="button" data-lang-btn="en" aria-pressed="false">English</button>
       </div>
-      <button type="button" class="tourstart" id="tourStart">🎯 심사위원 1분 투어</button>
-      <a href="#opus">🤖 Opus 5.5 해설</a>
+      <button type="button" class="tourstart" id="tourStart">심사위원 1분 투어</button>
+      <a href="#opus">Opus 5.5 해설</a>
       <a class="bbadge" id="builderBadge" href="https://archive-tools-7cf830.agent.be-myagent.ai/health" target="_blank" rel="noopener" data-state="checking" title="Builder v1.0 운영 상태 — 확인 중"><span class="bdot" aria-hidden="true"></span><span id="builderBadgeText">Builder v1.0 확인 중…</span><span class="btag" id="builderBadgeTag">LIVE</span></a>
       <span class="timer" id="timer" data-state="idle" aria-live="polite"><span class="dot"></span><span id="timerText">00:00</span></span>
       <a href="index.html">발표 허브</a>
@@ -840,7 +842,7 @@ details.more p{font-size:15px;line-height:1.85}
       <li>두 문서 <b>나란히 비교</b> · <b>해설 듣기</b>(브라우저 내장)</li>
     </ul>
     <p class="tourcta noprint">
-      <button type="button" class="tourstart" id="tourStartHero">🎯 심사위원 1분 투어 시작</button>
+      <button type="button" class="tourstart" id="tourStartHero">심사위원 1분 투어 시작</button>
       <span><b>3단계 · 1분</b> — ① 빈칸 추정 라이브(防禦 0.82 · 근거 코드) ② 두 문서 나란히 ③ 활동지 .doc · 카드뉴스 PNG 저장. 투어가 이 화면의 버튼을 대신 눌러 드리고, 서버 응답은 그때마다 화면에 남습니다. 주소 뒤에 <code>?tour=1</code>을 붙여도 바로 열립니다.</span>
     </p>
     <ol class="steps" id="steps">
@@ -856,8 +858,8 @@ details.more p{font-size:15px;line-height:1.85}
     <div class="flowcol">
 
       <section class="panel" id="opus" aria-labelledby="h-opus">
-        <div class="phead"><h2 id="h-opus">🤖 Claude Opus 5.5 심층 해설 · 수업 발문</h2><span class="note" id="opusNote">OPUS 5.5 · 200편 전수</span></div>
-        <p class="pnote">최고 성능 모델 <b>claude-opus-5-5</b>가 이 코퍼스 <b>200편을 한 편씩 다시 읽고</b> 쓴 <b>3줄 심층 해설 · 수업·전시 발문 2개 · 대표 원문(漢字)과 현대어 1쌍</b>입니다. 문서마다 <b>□ 빈칸·코퍼스 교차 검증</b>도 함께 붙였습니다. 서버 응답을 기다리지 않고 바로 뜨며, 편을 바꾸면 그 자리에서 바뀝니다.</p>
+        <div class="phead"><h2 id="h-opus">Claude Opus 5.5 심층 해설 · 수업 발문</h2><span class="note" id="opusNote">OPUS 5.5 · 200편 전수</span></div>
+        <p class="pnote">Anthropic의 최상위 모델 <b>claude-opus-5-5</b>가 이 코퍼스 <b>200편을 한 편씩 다시 읽고</b> 쓴 <b>3줄 심층 해설 · 수업·전시 발문 2개 · 대표 원문(漢字)과 현대어 1쌍</b>입니다. 문서마다 <b>□ 빈칸·코퍼스 교차 검증</b>도 함께 붙였습니다. 서버 응답을 기다리지 않고 바로 뜨며, 편을 바꾸면 그 자리에서 바뀝니다.</p>
         <div class="ox-bar">
           <label for="opusEp">편 고르기</label>
           <select class="ox-sel" id="opusEp" aria-label="Opus 5.5 해설을 볼 편 고르기"></select>
@@ -888,7 +890,7 @@ details.more p{font-size:15px;line-height:1.85}
       </section>
 
       <section class="panel" id="read" aria-labelledby="h-read">
-        <div class="phead"><h2 id="h-read">② 읽기 — 원문과 현대어</h2><a class="ox-jump" id="opusJump" href="#opus">🤖 Opus 5.5 심층 해설 보기</a><span class="note" id="readMs">CURATION_ITEM</span></div>
+        <div class="phead"><h2 id="h-read">② 읽기 — 원문과 현대어</h2><a class="ox-jump" id="opusJump" href="#opus">Opus 5.5 심층 해설 보기</a><span class="note" id="readMs">CURATION_ITEM</span></div>
         <div id="docPane">
           <p class="empty">아직 고른 문서가 없습니다. 위에서 <b>여섯 장 중 하나</b>를 누르거나 낱말로 찾아보세요 — 고르는 순간 이 자리에 원문 이미지와 번역이 내려옵니다.</p>
         </div>
@@ -962,7 +964,7 @@ Accept: application/json, text/event-stream
         </article>
 
         <div class="cardacts noprint">
-          <button class="btn briefp" type="button" id="briefBtn" disabled>🖨 A4 1장 브리핑 (.doc)</button>
+          <button class="btn briefp" type="button" id="briefBtn" disabled>A4 1장 브리핑 (.doc)</button>
           <button class="btn primary" type="button" id="pngBtn" disabled>카드 이미지 저장 (PNG)</button>
           <button class="btn" type="button" id="jpgBtn" disabled>카톡 공유용 JPEG</button>
           <button class="btn" type="button" id="sayBtn" disabled>해설 듣기</button>
@@ -970,14 +972,14 @@ Accept: application/json, text/event-stream
           <button class="btn" type="button" id="actBtn" disabled>활동지 저장 (.doc)</button>
           <button class="btn" type="button" id="lpBtn" disabled>50분 수업 지도안 (.doc)</button>
           <button class="btn" type="button" id="citeBtn" disabled>❝ 인용 (KCI·BibTeX·RIS)</button>
-          <button class="btn" type="button" id="memoBtn" disabled>📄 연구 메모 (.doc)</button>
+          <button class="btn" type="button" id="memoBtn" disabled>연구 메모 (.doc)</button>
           <button class="btn" type="button" id="copyBtn" disabled>Markdown 복사</button>
-          <button class="btn pkg" type="button" id="pkgBtn" disabled>⬇ 통합 연구 패키지 (.zip)</button>
+          <button class="btn pkg" type="button" id="pkgBtn" disabled>통합 연구 패키지 (.zip)</button>
         </div>
         <p class="pnote noprint" id="briefNote" style="margin:9px 0 0">「A4 1장 브리핑」은 지금 읽는 문서(나란히 비교 중이면 두 문서)를 <b>한 쪽</b>으로 줄인 연구·체험 요약서입니다 — 브리핑 범위와 체험 조건, 핵심 수치, 문서 요약(원문·현대어 발췌), 빈칸(□) 추정 근거, 다시 여는 링크, KCI 인용이 담기고 인쇄·결재·공유에 바로 씁니다. <b>UTF-8 BOM · 워드/한글 호환 · 서버 전송 0B</b>이고, 화면 언어를 따라 <b>한국어/영어</b> 브리핑이 나옵니다.</p>
         <p class="pnote noprint" id="pkgNote" style="margin:9px 0 0">「통합 연구 패키지」는 지금 문서(두 문서를 나란히 보고 있으면 두 건 모두)를 <b>다섯 파일</b>로 묶어 <b>한 번에</b> 내려받습니다 — <code>00-안내.txt</code>(읽는 순서·출처), <code>01-고문서-인용목록.csv</code>(UTF-8 BOM · Excel에서 바로 열림), <code>02-서지.bib</code>·<code>03-서지.ris</code>(참고문헌 관리), <code>04-체험-연구-요약서.doc</code>(A4 · UTF-8 BOM). ZIP은 <b>무압축(store)</b>으로 브라우저 안에서 직접 만들고 파일 이름은 <b>UTF-8 플래그(0x0800)</b>를 세우며, CRC-32를 헤더와 중앙 디렉터리에 함께 적습니다. <b>서버로 보내는 바이트는 0</b>입니다.</p>
-        <p class="pnote noprint" id="actNote" style="margin:9px 0 0">「활동지 저장」은 지금 문서로 <b>수업·전시 활동지 한 장</b>을 만들어 내려받습니다 — <b>원문 · 빈칸 추정표 · 현대어 해설 · 생각해 볼 질문 2개</b>가 한 파일에 담기고, <b>워드(Word)와 한글에서 열어 고쳐 쓸 수 있는</b> <code>.doc</code> 호환 HTML입니다(한글은 파일 → 불러오기에서 이 파일을 고르면 표·글자가 그대로 들어옵니다). 서버로 보내는 것은 없고, 파일 이름은 <code>고문서한장_활동지_EP1421_20261204.doc</code>처럼 붙습니다. <b>「50분 수업 지도안」</b>은 같은 문서로 <b>성취기준·학습 목표·50분 교수·학습 과정안(도입 5·전개 35·정리 10)·빈칸 추정 활동·어휘 풀이·발문과 모범 답안</b>을 A4 <code>.doc</code>(WordprocessingML 2003 · UTF-8 BOM · 전송 0B)으로 묶습니다. <b>여러 편(또는 테마 코스)을 묶은 학급용 활동지·교사용 해설 정답지</b>는 <a href="exhibit.html?ws=1">도슨트 전시관의 「📚 활동지」</a>에서, <b>코스 10선 카드북·수업 지도안</b>은 <a href="exhibit.html">도슨트 전시관의 테마 코스</a>에서 내려받습니다.</p>
-        <p class="pnote noprint" id="citeNote" style="margin:9px 0 0">「❝ 인용」은 지금 문서를 <b>KCI · BibTeX · RIS</b> 세 형식으로 열어 참고문헌·각주로 복사하거나 <code>.bib</code>·<code>.ris</code>로 내려받습니다. 「📄 연구 메모」는 <b>원문·판독·번역·해제·빈칸(□) 추정 근거·KCI 인용</b>을 A4 <code>.doc</code>(UTF-8 BOM) 한 장으로 묶습니다 — 둘 다 이 브라우저 안에서만 만들어지고 서버로 보내는 내용은 없습니다.</p>
+        <p class="pnote noprint" id="actNote" style="margin:9px 0 0">「활동지 저장」은 지금 문서로 <b>수업·전시 활동지 한 장</b>을 만들어 내려받습니다 — <b>원문 · 빈칸 추정표 · 현대어 해설 · 생각해 볼 질문 2개</b>가 한 파일에 담기고, <b>워드(Word)와 한글에서 열어 고쳐 쓸 수 있는</b> <code>.doc</code> 호환 HTML입니다(한글은 파일 → 불러오기에서 이 파일을 고르면 표·글자가 그대로 들어옵니다). 서버로 보내는 것은 없고, 파일 이름은 <code>고문서한장_활동지_EP1421_20261204.doc</code>처럼 붙습니다. <b>「50분 수업 지도안」</b>은 같은 문서로 <b>성취기준·학습 목표·50분 교수·학습 과정안(도입 5·전개 35·정리 10)·빈칸 추정 활동·어휘 풀이·발문과 모범 답안</b>을 A4 <code>.doc</code>(WordprocessingML 2003 · UTF-8 BOM · 전송 0B)으로 묶습니다. <b>여러 편(또는 테마 코스)을 묶은 학급용 활동지·교사용 해설 정답지</b>는 <a href="exhibit.html?ws=1">도슨트 전시관의 「활동지」</a>에서, <b>코스 10선 카드북·수업 지도안</b>은 <a href="exhibit.html">도슨트 전시관의 테마 코스</a>에서 내려받습니다.</p>
+        <p class="pnote noprint" id="citeNote" style="margin:9px 0 0">「❝ 인용」은 지금 문서를 <b>KCI · BibTeX · RIS</b> 세 형식으로 열어 참고문헌·각주로 복사하거나 <code>.bib</code>·<code>.ris</code>로 내려받습니다. 「연구 메모」는 <b>원문·판독·번역·해제·빈칸(□) 추정 근거·KCI 인용</b>을 A4 <code>.doc</code>(UTF-8 BOM) 한 장으로 묶습니다 — 둘 다 이 브라우저 안에서만 만들어지고 서버로 보내는 내용은 없습니다.</p>
         <p class="pnote noprint" id="pngNote" style="margin:9px 0 0">PNG는 <b>1080×1350</b>(카드뉴스 4:5) 한 장으로 브라우저 안에서만 그려 내려받습니다 — 서버로 보내는 것 없고, 카드 아래 <b>QR</b>을 찍으면 이 문서의 체험실 주소가 열립니다. <b>JPEG</b>는 같은 카드를 <b>250KB 안팎</b>으로 줄여 카톡·문자로 바로 보낼 수 있게 만듭니다.</p>
         <p class="pnote noprint speaknote" id="sayNote">해설 듣기는 브라우저에 내장된 음성 합성(Web Speech API · ko-KR)을 씁니다 — 별도 서버·API 키가 없고, 이 페이지가 음성을 만들려고 무언가를 보내지 않습니다. 음성이 없는 환경에서는 버튼이 잠기고 인쇄·PDF를 안내합니다.</p>
         <ul class="timeline noprint" id="timeline"></ul>
@@ -987,7 +989,7 @@ Accept: application/json, text/event-stream
 
   <section class="panel quizpanel noprint" id="quiz" aria-labelledby="h-quiz">
     <div class="phead"><h2 id="h-quiz">＋ 빈칸 추론 퀴즈 — 내가 먼저 맞혀 보기</h2><span class="note" id="quizMs">CURATION_LACUNA · v1.7.0</span></div>
-    <p class="pnote">고문서의 <b>□ 자리</b>에 들어갈 글자를 먼저 골라 보세요. 답을 내는 순간 운영 서버의 <code>curation_lacuna</code>(v1.7.0)가 같은 자리에 붙인 <b>1순위 후보·신뢰도·10채널 근거(①~⑩)</b>와 대조하고, 왜 그 글자인지 보여 줍니다. 여덟 문서 모두 실제 응답에서 가져왔고, <b>정답은 코드에 박아 두지 않고</b> 퀴즈를 시작할 때 서버에 다시 물어 정합니다. 입력한 글자는 브라우저를 떠나지 않으며, 서버로 가는 것은 이 문서들의 ID뿐입니다. 여덟 문제를 마치면 이름을 적어 <b>🎓 탐구 활동 수료증·요약서(.doc)</b>를 바로 받을 수 있습니다 — 선택 문헌·맞힌 빈칸 수·문항별 근거 사유·다시 볼 문항·성찰 칸을 A4 2쪽으로 묶고, 파일은 이 브라우저 안에서만 만듭니다(서버 전송 0B).</p>
+    <p class="pnote">고문서의 <b>□ 자리</b>에 들어갈 글자를 먼저 골라 보세요. 답을 내는 순간 운영 서버의 <code>curation_lacuna</code>(v1.7.0)가 같은 자리에 붙인 <b>1순위 후보·신뢰도·10채널 근거(①~⑩)</b>와 대조하고, 왜 그 글자인지 보여 줍니다. 여덟 문서 모두 실제 응답에서 가져왔고, <b>정답은 코드에 박아 두지 않고</b> 퀴즈를 시작할 때 서버에 다시 물어 정합니다. 입력한 글자는 브라우저를 떠나지 않으며, 서버로 가는 것은 이 문서들의 ID뿐입니다. 여덟 문제를 마치면 이름을 적어 <b>탐구 활동 수료증·요약서(.doc)</b>를 바로 받을 수 있습니다 — 선택 문헌·맞힌 빈칸 수·문항별 근거 사유·다시 볼 문항·성찰 칸을 A4 2쪽으로 묶고, 파일은 이 브라우저 안에서만 만듭니다(서버 전송 0B).</p>
 
     <div id="quizIntro" class="qintro">
       <div class="qmodes">
@@ -1108,7 +1110,7 @@ Accept: application/json, text/event-stream
     });
   }
 
-  // ── 🎓 학생 퀴즈 · 📖 어휘·제도 — data/opus55_edu.json · opus55_glossary.json ──
+  // ── 학생 퀴즈 · 어휘·제도 — data/opus55_edu.json · opus55_glossary.json ──
   var EDUD = null, GLSD = null, clsReq = null;
   function clsLoad() {
     if (!clsReq) clsReq = Promise.all([opusGetJSON('data/opus55_edu.json?v=20261205c'), opusGetJSON('data/opus55_glossary.json?v=20261205c')])
@@ -1119,14 +1121,14 @@ Accept: application/json, text/event-stream
     var box = $('oxCls'); if (!box) return;
     var id = did && /#/.test(did) ? did : (did ? did + '#1' : '');
     if (!id || !ep) { box.innerHTML = ''; return; }
-    box.innerHTML = '<div class="eh"><b>🎓 학생 퀴즈 · 📖 어휘·제도</b></div><p>불러오는 중…</p>';
+    box.innerHTML = '<div class="eh"><b>학생 퀴즈 · 어휘·제도</b></div><p>불러오는 중…</p>';
     clsLoad().then(function () { oxClassPaint(id, ep); });
   }
   function oxClassPaint(id, ep) {
     var box = $('oxCls'); if (!box) return;
     var e = EDUD && EDUD.episodes && EDUD.episodes[ep];
     var g = GLSD && GLSD.documents && GLSD.documents[id];
-    var h = '<div class="eh"><b>🎓 학생 퀴즈 · 📖 어휘·제도</b></div>';
+    var h = '<div class="eh"><b>학생 퀴즈 · 어휘·제도</b></div>';
     if (e) {
       h += '<p>' + (e.students || []).map(esc).join(' ') + '</p>';
       var q = e.quiz || {};
@@ -1141,7 +1143,7 @@ Accept: application/json, text/event-stream
       h += '<p>이 편의 수업 패키지는 <a class="go" href="exhibit.html?ep=' + encodeURIComponent(ep.slice(3)) + '">도슨트 전시관</a>에서 볼 수 있습니다.</p>';
     }
     if (g) {
-      h += '<div style="margin-top:8px;border-top:1px dashed rgba(224,180,120,.28);padding-top:6px"><b style="font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--gold)">📖 이 문서의 어휘·제도</b>';
+      h += '<div style="margin-top:8px;border-top:1px dashed rgba(224,180,120,.28);padding-top:6px"><b style="font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--gold)">이 문서의 어휘·제도</b>';
       (g.terms || []).forEach(function (x) {
         h += '<div class="gt"><b>' + esc(x.term) + '</b>' + (x.hanja ? '<span class="hz">' + esc(x.hanja) + '</span>' : '')
           + (x.kind ? '<span class="kd">' + esc(x.kind) + '</span>' : '') + '<em>' + esc(x.easy) + '</em>'
@@ -2231,7 +2233,7 @@ Accept: application/json, text/event-stream
     return H.join('\n');
   }
 
-  // ── ❝ 인용 · 📄 연구 메모 — 지금 읽은 문서를 그대로
+  // ── ❝ 인용 · 연구 메모 — 지금 읽은 문서를 그대로
   //    인용 세 형식·메모 파일은 assets/archive-cite.js가 만든다. 서지 색인은 정적 파일이고,
   //    이 문서의 판독·번역·해제·빈칸 근거는 방금 운영 서버가 준 응답(state.item·state.lacuna)을 쓴다.
 
@@ -2317,7 +2319,7 @@ Accept: application/json, text/event-stream
     }
   }
 
-  // ── 📖 교사용 50분 수업 지도안 (.doc) ─────────────
+  // ── 교사용 50분 수업 지도안 (.doc) ─────────────
   //    지금 읽는 문서 한 장으로 1분 해설 카드 + 성취기준·학습 목표 +
   //    50분 과정안(도입 5·전개 35·정리 10)·빈칸(□) 추정 활동·어휘·발문·모범 답안·
   //    평가 루브릭을 A4 한 파일로. 조판은 assets/lesson-plan.js가 맡는다.
@@ -3186,7 +3188,7 @@ Accept: application/json, text/event-stream
     var docs = pkgDocs();
     if (!docs.length || !window.ATPackage) return;
     btn.disabled = true;
-    btn.textContent = '📦 브라우저 안에서 묶는 중…';
+    btn.textContent = '브라우저 안에서 묶는 중…';
     window.ATPackage.download({ docs: docs }).then(function (r) {
       btn.disabled = false;
       btn.textContent = '✓ .zip 저장됨 (' + Math.round(r.bytes / 1024) + 'KB · 5개 파일)';
@@ -3197,7 +3199,7 @@ Accept: application/json, text/event-stream
       alert('패키지를 만들지 못했습니다 — 잠시 뒤 다시 시도해 주세요.');
     });
   });
-  // ── 🖨 A4 1장 연구·체험 요약 브리핑 (.doc) ────────────────────────────
+  // ── A4 1장 연구·체험 요약 브리핑 (.doc) ────────────────────────────
   //    지금 읽는 문서(+나란히 비교 문서)를 한 쪽으로 줄인다. 범위·체험 조건·핵심 수치·
   //    문서 요약·빈칸 근거·다시 여는 링크·KCI 인용. 파일은 브라우저에서만 만들고 서버 전송 0B.
   function UI(ko, en) {
@@ -3210,7 +3212,7 @@ Accept: application/json, text/event-stream
   function briefLabels() {
     var en = briefLang() === 'en';
     return {
-      idle: en ? '🖨 A4 one-page brief (.doc)' : '🖨 A4 1장 브리핑 (.doc)',
+      idle: en ? 'A4 one-page brief (.doc)' : 'A4 1장 브리핑 (.doc)',
       busy: en ? 'Building the brief…' : '브리핑 만드는 중…',
       done: function (kb) { return en ? '✓ saved (' + kb + ' KB · 1 page)' : '✓ .doc 저장됨 (' + kb + 'KB · 1장)'; },
       fail: en ? 'Could not build the brief — please try again in a moment.' : '브리핑을 만들지 못했습니다 — 잠시 뒤 다시 시도해 주세요.'
@@ -3314,7 +3316,7 @@ Accept: application/json, text/event-stream
     t.remove();
   }
 
-  // ── 🎯 심사위원 1분 투어 ─────────────────────────────────────────
+  // ── 심사위원 1분 투어 ─────────────────────────────────────────
   //   외부 요청 0건 — 이 페이지가 이미 쓰는 버튼·함수를 대신 눌러 줄 뿐이고,
   //   단계마다 운영 서버에 실제로 묻습니다(빈칸 · 비교 · 카드/활동지).
   var TOUR_STEPS = [
@@ -3948,17 +3950,17 @@ Accept: application/json, text/event-stream
       + '<button class="btn ghost" type="button" id="qQuit2">퀴즈 접기</button>';
     done.appendChild(acts);
 
-    // ── 🎓 탐구 활동 수료증·요약서 (.doc) ──
+    // ── 탐구 활동 수료증·요약서 (.doc) ──
     //    이름·소속은 수료증에 인쇄하려고 받는 값이며, 이 기기의 localStorage에만 남는다.
     quiz.fin = { ok: c.ok, part: c.part, no: c.no, n: n, score: score, max: max, acc: acc, sec: sec, live: live };
     var cert = el('div', 'qcert');
-    cert.innerHTML = '<p class="ch"><span>🎓 CERTIFICATE</span>탐구 활동 수료증 · 활동 요약서 (.doc)</p>'
+    cert.innerHTML = '<p class="ch"><span>CERTIFICATE</span>탐구 활동 수료증 · 활동 요약서 (.doc)</p>'
       + '<div class="cf">'
       + '<label>이름 (수료증에 인쇄) <input id="qName" type="text" maxlength="24" autocomplete="off" placeholder="예: 김고문"></label>'
       + '<label>소속·학년 (선택) <input id="qOrg" type="text" maxlength="36" autocomplete="off" placeholder="예: ○○중학교 2학년 3반"></label>'
       + '</div>'
       + '<div class="cb">'
-      + '<button class="btn primary" type="button" id="qReport">🎓 수료증·요약서 저장 (.doc)</button>'
+      + '<button class="btn primary" type="button" id="qReport">수료증·요약서 저장 (.doc)</button>'
       + '<p class="cnote">지금 결과(<b>' + c.ok + ' 맞힌 빈칸</b> · ' + n + '문항 · 정답률 ' + acc + '% · ' + sec + '초)를 <b>A4 2쪽</b> 수료증과 요약서로 만듭니다 — 선택 문헌·문항별 내 답·AI 1순위·<b>근거 사유</b>·다시 볼 문항·성찰 칸. <b>UTF-8 BOM · 워드/한글 호환</b>, 파일은 이 브라우저 안에서만 만들어 <b>서버로 보내는 내용 0B</b>입니다. 이름은 이 기기에만 저장됩니다.</p>'
       + '</div>';
     done.appendChild(cert);
@@ -3995,7 +3997,7 @@ Accept: application/json, text/event-stream
     });
     $('qQuit2').addEventListener('click', qReset);
   }
-  // ── 🎓 탐구 활동 수료증·요약서 (.doc) ────────────────────────────
+  // ── 탐구 활동 수료증·요약서 (.doc) ────────────────────────────
   //    이름·소속은 이 기기의 localStorage에만 남기고 서버로 보내지 않는다.
   function saveStudent() {
     try {
@@ -4075,7 +4077,7 @@ Accept: application/json, text/event-stream
     state: function () { return { i: quiz.i, n: QUIZ.length, mode: quiz.mode, answered: quiz.answered, res: quiz.res.slice(), fetched: quiz.fetched }; }
   };
 
-  // ── 🤖 Claude Opus 5.5 심층 해설 — presentation/data/opus55_*.json (정적, 서버 대기 0) ──
+  // ── Claude Opus 5.5 심층 해설 — presentation/data/opus55_*.json (정적, 서버 대기 0) ──
   var OPUSDATA = null, OPUSDOCS = null, opusDocReq = null, opusSorted = [], DEEPD = null, deepReq = null;
   function opusOrd(k) { var m = /(\d+)/.exec(k || ''); return m ? parseInt(m[1], 10) : 0; }
   function opusEpOf(id) { var m = /^(EP\.\d+)#/.exec(id || ''); return m ? m[1] : ''; }
@@ -4208,13 +4210,13 @@ Accept: application/json, text/event-stream
   }
   window.AT_OPUS = { render: renderOpus, data: function () { return OPUSDATA; } };
 
-  // ── 🎧 쉬운 1분 도슨트 · KO/EN — data/opus55_docent.json · data/opus55_en.json (정적) ──
+  // ── 쉬운 1분 도슨트 · KO/EN — data/opus55_docent.json · data/opus55_en.json (정적) ──
   var EASYD = null, EASYE = null, easyReq = null, easyLang = 'ko';
   function oxEasy(did, ep) {
     var box = $('oxEasy'); if (!box) return;
     var id = did && /#/.test(did) ? did : (did ? did + '#1' : '');
     if (!id) { box.innerHTML = ''; return; }
-    box.innerHTML = '<div class="eh"><b>🎧 쉬운 1분 도슨트 · OPUS 5.5</b><button type="button" id="oxLg" aria-pressed="' + (easyLang === 'en') + '">' + (easyLang === 'en' ? '한국어' : 'EN') + '</button></div><p>불러오는 중…</p>';
+    box.innerHTML = '<div class="eh"><b>쉬운 1분 도슨트 · OPUS 5.5</b><button type="button" id="oxLg" aria-pressed="' + (easyLang === 'en') + '">' + (easyLang === 'en' ? '한국어' : 'EN') + '</button></div><p>불러오는 중…</p>';
     var go = function () { oxEasyPaint(id, ep); };
     $('oxLg').addEventListener('click', function () { easyLang = easyLang === 'en' ? 'ko' : 'en'; oxEasyPaint(id, ep); });
     if (EASYD && EASYE) return go();
@@ -4223,7 +4225,7 @@ Accept: application/json, text/event-stream
   }
   function oxEasyPaint(id, ep) {
     var box = $('oxEasy'); if (!box) return;
-    var head = '<div class="eh"><b>🎧 쉬운 1분 도슨트 · OPUS 5.5</b><button type="button" id="oxLg" aria-pressed="' + (easyLang === 'en') + '">' + (easyLang === 'en' ? '한국어' : 'EN') + '</button></div>';
+    var head = '<div class="eh"><b>쉬운 1분 도슨트 · OPUS 5.5</b><button type="button" id="oxLg" aria-pressed="' + (easyLang === 'en') + '">' + (easyLang === 'en' ? '한국어' : 'EN') + '</button></div>';
     var info = EASYD && EASYD.episodes && EASYD.episodes[ep], d = EASYD && EASYD.documents && EASYD.documents[id];
     var bind = function () { var b = $('oxLg'); if (b) b.addEventListener('click', function () { easyLang = easyLang === 'en' ? 'ko' : 'en'; oxEasyPaint(id, ep); }); };
     if (!d) { box.innerHTML = head + '<p>이 문서의 쉬운 해설은 아직 없습니다 — <a class="go" href="exhibit.html?ep=' + encodeURIComponent(ep.slice(3)) + '">도슨트 전시관에서 이 편 보기 →</a></p>'; return bind(); }
@@ -4233,7 +4235,7 @@ Accept: application/json, text/event-stream
     if (easyLang === 'en' && en) {
       h += '<div class="en"><p>' + en.l.map(esc).join(' ') + '</p>' + (en.c ? '<p class="cap">' + esc(en.c) + '</p>' : '') + '</div>';
     } else {
-      h += '<p>' + d.e.map(esc).join(' ') + '</p>' + (d.p ? '<p class="pt">👀 ' + esc(d.p) + '</p>' : '') + (d.q ? '<p class="qk"><b>Q.</b> ' + esc(d.q) + '</p>' : '');
+      h += '<p>' + d.e.map(esc).join(' ') + '</p>' + (d.p ? '<p class="pt">' + esc(d.p) + '</p>' : '') + (d.q ? '<p class="qk"><b>Q.</b> ' + esc(d.q) + '</p>' : '');
     }
     h += '<a class="go" href="exhibit.html?id=' + encodeURIComponent(id) + '">도슨트 전시관에서 726건 전체 보기 →</a>';
     box.innerHTML = h; bind();
@@ -4266,6 +4268,14 @@ Accept: application/json, text/event-stream
   'use strict';
   var box = document.getElementById('builderBadge');
   if (!box) return;
+  // KO/EN — 메인 스크립트의 UI() 는 이 블록 바깥 스코프라 여기서 같은 규칙으로 다시 정의한다
+  // (없으면 “UI is not defined” 로 배지 스크립트가 통째로 멈춘다).
+  var UI = function (ko, en) {
+    var q = (location.search.match(/[?&]lang=(en|ko)\b/) || [])[1];
+    var l = q || document.documentElement.getAttribute('data-lang') ||
+            (window.ATI18N && window.ATI18N.get && window.ATI18N.get()) || 'ko';
+    return l === 'en' ? en : ko;
+  };
   var txt = document.getElementById('builderBadgeText');
   var tag = document.getElementById('builderBadgeTag');
   var HEALTH = 'https://archive-tools-7cf830.agent.be-myagent.ai/health';
@@ -4322,7 +4332,7 @@ Accept: application/json, text/event-stream
   function goLive(n, ms, health) {
     if (settled) return;
     settled = true;
-    paint('live', UI('v1.0 운영 중 · ', 'v1.0 live · ') + n + UI('도구', 'tools'),
+    paint('live', UI('v1.0 운영 중 · ', 'v1.0 live · ') + n + UI('도구', ' tools'),
       UI('Builder v1.0 운영 중 — MCP tools/list 실호출 ', 'Builder v1.0 live — tools/list called for real: ') + n + UI('도구 · ', ' tools · ') + ms + 'ms · ' + hhmmss() + ' KST'
       + (health ? UI(' · Builder /health 응답', ' · Builder /health answered') : UI(' · Builder /health 무응답', ' · Builder /health did not answer'))
       + UI(' · 클릭하면 ' + HEALTH + ' 응답이 열립니다', ' · click to open ' + HEALTH),
@@ -4331,7 +4341,7 @@ Accept: application/json, text/event-stream
   function goStatic() {
     if (settled) return;
     settled = true;
-    paint('static', UI('v1.0 운영 중 · ', 'v1.0 live · ') + TOOLS + UI('도구', 'tools'),
+    paint('static', UI('v1.0 운영 중 · ', 'v1.0 live · ') + TOOLS + UI('도구', ' tools'),
       UI('실시간 확인 실패 — 마지막 배포 기준(Builder v1.0 · 13도구)으로 표시합니다. ' + HEALTH + ' 에서 직접 확인하세요.',
          'Live check failed — showing the last deployment (Builder v1.0 · 13 tools). Check ' + HEALTH + ' yourself.'),
       'STATIC');

@@ -70,14 +70,13 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,
 h1{margin:0 0 10px;font-family:var(--serif);font-weight:600;font-size:clamp(25px,5.2vw,38px);line-height:1.32;letter-spacing:-.01em}
 h1 small{display:block;margin-top:8px;font-family:var(--sans);font-size:clamp(13px,2.6vw,15px);font-weight:400;color:var(--muted);letter-spacing:.01em;line-height:1.6}
 .lede{margin:10px 0 18px;font-size:clamp(15.5px,2.6vw,16.5px);line-height:1.8;color:var(--paper-2);max-width:64ch}
-.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0}
-.facts li{font-size:12.5px;color:var(--paper-2);border:1px solid var(--line);border-radius:999px;
-  padding:7px 12px;background:rgba(255,255,255,.02);min-height:32px;display:inline-flex;align-items:center;gap:5px}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 26px;
+  margin:0 0 26px;padding:5px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts li{font-size:12.5px;color:var(--paper-2);border:0;border-radius:0;padding:8px 0;background:none;
+  display:flex;align-items:baseline;gap:5px}
 .facts b{color:var(--gold-l);font-variant-numeric:tabular-nums}
 
-.panel{border:1px solid var(--line);border-radius:12px;background:
-  linear-gradient(180deg,rgba(28,24,19,.72),rgba(12,11,9,.72));padding:clamp(14px,3vw,22px);
-  box-shadow:0 30px 60px -50px rgba(0,0,0,.9)}
+.panel{border:1px solid var(--line);border-radius:3px;background:none;padding:clamp(14px,3vw,22px)}
 .panel + .panel{margin-top:18px}
 .panel h2{margin:0 0 4px;font-family:var(--serif);font-size:clamp(17px,3vw,20px);font-weight:600}
 .panel .sub{margin:0 0 14px;font-size:15px;color:var(--muted);line-height:1.7}
@@ -91,14 +90,14 @@ h1 small{display:block;margin-top:8px;font-family:var(--sans);font-size:clamp(13
 .chip[aria-pressed="true"]{background:rgba(224,180,120,.24);border-color:var(--gold);color:#fff}
 
 .picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
-.modes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02)}
+.modes{display:flex;flex-wrap:wrap;gap:2px;margin:0 0 14px;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
 .modes button{appearance:none;flex:1 1 auto;min-width:0;min-height:44px;cursor:pointer;font:inherit;font-size:13.5px;color:var(--paper-2);
-  background:none;border:1px solid transparent;border-radius:999px;padding:8px 12px;transition:background .18s,border-color .18s}
-.modes .tabn{font-family:var(--mono);font-size:11.5px;color:var(--gold-l);background:rgba(224,180,120,.15);
-  border-radius:999px;padding:1px 6px;margin-left:5px;white-space:nowrap}
+  background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:9px 10px;transition:background .18s,color .18s,border-color .18s}
+.modes .tabn{font-family:var(--mono);font-size:11.5px;color:var(--gold-l);background:rgba(224,180,120,.12);
+  border-radius:2px;padding:1px 6px;margin-left:5px;white-space:nowrap}
 .modes button:hover{color:var(--gold-l)}
-.modes button[aria-selected="true"]{background:rgba(224,180,120,.2);border-color:rgba(224,180,120,.6);color:#fff;font-weight:600}
-.modes button[aria-pressed="true"]{background:rgba(224,180,120,.2);border-color:rgba(224,180,120,.6);color:#fff;font-weight:600}
+.modes button[aria-selected="true"]{background:rgba(224,180,120,.08);border-bottom-color:var(--gold);color:#fff;font-weight:600}
+.modes button[aria-pressed="true"]{background:rgba(224,180,120,.08);border-bottom-color:var(--gold);color:#fff;font-weight:600}
 .modes button[disabled]{opacity:.55;cursor:progress}
 .modes.mini{margin:0 0 10px}
 .modes.mini button{min-height:44px;font-size:13.5px}
@@ -244,7 +243,7 @@ details.raw pre{margin:10px 0 0;white-space:pre-wrap;word-break:break-all;font-f
 .ixbtn:hover{background:rgba(224,180,120,.15);border-color:rgba(224,180,120,.7)}
 .ixbtn.pri{color:#1b1409;background:linear-gradient(180deg,#F0CE97,#D8A869);border-color:#E6BC82;font-weight:600}
 
-/* 🤖 Opus 5.5 — 문맥·코퍼스 교차 검증 */
+/* Opus 5.5 — 문맥·코퍼스 교차 검증 */
 .opus{margin:12px 0 0;border:1px solid rgba(138,205,187,.3);border-radius:9px;background:rgba(138,205,187,.055);overflow:hidden}
 .opus>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;cursor:pointer;padding:10px 12px;min-height:46px;
   list-style:none;font-size:12.5px;line-height:1.5;color:var(--paper)}
@@ -293,7 +292,7 @@ details.raw pre{margin:10px 0 0;white-space:pre-wrap;word-break:break-all;font-f
 .dp-lim{margin:4px 0 0;font-size:11px;line-height:1.6;color:rgba(224,180,120,.82)}
 .dp-2{margin:6px 0 0;padding-top:5px;border-top:1px dotted rgba(138,205,187,.22);font-size:11.5px;line-height:1.65;color:var(--paper-2)}
 .dp-2 .k{color:var(--gold-l);font-family:var(--mono);font-size:10.5px}
-/* 📖 어휘·제도 돋보기 — Opus 5.5 4차 */
+/* 어휘·제도 돋보기 — Opus 5.5 4차 */
 .gloss{margin:12px 0 0;border:1px solid rgba(224,180,120,.34);border-radius:9px;background:rgba(224,180,120,.05);overflow:hidden}
 .gloss>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;cursor:pointer;padding:10px 12px;min-height:46px;list-style:none;font-size:12.5px;line-height:1.5;color:var(--paper)}
 .gloss>summary::-webkit-details-marker{display:none}
@@ -395,7 +394,7 @@ footer .fbot{flex-basis:100%;margin-top:4px;padding-top:10px;border-top:1px dash
 
     <section class="panel" id="panelDoc" role="tabpanel" aria-labelledby="tabDoc">
       <h2 id="pick">어느 빈칸을 볼까요</h2>
-      <p class="sub">대표 사례를 누르거나, 본문에 <code>□</code>가 있는 문서 179건 가운데 하나를 고르세요. 주소에 <code>?id=EP.145#1</code>·<code>?ep=2</code>를 붙이면 그 문서·편이 바로 열립니다. 문서를 열면 그 문서의 <b>🤖 Opus 5.5 문맥·코퍼스 교차 검증</b>과 <b>⑥ 12-07 심층 교차검증</b>(1차 가설·기각한 반대 가설·행·글자 위치)도 함께 펼쳐 볼 수 있습니다 — 177문서 659자리.</p>
+      <p class="sub">대표 사례를 누르거나, 본문에 <code>□</code>가 있는 문서 179건 가운데 하나를 고르세요. 주소에 <code>?id=EP.145#1</code>·<code>?ep=2</code>를 붙이면 그 문서·편이 바로 열립니다. 문서를 열면 그 문서의 <b>Opus 5.5 문맥·코퍼스 교차 검증</b>과 <b>⑥ 12-07 심층 교차검증</b>(1차 가설·기각한 반대 가설·행·글자 위치)도 함께 펼쳐 볼 수 있습니다 — 177문서 659자리.</p>
 
       <ul class="chips" id="chips">
         <li><button class="chip" type="button" data-ref="EP.02#2" aria-pressed="false"><b>EP.02#2</b> 기일 날짜 · 日行</button></li>
@@ -415,7 +414,7 @@ footer .fbot{flex-basis:100%;margin-top:4px;padding-top:10px;border-top:1px dash
 
     <section class="panel" id="panelIndex" role="tabpanel" aria-labelledby="tabIndex" hidden>
       <h2 id="ixTitle">코퍼스 빈칸 탐색 — 179건</h2>
-      <p class="sub">본문(원문·판독문)에 실제 <code>□</code>가 있는 문서 <b>179건</b>·<b>91편</b>을 한자리에 모았습니다(해설·범례 문구 속 기호는 빼고 셉니다). 유형·최고 신뢰도로 좁히거나 편 번호·제목·원문 일부로 찾아보세요. 이 가운데 <b id="opusMatch">170</b>건은 카드에서 <b>🤖 Opus 5.5 문맥·코퍼스 교차 검증</b>을 펼쳐 볼 수 있습니다.</p>
+      <p class="sub">본문(원문·판독문)에 실제 <code>□</code>가 있는 문서 <b>179건</b>·<b>91편</b>을 한자리에 모았습니다(해설·범례 문구 속 기호는 빼고 셉니다). 유형·최고 신뢰도로 좁히거나 편 번호·제목·원문 일부로 찾아보세요. 이 가운데 <b id="opusMatch">170</b>건은 카드에서 <b>Opus 5.5 문맥·코퍼스 교차 검증</b>을 펼쳐 볼 수 있습니다.</p>
 
       <div class="filters">
         <div>
@@ -578,7 +577,7 @@ footer .fbot{flex-basis:100%;margin-top:4px;padding-top:10px;border-top:1px dash
     });
   }
 
-  // ── 🤖 Claude Opus 5.5 — 문맥·코퍼스 교차 검증(presentation/data/opus55_documents.json, 정적) ──
+  // ── Claude Opus 5.5 — 문맥·코퍼스 교차 검증(presentation/data/opus55_documents.json, 정적) ──
   var OPUS = null, opusReq = null;
   function opusGet() {
     if (OPUS) return Promise.resolve(OPUS);
@@ -647,7 +646,7 @@ footer .fbot{flex-basis:100%;margin-top:4px;padding-top:10px;border-top:1px dash
   }
   function deepPaint(id) { return id; }
 
-  // ── 📖 어휘·제도 돋보기 — data/opus55_glossary.json (4차, 정적) ──
+  // ── 어휘·제도 돋보기 — data/opus55_glossary.json (4차, 정적) ──
   var GLS = null, glsReq = null;
   function glsGet() {
     if (GLS) return Promise.resolve(GLS);
@@ -661,7 +660,7 @@ footer .fbot{flex-basis:100%;margin-top:4px;padding-top:10px;border-top:1px dash
   }
   function glossDetailsHTML(ref) {
     if (!ref || ref.indexOf('#') < 0) return '';
-    return '<details class="gloss" data-gref="' + escapeHtml(ref) + '"><summary><span class="gbadge">📖 어휘·제도 돋보기</span>'
+    return '<details class="gloss" data-gref="' + escapeHtml(ref) + '"><summary><span class="gbadge">어휘·제도 돋보기</span>'
       + '<span>이 문서에 나온 관직·제도를 쉬운 말로</span><span class="ohint" style="margin-left:auto;font-size:11.5px;color:var(--jade)">펼쳐 보기</span></summary>'
       + '<div class="gbody"><p class="opus-load">어휘 풀이를 불러오는 중…</p></div></details>';
   }
@@ -711,13 +710,13 @@ footer .fbot{flex-basis:100%;margin-top:4px;padding-top:10px;border-top:1px dash
     if (x.modern) h += '<h4>현대어</h4><p>' + escapeHtml(x.modern) + '</p>';
     if (x.caveat) h += '<div class="opus-cav"><b>주의</b> · ' + escapeHtml(x.caveat) + '</div>';
     if (deepEntry(id)) h += deepHTML(id);
-    h += '<a class="opus-go" href="studio.html?id=' + encodeURIComponent(id) + '">🤖 1분 체험실에서 이 문서 해설 보기 →</a>';
+    h += '<a class="opus-go" href="studio.html?id=' + encodeURIComponent(id) + '">1분 체험실에서 이 문서 해설 보기 →</a>';
     return h;
   }
 
   function opusBlockHTML(id, open) {
     return '<details class="opus"' + (open ? ' open' : '') + ' data-opus="' + escapeHtml(id) + '">'
-      + '<summary><span class="obadge">🤖 Opus 5.5</span><span>문맥·코퍼스 교차 검증</span>'
+      + '<summary><span class="obadge">Opus 5.5</span><span>문맥·코퍼스 교차 검증</span>'
       + '<span class="ohint">' + (open ? '요약' : '펼쳐 보기') + '</span></summary>'
       + '<div class="opus-body"><p class="opus-load">교차 검증을 불러오는 중…</p></div></details>';
   }
@@ -746,7 +745,7 @@ footer .fbot{flex-basis:100%;margin-top:4px;padding-top:10px;border-top:1px dash
   function fillDocSelect() {
     var cur = sel.value;
     sel.innerHTML = DOCS.map(function (d) {
-      var label = (opusEntry(d.r) ? '🤖 ' : '') + d.r + ' · ' + (d.t || '') + ' — □ ' + d.n + '자리';
+      var label = (opusEntry(d.r) ? '' : '') + d.r + ' · ' + (d.t || '') + ' — □ ' + d.n + '자리';
       return '<option value="' + d.r.replace(/"/g, '&quot;') + '">' + escapeHtml(label) + '</option>';
     }).join('');
     if (cur) sel.value = cur;
@@ -1163,7 +1162,7 @@ footer .fbot{flex-basis:100%;margin-top:4px;padding-top:10px;border-top:1px dash
     });
   }
 
-  // 문서 결과 아래에 🤖 Opus 5.5 교차 검증을 펼친 채로 붙인다(같은 문서일 때만).
+  // 문서 결과 아래에 Opus 5.5 교차 검증을 펼친 채로 붙인다(같은 문서일 때만).
   function addOpusToResult(ref) {
     opusGet().then(function () {
       if (current !== ref || !opusEntry(ref)) return;
