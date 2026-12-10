@@ -416,7 +416,7 @@ export async function runHarness({
     if (name === 'curation_episode') return { tool: name, state: '해당 없음', note: '편 정보 없음(번호 전 기획 예시)' };
     if (name === 'curation_people') return { tool: name, state: '해당 없음', note: '문서에 인물 이름 없음' };
     if (name === 'curation_lacuna') return { tool: name, state: '해당 없음', note: '□(빈칸) 없음' };
-    if (name === 'health') return { tool: name, state: '사용', note: `v${HARNESS_VERSION} · 기본 도구 ${table.length}종` };
+    if (name === 'health') return { tool: name, state: '사용', note: `하네스 v${HARNESS_VERSION} · 기본 도구 ${table.length}종` };
     return { tool: name, state: '해당 없음', note: '' };
   });
   used.add('health');
