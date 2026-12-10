@@ -68,7 +68,7 @@ DOCS = {
         "meta": [
             ("팀 이름", "창기창기 (참가자 송창기 · 개인)", "자료 기준일", f"2026-{BV['date']}"),
             ("접수번호", "0381", "운영 엔드포인트", f"https://{BUILDER_HOST}/agent/v1/run"),
-            ("제출 마감", "2026-12-11(금) 15:00", "문서 번호", "ATC-MCP-2026-02 · REV.08"),
+            ("제출 마감", "2026-12-12(토) 15:00 (1일 연장)", "문서 번호", "ATC-MCP-2026-02 · REV.09"),
         ],
         "header_left": "「고문서 한 장」 — 2026 비 마이 에이전트 기획(제안)서",
         "header_right": "기획(제안)서",
@@ -83,17 +83,17 @@ DOCS = {
         "cover_kind": "title",
         "kicker": "2026 비 마이 에이전트(Be My Agent) 공모전",
         "kicker_right": "증빙·설명 자료",
-        "cover_stats": [("726", "판독·번역 문서"), ("668,064", "새로 쓴 한국어(자)"), ("13", "새로 만든 MCP 도구")],
+        "cover_stats": [("726", "판독·번역 문서"), ("668,064", "새로 쓴 한국어(자)"), ("13", "새로 만든 MCP 도구"), ("2,934", "실행 · 실패 0")],
         "cover_contents": [
             ("1", "한눈에 — 이 문서가 답하는 네 가지"),
             ("2", "외부 데이터 — 쓴 것과 새로 만든 것"),
             ("3", "외부 코드·도구·서비스 사용 내역"),
             ("4", "우리가 만든 것의 라이선스"),
             ("5", "기존 작품 — 공고 이전에 이미 있던 것"),
-            ("6", "이번에 새로 구현·개선한 부분 (66커밋)"),
+            ("6", "이번에 새로 구현·개선한 부분"),
             ("7", "무엇이 '기존'이고 무엇이 '개선'인가"),
             ("8", "재현·확인 절차 · 자주 받는 질문"),
-            ("9", "최종 실측 (2026-12-02 운영 기준)"),
+            ("9", "최종 실측 (2026-12-02 · 12-10 운영 기준)"),
             ("10", "문의 · 제출 전 최종 점검표"),
         ],
     },
@@ -187,7 +187,7 @@ def stats_cards(spec: str, sty, avail):
     return KeepTogether([Spacer(1, 4), t, Spacer(1, 10)])
 
 
-def parse_table(lines, sty, avail):
+def parse_table(lines, sty, avail, cols=None):
     rows, aligns = [], None
     for ln in lines:
         if re.match(r"^\|[\s:\-|]+\|$", ln.strip()):
@@ -228,6 +228,9 @@ def parse_table(lines, sty, avail):
     spare = max(0.0, avail - sum(need))
     totw = sum(weight) or 1
     widths = [need[i] + spare * weight[i] / totw for i in range(ncol)]
+    if cols and len(cols) == ncol:
+        tot = float(sum(cols)) or 1.0
+        widths = [avail * c / tot for c in cols]
     t = Table([header] + grid, colWidths=widths, repeatRows=1)
     style = [
         ("BACKGROUND", (0, 0), (-1, 0), BEIGE),          # 머리행 — 한지색 띠
@@ -369,7 +372,7 @@ def build(md_path, cfg, out_path):
         if m:
             cover = m.group(1)
             continue
-        if re.match(r"^<!--\s*(cols|tint)\b.*-->\s*$", ln):
+        if re.match(r"^<!--\s*tint\b.*-->\s*$", ln):
             continue
         body_lines.append(ln)
     body_lines = _fold_directives(body_lines)
@@ -392,6 +395,7 @@ def build(md_path, cfg, out_path):
                 break
 
     story = []
+    cols_spec = None      # 바로 다음 표의 열 비율(<!-- cols 26 74 -->)
     pending = []          # 제목 블록 — 다음 덩이와 함께 놓는다
 
     def emit(f, stay=False):
@@ -435,6 +439,15 @@ def build(md_path, cfg, out_path):
             emit(Spacer(1, 6))
             i = j + 1
             continue
+        mcols = re.match(r"^<!--\s*cols\s+([\d\s]+?)\s*-->$", s)
+        if mcols:
+            cols_spec = [int(x) for x in mcols.group(1).split()]
+            i += 1
+            continue
+        if s in ("<!-- break -->", "<!-- pagebreak -->"):
+            story.append(PageBreak())
+            i += 1
+            continue
         m = re.match(r"^<!--\s*stats:\s*(.+?)\s*-->$", s)
         if m:
             cards = stats_cards(m.group(1), sty, AVAIL)
@@ -458,7 +471,8 @@ def build(md_path, cfg, out_path):
             while j < len(body_lines) and body_lines[j].strip().startswith("|"):
                 block.append(body_lines[j].strip())
                 j += 1
-            t = parse_table(block, sty, AVAIL)
+            t = parse_table(block, sty, AVAIL, cols=cols_spec)
+            cols_spec = None
             if t is not None:
                 # 큰 표는 통째로 묶지 않는다 — 쪽 끝에서 표가 통째로 밀려 빈 반 쪽이 생기는 것을 막고,
                 # 머리행을 반복해(repeatRows) 다음 쪽에서 이어지게 한다.
@@ -468,6 +482,8 @@ def build(md_path, cfg, out_path):
                     h = 0.0   # KeepTogether로 감싼 작은 표 — 그대로 묶어 놓는다
                 if h > 150:
                     if pending:
+                        # 표 앞 라벨(**기대 결과** 등)이 쪽 끝에 홀로 남지 않게 — 45mm 미만이면 함께 넘긴다
+                        story.append(CondPageBreak(45 * mm))
                         story.extend(pending)
                         pending.clear()
                     story.append(Spacer(1, 2))
@@ -501,7 +517,7 @@ def build(md_path, cfg, out_path):
                 ]))
                 block.keepWithNext = 1
                 if not pending:
-                    story.append(CondPageBreak(120))   # 제목이 쪽 끝에 홀로 남지 않게
+                    story.append(CondPageBreak(190))   # 제목이 쪽 끝에 홀로 남지 않게 (인용·표까지 함께)
                 emit(Spacer(1, 14), stay=True)
                 emit(block, stay=True)
                 emit(Spacer(1, 4), stay=True)

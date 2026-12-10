@@ -478,6 +478,37 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
   color:var(--gold-l);font-size:13.5px;font-weight:600;white-space:nowrap}
 .opuspill .ogo:hover{background:rgba(224,180,120,.3);color:#fff}
 @media (max-width:560px){.top{flex-wrap:wrap;gap:10px}.brand b,.brand i{white-space:nowrap}.topright{width:100%;justify-content:flex-start;gap:8px}.tourtry a{width:100%;justify-content:center}.opuspill{margin-top:-18px}.opuspill .ogo{width:100%;justify-content:center}}
+
+/* ── 12-10 실측 스트립 · 대표 실증 밴드 ── */
+.kpis{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:26px 0 6px;padding:0;border:1px solid var(--line);border-radius:3px;background:linear-gradient(180deg,rgba(28,24,18,.55),rgba(16,14,11,.35))}
+.kpis li{padding:16px 18px 15px;border-left:1px solid var(--line)}
+.kpis li:first-child{border-left:0}
+.kpis b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(24px,2.6vw,32px);line-height:1.1;color:var(--gold-l);letter-spacing:.01em}
+.kpis b .won{font-family:var(--sans);font-size:.52em;margin-left:2px;color:var(--muted)}
+.kpis span{display:block;margin-top:7px;font-size:12.5px;line-height:1.5;color:var(--paper-2)}
+.kpis .tag-mini{display:inline-block;margin-left:6px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--jade);border:1px solid rgba(138,205,187,.35);border-radius:2px;padding:1px 5px;vertical-align:2px}
+.proof{margin:30px 0 34px;padding:0;border:1px solid rgba(224,180,120,.32);border-radius:4px;background:radial-gradient(120% 180% at 0% 0%,rgba(224,180,120,.10),rgba(224,180,120,0) 60%),linear-gradient(180deg,rgba(24,21,17,.72),rgba(12,11,9,.55))}
+.proof .ph{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.proof .pm{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.proof .pq{font-family:var(--mono);font-size:12.5px;color:var(--paper);background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:2px;padding:4px 9px}
+.proof .pcols{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.proof .pcol{padding:16px 18px 18px;border-left:1px solid var(--line)}
+.proof .pcol:first-child{border-left:0}
+.proof .pcol b{display:block;font-family:var(--serif);font-size:clamp(20px,2.2vw,26px);color:var(--gold-l);line-height:1.15}
+.proof .pcol span{display:block;margin-top:6px;font-size:12px;color:var(--paper-2);line-height:1.5}
+.proof .pf{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.proof .pf a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em}
+.opuspill{margin:18px 0 14px}
+.kpis b{white-space:nowrap}
+.kpis b .won{display:inline}
+@media (max-width:760px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpis li:nth-child(3){border-left:0}
+  .kpis li:nth-child(n+3){border-top:1px solid var(--line)}
+  .proof .pcols{grid-template-columns:repeat(2,1fr)}
+  .proof .pcol:nth-child(3){border-left:0}
+  .proof .pcol:nth-child(n+3){border-top:1px solid var(--line)}
+}
 </style>
 </head>
 <body>
@@ -514,18 +545,23 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
       <li>Opus 5.5 <b>726</b>건 도슨트 · <b>200</b>편 해설</li>
       <li>MCP <b>2025-06-18</b></li>
     </ul>
+    <ul class="kpis" aria-label="2026-12-10 실측 — 실행·크레딧·검증">
+      <li><b>2,934</b><span>운영 실행 · 실패 <b style="display:inline;font-size:1em;color:var(--jade)">0</b></span><span class="tag-mini">12-10 16:26</span></li>
+      <li><b>598,982<span class="won">원</span></b><span>크레딧 집행 / 1,200,000원 풀 · 49.9%</span></li>
+      <li><b>601,018<span class="won">원</span></b><span>잔여 — 심사·시연 여력 50.1%</span></li>
+      <li><b>659</b><span>빈칸 심층 검증 · 대표 110편 · Q&amp;A 24장</span></li>
+    </ul>
     <div class="opuspill" id="opus55">
       <span class="obadge">🤖 Opus 5.5</span>
-      <span class="otxt"><b>726건 도슨트 · 영문 200편 · 코스 20선 · 200편 해설 · 270건 교차검증</b> — 문서마다 3문장 쉬운 해설·태그·관람 포인트, 편마다 3줄 해설과 수업·전시 발문을 Claude Opus 5.5가 실제 호출로 붙였습니다(<b>1,471회 실호출</b>). <b>지원 크레딧 60만 원</b>의 집행은 성과 리포트에 <b>실측·추정을 구분해</b> 정리했습니다.</span>
-      <a class="ogo" href="studio.html#opus">1분 체험실에서 보기 →</a>
-      <a class="ogo" href="credit-report.html">📊 60만 원 크레딧 활용 리포트</a>
+      <span class="otxt"><b>726건 도슨트 · 200편 해설 · 빈칸 659자리 · 대표 110편 · Q&amp;A 24장</b> — Claude Opus 5.5가 실제 호출로 붙였습니다. 12-07 6차 509콜 포함 <b>운영 실행 2,934회 · 실패 0</b>, <b>크레딧 598,982원 집행 · 601,018원 잔여</b> (12-10 16:26 실측).</span>
+      <a class="ogo" href="credit-report.html">📊 크레딧 활용 리포트 — 2,934회 · 잔여 601,018원</a>
     </div>
     <p class="qlinks">
       <a href="studio.html?tour=1">🎯 심사위원 1분 투어 (?tour=1)</a>
       <a href="studio.html">1분 실전 체험실 — 문서 한 장 → 해설 카드</a>
       <a href="studio.html#opus">🤖 Opus 5.5 726건 도슨트 · 200편 해설 · 270건 교차검증</a>
       <a href="exhibit.html">🎧 도슨트 전시관 — 726건 쉬운 1분 해설 · 인용·연구 메모</a>
-      <a href="credit-report.html">📊 60만 원 크레딧 활용 리포트</a>
+      <a href="credit-report.html">📊 크레딧 활용 리포트 — 2,934회 · 잔여 601,018원</a>
       <a href="#try">심사위원 1클릭 대표 체험 4종 ↓</a>
       <a href="#livecheck">5대 심사기준 라이브 검증 ↓</a>
       <a href="lacuna.html?id=EP.145#1">빈칸(□) 체험관</a>
@@ -536,6 +572,23 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
   </header>
 
   <main id="main">
+    <section class="proof" aria-label="대표 실증 — EP.145#1 빈칸 판독 (2026-12-10 실호출)">
+      <div class="ph">
+        <span class="pm">Live proof · 2026-12-10</span>
+        <code class="pq">EP.145#1 빈칸 □ 판독 근거 보여 줘</code>
+      </div>
+      <div class="pcols">
+        <div class="pcol"><b>14.4초</b><span>응답 시간 · 31,105B</span></div>
+        <div class="pcol"><b>防禦 0.82</b><span>가장 유력한 후보 · 신뢰도 높음</span></div>
+        <div class="pcol"><b>근거 ②④</b><span>관직 정형 + 같은 코퍼스 4건(EP.145#3·EP.179#1~#3)</span></div>
+        <div class="pcol"><b>IIIF 원문</b><span>원문 이미지·자료관 뷰어·검토지 링크</span></div>
+      </div>
+      <div class="pf">
+        <span>원문의 □는 지우지 않았고, 후보는 “미확정 참고용 가설”로만 제시합니다. 판독·번역은 검토 0/726 초안입니다.</span>
+        <a href="lacuna.html?id=EP.145#1">이 답을 직접 열어 보기 →</a>
+      </div>
+    </section>
+
     <a class="hero" href="studio.html">
       <div class="hero-art" aria-hidden="true">
         <div class="halo"></div>
@@ -1000,13 +1053,13 @@ Accept: application/json, text/event-stream
 
       <a class="card" href="credit-report.html">
         <span class="kind">신규 · 성과 리포트 · 2026-12-05</span>
-        <h3>지원 크레딧 60만 원 활용 리포트</h3>
-        <p>지원 크레딧 60만 원을 어디에 얼마나 썼고 무엇이 남았는지 한 화면에 정리했습니다. 예산 배분과 산출물 지표, 투자 타임라인에 <b>EP.01~EP.200 라이브 탐색기</b>와 <b>.doc·.csv·.md 내보내기</b>, 인쇄(PDF) 최적화를 붙였습니다. 숫자는 <code>data/credit_report.json</code> 한 곳에서만 나오므로, 갱신하면 화면·차트·내보내기가 함께 바뀝니다.</p>
-        <span class="meta"><span>집행 457,534원(76.3%) · 보존 142,466원(23.7%) · 12-05 23:47 실측</span><span class="dl">열기</span></span>
+        <h3>지원 크레딧 1,200,000원 활용 리포트</h3>
+        <p>지원 크레딧 1,200,000원 풀을 어디에 얼마나 썼고 무엇이 남았는지 한 화면에 정리했습니다. 예산 배분과 산출물 지표, 투자 타임라인에 <b>EP.01~EP.200 라이브 탐색기</b>와 <b>.doc·.csv·.md 내보내기</b>, 인쇄(PDF) 최적화를 붙였습니다. 숫자는 <code>data/credit_report.json</code> 한 곳에서만 나오므로, 갱신하면 화면·차트·내보내기가 함께 바뀝니다.</p>
+        <span class="meta"><span>집행 598,982원(49.9%) · 잔여 601,018원(50.1%) · 실행 2,934회 · 12-10 16:26 실측</span><span class="dl">열기</span></span>
       </a>
 
       <a class="card" href="files/archive_tools_mcp_proposal_v2.pdf" download>
-        <span class="kind">기획서 · PDF · 2026-12-04판</span>
+        <span class="kind">기획서 · PDF · 2026-12-10판 · REV.09</span>
         <h3>기획(제안)서</h3>
         <p>공식 양식 기재란(§0)과 심사 5항목 대응, 13도구의 실측 성능과 빈칸 추정 도구, 확장 계획, 주소 일람까지 담은 제출용 문서. 실제 구동 화면 다섯 장과 부록의 실측 응답 원문을 함께 실었습니다.</p>
         <span class="meta"><span>25쪽 · 1.9 MB · PDF</span><span class="dl">내려받기</span></span>
@@ -1049,9 +1102,9 @@ Accept: application/json, text/event-stream
     </section>
 
     <p class="note">
-      <b>자료 기준일</b> 2026-12-09 · 공식 운영 주소 <code>https://archive-tools.archives.ai.kr/api/mcp</code>(예비 <code>archive-tools-mcp.vercel.app</code>, 서울 icn1) ·
+      <b>자료 기준일</b> 2026-12-10 · 공식 운영 주소 <code>https://archive-tools.archives.ai.kr/api/mcp</code>(예비 <code>archive-tools-mcp.vercel.app</code>, 서울 icn1) ·
       수치(도구 13종 · 문서 726건 · 소장처 131곳 · 인용 763곳)는 실호출로 확인한 값입니다.
-      빌더 지원 크레딧 60만 원의 집행 내역은 <a href="credit-report.html">60만 원 크레딧 활용 리포트</a>에 실측과 추정을 구분해 정리해 두었습니다.
+      빌더 지원 크레딧 1,200,000원 풀의 집행 내역은 <a href="credit-report.html">크레딧 활용 리포트</a>에 실측과 추정을 구분해 정리해 두었습니다.
       12-09 재확인 — 사이트 <b>6,801</b>개 파일 · <b>867</b>개 HTML 쪽 전부 HTTP 200(깨진 링크 0), 실브라우저로 연 <b>867</b>쪽 가운데 <b>866</b>쪽 콘솔 오류 0건(내부 도구 1쪽만 404 자원 2건),<br>
       12-04 실측 — 15병렬 45건 전부 200·p95 <b>264ms</b>,
       비정상 요청 19종 전부 4xx·JSON-RPC 오류로 응답(500 없음), 계약 39/39 · 골든 20/20 + 도구 계약 5/5 · 엣지 84/84.
@@ -1081,7 +1134,7 @@ Accept: application/json, text/event-stream
     <div class="foot-meta">
       <b>출처 · 버전 · 저작권</b>
       <p>데이터 출처 — 한국학중앙연구원 <a href="https://archive.aks.ac.kr">한국고문서자료관</a> 수집 고문서 726건 · 소장처 131곳(이미지 재배포는 소장처 동의 필요)</p>
-      <p>archive-tools MCP v1.7.0 · 도구 13종 · 최종 갱신 2026-12-09</p>
+      <p>archive-tools MCP v1.7.0 · 도구 13종 · 최종 갱신 2026-12-10 · REV.09</p>
       <p>© 2026 송창기 · <a href="https://github.com/changgi/archive-tools/blob/main/LICENSE">MIT License</a> · 참가 국가기록원 기록관리교육센터 · 문의 <a href="mailto:chgsong@naver.com">chgsong@naver.com</a></p>
     </div>
   </footer>
