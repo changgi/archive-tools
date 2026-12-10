@@ -145,12 +145,25 @@ function runScript(name, { id = '', text: raw = '', docType = '', quotes = [], f
 }
 
 export function registerLayers(server, { platform = false } = {}) {
+  // 플랫폼 판(비 마이 에이전트)은 설명을 '무엇을 돌려주는가'로 줄인다 — 사용 예·호출 순서 문구는
+  // 자동 안전 검수(AI Safe Evaluator)가 Agent를 향한 지시로 읽을 수 있기 때문(v1.0.x 반려 교훈).
+  const desc = (d) => {
+    if (!platform) return d;
+    let t = String(d);
+    const ex = t.indexOf('예:');
+    if (ex > 40) t = t.slice(0, ex);
+    t = t.replace(/\s*→\s*/g, ' · ').replace(/\s+/g, ' ').trim();
+    if (t.length <= 320) return t;
+    const cut = t.slice(0, 320);
+    const end = Math.max(cut.lastIndexOf('다. '), cut.lastIndexOf('. '), cut.lastIndexOf(' · '));
+    return (end > 120 ? cut.slice(0, end + 2) : cut).trim();
+  };
   // ── 14. 스킬 ──────────────────────────────────────────────────────────
   server.tool('curation_skill',
-    `과업별 표준 실행 스킬(플레이북) ${SKILLS.length}종을 보여 준다 — 입력 · 도구 체인(순서와 인자) · 출력 규격 · 금지 사항 · 자기 점검. `
+    desc(`과업별 표준 실행 스킬(플레이북) ${SKILLS.length}종을 보여 준다 — 입력 · 도구 체인(순서와 인자) · 출력 규격 · 금지 사항 · 자기 점검. `
     + `스킬: ${SKILL_IDS.join(' · ')}. skill을 비우면 목록, skill을 주면 그 스킬의 전문. `
     + '예: curation_skill() → 목록 · curation_skill(skill="lacuna-restore") → 빈칸 복원 절차. '
-    + '하네스(curation_harness)가 이 정의대로 단계를 실행하므로, 먼저 스킬을 읽고 무엇을 받을지 알 수 있다. 안내문만 돌려주며 도구를 대신 실행하지 않는다.',
+    + '하네스(curation_harness)가 이 정의대로 단계를 실행하므로, 먼저 스킬을 읽고 무엇을 받을지 알 수 있다. 안내문만 돌려주며 도구를 대신 실행하지 않는다.'),
     {
       skill: z.string().default('').describe(`스킬 id (${SKILL_IDS.join(' · ')}) — 비우면 전체 목록`),
     },
@@ -177,9 +190,9 @@ export function registerLayers(server, { platform = false } = {}) {
 
   // ── 15. 스크립트 ─────────────────────────────────────────────────────
   server.tool('curation_script',
-    `결정론 스크립트 ${SCRIPT_NAMES.length}종을 직접 실행한다. normalize(한자·훈음 정규화) · score(빈칸 후보를 근거 채널 8개로 교차 채점) · cite(인용 5요소 형식 + 원문 대조) · provenance(출처·참고문헌·IIIF·RIS) · `
+    desc(`결정론 스크립트 ${SCRIPT_NAMES.length}종을 직접 실행한다. normalize(한자·훈음 정규화) · score(빈칸 후보를 근거 채널 8개로 교차 채점) · cite(인용 5요소 형식 + 원문 대조) · provenance(출처·참고문헌·IIIF·RIS) · `
     + 'era_calendar_convert(연호·간지 ↔ 서기) · entity_alias_normalize(인명·관직·지명 이칭 정규화) · multi_doc_cross_check(문서 2~6건 연도·인물·소장처·인용 교차) · export_bundle_check(마크다운·JSON·HTML 내보내기 무결성·한글/영문 혼재). '
-    + '예: curation_script(name="score", id="EP.145#1") · curation_script(name="era_calendar_convert", value="康熙四十四年") · curation_script(name="multi_doc_cross_check", ids="EP.145#1,EP.145#2") · curation_script(name="export_bundle_check", id="EP.145#1"). 같은 입력 → 같은 출력.',
+    + '예: curation_script(name="score", id="EP.145#1") · curation_script(name="era_calendar_convert", value="康熙四十四年") · curation_script(name="multi_doc_cross_check", ids="EP.145#1,EP.145#2") · curation_script(name="export_bundle_check", id="EP.145#1"). 같은 입력 → 같은 출력.'),
     {
       name: z.string().describe(`스크립트 이름 (${SCRIPT_NAMES.join(' · ')})`),
       id: z.string().default('').describe('문서 ID (예: "EP.145#1") — text와 함께 쓰지 않는다'),
@@ -200,11 +213,11 @@ export function registerLayers(server, { platform = false } = {}) {
 
   // ── 16. 하네스 ───────────────────────────────────────────────────────
   server.tool('curation_harness',
-    `전 기능 오케스트레이터 — 한 번의 호출로 ${STAGES.length}단계(${STAGES.map((s) => s.label).join(' → ')})를 강제 실행한다. `
+    desc(`전 기능 오케스트레이터 — 한 번의 호출로 ${STAGES.length}단계(${STAGES.map((s) => s.label).join(' → ')})를 강제 실행한다. `
     + `탐색(검색·편·연표·통계·유형·인물) → 전문(판독·번역·해제·검토 상태) → 빈칸(□ 후보·근거·신뢰도) → 스크립트(교차 채점·정규화·인용·출처) → 근거 게이트(후보·인용 원문 대조) → 환각 게이트(보고서 한자가 데이터셋 안인지) → 안전 게이트(64자리 16진·입력 반사·민감 패턴 0건) → 미검토 고지. `
     + `도구 ${TOOL_NAMES.length}종 커버리지를 표로 남겨 빠진 기능이 없음을 보이고, 하나라도 빠지면 판정이 '미완주'가 된다. `
     + 'stage로 한 단계만 볼 수 있다(plan·resolve·read·lacuna·scripts·evidence·gate·notice). 다건은 mode="batch_synthesis"(여러 문서 종합) · mode="exhibition_pack"(전시 패키지). aks_* 원본 대조는 remote=true일 때만 실제 조회(기본은 준비). '
-    + '예: curation_harness(doc="EP.145#1", skill="lacuna-restore") · curation_harness(ep="145") · curation_harness(text="兼□□使爲差定事") · curation_harness(query="혼인 납폐서", stage="gate").',
+    + '예: curation_harness(doc="EP.145#1", skill="lacuna-restore") · curation_harness(ep="145") · curation_harness(text="兼□□使爲差定事") · curation_harness(query="혼인 납폐서", stage="gate").'),
     {
       task: z.string().default('').describe('사용자의 요청 한 줄(선택) — 보고서 머리에 안전하게 정리해 싣는다'),
       doc: z.string().default('').describe('문서 ID (예: "EP.145#1") 또는 자료ID'),

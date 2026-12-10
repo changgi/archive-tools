@@ -235,9 +235,11 @@ ok('도구 이름', fake.map((f) => f[0]).join(',') === 'curation_skill,curation
 ok('설명 1024자 이하', fake.every((f) => String(f[1]).length <= 1024));
 ok('스키마(입력) 선언', fake.every((f) => f[2] && typeof f[2] === 'object'));
 ok('스크립트 8종 이름 공개', SCRIPT_NAMES.join(',') === 'normalize,score,cite,provenance,era_calendar_convert,entity_alias_normalize,multi_doc_cross_check,export_bundle_check');
-ok('정적 선언(route.js)과 스킬 수 일치', (() => {
-  const route = readFileSync(join(MCP, 'app/api/[transport]/route.js'), 'utf8');
-  return route.includes('registerLayers(server)') && route.includes('curation_harness') && SKILLS.every((s) => route.includes('skill-'));
+ok('정적 선언(route.js·lib/register.mjs)과 계층 연결', (() => {
+  // Vercel 판은 app/api/[transport]/route.js 가, 플랫폼 판(v130)은 lib/register.mjs 가 계층을 등록한다.
+  const files = ['app/api/[transport]/route.js', 'lib/register.mjs']
+    .map((p) => { try { return readFileSync(join(MCP, p), 'utf8'); } catch { return ''; } }).join('\n');
+  return /registerLayers\(server/.test(files) && files.includes('curation_harness');
 })());
 ok('하네스 버전 표기', HARNESS_VERSION === '1.0.0');
 

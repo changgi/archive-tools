@@ -29,7 +29,7 @@ export const maxDuration = 60;
 export const preferredRegion = 'icn1'; // 국내 공공 사이트(archive.aks.ac.kr) 접근 — 해외 IP 차단 회피가 아니라 정상 접근을 위한 고정
 export const dynamic = 'force-dynamic';
 
-const VERSION = '1.3.0';
+const VERSION = '1.3.1';
 const C = DATA.counts;
 
 // ── 입력 다듬기 ────────────────────────────────────────────────────────
