@@ -748,7 +748,7 @@ function panoramaCanvas(crops, texts) {
 function revealCanvas(stage) {
   var W = 1024, H = 400, c = cv(W, H), g = c.getContext('2d');
   g.clearRect(0, 0, W, H);
-  g.fillStyle = 'rgba(6,6,6,.62)'; g.fillRect(0, 0, W, H);
+  g.fillStyle = 'rgba(8,7,6,.80)'; g.fillRect(0, 0, W, H);
   g.strokeStyle = 'rgba(201,164,90,.5)'; g.lineWidth = 3; g.strokeRect(6, 6, W - 12, H - 12);
   g.textAlign = 'center';
   g.fillStyle = 'rgba(212,200,178,.8)'; g.font = '500 26px ' + FONT_SANS;
@@ -771,12 +771,12 @@ function revealCanvas(stage) {
   g.fillStyle = '#c9a45a'; g.font = '600 24px ' + FONT_SANS;
   var note = stage === 0 ? '① 원문 — 훼손되어 2자가 비어 있다'
     : (stage === 1 ? '② AI 1순위 防禦 · 신뢰도 0.82 (높음)' : '③ 근거 4채널 · 판정은 유보 (사람 대조 전)');
-  g.fillText(note, 40, 300);
+  g.fillText(note, 40, 296);
   g.fillStyle = 'rgba(190,178,156,.72)'; g.font = '400 21px ' + FONT_SANS;
-  g.fillText(stage === 2 ? '2순위 節制 0.503 · 3순위 察理 0.465' : '관직 정형 · 코퍼스 교차 · 같은 편 대조', 40, 336);
+  g.fillText(stage === 2 ? '2순위 節制 0.503 · 3순위 察理 0.465' : '관직 정형 · 코퍼스 교차 · 같은 편 대조', 40, 332);
   var bw = W - 80, bh = 6;
-  g.fillStyle = 'rgba(241,231,211,.14)'; g.fillRect(40, 352, bw, bh);
-  g.fillStyle = '#e4c183'; g.fillRect(40, 352, bw * (stage === 0 ? 0.12 : (stage === 1 ? 0.82 : 0.5)), bh);
+  g.fillStyle = 'rgba(241,231,211,.14)'; g.fillRect(40, 348, bw, bh);
+  g.fillStyle = '#e4c183'; g.fillRect(40, 348, bw * (stage === 0 ? 0.12 : (stage === 1 ? 0.82 : 0.5)), bh);
   return c;
 }
 
@@ -1887,7 +1887,7 @@ var state = {
 };
 var TOURS = [
   { pos: [0, 1.62, 30.4], look: [0, 3.6, 23.5], name: '도입 홀' },
-  { pos: [0, 1.72, 15.6], look: [0, 4.0, 6.5], name: '실감 파노라마' },
+  { pos: [0, 1.72, 16.6], look: [0, 4.2, 6.5], name: '실감 파노라마' },
   { pos: [0, 1.62, -2.6], look: [0, 1.85, -7.0], name: '빈칸 복원' },
   { pos: [0, 1.72, -19.6], look: [0, 3.3, -43.6], name: '기록의 아카이브' }
 ];
