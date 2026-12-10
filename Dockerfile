@@ -1,7 +1,8 @@
 # archive-tools MCP 서버 — 비 마이 에이전트 「MCP Server 배포」(Git 소스 빌드)용 컨테이너.
 #
 # · 전송: MCP Streamable HTTP (플랫폼 요건) · 경로 /mcp · 포트 8000 (8080 불가)
-# · 도구: 10종 (curation_* 9 · health) — 정의는 mcp/lib/register.mjs 한 곳에만 있다.
+# · 도구: 13종 (curation_* 9 · health · curation_skill · curation_script · curation_harness)
+#   — 정의는 mcp/lib/register.mjs, 계층 3종은 mcp/harness·mcp/skills·mcp/scripts/ops 에 있다.
 #
 # v1.0.8(2026-12-10) — 콘솔에 「제공 도구 0개」로 잡히던 원인(첫 응답 지연) 대응.
 #   · Next 런타임을 컨테이너에서 걷어냈다 — `next build`·`node server.js` 대신 순수 node:http(server.mjs).
@@ -27,6 +28,9 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY mcp/package.json ./package.json
 COPY mcp/server.mjs ./server.mjs
 COPY mcp/lib ./lib
+COPY mcp/harness ./harness
+COPY mcp/skills ./skills
+COPY mcp/scripts/ops ./scripts/ops
 COPY mcp/app/mcp/mcp-tools.snapshot.mjs ./app/mcp/mcp-tools.snapshot.mjs
 COPY mcp/data ./data
 RUN chown -R node:node /app
