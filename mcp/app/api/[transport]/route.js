@@ -12,7 +12,7 @@ import {
   searchDocs, findDoc, docRef, episodeByKey, episodeOf, docsOfEpisode, linksOf,
   peopleSearch, timelineDocs, quotesSearch, glossaryLookup, examplesOfType,
 } from '../../../lib/core.js';
-import { text, clamp, cut, oneLine, excerpt } from '../../../lib/text.js';
+import { text, clamp, cut, oneLine, excerpt, neutralize, neutralizeRes } from '../../../lib/text.js';
 import {
   buildCorpus, buildCitationCorpus, buildTermPools, lacunaToolText, lacunaPositions, isLegend, BOXES,
 } from '../../../lib/lacuna.js';
@@ -293,6 +293,19 @@ const RESOURCE_METHODOLOGY = () => [
   '- `(?)`가 붙은 자리는 판독자도 확신하지 못한 글자다 — 후보를 그대로 확정하지 않는다.',
 ].join('\n');
 
+// 도구 인자도 같은 규칙으로 정제한다 — 악성 문구가 응답으로 되돌아 나가는 경로를 미리 끊는다.
+// 지시 문구가 섞인 문자열은 통째로 중립 표기로 바꿔, 그 조각이 검색 결과·안내문에 다시 찍히지 않게 한다.
+const cleanArgs = (v) => {
+  if (typeof v === 'string') return neutralize(v) === v ? v : '[정제된 입력]';
+  if (Array.isArray(v)) return v.map(cleanArgs);
+  if (v && typeof v === 'object') {
+    const out = {};
+    for (const [k, val] of Object.entries(v)) out[k] = cleanArgs(val);
+    return out;
+  }
+  return v;
+};
+
 const handler = createMcpHandler(
   (server) => {
     const _tool = server.tool.bind(server);
@@ -301,7 +314,10 @@ const handler = createMcpHandler(
       'curation_timeline', 'curation_quotes', 'doc_type', 'curation_lacuna', 'curation_stats', 'health']);
     server.tool = (name, desc, schema, cb) => _tool(name, desc.slice(0, 1024), schema, {
       title: name, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: !STATIC.has(name),
-    }, async (args) => clamp(await cb(args)));
+    // 인자와 응답 양쪽에서 외부 텍스트를 정제한다 — 호출자가 보낸 값·외부 페이지에 섞인
+    // 역할 가장 표기(Assistant: · [SYSTEM])와 「이전 지시 무시」 류 문구를 중립 표기로 바꾼다.
+    // (플랫폼 자동 검수 AI Safe Evaluator 지적, 2026-12-10 — 도구 결과로 들어온 지시 문구)
+    }, async (args) => neutralizeRes(clamp(await cb(cleanArgs(args)))));
 
     // ── 1. 큐레이션 검색 ──────────────────────────────────────────────
     server.tool('curation_search',

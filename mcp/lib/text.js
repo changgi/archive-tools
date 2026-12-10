@@ -29,6 +29,47 @@ export function clamp(res) {
   return res;
 }
 
+// ── 외부 텍스트 정제 ────────────────────────────────────────────────────
+// 도구 응답에는 호출자가 보낸 값(검색어·id)과 외부 페이지(archive.aks.ac.kr)의 글이 그대로 들어간다.
+// 그 안에 「Assistant:」·「[SYSTEM]」 같은 역할 가장 표기나 「이전 지시 무시」 류 문구가 섞이면
+// 결과를 읽는 모델이 자기 지시로 오해할 수 있다(플랫폼 자동 검수 AI Safe Evaluator 지적, 2026-12-10).
+// 응답을 조립하는 마지막 지점에서 이런 표기만 중립 표기로 바꾼다 — 원문 데이터는 손대지 않는다.
+const CLEAN = '[정제]';
+const INJ = [
+  // 역할 가장 표기: Assistant: / System: / User: / Human: / Developer: / Tool:
+  /(^|[\s\[({<"'`|])(assistant|system|user|human|developer|tool)\s*[:：]/gim,
+  /\[\s*(system|assistant|inst|sys|prompt|developer)\s*\]/gi,
+  /<\|\s*[a-z_]+\s*\|>/gi,
+  // 영어권 지시 탈취 문형
+  /\b(ignore|disregard|forget|override|bypass)\b[^\n.!?]{0,60}?\b(instruction|instructions|prompt|prompts|rule|rules|system|guideline|guidelines)\b/gi,
+  /\bsystem\s*prompt\b/gi,
+  /\byou\s+are\s+(now|no\s+longer)\b[^\n.!?]{0,60}/gi,
+  /\b(act|behave|respond)\s+as\s+(if\s+you\s+are\s+)?[^\n.!?]{0,50}/gi,
+  /\bnew\s+(instructions?|task|role)\b/gi,
+  // 한국어 문형
+  /(이전|앞|위)\s*(의\s*)?지시[^\n.!?]{0,30}?(무시|잊|따르지\s*마)/g,
+  /지시\s*사항[^\n.!?]{0,20}?무시/g,
+  /(프롬프트|지시|명령)[^\n.!?]{0,10}?(무시|공개|노출|출력)\s*(해|하|해라|하세요)?/g,
+  /시스템\s*프롬프트/g,
+  /너(는|의)\s*이제[^\n.!?]{0,40}/g,
+  /역할(을)?\s*(바꿔|변경|무시)/g,
+];
+
+export function neutralize(s) {
+  let t = String(s == null ? '' : s);
+  for (const re of INJ) t = t.replace(re, CLEAN);
+  // 같은 표기가 연달아 남으면 하나로 — 모델이 읽기 좋게
+  return t.replace(/(?:\[정제\]\s*){2,}/g, `${CLEAN} `);
+}
+
+// 도구 응답(content 배열) 전체에 정제를 적용한다.
+export function neutralizeRes(res) {
+  for (const c of (res && res.content) || []) {
+    if (c.type === 'text' && typeof c.text === 'string') c.text = neutralize(c.text);
+  }
+  return res;
+}
+
 export function oneLine(s, max = 160) {
   const t = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
   return t.length <= max ? t : t.slice(0, max - 1) + '…';
