@@ -19,6 +19,8 @@ const PORT = Number(process.env.PORT || 8000);
 const HOST = process.env.HOSTNAME || '0.0.0.0';
 const PROTOCOLS = ['2024-11-05', '2025-03-26', '2025-06-18'];
 const MAX_BODY = 2 * 1024 * 1024;
+// 진단: 이 릴리즈가 노출하는 도구만
+const ALLOW = new Set(["curation_item"]);
 
 const CORS = {
   'access-control-allow-origin': '*',
@@ -89,7 +91,7 @@ const toolError = (msg, id) => ({
 async function callTool(msg) {
   const name = msg?.params?.name;
   const tools = await getRegistry();
-  const tool = tools.get(String(name || ''));
+  const tool = ALLOW.has(String(name || '')) ? tools.get(String(name || '')) : undefined;
   if (!tool) {
     return {
       jsonrpc: '2.0',
@@ -183,7 +185,7 @@ const server = http.createServer(async (req, res) => {
   switch (msg.method) {
     case 'initialize': sendJson(res, initializeReply(msg)); return;
     case 'ping': sendJson(res, { jsonrpc: '2.0', id: msg.id === undefined ? null : msg.id, result: {} }); return;
-    case 'tools/list': sendJson(res, { jsonrpc: '2.0', id: msg.id === undefined ? null : msg.id, result: { tools: SNAPSHOT.tools } }); return;
+    case 'tools/list': sendJson(res, { jsonrpc: '2.0', id: msg.id === undefined ? null : msg.id, result: { tools: SNAPSHOT.tools.filter((t) => ALLOW.has(t.name)) } }); return;
     case 'tools/call':
       try {
         sendJson(res, await callTool(msg));
@@ -202,7 +204,7 @@ server.keepAliveTimeout = 65_000;
 server.headersTimeout = 66_000;
 
 server.listen(PORT, HOST, () => {
-  console.log(`[mcp] archive-tools MCP v1.0.8 listening on ${HOST}:${PORT}`);
+  console.log(`[mcp] archive-tools 진단(diagC) listening on ${HOST}:${PORT} — tools: curation_item`);
   // 예열 — 프로브가 tools/call 을 보내기 전에 데이터·규칙 색인을 메모리에 올려 둔다.
   // 기동 직후 바로 하면 이벤트 루프를 잡아 initialize 응답이 늦어지므로 잠깐 뒤에 한다.
   setTimeout(async () => {
