@@ -1110,8 +1110,11 @@ export function routeKakao(payload = {}, { now = new Date(), budgetMs = 0 } = {}
       if (exact && exact.match === 'exact') {
         const askingMeaning = RE_GLOSSARY.test(`${said} ${query}`) || /뭐야|뭐예요|무슨|뜻|의미|설명/.test(said);
         const hits = searchDocs({ query: term, scope: 'series', limit: 1 });
+        // 사전 뜻이 용어와 같거나 너무 짧으면("편지" → "편지") 앞세우지 않는다.
+        const meaning = str(exact.meaning);
+        const lead = meaning && meaning !== str(term) && meaning.length >= 4 ? meaning : '';
         // "고신이 뭐야"처럼 뜻을 물으면 풀이가 먼저, "홍패"처럼 문서를 찾을 때는 카드가 먼저.
-        if (!askingMeaning && hits.total >= 4) return run(() => searchAnswer(term, { lead: exact.meaning }));
+        if (!askingMeaning && hits.total >= 4) return run(() => searchAnswer(term, { lead }));
         return run(() => glossaryAnswer(term));
       }
       if (RE_GLOSSARY.test(`${said} ${query}`)) {
