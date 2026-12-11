@@ -81,6 +81,9 @@ export function computeQuiz(boxes, engine) {
       if ([...text].length !== Number(it.run || [...text].length)) continue;
       const distract = distractorsFor(d, text, it);
       if (distract.length < 2) continue;
+      const basis = c.rules && c.rules[0] ? String(c.rules[0].basis || c.rules[0].id || '').replace(/\s+/g, ' ').trim().slice(0, 240) : '';
+      // 근거를 말할 수 없는 자리는 내지 않는다 — v1.2 힌트가 '엔진 근거 한 줄'을 약속하기 때문.
+      if (!basis) continue;
       out.push({
         ref: docRef(d),
         line: it.line,
@@ -89,7 +92,7 @@ export function computeQuiz(boxes, engine) {
         snippet: readSnippet(it.snippet, 46),
         correct: text,
         distract,
-        basis: c.rules && c.rules[0] ? String(c.rules[0].basis || c.rules[0].id || '').replace(/\s+/g, ' ').trim().slice(0, 240) : '',
+        basis,
         confidence: c.confidence,
         score: Number(c.score) || 0,
       });
