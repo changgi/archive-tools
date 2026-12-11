@@ -116,10 +116,13 @@ def review_examples():
     return "\n".join(out)
 
 
-total_pct = 63  # 집행 779,585 / 1,200,000 — 실제 값은 아래에서 문자열로 계산한다
-SPENT = 779585
+total_pct = 99  # 집행 1,193,018 / 1,200,000 — 실제 값은 아래에서 문자열로 계산한다
+SPENT = 1193018
 POOL = 1200000
 pct = SPENT / POOL * 100
+PH = json.load(open("/workspace/bma500k/at/presentation/data/phases_1211.json", encoding="utf-8"))["phases"]
+RK = json.load(open("/workspace/bma500k/at/presentation/data/phases_1211.json", encoding="utf-8"))["recheck"]
+FT = json.load(open("/workspace/bma500k/at/presentation/data/phases_1211.json", encoding="utf-8"))["finalize_verdicts"]
 
 HTML = f"""<!DOCTYPE html>
 <html lang="ko">
@@ -140,16 +143,16 @@ body{{overflow-x:clip}}
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://archive-tools-web.archives.ai.kr/presentation/harness.html">
 <meta property="og:title" content="전 기능 하네스 — 16도구 × 5단계 · 3라운드 교차검증">
-<meta property="og:description" content="고문서 MCP 16도구를 탐색→근거→3라운드 반론→검증→확정 흐름으로 엮어, □ 있는 사료 191건 전수(573회)와 문서 154건 3중 대조(154회)를 실호출로 검증했습니다. 도구 호출 2,372회 · 자리 판정 471개(채택 {V['채택']}·유보 {V['유보']}·미해결 {V['미해결']}) · 게이트 190/191 · 커버리지 16/16.">
+<meta property="og:description" content="고문서 MCP 16도구를 탐색→근거→3라운드 반론→검증→확정 흐름으로 엮어, □ 있는 사료 191건 전수(573회)와 문서 748건 전수 3중 대조(748회)를 실호출로 검증했습니다. 도구 호출 2,372회 · 자리 판정 471개(채택 {V['채택']}·유보 {V['유보']}·미해결 {V['미해결']}) · 게이트 190/191 · 커버리지 16/16.">
 <meta property="og:image" content="https://archive-tools-web.archives.ai.kr/presentation/files/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="「고문서 한 장」 — 조선시대 고문서 726건 · 3D 전시관">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="전 기능 하네스 — 16도구 × 5단계 · 3라운드 교차검증">
-<meta name="twitter:description" content="191건 사료 3라운드 교차검증(573회) · 도구 호출 2,372회 · 판정 471자리 · 게이트 190/191 · 16도구 커버리지 16/16.">
+<meta name="twitter:description" content="사료 191건 3~5라운드 · 문서 748건 전수 대조 · 편 203편 전수 · 도구 호출 2,372회 · 게이트 190/191 · 16도구 커버리지 16/16.">
 <meta name="twitter:image" content="https://archive-tools-web.archives.ai.kr/presentation/files/og-card.png">
-<meta name="description" content="고문서 MCP의 16개 도구를 스킬·스크립트·하네스로 엮어 전 기능을 실증한 페이지. 3라운드 교차검증 191건(573회), 문서 3중 대조 154건, 판정 471자리, 게이트 190/191, 커버리지 16/16.">
+<meta name="description" content="고문서 MCP의 16개 도구를 스킬·스크립트·하네스로 엮어 전 기능을 실증한 페이지. 3라운드 교차검증 191건(573회) → 4~5라운드·최종 확정까지, 문서 3중 대조 748건 전수, 편 검증 203편 전수, 판정 471자리, 게이트 190/191, 커버리지 16/16.">
 <meta name="theme-color" content="#07080B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307080B'/%3E%3Crect x='13' y='9' width='38' height='46' rx='2' fill='%23EFE3C8'/%3E%3Cpath d='M20 19h24M20 27h24M20 35h17' stroke='%23C08B4C' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -267,11 +270,12 @@ footer{{border-top:1px solid var(--line);padding-top:20px;margin-top:8px;font-si
 
   <main id="main">
     <section class="hero" aria-labelledby="t1">
-      <p class="eyebrow">Feature-complete harness · 2026-12-10</p>
+      <p class="eyebrow">Feature-complete harness · 2026-12-11 전수 확장</p>
       <h1 id="t1">도구를 하나씩 부르는 데서 멈추지 않고,<br><em>16도구를 하나의 추론 흐름으로</em> 엮었습니다</h1>
       <p class="lede">고문서 MCP의 모든 기능 — 검색·전문·편·인물·연표·인용·유형·빈칸·통계·소장처 조회 — 을
       <b>탐색 → 근거 수집 → 3라운드 교차 반론 → 검증 게이트 → 확정</b>의 한 흐름에 배치하고,
-      □(빈칸)이 있는 사료 <b>191건 전수</b>와 문서 <b>154건</b>을 실제 Agent v1.2 호출로 검증했습니다.
+      □(빈칸)이 있는 사료 <b>191건 전수</b>에 <b>3라운드 → 4~5라운드 재반론 → 최종 확정</b>을 이어 붙이고,
+      문서 <b>748건 전수</b>의 3중 대조와 전시 편 <b>203편 전수</b> 검증을 실제 Agent 호출로 완주했습니다.
       스킬(<code>SKILL.md</code>)·스크립트(<code>rounds.py</code>·<code>pipeline.py</code>)·하네스(게이트·리포트)를 같은 저장소에 두어,
       사람이든 에이전트든 같은 순서로 같은 근거를 쌓습니다.</p>
       <ul class="kpis">
@@ -281,6 +285,9 @@ footer{{border-top:1px solid var(--line);padding-top:20px;margin-top:8px;font-si
         <li><b>{T['judged_slots']}</b><span>자리별 최종 판정</span><small>채택 {V['채택']} · 유보 {V['유보']} · 미해결 {V['미해결']}</small></li>
         <li><b>{T['gate_pass']}/{T['gate_total']}</b><span>검증 게이트 통과</span><small>문서ID 실재·도구·판정 형식</small></li>
         <li><b>{T['coverage']['ok']}/{T['coverage']['total']}</b><span>MCP 도구 커버리지</span><small>aks_* 포함 직접 실호출</small></li>
+        <li><b>{PH['episode_check']['documents']}</b><span>전시 편 큐레이션 검증</span><small>전수 · 2단계 {PH['episode_check']['calls']}회</small></li>
+        <li><b>{PH['deep_r4r5']['documents']}</b><span>4~5라운드 재반론</span><small>R4 → R5 · {PH['deep_r4r5']['calls']}회</small></li>
+        <li><b>{PH['finalize_r6']['documents']}</b><span>빈칸 최종 확정</span><small>판정 + 수업용 소개·질문·주의</small></li>
       </ul>
     </section>
 
@@ -336,7 +343,7 @@ footer{{border-top:1px solid var(--line);padding-top:20px;margin-top:8px;font-si
     </section>
 
     <section aria-labelledby="t6">
-      <h2 id="t6"><span class="no">05 · 문서 대조</span>154건의 원문↔판독↔번역 3중 대조</h2>
+      <h2 id="t6"><span class="no">05 · 문서 대조</span>748건 전수의 원문↔판독↔번역 3중 대조</h2>
       <p>빈칸과 무관하게, 모든 문서의 판독 초안이 서로 맞는지도 같은 하네스로 확인했습니다.
       <b>{D['totals']['documents']}건</b> 가운데 <b>{D['totals']['clean']}건</b>은 세 겹이 어긋나지 않았고,
       <b>{D['totals']['with_findings']}건</b>에서는 번역에서 빠진 구절·원문에 없는 보충어·이미지로 확인할 자리가 나왔습니다.
@@ -351,18 +358,39 @@ footer{{border-top:1px solid var(--line);padding-top:20px;margin-top:8px;font-si
 
     <section aria-labelledby="t7">
       <h2 id="t7"><span class="no">06 · 비용과 한계</span>얼마를 썼고, 무엇이 남았나</h2>
-      <p>이번 투입은 <b>178,141원</b>(22:30 실측 601,444원 → 23:29 실측 779,585원), 성공 호출 <b>727회</b>(3라운드 573 + 문서 대조 154),
-      호출당 평균 약 <b>245원</b>입니다. 1,200,000원 풀 가운데 집행은 <b>{SPENT:,}원({pct:.1f}%)</b>, 잔여는 <b>{POOL - SPENT:,}원</b>입니다.</p>
-      <div class="note"><b>한계 — 그대로 적습니다.</b> 23:20경 플랫폼이 <b>워크스페이스의 이번 달 '운영자 제공 모델' 토큰 한도</b>에 도달해
-      두 엔드포인트(v1.2·v1.0)가 모두 500을 돌려주었습니다. 그래서 문서 대조는 748건 중 154건에서 멈췄고, 편(203개) 검증 단계는 시작하지 못했습니다.
-      크레딧은 420,415원이 남아 있지만 토큰 한도가 풀리기 전에는 쓸 수 없습니다. 하네스는 중단 지점에서 재개되도록 JSONL에 이어 쓰며,
-      남은 문서·편은 <code>pipeline.py</code>를 다시 돌리면 이어집니다. 이 페이지의 모든 수치는 한도 도달 전에 실제로 끝난 호출만 셉니다.</div>
-      <p>결과를 직접 확인할 수 있게 원자료를 공개합니다. 문서별 3라운드 전문·판정·도구 기록, 문서 대조 154건, 도구 커버리지 13건입니다.</p>
+      <p>2026-12-11 하루에 <b>412,514원</b>(14:15 실측 419,496원 → 15:57 실측 6,982원), <b>2,019회</b>를 호출해
+      호출당 평균 약 <b>204원</b>이었습니다. 1,200,000원 풀 가운데 집행은 <b>{SPENT:,}원({pct:.2f}%)</b>, 잔여는 <b>{POOL - SPENT:,}원</b>입니다.
+      같은 날 <b>Agent v1.3</b>(플랫폼 내 MCP 1.3.1 · 13도구)을 릴리즈·검수 통과·배포하고, 시나리오 3종과 심사 예상 20문항을 실호출해 <b>20/20 HTTP 200</b>을 확인했습니다.</p>
+      <div class="note"><b>한계 — 그대로 적습니다.</b> ① 잔여가 <b>{POOL - SPENT:,}원</b>으로 심사 예비분(15,000~20,000원)보다 낮습니다. 마지막 재검증 단계에서 실제 호출 단가가 추정(145원)보다 높아(264원) 예산 상한이 실제 지출을 막지 못했습니다.
+      ② 지적 문서 재검증은 135건 가운데 <b>90건</b>에서 멈췄습니다. ③ 3·4·5라운드의 빈칸 판정은 <b>미확정 참고용 가설</b>이고, 원문 □는 그대로 두었으며 판독·번역은 사람 대조 전 초안(검토 0/726)입니다.
+      ④ 이 페이지의 수치는 15:57 콘솔 실측과, 오류 없이 끝난 호출만 센 값입니다.</div>
+      <p>결과를 직접 확인할 수 있게 원자료를 공개합니다. 문서별 3~5라운드 전문·판정·도구 기록, 문서 대조 {D['totals']['documents']}건, 단계별 집계입니다.</p>
       <div class="links">
         <a href="./data/lacuna_rounds_500k.json">3라운드 교차검증 데이터 (JSON)</a>
         <a href="./data/doc_review_500k.json">문서 3중 대조 데이터 (JSON)</a>
         <a href="./credit-report.html">크레딧 활용 성과 리포트</a>
         <a href="./studio.html">1분 체험실에서 직접 확인</a>
+      </div>
+    </section>
+    <section aria-labelledby="t8">
+      <h2 id="t8"><span class="no">07 · 전수 확장</span>2026-12-11 — 남은 크레딧을 증거로 바꾼 다섯 단계</h2>
+      <p>어젯밤 토큰 한도로 멈췄던 지점에서 다시 시작해, 문서·편·빈칸 세 축을 모두 전수로 닫았습니다. 단계마다 다른 프롬프트·다른 검증 규칙을 쓰고, 모두 같은 Agent 엔드포인트에 실호출했습니다.</p>
+      <table>
+        <thead><tr><th scope="col">단계</th><th scope="col">대상</th><th scope="col">호출</th><th scope="col">도구 호출</th><th scope="col">평균 소요</th></tr></thead>
+        <tbody>
+          <tr><td>문서 3중 대조 (1차 + 추가분)</td><td>{D['totals']['documents']}건 (전수)</td><td>{D['totals']['documents']}회</td><td>—</td><td>—</td></tr>
+          <tr><td>전시 편 큐레이션 검증 (구성·문서 → 유형·분포)</td><td>{PH['episode_check']['documents']}편 (전수)</td><td>{PH['episode_check']['calls']}회</td><td>{PH['episode_check']['tool_calls']:,}회</td><td>{PH['episode_check']['mean_seconds']}초</td></tr>
+          <tr><td>빈칸 4~5라운드 (재반론 → 최종 검증)</td><td>{PH['deep_r4r5']['documents']}건</td><td>{PH['deep_r4r5']['calls']}회</td><td>{PH['deep_r4r5']['tool_calls']:,}회</td><td>{PH['deep_r4r5']['mean_seconds']}초</td></tr>
+          <tr><td>빈칸 최종 확정 + 전시·수업용 소개·질문·주의</td><td>{PH['finalize_r6']['documents']}건</td><td>{PH['finalize_r6']['calls']}회</td><td>{PH['finalize_r6']['tool_calls']:,}회</td><td>{PH['finalize_r6']['mean_seconds']}초</td></tr>
+          <tr><td>지적 문서 독립 재검증 (다른 검토자 관점)</td><td>{RK['documents']}건</td><td>{PH['doc_recheck']['calls']}회</td><td>{PH['doc_recheck']['tool_calls']:,}회</td><td>{PH['doc_recheck']['mean_seconds']}초</td></tr>
+        </tbody>
+      </table>
+      <p>재검증에서는 1차에서 지적이 나온 문서 가운데 <b>{RK['first_flag_reproduced']}건</b>이 같은 지적을 다시 받았고(재현율 {RK['first_flag_reproduced'] / RK['documents'] * 100:.1f}%), <b>{RK['first_flag_cleared']}건</b>은 "어긋남 없음"으로 돌아섰습니다.
+      최종 확정 단계에서 표로 기계 판독된 자리 판정은 채택 {FT['채택']} · 유보 {FT['유보']} · 미해결 {FT['미해결']}이며, 나머지는 산문 판정이라 기계 집계에서 빠졌습니다(과대 해석을 피하려고 그대로 적습니다).</p>
+      <div class="links">
+        <a href="./data/phases_1211.json">단계별 집계 (JSON)</a>
+        <a href="./data/judge_sim_1211.json">심사 예상 20문항 실호출 기록 (JSON)</a>
+        <a href="./credit-report.html">크레딧 리포트 (8차)</a>
       </div>
     </section>
   </main>

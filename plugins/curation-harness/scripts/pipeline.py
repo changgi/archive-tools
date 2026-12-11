@@ -5,6 +5,7 @@
   doc-review    : 문서 1건 3중 대조(원문↔판독↔번역) + 인용 대조 — 1단계
   episode-check : 편 1개 큐레이션 검증 — 2단계(구성·문서 → 유형·통계 위치)
   deep          : 빈칸 고난도 사료 4~5라운드(재반론·검증) — rounds.py 결과 위에 이어서
+  finalize      : 빈칸 최종 확정 + 전시·수업용 소개·질문·주의 — deep 결과 위에 이어서
 
 실행 예
   python3 pipeline.py --program doc-review --tasks ../../tasks_docs.json --workers 8
@@ -50,7 +51,29 @@ curation_quotes·curation_search·curation_timeline 으로 새 근거를 찾고 
 {prev}"""),
 ]
 
-PROGRAMS = {"doc-review": DOC_REVIEW, "episode-check": EPISODE_CHECK, "deep": DEEP}
+
+FINALIZE = [
+    ("F1", """「{key}」({title} · {year} · {type})의 빈칸 판정을 최종 확정해 주세요.
+curation_lacuna 로 자리별 후보를 다시 받고, curation_quotes·curation_search 로 남은 의문의 용례를 한 번 더 확인한 뒤
+자리마다 ① 최종 판정(채택/유보/미해결) ② 채택이면 근거 채널 ③ 유보·미해결이면 전시·수업에서 남겨야 할 주의 한 문장
+을 6줄 안으로 정리하세요. 원문 □는 그대로 두고 새 한자를 지어내지 마세요.
+[5라운드]
+{prev}"""),
+    ("F2", """같은 문서 「{key}」를 전시·수업에 쓰는 사람을 위해 정리해 주세요.
+curation_item 으로 원문·판독·해제를 확인하고 ① 한 문장 소개 ② 학생에게 던질 질문 2개 ③ 인용할 때 주의할 점 1가지
+를 6줄 안으로 쓰세요. 데이터에 있는 문자열만 인용하고, 판독·번역이 사람 대조 전 초안임을 밝히세요.
+[1단계]
+{prev}"""),
+]
+
+
+RECHECK = [("C1", """다른 검토자로서 「{key}」({title} · {type} · {year})의 판독을 처음부터 독립적으로 다시 대조해 주세요.
+curation_item part="all" 로 원문·판독·번역·해제를 읽고 curation_quotes 로 인용을 확인해
+① 원문과 판독이 어긋난 글자 ② 판독과 번역이 어긋난 구절 ③ 빠지거나 더 들어간 글자 ④ 원문 이미지로 사람이 확인할 자리
+를 찾으세요. 1차 검토에서 지적이 있었다면 그것이 실제인지도 판단하되 1차 답변은 보지 말고 데이터만 보세요.
+없으면 "어긋남 없음"이라고만 쓰고, 있는 것만 표로 8줄 안으로 답하세요. 원문 글자를 새로 지어내지 마세요.""")]
+
+PROGRAMS = {"doc-review": DOC_REVIEW, "episode-check": EPISODE_CHECK, "deep": DEEP, "finalize": FINALIZE, "recheck": RECHECK}
 
 
 def run(task: dict, stages: list, api_key: str, budget: Budget, out_path: str, lock) -> dict:

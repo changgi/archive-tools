@@ -1,0 +1,40 @@
+{
+ "generated_at": "2026-12-11T15:57:00+09:00",
+ "program": "2026-12-11 2차 투입(전수 확장)",
+ "phases": {
+  "episode_check": {
+   "documents": 203,
+   "calls": 406,
+   "tool_calls": 1663,
+   "mean_seconds": 19.3
+  },
+  "deep_r4r5": {
+   "documents": 191,
+   "calls": 382,
+   "tool_calls": 1675,
+   "mean_seconds": 23.2
+  },
+  "finalize_r6": {
+   "documents": 191,
+   "calls": 382,
+   "tool_calls": 863,
+   "mean_seconds": 15.5
+  },
+  "doc_recheck": {
+   "documents": 90,
+   "calls": 90,
+   "tool_calls": 286,
+   "mean_seconds": 23.5
+  }
+ },
+ "finalize_verdicts": {
+  "채택": 3,
+  "유보": 23,
+  "미해결": 41
+ },
+ "recheck": {
+  "documents": 90,
+  "first_flag_reproduced": 83,
+  "first_flag_cleared": 7
+ }
+}
