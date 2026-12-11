@@ -45,6 +45,7 @@ main{max-width:1020px;margin:0 auto;padding:0 22px}
 a{color:var(--gold-soft)}
 a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
 p,li{color:var(--body)}
+h1,h2,h3,p,li,dd,summary{word-break:keep-all;overflow-wrap:break-word}
 .wrap{display:block;max-width:1020px;margin:0 auto;padding:0 22px}
 
 /* 머리 */
@@ -144,9 +145,9 @@ footer p{margin:0;line-height:1.75;font-size:13.5px}
 @media (max-width:720px){
   .hero{padding:44px 0 26px}
   .stats{grid-template-columns:1fr;gap:8px}
-  .stats li{display:flex;align-items:baseline;gap:10px;padding:12px 14px}
+  .stats li{display:block;padding:12px 14px}
   .stats b{font-size:19px}
-  .stats span{margin-top:0;font-size:12px}
+  .stats span{margin-top:4px;font-size:13px}
   .grid{grid-template-columns:1fr}
   .cand{grid-template-columns:1fr}
   ol.course li{grid-template-columns:44px minmax(0,1fr);padding:14px}
