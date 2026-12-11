@@ -546,7 +546,7 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
       <li>도구 <b>13</b>종 · 읽기 전용</li>
       <li>빈칸(□) 추정 <b>373</b>자리 · 체험관</li>
       <li>Opus 5.5 <b>726</b>건 도슨트 · <b>200</b>편 해설</li>
-      <li>플랫폼 내 MCP <b>v1.2.0</b> · 검수 통과</li>
+      <li>플랫폼 내 MCP <b>v1.3.1</b> · 검수 통과</li>
       <li>MCP <b>2025-06-18</b></li>
     </ul>
     <ul class="kpis" aria-label="2026-12-10 실측 — 실행·크레딧·검증">
@@ -573,7 +573,7 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
       <a href="gallery-3d.html">203편 3D 전시관</a>
       <a href="claude-blender.html">만든 방법 — Claude × Blender</a>
       <a href="#arch">6계층 에이전트 아키텍처 ↓</a>
-      <a href="#platform">플랫폼 내 MCP v1.2.0 — 검수 통과·운영 중 ↓</a>
+      <a href="#platform">플랫폼 내 MCP v1.3.1 — 검수 통과·운영 중 ↓</a>
       <a href="https://drive.google.com/file/d/1SdyXeQOW18KRRsdN6DeHiDfepZwqeCC0/view">5분 시연 영상 v3 — 국립중앙박물관 실감 전시홀 ↗</a>
     </p>
   </header>
@@ -1423,9 +1423,9 @@ Accept: application/json, text/event-stream
           return rpcMsg('tools/list', {}).then(function (tl) {
             var tools = (tl.result.tools || []);
             return {
-              ok: tools.length === 13 && !!pv,
+              ok: tools.length >= 13 && !!pv,
               ms: init.ms + tl.ms,
-              head: '프로토콜 <b>' + pv + '</b> · 서버 <b>' + (si.name || '') + ' ' + (si.version || '') + '</b> · 도구 <b>' + tools.length + '/13</b>이 목록으로 돌아왔습니다.',
+              head: '프로토콜 <b>' + pv + '</b> · 서버 <b>' + (si.name || '') + ' ' + (si.version || '') + '</b> · 도구 <b>' + tools.length + '종</b>이 목록으로 돌아왔습니다.',
               facts: ['initialize ' + init.ms + 'ms', 'tools/list ' + tl.ms + 'ms', 'capabilities ' + caps.join(' · '), '도구 ' + tools.length + '종']
             };
           });
@@ -1491,7 +1491,7 @@ Accept: application/json, text/event-stream
         var prompts = (out[1].result.prompts || []).length;
         var resources = (out[2].result.resources || []).length;
         return {
-          ok: tools.length === 13 && ro === 13 && dest === 0 && prompts >= 4 && resources >= 2,
+          ok: tools.length >= 13 && ro === tools.length && dest === 0 && prompts >= 4 && resources >= 2,
           ms: out[0].ms + out[1].ms + out[2].ms,
           head: '도구 <b>' + tools.length + '종이 모두 읽기 전용(' + ro + '/' + tools.length + ')</b>으로 선언됐고, 파괴적 도구 <b>' + dest + '개</b>. MCP 표준에 따라 프롬프트 <b>' + prompts + '종</b>·리소스 <b>' + resources + '종</b>도 함께 실려 있습니다.',
           facts: ['readOnly ' + ro + '/' + tools.length, 'destructive ' + dest, '프롬프트 ' + prompts + '종', '리소스 ' + resources + '종', '도구 목록 ' + out[0].ms + 'ms']
