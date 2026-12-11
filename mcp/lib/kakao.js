@@ -18,14 +18,27 @@
 //  3) 단일 문서·빈칸 추정 → basicCard + 모바일 가독성에 맞춘 short simpleText(빈 줄로 문단 구분, 기계적 괄호 제거).
 //  4) 대화가 끊기지 않는 문맥형 quickReplies — 방금 본 문서의 '이 문서 빈칸 추정'·'같은 편 다른 문서'·'다른 문제'.
 //  5) 고문서 한 장만의 몰입 장치 — '오늘의 빈칸 퀴즈'(3지선다, 정답 확인 + 근거). 일반 FAQ 챗봇에는 없는 동선.
+//
+// v1.2 — 말귀·퀴즈·이야기·속도
+//  1) 일상어 사전 — '집 판 문서'·'임명장'·'합격증'·'유산'·'세금'을 옛 문서 이름으로 옮겨 답한다(lib/kakao-words.js).
+//  2) 시대 표 — '영조 때'·'17세기'·'1800년대'를 실제 연도 범위로 걸러 최신순으로 보여 주고,
+//     그 범위에 문서가 없으면(예: 세종) 가장 가까운 해를 밝힌다 — 지어내지 않는다.
+//  3) 소장처·가문 — '진주류씨'·'경성당'·'안동'·'사찰'처럼 문중 이름·지역·종류로도 찾는다.
+//  4) 퀴즈 — '힌트 보기'(정답 글자는 가리고 엔진 근거 한 줄) 와 '다음 문제' 연속 도전.
+//  5) 단건 문서 — 누가 · 언제 · 왜 3문단 + 같은 시대·같은 유형 칩.
+//  6) 속도 — 빈칸 문서 목록·퀴즈 후보를 data/kakao_index.json 으로 미리 구워 모듈 초기화 때 읽는다(첫 호출 100ms 아래).
+import fs from 'node:fs';
+import path from 'node:path';
 import {
-  DOCS, EPISODES, DATA, GALLERY, DATASET_SHA256,
+  DOCS, EPISODES, DATA, GALLERY, DATASET_SHA256, GLOSSARY_TERMS,
   searchDocs, findDoc, docRef, episodeOf, episodeByKey, docsOfEpisode, linksOf,
   glossaryLookup, examplesOfType,
 } from './core.js';
-import { buildCorpus, buildCitationCorpus, buildTermPools, analyzeDocument, lacunaPositions, isLegend, BOXES, imageRefs } from './lacuna.js';
+import { buildCorpus, buildCitationCorpus, buildTermPools, analyzeDocument, imageRefs } from './lacuna.js';
+import { KINGS, parsePeriod, everydayLookup, periodRemainder, FAMILY_MARK, KINDS, KIND_ALIAS } from './kakao-words.js';
+import { iiifOf, computeBoxes, computeQuiz, hydrateBoxes, hydrateQuiz, docByRef } from './kakao-prepare.js';
 
-export const SKILL_VERSION = '1.1.0';
+export const SKILL_VERSION = '1.2.0';
 const C = DATA.counts;
 
 // ── 카카오 제약 ────────────────────────────────────────────────────────
@@ -181,52 +194,82 @@ export function healthResponse({ now = new Date() } = {}) {
       sha256: DATASET_SHA256,
     },
     endpoints: { skill: { method: 'POST', url: SITE.skill }, health: { method: 'GET', url: SITE.skill }, mcp: SITE.mcp },
-    intents: ['search', 'doc', 'episode', 'lacuna', 'glossary', 'today', 'quiz', 'browse', 'year', 'stats', 'studio', 'help', 'empty'],
+    intents: ['search', 'doc', 'episode', 'lacuna', 'glossary', 'today', 'quiz', 'quiz-hint', 'browse', 'year', 'era', 'everyday', 'type', 'holder', 'stats', 'studio', 'help', 'empty'],
     components: ['simpleText', 'basicCard', 'listCard', 'carousel(basicCard)'],
     limits: LIMIT,
     now: now.toISOString(),
   };
 }
 
-// ── 빈칸(□) 색인 — 처음 부를 때 한 번만 만든다(콜드 스타트 포함 0.3초 안쪽) ──
+// ── 테마 색인 — 주제별로 묶는 문서 유형(개수는 데이터에서 센다 · 모듈 초기화 때 한 번) ──
+const THEMES = [
+  { label: '👪 가족과 혼인', query: '혼인', desc: '혼서 · 납폐서 · 분재기', types: ['혼서', '납폐서', '혼례홀기', '사주단자', '허혼서', '허혼답서', '연길단자', '분재기', '화회문기'] },
+  { label: '📜 임명과 관직', query: '고신', desc: '고신 · 관고 · 차첩', types: ['고신', '차첩', '관고', '녹패', '교지'] },
+  { label: '💌 편지와 안부', query: '편지', desc: '주고받은 편지', types: ['편지', '간찰', '언간', '고목'] },
+  { label: '⚖️ 소송과 하소연', query: '소지', desc: '관에 올린 소지', types: ['소지', '발괄', '상서', '청원서', '등장', '소장'] },
+  { label: '📚 과거와 합격', query: '홍패', desc: '홍패 · 백패 · 시권', types: ['홍패', '백패', '시권'] },
+];
+// 유형 이름들에 걸리는 문서(편 소속) — 겹치는 유형은 한 번만
+function docsOfTypes(types) {
+  const out = [];
+  const seen = new Set();
+  for (const d of DOCS) {
+    if (!d.ep || seen.has(d.id)) continue;
+    const t = str(d.type);
+    if (types.some((x) => t === x || t.includes(x))) {
+      seen.add(d.id);
+      out.push(d);
+    }
+  }
+  return out;
+}
+
+// ── 빈칸(□) 색인 — 모듈 초기화 때 한 번만 만든다 ──────────────────────
+// 엔진 코퍼스(문서 726건)는 메모리 안에서 한 번 조립하고, 빈칸 문서 목록·퀴즈 후보는
+// scripts/build_kakao_index.mjs 가 구워 둔 data/kakao_index.json 을 지문(sha256) 대조 후 그대로 읽는다.
+// 지문이 다르거나 파일이 없으면 그 자리에서 다시 만든다 — 느려질 뿐 답은 같다.
 let _idx = null;
 function index() {
   if (!_idx) {
+    const typeCount = new Map();
+    const yearCount = new Map();
+    for (const d of DOCS) {
+      if (!d.ep) continue;
+      const t = str(d.type);
+      if (t) typeCount.set(t, (typeCount.get(t) || 0) + 1);
+      if (d.year) yearCount.set(d.year, (yearCount.get(d.year) || 0) + 1);
+    }
     _idx = {
       corpus: buildCorpus(DOCS, docRef),
       cites: buildCitationCorpus(),
       pools: buildTermPools(DOCS, docRef, EPISODES),
-      bySlug: new Map(EPISODES.map((e) => [e.ep, e.iiif || ''])),
+      typeCount,
+      yearCount,
+      years: [...yearCount.keys()].sort((a, b) => a - b),
+      themes: THEMES.map((t) => ({ ...t, n: docsOfTypes(t.types).length })),
     };
   }
   return _idx;
 }
-const iiifOf = (d) => (d && d.ep ? index().bySlug.get(d.ep) || '' : '');
+
+let _prepared;
+function preparedIndex() {
+  if (_prepared !== undefined) return _prepared;
+  try {
+    const p = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'kakao_index.json'), 'utf8'));
+    _prepared = p && p.datasetSha256 === DATASET_SHA256 && p.boxes && Array.isArray(p.quiz) ? p : null;
+  } catch {
+    _prepared = null; // 파일이 없거나 깨졌다 — 직접 만든다
+  }
+  return _prepared;
+}
 
 // □가 있는 문서 목록(해설·범례 문구 속 기호는 빼고 센다) — '빈칸 추정 예시'가 늘 같은 문서를 고르도록 고정.
 let _boxes = null;
 function boxesIndex() {
   if (_boxes) return _boxes;
-  const rows = [];
-  let slots = 0;
-  let docsAll = 0;
-  for (const d of DOCS) {
-    let n = 0;
-    for (const f of ['original', 'read']) {
-      const t = d[f] || '';
-      if (!t || !/[□▢]/.test(t)) continue;
-      for (const p of lacunaPositions(t, BOXES)) {
-        if (isLegend(t, p)) continue;
-        n += 1;
-      }
-    }
-    if (n) {
-      rows.push({ doc: d, slots: n });
-      slots += n;
-      docsAll += 1;
-    }
-  }
-  _boxes = { rows, slots, docs: docsAll };
+  const p = preparedIndex();
+  _boxes = p && Array.isArray(p.boxes.rows) ? hydrateBoxes(p.boxes) : hydrateBoxes(computeBoxes());
   return _boxes;
 }
 
@@ -300,7 +343,6 @@ const titleShort = (d) => str(titleBare(d).replace(/\([^)]{1,20}\)/g, ' ')).repl
 const oneLiner = (d, max = 70) => clipSentence(d.summary || d.note || d.caption || d.title, max);
 const cardTitle = (d) => `${yearOf(d)} · ${clip(titleBare(d), 34)}`;
 const cardDesc = (d) => `${typeOf(d)} · ${ownerOf(d)}\n${oneLiner(d, 54)}`;
-const docLine = (d) => `${docRef(d)} · ${yearOf(d)} · ${typeOf(d)} · ${clip(titleBare(d), 40)}`;
 const docRow = (d) => `${yearOf(d)} ${typeOf(d)} — ${clip(titleBare(d), 34)}`;
 // 문서 카드(단일) — 원문 이미지 + 전시·빈칸 버튼.
 function docCardOf(d, { title, description } = {}) {
@@ -408,49 +450,19 @@ function todayDoc(now) {
 }
 
 // ── 오늘의 빈칸 퀴즈 — 상태 없이 성립한다(날짜+번호로 문제·정답이 고정) ─────
-const QUIZ_DISTRACTORS = ['金', '李', '朴', '鄭', '尹', '安', '柳', '韓'];
 const _quizMemo = new Map();
-let _quizPool = null;
-function quizPool() {
-  if (_quizPool) return _quizPool;
-  _quizPool = boxesIndex().rows.filter((r) => r.doc.ep && docImageOf(r.doc));
-  return _quizPool;
-}
-// 퀴즈 보관소 — 한 번만 스캔해 '빈칸 자리 수 = 후보 길이'이고 신뢰도가 중간 이상인 자리만 모은다(약 0.2초).
+// 퀴즈 보관소 — '빈칸 자리 수 = 후보 길이'이고 신뢰도가 중간 이상인 자리만 모은 것.
+// 평소에는 구워 둔 색인을 읽고(수 ms), 색인이 없을 때만 여기서 스캔한다.
 let _quizLib = null;
 function quizLibrary() {
   if (_quizLib) return _quizLib;
-  const rank = { '높음': 3, '중간': 2, '낮음': 1 };
-  const out = [];
-  for (const row of quizPool()) {
-    const d = row.doc;
-    const items = analyzeDocument({ doc: d, key: docRef(d), field: 'original', corpus: index().corpus, cites: index().cites, iiif: iiifOf(d), pools: index().pools, maxScan: 3 });
-    for (const it of items) {
-      if (it.legend) continue;
-      const c = (it.candidates || [])[0];
-      const text = str(c && c.text);
-      if (!text || (rank[c.confidence] || 0) < 2) continue;
-      if ([...text].length !== Number(it.run || [...text].length)) continue;
-      const distract = distractorsFor(d, text, it);
-      if (distract.length < 2) continue;
-      out.push({ doc: d, ref: docRef(d), correct: text, distract, line: `${it.line}번째 줄 ${it.col}번째 글자`, snippet: readSnippet(it.snippet, 46), basis: c.rules && c.rules[0] ? clip(c.rules[0].basis || c.rules[0].id || '', 52) : '', confidence: c.confidence, score: Number(c.score) || 0 });
-    }
+  const p = preparedIndex();
+  if (p && p.quiz.length) {
+    _quizLib = hydrateQuiz(p.quiz);
+  } else {
+    _quizLib = hydrateQuiz(computeQuiz(boxesIndex(), index()));
   }
-  out.sort((a, b) => String(a.ref).localeCompare(String(b.ref)) || a.line.localeCompare(b.line) || a.correct.localeCompare(b.correct));
-  _quizLib = out;
   return _quizLib;
-}
-function distractorsFor(d, correct, item) {
-  const out = [];
-  const push = (c) => {
-    const s = str(c);
-    if (!s || s === correct || out.includes(s) || s.includes(correct)) return;
-    out.push(s);
-  };
-  for (const cand of (item.candidates || []).slice(1)) push(cand.text);
-  for (const ch of [...str(d.read)]) if (/[\u3400-\u9FFF]/.test(ch)) push(ch);
-  for (const ch of QUIZ_DISTRACTORS) push(ch);
-  return out.flatMap((s) => (s.length > 2 ? [...s.slice(0, 1)] : [s])).filter((s, i, a) => a.indexOf(s) === i && s !== correct).slice(0, 2);
 }
 function quizOf(now, idx = 1) {
   const key = `${dayKey(now)}#${idx}`;
@@ -465,12 +477,284 @@ function quizOf(now, idx = 1) {
     const others = [...pick.distract];
     const order = [];
     for (let i = 0; i < 3; i += 1) order.push(i === at ? pick.correct : others.shift());
-    quiz = { date: dayKey(now), idx, ref: pick.ref, doc: pick.doc, snippet: pick.snippet, correct: pick.correct, order, basis: pick.basis, confidence: pick.confidence, line: pick.line };
+    quiz = { date: dayKey(now), idx, ref: pick.ref, doc: pick.doc, snippet: pick.snippet, correct: pick.correct, order, basis: pick.basis, confidence: pick.confidence, line: pick.at, run: pick.run };
   }
   _quizMemo.set(key, quiz);
   return quiz;
 }
 const CIRCLED = ['①', '②', '③'];
+
+// ── 시대·일상어·소장처로 찾기 (v1.2) ──────────────────────────────────
+const squashKey = (s) => String(s == null ? '' : s).normalize('NFC').toLowerCase().replace(/[\s\u00a0]+/g, '');
+const epNum = (d) => Number(String((d && d.ep) || '').replace(/\D/g, '')) || 9999;
+// 최신순(같은 해면 편 번호·순서) — 시대를 물었을 때 '요즘 것부터' 보여 준다
+const byYearDesc = (a, b) => (b.year || 0) - (a.year || 0) || epNum(a) - epNum(b) || a.o - b.o;
+const docsInRange = (from, to) => DOCS.filter((d) => d.ep && d.year && d.year >= from && d.year <= to);
+
+// 범위 밖에서 가장 가까운 해(아래·위) — 문서가 없을 때 지어내지 않고 이걸 밝힌다.
+function nearestYears(from, to) {
+  const { years, yearCount } = index();
+  const below = [...years].reverse().find((y) => y < from);
+  const above = years.find((y) => y > to);
+  return [
+    below != null ? { year: below, n: yearCount.get(below), gap: from - below } : null,
+    above != null ? { year: above, n: yearCount.get(above), gap: above - to } : null,
+  ].filter(Boolean).sort((a, b) => a.gap - b.gap);
+}
+
+// 시대 하나 — '영조 때'(재위 1724–1776) · '17세기'(1601–1700) · '1800년대'(1800–1899).
+function eraAnswer(period, remainder = '') {
+  const { label, from, to, note } = period;
+  const extra = trimTail(remainder || '');
+  const docs = docsInRange(from, to);
+  const hits = extra ? searchDocs({ query: extra, yearFrom: from, yearTo: to, scope: 'series', limit: 40 }) : null;
+
+  if (hits && hits.hits.length) {
+    const picked = hits.hits.map((i) => DOCS[i]).sort(byYearDesc).slice(0, LIMIT.listItems);
+    return response({
+      outputs: [
+        simpleText(`‘${clip(extra, 16)}’ — ${label}(${note}) 안에서 ${hits.total}건을 찾았어요.\n최신 것부터 ${picked.length}건을 골랐어요. 누르면 그 문서를 펼쳐 봐요.`),
+        listCard({
+          headerTitle: `${clip(label, 14)} · ${clip(extra, 14)}`,
+          items: picked.map((d) => ({ title: `${yearOf(d)} — ${clip(titleShort(d), 22)}`, description: `${typeOf(d)} · ${docRef(d)}`, messageText: docRef(d) })),
+          buttons: [msgButton('빈칸 추정', `${docRef(picked[0])} 빈칸 추정`), webButton('웹에서 보기', SITE.studio)],
+        }),
+      ],
+      quickReplies: [QUICK.quiz, QUICK.today, QUICK.theme, QUICK.help],
+      intent: 'era',
+    });
+  }
+
+  if (docs.length) {
+    const picked = [...docs].sort(byYearDesc).slice(0, LIMIT.listItems);
+    const head = extra
+      ? `${label}(${note}) 문서는 ${docs.length}건이지만, 그 안에서 ‘${clip(extra, 12)}’가 들어간 문서는 찾지 못했어요.\n시대 문서 전체를 최신순으로 보여 드릴게요.`
+      : `${label}(${note})에 적힌 문서 ${docs.length}건이에요.\n최신 것부터 ${picked.length}건을 골랐어요. 누르면 그 문서를 펼쳐 봐요.`;
+    return response({
+      outputs: [
+        simpleText(head),
+        listCard({
+          headerTitle: `${clip(label, 16)} 문서 ${docs.length}건`,
+          items: picked.map((d) => ({ title: `${yearOf(d)} — ${clip(titleShort(d), 22)}`, description: `${typeOf(d)} · ${clip(ownerOf(d), 18)}`, messageText: docRef(d) })),
+          buttons: [msgButton('빈칸 추정', `${docRef(picked[0])} 빈칸 추정`), webButton('웹에서 보기', SITE.studio)],
+        }),
+      ],
+      quickReplies: [
+        ...picked.slice(0, 2).map((d, i) => quickReply(`${i + 1}번 문서`, docRef(d))),
+        QUICK.quiz, QUICK.today, QUICK.help,
+      ],
+      intent: 'era',
+    });
+  }
+
+  // 그 시대에 문서가 없다 — 가장 가까운 해와 범위를 정직하게
+  const near = nearestYears(from, to);
+  const rows = [`${label}(${note})에 적힌 문서는 「고문서 한 장」 ${C.docs}건 가운데 없어요.`, ''];
+  if (near.length) {
+    rows.push(`가장 가까운 해는 ${near.map((n) => `${n.year}년(${n.n}건)`).join(' · ')}이에요.`);
+    for (const n of near) {
+      const rr = searchDocs({ yearFrom: n.year, yearTo: n.year, limit: 1 });
+      if (rr.hits.length) rows.push(`· ${n.year}년 — ${docRow(DOCS[rr.hits[0]])}`);
+    }
+  } else {
+    rows.push('이 데이터에는 그 시기의 문서가 없어요.');
+  }
+  rows.push('', `연대 범위는 ${C.span[0]}–${C.span[1]}년이에요. 다른 왕이나 세기로 물어보셔도 됩니다.`);
+  return response({
+    outputs: [simpleText(rows.join('\n'))],
+    quickReplies: [
+      ...near.map((n) => quickReply(`${n.year}년`, `${n.year}년 문서`)),
+      QUICK.today, QUICK.quiz, QUICK.help,
+    ],
+    intent: 'era',
+  });
+}
+
+// 일상어 하나 — '집 판 문서'는 옛 문서로 무엇인지 한 줄로 옮기고 그 계열 문서를 보여 준다.
+function everydayAnswer(hit, said = '') {
+  const { entry, word } = hit;
+  const docs = docsOfTypes(entry.types);
+  const seen = new Set(docs.map((d) => d.id));
+  if (!docs.length) return null;
+  const typeN = docs.length;
+  // 유형만으로 너무 적으면(예: '노비' 3건) 본문에 그 말이 나오는 문서까지 넣고 몇 건인지 밝힌다.
+  let widened = 0;
+  if (typeN < 5) {
+    const r = searchDocs({ query: word, scope: 'series', limit: 60 });
+    for (const i of r.hits) {
+      const d = DOCS[i];
+      if (!d.ep || seen.has(d.id)) continue;
+      seen.add(d.id);
+      docs.push(d);
+      widened += 1;
+    }
+  }
+  docs.sort(byYearDesc);
+  const byType = new Map();
+  for (const d of docs) {
+    const t = str(d.type);
+    byType.set(t, (byType.get(t) || 0) + 1);
+  }
+  const top = [...byType].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 3);
+  const g = entry.term ? glossaryLookup(entry.term) : null;
+  const meaning = g && g.match === 'exact' ? str(g.meaning) : '';
+  const rows = [`‘${clip(said || word, 16)}’ — 옛 문서로는 ${entry.lead}예요.`];
+  if (meaning && meaning !== entry.lead) rows.push(`「${entry.term}」 — ${meaning}.`);
+  rows.push('', `데이터셋 ${C.docs}건 가운데 ${docs.length}건 — ${top.map(([t, n]) => `${t} ${n}건`).join(' · ')}.`);
+  if (widened) rows.push(`(유형으로 ${typeN}건, 본문에 ‘${clip(word, 10)}’가 나오는 문서까지 ${widened}건 더했어요.)`);
+  if (docs.length > 1) rows.push('최신 것부터 골랐어요. 카드를 눌러 펼쳐 보세요.');
+  const picked = docs.slice(0, 4);
+  return response({
+    outputs: [
+      simpleText(rows.join('\n')),
+      picked.length > 1 ? carousel(picked.map(resultCard)) : docCardOf(picked[0]),
+    ],
+    quickReplies: [
+      ...picked.slice(0, 3).map((d, i) => quickReply(`${i + 1}번 문서`, docRef(d))),
+      QUICK.lacunaExample, QUICK.quiz, QUICK.help,
+    ],
+    intent: 'everyday',
+  });
+}
+
+// '관고 문서'처럼 유형 이름을 그대로 부르면 그 유형만 모아 최신순으로
+function typeNameOf(said) {
+  const m = trimTail(said).match(/^(.+?)\s*(?:문서|유형)\s*(?:들)?\s*$/);
+  if (!m) return '';
+  const name = str(m[1]).replace(/^(같은|그|이)\s+/, '');
+  const known = index().typeCount;
+  if (!name) return '';
+  if (known.has(name)) return name;
+  const cands = [...known.keys()].filter((k) => name.includes(k) || k.includes(name)).sort((a, b) => b.length - a.length);
+  return cands.length === 1 ? cands[0] : '';
+}
+function typeAnswer(name) {
+  const t = str(name);
+  if (!t) return null;
+  const docs = DOCS.filter((d) => d.ep && (str(d.type) === t || str(d.type).includes(t)));
+  if (!docs.length) return null;
+  docs.sort(byYearDesc);
+  const g = glossaryLookup(t);
+  const meaning = g && g.match === 'exact' && str(g.meaning) !== t ? str(g.meaning) : '';
+  const picked = docs.slice(0, LIMIT.listItems);
+  const rows = [`‘${clip(t, 16)}’ 문서 ${docs.length}건이에요.`];
+  if (meaning) rows.push(`「${clip(t, 14)}」 — ${meaning}.`);
+  rows.push('', '최신 것부터 골랐어요. 누르면 그 문서를 펼쳐 봐요.');
+  return response({
+    outputs: [
+      simpleText(rows.join('\n')),
+      listCard({
+        headerTitle: `${clip(t, 18)} ${docs.length}건`,
+        items: picked.map((d) => ({ title: `${yearOf(d)} — ${clip(titleShort(d), 22)}`, description: `${ownerOf(d)} · ${docRef(d)}`, messageText: docRef(d) })),
+        buttons: [msgButton('빈칸 추정', `${docRef(picked[0])} 빈칸 추정`), webButton('웹에서 보기', SITE.studio)],
+      }),
+    ],
+    quickReplies: [
+      ...picked.slice(0, 2).map((d, i) => quickReply(`${i + 1}번 문서`, docRef(d))),
+      QUICK.quiz, QUICK.today, QUICK.help,
+    ],
+    intent: 'type',
+  });
+}
+
+// 소장처·가문·지역·종류(문중·사찰·서원·마을·향교·박물관)로 읽는다
+function holderTarget(q) {
+  const raw = squashKey(q);
+  if (!raw) return null;
+  const kindKey = KIND_ALIAS[raw] || KIND_ALIAS[raw.replace(/(문서|자료|서류|들)$/g, '')] || '';
+  if (kindKey && KINDS.includes(kindKey)) return { mode: 'kind', value: kindKey, key: raw };
+  const regions = new Set(EPISODES.map((e) => e.region).filter((r) => r && r !== '여러 지역' && r !== '기타'));
+  if (regions.has(raw)) return { mode: 'region', value: raw, key: raw };
+  const core = raw.replace(/종가|문중|고택|댁|가문|집안|소장처|문서|자료|서류/g, '');
+  for (const key of [raw, core]) {
+    if (!key || key.length < 2) continue;
+    const hits = EPISODES.filter((e) => squashKey(e.collection).includes(key) || squashKey(e.holder).includes(key));
+    if (hits.length) return { mode: 'clan', value: key, episodes: hits, key: raw };
+  }
+  return null;
+}
+function holderAnswer(target) {
+  const eps = (target.episodes || EPISODES.filter((e) => (target.mode === 'region' ? e.region === target.value : e.kind === target.value)))
+    .slice()
+    .sort((a, b) => (b.docs || 0) - (a.docs || 0) || String(a.ep).localeCompare(String(b.ep)));
+  if (!eps.length) return null;
+  const docN = eps.reduce((s, e) => s + (e.docs || 0), 0);
+  const places = new Set(eps.map((e) => e.collection || e.title));
+  const placeN = places.size;
+  const head = target.mode === 'clan'
+    ? `‘${clip(target.value, 16)}’ — 소장처 ${placeN}곳 · 문서 ${docN}건이에요.${eps.length > placeN ? ` (묶음 ${eps.length}편)` : ''}\n문중·종가가 간직한 문서는 임명장·분재기·편지가 한 묶음으로 남습니다.`
+    : target.mode === 'region'
+      ? `${target.value} 지역 문중·마을 문서 — ${placeN}곳 · 문서 ${docN}건이에요.\n한 고장의 집안들이 남긴 문서를 모아 봤어요.`
+      : `${target.value} 문서 — ${placeN}곳 · 문서 ${docN}건이에요.`;
+  return response({
+    outputs: [
+      simpleText(head),
+      listCard({
+        headerTitle: `${clip(target.value, 16)} 소장처 ${placeN}곳`,
+        items: eps.slice(0, LIMIT.listItems).map((e) => ({
+          title: clip(e.collection || e.title, 40),
+          description: `${e.kind || '소장처'} · ${e.region || '지역 미상'} · 문서 ${e.docs}건 · ${e.ep}`,
+          messageText: e.ep,
+        })),
+        buttons: [msgButton('인기 질문', '인기 질문'), webButton('전시관 열기', SITE.exhibit)],
+      }),
+    ],
+    quickReplies: [QUICK.quiz, QUICK.theme, QUICK.today, QUICK.help],
+    intent: 'holder',
+  });
+}
+
+// 빈 결과일 때 — 비슷한 유형·용어·인물·소장처를 자동으로 골라 낸다(지어내지 않고, 데이터에 있는 이름만).
+function suggestionsFor(q) {
+  const key = squashKey(q);
+  const out = [];
+  const seen = new Set();
+  if (!key) return out;
+  const push = (title, description, messageText, weight) => {
+    if (!messageText || seen.has(messageText)) return;
+    seen.add(messageText);
+    out.push({ title: clip(title, 40), description: clip(description, 60), messageText, weight });
+  };
+  for (const [type, n] of index().typeCount) {
+    const t = squashKey(type);
+    if (t === key) continue;
+    if (t.includes(key) || key.includes(t)) push(type, `문서 유형 · ${n}건`, `${type} 문서`, 40 + t.length);
+  }
+  // 글자 겹침 — '서찰'↔'간찰', '지폐'↔'지패'처럼 한두 글자만 틀린 말도 용어 사전에서만 받아 준다
+  // (문서 유형까지 글자로 맞추면 '금관'→'관고' 같은 헛제안이 늘어난다).
+  const keyChars = new Set([...key]);
+  for (const g of GLOSSARY_TERMS) {
+    const t = squashKey(g.term);
+    if (t === key) continue;
+    if (t.includes(key) || squashKey(g.meaning).includes(key)) {
+      push(g.term, `용어 · ${g.meaning}`, g.term, 30 + t.length);
+      continue;
+    }
+    if (keyChars.size < 2 || t.length !== keyChars.size) continue;
+    const tc = [...t];
+    let shared = 0;
+    let pos = 0;
+    [...key].forEach((ch, i) => {
+      if (tc.includes(ch)) shared += 1;
+      if (tc[i] === ch) pos += 1;
+    });
+    // 같은 자리에 오는 글자가 하나도 없으면 다른 낱말이다('지폐'→'교지' 같은 헛제안 금지)
+    if (!pos) continue;
+    const ratio = shared / keyChars.size;
+    const need = keyChars.size === 2 ? 0.34 : 0.5;
+    if (ratio >= need) push(g.term, `용어 · ${g.meaning}`, g.term, 20 + pos * 6 + shared * 2 - Math.abs(t.length - keyChars.size));
+  }
+  for (const [name] of DATA.people) {
+    if (name && key.length >= 2 && squashKey(name).includes(key)) push(name, '인물', name, 20);
+  }
+  for (const e of EPISODES) {
+    if (key.length >= 2 && squashKey(e.collection).includes(key)) push(e.collection, `소장처 · 문서 ${e.docs}건`, e.ep, 10);
+  }
+  for (const r of new Set(EPISODES.map((e) => e.region).filter(Boolean))) {
+    if (r !== '여러 지역' && r !== '기타' && key.length >= 1 && squashKey(r).includes(key)) push(`${r} 지역`, '지역 소장처', r, 5);
+  }
+  return out.sort((a, b) => b.weight - a.weight).slice(0, 5);
+}
 
 // ── 발화 해석 ──────────────────────────────────────────────────────────
 // 조사·서술어 꼬리를 떼어 낱말만 남긴다("고신이 뭐야" → "고신", "홍패 찾아줘" → "홍패").
@@ -486,6 +770,8 @@ function trimTail(s) {
 }
 
 const RE_QUIZ_ANSWER = /^퀴즈\s*(\d{1,2})?\s*(정답|답)\s*[:：]?\s*(.*)$/;
+// '힌트' — 정답을 가리고 근거만 ("퀴즈 2 힌트", "힌트 보기", "힌트")
+const RE_QUIZ_HINT = /^(?:퀴즈\s*(\d{1,2})\s*)?(?:힌트|hint)(?:\s*보기)?$/i;
 const RE_QUIZ = /퀴즈|문제\s*내|맞히|맞혀|도전/;
 const RE_LACUNA = /빈\s*칸|빈자리|빈\s*자리|□|▢|훼손|복원|추정|가려|지워|판독\s*안|못\s*읽/;
 const RE_GLOSSARY = /용어|뜻|의미|사전|서식|해설|설명|무슨\s*문서|어떤\s*문서|란\b|이란/;
@@ -625,21 +911,16 @@ function browseAnswer(kind = 'popular') {
       { title: '🎯 오늘의 빈칸 퀴즈', description: '하루 한 문제 · 정답과 근거까지', messageText: '오늘의 빈칸 퀴즈' },
       { title: '🕳️ 빈칸 추정 예시', description: '훼손된 자리의 후보와 근거 보기', messageText: '빈칸 추정 예시' },
       { title: '📜 혼인 문서', description: '혼서 · 납폐서 · 분재기 모아 보기', messageText: '혼인 문서' },
-      { title: '📖 고신이 뭐야?', description: '임명장의 옛 이름, 107건', messageText: '고신이 뭐야' },
-      { title: '🏛️ 이언적 문서', description: '회재 이언적이 남긴 문서 10건', messageText: '이언적' },
+      { title: '📖 고신이 뭐야?', description: `임명장의 옛 이름, ${index().typeCount.get('고신') || 0}건`, messageText: '고신이 뭐야' },
+      { title: '🏛️ 이언적 문서', description: `회재 이언적이 남긴 문서 ${searchDocs({ query: '이언적', limit: 1 }).total}건`, messageText: '이언적' },
     ],
     buttons: [msgButton('테마로 찾기', '테마로 찾기'), webButton('1분 체험실', SITE.studio)],
   };
   const theme = {
     header: '테마로 찾기',
     lead: '관심 있는 주제를 고르면 그 주제의 문서를 카드로 모아 드려요.',
-    items: [
-      { title: '👪 가족과 혼인', description: '혼서 · 납폐서 · 분재기 27건', messageText: '혼인' },
-      { title: '📜 임명과 관직', description: '고신 107건 · 관고 · 차첩', messageText: '고신' },
-      { title: '💌 편지와 안부', description: '주고받은 편지 62건', messageText: '편지' },
-      { title: '⚖️ 소송과 하소연', description: '관에 올린 소지 51건', messageText: '소지' },
-      { title: '📚 과거와 합격', description: '홍패 74건 · 백패 54건', messageText: '홍패' },
-    ],
+    // 개수는 데이터에서 센다(색인) — 문서가 늘면 숫자도 따라간다.
+    items: index().themes.map((t) => ({ title: t.label, description: `${t.desc} · ${t.n}건`, messageText: t.query })),
     buttons: [msgButton('인기 질문', '인기 질문'), webButton('전시관 열기', SITE.exhibit)],
   };
   const cfg = kind === 'theme' ? theme : popular;
@@ -810,26 +1091,83 @@ function otherInEpisodeChips(d) {
 }
 
 function docAnswer(d) {
+  const ep = episodeOf(d);
   const rows = [
-    `${docRef(d)} · ${yearOf(d)} · ${typeOf(d)}`,
+    `${docRef(d)} · ${typeOf(d)}`,
     `「${clip(titleBare(d), 44)}」`,
+    '',
+    `누가 — ${whoOf(d, ep)}`,
+    `언제 — ${whenOf(d)}`,
+    `왜 — ${whyOf(d, ep)}`,
+    '',
     `${ownerOf(d)} 소장`,
   ];
-  if (d.persons && d.persons.length) rows.push(`인물: ${clip(d.persons.slice(0, 3).join(', '), 50)}`);
-  rows.push('', oneLiner(d, 130));
-  if (d.translation) rows.push('', `번역: ${clipSentence(d.translation, 130)}`);
-  rows.push('', d.review ? '사람이 원본과 대조한 문서예요.' : '사람 대조 전 초안이에요. 인용 전에 원문을 함께 확인해 주세요.');
+  const tail = d.review ? '사람이 원본과 대조한 문서예요.' : '사람 대조 전 초안이에요. 인용 전에 원문을 함께 확인해 주세요.';
+  const translation = d.translation ? `번역: ${clipSentence(d.translation, 110)}` : '';
+  // 모바일에서 접히지 않게 520자 안에서 — 넘치면 번역 줄부터 덜어낸다
+  if (translation && rows.join('\n').length + translation.length + tail.length + 4 <= 505) rows.push('', translation);
+  rows.push('', tail);
+  const chips = [
+    quickReply('이 문서 빈칸 추정', `${docRef(d)} 빈칸 추정`),
+    ...relatedChips(d),
+    ...otherInEpisodeChips(d),
+    QUICK.studio,
+    QUICK.help,
+  ];
   return response({
     outputs: [docCardOf(d), simpleText(rows.join('\n'))],
-    quickReplies: [
-      quickReply('이 문서 빈칸 추정', `${docRef(d)} 빈칸 추정`),
-      ...otherInEpisodeChips(d),
-      QUICK.today,
-      QUICK.studio,
-      QUICK.help,
-    ].slice(0, LIMIT.quickReplies),
+    quickReplies: chips.slice(0, LIMIT.quickReplies),
     intent: 'doc',
   });
+}
+
+// 누가 · 언제 · 왜 — 카톡 한 화면에서 문서의 앞뒤가 잡히게 하는 세 줄.
+const hasBatchim = (s) => {
+  const t = String(s || '').replace(/\s*\(.*$/, '').trim();
+  const ch = [...t].pop() || '';
+  const c = ch.charCodeAt(0);
+  return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 !== 0 : false;
+};
+function whoOf(d, ep) {
+  if (d.persons && d.persons.length) {
+    const names = d.persons.slice(0, 2);
+    const josa = hasBatchim(names[names.length - 1]) ? '이' : '가';
+    return clip(`${names.join(' · ')}${josa} 남긴 ${typeOf(d)}`, 46);
+  }
+  if (ep && ep.collection) {
+    const josa = hasBatchim(ep.collection) ? '이' : '가';
+    const holderLine = !ep.kind || ep.kind === '문중' ? `${ep.collection} 문중이 간직한 ${typeOf(d)}` : `${ep.collection}${josa} 소장한 ${typeOf(d)}`;
+    return clip(holderLine, 46);
+  }
+  return `${typeOf(d)} — 인물은 기록에 없습니다`;
+}
+function whenOf(d) {
+  if (!d.year) return '연도 미상(원문에 날짜가 없거나 판독 전) — 시대는 문서 유형과 인물로만 짐작할 수 있어요';
+  const r = reignOf(d.year);
+  return r ? `${d.year}년 · ${r.name} ${r.n}` : `${d.year}년`;
+}
+function whyOf(d, ep) {
+  // 문서 자체의 한 줄 요약 → 자세한 해제 → 편의 기획 의도 순으로 고른다
+  const src = d.summary || d.note || (ep && ep.purpose) || d.caption || '';
+  const s = clipSentence(src, 90);
+  return s || '문서 목적이 기록에 적혀 있지 않아요 — 원문을 함께 봐야 합니다';
+}
+// 그 해가 어느 왕의 몇 년인가 (즉위년 = 원년 관례 — 영조 52년 = 1776년)
+function reignOf(year) {
+  for (const [name, from, to] of KINGS) {
+    if (year >= from && year <= to) {
+      const n = year - from;
+      return { name, n: n === 0 ? '즉위년' : `${n}년` };
+    }
+  }
+  return null;
+}
+// 문맥형 칩 — 같은 시대(십 년 단위)와 같은 유형으로 기어가며 보게 한다.
+function relatedChips(d) {
+  const out = [];
+  if (d.year) out.push(quickReply('같은 시대 문서', `${Math.floor(d.year / 10) * 10}년대 문서`));
+  if (str(d.type)) out.push(quickReply('같은 유형 문서', `${str(d.type)} 문서`));
+  return out;
 }
 
 function searchAnswer(query, { scope = 'series', lead = '' } = {}) {
@@ -977,10 +1315,47 @@ function quizAnswer({ now, idx = 1 }) {
     quickReplies: [
       ...q.order.map((t, i) => quickReply(`${CIRCLED[i]} ${t}`, `퀴즈 ${q.idx} 정답 ${t}`)),
       quickReply('정답 보기', `퀴즈 ${q.idx} 정답`),
+      quickReply('힌트 보기', `퀴즈 ${q.idx} 힌트`),
       QUICK.today,
       QUICK.help,
     ],
     intent: 'quiz',
+  });
+}
+
+// 힌트 — 정답 글자는 가리고 엔진 근거 한 줄만 (그 자리의 줄·글자 위치와 신뢰도).
+// 근거 문장에 정답 글자가 섮여 있으면 그 글자만 □ 로 가린다 — 힌트가 답을 입에 넣어 주면 안 된다.
+function sanitizeHint(text, answer) {
+  let s = str(text);
+  for (const ch of [...str(answer)]) {
+    if (!ch) continue;
+    s = s.split(ch).join('□');
+  }
+  return s;
+}
+function quizHint({ now, idx = 1 }) {
+  const q = quizOf(now, idx);
+  if (!q) return quizAnswer({ now, idx });
+  const basis = sanitizeHint(q.basis, q.correct);
+  const rows = [
+    `💡 힌트 ${q.idx > 1 ? `#${q.idx}` : ''}`.trim(),
+    '',
+    `자리 — ${q.line} · ${[...str(q.correct)].length}자`,
+    basis ? `근거 — ${clip(basis, 150)}` : '근거 — 이 자리는 엔진이 뚜렷한 규칙을 못 찾았어요. 앞뒤 글자와 문서 연도로 좁혀 보세요(지어내지 않습니다).',
+    `신뢰도 ${q.confidence}`,
+    '',
+    '정답 글자는 알려 드리지 않아요. 아래에서 다시 골라 보세요.',
+    q.order.map((t, i) => `${CIRCLED[i]} ${t}`).join('   '),
+  ];
+  return response({
+    outputs: [simpleText(rows.join('\n'))],
+    quickReplies: [
+      ...q.order.map((t, i) => quickReply(`${CIRCLED[i]} ${t}`, `퀴즈 ${q.idx} 정답 ${t}`)),
+      quickReply('정답 보기', `퀴즈 ${q.idx} 정답`),
+      QUICK.today,
+      QUICK.help,
+    ],
+    intent: 'quiz-hint',
   });
 }
 
@@ -1002,8 +1377,8 @@ function quizCheck({ now, idx = 1, answer = '', reveal = false }) {
   return response({
     outputs: [simpleText(rows.join('\n')), docCardOf(q.doc)],
     quickReplies: [
+      quickReply('다음 문제', `오늘의 빈칸 퀴즈 ${q.idx + 1}`),
       quickReply('이 문서 빈칸 추정', `${q.ref} 빈칸 추정`),
-      quickReply('다른 문제', `오늘의 빈칸 퀴즈 ${q.idx + 1}`),
       QUICK.today,
       QUICK.help,
     ],
@@ -1014,30 +1389,36 @@ function quizCheck({ now, idx = 1, answer = '', reveal = false }) {
 function noResultAnswer(query) {
   const q = str(query);
   const out = OUT_OF_SCOPE.find(([k]) => q.includes(k));
+  const sugg = suggestionsFor(q);
   const rows = [`‘${clip(q, 20)}’에 맞는 문서를 찾지 못했어요.`];
   if (out) rows.push(`${out[1]}, 「고문서 한 장」 ${C.docs}건에는 들어 있지 않아요.`);
+  if (sugg.length) rows.push('', '비슷한 말로는 이런 문서가 있어요 — 아래 목록을 눌러 보세요.');
   rows.push(
     '',
     `이 코퍼스는 ${C.span[0]}–${C.span[1]}년 고문서 ${C.docs}건을 담고 있어요. 고신·교지·홍패·호구단자·분재기·소지·차첩·편지 같은 생활 문서예요.`,
     '',
     '이렇게 다시 물어보세요',
     '· 유형으로 — “홍패”, “분재기”, “편지”',
-    '· 인물로 — “이언적”',
-    '· 뜻이 낯설면 — “고신이 뭐야”',
+    '· 요즘 말로 — “집 판 문서”, “임명장”, “세금”',
+    '· 시대·인물로 — “영조 때 문서”, “이언적”',
   );
+  const list = sugg.length
+    ? listCard({
+      headerTitle: '흑시 이것을 찾으셨나요',
+      items: sugg.map((s) => ({ title: s.title, description: s.description, messageText: s.messageText })),
+      buttons: [msgButton('인기 질문', '인기 질문'), webButton('1분 체험실', SITE.studio)],
+    })
+    : listCard({
+      headerTitle: '이건 어떠세요',
+      items: [
+        { title: '📜 홍패', description: '과거 합격 증서 74건', messageText: '홍패' },
+        { title: '💌 편지', description: '주고받은 편지 62건', messageText: '편지' },
+        { title: '🧾 분재기', description: '재산을 나눈 기록 17건', messageText: '분재기' },
+      ],
+      buttons: [msgButton('인기 질문', '인기 질문'), webButton('1분 체험실', SITE.studio)],
+    });
   return response({
-    outputs: [
-      simpleText(rows.join('\n')),
-      listCard({
-        headerTitle: '이건 어떠세요',
-        items: [
-          { title: '📜 홍패', description: '과거 합격 증서 74건', messageText: '홍패' },
-          { title: '💌 편지', description: '주고받은 편지 62건', messageText: '편지' },
-          { title: '🧾 분재기', description: '재산을 나눈 기록 17건', messageText: '분재기' },
-        ],
-        buttons: [msgButton('인기 질문', '인기 질문'), webButton('1분 체험실', SITE.studio)],
-      }),
-    ],
+    outputs: [simpleText(rows.join('\n')), list],
     quickReplies: commonQuick(),
     intent: 'empty',
   });
@@ -1069,7 +1450,9 @@ export function routeKakao(payload = {}, { now = new Date(), budgetMs = 0 } = {}
   };
 
   try {
-    // 0) 퀴즈 — '빈칸'이 들어 있어도 퀴즈가 먼저다(오늘의 빈칸 퀴즈).
+    // 0) 퀴즈 힌트 · 정답 — '빈칸'이 들어 있어도 퀴즈가 먼저다(오늘의 빈칸 퀴즈).
+    const hint = said.match(RE_QUIZ_HINT);
+    if (hint) return run(() => quizHint({ now, idx: hint[1] ? Number(hint[1]) : 1 }));
     const ans = said.match(RE_QUIZ_ANSWER);
     if (ans) {
       const idx = ans[1] ? Number(ans[1]) : 1;
@@ -1096,6 +1479,36 @@ export function routeKakao(payload = {}, { now = new Date(), budgetMs = 0 } = {}
       }
     }
     if (wantsLacuna) return run(() => lacunaAnswer({ target: {}, text, params, deadline }));
+    // 이 코퍼스에 없는 대표 사료(승정원일기·조선왕조실록 등)는 범위를 밝힌다 — 시대 표보다 먼저.
+    if (OUT_OF_SCOPE.some(([k]) => said.includes(k))) return run(() => noResultAnswer(said));
+
+    // 2) 시대 — '영조 때'·'17세기'·'1800년대'는 실제 연도 범위로 건다(문서가 없으면 가장 가까운 해).
+    const period = parsePeriod(`${said} ${query}`);
+    if (period) return run(() => eraAnswer(period, periodRemainder(`${said} ${query}`, period)));
+
+    // 3) 일상어 — '집 판 문서'·'임명장'처럼 요즘 말로 물어도 옛 문서 이름으로 답한다.
+    const everyday = everydayLookup(`${said} ${query}`.trim());
+    if (everyday) {
+      const a = everydayAnswer(everyday, said || query);
+      if (a) return run(() => a);
+    }
+
+    // 4) '관고 문서'처럼 유형 이름을 그대로 부르면 그 유형만 모아 최신순으로.
+    const typeName = typeNameOf(said || query);
+    if (typeName) {
+      const a = typeAnswer(typeName);
+      if (a) return run(() => a);
+    }
+
+    // 5) 소장처·가문·지역·종류 — '진주류씨'·'경성당'·'제주'·'사찰'.
+    //    가문 표지가 없으면 일반 검색으로 이미 건질 수 있을 때만 양보한다(동명 인물을 가로지지 않게).
+    const hq = said || query;
+    const ht = holderTarget(hq);
+    if (ht && (FAMILY_MARK.test(hq) || ht.mode !== 'clan' || searchDocs({ query: trimTail(hq), scope: 'series', limit: 1 }).total <= 2)) {
+      const a = holderAnswer(ht);
+      if (a) return run(() => a);
+    }
+
     if (RE_HELP.test(said) || RE_HELP.test(query)) return run(() => helpAnswer({ now }));
     if (RE_TODAY.test(text) && !RE_LACUNA.test(text)) return run(() => todayAnswer({ now }));
     if (RE_STATS.test(text)) return run(() => statsAnswer());
@@ -1163,7 +1576,22 @@ export const EXAMPLES = {
   lacuna: ['빈칸 추정 예시', 'EP.145#1 빈칸 추정', '17편 3번 빈칸'],
   glossary: ['고신이 뭐야', '차첩 뜻', '납폐서'],
   today: ['오늘의 고문서'],
-  quiz: ['오늘의 빈칸 퀴즈', '퀴즈 2 정답 遠'],
+  quiz: ['오늘의 빈칸 퀴즈', '퀴즈 1 힌트', '퀴즈 2 정답 遠'],
   browse: ['인기 질문', '테마로 찾기'],
   help: ['도움말', '사용법'],
+  everyday: ['집 판 문서', '임명장', '과거 합격증', '유산', '세금', '노비'],
+  era: ['영조 때 문서', '정조', '17세기 문서', '1800년대 문서'],
+  type: ['관고 문서', '시권 문서'],
+  holder: ['진주류씨', '경성당', '제주', '사찰'],
 };
+
+// 모듈 초기화 때 색인을 한 번 데운다 — 첫 요청이 스캔 비용을 떠안지 않게(첫 호출 < 100ms).
+// 구워 둔 data/kakao_index.json 이 있으면 수 ms, 없으면 여기서 0.2초를 쓰고 이후 요청은 빠르다.
+// 실패해도 요청 때 lazy 로 다시 만들 뿐이니 import 만으로 서버가 죽지 않게 감싼다.
+try {
+  index();
+  boxesIndex();
+  quizLibrary();
+} catch {
+  /* lazy 경로로 넘어간다 */
+}
