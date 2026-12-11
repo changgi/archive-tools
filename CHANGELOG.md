@@ -1,5 +1,13 @@
 # 변경 기록
 
+## 📱 발표 허브에 카카오톡 채널 `@archive100` — QR·1:1 채팅 카드 (2026-12-12)
+- **새 구역** — `presentation/index.html`의 「MCP 클라이언트 연결」 바로 아래에 「카카오톡에서 바로 써 보기 — 채널 @archive100」을 넣었습니다. 왼쪽에 1:1 채팅 QR, 오른쪽에 채널 정체·답장 형식·예시 질문 3종·버튼 2개·스킬 서버 주소. 같은 페이지의 `.kakao` 클래스로만 스타일을 더해 기존 팔레트(먹색·금색 괘선·세리프)를 그대로 씁니다
+- **QR** — 받은 `qr-chat.png`(375×382, 회색 배경에 라벨 `archive100`)에서 QR 모듈만 4모듈 조용영역과 함께 잘라 `presentation/files/qr-kakao-chat.png` **360×360**으로 넣었습니다. 흰 카드 안에서 CSS 200px(모바일 212px)로 렌더되고, 잘라낸 파일도 `cv2.QRCodeDetector`로 **100% 디코드**(`http://pf.kakao.com/_PwNWX/chat?from=qr`)됩니다
+- **링크** — 1:1 채팅 `http://pf.kakao.com/_PwNWX/chat` · 채널 홈 `http://pf.kakao.com/_PwNWX` (둘 다 HTTP 200, 채널 페이지 제목 `카카오톡채널 - archive100`). 상단 「바로 가는 길」 2번째와 푸터에도 `#kakao` 링크를 걸었습니다
+- **예시 질문** — “조선시대 혼인 문서 찾아줘” · “EP.145#1 빈칸 추정” · “고신이 뭐야”. 셋 다 라이브 스킬에 실제로 던져 응답을 확인했습니다(검색 → `산직차출문서` basicCard · 빈칸 → `차첩 兼□□使 → 防禦 0.82` · 용어 → `고신` 설명 + `EP.196#1`)
+- **응답 시간** — 같은 세 발화로 9회 실호출 **평균 0.19초**(중앙값 0.19 · 0.19~0.21초). 페이지에는 이 실측값만 적었습니다
+- **검증** — `ui-craft` strict **100.0 A+**(CORE 6/6 · EXT 9/9 · 0F/0W · 발행 게이트 3/3) · 1280·768·390 세 폭에서 가로 넘출 0 · 콘솔 오류 0 · QR 이미지 `width`/`height` 360으로 CLS 자리 확보 · 섹션 h2(페이지 h1 하나 유지)
+
 ## 💬 카카오톡 챗봇 스킬 `archive100` — `/api/kakao/skill` (Skill v2.0 · 콜백 지원 · 즉답 0.4초) (2026-12-12)
 - **새 표면** — 카카오 i 오픈빌더 봇 `archive100`(폴백 블록)이 부르는 스킬 서버를 `mcp/` 안에 추가했습니다. 엔드포인트 `https://archive-tools.archives.ai.kr/api/kakao/skill`(POST), 같은 주소 GET은 헬스체크(200 JSON). 기존 MCP `/api/mcp`(16도구)와 코드·경로·데이터 로더를 공유하되 서로 영향이 없습니다
 - **요청 계약** — 폴백 블록은 파라미터가 비어 있어 질문은 `userRequest.utterance` 한 곳으로만 받습니다. `userRequest.user.id`(채널 친구별 고정 ID)와 `userRequest.callbackUrl`(5분·1회용)을 읽고, 블록이 엔티티를 보내면 `action.params.query·doc·field`도 함께 봅니다. 사용자 ID는 저장·기록하지 않습니다
