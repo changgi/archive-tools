@@ -173,6 +173,9 @@ python3 scripts/verify_endpoint.py --url http://127.0.0.1:3111/api/mcp --repeat 
 node scripts/client-check.mjs         # 실제 MCP 클라이언트(SDK)로 붙어 도구 13종 + 프롬프트·리소스 호출
 python3 scripts/stress_edge.py        # 엣지케이스 54건 + 도구별 min/median/p95 (운영 기본)
 python3 evals/golden_10.py            # 골든 평가 15문항(운영 기본)
+node scripts/kakao-selftest.mjs      # 카카오 스킬 19발화 + 이상 payload — 응답 한도 검사(로컬)
+node scripts/kakao-selftest.mjs --url https://archive-tools.archives.ai.kr/api/kakao/skill   # 같은 점검을 운영 주소로
+node scripts/kakao-callback-test.mjs # 콜백(useCallback) 형식 · callbackUrl POST 실측
 ```
 
 CI는 `mcp/ci/mcp-verify.yml`(데이터 재생성 대조 · 정적 21건 · 빌드 · 엔드포인트 실측)입니다.
@@ -184,6 +187,62 @@ CI는 `mcp/ci/mcp-verify.yml`(데이터 재생성 대조 · 정적 21건 · 빌�
 `verify_endpoint.py`는 initialize · tools/list · 도구 16종 실호출(스킬·스크립트·하네스 포함) ·
 **같은 질의 여러 번 실행해 바이트 일치** · 24KB 한도 · 세션 헤더 없이 동작 ·
 새 도구 응답의 64자리 16진·입력 반사·민감 패턴 0건을 확인합니다. 운영 URL을 그대로 넣어 점검할 수 있습니다.
+
+## 카카오톡 챗봇 스킬 (`/api/kakao/skill`)
+
+카카오 i 오픈빌더 봇 **`archive100`** 의 폴백 블록이 이 주소를 부릅니다 — 카톡에서 고문서를 낱말·인물·연도로
+찾고, 훼손된 빈칸(□) 후보와 뜻풀이까지 받습니다. 주소는 `/api/mcp` 와 **다른 경로**라 MCP 동작과 무관합니다.
+
+| 항목 | 값 |
+|---|---|
+| 스킬 URL | `https://archive-tools.archives.ai.kr/api/kakao/skill` (**POST**) |
+| 헬스체크 | 같은 주소 **GET** → 200 JSON(서비스·데이터 지문·계약 요약) |
+| 인증 | 없음(읽기 전용 · 공개 데이터 · 개인정보 저장 0) |
+| 응답 | `Content-Type: application/json;charset=UTF-8` · `{"version":"2.0","template":{"outputs":[…],"quickReplies":[…]}}` |
+| 한도 | `outputs` 1~3 · `quickReplies` ≤10 · `simpleText.text` ≤1,000자 · 카드 제목 50자·설명 230자 · 응답 30,720B |
+| 시간 | 평상시 **0.4초 안쪽 즉답**. 3.5초 예산을 넘기면 `{"version":"2.0","useCallback":true}` 로 먼저 답하고 `userRequest.callbackUrl` 로 최종 응답 POST |
+
+### 요청 계약
+
+폴백 블록은 **파라미터가 비어 있어** 질문은 `userRequest.utterance` 한 곳으로만 옵니다. `userRequest.user.id` 는
+채널 친구별 고정 ID인데, 이 서버는 **받기만 하고 저장·기록하지 않습니다**(응답에도 남기지 않음).
+콜백이 켜진 블록이면 `userRequest.callbackUrl`(5분·1회용)이 함께 오고, 스킬 요청 헤더에 콜백 토큰이 있으면 그대로 되돌려 줍니다.
+블록에서 엔티티를 뽑아 보내는 경우(`action.params.query` · `doc` · `field`)도 함께 읽습니다.
+
+### 알아듣는 말
+
+| 의도 | 예 | 하는 일 |
+|---|---|---|
+| 검색 | `홍패` · `노비` · `이언적` · `혼인 납폐서` | 문서 최대 3건 + 1번 문서 카드(원문 이미지 · 전시 링크 · 빈칸 추정 버튼) |
+| 연도 | `1650년 문서` | 그 해 문서. 없으면 가장 가까운 해를 밝힘(지어내지 않음) |
+| 편·문서 | `17편` · `EP.17#3` · `17편 3번` | 편 구성·문서 목록, 또는 문서 전문 카드 |
+| 빈칸 추정 | `빈칸 추정 예시` · `EP.145#1 빈칸 추정` · `17편 3번 빈칸` | □자리별 후보·신뢰도·근거 요약(원문 □ 불변·미확정 가설 고지) |
+| 용어 | `고신이 뭐야` · `차첩 뜻` | 유형 사전의 뜻·읽는 법 + 실제 문서 예 |
+| 오늘의 고문서 | `오늘의 고문서` | 한국 날짜로 고정된 문서 한 건(같은 날 = 같은 문서) |
+| 도움말·통계 | `도움말` · `통계` | 쓰는 법, 규모(200편 · 726건 · 131소장처 · 빈칸 179건 756자리) |
+
+없는 사료는 없다고 밝힙니다(예: "승정원일기" → 이 코퍼스에 없음 + 무엇을 담고 있는지 안내). 낱말이 맞지 않으면
+용어 사전으로 한 번 더 보고, 그래도 없으면 이 코퍼스에 담긴 범위를 알려 줍니다.
+
+```bash
+curl -sS -X POST https://archive-tools.archives.ai.kr/api/kakao/skill \
+  -H 'Content-Type: application/json' \
+  -d '{"userRequest":{"utterance":"빈칸 추정 예시","user":{"id":"u1"}},"action":{"params":{}}}'
+```
+
+### 오픈빌더에 연결하기
+
+1. 관리자센터 → **스킬** → 스킬 등록: URL `https://archive-tools.archives.ai.kr/api/kakao/skill`, 인증 없음, **GET/POST 모두** 그대로.
+2. 폴백 블록 → 응답 설정을 **스킬 데이터로 사용** → 위 스킬 선택.
+3. 블록 **Callback 설정**은 켜 둡니다(켜져 있으면 느릴 때만 콜백, 빠른 답은 그대로 즉답).
+4. **배포** 후 운영 채널에서 발화 테스트. 봇테스트는 스킬 응답 v2에서만 콜백을 확인할 수 있습니다.
+
+### 정직 규칙
+
+- 판독·번역·해제는 데이터셋에 있는 문자열만 씁니다. 새 한자를 지어내지 않습니다.
+- 빈칸 후보는 늘 "미확정 가설"이고, 원문의 □는 지우거나 덮지 않습니다. 후보가 없으면 없다고 말합니다.
+- 사람 대조 기록이 없는 문서는 "사람 대조 전 초안"이라고 밝힙니다.
+- 이미지 이용·재배포는 소장처(한국학중앙연구원 한국고문서자료관) 동의가 필요합니다.
 
 ## 배포 (Vercel 빌드 CPU 0원)
 
