@@ -460,7 +460,8 @@ function quizLibrary() {
   if (p && p.quiz.length) {
     _quizLib = hydrateQuiz(p.quiz);
   } else {
-    _quizLib = hydrateQuiz(computeQuiz(boxesIndex(), index()));
+    // 색인 파일이 없거나 지문이 다를 때 — 같은 계산을 여기서 한다(구운 것과 같은 결과).
+    _quizLib = hydrateQuiz(computeQuiz(computeBoxes(), index()));
   }
   return _quizLib;
 }

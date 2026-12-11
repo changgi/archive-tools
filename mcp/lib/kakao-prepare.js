@@ -70,7 +70,8 @@ export function computeQuiz(boxes, engine) {
   const rank = { '높음': 3, '중간': 2, '낮음': 1 };
   const out = [];
   for (const row of boxes.rows) {
-    const d = docByRef(row.ref);
+    // 구운 색인은 참조(ref)만, 런타임 색인은 이미 편 문서(doc)를 갖는다 — 둘 다 받는다.
+    const d = row.doc || docByRef(row.ref);
     if (!d || !d.ep || !iiifOf(d)) continue;
     const items = analyzeDocument({ doc: d, key: docRef(d), field: 'original', corpus: engine.corpus, cites: engine.cites, iiif: iiifOf(d), pools: engine.pools, maxScan: 3 });
     for (const it of items) {
