@@ -10,7 +10,7 @@
    "c": 24,
    "d": 90
   },
-  "note": "문서마다 에이전트가 curation_item·curation_lacuna를 실제 호출하고, 필요하면 curation_search·curation_quotes·curation_timeline·curation_episode로 교차 근거를 찾았습니다. 원문 인용은 코퍼스 글자와 대조해 검증했고, 검증되지 않은 인용은 버렸습니다. 후보는 미확정 가설이며 원문 □를 덮지 않습니다.",
+  "note": "문서마다 에이전트가 curation_item·curation_lacuna를 실제 호출하고, 필요하면 curation_search·curation_quotes·curation_timeline·curation_episode로 교차 근거를 찾았습니다. 원문 인용은 코퍼스 글자와 대조해 검증했고, 검증되지 않은 인용은 버렸습니다. 후보는 미확정 가설이며 원문 □를 덮지 않습니다. 도구 수는 2026-12-11 v1.3.1(스킬·스크립트·하네스 3종 추가) 기준 16종으로 갱신했습니다.",
   "scope": "judge_qa",
   "cards": 24,
   "fields": "질문 · 30초 답변 · 확인된 수치 · 근거 출처 · 예상 후속 질문"
