@@ -949,7 +949,7 @@ Accept: application/json, text/event-stream
               <pre>{"jsonrpc":"2.0","id":1,"method":"tools/call",
  "params":{"name":"curation_item","arguments":{"id":"EP.142#1"}}}</pre></li>
           </ol>
-          <p class="pnote" style="margin:10px 0 0">도구 <b>13종 · 읽기 전용</b>(쓰기·삭제 0) · 같은 요청에는 같은 바이트로 답합니다. 공식 주소가 막히면 예비 주소 <code>archive-tools-mcp.vercel.app/api/mcp</code>를 쓰세요.</p>
+          <p class="pnote" style="margin:10px 0 0">도구 <b>16종 · 읽기 전용</b>(쓰기·삭제 0) · 같은 요청에는 같은 바이트로 답합니다. 공식 주소가 막히면 예비 주소 <code>archive-tools-mcp.vercel.app/api/mcp</code>를 쓰세요.</p>
         </div>
       </details>
     </div>
@@ -1060,7 +1060,7 @@ Accept: application/json, text/event-stream
     <a href="../examples/museum.html#ep17">문서관 ↔ 영상관</a><span class="sep">·</span>
     <a href="files/archive_tools_mcp_proposal_v2.pdf">기획서 PDF</a>
     <span class="sep">·</span><span>MIT License · 참가자 송창기</span>
-    <span class="fbot">© 2026 송창기 Song Chang-gi · archive-tools v1.0.0 · MCP 도구 13종 · 자료 출처 한국학중앙연구원 한국고문서자료관(이미지 재사용은 소장처 동의) · 최종 갱신 2026-12-09</span>
+    <span class="fbot">© 2026 송창기 Song Chang-gi · archive-tools v1.0.0 · MCP 도구 16종(v1.3.1) · 자료 출처 한국학중앙연구원 한국고문서자료관(이미지 재사용은 소장처 동의) · 최종 갱신 2026-12-11</span>
   </footer>
 </div>
 
@@ -4342,7 +4342,7 @@ Accept: application/json, text/event-stream
     if (settled) return;
     settled = true;
     paint('static', UI('v1.0 운영 중 · ', 'v1.0 live · ') + TOOLS + UI('도구', ' tools'),
-      UI('실시간 확인 실패 — 마지막 배포 기준(Builder v1.2 · 13도구)으로 표시합니다. ' + HEALTH + ' 에서 직접 확인하세요.',
+      UI('실시간 확인 실패 — 마지막 배포 기준(Builder v1.3 · 16도구)으로 표시합니다. ' + HEALTH + ' 에서 직접 확인하세요.',
          'Live check failed — showing the last deployment (Builder v1.2 · 13 tools). Check ' + HEALTH + ' yourself.'),
       'STATIC');
   }

@@ -557,7 +557,7 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
     </ul>
     <div class="opuspill" id="opus55">
       <span class="obadge">Opus 5.5</span>
-      <span class="otxt"><b>726건 도슨트 · 200편 해설 · 빈칸 659자리 · 대표 110편 · Q&amp;A 24장</b> — Claude Opus 5.5가 실제 호출로 붙였습니다. 12-10 밤에는 <b>□ 사료 191건 전수 3라운드 교차검증(573회)</b>과 <b>문서 154건 3중 대조</b>를 더했고, 12-11에는 <b>문서 748건 전수 · 편 203편 전수 · 4~5라운드 · 최종 확정</b>까지 닫아 <b>운영 실행 5,791회 · 실패 0</b>, <b>크레딧 1,197,651원 집행 · 2,349원 잔여</b> (12-11 15:57 실측).</span>
+      <span class="otxt"><b>726건 도슨트 · 200편 해설 · 빈칸 659자리 · 대표 110편 · Q&amp;A 24장</b> — Claude Opus 5.5가 실제 호출로 붙였습니다. 12-10 밤에는 <b>□ 사료 191건 전수 3라운드 교차검증(573회)</b>과 <b>문서 154건 3중 대조</b>를 더했고, 12-11에는 <b>문서 748건 전수 · 편 203편 전수 · 4~5라운드 · 최종 확정</b>까지 닫아 <b>운영 실행 5,791회 · 실패 0</b>, <b>크레딧 1,197,651원 집행 · 2,349원 잔여</b> (12-11 16:07 실측).</span>
       <a class="ogo" href="credit-report.html">크레딧 활용 리포트 — 5,791회 · 잔여 2,349원</a>
     </div>
     <p class="qlinks">
@@ -725,8 +725,8 @@ footer .foot-meta a{display:inline;line-height:1.75;color:var(--gold-l);text-dec
           <div class="a6-no" aria-hidden="true"><b>03</b><span>INFRA</span></div>
           <div class="a6-body">
             <p class="a6-k">Infra · Tools &amp; MCP</p>
-            <h3>MCP 세 서버 — 43채널 · 13도구 · 12도구</h3>
-            <p class="a6-d">「고문서 한 장」은 <code>korea-archive-mcp</code>(8개국 43채널 연합 검색)와 <code>archive-bm-tools</code>(보존기간·처분 판정 12도구)를 곁에 두고, 자기 13도구를 더해 씁니다. 셋 다 <b>읽기 전용</b>이라 잘못된 답이 데이터를 바꾸지 않습니다.</p>
+            <h3>MCP 세 서버 — 43채널 · 16도구 · 12도구</h3>
+            <p class="a6-d">「고문서 한 장」은 <code>korea-archive-mcp</code>(8개국 43채널 연합 검색)와 <code>archive-bm-tools</code>(보존기간·처분 판정 12도구)를 곁에 두고, 자기 16도구(검색·전문·편·인물·연표·인용·유형·빈칸·통계·소장처 + 스킬·스크립트·하네스 계층 3종)를 더해 씁니다. 셋 다 <b>읽기 전용</b>이라 잘못된 답이 데이터를 바꾸지 않습니다.</p>
             <ul class="a6-chips"><li><b>13</b> 도구 · readOnly</li><li>43채널 · 8개국</li><li>BM 판정 <b>12</b> 도구</li></ul>
           </div>
         </li>
@@ -862,7 +862,7 @@ Accept: application/json, text/event-stream
         <div class="lvhead"><span class="lvno">①</span>
           <div><b>실행 완성도 <em>30점</em></b><span>initialize → tools/list</span></div>
           <button type="button" class="runlv">실행</button></div>
-        <p class="lvask">“심사위원이 주소를 붙이면 정말 도구가 뜨는가?” — 프로토콜 협상과 도구 13종·프롬프트·리소스 목록을 한 번에 받아 옵니다.</p>
+        <p class="lvask">“심사위원이 주소를 붙이면 정말 도구가 뜨는가?” — 프로토콜 협상과 도구 16종·프롬프트 16종·리소스 4종 목록을 한 번에 받아 옵니다.</p>
         <p class="lvout" data-out>아직 실행하지 않았습니다.</p>
       </li>
       <li class="lv" data-key="problem">
@@ -890,13 +890,13 @@ Accept: application/json, text/event-stream
         <div class="lvhead"><span class="lvno">⑤</span>
           <div><b>구성 적절성 <em>10점</em></b><span>tools/list 어노테이션 → prompts/list → resources/list</span></div>
           <button type="button" class="runlv">실행</button></div>
-        <p class="lvask">“도구가 서로 겹치지 않고 안전하게 짜였는가?” — 13종이 모두 읽기 전용·멱등으로 선언되었는지, 프롬프트 4종·리소스 2종이 MCP 표준대로 실려 있는지 봅니다.</p>
+        <p class="lvask">“도구가 서로 겹치지 않고 안전하게 짜였는가?” — 16종이 모두 읽기 전용·멱등으로 선언되었는지, 프롬프트 16종·리소스 4종이 MCP 표준대로 실려 있는지 봅니다.</p>
         <p class="lvout" data-out>아직 실행하지 않았습니다.</p>
       </li>
     </ol>
 
     <div class="sec-head"><h2>MCP 클라이언트 연결</h2><span>CONNECT</span></div>
-    <p class="sec-note">심사위원·실사용자가 지금 자기 에이전트에 이 서버를 붙여 13종 도구를 직접 시험할 수 있습니다. 가입·키·설치 없이 아래 설정을 복사해 붙여 넣으면 되고(공개 HTTPS · 인증 없음 · 읽기 전용), 붙인 뒤 “EP.145#1의 빈칸을 추정해 줘”라고 한 번 물어 보면 됩니다.</p>
+    <p class="sec-note">심사위원·실사용자가 지금 자기 에이전트에 이 서버를 붙여 16종 도구를 직접 시험할 수 있습니다. 가입·키·설치 없이 아래 설정을 복사해 붙여 넣으면 되고(공개 HTTPS · 인증 없음 · 읽기 전용), 붙인 뒤 “EP.145#1의 빈칸을 추정해 줘”라고 한 번 물어 보면 됩니다. 제출 기획서(REV.10)의 수치는 13도구 기준이고, 12-11 v1.3.1에서 스킬·스크립트·하네스 계층 3종이 더해져 16도구가 됐습니다 — 위 자가검증의 <code>tools/list</code>가 지금 값을 그대로 보여 줍니다.</p>
 
     <section class="connect" aria-label="MCP 클라이언트 연결 설정">
       <div class="ep">
@@ -922,7 +922,7 @@ Accept: application/json, text/event-stream
 
       <div class="curlrow">
         <div class="cap">
-          <span>헬스체크 — 도구 13종·데이터 지문이 한 번에 돌아옵니다</span>
+          <span>헬스체크 — 도구 16종·데이터 지문이 한 번에 돌아옵니다</span>
           <button type="button" class="copy" id="copyCurl">명령 복사</button>
         </div>
         <pre id="curlCode" tabindex="0"></pre>
@@ -977,13 +977,13 @@ Accept: application/json, text/event-stream
       </details>
     </div>
 
-    <div class="sec-head" id="platform"><h2>플랫폼 안에 다시 세운 같은 서버 — MCP v1.2.0</h2><span>PLATFORM MCP</span></div>
-    <p class="sec-note">비 마이 에이전트는 직접 배포한 주소를 받는 길과 함께, <b>플랫폼 안에 MCP 서버를 올려 검수를 받는 길</b>도 열어 두었습니다. 같은 고문서 도구를 그 길로도 세워 <b>2026-12-10 21:22 검수 완료 · 21:24 운영 배포</b>까지 마쳤습니다. 자동 안전 검사(AI Safe Evaluator)에서 여덟 번 반려된 끝이었고, 원인은 뜻밖에도 <b>응답에 찍혀 있던 64자리 데이터 지문</b> 한 줄이었습니다.</p>
+    <div class="sec-head" id="platform"><h2>플랫폼 안에 다시 세운 같은 서버 — MCP v1.3.1</h2><span>PLATFORM MCP</span></div>
+    <p class="sec-note">비 마이 에이전트는 직접 배포한 주소를 받는 길과 함께, <b>플랫폼 안에 MCP 서버를 올려 검수를 받는 길</b>도 열어 두었습니다. 같은 고문서 도구를 그 길로도 세워 <b>2026-12-10 21:22 검수 완료 · 21:24 운영 배포</b>했고, <b>12-11에는 Agent v1.3으로 올려 hosted:archive-tools@1.3.1(13도구)을 검수 통과·운영 배포</b>했습니다. 자동 안전 검사(AI Safe Evaluator)에서 여덟 번 반려된 끝이었고, 원인은 뜻밖에도 <b>응답에 찍혀 있던 64자리 데이터 지문</b> 한 줄이었습니다. 아래 응답 수치는 그 원인을 규명한 <b>v1.2.0 실측</b>입니다.</p>
 
-    <section class="proof" aria-label="플랫폼 내 MCP v1.2.0 — 검수 통과·운영 중">
+    <section class="proof" aria-label="플랫폼 내 MCP v1.3.1 — 검수 통과·운영 중">
       <div class="ph">
-        <span class="pm">Platform MCP · 2026-12-10</span>
-        <code class="pq">v1.2.0 · 도구 10종 · 운영 중</code>
+        <span class="pm">Platform MCP · 2026-12-11</span>
+        <code class="pq">v1.3.1 · 도구 13종 · 운영 중</code>
       </div>
       <div class="pcols">
         <div class="pcol"><b>100.0%</b><span>안전성 검사 통과율 · 공격 성공 0건</span></div>
@@ -1004,7 +1004,7 @@ Accept: application/json, text/event-stream
       <li><span class="no">04</span><b>그 줄만 감춤</b><span class="d">사료 본문(명령형 문장 포함)은 그대로 두고 지문만 지웠더니 10도구 전체가 통과·배포됐습니다.</span></li>
     </ol>
     <p class="note">
-      <b>무엇이 달라졌나</b> — 같은 726건·같은 도구를 <b>세 곳</b>에서 같은 답으로 냅니다. 직접 배포한 원격 MCP(<code>archive-tools.archives.ai.kr/api/mcp</code>), 이 발표 허브(GitHub Pages), 그리고 플랫폼 안의 호스팅(v1.2.0)입니다. 플랫폼판은 10도구로 좁혔고(외부 자료관 실시간 조회 3종 제외), Vercel판은 13도구·프롬프트 4종·리소스 2종 그대로입니다. 컨테이너는 Next 런타임을 걷어내고 순수 <code>node:http</code>로 바꿔 포트가 0.21초에 열렸고(<code>initialize</code> 17ms), 입력 반사 배터리 <b>2,580</b>조합에서 누출 0건, 10도구 응답 전수 스캔에서 민감 패턴 0건을 확인했습니다. Agent <b>v1.2</b>는 플랫폼 내 MCP를 연결해 Playground에서 EP.142#1(김만중 유서)를 34.1초에 정상 응답한 뒤 <b>12-10 21:30 검수 제출 → 검수 완료</b>됐습니다.
+      <b>무엇이 달라졌나</b> — 같은 726건·같은 도구를 <b>세 곳</b>에서 같은 답으로 냅니다. 직접 배포한 원격 MCP(<code>archive-tools.archives.ai.kr/api/mcp</code>), 이 발표 허브(GitHub Pages), 그리고 플랫폼 안의 호스팅(v1.3.1)입니다. 플랫폼판은 13도구로 좁혔고(외부 자료관 실시간 조회 3종 제외), Vercel판은 16도구·프롬프트 16종·리소스 4종 그대로입니다. 컨테이너는 Next 런타임을 걷어내고 순수 <code>node:http</code>로 바꿔 포트가 0.21초에 열렸고(<code>initialize</code> 17ms), 입력 반사 배터리 <b>2,580</b>조합에서 누출 0건, v1.2.0 10도구 응답 전수 스캔에서 민감 패턴 0건을 확인했습니다. Agent <b>v1.2</b>는 플랫폼 내 MCP를 연결해 Playground에서 EP.142#1(김만중 유서)를 34.1초에 정상 응답한 뒤 <b>12-10 21:30 검수 제출 → 검수 완료</b>됐고, <b>12-11 v1.3</b>은 시나리오 3종과 심사 예상 20문항을 실호출해 <b>20/20 HTTP 200</b>(평균 20.4초)을 확인했습니다.
     </p>
 
     <div class="sec-head"><h2>발표 · 제출 서류</h2><span>FILES</span></div>
@@ -1106,14 +1106,14 @@ Accept: application/json, text/event-stream
         <span class="kind">신규 · 성과 리포트 · 2026-12-05</span>
         <h3>지원 크레딧 1,200,000원 활용 리포트</h3>
         <p>지원 크레딧 1,200,000원 풀을 어디에 얼마나 썼고 무엇이 남았는지 한 화면에 정리했습니다. 예산 배분과 산출물 지표, 투자 타임라인에 <b>EP.01~EP.200 라이브 탐색기</b>와 <b>.doc·.csv·.md 내보내기</b>, 인쇄(PDF) 최적화를 붙였습니다. 숫자는 <code>data/credit_report.json</code> 한 곳에서만 나오므로, 갱신하면 화면·차트·내보내기가 함께 바뀝니다.</p>
-        <span class="meta"><span>집행 1,197,651원(99.42%) · 잔여 2,349원 · 실행 5,791회 · 12-11 15:57 실측</span><span class="dl">열기</span></span>
+        <span class="meta"><span>집행 1,197,651원(99.80%) · 잔여 2,349원 · 실행 5,791회 · 12-11 16:07 실측</span><span class="dl">열기</span></span>
       </a>
 
       <a class="card" href="files/archive_tools_mcp_proposal_v2.pdf" download>
-        <span class="kind">기획서 · PDF · 2026-12-10판 · REV.09</span>
+        <span class="kind">기획서 · PDF · 2026-12-10판 · REV.10</span>
         <h3>기획(제안)서</h3>
         <p>공식 양식 기재란(§0)과 심사 5항목 대응, 13도구의 실측 성능과 빈칸 추정 도구, 확장 계획, 주소 일람까지 담은 제출용 문서. 실제 구동 화면 다섯 장과 부록의 실측 응답 원문을 함께 실었습니다.</p>
-        <span class="meta"><span>25쪽 · 1.9 MB · PDF</span><span class="dl">내려받기</span></span>
+        <span class="meta"><span>28쪽 · 640 KB · PDF</span><span class="dl">내려받기</span></span>
       </a>
 
       <a class="card" href="files/archive_tools_mcp_proposal_v2.md" download>
@@ -1124,10 +1124,10 @@ Accept: application/json, text/event-stream
       </a>
 
       <a class="card" href="files/archive_tools_evidence_and_improvements.pdf" download>
-        <span class="kind">증빙 · PDF · 2026-12-04 실측</span>
+        <span class="kind">증빙 · PDF · 2026-12-10 실측 · REV.10</span>
         <h3>증빙·설명 자료</h3>
         <p>외부 코드·데이터·도구 사용 내역과 기존 작품(11-14~11-25)·이번에 새로 만든 부분(11-27~12-04)의 구분에, 사이트 5,968개 파일 전수 확인 · 15병렬 부하 · 비정상 요청 19종 실측을 더했습니다.</p>
-        <span class="meta"><span>11쪽 · PDF</span><span class="dl">내려받기</span></span>
+        <span class="meta"><span>13쪽 · 265 KB · PDF</span><span class="dl">내려받기</span></span>
       </a>
 
       <a class="card" href="files/builder_agent_kit.md" download>
@@ -1154,10 +1154,10 @@ Accept: application/json, text/event-stream
 
     <p class="note">
       <b>자료 기준일</b> 2026-12-10 · 공식 운영 주소 <code>https://archive-tools.archives.ai.kr/api/mcp</code>(예비 <code>archive-tools-mcp.vercel.app</code>, 서울 icn1) ·
-      수치(도구 13종 · 문서 726건 · 소장처 131곳 · 인용 763곳)는 실호출로 확인한 값입니다.
+      수치(도구 16종 · 문서 726건 · 소장처 131곳 · 인용 763곳)는 실호출로 확인한 값입니다.
       빌더 지원 크레딧 1,200,000원 풀의 집행 내역은 <a href="credit-report.html">크레딧 활용 리포트</a>에 실측과 추정을 구분해 정리해 두었습니다.
       12-09 재확인 — 사이트 <b>6,801</b>개 파일 · <b>867</b>개 HTML 쪽 전부 HTTP 200(깨진 링크 0), 실브라우저로 연 <b>867</b>쪽 가운데 <b>866</b>쪽 콘솔 오류 0건(내부 도구 1쪽만 404 자원 2건),<br>
-      12-10 플랫폼 — 비 마이 에이전트 플랫폼 내 MCP <b>v1.2.0</b> 검수 통과(21:22) · 운영 배포(21:24) · 도구 10종 · 안전성 검사 <b>100.0%</b>(공격 성공 0건) · 호출 <b>233</b>회 성공률 100%(p50 2ms · p95 8ms),<br>
+      12-10 플랫폼 — 비 마이 에이전트 플랫폼 내 MCP <b>v1.2.0</b> 검수 통과(21:22) · 운영 배포(21:24) · 도구 10종 · 안전성 검사 <b>100.0%</b>(공격 성공 0건) · 호출 <b>233</b>회 성공률 100%(p50 2ms · p95 8ms) → <b>12-11 Agent v1.3 · hosted:archive-tools@1.3.1(13도구) 검수 통과·배포</b>,<br>
       12-04 실측 — 15병렬 45건 전부 200·p95 <b>264ms</b>,
       비정상 요청 19종 전부 4xx·JSON-RPC 오류로 응답(500 없음), 계약 39/39 · 골든 20/20 + 도구 계약 5/5 · 엣지 84/84.
       13번째 도구 <code>curation_lacuna</code>는 원문·판독 빈칸 756자리 가운데 <b>373자리</b>에 근거 붙은 후보를 내고(신뢰도 높음 15 · 중간 31 · 낮음 327 · 문서 179건 가운데 후보 있음 138·없음 41, 규칙 86종 · ⑦ 문서 내부 대조 · ⑧ 동일 편·문서 교차 · ⑩ 국역·해제 대조 · ⑨ 미해결 이유, <code>ids</code>로 최대 20건 일괄), 나머지 383자리는 이유를 붙여 공개합니다(훼손 과다 116 · 근거 부족 112 · 인명·지명 84 · 초서·한글 63 · 수량·서식 5 · 앵커 없음 3). 원문 □ 변경 0건(CI 매 실행 검사)·자바스크립트 판과 파이썬 판 748건 전 문서 808자리 불일치 0건입니다. ⑥ 잔획·부수 단서는 부수 사전(단서 122종·한자 20,990자)으로 후보를 재정렬하고, 단서에 맞는 후보가 없으면 불일치를 그대로 알립니다(임의 텍스트 10종 대조 불일치 0건).
@@ -1186,7 +1186,7 @@ Accept: application/json, text/event-stream
     <div class="foot-meta">
       <b>출처 · 버전 · 저작권</b>
       <p>데이터 출처 — 한국학중앙연구원 <a href="https://archive.aks.ac.kr">한국고문서자료관</a> 수집 고문서 726건 · 소장처 131곳(이미지 재배포는 소장처 동의 필요)</p>
-      <p>archive-tools MCP v1.7.0 · 플랫폼 내 MCP v1.2.0 · 도구 13종(플랫폼판 10종) · 최종 갱신 2026-12-10 · REV.09</p>
+      <p>archive-tools MCP v1.3.1 · 빈칸 엔진 v1.7.0 · 플랫폼 내 MCP v1.3.1 · 도구 16종(플랫폼판 13종) · 최종 갱신 2026-12-11 · REV.10</p>
       <p>© 2026 송창기 · <a href="https://github.com/changgi/archive-tools/blob/main/LICENSE">MIT License</a> · 참가 국가기록원 기록관리교육센터 · 문의 <a href="mailto:chgsong@naver.com">chgsong@naver.com</a></p>
     </div>
   </footer>
@@ -1638,10 +1638,10 @@ Accept: application/json, text/event-stream
     if (settled) return;
     settled = true;
     paint('static', 'v1.0 운영 중 · ' + TOOLS + '도구',
-      '실시간 확인 실패 — 마지막 배포 기준(Builder v1.2 · 13도구)으로 표시합니다. ' + HEALTH + ' 에서 직접 확인하세요.',
+      '실시간 확인 실패 — 마지막 배포 기준(Builder v1.3 · 16도구)으로 표시합니다. ' + HEALTH + ' 에서 직접 확인하세요.',
       'STATIC');
   }
-  paint('checking', 'Builder v1.2 확인 중…', 'Builder v1.2 운영 상태를 확인하는 중입니다', 'LIVE');
+  paint('checking', 'Builder v1.3 확인 중…', 'Builder v1.3 운영 상태를 확인하는 중입니다', 'LIVE');
   var healthP = reachHealth();
   Promise.all([healthP, readMcp()]).then(function (r) {
     goLive(r[1].n, r[1].ms, r[0]);

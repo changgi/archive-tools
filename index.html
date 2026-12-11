@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>archive-tools — 「고문서 한 장」 200편 · 3D 전시관 · MCP</title>
+<title>archive-tools — 고문서 한 장, 읽지 못한 글자까지 · MCP v1.3.1</title>
 <link rel="canonical" href="https://archive-tools-web.archives.ai.kr/">
 <link rel="apple-touch-icon" sizes="180x180" href="https://archive-tools-web.archives.ai.kr/apple-touch-icon.png">
 <meta name="theme-color" content="#16130f">
@@ -17,60 +17,314 @@ body{overflow-x:clip}
 <meta property="og:site_name" content="고문서 한 장">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://archive-tools-web.archives.ai.kr/">
-<meta property="og:title" content="archive-tools — 「고문서 한 장」 200편 · 3D 전시관 · MCP">
-<meta property="og:description" content="한국고문서자료관 고문서 726건을 원문으로 읽고 영상·전시·활동지·카드뉴스로 만든 「고문서 한 장」 200편. 3D 전시관과 MCP 서버까지.">
+<meta property="og:title" content="archive-tools — 고문서 한 장, 읽지 못한 글자까지 · MCP v1.3.1">
+<meta property="og:description" content="먹 얼룩에 가린 고문서의 빈칸(□)에 근거와 신뢰도를 붙여 읽는 기록관리 MCP. 문서 726건 · 편 200편 · 도구 16종 — 가입·키·설치 없이 바로.">
 <meta property="og:image" content="https://archive-tools-web.archives.ai.kr/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="「고문서 한 장」 — 조선시대 고문서 726건 · 3D 전시관">
+<meta property="og:image:alt" content="「고문서 한 장」 — 조선시대 고문서 726건 · 3D 전시관 · MCP 서버">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="archive-tools — 「고문서 한 장」 200편 · 3D 전시관 · MCP">
-<meta name="twitter:description" content="한국고문서자료관 고문서 726건을 원문으로 읽고 영상·전시·활동지·카드뉴스로 만든 「고문서 한 장」 200편. 3D 전시관과 MCP 서버까지.">
+<meta name="twitter:title" content="archive-tools — 고문서 한 장, 읽지 못한 글자까지 · MCP v1.3.1">
+<meta name="twitter:description" content="먹 얼룩에 가린 고문서의 빈칸(□)에 근거와 신뢰도를 붙여 읽는 기록관리 MCP. 문서 726건 · 편 200편 · 도구 16종.">
 <meta name="twitter:image" content="https://archive-tools-web.archives.ai.kr/og.png">
-<meta name="description" content="한국고문서자료관 고문서 726건을 원문으로 읽고 영상·전시·활동지·카드뉴스로 만든 「고문서 한 장」 200편(기획 예시 3편 포함 203편). 3D 전시관과 MCP 서버, 만드는 도구까지.">
+<meta name="description" content="먹 얼룩에 가린 고문서의 빈칸(□)에 근거·신뢰도를 붙여 읽는 기록관리 MCP archive-tools. 문서 726건 · 편 200편 · 3D 전시관 203점 · 도구 16종(v1.3.1).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316130f'/%3E%3Crect x='14' y='10' width='36' height='44' rx='3' fill='%23efe3c8'/%3E%3Cpath d='M21 20h22M21 28h22M21 36h16' stroke='%23c4964a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-:root{--ink:#16130f;--paper:#efe6d4;--gold:#c4964a;--dim:#a09480}
+:root{
+  --ink:#16130f; --paper:#efe6d4; --gold:#c4964a; --gold-soft:#d8b47a;
+  --line:#4a3e2c; --panel:#221c14; --panel-2:#1c1710;
+  --body:#d9cdb5; --dim:#b6a98f; --mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 25% 22%,#3a2e1e,var(--ink) 62%);color:var(--paper);
-  font-family:'Noto Sans KR','Malgun Gothic',sans-serif;line-height:1.75;display:flex;align-items:center;justify-content:center;padding:8vh 6vw}
-main{max-width:760px;width:100%}
-.k{letter-spacing:.24em;font-size:12px;color:var(--gold);font-weight:700;margin:0}
-h1{font-family:'Noto Serif KR','Batang',serif;font-size:clamp(30px,6vw,52px);line-height:1.24;margin:.28em 0 .1em;letter-spacing:-.01em}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--paper);
+  background:radial-gradient(circle at 22% 8%,#3a2e1e,#16130f 58%) no-repeat,#16130f;
+  font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  line-height:1.75;font-size:16px;padding:0}
+main{max-width:1020px;margin:0 auto;padding:0 22px}
+a{color:var(--gold-soft)}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+p,li{color:var(--body)}
+.wrap{display:block;max-width:1020px;margin:0 auto;padding:0 22px}
+
+/* 머리 */
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.kick{letter-spacing:.26em;font-size:11.5px;color:var(--gold);font-weight:700;margin:0}
+h1{font-family:'Noto Serif KR','Batang','AppleMyungjo',serif;font-size:clamp(31px,5.4vw,54px);
+  line-height:1.2;margin:.34em 0 .22em;letter-spacing:-.015em;font-weight:600;color:#f4ecdd}
 h1 em{font-style:normal;color:var(--gold)}
-p.lead{color:#d5cab4;font-size:16px;margin:.6em 0 0}
-ul{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:10px}
-li a{display:block;padding:14px 18px;border:1px solid #4a3e2c;border-radius:10px;background:#221c14;color:var(--paper);text-decoration:none;transition:border-color .2s,background .2s}
-li a:hover,li a:focus-visible{border-color:var(--gold);background:#2c251b}
-li b,li h3{display:block;font-size:15px;font-weight:600;margin:0}
-.listhead{font-family:'Noto Serif KR',serif;font-size:18px;font-weight:400;color:#e6d9bd;margin:30px 0 10px;letter-spacing:.01em}
-li span{display:block;font-size:12.5px;color:var(--dim);margin-top:2px}
-.now{font-size:13px;color:#bfb39b;margin:26px 0 0}
-.now a{display:inline-flex;align-items:center;min-height:44px}
-footer{margin-top:44px;padding-top:20px;border-top:1px solid #4a3e2c;display:grid;gap:8px;font-size:12.5px;color:#b5a992}
-footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+.lead{font-size:clamp(16px,1.9vw,18px);color:#e2d6bd;margin:.2em 0 0;max-width:44em}
+.stats{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stats li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stats b{display:block;font-family:'Noto Serif KR',serif;font-size:23px;line-height:1.3;color:var(--gold-soft);font-weight:600}
+.stats span{display:block;font-size:13px;color:var(--dim);margin-top:3px;line-height:1.55}
+
+/* 공통 섹션 */
+section{padding:38px 0;border-bottom:1px solid var(--line)}
+h2{font-family:'Noto Serif KR','Batang',serif;font-size:clamp(21px,2.7vw,27px);font-weight:600;margin:0 0 6px;color:#f1e7d4;letter-spacing:-.01em}
+.sub{font-size:13px;color:var(--gold);letter-spacing:.16em;font-weight:700;margin:0 0 10px}
+p.note{font-size:16px;color:var(--dim);margin:10px 0 0;line-height:1.7}
+
+/* 30초 코스 */
+ol.course{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+ol.course li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+ol.course .n{font-family:var(--mono);font-size:13px;color:var(--gold);border:1px solid var(--line);
+  border-radius:999px;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+ol.course h3{margin:0;font-size:16.5px;color:#f0e6d2;font-weight:600;line-height:1.5}
+ol.course p{margin:4px 0 0;font-size:16px;color:var(--body);line-height:1.7}
+ol.course a.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(196,150,74,.45)}
+ol.course a.go:hover,ol.course a.go:focus-visible{color:#f5dfae;border-bottom-color:var(--gold)}
+
+/* 라이브 증거 */
+.proof{margin:22px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel-2)}
+.proof-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;
+  padding:12px 18px;border-bottom:1px solid var(--line);background:#241d15}
+.proof-head .tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--gold)}
+.proof-head .st{font-size:12.5px;color:var(--dim)}
+.proof-body{padding:18px}
+.src{margin:0;font-family:'Noto Serif KR','Batang',serif;font-size:clamp(19px,3vw,25px);letter-spacing:.04em;color:#f2e8d5}
+.src .box{color:var(--gold);border-bottom:1px dashed rgba(196,150,74,.6);padding:0 2px}
+.cand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.cand li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#1d1710}
+.cand .g{display:block;font-family:'Noto Serif KR',serif;font-size:22px;color:#f4ead6;line-height:1.35}
+.cand .c{display:block;font-family:var(--mono);font-size:12px;color:var(--gold-soft);margin-top:2px}
+.cand .e{font-size:12px;color:var(--dim);display:block;margin-top:2px}
+.cand .best{border-color:var(--gold);background:#2a2115}
+.evi{margin:16px 0 0;padding:0 0 0 18px;font-size:16px;color:var(--body);line-height:1.7}
+.evi li{margin:4px 0}
+.warn{margin:14px 0 0;font-size:14.5px;color:#cbbda2;border-left:2px solid var(--gold);padding-left:12px;line-height:1.7}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button,.btn{font:inherit;font-size:14px;font-weight:600;min-height:46px;padding:0 18px;border-radius:10px;
+  border:1px solid var(--gold);background:var(--gold);color:#1c1408;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+  transition:background-color .2s,border-color .2s,color .2s}
+button:hover,.btn:hover,button:focus-visible,.btn:focus-visible{background:#dcae67;border-color:#dcae67;color:#171007}
+.btn.ghost{background:transparent;color:var(--gold-soft);border-color:var(--line)}
+.btn.ghost:hover,.btn.ghost:focus-visible{border-color:var(--gold);color:#f5dfae;background:#241d15}
+button[disabled]{opacity:.6;cursor:progress}
+
+/* 바로 가는 길 */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.card{display:block;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);
+  text-decoration:none;color:inherit;transition:border-color .2s,background-color .2s}
+.card:hover,.card:focus-visible{border-color:var(--gold);background:#2a2218}
+.card h3{margin:0;font-size:16.5px;color:#f2e8d5;font-weight:600;line-height:1.45}
+.card p{margin:5px 0 0;font-size:16px;color:var(--dim);line-height:1.7}
+
+/* MCP */
+.mcp{margin-top:20px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2);padding:18px}
+.endpoint{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+code,.endpoint code{font-family:var(--mono);font-size:13px;color:#f0dfb8;overflow-wrap:anywhere}
+.endpoint .u{background:#120f0a;border:1px solid var(--line);border-radius:8px;padding:10px 12px;flex:1 1 320px}
+.copy{background:transparent;color:var(--gold-soft);border-color:var(--line);min-height:44px}
+.copy:hover,.copy:focus-visible{background:#2a2218;border-color:var(--gold);color:#f5dfae}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-size:16px;color:var(--gold-soft);min-height:44px;display:flex;align-items:center}
+pre{margin:10px 0 0;background:#120f0a;border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+pre code{font-size:12px;line-height:1.6;color:#e3d3ad;white-space:pre}
+
+footer{padding:30px 0 54px;font-size:12.5px;color:var(--dim)}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:10px}
 footer a{color:#d8c7a4;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 2px}
 footer a:hover,footer a:focus-visible{color:var(--gold);text-decoration:underline}
-footer p{margin:0;line-height:1.7}
-a{color:var(--gold)}
-a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-</style>
+footer p{margin:0;line-height:1.75;font-size:13.5px}
 
-<!-- P0 공유·검색 보강 (2026-12-08): OG 이미지·canonical -->
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.liveres{margin:12px 0 0;font-size:15px;color:#cbbda2;line-height:1.7}
+.liveres:empty{display:none}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#1d1710;color:var(--body);font-weight:600;font-size:14px}
+.chip[aria-pressed="true"]{border-color:var(--gold);background:#2a2115;color:#f5dfae}
+.chip:hover,.chip:focus-visible{border-color:var(--gold);color:#f5dfae}
+.ctx{font-size:.6em;color:#b6a98f}
+.cand li:only-child{grid-column:1/-1}
+.cand .e{white-space:normal}
+
+@media (max-width:720px){
+  .hero{padding:44px 0 26px}
+  .stats{grid-template-columns:1fr;gap:8px}
+  .stats li{display:flex;align-items:baseline;gap:10px;padding:12px 14px}
+  .stats b{font-size:19px}
+  .stats span{margin-top:0;font-size:12px}
+  .grid{grid-template-columns:1fr}
+  .cand{grid-template-columns:1fr}
+  ol.course li{grid-template-columns:44px minmax(0,1fr);padding:14px}
+  .actions button,.actions .btn{flex:1 1 100%}
+}
+</style>
 </head>
 <body>
 <main>
-  <p class="k">ARCHIVE TOOLS · CHANGGI</p>
-  <h1>「고문서 한 장」<br><em>200편</em>의 기록 이야기</h1>
-  <p class="lead">원문으로 읽는 기록 이야기 — 갤러리 · 3D 전시관 · MCP 서버.</p>
-  <h2 class="listhead">바로 가는 길</h2>
-  <ul>
-    <li><a href="examples/"><h3>갤러리 — 「고문서 한 장」 200편</h3><span>문서 726건 · 소장처 131곳 · 판독 · 번역 · 해제 · 전시 · 활동지 · 카드뉴스</span></a></li>
-    <li><a href="presentation/gallery-3d.html"><h3>3D 전시관</h3><span>한옥 서원 복도에 액자 203점을 걸어 둔, 걸어서 둘러보는 가상 전시관</span></a></li>
-    <li><a href="presentation/3d.html"><h3>3D 웹 필름</h3><span>고문서 원문을 입체로 세운 일곱 장면</span></a></li>
-    <li><a href="https://archive-tools-mcp.vercel.app/"><h3>MCP 서버</h3><span>AI 비서에서 판독 · 번역 · 해제 726건을 바로 검색·인용 (도구 13종 · 읽기 전용)</span></a></li>
-  </ul>
-  <p class="now">데이터 묶음은 <a href="examples/data.zip">data.zip</a>, 만드는 도구는 <a href="https://github.com/changgi/archive-tools">GitHub 저장소</a>에 있습니다.</p>
+  <header class="hero">
+    <p class="kick">ARCHIVE TOOLS · 기록관리 MCP · v1.3.1</p>
+    <h1>「고문서 한 장」<br>읽지 못한 글자까지, <em>근거로</em> 읽습니다</h1>
+    <p class="lead">먹 얼룩과 마모로 비어 버린 자리(<span style="font-family:'Noto Serif KR',serif">□</span>)에 후보 글자·신뢰도·근거·원문 이미지를 붙여 보여 줍니다. 원문의 <span style="font-family:'Noto Serif KR',serif">□</span>는 한 글자도 고치지 않고, 결과는 늘 “미확정 참고용 가설”로 밝힙니다. 도구는 AI 비서에서 그대로 붙여 쓰고, 화면은 브라우저에서 바로 눌러 봅니다.</p>
+    <ul class="stats">
+      <li><b>문서 726건 · 편 200편</b><span>소장처 131곳 · 원문 인용 763곳 · 판독 한자 44,093자</span></li>
+      <li><b>빈칸 후보 373자리</b><span>원문 □ 756자리 가운데 · 근거 10채널 · 규칙 86종</span></li>
+      <li><b>MCP 도구 16종</b><span>v1.3.1 · 프롬프트 16종 · 리소스 4종 · 읽기 전용</span></li>
+    </ul>
+  </header>
+
+  <section aria-labelledby="h-course">
+    <p class="sub">30-SECOND COURSE</p>
+    <h2 id="h-course">심사위원 30초 코스 — 세 번 누르면 끝납니다</h2>
+    <ol class="course">
+      <li>
+        <span class="n" aria-hidden="true">01</span>
+        <div>
+          <h3>빈칸 하나가 근거와 함께 채워지는지 봅니다</h3>
+          <p>아래 「지금 서버에 물어보기」를 누르면 운영 중인 MCP가 EP.145#1의 <span style="font-family:'Noto Serif KR',serif">兼□□使</span>를 실제로 판정해 그 자리에 답을 씁니다.</p>
+          <a class="go" href="#live">바로 실행 ↓</a>
+        </div>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">02</span>
+        <div>
+          <h3>1분 실전 체험실 — 원문에서 해설 카드까지</h3>
+          <p>문서 한 장을 고르면 원문 이미지 · 현대어 · 빈칸 복원 근거가 내려오고, 끝에 A4 해설 카드와 수업 활동지(.doc)가 남습니다.</p>
+          <a class="go" href="presentation/studio.html?tour=1">1분 체험실 열기 →</a>
+        </div>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">03</span>
+        <div>
+          <h3>걸어 보는 3D 전시관 · 도슨트 전시관</h3>
+          <p>한옥 서원 복도에 203점을 걸었고, 726건에는 한문을 몰라도 읽히는 1분 해설이 붙어 있습니다. 액자에서 곧장 빈칸 근거로 이어집니다.</p>
+          <a class="go" href="presentation/gallery-3d.html">3D 전시관 입장 →</a>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="live" aria-labelledby="h-live">
+    <p class="sub">LIVE PROOF</p>
+    <h2 id="h-live">운영 서버가 지금 답하는 것</h2>
+    <p class="note">사례 셋을 눌러 바꿔 볼 수 있습니다. 아래 문장은 2026-12-11 실호출 응답을 그대로 옮긴 것이고, 「지금 서버에 물어보기」를 누르면 고른 사례를 이 화면에서 다시 묻습니다 — 가입·키·설치 없음, 읽기 전용.</p>
+
+    <div class="presets" role="group" aria-label="빈칸 사례 고르기">
+      <button type="button" class="chip" data-target="p145" aria-pressed="true" aria-controls="p145">차첩 1705 · 관직 정형</button>
+      <button type="button" class="chip" data-target="p02" aria-pressed="false" aria-controls="p02">차첩 1901 · 날짜 정형</button>
+      <button type="button" class="chip" data-target="p24" aria-pressed="false" aria-controls="p24">명문 1698 · 후보 없음</button>
+    </div>
+
+    <div class="proof" id="p145" data-id="EP.145#1">
+      <div class="proof-head">
+        <span class="tag">curation_lacuna · EP.145#1</span>
+        <span class="st">1705년 차첩(差帖) · 원문 兼□□使爲差定事 · 빈칸 1자리</span>
+      </div>
+      <div class="proof-body">
+        <p class="src">兼<span class="box">□□</span>使爲差定事 <span class="ctx">— 1705 · 차첩 · 제7소</span></p>
+        <ul class="cand">
+          <li class="best"><span class="g">防禦</span><span class="c">0.82 · 높음</span><span class="e">채택 후보</span></li>
+          <li><span class="g">節制</span><span class="c">0.503 · 중간</span><span class="e">대안</span></li>
+          <li><span class="g">察理</span><span class="c">0.465 · 중간</span><span class="e">대안</span></li>
+        </ul>
+        <ul class="evi">
+          <li><b>근거 ②</b> 관직·관제 정형 — 차첩·전령의 兼□□使는 防禦使·節制使·察理使가 정형이고 差定事와 함께 옵니다.</li>
+          <li><b>근거 ④</b> 코퍼스 교차 4건 — EP.145#3 · EP.179#1~#3이 「兼防禦使爲差定事…」를 같은 형태로 씁니다.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="proof" id="p02" data-id="EP.02#2" hidden>
+      <div class="proof-head">
+        <span class="tag">curation_lacuna · EP.02#2</span>
+        <span class="st">1901년 유원성 차첩 · 원문 陰曆八月二十□行 · 빈칸 1자리</span>
+      </div>
+      <div class="proof-body">
+        <p class="src">陰曆八月二十<span class="box">□</span>行 <span class="ctx">— 1901 · 차첩 · 경효전 기신제</span></p>
+        <ul class="cand">
+          <li class="best"><span class="g">日</span><span class="c">0.62 · 높음</span><span class="e">채택 후보</span></li>
+          <li><span class="g">一</span><span class="c">0.26 · 낮음</span><span class="e">대안</span></li>
+          <li><span class="g">二</span><span class="c">0.232 · 낮음</span><span class="e">대안</span></li>
+        </ul>
+        <ul class="evi">
+          <li><b>근거 ②</b> 날짜 정형 — 「…日行」은 ‘그날 거행’의 정형이고, 숫자가 오면 뒤의 行과 이어지지 않습니다.</li>
+          <li><b>근거 ⑩</b> 해제 대조 — 경효전은 명성황후의 혼전이고, 해제도 음력 8월 20일로 봅니다.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="proof" id="p24" data-id="EP.24#2" hidden>
+      <div class="proof-head">
+        <span class="tag">curation_lacuna · EP.24#2</span>
+        <span class="st">1698년 김나그내 명문 · 원문 두 자리 · 하나는 후보 없음</span>
+      </div>
+      <div class="proof-body">
+        <p class="src"><span class="box">□</span>活百計無策是乎乃 <span class="ctx">— 1698 · 명문 · 첫째 자리</span></p>
+        <ul class="cand">
+          <li><span class="g">후보 없음</span><span class="c">근거 부족</span><span class="e">앞 ‘之中且値癘疫’ · 뒤 ‘活百計無策是’ — 원문 이미지를 보고 사람이 읽어야 합니다</span></li>
+        </ul>
+        <ul class="evi">
+          <li><b>둘째 자리</b> 證保 私奴 道(?)□ — 三 0.09 · 乃 0.09 · 出 0.09, 모두 ‘한쪽 문맥만 일치한 1건’짜리 보조 근거입니다.</li>
+          <li><b>여기가 핵심</b> 근거가 서지 않는 자리는 후보를 내놓지 않고 이유만 붙여 비워 둡니다 — 억지 추측 0건.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="warn">세 사례 모두 원문의 □는 지우거나 덮어쓰지 않았습니다. 후보는 근거와 신뢰도를 붙인 가설이며, 원문 이미지 대조와 사람 검토 없이는 인용·전시·간행에 쓰지 않습니다.</p>
+    <div class="actions">
+      <button type="button" id="askBtn">지금 서버에 물어보기</button>
+      <a class="btn ghost" href="presentation/lacuna.html">빈칸 추정 체험관에서 더 보기 →</a>
+    </div>
+    <p class="liveres" id="askResult" role="status" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="h-go">
+    <p class="sub">WHERE TO GO</p>
+    <h2 id="h-go">바로 가는 길</h2>
+    <div class="grid">
+      <a class="card" href="presentation/studio.html">
+        <h3>1분 실전 체험실</h3>
+        <p>문서 한 장 → 원문·현대어 → 빈칸 근거 → 해설 카드·활동지. 두 문서를 나란히 비교하고 QR·PNG로 저장합니다.</p>
+      </a>
+      <a class="card" href="presentation/lacuna.html">
+        <h3>빈칸(□) 추정 체험관</h3>
+        <p>179건 문서 선택기, 직접 한문 입력(최대 2,000자), 잔획·부수 단서, 일괄 분석, Markdown·JSON 내보내기.</p>
+      </a>
+      <a class="card" href="presentation/exhibit.html">
+        <h3>도슨트 전시관 · 726건</h3>
+        <p>혼인·세금·계약·유배·제주 등 일상 키워드 22종, 테마 코스 20선(정거장 136곳), 교사·학생 모드와 수업 지도안.</p>
+      </a>
+      <a class="card" href="presentation/gallery-3d.html">
+        <h3>203편 3D 전시관</h3>
+        <p>WASD로 걷는 한옥 서원. 액자를 누르면 그 편의 전시·활동지와 「1분 체험실에서 바로 읽기」가 이어집니다.</p>
+      </a>
+      <a class="card" href="presentation/harness.html">
+        <h3>전 기능 하네스 — 13도구 × 5단계</h3>
+        <p>탐색 → 근거 수집 → 반론 → 검증 게이트 → 확정. □ 사료 191건 전수 5라운드, 판정 471자리를 실호출로 남겼습니다.</p>
+      </a>
+      <a class="card" href="presentation/credit-report.html">
+        <h3>크레딧 활용 리포트</h3>
+        <p>지원 크레딧 120만 원의 집행·산출물·보존 현황. 실호출 5,791회 · 실패 0건, 남은 2,349원까지 한 화면에.</p>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-mcp">
+    <p class="sub">CONNECT</p>
+    <h2 id="h-mcp">내 AI 비서에 붙이기</h2>
+    <p class="note">공개 HTTPS · 인증 없음 · 읽기 전용. Claude Desktop은 「커넥터 → 사용자 지정 커넥터」에 주소만 넣으면 붙고, Cursor·범용 HTTP MCP는 아래 설정을 씁니다.</p>
+    <div class="mcp">
+      <div class="endpoint">
+        <div class="u"><code id="epUrl">https://archive-tools.archives.ai.kr/api/mcp</code></div>
+        <button type="button" class="copy" id="copyBtn" data-copy="https://archive-tools.archives.ai.kr/api/mcp">주소 복사</button>
+      </div>
+      <details>
+        <summary>붙인 뒤 첫 질문 · curl 헬스체크 보기</summary>
+        <p class="note">“archive-tools로 EP.145#1의 兼□□使 빈칸을 추정해 줘” — 후보·신뢰도·근거·원문 이미지 링크까지 같은 답이 옵니다.</p>
+        <pre><code>curl -sS https://archive-tools.archives.ai.kr/api/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call",
+       "params":{"name":"health","arguments":{}}}'</code></pre>
+      </details>
+    </div>
+    <p class="note">데이터 묶음은 <a href="examples/data.zip">data.zip</a>, 만드는 도구와 스킬·스크립트·하네스는 <a href="https://github.com/changgi/archive-tools">GitHub 저장소</a>에 있습니다. 발표자료는 <a href="presentation/">발표자료 허브</a>에서 한 번에 볼 수 있습니다.</p>
+  </section>
+
   <footer>
     <nav aria-label="바로가기">
       <a href="presentation/">발표자료 허브</a>
@@ -79,8 +333,116 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
       <a href="https://github.com/changgi/archive-tools">GitHub</a>
       <a href="https://github.com/changgi/archive-tools/blob/main/LICENSE">라이선스</a>
     </nav>
-    <p>© 2026 창기 · 데이터 출처 한국학중앙연구원 한국고문서자료관 · archive-tools MCP v1.7.0 · 최종 갱신 2026-12-09</p>
+    <p>© 2026 창기(송창기) · 데이터 출처 한국학중앙연구원 한국고문서자료관 · archive-tools MCP v1.3.1(도구 16종) · 최종 갱신 2026-12-11</p>
   </footer>
 </main>
+
+<script>
+(function () {
+  'use strict';
+  var EP = 'https://archive-tools.archives.ai.kr/api/mcp';
+  var EP_BACKUP = 'https://archive-tools-mcp.vercel.app/api/mcp';
+  var $ = function (id) { return document.getElementById(id); };
+
+  function parseRpc(body) {
+    var s = (body || '').trim(), last = null;
+    if (s.charAt(0) === '{') { try { last = JSON.parse(s); } catch (e) { last = null; } }
+    else {
+      s.split(/\n\n/).forEach(function (blk) {
+        blk.split('\n').forEach(function (line) {
+          if (line.indexOf('data:') === 0) { try { last = JSON.parse(line.slice(5).trim()); } catch (e) {} }
+        });
+      });
+    }
+    if (!last) throw new Error('응답을 읽지 못했습니다');
+    if (last.error) throw new Error('JSON-RPC ' + (last.error.code || '') + ' ' + (last.error.message || ''));
+    return last.result || last;
+  }
+
+  function callTool(name, args, url) {
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    var body = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: name, arguments: args } });
+    return fetch(url || EP, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json, text/event-stream', 'MCP-Protocol-Version': '2025-06-18' },
+      body: body
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var res = parseRpc(raw);
+      var txt = '';
+      (res.content || []).forEach(function (c) { if (c.type === 'text') txt += c.text || ''; });
+      return { text: txt, ms: Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - t0) };
+    }).catch(function (err) {
+      if (url === EP_BACKUP) throw err;
+      return callTool(name, args, EP_BACKUP);
+    });
+  }
+
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.proof[data-id]'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-target]'));
+  var out = $('askResult');
+  var current = function () {
+    for (var i = 0; i < panels.length; i++) { if (!panels[i].hidden) return panels[i]; }
+    return panels[0];
+  };
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) {
+        var on = c === chip;
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        var target = document.getElementById(c.getAttribute('data-target'));
+        if (target) target.hidden = !on;
+      });
+      if (out) out.textContent = '';
+    });
+  });
+
+  var btn = $('askBtn');
+  if (btn && out) {
+    btn.addEventListener('click', function () {
+      var panel = current();
+      var id = panel ? panel.getAttribute('data-id') : 'EP.145#1';
+      btn.disabled = true;
+      btn.textContent = '서버에 묻는 중…';
+      out.textContent = id + ' — 운영 서버에 실제로 요청하는 중입니다.';
+      callTool('curation_lacuna', { id: id })
+        .then(function (r) {
+          var t = r.text || '';
+          var m = t.match(/후보:\s*([^\s—]+)\s*—\s*신뢰도\s*([^\s(]+)\s*\(([\d.]+)\)/);
+          var none = /후보:\s*없음/.test(t);
+          var head = m ? (m[1] + ' ' + m[3] + ' (' + m[2] + ')') : (none ? '후보 없음 — 근거 부족' : '응답 도착');
+          out.textContent = '운영 서버 응답 ' + r.ms + 'ms · ' + id + ' — ' + head
+            + (none ? ' · 후보 없는 자리는 이유와 함께 비워 둡니다.' : ' · 원문 □는 그대로, 후보는 미확정 가설입니다.');
+          btn.disabled = false;
+          btn.textContent = '다시 물어보기';
+        })
+        .catch(function (err) {
+          out.textContent = '지금은 서버 응답을 받지 못했습니다(' + (err && err.message ? err.message : '네트워크') + '). 위 고정 수치는 2026-12-11 실호출 결과이며, 발표자료 허브의 자가검증에서 다시 확인할 수 있습니다.';
+          btn.disabled = false;
+          btn.textContent = '다시 물어보기';
+        });
+    });
+  }
+
+  var cp = $('copyBtn');
+  if (cp) {
+    cp.addEventListener('click', function () {
+      var v = cp.getAttribute('data-copy') || EP;
+      var done = function () { var t = cp.textContent; cp.textContent = '복사됨'; setTimeout(function () { cp.textContent = t; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(v).then(done).catch(function () { done(); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = v; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta); done();
+      }
+    });
+  }
+})();
+</script>
 </body>
 </html>
