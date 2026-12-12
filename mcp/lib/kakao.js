@@ -354,7 +354,8 @@ const titleBare = (d) => str(d.title).replace(/^\d{4}년\s*/, '');
 // 카드용 짧은 제목 — 한자 병기 괄호를 덜어 모바일 한 줄에 담는다(전문 보기에는 원제목을 그대로 쓴다).
 const titleShort = (d) => str(titleBare(d).replace(/\([^)]{1,20}\)/g, ' ')).replace(/\s{2,}/g, ' ').trim();
 const oneLiner = (d, max = 70) => clipSentence(d.summary || d.note || d.caption || d.title, max);
-const cardTitle = (d) => `${yearOf(d)} · ${clip(titleBare(d), 34)}`;
+// 카드 제목은 한자 병기를 덜어 낸 짧은 제목 — 아이가 먼저 읽는 줄이라 한자 괄호를 접는다.
+const cardTitle = (d) => `${yearOf(d)} · ${clip(titleShort(d), 34)}`;
 const cardDesc = (d) => `${typeLabel(d)} — ${ownerOf(d)}\n${oneLiner(d, 52)}`;
 const docRow = (d) => `${yearOf(d)} ${typeLabel(d)} — ${clip(titleBare(d), 34)}`;
 // 문서 카드(단일) — 원문 이미지 + 전시·빈칸 버튼.
