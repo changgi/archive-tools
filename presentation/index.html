@@ -979,7 +979,7 @@ Accept: application/json, text/event-stream
     </section>
 
     <div class="sec-head" id="kakao"><h2>카카오톡에서 바로 써 보기 — 채널 @archive100</h2><span>KAKAO TALK</span></div>
-    <p class="sec-note">카카오톡 채널 <b>@archive100</b>에 말을 걸면 이 페이지와 <b>같은 운영 서버</b>가 카카오 i 오픈빌더 스킬(<code>/api/kakao/skill</code>)로 답합니다. 설치도, 가입도, API 키도 필요 없습니다 — QR을 찍거나 채널을 열고 말을 걸면 그 자리에서 문서 카드가 옵니다. 심사위원이 자기 폰 카카오톡으로 바로 시험할 수 있는 경로이고, 2026-12-12 실측 9회에서 <b>평균 0.19초</b>(0.19~0.21초)에 응답했습니다.</p>
+    <p class="sec-note">카카오톡 채널 <b>@archive100</b>에 말을 걸면 이 페이지와 <b>같은 운영 서버</b>가 카카오 i 오픈빌더 스킬(<code>/api/kakao/skill</code>)로 답합니다. 설치도, 가입도, API 키도 필요 없습니다 — QR만 찍으면 그 자리에서 문서 카드가 옵니다. 심사위원이 자기 폰 카카오톡으로 바로 시험할 수 있는 경로이고, 12-12 <b>v1.3 눈높이 개편</b>(초등학생도 읽는 쉬운 문서 이름 · 조선 왕조 타임머신 · 오늘의 빈칸 퀴즈) 뒤에도 실측 <b>평균 0.20초</b>(0.19~0.26초 · 15회)에 응답했습니다.</p>
 
     <section class="kakao" aria-label="카카오톡 채널 @archive100 — QR·1:1 채팅">
       <figure class="kq">
@@ -987,19 +987,27 @@ Accept: application/json, text/event-stream
         <figcaption>카카오톡 <b>QR코드</b>로 찍으면<br>1:1 채팅이 열립니다</figcaption>
       </figure>
       <div class="kbody">
-        <p class="kwho"><span class="kmark" aria-hidden="true">ch</span><b>@archive100</b><span class="krole">고문서 한 장 · 1:1 채팅</span></p>
-        <p class="kb">무엇을 물어도 <b>726건 가운데 실제 문서</b>로 답합니다. 답장에는 원문 이미지 썸네일과 「원문 이미지」 버튼이 붙고, 빈칸(□)은 후보·신뢰도·근거를 붙이되 <b>미확정 가설</b>이라고 밝힙니다. 답 아래 칩(빈칸 추정 예시 · 오늘의 고문서 · 혼인 납폐서 · 고신이 뭐야 · 웹 체험실 열기 · 도움말)을 눌러 이어서 물을 수 있습니다.</p>
+        <p class="kwho"><span class="kmark" aria-hidden="true">ch</span><b>@archive100</b><span class="krole">고문서 한 장 · 1:1 채팅 · 눈높이 v1.3</span></p>
+        <p class="kb">무엇을 물어도 <b>726장 가운데 실제 문서</b>로 답합니다. 답장에는 원문 사진 썸네일과 「사진 보기」 버튼이 붙고, 빈칸(□)은 후보와 근거를 붙이되 <b>미확정 가설</b>이라고 밝힙니다. v1.3에서는 기록학 용어 대신 아이도 아는 말을 씁니다 — 소장처는 「간직한 곳」, 유형은 「문서 종류」, 추측의 정도는 숫자 대신 <b>자신 있어요 / 반반이에요 / 글쎄요</b> 셋이고, 문서 이름은 「옛날 과거시험 합격증」·「집·땅 계약서」처럼 쉬운 이름이 먼저 섭니다(문서 종류 <b>179가지 가운데 177가지</b>를 직접 씀). 답 아래 칩(🧩 빈칸 퀴즈 · 👑 타임머신 · 🏠 계약서 구경 · ✨ 오늘의 문서 · 🏛️ 체험실 열기 · ❓ 사용법)을 눌러 이어서 놀 수 있습니다.</p>
+        <div class="dpstat">
+          <div><b>177/179</b><span>쉬운 문서 이름 직접 씀</span></div>
+          <div><b>5명</b><span>타임머신 — 선조·숙종·영조·정조·고종</span></div>
+          <div><b>3지선다</b><span>오늘의 빈칸 퀴즈 + 힌트 요정</span></div>
+          <div><b>0.20초</b><span>응답 (12-12 실측 15회)</span></div>
+        </div>
         <p class="kex-h">이렇게 물어보세요</p>
         <ul class="kexlist">
-          <li><q>조선시대 혼인 문서 찾아줘</q><span>혼인 문서를 원문 이미지·소장처와 함께 카드로</span></li>
-          <li><q>EP.145#1 빈칸 추정</q><span>차첩 <code>兼□□使</code> → <b>防禦</b> 0.82 · 근거 ④ 코퍼스 교차</span></li>
-          <li><q>고신이 뭐야</q><span>용어 설명 + 그 말이 실제로 쓰인 문서(EP.196#1 등)</span></li>
+          <li><q>빈칸 맞히기 퀴즈</q><span>오늘의 문제 3지선다 · <b>💡 힌트 요정</b>은 정답 글자를 □로 가리고 근거만 · 격려 채점</span></li>
+          <li><q>조선 왕조 타임머신</q><span>문서가 있는 임금님 5명 — 선조 52장 · 숙종 86장 · 영조 87장 · 정조 54장 · 고종 132장</span></li>
+          <li><q>옛날 계약서 구경</q><span>집·땅 계약서 9장 · 과거시험 합격증 92장 · 임금님의 임명장 174장 등 다섯 갈래</span></li>
+          <li><q>EP.145#1 빈칸 추정</q><span>차첩 <code>兼□□使</code> → <b>防禦 (자신 있어요)</b> · 다른 후보 節制 · 근거를 한 줄로</span></li>
+          <li><q>고신이 뭐야</q><span>임금님의 임명장 설명 + 그 말이 실제로 쓰인 문서 3장</span></li>
         </ul>
         <div class="kacts">
           <a class="primary" href="http://pf.kakao.com/_PwNWX/chat">카카오톡 1:1 채팅 열기</a>
           <a href="http://pf.kakao.com/_PwNWX">채널 홈</a>
         </div>
-        <p class="kend">스킬 서버 <code>https://archive-tools.archives.ai.kr/api/kakao/skill</code><br>평균 <b>0.19초</b> · 12-12 실측 9회 · 오픈빌더 스킬 v2.0 · 읽기 전용</p>
+        <p class="kend">스킬 서버 <code>https://archive-tools.archives.ai.kr/api/kakao/skill</code><br>스킬 <b>v1.3</b> · 평균 <b>0.20초</b> · 12-12 실측 15회 · 오픈빌더 응답 v2.0 · 읽기 전용</p>
       </div>
     </section>
 
