@@ -24,7 +24,7 @@ const boxes = computeBoxes();
 const engine = { corpus: buildCorpus(DOCS, docRef), cites: buildCitationCorpus(), pools: buildTermPools(DOCS, docRef, EPISODES) };
 const quiz = computeQuiz(boxes, engine);
 const body = {
-  version: '1.2.0',
+  version: '1.3.0',
   datasetSha256: DATASET_SHA256,
   generated: new Date().toISOString().slice(0, 10),
   docs: DOCS.length,

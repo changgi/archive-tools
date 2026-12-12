@@ -12,11 +12,14 @@
 //   · carousel type=basicCard·항목 2~10장·모든 카드 1:1(fixedRatio)·카드별 한도
 //   · 막다른 칩 금지 — 응답이 내놓은 quickReply·listCard 항목·카드 버튼의 발화를 실제로 다시 보내
 //     'empty'·'error'·'timeout' 으로 끝나지 않는지(처음 온 사람이 눌렀을 때 빈손이 되지 않게)
-//   · 퀴즈 — 같은 날 같은 문제·정답 1개·'정답 보기'가 같은 정답을 말하는지
-//   · 사실성 — 빈칸 응답은 □·미확정 안내를 반드시 포함
+//   · 퀴즈 — 같은 날 같은 문제·정답 1개·'정답 보기'가 같은 정답을 말하는지·힌트가 답을 밝히지 않는지
+//   · 사실성 — 빈칸 응답은 □와 'AI 추측·원문 보존' 안내를 반드시 포함
+//   · v1.3 눈높이 — 어려운 말(소장처·데이터셋·신뢰도·문서 유형·0.94 점수)이 화면에 남지 않는지,
+//     모든 문서 종류에 쉬운 한 줄 이름이 붙는지, 인사·엉뚱한 말·퀴즈가 다정한지
 import { readFileSync } from 'node:fs';
 import { routeKakao, LIMIT, healthResponse } from '../lib/kakao.js';
-import { DATASET_SHA256 } from '../lib/core.js';
+import { DATASET_SHA256, DOCS } from '../lib/core.js';
+import { easyType, FUN_TOPICS, TIME_KINGS, GALLERY_CARDS } from '../lib/kakao-friendly.js';
 
 // 모듈 초기화(엔진 코퍼스 + 빈칸 색인 + 퀴즈 보관소 데우기)까지 걸린 시간
 const BOOT_MS = Math.round(process.uptime() * 1000);
@@ -67,13 +70,19 @@ const CASES = [
   ['EP.01', 'episode'],
   ['고신이 뭐야', 'glossary'],
   ['차첩 뜻', 'glossary'],
-  ['납폐서', 'glossary'],  ['오늘의 고문서', 'today'],
+  ['납폐서', 'glossary'],
+  ['오늘의 재미있는 옛날 문서', 'today'],
+  ['오늘의 고문서', 'today'],
+  ['빈칸 맞히기 퀴즈', 'quiz'],
   ['오늘의 빈칸 퀴즈', 'quiz'],
   ['인기 질문', 'browse'],
   ['테마로 찾기', 'browse'],
   ['주제로 찾기', 'browse'],
   ['도움말', 'help'],
   ['안녕하세요', 'help'],
+  ['안녕', 'help'],
+  ['처음', 'help'],
+  ['뭐야', 'help'],
   ['웹 체험실', 'studio'],
   ['통계', 'stats'],
   ['승정원일기', 'empty'],
@@ -104,6 +113,15 @@ const CASES = [
   // v1.2 — 퀴즈 힌트
   ['퀴즈 1 힌트', 'quiz-hint'],
   ['힌트', 'quiz-hint'],
+  ['💡 힌트 보기', 'quiz-hint'],
+  // v1.3 — 눈높이 놀이 입구
+  ['조선 왕조 타임머신', 'timemachine'],
+  ['옛날 계약서·합격증 구경', 'gallery'],
+  ['재밌는 거', 'fun'],
+  ['먹는 거', 'fun'],
+  ['이순신', 'fun'],
+  ['학교', 'search'],
+  ['공부', 'search'],
 ];
 
 let pass = 0;
@@ -193,8 +211,12 @@ async function callLive(url, p) {
   return { response: body, intent: '(live)', status: res.status };
 }
 
-const call = async (utterance, params) => (URL_ARG ? callLive(URL_ARG, payload(utterance, params)) : callLocal(payload(utterance, params)));
 const textOf = (res) => (res.response?.template?.outputs || []).filter((o) => o.simpleText).map((o) => o.simpleText.text).join('\n');
+const cardsOf = (res) => (res.response?.template?.outputs || []).flatMap((o) => [
+  ...(o.basicCard ? [o.basicCard] : []),
+  ...(o.listCard ? [o.listCard] : []),
+  ...(o.carousel ? o.carousel.items : []),
+]);
 const chipsOf = (res) => [
   ...(res.response?.template?.quickReplies || []).map((q) => q.messageText),
   ...(res.response?.template?.outputs || []).flatMap((o) => (o.listCard ? o.listCard.items.map((it) => it.messageText) : [])),
@@ -231,6 +253,104 @@ for (const [p, label] of [[{}, '빈 payload'], [{ userRequest: {} }, 'utterance 
   checkShape(label, res);
 }
 
+// ── v1.3 낱말 — 어려운 기록학 말·점수가 사용자에게 보이는 글로 남지 않는다 ─────────
+// (카드 설명 속 문서 요약은 원문 자료라 건드리지 않는다 — 우리가 쓴 말만 검사한다.)
+const JARGON = ['소장처', '데이터셋', '신뢰도', '문서 유형', '판독문 기준', '미확정 가설'];
+for (const s of samples) {
+  const t = textOf({ response: s.response });
+  for (const w of JARGON) {
+    note(!t.includes(w), `낱말 "${s.utterance}"`, `어려운 말 '${w}' 가 남음`);
+  }
+  note(!/\b0\.\d{2}\b/.test(t), `낱말 "${s.utterance}"`, '점수(0.00) 표기가 남음');
+  const titles = cardsOf({ response: s.response }).map((c) => c.title || '');
+  for (const w of ['소장처', '데이터셋', '신뢰도']) {
+    note(!titles.some((x) => x.includes(w)), `낱말 "${s.utterance}"`, `카드 제목에 '${w}'`);
+  }
+}
+
+// ── v1.3 모든 문서 종류에 쉬운 한 줄 이름 — 빠짐없이 붙는지 ───────────────────
+if (!URL_ARG) {
+  const types = [...new Set(DOCS.filter((d) => d.ep).map((d) => String(d.type || '').trim()).filter(Boolean))];
+  let exact = 0;
+  const guessed = [];
+  for (const t of types) {
+    const e = easyType(t);
+    note(!!e.easy && e.easy.length > 0 && e.easy.length <= 14, `종류 "${t}"`, `쉬운 이름 "${e.easy}" (${e.easy?.length}자)`);
+    note(!JARGON.some((w) => (e.easy + e.note).includes(w)), `종류 "${t}"`, '쉬운 이름에 어려운 말');
+    note(e.note.length >= 6 && e.note.length <= 70, `종류 "${t}"`, `한 줄 설명 ${e.note.length}자`);
+    if (e.matched) exact += 1;
+    else guessed.push(t);
+  }
+  note(types.length >= 150, '문서 종류 수', `종류 ${types.length}가지`);
+  note(exact >= 100, '쉬운 이름 직접 지정', `직접 이름 ${exact} / ${types.length}`);
+  note(guessed.length <= 90, '쉬운 이름 이름꼴 추정', `이름꼴로만 알아본 종류 ${guessed.length}개`);
+}
+
+// ── v1.3 첫인사 — 호기심 버튼 4개가 그대로 보이는지 ─────────────────────────
+if (!URL_ARG) {
+  for (const hello of ['안녕', '처음', '도움말', '뭐야']) {
+    const r = await callLocal(payload(hello));
+    note(r.intent === 'help', `인사 "${hello}"`, `의도 ${r.intent}`);
+    const t = textOf(r);
+    note(t.includes('안녕'), `인사 "${hello}"`, '환영 인사 없음');
+    note(t.includes('빈칸'), `인사 "${hello}"`, '빈칸 안내 없음');
+    const list = (r.response.template.outputs || []).find((o) => o.listCard)?.listCard;
+    note(!!list, `인사 "${hello}"`, 'listCard 없음');
+    const titles = (list?.items || []).map((i) => i.title);
+    for (const want of ['🧩 빈칸 맞히기 퀴즈', '👑 조선 왕조 타임머신', '🏠 옛날 계약서·합격증 구경', '✨ 오늘의 재미있는 옛날 문서']) {
+      note(titles.includes(want), `인사 "${hello}"`, `버튼 '${want}' 없음(${titles.join(',')})`);
+    }
+    const labels = (r.response.template.quickReplies || []).map((q) => q.label);
+    note(labels.some((l) => l.includes('빈칸 퀴즈')), `인사 "${hello}"`, '퀴즈 바로가기 없음');
+    note(labels.some((l) => l.includes('타임머신')), `인사 "${hello}"`, '타임머신 바로가기 없음');
+    note(labels.some((l) => l.includes('계약서')), `인사 "${hello}"`, '계약서 바로가기 없음');
+  }
+}
+
+// ── v1.3 엉뚱한 말 — 재치 있게 이어지고 바로 누를 카드가 있는지 ─────────────
+if (!URL_ARG) {
+  for (const odd of ['재밌는 거', '심심해', '놀자', '먹는 거', '음식', '이순신', '학교', '공부', '동물', '고양이', '결혼', '왕', '뭐 재밌는 거 없어']) {
+    const r = await callLocal(payload(odd));
+    const label = `엉뚱한 말 "${odd}"`;
+    checkShape(label, r);
+    note(!['empty', 'error', 'timeout'].includes(r.intent), label, `막다른 응답(${r.intent})`);
+    note(textOf(r).length > 8, label, '안내 문장 없음');
+    const list = (r.response.template.outputs || []).find((o) => o.listCard)?.listCard;
+    note(!!list || (r.response.template.outputs || []).some((o) => o.carousel), label, '고를 카드 없음');
+    note(chipsOf({ response: r.response }).length >= 3, label, '바로 누를 버튼 부족');
+  }
+}
+
+// ── v1.3 타임머신 — 카드가 모두 문서 있는 임금님이고, 누르면 그 시대가 열리는지 ────────
+if (!URL_ARG) {
+  const tm = await callLocal(payload('조선 왕조 타임머신'));
+  note(tm.intent === 'timemachine', '타임머신 의도', tm.intent);
+  const items = (tm.response.template.outputs || []).find((o) => o.listCard)?.listCard.items || [];
+  note(items.length === 5, '타임머신 카드 수', `${items.length}개`);
+  note(items.every((i) => /옛 문서 [1-9]\d*장/.test(i.description || '')), '타임머신 문서 있는 임금님', items.map((i) => i.description).join(' | '));
+  note(items.every((i) => TIME_KINGS.some((k) => i.messageText.startsWith(k))), '타임머신 임금님', items.map((i) => i.messageText).join(','));
+  for (const it of items.slice(0, 3)) {
+    const r = await callLocal(payload(it.messageText));
+    note(r.intent === 'era', `타임머신 "${it.messageText}"`, `의도 ${r.intent}`);
+    note(/옛 문서 \d+장이에요/.test(textOf(r)), `타임머신 "${it.messageText}"`, textOf(r).split('\n')[0]);
+  }
+}
+
+// ── v1.3 계약서·합격증 구경 — 카드마다 문서가 있고, 누르면 결과가 나오는지 ─────────
+if (!URL_ARG) {
+  const g = await callLocal(payload('옛날 계약서·합격증 구경'));
+  note(g.intent === 'gallery', '구경 의도', g.intent);
+  const items = (g.response.template.outputs || []).find((o) => o.listCard)?.listCard.items || [];
+  note(items.length === GALLERY_CARDS.length, '구경 카드 수', `${items.length}개`);
+  note(items.every((i) => /·\s*[1-9]\d*장/.test(i.description || '')), '구경 카드 문서 수', items.map((i) => i.description).join(' | '));
+  for (const it of items) {
+    const r = await callLocal(payload(it.messageText));
+    checkShape(`구경 "${it.messageText}"`, r);
+    note(!['empty', 'error', 'timeout'].includes(r.intent), `구경 "${it.messageText}"`, `막다른 응답(${r.intent})`);
+    note(/옛 문서 \d+장 가운데 \d+장/.test(textOf(r)) || (r.response.template.outputs || []).some((o) => o.carousel), `구경 "${it.messageText}"`, textOf(r).split('\n')[0]);
+  }
+}
+
 // ── 막다른 칩 금지 — 응답이 내놓은 발화를 다시 보내 본다 ─────────────────────
 // 처음 온 사람이 화면에 보이는 칩만 눌러도 계속 대화가 이어지는지가 이 검사의 목적이다.
 if (!URL_ARG) {
@@ -248,10 +368,13 @@ if (!URL_ARG) {
 
 // ── 퀴즈 — 같은 날 같은 문제·정답 하나·'정답 보기' 일치 ──────────────────────
 if (!URL_ARG) {
-  const a = await callLocal(payload('오늘의 빈칸 퀴즈'));
-  const b = await callLocal(payload('오늘의 빈칸 퀴즈'));
+  const a = await callLocal(payload('빈칸 맞히기 퀴즈'));
+  const b = await callLocal(payload('빈칸 맞히기 퀴즈'));
   const ta = textOf(a);
   note(ta === textOf(b), '퀴즈 결정성', '같은 날 두 번 호출의 문제가 다름');
+  note(ta.includes('🧩'), '퀴즈 표기', ta.split('\n')[0]);
+  note(ta.includes('빈칸 맞히기'), '퀴즈 이름', ta.split('\n')[0]);
+  note(ta.includes('빈칸(□)에 들어갈'), '퀴즈 물음', ta.split('\n').join(' | ').slice(0, 120));
   const opts = (a.response.template.quickReplies || []).map((q) => q.messageText).filter((m) => /^퀴즈 \d+ 정답 .+$/.test(m));
   note(opts.length === 3, '퀴즈 선지', `선지 ${opts.length}개`);
   const verdicts = [];
@@ -259,15 +382,19 @@ if (!URL_ARG) {
     const r = await callLocal(payload(m));
     checkShape(`퀴즈 답 "${m}"`, r);
     note(r.intent === 'quiz-answer', `퀴즈 답 "${m}"`, `의도 ${r.intent}`);
-    verdicts.push({ m, t: textOf(r), right: textOf(r).includes('정답이에요') });
+    verdicts.push({ m, t: textOf(r), right: textOf(r).includes('정답이야') });
   }
   note(verdicts.filter((v) => v.right).length === 1, '퀴즈 정답 유일성', `정답으로 판정된 선지 ${verdicts.filter((v) => v.right).length}개`);
-  const correct = verdicts.find((v) => v.right);
+  // 다정한 반응 — 맞히면 축하, 틀리면 격려
+  const rightOne = verdicts.find((v) => v.right);
+  const wrongOne = verdicts.find((v) => !v.right);
+  note(!!rightOne && rightOne.t.includes('🎉') && rightOne.t.includes('잘했어'), '퀴즈 정답 반응', rightOne?.t.split('\n')[0] || '없음');
+  note(!!wrongOne && wrongOne.t.includes('아쉬워') && wrongOne.t.includes('다음엔 맞힐'), '퀴즈 오답 반응', wrongOne?.t.split('\n')[0] || '없음');
   const reveal = await callLocal(payload('퀴즈 1 정답'));
   checkShape('퀴즈 정답 보기', reveal);
   note(textOf(reveal).includes('정답은'), '퀴즈 정답 보기', '정답 문장 없음');
-  if (correct) {
-    const pick = (correct.m.match(/정답 (.+)$/) || [])[1] || '';
+  if (rightOne) {
+    const pick = (rightOne.m.match(/정답 (.+)$/) || [])[1] || '';
     note(textOf(reveal).includes(pick), '퀴즈 정답 일치', `'정답 보기'(${textOf(reveal).slice(0, 40)}…) ≠ 정답 선지 ${pick}`);
   }
   // 다음 문제로 이어지는지
@@ -276,78 +403,86 @@ if (!URL_ARG) {
   note(textOf(next).includes('#2'), '퀴즈 #2', '두 번째 문제 표시 없음');
 }
 
-// ── v1.2 시대 — 세기·연대는 실제 연도 범위로, 없는 왕은 '가장 가까운 해'를 밝힌다 ────
+// ── v1.2 시대 — 세기·연대는 실제 연도 범위로, 없는 왕은 '가장 가까운 때'를 밝힌다 ────
 if (!URL_ARG) {
   const c17 = textOf(await callLocal(payload('17세기 문서')));
-  note(c17.includes('1601–1700'), '17세기 범위', c17.split('\n')[0]);
+  note(c17.includes('1601~1700년'), '17세기 범위', c17.split('\n')[0]);
   const d1800 = textOf(await callLocal(payload('1800년대 문서')));
-  note(d1800.includes('1800–1899') && d1800.includes('19세기'), '1800년대 범위', d1800.split('\n')[0]);
+  note(d1800.includes('1800~1899년'), '1800년대 범위', d1800.split('\n')[0]);
   const yeongjo = await callLocal(payload('영조 때 문서'));
   const yt = textOf(yeongjo);
-  note(yt.includes('1724–1776'), '영조 재위 범위', yt.split('\n')[0]);
-  note(/문서 \d+건/.test(yt), '영조 건수 안내', yt.split('\n')[0]);
+  note(yt.includes('1724~1776년'), '영조 범위', yt.split('\n')[0]);
+  note(yt.includes('영조 임금님'), '영조 호칭', yt.split('\n')[0]);
+  note(/문서 \d+장/.test(yt), '영조 건수 안내', yt.split('\n')[0]);
+  note(yt.includes('오래 나라를 다스린'), '영조 한 줄 소개', yt.split('\n')[1] || '');
   const sejong = await callLocal(payload('세종 때 문서'));
   const st = textOf(sejong);
   note(st.includes('없어요'), '세종 — 문서 없음 고지', st.split('\n')[0]);
-  note(st.includes('가장 가까운 해'), '세종 — 가까운 해 안내', st.split('\n')[0]);
-  note(/\d{4}년\(\d+건\)/.test(st), '세종 — 가까운 해 건수', st.split('\n')[1] || '');
+  note(st.includes('가장 가까운 때'), '세종 — 가까운 때 안내', st.split('\n')[0]);
+  note(/\d{4}년\(\d+장\)/.test(st), '세종 — 가까운 때 건수', st.split('\n')[1] || '');
 
   // 시대 + 낱말 — 범위 안에서 다시 걸러진다
   const mix = await callLocal(payload('조선시대 혼인 문서'));
   note(mix.intent === 'era', '시대+낱말', `의도 ${mix.intent}`);
-  note(/안에서 \d+건/.test(textOf(mix)), '시대+낱말 건수', textOf(mix).split('\n')[0]);
+  note(/안에서 \d+장/.test(textOf(mix)), '시대+낱말 건수', textOf(mix).split('\n')[0]);
 
   // 일상어 — 옛 문서 이름과 건수를 함께 말한다(지어내지 않는다)
   for (const [u, term] of [['집 판 문서', '명문'], ['임명장', '고신'], ['과거 합격증', '홍패'], ['유산', '분재기'], ['세금', '호구단자']]) {
     const t = textOf(await callLocal(payload(u)));
     note(t.includes(term), `일상어 "${u}"`, `‘${term}’ 설명 없음`);
-    note(/데이터셋 \d+건 가운데 \d+건/.test(t), `일상어 "${u}"`, '건수 안내 없음');
+    note(/옛 문서 \d+장 가운데 \d+장/.test(t), `일상어 "${u}"`, '건수 안내 없음');
+    note(/(였|이었)어요/.test(t), `일상어 "${u}"`, '쉬운 설명 줄 없음');
   }
 
   // 소장처 — 같은 문중 이름이 여러 편에 나뉘어 있어도 '곳'과 '문서'를 따로 센다
   const clan = await callLocal(payload('진주류씨'));
   const ct = textOf(clan);
-  note(/소장처 \d+곳/.test(ct), '소장처 안내', ct.split('\n')[0]);
-  note(/문서 \d+건/.test(ct), '소장처 문서 수', ct.split('\n')[0]);
+  note(/간직한 곳 \d+곳/.test(ct), '간직한 곳 안내', ct.split('\n')[0]);
+  note(/옛 문서 \d+장/.test(ct), '간직한 곳 문서 수', ct.split('\n')[0]);
 
   // 빈 결과 — 비슷한 용어를 제안한다(자모가 아니라 실제 용어로)
   const none = await callLocal(payload('서찰'));
   const ncard = (none.response.template.outputs || []).find((o) => o.listCard);
   note(!!ncard, '빈 결과 제안', 'listCard 없음');
   note((ncard?.listCard.items || []).some((it) => ['간찰', '서간'].includes(it.messageText)), '빈 결과 제안', (ncard?.listCard.items || []).map((i) => i.messageText).join(','));
+  note(/없어요/.test(textOf(none)), '빈 결과 안내', textOf(none).split('\n')[0]);
 }
 
-// ── v1.2 문서 카드 — 누가·언제·왜 + 같은 시대·같은 유형 칩 ──────────────────
+// ── v1.2 문서 카드 — 누가·언제·왜 + 같은 시대·같은 유형 칩 (v1.3 쉬운 이름) ──────────
 if (!URL_ARG) {
   const dd = await callLocal(payload('EP.01#1'));
   const dt = textOf(dd);
   for (const k of ['누가 —', '언제 —', '왜 —']) note(dt.includes(k), `문서 카드 ${k}`, '항목 없음');
-  note(dt.includes('고종'), '문서 카드 연호', dt.split('\n').find((l) => l.startsWith('언제')) || '');
+  note(dt.includes('임금님'), '문서 카드 연호', dt.split('\n').find((l) => l.startsWith('언제')) || '');
+  note(/요\.$/.test(dt.split('\n')[1] || ''), '문서 카드 쉬운 이름', dt.split('\n')[1] || '');
+  note(dt.includes('간직하고 있어요'), '문서 카드 소장 안내', dt.split('\n').find((l) => l.startsWith('지금은')) || '');
   note(dt.length <= 520, '문서 카드 분량', `${dt.length}자`);
   const chips = (dd.response.template.quickReplies || []).map((q) => q.messageText);
   note(chips.some((c) => /^\d{4}년대 문서$/.test(c)), '문서 카드 같은 시대 칩', chips.join(','));
   note(chips.includes('관고 문서'), '문서 카드 같은 유형 칩', chips.join(','));
   const era2 = await callLocal(payload(chips.find((c) => /^\d{4}년대 문서$/.test(c)) || '1890년대 문서'));
-  note(era2.intent === 'era' && /1890–1899/.test(textOf(era2)), '같은 시대 칩 응답', textOf(era2).split('\n')[0]);
+  note(era2.intent === 'era' && /1890~1899년/.test(textOf(era2)), '같은 시대 칩 응답', textOf(era2).split('\n')[0]);
   const typ = await callLocal(payload('관고 문서'));
-  note(typ.intent === 'type' && /관고’ 문서 \d+건/.test(textOf(typ)), '같은 유형 칩 응답', textOf(typ).split('\n')[0]);
+  note(typ.intent === 'type' && /관고’ 문서는 모두 \d+장/.test(textOf(typ)), '같은 유형 칩 응답', textOf(typ).split('\n')[0]);
 }
 
-// ── v1.2 퀴즈 힌트 — 정답 글자를 밝히지 않고 근거 한 줄 + 다시 고르기 ──────────
+// ── v1.2 퀴즈 힌트 — '힌트 요정'이 정답 글자를 밝히지 않고 근거만 ─────────────────
 if (!URL_ARG) {
-  const q = await callLocal(payload('오늘의 빈칸 퀴즈'));
+  const q = await callLocal(payload('빈칸 맞히기 퀴즈'));
   const opts = (q.response.template.quickReplies || []).map((r) => r.messageText).filter((m) => /^퀴즈 \d+ 정답 .+$/.test(m));
   const hint = await callLocal(payload('퀴즈 1 힌트'));
   const ht = textOf(hint);
   note(hint.intent === 'quiz-hint', '퀴즈 힌트 의도', hint.intent);
-  note(ht.includes('힌트'), '퀴즈 힌트 표기', ht.split('\n')[0]);
-  note(ht.includes('자리 —'), '퀴즈 힌트 위치', ht.split('\n').slice(0, 4).join(' | '));
-  note(/근거 —/.test(ht), '퀴즈 힌트 근거', ht.split('\n').slice(0, 5).join(' | '));
+  note(ht.includes('힌트 요정'), '퀴즈 힌트 표기', ht.split('\n')[0]);
+  note(ht.includes('빈칸 앞뒤 내용을 보면 이런 뜻이 들어가야 해요'), '퀴즈 힌트 안내', ht.split('\n')[0]);
+  note(ht.includes('자리는'), '퀴즈 힌트 위치', ht.split('\n').slice(0, 5).join(' | '));
+  note(/AI도/.test(ht), '퀴즈 힌트 확신 정도', ht.split('\n').slice(0, 5).join(' | '));
+  note(ht.includes('비밀이야'), '퀴즈 힌트 비밀 안내', ht.split('\n').slice(-2).join(' | '));
   const hintOpts = (hint.response.template.quickReplies || []).map((r) => r.messageText).filter((m) => /^퀴즈 1 정답 .+$/.test(m));
   note(hintOpts.length === 3 && hintOpts.every((m) => opts.includes(m)), '퀴즈 힌트 재선택', `${hintOpts.length}개`);
   // 정답 글자는 힌트 '설명'에 남으면 안 된다 — 선지 목록(①②③)은 다시 고르라고 보여 주는 것이니 뺀다
   const reveal = textOf(await callLocal(payload('퀴즈 1 정답')));
-  const m = reveal.match(/정답은 (.+?)이에요/);
+  const m = reveal.match(/정답은 ‘(.+?)’/);
   const answer = m ? m[1] : '';
   note(!!answer, '퀴즈 정답 표기', reveal.split('\n')[0]);
   const hintBody = ht.split('\n').filter((line) => !/①/.test(line)).join('\n');
@@ -361,14 +496,21 @@ if (!URL_ARG) {
   note(q2.intent === 'quiz' && textOf(q2).includes('#2'), '퀴즈 #2 이어짐', textOf(q2).split('\n')[0]);
 }
 
-// ── 사실성 — 빈칸 응답은 □와 '미확정' 안내를 반드시 남긴다 ───────────────────
+// ── 사실성 — 빈칸 응답은 □와 'AI 추측·원문 보존' 안내를 반드시 남긴다 ───────────────
 if (!URL_ARG) {
-  for (const [utter] of [['빈칸 추정 예시'], ['EP.145#1 빈칸 추정'], ['17편 3번 빈칸']]) {
+  for (const [utter] of [['빈칸 추정 예시'], ['EP.145#1 빈칸 추정'], ['17편 3번 빈칸'], ['빈칸 맞히기 퀴즈']]) {
     const res = await callLocal(payload(utter));
     const t = textOf(res);
     note(t.includes('□'), `사실성 "${utter}"`, '□ 표기 없음');
-    if (t.includes('후보 ')) note(t.includes('미확정'), `사실성 "${utter}"`, '미확정 가설 안내 없음');
   }
+  for (const utter of ['EP.145#1 빈칸 추정', '퀴즈 1 정답']) {
+    const t = textOf(await callLocal(payload(utter)));
+    note(t.includes('AI가 앞뒤 문장을 보고 빈칸(□)을 추측한 거예요'), `사실성 "${utter}"`, 'AI 추측 고지 없음');
+    note(t.includes('실제 옛날 문서는 그대로 보존돼요'), `사실성 "${utter}"`, '원문 보존 고지 없음');
+  }
+  // 오늘의 문서도 'AI 추측'을 말하지 않는다 — 사실 문서 소개이므로 빈칸 문구가 없어야 naturally
+  const todayT = textOf(await callLocal(payload('오늘의 재미있는 옛날 문서')));
+  note(todayT.includes('오늘의 옛 문서'), '오늘의 문서 표기', todayT.split('\n')[0]);
 }
 
 // 헬스체크(로컬은 객체, 라이브는 GET)
@@ -376,11 +518,16 @@ if (URL_ARG) {
   const res = await fetch(URL_ARG);
   const j = await res.json();
   note(res.status === 200 && j.ok === true, 'GET 헬스체크', `HTTP ${res.status} / ok=${j.ok}`);
+  note(j.skillVersion === '1.3.0', '헬스체크 버전', `skillVersion ${j.skillVersion}`);
+  note(j.intents?.includes('timemachine') && j.intents?.includes('gallery') && j.intents?.includes('fun'), '헬스체크 의도', (j.intents || []).join(','));
 } else {
   const h = healthResponse();
   note(h.ok === true && h.service === 'archive-tools-kakao-skill', 'healthResponse', 'ok/service');
-  note(h.skillVersion && h.components?.includes('carousel(basicCard)'), 'healthResponse', 'UX 컴포넌트 표기 없음');
+  note(h.skillVersion === '1.3.0', 'healthResponse 버전', h.skillVersion);
+  note(h.components?.includes('carousel(basicCard)'), 'healthResponse', 'UX 컴포넌트 표기 없음');
   note(h.intents.includes('era') && h.intents.includes('everyday') && h.intents.includes('quiz-hint') && h.intents.includes('holder'), 'healthResponse', `intents ${h.intents.join(',')}`);
+  note(h.intents.includes('timemachine') && h.intents.includes('gallery') && h.intents.includes('fun'), 'healthResponse', `intents ${h.intents.join(',')}`);
+  note(FUN_TOPICS.length >= 6, '놀이 갈래', `${FUN_TOPICS.length}개`);
 }
 
 const pct = (arr, p) => {
@@ -395,7 +542,7 @@ if (!URL_ARG) {
   if (latencies[0] > 100) console.log(`  주의 첫 호출 ${latencies[0]}ms — 100ms 아래를 목표로 합니다(색인 파일 확인)`);
 }
 for (const f of fails) console.log(`  FAIL ${f}`);
-for (const s of samples.filter((x) => ['인기 질문', 'EP.62#1', '빈칸 추정 예시'].includes(x.utterance))) {
+for (const s of samples.filter((x) => ['안녕', '조선 왕조 타임머신', 'EP.62#1', '빈칸 맞히기 퀴즈'].includes(x.utterance))) {
   console.log(`\n── "${s.utterance}" [${s.intent}] ${s.size}B`);
   console.log(JSON.stringify(s.response, null, 1).slice(0, 1600));
 }
