@@ -1140,9 +1140,9 @@ function otherInEpisodeChips(d) {
 function docAnswer(d) {
   const ep = episodeOf(d);
   const rows = [
-    `${docRef(d)} · ${str(d.type) || '옛 문서'}`,
+    `「${clip(titleBare(d), 40)}」 — ${typeLabel(d)}`,
     typeNote(d),
-    `「${clip(titleBare(d), 40)}」`,
+    `(${docRef(d)} · ${str(d.type) || '옛 문서'})`,
     '',
     `누가 — ${whoOf(d, ep)}`,
     `언제 — ${whenOf(d)}`,
@@ -1425,7 +1425,7 @@ function quizCheck({ now, idx = 1, answer = '', reveal = false }) {
   } else {
     rows.push(`아쉬워! 정답은 ‘${q.correct}’. 고른 답은 ‘${clip(picked, 6)}’이었어.`, '괜찮아, 다음엔 맞힐 수 있어! 💪', '', what);
   }
-  if (q.basis) rows.push('', `왜 그런지 — ${clip(q.basis, 120)}`);
+  if (q.basis) rows.push('', '이렇게 풀면 돼요', `· ${clip(q.basis, 110)}`, '· 빈칸 앞뒤 글자와 문서에 적힌 때(연도)를 함께 보면 답이 보여요.');
   rows.push('', '※ AI가 앞뒤 문장을 보고 빈칸(□)을 추측한 거예요. 실제 옛날 문서는 그대로 보존돼요!');
   return response({
     outputs: [simpleText(rows.join('\n')), docCardOf(q.doc)],
