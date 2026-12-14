@@ -1,0 +1,152 @@
+{
+  "product": "archive-tools",
+  "version": "v1.3.1 (MCP 도구 16종)",
+  "audience": "공공기관·지자체 기록관리 담당자, 고문서 연구자",
+  "transmission": {
+    "mode": "none",
+    "evidence": "https://github.com/changgi/archive-tools/blob/main/mcp/scripts/local-mcp-server.mjs",
+    "note": "curation_* 도구는 저장소 안 mcp/data/curation.json 한 파일만 읽고 외부 전송 0바이트 · 한국고문서자료관을 실시간으로 읽는 aks_* 3종만 인터넷이 필요"
+  },
+  "zero_byte_claim": true,
+  "approval_gate": "P0 읽기(전 도구 readOnly) / P1 후보를 사람이 승인한 뒤 문서에 반영 / P2 외부 쓰기 없음",
+  "fallback": "sLLM 없음 → 규칙 엔진 86종(토큰 0) → 후보 없음으로 표시하고 원문 □ 유지(추정값을 지어내지 않음)",
+  "claims": [
+    {
+      "id": "C01",
+      "group": "데이터",
+      "claim": "고문서 판독·번역·해제 726건 · 편 200편",
+      "level": "L2",
+      "origin": "measured",
+      "effect": "read",
+      "evidence": "https://github.com/changgi/archive-tools/blob/main/mcp/VERIFICATION.md",
+      "measured": {
+        "value": 726,
+        "unit": "건",
+        "method": "운영 MCP curation_stats() 응답 counts — 2026-12-14 19:02 KST 실호출",
+        "date": "2026-12-14"
+      },
+      "tcm": ["T1", "T7"]
+    },
+    {
+      "id": "C02",
+      "group": "판정",
+      "claim": "빈칸(□) 후보 판정 — 756자리 가운데 373자리",
+      "level": "L2",
+      "origin": "measured",
+      "effect": "read",
+      "evidence": "https://github.com/changgi/archive-tools/blob/main/README.md",
+      "measured": {
+        "value": 373,
+        "unit": "자리",
+        "method": "tools/lacuna_doc_coverage.py --stats · 문서 748건 · 규칙 86종 · 같은 입력 2회 실행 시 출력 동일",
+        "date": "2026-12-14"
+      },
+      "tcm": ["T1", "T3"]
+    },
+    {
+      "id": "C03",
+      "group": "판정",
+      "claim": "후보를 내지 않은 383자리는 비워 둠(초서·인명·지명)",
+      "level": "L2",
+      "origin": "measured",
+      "effect": "read",
+      "evidence": "https://github.com/changgi/archive-tools/blob/main/README.md",
+      "measured": {
+        "value": 383,
+        "unit": "자리",
+        "method": "같은 실행의 후보 없음 집계 · 이유 코드 6종(손상·근거부족·인명·초서·수량·앵커없음)",
+        "date": "2026-12-14"
+      },
+      "tcm": ["T3"]
+    },
+    {
+      "id": "C04",
+      "group": "연결",
+      "claim": "원격 MCP 도구 16종(읽기 전용)",
+      "level": "L2",
+      "origin": "measured",
+      "effect": "read",
+      "evidence": "https://archive-tools.archives.ai.kr/api/mcp",
+      "measured": {
+        "value": 16,
+        "unit": "종",
+        "method": "MCP tools/list 응답의 tools 배열 길이 — 2026-12-15 실호출",
+        "date": "2026-12-15"
+      },
+      "tcm": ["T1", "T7"]
+    },
+    {
+      "id": "C05",
+      "group": "성능",
+      "claim": "운영 MCP 단건 판정 중앙값 0.194초",
+      "level": "L2",
+      "origin": "measured",
+      "effect": "read",
+      "evidence": "https://github.com/changgi/archive-tools/blob/main/README.md",
+      "measured": {
+        "value": 194,
+        "unit": "밀리초",
+        "method": "curation_lacuna 12회 · curation_search 6회 왕복 측정(콜드 3회 포함) · 2026-12-14 19:02 KST",
+        "date": "2026-12-14"
+      },
+      "tcm": ["T1"]
+    },
+    {
+      "id": "C06",
+      "group": "망분리",
+      "claim": "로컬 MCP(127.0.0.1)에서 외부 전송 0바이트로 같은 판정",
+      "level": "L2",
+      "origin": "measured",
+      "effect": "read",
+      "evidence": "https://github.com/changgi/archive-tools/blob/main/mcp/scripts/local-mcp-server.mjs",
+      "measured": {
+        "value": 0,
+        "unit": "바이트",
+        "method": "node mcp/scripts/local-mcp-server.mjs --port 3111 실행 후 127.0.0.1 호출 · 외부 도메인 요청 0건 확인 · 2026-12-14",
+        "date": "2026-12-14"
+      },
+      "tcm": ["T2", "T4"]
+    },
+    {
+      "id": "C07",
+      "group": "원칙",
+      "claim": "원문의 □는 한 글자도 고치지 않고 후보·근거만 제시",
+      "level": "L1",
+      "origin": "code",
+      "effect": "read",
+      "evidence": "https://github.com/changgi/archive-tools/blob/main/plugins/lacuna-inference/SKILL.md",
+      "approval_gate": "P1 사람이 승인한 후보만 문서에 반영",
+      "note": "스크립트에 원문 되쓰기 옵션이 없다(SKILL.md 1절) — 자동으로 고칠 경로 자체를 두지 않았다",
+      "tcm": ["T3", "T5"]
+    },
+    {
+      "id": "C08",
+      "group": "AI",
+      "claim": "sLLM은 요약·설명 문장만 쓰고 □ 확정·근거 없는 인용은 하지 않음",
+      "level": "L1",
+      "origin": "ai",
+      "effect": "read",
+      "evidence": "",
+      "approval_gate": "P1 사람이 원문과 대조한 뒤 반영",
+      "fallback": "모델 정지 → 규칙 86종 → 후보 없음 표시(원문 유지)",
+      "tcm": ["T5", "T6"]
+    }
+  ],
+  "unmeasured": [
+    {
+      "id": "U01",
+      "claim": "빈칸 추정 정밀도·재현율",
+      "reason": "사람이 원본과 대조해 정답을 확정한 표본이 아직 없다 — 미측정을 100%로 적지 않는다"
+    },
+    {
+      "id": "U02",
+      "claim": "동시 100호출 처리량",
+      "reason": "부하 시험 표본이 없다 — 단건 왕복 시간만 쟀다"
+    },
+    {
+      "id": "U03",
+      "claim": "aks_* 실시간 조회 응답 시간",
+      "reason": "한국고문서자료관 서버 상태에 따라 매번 달라져 고정값을 주장하지 않는다"
+    }
+  ]
+}

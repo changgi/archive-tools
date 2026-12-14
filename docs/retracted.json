@@ -1,0 +1,40 @@
+{
+  "target": "archive-tools — 고문서 빈칸(□) 후보 판정 · 발표 안내 (v1.6.0~v1.3.1)",
+  "public_url": "https://archive-tools-web.archives.ai.kr/#retracted",
+  "note": "AI·규칙 판정을 공개하는 도구이므로, 다시 읽고 고친 기록을 같은 자리에 둔다. 철회·수정은 사람이 확인한 뒤 반영했고, 근거는 기억이 아니라 저장소 안의 자리(절·행)로 적었다.",
+  "retracted": [
+    {
+      "id": "AT-R01",
+      "item": "빈칸(□)이 있는 문서 수 — 191건",
+      "previous": "문서 191건(후보 있음 134 · 없음 45)으로 집계",
+      "current": "수정",
+      "reason": "범례(해설 문구 속 기호)만 있는 문서 12건을 빈칸 있는 문서로 세었다 — 본문 □만 세도록 고쳐 179건으로 바로잡았다",
+      "evidence": "mcp/VERIFICATION.md §20-3 「문서 수 집계 정정」 (2026-12-04)",
+      "observed_at": "2026-12-04",
+      "reviewer": "송창기 (저장소 정정 기록)",
+      "class": "표본오류"
+    },
+    {
+      "id": "AT-R02",
+      "item": "소장처 자료를 여는 경로 — 「독락당」 낱말 검색",
+      "previous": "소장처 이름을 검색어로 넣으면 그 소장처 자료가 나온다고 안내",
+      "current": "수정",
+      "reason": "소장처 이름은 문서 본문이 아니어서 「독락당」 검색은 EP.33#1 1건만 잡는다 — 편 번호로 여는 것이 정확한 경로라고 안내를 고쳤다",
+      "evidence": "mcp/VERIFICATION.md §21-1 ③의 정정 · builder_agent_kit.md ③",
+      "observed_at": "2026-12-04",
+      "reviewer": "송창기 (저장소 정정 기록)",
+      "class": "해석차이"
+    },
+    {
+      "id": "AT-R03",
+      "item": "정적 데이터만 읽는 도구 9종의 성격 표기(openWorldHint)",
+      "previous": "정적 데이터셋 도구까지 «외부 세계를 조회하는 도구»로 표기",
+      "current": "수정",
+      "reason": "curation_* 7종·doc_type·health는 저장소 안 데이터만 읽는다 — 외부를 실제로 조회하는 aks_* 3종만 열린 세계로 표기하도록 정정했다",
+      "evidence": "mcp/VERIFICATION.md §7 「도구 주석 재실측 — 2026-12-01」",
+      "observed_at": "2026-12-01",
+      "reviewer": "송창기 (저장소 정정 기록)",
+      "class": "과잉"
+    }
+  ]
+}

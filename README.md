@@ -2,7 +2,7 @@
 
 [![selftest](https://github.com/changgi/archive-tools/actions/workflows/selftest.yml/badge.svg)](https://github.com/changgi/archive-tools/actions/workflows/selftest.yml)
 
-기록·고문서 아카이브 조사와 수집을 위한 Claude 플러그인 모음입니다.
+조선시대 고문서 726건·200편을 판독·번역·해제하고, 훼손 빈칸(□)의 후보를 근거·신뢰도와 함께 내는 Claude 플러그인·MCP 모음입니다. 원문은 한 글자도 고치지 않습니다.
 
 ▶ **바로 보기** — [갤러리 200편](https://changgi.github.io/archive-tools/examples/) · [3D 전시관](https://changgi.github.io/archive-tools/presentation/gallery-3d.html) · [발표 자료](https://changgi.github.io/archive-tools/presentation/) · [MCP 서버](https://archive-tools-mcp.vercel.app/)
 
@@ -115,6 +115,125 @@
 명령을 하나씩 따라 하는 예제는 [`examples/tutorial/README.md`](examples/tutorial/README.md)(전 과정)와 [`examples/README.md`](examples/README.md)에 있습니다.
 
 🎬 **홍보 영상:** [소개 1 · 흩어진 기록을, 다시 이야기로(83초)](https://changgi.github.io/archive-tools-next/media/promo-reel.mp4) · [소개 2 · 만든 것 보기(48초)](https://changgi.github.io/archive-tools-next/media/promo-reel-ep2.mp4) · EP.3–EP.6 예시 세트 영상은 [예시 README](examples/README.md#예시-세트-영상-ep3ep6) · 이미지 출처: 한국학중앙연구원 한국고문서자료관(이미지 재사용은 자료관 문의, 소장처 동의 필요)
+
+## 신뢰 표기 — 사실 라벨 · 철회 기록 · 온보딩
+
+AI 신뢰성 사실 라벨(AI-TFL)로 **어느 정도 믿어도 되는지**를 한 장에 적었습니다. 등급은 근거·실측·검증 단계에서 계산하고, 확인하지 못한 항목은 감점 없이 «측정불가»로 따로 적습니다. 화면에도 같은 라벨이 붙어 있습니다 — [첫 화면 「신뢰 표기」](https://archive-tools-web.archives.ai.kr/#trust).
+
+### AI 신뢰성 사실 라벨 (AI-TFL)
+
+- 종합 등급 **B** (최저 E) · claim 8 × TCM 7
+- L1 2 · L2 6 · L3 0 · 실측 6 · 측정불가 3
+- 전송 **0바이트 무전송** · 승인 게이트 P0 읽기(전 도구 readOnly) / P1 후보를 사람이 승인한 뒤 문서에 반영 / P2 외부 쓰기 없음 · 강등 sLLM 없음 → 규칙 엔진 86종(토큰 0) → 후보 없음으로 표시하고 원문 □ 유지(추정값을 지어내지 않음)
+
+| claim | 값 | 등급 | 근거 |
+|---|---|---|---|
+| 고문서 판독·번역·해제 726건 · 편 200편 (L2/measured) | 726 건 | B | https://github.com/changgi/archive-tools/blob/main/mcp/VERIFICATION.md |
+| 빈칸(□) 후보 판정 — 756자리 가운데 373자리 (L2/measured) | 373 자리 | B | https://github.com/changgi/archive-tools/blob/main/README.md |
+| 후보를 내지 않은 383자리는 비워 둠(초서·인명·지명) (L2/measured) | 383 자리 | B | https://github.com/changgi/archive-tools/blob/main/README.md |
+| 원격 MCP 도구 16종(읽기 전용) (L2/measured) | 16 종 | B | https://archive-tools.archives.ai.kr/api/mcp |
+| 운영 MCP 단건 판정 중앙값 0.194초 (L2/measured) | 194 밀리초 | B | https://github.com/changgi/archive-tools/blob/main/README.md |
+| 로컬 MCP(127.0.0.1)에서 외부 전송 0바이트로 같은 판정 (L2/measured) | 0 바이트 | B | https://github.com/changgi/archive-tools/blob/main/mcp/scripts/local-mcp-server.mjs |
+| 원문의 □는 한 글자도 고치지 않고 후보·근거만 제시 (L1/code) | — | D | https://github.com/changgi/archive-tools/blob/main/plugins/lacuna-inference/SKILL.md |
+| sLLM은 요약·설명 문장만 쓰고 □ 확정·근거 없는 인용은 하지 않음 (L1/ai) | — | E | — |
+
+## 측정불가 (감점 없음)
+- 빈칸 추정 정밀도·재현율 — 사람이 원본과 대조해 정답을 확정한 표본이 아직 없다 — 미측정을 100%로 적지 않는다
+- 동시 100호출 처리량 — 부하 시험 표본이 없다 — 단건 왕복 시간만 쟀다
+- aks_* 실시간 조회 응답 시간 — 한국고문서자료관 서버 상태에 따라 매번 달라져 고정값을 주장하지 않는다
+
+### 철회·수정 기록
+
+### 철회·수정 기록 3건
+
+- 공개 철회 **3건** 수정 3
+- 판정 대조 0건 · 판정 **PASS** · 엔진 1.0.0
+
+| 항목 | 이전 판정 | 현재 | 사유 | 근거 | 확인일 |
+|---|---|---|---|---|---|
+| 빈칸(□)이 있는 문서 수 — 191건 (`AT-R01`) | 문서 191건(후보 있음 134 · 없음 45)으로 집계 | 수정 | 범례(해설 문구 속 기호)만 있는 문서 12건을 빈칸 있는 문서로 세었다 — 본문 □만 세도록 고쳐 179건으로 바로잡았다 | mcp/VERIFICATION.md §20-3 「문서 수 집계 정정」 (2026-12-04) | 2026-12-04 |
+| 소장처 자료를 여는 경로 — 「독락당」 낱말 검색 (`AT-R02`) | 소장처 이름을 검색어로 넣으면 그 소장처 자료가 나온다고 안내 | 수정 | 소장처 이름은 문서 본문이 아니어서 「독락당」 검색은 EP.33#1 1건만 잡는다 — 편 번호로 여는 것이 정확한 경로라고 안내를 고쳤다 | mcp/VERIFICATION.md §21-1 ③의 정정 · builder_agent_kit.md ③ | 2026-12-04 |
+| 정적 데이터만 읽는 도구 9종의 성격 표기(openWorldHint) (`AT-R03`) | 정적 데이터셋 도구까지 «외부 세계를 조회하는 도구»로 표기 | 수정 | curation_* 7종·doc_type·health는 저장소 안 데이터만 읽는다 — 외부를 실제로 조회하는 aks_* 3종만 열린 세계로 표기하도록 정정했다 | mcp/VERIFICATION.md §7 「도구 주석 재실측 — 2026-12-01」 | 2026-12-01 |
+
+판정: 철회 항목이 결과·페이지에 남아 있지 않고, 사유·근거·확인일이 공개되어 있다.
+
+### 에이전트 준비도 — 7기둥 실측
+
+레벨 **3** · 단계 **Enabled** (종합 1.761). 기준 문서와 점수가 같은 루브릭에서 나오고, 측정불가는 감점하지 않습니다.
+- 기준: [docs/AGENTIC_GUIDELINES.md](docs/AGENTIC_GUIDELINES.md) · 점수: [docs/readiness/readiness.md](docs/readiness/readiness.md)
+- AI가 클릭 없이 읽는 안내: [llms.txt](llms.txt) · MCP 주소 `https://archive-tools.archives.ai.kr/api/mcp`
+
+### 설치 없이 — 비개발자 온보딩
+
+## 비개발자용 체험 — 설치 없이 1분
+
+**모바일 CSV 체험**: `mobile-csv.html` 을 열어 두 표를 붙여넣고 «비교»를 누르면 바뀐 행만 보입니다. 파일은 기기 밖으로 나가지 않습니다(0바이트).
+
+<details><summary>Claude 로 설치·실행하기 (복붙)</summary>
+
+```text
+프로젝트: archive-tools
+저장소: https://github.com/changgi/archive-tools
+목표: 이 저장소를 내 컴퓨터에서 실행해서 결과를 확인하고 싶습니다.
+
+지켜야 할 규칙(어기면 작업을 멈추고 저에게 물어보세요):
+1. 기존 환경 파일이 있으면 먼저 백업하세요 — `.env` 가 있으면 `.env.bak-오늘날짜` 로 복사한 뒤 작업합니다.
+2. 비밀키 값을 화면·로그·커밋에 출력하지 마세요. 확인이 필요하면 앞 4자만 보여 주세요.
+   새 키가 필요하면 값을 만들어 제가 vault/비밀번호 관리자에 넣게 하고, 채팅에는 남기지 마세요.
+3. 파일을 바꾸기 전에 무엇을 왜 바꿀지 먼저 알려 주세요. 제가 "진행"이라고 하면 실행합니다.
+4. 설치·실행이 끝나면 테스트를 돌리고 결과를 숫자로 알려 주세요: `node mcp/scripts/ci-verify.mjs`
+5. 실패하면 추측으로 고치지 말고, 실패한 명령과 오류 문장을 그대로 보여 주세요.
+
+저는 Claude Code 를 씁니다. 저장소를 클론하고, 위 규칙대로 설치·실행·테스트까지 진행해 주세요.
+먼저 `README` 의 빠른 시작을 읽고 계획을 3줄로 보여 주세요. 제가 "진행"이라고 하면 이어서 하세요.
+```
+
+</details>
+
+<details><summary>ChatGPT 로 설치·실행하기 (복붙)</summary>
+
+```text
+프로젝트: archive-tools
+저장소: https://github.com/changgi/archive-tools
+목표: 이 저장소를 내 컴퓨터에서 실행해서 결과를 확인하고 싶습니다.
+
+지켜야 할 규칙(어기면 작업을 멈추고 저에게 물어보세요):
+1. 기존 환경 파일이 있으면 먼저 백업하세요 — `.env` 가 있으면 `.env.bak-오늘날짜` 로 복사한 뒤 작업합니다.
+2. 비밀키 값을 화면·로그·커밋에 출력하지 마세요. 확인이 필요하면 앞 4자만 보여 주세요.
+   새 키가 필요하면 값을 만들어 제가 vault/비밀번호 관리자에 넣게 하고, 채팅에는 남기지 마세요.
+3. 파일을 바꾸기 전에 무엇을 왜 바꿀지 먼저 알려 주세요. 제가 "진행"이라고 하면 실행합니다.
+4. 설치·실행이 끝나면 테스트를 돌리고 결과를 숫자로 알려 주세요: `node mcp/scripts/ci-verify.mjs`
+5. 실패하면 추측으로 고치지 말고, 실패한 명령과 오류 문장을 그대로 보여 주세요.
+
+저는 ChatGPT 에서 파일을 붙여넣으며 진행합니다. 먼저 저장소 구조와 실행 순서를 3단계로 알려 주세요.
+제가 파일 내용을 붙여넣으면, 바꿀 부분만 정확히 표시해 주세요(전체 덮어쓰기 금지).
+설치 명령은 한 줄씩, 복사해 붙일 수 있게 주세요.
+```
+
+</details>
+
+<details><summary>Gemini 로 설치·실행하기 (복붙)</summary>
+
+```text
+프로젝트: archive-tools
+저장소: https://github.com/changgi/archive-tools
+목표: 이 저장소를 내 컴퓨터에서 실행해서 결과를 확인하고 싶습니다.
+
+지켜야 할 규칙(어기면 작업을 멈추고 저에게 물어보세요):
+1. 기존 환경 파일이 있으면 먼저 백업하세요 — `.env` 가 있으면 `.env.bak-오늘날짜` 로 복사한 뒤 작업합니다.
+2. 비밀키 값을 화면·로그·커밋에 출력하지 마세요. 확인이 필요하면 앞 4자만 보여 주세요.
+   새 키가 필요하면 값을 만들어 제가 vault/비밀번호 관리자에 넣게 하고, 채팅에는 남기지 마세요.
+3. 파일을 바꾸기 전에 무엇을 왜 바꿀지 먼저 알려 주세요. 제가 "진행"이라고 하면 실행합니다.
+4. 설치·실행이 끝나면 테스트를 돌리고 결과를 숫자로 알려 주세요: `node mcp/scripts/ci-verify.mjs`
+5. 실패하면 추측으로 고치지 말고, 실패한 명령과 오류 문장을 그대로 보여 주세요.
+
+저는 Gemini 를 씁니다. 저장소를 읽고 실행 순서를 표로 정리해 주세요(명령·기대 결과·실패 시 확인).
+긴 파일은 필요한 부분만 인용하고, 비밀키가 들어간 줄은 절대 인용하지 마세요.
+```
+
+</details>
+
+> 규칙: 기존 `.env` 는 `.env.bak-날짜` 로 백업하고, 비밀키 값은 출력·커밋하지 않습니다. 파일을 바꾸기 전에 먼저 확인을 받습니다.
 
 ## 설치
 

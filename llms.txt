@@ -1,0 +1,70 @@
+# archive-tools
+
+> 조선시대 고문서 726건·200편의 판독·번역·해제를 검색하고, 훼손 빈칸(□)의 추정 후보를 근거·신뢰도와 함께 내는 기록관리 MCP 서버. 원문은 고치지 않는다.
+
+- 사이트: https://archive-tools-web.archives.ai.kr/
+- MCP 엔드포인트(Streamable HTTP, stateless, 공개·무인증·읽기 전용): https://archive-tools.archives.ai.kr/api/mcp
+- 저장소: https://github.com/changgi/archive-tools
+- 사람이 읽는 안내: https://github.com/changgi/archive-tools/blob/main/README.md
+- 신뢰 표기: 사실 라벨(docs/fact-label/fact-label.md) · 철회·수정 기록(docs/retracted/retracted.md) · 에이전트 준비도(docs/readiness/readiness.md)
+
+## 무엇을 하는가
+
+- 고문서 판독·번역·해제 전문 검색(낱말·한자·인물·문서유형·연대)
+- 문서 한 건의 소장처·판독·원문·번역·해제·전시 링크
+- 훼손 빈칸(□) 후보 — 원문 불변, 근거 채널·신뢰도·원문 이미지 주소 동봉
+- 연표·인물 258명·문장 763곳·문서유형 사전
+- 한국고문서자료관(archive.aks.ac.kr) 소장처 173곳의 문서 목록 실시간 조회(aks_* 3종만 인터넷 필요)
+
+## 도구 16종
+
+| 도구 | 한 줄 설명 |
+|---|---|
+| `curation_search` | 데이터셋에서 낱말·한자·인물·유형·연도로 찾기 |
+| `curation_item` | 문서 한 건의 판독·번역·해제·산출물 링크 |
+| `curation_episode` | 한 편(회차)의 구성과 큐레이터 노트 |
+| `curation_people` | 인물 258명 찾아보기 |
+| `curation_timeline` | 문서 726건 연표(연대 미상 52건 제외) |
+| `curation_quotes` | 문장 763곳의 현대어 풀이 쌍 검색 |
+| `doc_type` | 고문서 유형 사전 |
+| `curation_lacuna` | 빈칸(□) 추정 후보 — 근거·신뢰도·이미지 주소 |
+| `curation_stats` | 규모·분포·데이터 지문 |
+| `aks_catalog` | 한국고문서자료관 소장처 173곳 |
+| `aks_find` | 소장처 이름으로 찾기 |
+| `aks_manifest` | 소장처 안 문서 목록 실시간 읽기 |
+| `health` | 서버 상태·버전·데이터 지문 |
+| `curation_skill` | 과업별 플레이북 12종 |
+| `curation_script` | 결정론 스크립트 8종 실행 |
+| `curation_harness` | 8단계 오케스트레이터 |
+
+## 한도와 규칙
+
+- 응답 크기 24KB 한도, 같은 입력이면 같은 바이트(읽기 전용·idempotent).
+- 전송: `curation_*`·`doc_type`·`health`는 저장소 안 데이터만 읽어 외부 전송 0바이트. `aks_*` 3종은 한국고문서자료관 공개 페이지를 실시간으로 읽는다.
+- 승인 게이트: P0 읽기(전 도구) / P1 사람이 승인한 후보만 문서에 반영 / P2 외부 쓰기 없음.
+- 강등 경로: sLLM 없음 → 규칙 엔진 86종 → 후보 없음 표시(원문 □ 유지). 어떤 경우에도 원문을 덮어쓰지 않는다.
+- 인증: 공개·무인증(읽기 전용). 키 발급 절차 없음.
+
+## 복붙 예제
+
+```bash
+curl -sS https://archive-tools.archives.ai.kr/api/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call",
+       "params":{"name":"curation_lacuna","arguments":{"id":"EP.145#1"}}}'
+```
+
+```bash
+curl -sS https://archive-tools.archives.ai.kr/api/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call",
+       "params":{"name":"curation_search","arguments":{"query":"혼인","limit":3}}}'
+```
+
+## 이 서버를 믿을 때 알아야 할 것
+
+- 빈칸 추정의 정밀도·재현율은 **측정하지 않았다** — 사람이 원본과 대조한 정답 표본이 없다. 미측정을 100%로 적지 않는다.
+- 후보를 내지 못한 자리는 비워 둔다(초서·인명·지명). 추정값을 지어내지 않는다.
+- 철회·수정 기록 3건을 공개한다: docs/retracted/retracted.md
