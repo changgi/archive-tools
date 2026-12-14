@@ -142,6 +142,20 @@ footer p{margin:0;line-height:1.75;font-size:13.5px}
 .cand li:only-child{grid-column:1/-1}
 .cand .e{white-space:normal}
 
+/* 타산지석 3원칙 — 첫 화면 범용 행정 · 실측 벤치마크 · 망분리 */
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.principles article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.principles .pl{font-size:12.5px;letter-spacing:.12em;color:var(--gold);font-weight:700;margin:0}
+.principles h3{margin:6px 0 0;font-size:16px;color:#f0e6d2;font-weight:600;line-height:1.5}
+.principles p{font-size:16px;color:var(--body);line-height:1.7;margin:6px 0 0}
+table.bench{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+table.bench caption{caption-side:top;text-align:left;font-size:13px;color:var(--gold-soft);padding:0 0 8px}
+table.bench th,table.bench td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.65;color:var(--body)}
+table.bench thead th{background:#241d15;color:var(--gold-soft);font-size:13px}
+table.bench tbody th{color:#f0e6d2;font-weight:600;background:#1d1710}
+
+@media (max-width:720px){.principles{grid-template-columns:1fr}table.bench{display:block;overflow-x:auto}}
+
 @media (max-width:720px){
   .hero{padding:44px 0 26px}
   .stats{grid-template-columns:1fr;gap:8px}
@@ -167,6 +181,40 @@ footer p{margin:0;line-height:1.75;font-size:13.5px}
       <li><b>MCP 도구 16종</b><span>v1.3.1 · 프롬프트 16종 · 리소스 4종 · 읽기 전용</span></li>
     </ul>
   </header>
+
+  <section id="principles" aria-labelledby="h-principles">
+    <p class="sub">TASANJISEON · 3 CHECKS</p>
+    <h2 id="h-principles">공공기관 담당자가 10초에 확인하는 세 가지</h2>
+    <p class="note">기관 이름을 몰라도 됩니다. 매달 반복하는 대조·정리·보고를 <b>수작업 30분에서 자동 0.2초</b>로 줄이는 도구이고, 숫자는 표본·조건·한계와 함께 적었으며, 망분리 망에서도 같은 일을 합니다. 기관 이름은 두 번째 문장부터 나옵니다 — 데이터 폴더와 열 이름만 바꾸면 우리 기관 문서에 그대로 씁니다.</p>
+    <div class="principles">
+      <article>
+        <p class="pl">① 내 업무다</p>
+        <h3>흘어진 기록을 대조해 보고서로</h3>
+        <p>공공기관 담당자가 매달 반복하는 일 — 문서를 모으고, 읽지 못한 글자를 확인하고, 근거를 붙여 정리하는 일입니다.</p>
+      </article>
+      <article>
+        <p class="pl">② 숫자를 믿어도 되나</p>
+        <h3>표본·조건·한계를 같이 적었습니다</h3>
+        <p>아래 표는 오늘 이 저장소에서 실제로 돌린 값입니다. 정밀도·재현율은 사람이 원본과 대조한 표본이 없어 <b>측정하지 않았다</b>고 적었습니다.</p>
+      </article>
+      <article>
+        <p class="pl">③ 망분리에서도</p>
+        <h3>로컬 sLLM으로 같은 일</h3>
+        <p>Ollama·vLLM·llama.cpp에 EXAONE·Gemma·HyperCLOVA를 <code>127.0.0.1</code>로 두고, 원본은 내보내지 않습니다(외부 전송 0바이트).</p>
+      </article>
+    </div>
+    <table class="bench">
+      <caption>실측 벤치마크 — 2026-12-14 직접 실행 (표본 · 조건 · 한계 포함)</caption>
+      <thead><tr><th scope="col">항목</th><th scope="col">표본</th><th scope="col">측정 조건</th><th scope="col">측정값</th><th scope="col">한계 · 가정</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">빈칸(□) 후보 판정</th><td>문서 748건 중 □ 179건 · 756자리</td><td>Python 3.12 · 규칙 86종 · 같은 입력 2회</td><td>후보 373자리(높음 15·중간 31·낮음 327) · 후보 없음 383자리 · 1회 1.5~1.8초 · 2회 동일</td><td>사람 대조 30분/문서는 가정값 · <b>정밀도·재현율 미측정</b></td></tr>
+        <tr><th scope="row">운영 MCP 응답</th><td>단건 12회 · 검색 6회</td><td>2026-12-14 19:02 KST · HTTPS · 웜</td><td>단건 0.184~0.703초(중앙값 0.194) · 검색 0.189~0.327초</td><td>왕복 시간(서버 내부 처리시간 아님) · 콜드 포함</td></tr>
+        <tr><th scope="row">망분리 로컬 MCP</th><td>단건 1회 · initialize 1회</td><td>127.0.0.1:3111 · 외부 도메인 없음</td><td>initialize 0.040초 · 판정 0.094초(원격 0.194초)</td><td>이 PC 1회 측정 · 서버 켜는 시간 제외 · sLLM 미사용</td></tr>
+        <tr><th scope="row">정적 검증</th><td>데이터·도구·리소스 60항목</td><td>node 22.14 · ci-verify.mjs</td><td>60/60 통과</td><td>코드 계약 검사이지 사람 판독 정확도가 아님</td></tr>
+      </tbody>
+    </table>
+    <p class="note">정밀도·재현율을 쓰지 않은 이유는 분명합니다 — 사람이 원본과 대조해 정답을 확정한 표본이 아직 없습니다. 미측정을 100%라고 적지 않습니다. 재현 명령은 <a href="https://github.com/changgi/archive-tools#실측-벤치마크--표본--조건--한계">README의 같은 표</a>에 있습니다.</p>
+  </section>
 
   <section aria-labelledby="h-course">
     <p class="sub">30-SECOND COURSE</p>
