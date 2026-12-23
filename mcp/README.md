@@ -8,7 +8,7 @@ Claude 플러그인(`plugins/aks-archive-harvester`)은 그대로입니다.
 |---|---|
 | 엔드포인트 | `https://archive-tools-mcp.vercel.app/api/mcp` |
 | 프로토콜 | MCP **2025-06-18** · Streamable HTTP · **stateless**(세션 없이 매 요청 독립) |
-| 도구 | **16종** — 기본 13종 + 스킬·스크립트·하네스 3종. 전부 `readOnlyHint` · `idempotentHint` · `openWorldHint`는 `aks_*` 3종만 true |
+| 도구 | **17종** — 기본 14종 + 스킬·스크립트·하네스 3종. 전부 `readOnlyHint` · `idempotentHint` · `openWorldHint`는 `aks_*` 3종만 true · `search_tools`(Tool Search) + 대용량 9종 `summary_only` |
 | 프롬프트 · 리소스 | **프롬프트 10종**(고정 4 + `skill-<id>` 6) · **리소스 4종** — 정적 안내문이며 도구를 대신 실행하지 않음 |
 | 계층 구조 | **스킬 12종 · 스크립트 8종 · 하네스 8단계/3게이트(다건 모드 포함)** — `curation_skill` · `curation_script` · `curation_harness` |
 | 응답 | 24KB 이내 · 같은 입력 → 같은 바이트(정렬 고정 · 시각 값 없음) |
@@ -164,13 +164,13 @@ python3 mcp/scripts/build_dataset.py      # examples/*/selection.csv + record.js
 cd mcp
 npm ci
 python3 scripts/build_dataset.py     # 데이터셋 재생성(같은 저장소 상태면 같은 바이트)
-node scripts/ci-verify.mjs           # 정적 검증 60건(도구 16종 · 스킬 12 · 스크립트 8 · 골든 30문항)
+node scripts/ci-verify.mjs           # 정적 검증(도구 17종 · 스킬 12 · 스크립트 8 · 골든 30문항) · node scripts/test-search.mjs(Tool Search·요약 29건)
 node harness/selftest.mjs            # 하네스 자기검증 100건(단위·통합·다건·게이트·결정성·안전 스캔)
 node tests/harness-golden/run.mjs    # 골든 벤치마크 30문항(회귀)
 node scripts/local-mcp-server.mjs --port 3111   # Next 빌드 없이 같은 라우트를 로컬에서(선택)
 npx next build && npx next start -p 3111
 python3 scripts/verify_endpoint.py --url http://127.0.0.1:3111/api/mcp --repeat 3
-node scripts/client-check.mjs         # 실제 MCP 클라이언트(SDK)로 붙어 도구 13종 + 프롬프트·리소스 호출
+node scripts/client-check.mjs         # 실제 MCP 클라이언트(SDK)로 붙어 도구 17종 + 프롬프트·리소스 호출
 python3 scripts/stress_edge.py        # 엣지케이스 54건 + 도구별 min/median/p95 (운영 기본)
 python3 evals/golden_10.py            # 골든 평가 15문항(운영 기본)
 node scripts/kakao-selftest.mjs      # 카카오 스킬 65발화 + 칩 재생 + 퀴즈·힌트·시대·일상어·타임머신·구경 + 낱말·한도 전수(로컬)
@@ -185,7 +185,7 @@ CI는 `mcp/ci/mcp-verify.yml`(데이터 재생성 대조 · 정적 21건 · 빌�
 너무 긴 질의는 무엇을 고쳐 다시 부르면 되는지 알려 주고, `aks_manifest`의 `data_url`은
 `archive.aks.ac.kr`만 받습니다(서버가 다른 주소를 대신 열지 않도록).
 
-`verify_endpoint.py`는 initialize · tools/list · 도구 16종 실호출(스킬·스크립트·하네스 포함) ·
+`verify_endpoint.py`는 initialize · tools/list · 도구 17종 실호출(스킬·스크립트·하네스 포함) ·
 **같은 질의 여러 번 실행해 바이트 일치** · 24KB 한도 · 세션 헤더 없이 동작 ·
 새 도구 응답의 64자리 16진·입력 반사·민감 패턴 0건을 확인합니다. 운영 URL을 그대로 넣어 점검할 수 있습니다.
 

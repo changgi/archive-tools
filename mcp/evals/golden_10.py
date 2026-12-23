@@ -12,7 +12,7 @@ Microsoft `mcp-builder` 규격(Phase 4)의 조건을 따릅니다:
 스크립트가 그 경로를 그대로 실행해 응답에서 답을 뽑아 골든과 비교합니다. 사람이 손으로 답을
 확인한 뒤 `mcp/data/curation.json`(정적 데이터)과 대조해 정답을 고정했습니다.
 
-18문항 뒤에 도구 계약 점검(13종 · curation_lacuna 빈칸 추정 실측 2건)을 덧붙입니다 —
+18문항 뒤에 도구 계약 점검(17종 · curation_lacuna 빈칸 추정 실측 2건)을 덧붙입니다 —
 계약 점검은 도구가 실제로 그렇게 답하는지만 봅니다.
 
   python3 mcp/evals/golden_10.py                                   # 운영(기본)
@@ -545,7 +545,7 @@ QUESTIONS = [
 ]
 
 
-# ── 도구 계약(13종 · curation_lacuna) ───────────────────────────────────────────
+# ── 도구 계약(17종 · curation_lacuna) ───────────────────────────────────────────
 def contract_checks(c: Client):
     """도구 목록이 13종이고, curation_lacuna가 읽기 전용 정적 도구로 실제 빈칸 후보를 내는지."""
     out = []
@@ -553,7 +553,7 @@ def contract_checks(c: Client):
     names = [t.get("name") for t in tools]
     lac = next((t for t in tools if t.get("name") == "curation_lacuna"), None)
     ann = (lac or {}).get("annotations") or {}
-    ok = (len(tools) == 13 and "curation_lacuna" in names
+    ok = (len(tools) == 17 and "curation_lacuna" in names and "search_tools" in names
           and ann.get("readOnlyHint") is True and ann.get("idempotentHint") is True
           and ann.get("openWorldHint") is False)
     out.append(("tools/list 13종 · curation_lacuna readOnly/idempotent/openWorld=false", ok,

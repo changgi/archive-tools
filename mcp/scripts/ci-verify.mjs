@@ -62,18 +62,26 @@ const cat = readJson(join(ROOT, 'data/aks_catalog.json'));
 cat.collections.length >= 100 ? ok(`소장처 목록 ${cat.collections.length}곳`) : bad(`소장처 목록 ${cat.collections.length}곳(100 미만)`);
 cat.collections.every((x) => x.name && x.data_url && x.group) ? ok('소장처 항목 완전') : bad('소장처 항목 누락');
 
-// 5) 도구 정의 — 13 + 계층 3 = 16종 · 이름 고유 · 읽기 전용 표시
+// 5) 도구 정의 — 14 + 계층 3 = 17종 · 이름 고유 · 읽기 전용 표시 · Tool Search 인덱스 이름 일치 · summary_only 9종
 const route = readFileSync(join(ROOT, 'app/api/[transport]/route.js'), 'utf8');
 const layerSrc = readFileSync(join(ROOT, 'harness/register.mjs'), 'utf8');
 const registerLayersWired = /registerLayers\(server\)/.test(route);
 const routeNames = [...route.matchAll(/server\.tool\('([a-z_]+)'/g)].map((m) => m[1]);
 const layerNames = [...layerSrc.matchAll(/server\.tool\('([a-z_]+)'/g)].map((m) => m[1]);
 const names = [...routeNames, ...layerNames];
-routeNames.length === 13 ? ok(`기본 도구 ${routeNames.length}종(route.js)`) : bad(`기본 도구 ${routeNames.length}종(13 아님): ${routeNames.join(',')}`);
+routeNames.length === 14 ? ok(`기본 도구 ${routeNames.length}종(route.js)`) : bad(`기본 도구 ${routeNames.length}종(14 아님): ${routeNames.join(',')}`);
 JSON.stringify(layerNames) === JSON.stringify(['curation_skill', 'curation_script', 'curation_harness'])
   ? ok(`계층 도구 ${layerNames.length}종(harness/register.mjs)`)
   : bad(`계층 도구 선언 불일치: ${JSON.stringify(layerNames)}`);
-names.length === 16 ? ok(`도구 합계 ${names.length}종`) : bad(`도구 합계 ${names.length}종(16 아님): ${names.join(',')}`);
+names.length === 17 ? ok(`도구 합계 ${names.length}종`) : bad(`도구 합계 ${names.length}종(17 아님): ${names.join(',')}`);
+const indexSrc = readFileSync(join(ROOT, 'lib/tool_index.js'), 'utf8');
+const idxNames = [...indexSrc.matchAll(/name: '([a-z_]+)'/g)].map((m) => m[1]);
+JSON.stringify([...idxNames].sort()) === JSON.stringify([...names].sort())
+  ? ok(`Tool Search 인덱스 이름 == 도구 ${names.length}종`) : bad(`Tool Search 인덱스 불일치 — index만: ${idxNames.filter((n) => !names.includes(n))} · 도구만: ${names.filter((n) => !idxNames.includes(n))}`);
+const SUM_TOOLS = ['curation_search', 'curation_people', 'curation_timeline', 'curation_quotes', 'doc_type', 'curation_lacuna', 'aks_catalog', 'aks_find', 'aks_manifest'];
+SUM_TOOLS.every((n) => new RegExp(`server\\.tool\\('${n}'[\\s\\S]*?summary_only:\\s*z\\.boolean\\(\\)\\.default\\(false\\)`).test(route))
+  ? ok(`summary_only ${SUM_TOOLS.length}종 선언(Code Execution 요약 · 기본 false)`) : bad(`summary_only 누락: ${SUM_TOOLS.filter((n) => !new RegExp(`server\\.tool\\('${n}'[\\s\\S]*?summary_only:\\s*z\\.boolean\\(\\)\\.default\\(false\\)`).test(route)).join(',')}`);
+route.includes("server.tool('search_tools'") && route.includes('formatSearchResult(query, category, limit)') ? ok('search_tools → formatSearchResult') : bad('search_tools 미연결');
 new Set(names).size === names.length ? ok('도구 이름 고유') : bad('도구 이름 중복');
 names.includes('curation_lacuna') ? ok('curation_lacuna 포함') : bad('curation_lacuna 없음');
 // 도구 annotation — readOnly/idempotent 는 전 도구 true, openWorld 는 aks_*(실시간 자료관 조회) 3종만 true

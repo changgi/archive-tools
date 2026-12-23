@@ -20,6 +20,8 @@ import { text, clamp, cut, oneLine, excerpt } from '../../../lib/text.js';
 import {
   buildCorpus, buildCitationCorpus, buildTermPools, lacunaToolText, lacunaPositions, isLegend, BOXES,
 } from '../../../lib/lacuna.js';
+import { formatSearchResult } from '../../../lib/tool_index.js';
+import { countBy, distLine, savingsLine, sampleLines, summarizeTextBlock, oneLine as sumLine } from '../../../lib/exec_summary.js';
 import * as aks from '../../../lib/aks.js';
 import { registerLayers } from '../../../harness/register.mjs';
 import { SKILLS, SKILL_IDS, skillText } from '../../../skills/index.mjs';
@@ -67,7 +69,7 @@ const withNotes = (s, notes) => (notes.filter(Boolean).length ? `${s}\n\n※ ${n
 const TOOLS = [
   'curation_search', 'curation_item', 'curation_episode', 'curation_people', 'curation_timeline',
   'curation_quotes', 'doc_type', 'curation_lacuna', 'curation_stats', 'aks_catalog', 'aks_find', 'aks_manifest', 'health',
-  'curation_skill', 'curation_script', 'curation_harness',
+  'curation_skill', 'curation_script', 'curation_harness', 'search_tools',
 ];
 
 const linkBlock = (d, ep) => {
@@ -224,7 +226,7 @@ const RESOURCE_OVERVIEW = () => {
     `- 데이터 지문 sha256 ${DATASET_SHA256}`,
     `- 출처: ${DATA.source.archive} · 갤러리 ${GALLERY} · 이용: ${DATA.source.license}`,
     '',
-    '## 도구 16종',
+    '## 도구 17종',
     '- `curation_search` — 낱말·한자·인물·유형·연도·편으로 문서 찾기(첫 관문)',
     '- `curation_item` — 문서 한 건의 판독·원문·번역·해제·이야기·링크(part=reading|story|meta)',
     '- `curation_episode` — 한 편의 구성·기획 의도·문서 목록·산출물 링크',
@@ -236,6 +238,7 @@ const RESOURCE_OVERVIEW = () => {
     '- `curation_stats` — 규모·분포·데이터 지문',
     '- `aks_catalog` · `aks_find` · `aks_manifest` — 한국고문서자료관 소장처·문서 목록 실시간 조회',
     '- `health` — 서버 상태(도구·프롬프트·리소스·지문)',
+    '- `search_tools` — 도구 검색(Tool Search) — 전체 스키마 대신 경량 인덱스에서 질문에 맞는 도구를 찾는다',
     `- \`curation_skill\` — 과업별 표준 스킬 ${SKILLS.length}종(${SKILL_IDS.join(' · ')}) — 입력·도구 체인·출력 규격·금지 사항`,
     '- `curation_script` — 결정론 스크립트 4종(normalize · score · cite · provenance)',
     `- \`curation_harness\` — ${STAGES.length}단계 전 기능 오케스트레이터(3중 게이트 · 도구 ${TOOL_NAMES.length}종 커버리지)`,
@@ -336,7 +339,7 @@ const handler = createMcpHandler(
     // 정적 데이터셋(curation_* · doc_type · health)은 외부 세계를 건드리지 않는다 — aks_* 3종만 openWorld
     const STATIC = new Set(['curation_search', 'curation_item', 'curation_episode', 'curation_people',
       'curation_timeline', 'curation_quotes', 'doc_type', 'curation_lacuna', 'curation_stats', 'health',
-      'curation_skill', 'curation_script', 'curation_harness']);
+      'curation_skill', 'curation_script', 'curation_harness', 'search_tools']);
     server.tool = (name, desc, schema, cb) => _tool(name, desc.slice(0, 1024), schema, {
       title: name, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: !STATIC.has(name),
     }, async (args) => clamp(await cb(args)));
@@ -353,8 +356,9 @@ const handler = createMcpHandler(
         episode: z.string().default('').describe('편 번호 또는 폴더 이름 (예: "17", "EP.17", "dongnakdang")'),
         scope: z.enum(['series', 'all']).default('series').describe('series=정식 200편(726건)만 · all=번호 전 기획 예시 3편(22건) 포함'),
         limit: numSchema('보여 줄 문서 수 (1~20, 기본 8)'),
+        summary_only: z.boolean().default(false).describe('true면 원문 목록 대신 집계 요약(유형·연대·편 분포·표본 3건·절감률)만 돌려준다(Code Execution 요약)'),
       },
-      async ({ query, type, person, year_from, year_to, episode, scope, limit }) => {
+      async ({ query, type, person, year_from, year_to, episode, scope, limit, summary_only }) => {
         const notes = [];
         const yf = yearArg(year_from, '시작 연도(year_from)');
         const yt = yearArg(year_to, '끝 연도(year_to)');
@@ -403,10 +407,21 @@ const handler = createMcpHandler(
         });
         const modeNote = (r.mode === 'any' ? '\n※ 모든 낱말이 함께 든 문서가 없어, 하나라도 든 문서를 보여 줍니다.' : '')
           + (widened ? `\n※ 정식 200편에는 없고, 번호 전 기획 예시 ${C.episodes_pre_series}편에서 찾았습니다(scope="all").` : '');
-        return text(withNotes(`「고문서 한 장」 큐레이션 검색 — '${query || '(필터)'}' ${r.total}건 중 ${r.hits.length}건`
+        const raw = `「고문서 한 장」 큐레이션 검색 — '${query || '(필터)'}' ${r.total}건 중 ${r.hits.length}건`
           + ` (전체 ${C.episodes}편 · 문서 ${C.docs}건)` + modeNote + '\n\n' + lines.join('\n\n')
           + `\n\n→ 전문(판독·번역·해제·링크): curation_item(id="${docRef(DOCS[r.hits[0]])}")`
-          + '\n→ 원문 인용 검색: curation_quotes(query="…") · 인물: curation_people · 연표: curation_timeline', notes));
+          + '\n→ 원문 인용 검색: curation_quotes(query="…") · 인물: curation_people · 연표: curation_timeline';
+        if (!summary_only) return text(withNotes(raw, notes));
+        const hd = r.hits.map((i) => DOCS[i]);
+        const sm = [
+          `■ 큐레이션 검색 요약 '${query || '(필터)'}' — ${r.total}건 중 표시 ${r.hits.length}건(전체 ${C.episodes}편 · 문서 ${C.docs}건)`,
+          `문서유형 분포: ${distLine(countBy(hd.map((d) => d.type || '유형 미상'), 6))}`,
+          `연대 분포: ${distLine(countBy(hd.map((d) => d.year ? `${Math.floor((d.year - 1) / 100) + 1}세기` : '연도 미상'), 5))}`,
+          `편 상위: ${distLine(countBy(hd.map((d) => d.ep || episodeOf(d)?.key || '(번호 전)'), 5))}`,
+          '표본:', ...sampleLines(hd.map((d) => `[${docRef(d)}] ${d.year || '연도 미상'} · ${d.type || '유형 미상'} · ${d.title}`), 3),
+          '→ 전문: curation_item(id=…) · 전체 목록: summary_only=false',
+        ].join('\n');
+        return text(withNotes(sm + '\n' + savingsLine(raw, sm), notes));
       });
 
     // ── 2. 문서 상세 ─────────────────────────────────────────────────
@@ -474,8 +489,9 @@ const handler = createMcpHandler(
       {
         query: z.string().default('').describe('이름 일부 (예: "이언적", "최진립", "김씨")'),
         limit: numSchema('보여 줄 인물 수 (1~60, 기본 15)'),
+        summary_only: z.boolean().default(false).describe('true면 원문 목록 대신 집계 요약(인물 수·문서 수 분포·표본 3명)만 돌려준다'),
       },
-      async ({ query, limit }) => {
+      async ({ query, limit, summary_only }) => {
         const lim = intArg(limit, { min: 1, max: 60, fallback: 15, label: 'limit' });
         if (lim.error) return text(lim.error);
         const r = peopleSearch(query, lim.value);
@@ -486,8 +502,17 @@ const handler = createMcpHandler(
           return `- ${name} — 문서 ${idx.length}건${eps.length > 1 ? ` · ${eps.length}편` : ''}\n  ${refs.join('\n  ')}${idx.length > 4 ? `\n  …외 ${idx.length - 4}건` : ''}`;
         });
         const first = r.rows[0][1][0];
-        return text(`인물 ${r.total}명 중 ${r.rows.length}명 (문서에 적힌 이름 기준)\n\n` + lines.join('\n')
-          + `\n\n→ 그 사람 문서 전문: curation_item(id="${docRef(DOCS[first])}") · 이름이 본문에 나오는 곳: curation_search(query="${r.rows[0][0]}")`);
+        const raw = `인물 ${r.total}명 중 ${r.rows.length}명 (문서에 적힌 이름 기준)\n\n` + lines.join('\n')
+          + `\n\n→ 그 사람 문서 전문: curation_item(id="${docRef(DOCS[first])}") · 이름이 본문에 나오는 곳: curation_search(query="${r.rows[0][0]}")`;
+        if (!summary_only) return text(raw);
+        const sm = [
+          `■ 인물 검색 요약 '${query}' — ${r.total}명 중 ${r.rows.length}명 표시(문서에 적힌 이름 기준)`,
+          `문서 수 상위: ${distLine(countBy(r.rows.map(([name, idx]) => `${name} ${idx.length}건`), 6))}`,
+          `여러 편에 걸친 인물: ${r.rows.filter(([, idx]) => new Set(idx.map((i) => DOCS[i].ep).filter(Boolean)).size > 1).length}명`,
+          '표본:', ...sampleLines(r.rows.map(([name, idx]) => `${name} — 문서 ${idx.length}건 · ${docRef(DOCS[idx[0]])} ${DOCS[idx[0]].year || ''} ${oneLine(DOCS[idx[0]].title, 50)}`), 3),
+          '→ 인물별 문서 목록: summary_only=false',
+        ].join('\n');
+        return text(sm + '\n' + savingsLine(raw, sm));
       });
 
     // ── 5. 연표 ─────────────────────────────────────────────────────
@@ -498,8 +523,9 @@ const handler = createMcpHandler(
         year_to: numSchema('끝 연도 (예: 1700)'),
         episode: z.string().default('').describe('한 편 안에서만 볼 때(예: "17")'),
         limit: numSchema('보여 줄 문서 수 (1~60, 기본 25)'),
+        summary_only: z.boolean().default(false).describe('true면 원문 연표 대신 집계 요약(세기·유형 분포·표본 3건)만 돌려준다'),
       },
-      async ({ year_from, year_to, episode, limit }) => {
+      async ({ year_from, year_to, episode, limit, summary_only }) => {
         const notes = [];
         const yf = yearArg(year_from, '시작 연도(year_from)');
         const yt = yearArg(year_to, '끝 연도(year_to)');
@@ -516,10 +542,19 @@ const handler = createMcpHandler(
         const r = timelineDocs({ yearFrom: yf.value, yearTo: yt.value, episode: episode || null, limit: lim.value });
         if (!r.total) return text('그 범위에 연대가 적힌 문서가 없습니다. 범위를 넓히거나 curation_search(type=…)로 찾아보세요.');
         const lines = r.rows.map((d) => `${d.year} · [${docRef(d)}] ${d.type || '유형 미상'} · ${oneLine(d.title, 70)}`);
-        return text(withNotes(`연표 ${yf.value ?? C.span[0]}~${yt.value ?? C.span[1]} — ${r.total}건 중 ${r.rows.length}건(시간순)\n\n`
+        const raw = `연표 ${yf.value ?? C.span[0]}~${yt.value ?? C.span[1]} — ${r.total}건 중 ${r.rows.length}건(시간순)\n\n`
           + lines.join('\n')
           + `\n\n※ 전체 연대 범위 ${C.span[0]}–${C.span[1]}년 · 연대가 적히지 않은 문서는 이 목록에서 빠집니다.`
-          + `\n→ 전문: curation_item(id="${docRef(r.rows[0])}")`, notes));
+          + `\n→ 전문: curation_item(id="${docRef(r.rows[0])}")`;
+        if (!summary_only) return text(withNotes(raw, notes));
+        const sm = [
+          `■ 연표 요약 ${yf.value ?? C.span[0]}~${yt.value ?? C.span[1]} — ${r.total}건 중 ${r.rows.length}건(시간순)`,
+          `세기 분포: ${distLine(countBy(r.rows.map((d) => `${Math.floor((d.year - 1) / 100) + 1}세기`), 6))}`,
+          `문서유형: ${distLine(countBy(r.rows.map((d) => d.type || '유형 미상'), 5))}`,
+          '표본:', ...sampleLines(r.rows.map((d) => `${d.year} · [${docRef(d)}] ${d.type || '유형 미상'} · ${d.title}`), 3),
+          '→ 전체 연표: summary_only=false',
+        ].join('\n');
+        return text(withNotes(sm + '\n' + savingsLine(raw, sm), notes));
       });
 
     // ── 6. 인용 ─────────────────────────────────────────────────────
@@ -528,16 +563,26 @@ const handler = createMcpHandler(
       {
         query: z.string().default('').describe('찾을 낱말 · 한자 (예: "농사", "課農桑", "어머니")'),
         limit: numSchema('보여 줄 인용 수 (1~30, 기본 15)'),
+        summary_only: z.boolean().default(false).describe('true면 원문 인용 목록 대신 집계 요약(편 분포·표본 3곳)만 돌려준다'),
       },
-      async ({ query, limit }) => {
+      async ({ query, limit, summary_only }) => {
         const lim = intArg(limit, { min: 1, max: 30, fallback: 15, label: 'limit' });
         if (lim.error) return text(lim.error);
         const rows = quotesSearch(query, lim.value);
         if (!rows.length) return text(`'${query}'가 든 인용을 찾지 못했습니다. 더 짧은 낱말이나 한자 한두 자로 시도해 보세요.`);
         const lines = rows.map(([q, d], k) => `${k + 1}. "${q.h}" (${q.o})\n   — [${docRef(d)}] ${d.year || ''} ${oneLine(d.title, 60)}`);
-        return text(`원문 인용 ${rows.length}곳${query ? ` — '${query}'` : ''}\n\n` + lines.join('\n')
+        const raw = `원문 인용 ${rows.length}곳${query ? ` — '${query}'` : ''}\n\n` + lines.join('\n')
           + '\n\n※ 인용은 데이터셋의 판독 · 이야기에서 그대로 가져온 값입니다. 인용할 때 출처는 문서명과 한국학중앙연구원 한국고문서자료관입니다.'
-          + `\n→ 문서 전문: curation_item(id="${docRef(rows[0][1])}")`);
+          + `\n→ 문서 전문: curation_item(id="${docRef(rows[0][1])}")`;
+        if (!summary_only) return text(raw);
+        const sm = [
+          `■ 원문 인용 요약${query ? ` '${query}'` : ''} — ${rows.length}곳`,
+          `편 분포: ${distLine(countBy(rows.map(([, d]) => d.ep || episodeOf(d)?.key || '(번호 전)'), 5))}`,
+          `문서유형: ${distLine(countBy(rows.map(([, d]) => d.type || '유형 미상'), 5))}`,
+          '표본:', ...sampleLines(rows.map(([q, d]) => `"${sumLine(q.h, 60)}" (${sumLine(q.o, 40)}) — [${docRef(d)}] ${d.year || ''} ${d.title}`), 3),
+          '→ 전체 인용 목록: summary_only=false',
+        ].join('\n');
+        return text(sm + '\n' + savingsLine(raw, sm));
       });
 
     // ── 7. 문서 유형 사전 ────────────────────────────────────────────
@@ -545,8 +590,9 @@ const handler = createMcpHandler(
       '고문서 유형 사전 — 고신 · 교지 · 홍패 · 백패 · 호구단자 · 준호구 · 납폐서 · 명문 · 분재기 · 완문 · 소지 · 상량문 … 의 뜻과 읽는 법(서식 설명), 그리고 데이터셋에서 그 유형의 실제 문서 예. 낯선 문서 이름을 만났을 때.',
       {
         query: z.string().describe('문서 유형 이름 (예: "홍패", "준호구", "분재기") — 이름 일부로도 찾는다'),
+        summary_only: z.boolean().default(false).describe('true면 사전 전문 대신 한 줄 요약·예시 문서만 돌려준다'),
       },
-      async ({ query }) => {
+      async ({ query, summary_only }) => {
         const g = glossaryLookup(query);
         if (!g) {
           const near = ['고신', '교지', '홍패', '호구단자', '명문', '분재기', '유서', '소지'].join(' · ');
@@ -561,7 +607,16 @@ const handler = createMcpHandler(
           rows.push(`→ 판독·번역: curation_item(id="${docRef(ex[0])}")`);
         }
         rows.push('', `※ ${C.types}개 유형이 데이터셋에 나옵니다. 유형별 검색: curation_search(type="${g.term}")`);
-        return text(rows.filter(Boolean).join('\n'));
+        const raw = rows.filter(Boolean).join('\n');
+        if (!summary_only) return text(raw);
+        const sm = [
+          `■ 유형 사전 요약 — ${g.term}`,
+          `${sumLine(g.meaning || '', 120)}`,
+          g.read_guide ? `읽는 법: ${sumLine(g.read_guide, 120)}` : '',
+          ex.length ? `예시 문서 ${ex.length}건: ${ex.map((d) => `[${docRef(d)}] ${d.year || ''} ${sumLine(d.title, 40)}`).join(' · ')}` : '',
+          `데이터셋 유형 ${C.types}개`,
+        ].filter(Boolean).join('\n');
+        return text(sm + '\n' + savingsLine(raw, sm));
       });
 
     // ── 8. 빈칸(□) 추정 후보 ───────────────────────────────────────
@@ -577,9 +632,10 @@ const handler = createMcpHandler(
         field: looseSchema('original=판독 전 원문(기본) · read=판독문 · all=둘 다', 'original'),
         max_candidates: numSchema('보여 줄 후보 수 (1~5, 기본 3)'),
         max_docs: numSchema('ids 일괄 조회에서 한 번에 볼 문서 수 (1~20, 기본 12)'),
+        summary_only: z.boolean().default(false).describe('true면 문서별 후보 전문 대신 집계 요약(문서 수·후보 있음/없음·신뢰도 분포·표본 3줄)만 돌려준다'),
       },
       // text 는 lib/text.js 의 응답 헬퍼 이름이기도 하다 — 인자는 query_text 로 받아 그림자를 피한다
-      async ({ id, ids, ep, text: query_text, doc_type, field, max_candidates, partial_clue, max_docs }) => {
+      async ({ id, ids, ep, text: query_text, doc_type, field, max_candidates, partial_clue, max_docs, summary_only }) => {
         const f = pickField(field);
         if (f.error) return text(f.error);
         const mc = intArg(max_candidates, { min: 1, max: 5, fallback: 3, label: 'max_candidates' });
@@ -599,7 +655,9 @@ const handler = createMcpHandler(
           pools: idx.pools,
           counts: { episodes: C.episodes, episodes_pre_series: C.episodes_pre_series, docs: C.docs, docs_pre_series: C.docs_pre_series },
         }, { id, ids: idList(ids), ep, field: f.value, maxCandidates: mc.value, text: query_text, docType: doc_type, partialClue: partial_clue, maxDocs: md.value });
-        return text(withNotes(out, [mc.note, md.note]));
+        if (!summary_only) return text(withNotes(out, [mc.note, md.note]));
+        const sm = summarizeTextBlock(out, { title: '빈칸 추정 요약', sample: 3 });
+        return text(withNotes(sm + '\n' + savingsLine(out, sm), [mc.note, md.note]));
       });
 
     // ── 9. 통합 통계 ────────────────────────────────────────────────
@@ -659,8 +717,9 @@ const handler = createMcpHandler(
         region: z.string().default('').describe('지역 또는 지명 (예: "경상북도", "경주", "제주")'),
         query: z.string().default('').describe('소장처 이름 일부 (예: "독락당", "경성당")'),
         limit: numSchema('보여 줄 소장처 수 (1~80, 기본 30)'),
+        summary_only: z.boolean().default(false).describe('true면 소장처 목록 대신 집계 요약(분류·지역 분포·표본)만 돌려준다'),
       },
-      async ({ group, region, query, limit }) => {
+      async ({ group, region, query, limit, summary_only }) => {
         const lim = intArg(limit, { min: 1, max: 80, fallback: 30, label: 'limit' });
         if (lim.error) return text(lim.error);
         const q = String(query || '').toLowerCase();
@@ -674,10 +733,20 @@ const handler = createMcpHandler(
             + '이름 찾기는 aks_find(query="…")를 쓰세요.');
         }
         const lines = rows.slice(0, lim.value).map((c) => `[${c.id}] ${c.group} > ${c.region || '—'} > ${c.name}\n   → aks_manifest(name="${c.name}")`);
-        return text(`한국고문서자료관 소장처 ${rows.length}곳 (전체 ${CATALOG_COLLECTIONS.length}곳 · 분류: ${Object.entries(groups).map(([k, v]) => `${k} ${v}`).join(' · ')})\n\n`
+        const raw = `한국고문서자료관 소장처 ${rows.length}곳 (전체 ${CATALOG_COLLECTIONS.length}곳 · 분류: ${Object.entries(groups).map(([k, v]) => `${k} ${v}`).join(' · ')})\n\n`
           + lines.join('\n')
           + (rows.length > lim.value ? `\n…외 ${rows.length - lim.value}곳 — limit을 올리거나 group·region으로 좁히세요.` : '')
-          + '\n\n※ 문서 목록은 실시간 조회입니다(사이트 응답에 따라 시간이 걸릴 수 있음).');
+          + '\n\n※ 문서 목록은 실시간 조회입니다(사이트 응답에 따라 시간이 걸릴 수 있음).';
+        if (!summary_only) return text(raw);
+        const shown = rows.slice(0, lim.value);
+        const sm = [
+          `■ 소장처 목록 요약 — 조건에 맞는 ${rows.length}곳 중 ${shown.length}곳 표시(전체 ${CATALOG_COLLECTIONS.length}곳)`,
+          `분류 분포: ${distLine(countBy(shown.map((c) => c.group), 6))}`,
+          `지역 상위: ${distLine(countBy(shown.map((c) => c.region || '—'), 5))}`,
+          '표본:', ...sampleLines(shown.map((c) => `[${c.id}] ${c.group} > ${c.region || '—'} > ${c.name}`), 3),
+          '→ 전체 목록: summary_only=false',
+        ].join('\n');
+        return text(sm + '\n' + savingsLine(raw, sm));
       });
 
     // ── 11. 소장처 이름 찾기 ────────────────────────────────────────
@@ -686,8 +755,9 @@ const handler = createMcpHandler(
       {
         query: z.string().describe('소장처 이름 또는 그 일부 (지역명 · 성씨 · 인물명도 됨)'),
         limit: numSchema('보여 줄 후보 수 (1~20, 기본 8)'),
+        summary_only: z.boolean().default(false).describe('true면 후보 목록 대신 요약(이름·분류·표본)만 돌려준다'),
       },
-      async ({ query, limit }) => {
+      async ({ query, limit, summary_only }) => {
         const lim = intArg(limit, { min: 1, max: 20, fallback: 8, label: 'limit' });
         if (lim.error) return text(lim.error);
         const toks = String(query || '').toLowerCase().split(/\s+/).filter(Boolean);
@@ -699,9 +769,18 @@ const handler = createMcpHandler(
         if (!scored.length) return text(`'${query}'로 찾지 못했습니다. 지역명·성씨·인물명 등 다른 낱말로 시도하거나 aks_catalog로 목록을 보세요.`);
         const full = scored.filter((x) => x.hit === toks.length);
         const rows = (full.length ? full : scored).slice(0, lim.value);
-        return text(`'${query}' — ${rows.length}곳${full.length ? '' : ' (모든 낱말이 맞는 곳은 없어 일부만 맞는 곳을 보여 줍니다)'}\n\n`
+        const raw = `'${query}' — ${rows.length}곳${full.length ? '' : ' (모든 낱말이 맞는 곳은 없어 일부만 맞는 곳을 보여 줍니다)'}\n\n`
           + rows.map(({ c }) => `[${c.id}] ${c.group} > ${c.region || '—'} > ${c.name}\n   → aks_manifest(name="${c.name}")`).join('\n')
-          + '\n\n※ aks_manifest는 이 소장처의 문서 트리를 실시간으로 읽습니다.');
+          + '\n\n※ aks_manifest는 이 소장처의 문서 트리를 실시간으로 읽습니다.';
+        if (!summary_only) return text(raw);
+        const sm = [
+          `■ 소장처 찾기 요약 '${query}' — ${rows.length}곳${full.length ? '' : ' (일부만 맞는 곳)'}`,
+          `분류 분포: ${distLine(countBy(rows.map(({ c }) => c.group), 5))}`,
+          `이름: ${rows.map(({ c }) => c.name).join(' · ')}`,
+          '표본:', ...sampleLines(rows.map(({ c }) => `[${c.id}] ${c.group} > ${c.region || '—'} > ${c.name}`), 3),
+          '→ 전체 후보: summary_only=false',
+        ].join('\n');
+        return text(sm + '\n' + savingsLine(raw, sm));
       });
 
     // ── 12. 소장처 문서 목록(실시간) ────────────────────────────────
@@ -713,8 +792,9 @@ const handler = createMcpHandler(
         match: z.string().default('').describe('문서명 정규식 (예: "유지|소지", "상량문") — 비우면 전부'),
         limit: numSchema('보여 줄 문서 수 (1~50, 기본 20)'),
         pages: numSchema('페이지 수를 조회할 문서 수 0~20(0이면 조회 안 함 — 가장 빠름)'),
+        summary_only: z.boolean().default(false).describe('true면 문서 목록 대신 집계 요약(총 건수·분류·표본 3건)만 돌려준다'),
       },
-      async ({ name, data_url, match, limit, pages }) => {
+      async ({ name, data_url, match, limit, pages, summary_only }) => {
         const lim = intArg(limit, { min: 1, max: 50, fallback: 20, label: 'limit' });
         if (lim.error) return text(lim.error);
         const pg = intArg(pages, { min: 0, max: 20, fallback: 0, label: 'pages' });
@@ -774,14 +854,35 @@ const handler = createMcpHandler(
           return `${k + 1}. ${d.name}${p}\n   ${d.id} · ${aks.viewerLink(d.q)}`;
         });
         const folders = [...new Set(t.docs.map((d) => d.path.join(' > ')).filter(Boolean))];
-        return text(`[${target.name}]${target.group ? ` ${target.group} > ${target.region}` : ''} — 문서 ${t.docs.length}건`
+        const raw = `[${target.name}]${target.group ? ` ${target.group} > ${target.region}` : ''} — 문서 ${t.docs.length}건`
           + (re ? ` 중 '${match}' ${matched.length}건` : '') + (folders.length ? ` · 분류: ${folders.slice(0, 6).join(' / ')}` : '')
           + (t.truncated ? ' · ※ 사이트 응답 한도로 일부만 읽었습니다(더 보려면 match로 좁히세요)' : '')
           + `\n\n${lines.join('\n')}`
           + (matched.length > shown.length ? `\n…외 ${matched.length - shown.length}건 — limit을 올리거나 match로 좁히세요.` : '')
           + (pg.value > 0 ? `\n※ 페이지 수 ${pagesInfo.rows.filter((r) => r.pages != null).length}건 조회${pagesInfo.failed ? ` · 실패 ${pagesInfo.failed}건` : ''} — 원본은 자료관 사이트에서 확인하세요.` : '')
-          + `\n※ 수집·내려받기는 이 저장소의 harvest.py(플러그인)로 합니다. 이 도구는 읽기 전용 조회입니다.`);
+          + `\n※ 수집·내려받기는 이 저장소의 harvest.py(플러그인)로 합니다. 이 도구는 읽기 전용 조회입니다.`;
+        if (!summary_only) return text(raw);
+        const sm = [
+          `■ 소장처 문서 목록 요약 [${target.name}] — 문서 ${t.docs.length}건${re ? ` 중 '${match}' ${matched.length}건` : ''} · 표시 ${shown.length}건`,
+          folders.length ? `분류 상위: ${distLine(countBy(t.docs.map((d) => d.path.join(' > ') || '(루트)'), 5))}` : '',
+          `문서명 낱말 상위: ${distLine(countBy(t.docs.flatMap((d) => String(d.name || '').split(/\s+|[~-]/).filter((w) => w.length >= 2).slice(0, 3)), 5))}`,
+          t.truncated ? '※ 사이트 응답 한도로 일부만 읽었습니다' : '',
+          '표본:', ...sampleLines(shown.map((d) => `${d.name} · ${d.id}${pageOf.has(d.id) && pageOf.get(d.id) != null ? ` · ${pageOf.get(d.id)}장` : ''}`), 3),
+          '→ 전체 목록: summary_only=false',
+        ].filter(Boolean).join('\n');
+        return text(sm + '\n' + savingsLine(raw, sm));
       });
+
+    // ── 13. 헬스체크 ───────────────────────────────────────────────
+    // ── 12-b. Tool Search 메타도구 — 전체 스키마 대신 경량 인덱스에서 찾는다 ──
+    server.tool('search_tools',
+      '도구 전체 스키마를 미리 올리지 않고 질문에 맞는 도구를 찾는 메타도구(Tool Search). 키워드·분류로 찾아 상위 limit 개의 이름·분류·한 줄 요약·필수 인자만 돌려준다(전체 inputSchema 없음) — 고른 도구만 활성화하세요. 예: query="빈칸 추정", query="소장처", category="curation".',
+      {
+        query: z.string().default('').describe('찾을 낱말·질문(한국어). 비우면 category 전체를 이름순으로'),
+        category: z.enum(['all', 'curation', 'aks', 'harness', 'meta']).default('all').describe('분류로 좁히기'),
+        limit: z.number().int().min(1).max(20).default(5),
+      },
+      async ({ query, category, limit }) => text(formatSearchResult(query, category, limit)));
 
     // ── 13. 헬스체크 ───────────────────────────────────────────────
     server.tool('health',
@@ -972,7 +1073,7 @@ const handler = createMcpHandler(
       async (uri) => ({ contents: [{ uri: String(uri), mimeType: 'text/markdown', text: RESOURCE_HARNESS() }] }));
   },
   {
-    instructions: '한국 기록·고문서 조사용 커넥터입니다. (1) 「고문서 한 장」 200편 · 문서 726건의 판독·번역·해제·이야기를 찾을 때는 curation_search → curation_item 순서로 부르고, 원문 인용은 curation_quotes를 쓰세요. (2) 훼손·마모로 읽지 못한 □(빈칸)은 curation_lacuna로 근거·신뢰도·출처·원문 이미지가 붙은 추정 후보를 받으세요 — 원문의 □는 그대로 두고, 후보는 “미확정 참고용 가설”로만 쓰세요. (3) 한국고문서자료관(archive.aks.ac.kr) 원본을 직접 훑을 때는 aks_find/aks_catalog로 소장처를 찾고 aks_manifest로 문서 목록을 읽으세요. (4) 판독·번역·해제는 데이터에 있는 문자열만 인용하고 새로 지어내지 마세요. 특히 한자 원문은 데이터에 있는 것만 옮기세요. (5) 검토 칸이 비어 있는 문서는 "사람 대조 전 초안"이라고 밝히세요. (6) 고문서 이미지의 이용·재배포는 소장처 동의가 필요합니다(응답의 링크 안내). (7) 응답은 24KB 한도라 limit·max_chars·part로 나눠 받으세요. (8) 같은 순서를 프롬프트(lacuna-verify · episode-curation · lineage-trace · archive-cross-check · skill-<id>)와 리소스(archive://corpus/overview · archive://lacuna/methodology · archive://skills/index · archive://harness/contract)로도 안내받을 수 있습니다 — 둘 다 안내문이며 도구를 대신 실행하지 않습니다. (9) 과업을 처음부터 끝까지 끝내야 하면 curation_harness(doc 또는 query 또는 ep 또는 text, skill=…)를 부르세요 — 탐색·전문·빈칸·스크립트·근거/환각/안전 게이트·미검토 고지를 8단계로 강제하고 도구 16종 커버리지를 표로 남깁니다. (10) 스킬 정의는 curation_skill, 결정론 스크립트(정규화·교차 채점·인용 검증·출처 생성)는 curation_script로 직접 실행할 수 있습니다.',
+    instructions: '한국 기록·고문서 조사용 커넥터입니다. (1) 「고문서 한 장」 200편 · 문서 726건의 판독·번역·해제·이야기를 찾을 때는 curation_search → curation_item 순서로 부르고, 원문 인용은 curation_quotes를 쓰세요. (2) 훼손·마모로 읽지 못한 □(빈칸)은 curation_lacuna로 근거·신뢰도·출처·원문 이미지가 붙은 추정 후보를 받으세요 — 원문의 □는 그대로 두고, 후보는 “미확정 참고용 가설”로만 쓰세요. (3) 한국고문서자료관(archive.aks.ac.kr) 원본을 직접 훑을 때는 aks_find/aks_catalog로 소장처를 찾고 aks_manifest로 문서 목록을 읽으세요. (4) 판독·번역·해제는 데이터에 있는 문자열만 인용하고 새로 지어내지 마세요. 특히 한자 원문은 데이터에 있는 것만 옮기세요. (5) 검토 칸이 비어 있는 문서는 "사람 대조 전 초안"이라고 밝히세요. (6) 고문서 이미지의 이용·재배포는 소장처 동의가 필요합니다(응답의 링크 안내). (7) 응답은 24KB 한도라 limit·max_chars·part로 나눠 받으세요. (8) 같은 순서를 프롬프트(lacuna-verify · episode-curation · lineage-trace · archive-cross-check · skill-<id>)와 리소스(archive://corpus/overview · archive://lacuna/methodology · archive://skills/index · archive://harness/contract)로도 안내받을 수 있습니다 — 둘 다 안내문이며 도구를 대신 실행하지 않습니다. (9) 과업을 처음부터 끝까지 끝내야 하면 curation_harness(doc 또는 query 또는 ep 또는 text, skill=…)를 부르세요 — 탐색·전문·빈칸·스크립트·근거/환각/안전 게이트·미검토 고지를 8단계로 강제하고 도구 16종 커버리지를 표로 남깁니다. (10) 스킬 정의는 curation_skill, 결정론 스크립트(정규화·교차 채점·인용 검증·출처 생성)는 curation_script로 직접 실행할 수 있습니다. (11) 도구가 많아 헷갈리면 먼저 search_tools(query=…, category=…)로 필요한 도구를 찾고, 대용량 목록은 summary_only=true 로 집계 요약만 받으세요.',
   },
   { basePath: '/api' },
 );

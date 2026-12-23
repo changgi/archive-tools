@@ -128,7 +128,7 @@ def main():
     tools = res.get('tools', [])
     print(f'tools/list: {len(tools)}종')
     bad = []
-    STATIC = {'curation_search', 'curation_item', 'curation_episode', 'curation_people', 'curation_timeline',
+    STATIC = {'curation_search', 'curation_item', 'curation_episode', 'curation_people', 'curation_timeline', 'search_tools',
               'curation_quotes', 'doc_type', 'curation_lacuna', 'curation_stats', 'health',
               'curation_skill', 'curation_script', 'curation_harness'}
     for t in tools:
@@ -140,7 +140,7 @@ def main():
             bad.append(t['name'])
         if len(t.get('description', '')) > 1024:
             bad.append(t['name'] + '(설명 1024자 초과)')
-    p.results.append(('tools/list (16종 · readOnly/idempotent · openWorld=aks_* 3종 · 설명 ≤1024자)', len(tools) == 16 and not bad, 0, dt, 1, ','.join(bad)))
+    p.results.append(('tools/list (17종 · readOnly/idempotent · openWorld=aks_* 3종 · 설명 ≤1024자)', len(tools) == 17 and not bad, 0, dt, 1, ','.join(bad)))
 
     # 2-b) prompts/list — 도구 계약과 별개로, 프롬프트는 "안내문"만 준다(자동 실행 없음)
     res, dt, _ = p.rpc('prompts/list', {})

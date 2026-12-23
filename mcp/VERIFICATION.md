@@ -1,5 +1,9 @@
 # 실측 기록 — archive-tools MCP
 
+> **2026-12-23 실측(Tool Search + Code Execution 요약 적용 · 도구 17종)**: 메타도구 `search_tools(query, category, limit)` + 경량 인덱스 `lib/tool_index.js`(17종 = route 14 + 계층 3 — CI 가 이름 일치 강제, `harness/register.mjs` 포함)를 더했고, 대용량 9종(`curation_search`·`curation_people`·`curation_timeline`·`curation_quotes`·`doc_type`·`curation_lacuna`·`aks_catalog`·`aks_find`·`aks_manifest`)에 `summary_only: z.boolean().default(false)` 를 추가했다(기본 false → 기존 응답 바이트 동일, 하위 호환 100%). `summary_only=true` 는 원문 대신 집계 요약(건수·분포·표본 3건 + `원문 {n}토큰 → 요약 {m}토큰 ({saved}% 절감 · bytes_div_4)`). 검증: `ci-verify` **63건 전부 통과** · `test-search.mjs` **28/28**(신설) · 로컬 핸들러 `verify_endpoint.py --repeat 2 --skip-live` **60/60** · SDK `client-check.mjs` 도구 17종·프롬프트 16종·리소스 4종 PASS · `client-check` 의 prompt/resource 기대 수(4·2 → 16·4)를 실물에 맞게 정정. 실측 리포트: `deliverables/agent-patterns-20261223/TOKEN_BENCHMARK_REPORT.md`.
+
+
+
 이 파일은 **직접 실행한 점검 결과**를 그대로 옮긴 것입니다. 재현 방법은 [README](README.md#만들고-확인하기).
 
 - 점검일: 2026-11-28 (KST)
