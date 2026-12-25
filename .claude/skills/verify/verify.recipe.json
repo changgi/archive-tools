@@ -1,0 +1,95 @@
+{
+  "schema": "verify-recipe.v1",
+  "project": "archive-tools",
+  "stack": "mcp",
+  "build": [
+    "export PATH=\"$HOME/.node/$(ls \"$HOME/.node\" 2>/dev/null | head -1)/bin:$PATH\"; node mcp/scripts/ci-verify.mjs",
+    "export PATH=\"$HOME/.node/$(ls \"$HOME/.node\" 2>/dev/null | head -1)/bin:$PATH\"; cd mcp && { test -d node_modules || npm ci --no-audit --no-fund; } && npm run build"
+  ],
+  "launch": {
+    "command": "export PATH=\"$HOME/.node/$(ls \"$HOME/.node\" 2>/dev/null | head -1)/bin:$PATH\"; cd mcp && npx next start -p 3111",
+    "port": 3111,
+    "health_url": "http://127.0.0.1:3111/",
+    "ready_timeout_s": 60
+  },
+  "checks": [
+    {
+      "name": "home-200",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:3111/",
+      "expect": {
+        "exit_code": 0,
+        "contains": "200"
+      }
+    },
+    {
+      "name": "mcp-endpoint",
+      "command": "python3 mcp/scripts/verify_endpoint.py --url http://127.0.0.1:3111/api/mcp --repeat 3 --skip-live",
+      "expect": {
+        "exit_code": 0,
+        "contains": "RESULT: PASS"
+      }
+    },
+    {
+      "name": "mcp-client-sdk",
+      "command": "export PATH=\"$HOME/.node/$(ls \"$HOME/.node\" 2>/dev/null | head -1)/bin:$PATH\"; node mcp/scripts/client-check.mjs http://127.0.0.1:3111/api/mcp",
+      "expect": {
+        "exit_code": 0,
+        "contains": "클라이언트 점검 전부 통과"
+      }
+    },
+    {
+      "name": "tool-search",
+      "command": "export PATH=\"$HOME/.node/$(ls \"$HOME/.node\" 2>/dev/null | head -1)/bin:$PATH\"; cd mcp && node scripts/test-search.mjs",
+      "expect": {
+        "exit_code": 0,
+        "contains": "RESULT: PASS"
+      }
+    },
+    {
+      "name": "harness-golden",
+      "command": "export PATH=\"$HOME/.node/$(ls \"$HOME/.node\" 2>/dev/null | head -1)/bin:$PATH\"; cd mcp && node tests/harness-golden/run.mjs",
+      "expect": {
+        "exit_code": 0,
+        "contains": "전부 통과 30/30"
+      }
+    },
+    {
+      "name": "kakao-selftest",
+      "command": "export PATH=\"$HOME/.node/$(ls \"$HOME/.node\" 2>/dev/null | head -1)/bin:$PATH\"; cd mcp && node scripts/kakao-selftest.mjs >/tmp/kakao-selftest.out 2>&1; rc=$?; head -4 /tmp/kakao-selftest.out; exit $rc",
+      "expect": {
+        "exit_code": 0,
+        "contains": "통과 8976 · 실패 0"
+      }
+    },
+    {
+      "name": "plugin-selftest",
+      "command": "python3 plugins/aks-archive-harvester/skills/aks-archive-harvester/scripts/selftest.py",
+      "expect": {
+        "exit_code": 0,
+        "contains": "통과 33 / 33"
+      }
+    },
+    {
+      "name": "version-sync",
+      "command": "python3 tools/check_version.py",
+      "expect": {
+        "exit_code": 0,
+        "contains": "버전 일치"
+      }
+    },
+    {
+      "name": "dist-sync",
+      "command": "python3 tools/build_dist.py --check",
+      "expect": {
+        "exit_code": 0,
+        "contains": "dist가 소스와 같습니다"
+      }
+    }
+  ],
+  "budgets": {
+    "ready_ms": 15000,
+    "ci_p90_minutes": 4
+  },
+  "timeout_s": 900,
+  "skip_policy": "fail"
+}
