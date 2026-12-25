@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""골든 평가셋 18문항 — archive-tools MCP가 실제로 답할 수 있는가를 라이브로 확인한다.
+"""골든 평가셋 20문항 — archive-tools MCP가 실제로 답할 수 있는가를 라이브로 확인한다.
 
 (v1.3.0) 빈칸 추정 ⑥ 잔획·부수 단서(일치·불일치) · 임의 텍스트 · 편 조회 · 코퍼스 개요에 이어
-프롬프트 4종(prompts/list · prompts/get)과 리소스 2종(resources/read)을 더해 15문항 → 18문항.
+프롬프트 4종 + 스킬 프롬프트 12종(skill-*, 16종)(prompts/list · prompts/get)과 리소스 4종(resources/read)을 더한 평가셋입니다.
 파일 이름과 실행 명령은 그대로입니다.
 
 Microsoft `mcp-builder` 규격(Phase 4)의 조건을 따릅니다:
@@ -12,14 +12,14 @@ Microsoft `mcp-builder` 규격(Phase 4)의 조건을 따릅니다:
 스크립트가 그 경로를 그대로 실행해 응답에서 답을 뽑아 골든과 비교합니다. 사람이 손으로 답을
 확인한 뒤 `mcp/data/curation.json`(정적 데이터)과 대조해 정답을 고정했습니다.
 
-18문항 뒤에 도구 계약 점검(17종 · curation_lacuna 빈칸 추정 실측 2건)을 덧붙입니다 —
+20문항 뒤에 도구 계약 점검(17종 · curation_lacuna 빈칸 추정 실측 2건)을 덧붙입니다 —
 계약 점검은 도구가 실제로 그렇게 답하는지만 봅니다.
 
   python3 mcp/evals/golden_10.py                                   # 운영(기본)
   python3 mcp/evals/golden_10.py --url http://127.0.0.1:3111/api/mcp
-  python3 mcp/evals/golden_10.py --emit-xml                        # 18문항 XML 다시 쓰기
+  python3 mcp/evals/golden_10.py --emit-xml                        # 20문항 XML 다시 쓰기
 
-종료 코드: 18/18 통과면 0, 아니면 1.
+종료 코드: 20/20 통과면 0, 아니면 1.
 """
 from __future__ import annotations
 
@@ -406,15 +406,19 @@ def q15(c: Client):
 
 
 def q16(c: Client):
-    """프롬프트 목록 — prompts/list가 4종을 내고 이름이 정확한가."""
+    """프롬프트 목록 — prompts/list가 고정 4종 + 스킬 12종 = 16종을 내고 이름이 정확한가."""
     names = sorted(p.get("name", "") for p in c.prompts())
-    want = ["archive-cross-check", "episode-curation", "lacuna-verify", "lineage-trace"]
+    fixed = ["archive-cross-check", "episode-curation", "lacuna-verify", "lineage-trace"]
+    skills = ["doc-read", "lacuna-restore", "exhibit-plan", "lesson-plan", "rights-check", "cross-check",
+              "docent_script", "academic_citation", "bilingual_edition", "quiz_worksheet",
+              "rights_clearance_letter", "timeline_chronology"]
+    want = sorted(fixed + [f"skill-{s}" for s in skills])
     if names != want:
-        raise AssertionError(f"프롬프트 목록이 다릅니다: {names}")
+        raise AssertionError(f"프롬프트 목록이 다릅니다({len(names)}종): {names}")
     return {
         "answer": f"{len(names)}종 · {', '.join(names)}",
-        "expected": "4종 · archive-cross-check, episode-curation, lacuna-verify, lineage-trace",
-        "evidence": "prompts/list → " + ", ".join(names),
+        "expected": f"16종 · {', '.join(want)}",
+        "evidence": f"prompts/list → 고정 4종 + 스킬 {len(skills)}종(skill-*) = {len(names)}종",
     }
 
 
@@ -530,7 +534,7 @@ QUESTIONS = [
      "따로 어떻게 알리는가?",
      "curation_lacuna(field=all) → 필드별 수치 합계 + 범례 전용 문서", q15),
     ("이 서버가 제공하는 프롬프트는 모두 몇 종이며, 그 이름은 무엇인가?",
-     "prompts/list → 4종 이름", q16),
+     "prompts/list → 16종(고정 4종 + skill-* 12종) 이름", q16),
     ("EP.145#1의 빈칸을 기록학적으로 검증하려 할 때, 프롬프트 lacuna-verify는 어떤 순서로 도구를 부르라고 "
      "안내하며, 첫 단계와 원문 대조 단계에서 쓰는 도구는 각각 무엇인가?",
      "prompts/get(lacuna-verify, doc=EP.145#1) → 단계별 도구", q17),
@@ -547,7 +551,7 @@ QUESTIONS = [
 
 # ── 도구 계약(17종 · curation_lacuna) ───────────────────────────────────────────
 def contract_checks(c: Client):
-    """도구 목록이 13종이고, curation_lacuna가 읽기 전용 정적 도구로 실제 빈칸 후보를 내는지."""
+    """도구 목록이 17종이고, curation_lacuna가 읽기 전용 정적 도구로 실제 빈칸 후보를 내는지."""
     out = []
     tools = c.tools()
     names = [t.get("name") for t in tools]
@@ -556,7 +560,7 @@ def contract_checks(c: Client):
     ok = (len(tools) == 17 and "curation_lacuna" in names and "search_tools" in names
           and ann.get("readOnlyHint") is True and ann.get("idempotentHint") is True
           and ann.get("openWorldHint") is False)
-    out.append(("tools/list 13종 · curation_lacuna readOnly/idempotent/openWorld=false", ok,
+    out.append(("tools/list 17종 · curation_lacuna readOnly/idempotent/openWorld=false", ok,
                 ", ".join(names)))
 
     r = c.call("curation_lacuna", {"id": "EP.02#2"})
@@ -634,7 +638,7 @@ def main() -> None:
         print(f"{i:2d}  {'PASS' if ok else 'FAIL':6s} {dt:6.0f}ms  {got}")
         print(f"     {'':13s} {note}")
         print(f"     {'':13s} {q}")
-    print("\n— 도구 계약 (13종 · curation_lacuna)")
+    print("\n— 도구 계약 (17종 · curation_lacuna)")
     contract = contract_checks(c)
     for label, ok, note in contract:
         print(f"     {'PASS' if ok else 'FAIL'}  {label}")
